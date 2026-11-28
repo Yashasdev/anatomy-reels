@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T20:54:48+00:00",
+ "generated_at": "2026-11-28T21:31:52+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46188823290",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -9,9 +9,9 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 31,
+ "unused": 27,
  "total": 177,
- "posted": 146,
+ "posted": 150,
  "ramp": [
   [
    0,
@@ -47,11 +47,11 @@
  "banks": {
   "skull": {
    "total": 14,
-   "unused": 4
+   "unused": 3
   },
   "leg": {
    "total": 10,
-   "unused": 3
+   "unused": 2
   },
   "pelvis": {
    "total": 12,
@@ -71,11 +71,11 @@
   },
   "spine": {
    "total": 13,
-   "unused": 5
+   "unused": 4
   },
   "hand": {
    "total": 10,
-   "unused": 3
+   "unused": 2
   }
  },
  "hot": [
@@ -123,72 +123,6 @@
   }
  ],
  "posts": [
-  {
-   "slot": "2026-11-23T16:00:00-05:00",
-   "day": 117,
-   "id": "thigh-06",
-   "organ": "thigh",
-   "title": "Leg Muscles",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-23-1600-thigh-06.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-23T18:00:00-05:00",
-   "day": 118,
-   "id": "dd-brain-anger",
-   "organ": null,
-   "title": "This is why you hate your boyfriend: the brain and hormones behind snapping",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-23-1800-dd-brain-anger.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-23T20:00:00-05:00",
-   "day": 119,
-   "id": "arm-08",
-   "organ": "arm",
-   "title": "The Arm",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-23-2000-arm-08.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-24T09:30:00-05:00",
-   "day": 120,
-   "id": "spine-07",
-   "organ": "spine",
-   "title": "The Spine",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-24-0930-spine-07.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
   {
    "slot": "2026-11-24T12:30:00-05:00",
    "day": 121,
@@ -604,6 +538,58 @@
     "instagram",
     "tiktok",
     "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-11-29T16:00:00-05:00",
+   "day": 147,
+   "id": "spine-09",
+   "organ": "spine",
+   "title": "The Spine",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-29-1600-spine-09.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-11-29T18:00:00-05:00",
+   "day": 148,
+   "id": "hand-08",
+   "organ": "hand",
+   "title": "The Hand",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-29-1800-hand-08.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-11-29T20:00:00-05:00",
+   "day": 149,
+   "id": "skull-11",
+   "organ": "skull",
+   "title": "The Skull",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-29-2000-skull-11.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-11-30T09:30:00-05:00",
+   "day": 150,
+   "id": "leg-08",
+   "organ": "leg",
+   "title": "The Leg",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-30-0930-leg-08.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
    ],
    "sent": []
   }
