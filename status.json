@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-27T22:43:27+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46073583129",
+ "generated_at": "2026-11-28T19:09:40+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46179661014",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -83,8 +83,8 @@
    "series": "dd-membrane-transport",
    "kind": "deepdive",
    "post": "dd-membrane-transport",
-   "views": 1856,
-   "baseline": 1233,
+   "views": 2351,
+   "baseline": 1258,
    "by": [
     "shares"
    ],
@@ -97,7 +97,7 @@
    "series": "diagnose",
    "kind": "formats",
    "post": "fmt-diagnose-12",
-   "views": 1820,
+   "views": 1919,
    "baseline": 1346,
    "by": [
     "shares"
@@ -468,7 +468,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-11-27T18:00:00-05:00",
@@ -481,7 +484,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-11-27T20:00:00-05:00",
@@ -494,7 +500,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-11-28T09:30:00-05:00",
@@ -508,7 +517,11 @@
     "tiktok",
     "youtube"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ]
   },
   {
    "slot": "2026-11-28T12:30:00-05:00",
@@ -522,7 +535,10 @@
     "tiktok",
     "youtube"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-11-28T16:00:00-05:00",
@@ -593,33 +609,33 @@
   }
  ],
  "metrics": {
-  "updated_at": "2026-11-27T20:20:35Z",
+  "updated_at": "2026-11-28T19:09:33Z",
   "totals": {
-   "views": 2042443,
-   "reactions": 123466,
-   "comments": 1067,
-   "shares": 17174,
-   "saves": 20733
+   "views": 2104990,
+   "reactions": 127231,
+   "comments": 1093,
+   "shares": 17570,
+   "saves": 21183
   },
   "by_platform": [
    {
     "platform": "instagram",
-    "posts": 134,
-    "views": 1442437,
-    "watched": 25.2,
-    "watch_samples": 95
+    "posts": 139,
+    "views": 1491107,
+    "watched": 25.1,
+    "watch_samples": 100
    },
    {
     "platform": "tiktok",
-    "posts": 136,
-    "views": 561869,
+    "posts": 141,
+    "views": 574093,
     "watched": 23.8,
-    "watch_samples": 113
+    "watch_samples": 118
    },
    {
     "platform": "youtube",
-    "posts": 108,
-    "views": 38137,
+    "posts": 109,
+    "views": 39790,
     "watched": null,
     "watch_samples": 0
    }

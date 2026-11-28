@@ -418,12 +418,12 @@
    "title": "Diagnose this",
    "kind": "formats",
    "format": "diagnose",
-   "age_hours": 23.3,
-   "views": 1820,
+   "age_hours": 46.1,
+   "views": 1919,
    "baseline": 1346,
    "shares": 16,
-   "reach": 1501,
-   "share_rate": 0.0107,
+   "reach": 1560,
+   "share_rate": 0.0103,
    "share_baseline": 0.0024,
    "compared_with": "diagnose (11 posts)",
    "factor": 3,
@@ -440,13 +440,13 @@
    "day": 133,
    "title": "Getting into a cell",
    "kind": "deepdive",
-   "age_hours": 21.3,
-   "views": 1856,
-   "baseline": 1233,
-   "shares": 52,
-   "reach": 1543,
-   "share_rate": 0.0337,
-   "share_baseline": 0.0044,
+   "age_hours": 44.1,
+   "views": 2351,
+   "baseline": 1258,
+   "shares": 60,
+   "reach": 1917,
+   "share_rate": 0.0313,
+   "share_baseline": 0.0041,
    "compared_with": "deepdive (18 posts)",
    "factor": 3,
    "by": [
@@ -479,5 +479,5 @@
    "until": "2026-12-01"
   }
  ],
- "updated_at": "2026-11-27T20:20:41Z"
+ "updated_at": "2026-11-28T19:09:39Z"
 }
