@@ -1,0 +1,893 @@
+[
+ {
+  "id": "fmt-types-22",
+  "scene": "parts",
+  "for": "Anyone who plays a sport; nearly everyone has had at least one of the five. They comment their own #1 and send it to the teammate who's had all five.",
+  "experiment": {
+   "variable": "B: ranked Top 5 debate",
+   "compare_with": [
+    "fmt-types-14 (Top 5 most anatomically challenging sports: 86K, 36%)",
+    "fmt-types-10 (Every way you can hurt your ankle: 84K, 29%)"
+   ],
+   "hypothesis": "The most relatable sports injuries as a ranked debate, #1 (sourced: ankle sprains lead NCAA data) kept for last. If 'which one have you had' plus a ranking stacks, watch-through beats both winners' 29-36%.",
+   "judge": "Instagram, at 1 day and 3 days old: % of the video watched first (the hits reached 29-36%, the flops 11-17%), then views, then shares per person reached."
+  },
+  "hold": true,
+  "title": "Top 5 most common sports injuries (our ranking)",
+  "question": "What would you put at #1?",
+  "hook": "Top 5 most common sports injuries. [#1](nˈʌmbɚ wˈʌn) isn't even close.",
+  "hook_title": "TOP 5 MOST COMMON SPORTS INJURIES",
+  "intro": "Here's our ranking, from 5 to 1.",
+  "flash": [
+   "hamstring",
+   "groin",
+   "shin",
+   "jumpers"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "shin",
+    "label": "#5 SHIN SPLINTS",
+    "chart": [
+     "#5 Shin splints",
+     "too much, too fast"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#5](nˈʌmbɚ fˈaɪv), shin splints. Pain along the inner edge of your shin bone,",
+     "from running or jumping more, too fast."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -40
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Talus.r"
+       ],
+       "pivot": {
+        "part": "Tibia.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.05,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.0035
+        ],
+        [
+         0.24000000000000002,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.6499999999999999,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.7,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.0035
+        ],
+        [
+         0.84,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.25,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.3,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.0035
+        ],
+        [
+         1.44,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.8499999999999999,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.9,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.0035
+        ],
+        [
+         2.04,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         2.45,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         2.5,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.0035
+        ],
+        [
+         2.64,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         3.0500000000000003,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         3.1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.0035
+        ],
+        [
+         3.24,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "impacts": [
+      0.1,
+      0.7,
+      1.3,
+      1.9,
+      2.5,
+      3.1
+     ],
+     "lit": [
+      "Tibia.r"
+     ],
+     "hurt": [
+      "Tibia.r"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "part": "Tibia.r",
+      "at": [
+       1.0,
+       0.3,
+       0.35
+      ]
+     },
+     "focus": {
+      "part": "Tibia.r",
+      "at": [
+       0.8,
+       0.4,
+       0.35
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "groin",
+    "label": "#4 GROIN PULL",
+    "chart": [
+     "#4 Groin pull",
+     "kicking, cutting"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#4](nˈʌmbɚ fˈɔːɹ), a [groin](ɡɹˈɔɪn) pull. Kick or cut hard,",
+     "and a muscle on your inner thigh can [tear](tˈɛɹ).",
+     "It's common in soccer and hockey."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Adductor longus.r",
+      "Gracilis muscle.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -35
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.06,
+       0.55
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "ghost": [
+      "Gracilis muscle.r"
+     ],
+     "tears": [
+      {
+       "part": "Adductor longus.r",
+       "at": {
+        "part": "Adductor longus.r",
+        "at": [
+         0.6,
+         0.3,
+         0.75
+        ]
+       },
+       "normal": [
+        0.26,
+        0,
+        0.97
+       ],
+       "gap": 0.005,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "Adductor longus.r"
+     ],
+     "hurt": [
+      "Adductor longus.r"
+     ],
+     "pin": {
+      "part": "Adductor longus.r",
+      "at": [
+       0.6,
+       0.2,
+       0.75
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "jumpers",
+    "label": "#3 JUMPER'S KNEE",
+    "chart": [
+     "#3 Jumper's",
+     "knee, from jumping"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#3](nˈʌmbɚ θɹˈiː), jumper's knee. Lots of jumping overloads the tendon",
+     "just below your kneecap until it hurts.",
+     "It's common in basketball and volleyball."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      55
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         55,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         55,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         55,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         55,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         38,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         38,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         38,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         38,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.2,
+         0.0
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.42,
+         0.0,
+         0.86
+        ]
+       },
+       "width": 0.022,
+       "thick": 0.0045
+      }
+     ],
+     "lit": [
+      "Patellar tendon"
+     ],
+     "hurt": [
+      "Patellar tendon"
+     ],
+     "pin": {
+      "part": "Patellar tendon",
+      "at": [
+       0.5,
+       0.0,
+       0.8
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.2
+    }
+   },
+   {
+    "name": "hamstring",
+    "label": "#2 HAMSTRING",
+    "chart": [
+     "#2 Hamstring",
+     "a flat-out sprint"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#2](nˈʌmbɚ tˈuː), a hamstring strain. Sprint flat out,",
+     "and the muscle at the back of your thigh can [tear](tˈɛɹ).",
+     "It's the most common injury in pro soccer."
+    ],
+    "show": {
+     "model": "hamstring",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Long head of biceps femoris muscle.r",
+      "Short head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r"
+     ],
+     "orient": [
+      0,
+      0,
+      190
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.4
+      ],
+      [
+       0.0,
+       0.1,
+       0.92
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Long head of biceps femoris muscle.r",
+       "at": {
+        "part": "Long head of biceps femoris muscle.r",
+        "at": [
+         0.5,
+         0.6,
+         0.55
+        ]
+       },
+       "normal": [
+        0.15,
+        0,
+        1
+       ],
+       "gap": 0.005,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "Long head of biceps femoris muscle.r"
+     ],
+     "hurt": [
+      "Long head of biceps femoris muscle.r"
+     ],
+     "ghost": [
+      "Short head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r"
+     ],
+     "pin": {
+      "part": "Long head of biceps femoris muscle.r",
+      "at": [
+       0.5,
+       1.0,
+       0.55
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "ankle",
+    "label": "#1 ANKLE SPRAIN",
+    "chart": [
+     "#1 Ankle sprain",
+     "foot rolls in"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#1](nˈʌmbɚ wˈʌn), the ankle sprain. Your foot rolls under,",
+     "and the outside ligaments stretch or [tear](tˈɛɹ).",
+     "In college sports, it's the most common injury of all."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Calcaneus.r",
+      "Cuboid bone.r",
+      "Distal phalanx of fifth finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Fibula.r",
+      "Fifth metatarsal bone.r",
+      "First metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Medial cuneiform bone.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Navicular bone.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Second metatarsal bone.r",
+      "Talus.r",
+      "Third metatarsal bone.r",
+      "Tibia.r"
+     ],
+     "orient": [
+      0,
+      0,
+      40
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.2
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.6
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.18,
+         0,
+         -30,
+         0
+        ],
+        [
+         1.4,
+         0,
+         -28,
+         0
+        ],
+        [
+         2.4,
+         0,
+         -12,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "ATFL",
+       "from": {
+        "part": "Fibula.r",
+        "at": [
+         0.25,
+         0.1,
+         0.02
+        ]
+       },
+       "to": {
+        "part": "Talus.r",
+        "at": [
+         0.05,
+         0.12,
+         0.55
+        ]
+       },
+       "width": 0.008,
+       "thick": 0.003
+      }
+     ],
+     "tears": [
+      {
+       "part": "ATFL",
+       "at": {
+        "part": "ATFL",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0.3,
+        -0.9,
+        0.2
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.002,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "ATFL"
+     ],
+     "hurt": [
+      "ATFL"
+     ],
+     "pin": {
+      "part": "ATFL",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.42,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.15
+      ]
+     ]
+    }
+   }
+  ],
+  "outro": [
+   "What's *your* [#1](nˈʌmbɚ wˈʌn)? Comment below.",
+   "Send this to the teammate who's had all five"
+  ],
+  "grid_title": "MOST COMMON SPORTS INJURIES",
+  "why": "Ankle sprains are the most common injury in US college sports (NCAA Injury Surveillance System, 15 sports, 1988-2004: about 15% of all injuries; Hootman 2007); the order of the other four is our opinion. Shin splints (medial tibial stress syndrome): pain along the inner edge of the shinbone, common in runners and dancers, often after training more or harder (AAOS OrthoInfo). Groin pull: a strain of the adductor muscles on the inner thigh, most often the adductor longus, common in soccer and ice hockey (StatPearls). Jumper's knee (patellar tendinitis): overuse of the tendon just below the kneecap, common in basketball and volleyball (OrthoInfo). Hamstring strain: the most common injury in a UEFA study of elite European men's soccer clubs, about 12% of all injuries (Ekstrand 2011). Ankle sprain: most are the foot rolling under (inversion), stretching or tearing the outside ligaments.",
+  "hashtags": [
+   "#sportsinjury",
+   "#athlete",
+   "#anklesprain",
+   "#physicaltherapy",
+   "#anatomy"
+  ],
+  "sources": [
+   "https://pubmed.ncbi.nlm.nih.gov/17710181/",
+   "https://www.orthoinfo.org/en/diseases--conditions/shin-splints/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK557629/",
+   "https://www.orthoinfo.org/en/diseases--conditions/patellar-tendon-tear/",
+   "https://pubmed.ncbi.nlm.nih.gov/21119142/",
+   "https://www.orthoinfo.org/en/diseases--conditions/sprained-ankle/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the teammate who's had all five 🏆",
+  "music": "ambient-1"
+ }
+]

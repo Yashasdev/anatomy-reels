@@ -1,0 +1,62 @@
+# Experiments ledger
+
+Each experiment video carries an `"experiment"` field in its bank item (variable tested, what it's compared with, the
+hypothesis, how to judge it), copied into its published json. Videos go out with `"hold": true` until Yashas approves
+them. Judge each one on **Instagram** at **1 day** and **3 days** old, against the posts named in "Compared with":
+
+1. **% of the video watched**: the clearest gap so far (hits 29-36%, flops 11-17%).
+2. Views.
+3. Shares per person reached (the channel's main score).
+
+Fill in the result columns from `metrics.json` (or Reels HQ). A result counts only once the post is 1 or 3 days old.
+
+## Batch 1: Nov 28, 2026 ("types" studio videos)
+
+**Starting data** (Instagram, before this batch):
+- Winners:
+  - fmt-types-01, 11 types of fracture: 1.1M views, 34% watched.
+  - fmt-types-14, Top 5 most anatomically challenging sports: 86K, 36%.
+  - fmt-types-10, Every way you can hurt your ankle: 84K, 29%.
+  - fmt-types-08, 8 movement terms: 47K, 14%, 3% shares.
+- Flops (1.5-5K views, 11-17% watched): knee (02), shoulder (04), joints (03), bones people break (06), headaches
+  (07), back pain (11), planes (12), directional terms (13), pain relievers (16), deodorant (hiw-01).
+
+**What all six copy from the winners:**
+- The first frame is an injury happening: a bone snapping with chips, or a tear. There's a crack sound on frame 1.
+- The title is big on screen from frame 0, the same size as Types 14's.
+- Something changes every 2-3 s.
+- A send line names a person.
+- 57-67 s long.
+- Kokoro af_heart reads it sentence by sentence.
+- Every fact was checked blind by a separate agent and fixed where it disagreed.
+
+### A) Title framing: "Every way you can hurt your X" (the ankle winner's words)
+
+| id | Title | Compared with | Hypothesis | 1 day: watched / views / shares per reach | 3 days |
+| --- | --- | --- | --- | --- | --- |
+| fmt-types-17 | Every way you can hurt your knee | fmt-types-02 (5 knee injuries athletes get, flop) | Same topic, mostly the same shots; the framing, first frame and title alone lift watch-through from ~15% toward the ankle's 29% | | |
+| fmt-types-18 | Every way you can hurt your shoulder | fmt-types-04 (4 shoulder injuries athletes get, flop) | Same as above, with two new shots (a collarbone snapping, impingement) | | |
+| fmt-types-19 | Every way you can break your wrist | fmt-types-10 and fmt-types-01 (winners); fmt-types-06 (bones people break, flop) | A new topic in the winners' mold (bones breaking on screen, the ankle's framing) lands near 29-34% watched | | |
+
+How to read it: if 17 and 18 beat their flopped twins clearly (about 2x watch-through), the framing is a lever, so
+re-title the other flops' topics. If they stay near 15%, the topic was the problem, not the title.
+
+### B) The ranked "Top 5" debate (the sports winner's format)
+
+All three say "our ranking", count 5 to 1, keep #1 out of the hook montage ("#1 isn't even close"), and end on
+"What's your #1? Comment below."
+
+| id | Title | Compared with | Hypothesis | 1 day: watched / views / shares per reach / comments | 3 days |
+| --- | --- | --- | --- | --- | --- |
+| fmt-types-20 | Top 5 most painful bones to break | fmt-types-14 (winner); fmt-types-06 (flop, same subject) | Waiting for #1 holds viewers near 36% watched, and the order draws arguing comments | | |
+| fmt-types-21 | Top 5 injuries that end an athlete's season | fmt-types-14 (winner); fmt-types-02 and 04 (athlete-injury flops) | The flopped athlete-injury topic works as a debate | | |
+| fmt-types-22 | Top 5 most common sports injuries | fmt-types-14 and fmt-types-10 (both winners) | A ranking plus "which one have you had" stacks and beats both winners' 29-36% | | |
+
+How to read it: if the ranked videos average clearly more comments per view than batch A at similar watch-through,
+the ranking is what draws comments. Make ranked sequels of the topics that win.
+
+**Notes:**
+- In fmt-types-22, only #1 (ankle sprains) comes from data: the NCAA Injury Surveillance System (Hootman 2007).
+  Places 2-5 are our ranking, and the video says so.
+- Jumper's knee appears in both 17 and 22.
+- Music is ambient on all six (pinned per item) to keep it out of the comparison.

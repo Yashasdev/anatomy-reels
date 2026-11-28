@@ -1,0 +1,691 @@
+[
+ {
+  "id": "fmt-types-18",
+  "scene": "parts",
+  "for": "Lifters, swimmers, throwers and anyone with a shoulder that clicks. They send it to the gym partner with the bad shoulder, and comment which one they've had.",
+  "experiment": {
+   "variable": "A: title framing",
+   "compare_with": [
+    "fmt-types-04 (4 shoulder injuries athletes get: a flop, 1.5-5K views, 11-17% watched)",
+    "fmt-types-10 (Every way you can hurt your ankle: 84K, 29%)"
+   ],
+   "hypothesis": "The flopped shoulder video's four shots plus two new ones (a collarbone snapping, impingement), under the ankle winner's framing, a break in frame 1 and the big title. If the framing is what won, watch-through rises from ~15% toward 29%.",
+   "judge": "Instagram, at 1 day and 3 days old: % of the video watched first (the hits reached 29-36%, the flops 11-17%), then views, then shares per person reached."
+  },
+  "hold": true,
+  "title": "Every way you can hurt your shoulder: the 6 big ones",
+  "question": "6 ways people hurt their shoulder. Which one have you had?",
+  "hook": "Every way you can hurt your shoulder. You might have had one.",
+  "hook_title": "EVERY WAY YOU CAN HURT YOUR SHOULDER",
+  "intro": "Here are the 6 big ones.",
+  "flash": [
+   "collarbone",
+   "dislocation",
+   "cuff",
+   "separation"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "dislocation",
+    "label": "DISLOCATION",
+    "chart": [
+     "Dislocation",
+     "ball pops out"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Dislocation. The ball of your arm bone pops out of its socket,",
+     "almost always out the *front*."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      15
+     ],
+     "frame": [
+      [
+       -0.26,
+       -0.06,
+       1.18
+      ],
+      [
+       -0.04,
+       0.12,
+       1.45
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Humerus.r"
+       ],
+       "pivot": {
+        "fit": "Humerus.r",
+        "at": [
+         0.9,
+         0.5,
+         0.92
+        ],
+        "r": 0.02
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.18,
+         0,
+         -12,
+         -8,
+         0.022,
+         -0.024,
+         -0.024
+        ],
+        [
+         1.6,
+         0,
+         -12,
+         -8,
+         0.022,
+         -0.024,
+         -0.024
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Humerus.r"
+     ],
+     "pin": {
+      "part": "Humerus.r",
+      "at": [
+       0.9,
+       0.3,
+       0.95
+      ]
+     },
+     "zoom": 0.55
+    }
+   },
+   {
+    "name": "collarbone",
+    "label": "COLLARBONE",
+    "chart": [
+     "Collarbone",
+     "fall on the shoulder"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Collarbone. Fall onto your shoulder, and it can snap.",
+     "It's one of the most common broken bones in adults."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r",
+      "Manubrium of sternum",
+      "First rib.r"
+     ],
+     "orient": [
+      0,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.26,
+       -0.06,
+       1.18
+      ],
+      [
+       0.0,
+       0.12,
+       1.45
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Scapula.r",
+        "Humerus.r"
+       ],
+       "pivot": {
+        "part": "Clavicle.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.18,
+         0,
+         0,
+         0,
+         0,
+         -0.004,
+         -0.012
+        ],
+        [
+         1.6,
+         0,
+         0,
+         0,
+         0,
+         -0.004,
+         -0.012
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Clavicle.r",
+       "at": {
+        "part": "Clavicle.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        -0.83,
+        0.56,
+        0.11
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.002,
+       "chips": 24
+      }
+     ],
+     "lit": [
+      "Clavicle.r"
+     ],
+     "hurt": [
+      "Clavicle.r"
+     ],
+     "pin": {
+      "part": "Clavicle.r",
+      "at": [
+       0.5,
+       0.2,
+       0.7
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "separation",
+    "label": "SEPARATION",
+    "chart": [
+     "Separation",
+     "fall on the shoulder"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Separation. Land on the point of your shoulder,",
+     "and the ligaments holding your collarbone stretch or [tear](tˈɛɹ)."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -20
+     ],
+     "frame": [
+      [
+       -0.26,
+       -0.06,
+       1.18
+      ],
+      [
+       -0.01,
+       0.12,
+       1.45
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Scapula.r",
+        "Humerus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.15,
+         0.04,
+         1.42
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.022
+        ],
+        [
+         1.6,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.022
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "AC ligament",
+       "from": {
+        "part": "Clavicle.r",
+        "at": [
+         0.02,
+         0.6,
+         0.8
+        ]
+       },
+       "to": {
+        "part": "Scapula.r",
+        "at": [
+         0.05,
+         0.4,
+         0.98
+        ]
+       },
+       "width": 0.014,
+       "thick": 0.004
+      }
+     ],
+     "lit": [
+      "AC ligament"
+     ],
+     "hurt": [
+      "AC ligament"
+     ],
+     "pin": {
+      "part": "AC ligament",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.5
+    }
+   },
+   {
+    "name": "cuff",
+    "label": "ROTATOR CUFF",
+    "chart": [
+     "Rotator cuff tear",
+     "wear, a fall, lifting"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Rotator cuff [tear](tˈɛɹ). Four muscles hold the ball in its socket.",
+     "The tendon on top [tears](tˈɛɹz) most often."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r",
+      "Supraspinatus muscle.r",
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "orient": [
+      60,
+      0,
+      180
+     ],
+     "frame": [
+      [
+       -0.21,
+       0.0,
+       1.3
+      ],
+      [
+       -0.06,
+       0.11,
+       1.43
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Supraspinatus muscle.r",
+       "at": {
+        "xyz": [
+         -0.172,
+         0.045,
+         1.4
+        ]
+       },
+       "normal": [
+        -1,
+        0,
+        0
+       ],
+       "gap": 0.005,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "Supraspinatus muscle.r"
+     ],
+     "hurt": [
+      "Supraspinatus muscle.r"
+     ],
+     "pin": {
+      "part": "Supraspinatus muscle.r",
+      "at": [
+       0.15,
+       0.5,
+       0.8
+      ]
+     },
+     "zoom": 0.6,
+     "ghost": [
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "focus": {
+      "part": "Supraspinatus muscle.r",
+      "at": [
+       0.3,
+       0.5,
+       0.7
+      ]
+     }
+    }
+   },
+   {
+    "name": "labrum",
+    "label": "LABRAL TEAR",
+    "chart": [
+     "Labral tear",
+     "dislocation, throwing"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Labral [tear](tˈɛɹ). The rim of cartilage around your socket rips,",
+     "often from a dislocation or lots of throwing."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Scapula.r",
+      "Humerus.r",
+      "Glenoid labrum.r"
+     ],
+     "smooth": [
+      "Glenoid labrum.r"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.17,
+       -0.0,
+       1.31
+      ],
+      [
+       -0.12,
+       0.075,
+       1.44
+      ]
+     ],
+     "ghost": [
+      "Humerus.r"
+     ],
+     "tears": [
+      {
+       "part": "Glenoid labrum.r",
+       "at": {
+        "part": "Glenoid labrum.r",
+        "at": [
+         0.5,
+         0.15,
+         0.25
+        ]
+       },
+       "normal": [
+        0,
+        -0.5,
+        0.85
+       ],
+       "gap": 0.0035,
+       "delay": 0.05
+      }
+     ],
+     "lit": [
+      "Glenoid labrum.r"
+     ],
+     "hurt": [
+      "Glenoid labrum.r"
+     ],
+     "pin": {
+      "part": "Glenoid labrum.r",
+      "at": [
+       0.3,
+       0.1,
+       0.25
+      ]
+     },
+     "zoom": 0.6
+    }
+   },
+   {
+    "name": "impinge",
+    "label": "IMPINGEMENT",
+    "chart": [
+     "Impingement",
+     "arm overhead"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Impingement. Lift your arm overhead again and again,",
+     "and the tendon on top gets pinched against the bone above it."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r",
+      "Supraspinatus muscle.r",
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "orient": [
+      60,
+      0,
+      180
+     ],
+     "frame": [
+      [
+       -0.21,
+       0.0,
+       1.3
+      ],
+      [
+       -0.06,
+       0.11,
+       1.43
+      ]
+     ],
+     "lit": [
+      "Supraspinatus muscle.r"
+     ],
+     "hurt": [
+      "Supraspinatus muscle.r"
+     ],
+     "pin": {
+      "part": "Supraspinatus muscle.r",
+      "at": [
+       0.15,
+       0.5,
+       0.8
+      ]
+     },
+     "zoom": 0.6,
+     "ghost": [
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "focus": {
+      "part": "Supraspinatus muscle.r",
+      "at": [
+       0.3,
+       0.5,
+       0.7
+      ]
+     },
+     "chart_t": 0.5,
+     "moves": [
+      {
+       "parts": [
+        "Humerus.r"
+       ],
+       "pivot": {
+        "fit": "Humerus.r",
+        "at": [
+         0.9,
+         0.5,
+         0.92
+        ],
+        "r": 0.02
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.5,
+         0,
+         70,
+         0
+        ],
+        [
+         1.0,
+         0,
+         15,
+         0
+        ],
+        [
+         1.5,
+         0,
+         70,
+         0
+        ],
+        [
+         2.0,
+         0,
+         15,
+         0
+        ],
+        [
+         2.5,
+         0,
+         70,
+         0
+        ],
+        [
+         3.2,
+         0,
+         25,
+         0
+        ]
+       ]
+      }
+     ],
+     "pulse": 1.2
+    }
+   }
+  ],
+  "outro": [
+   "Popped out? Go to the ER. Pain that won't quit? Get it checked.",
+   "Which one have *you* had?",
+   "Send this to your gym partner with the bad shoulder"
+  ],
+  "grid_title": "WAYS TO HURT YOUR SHOULDER",
+  "why": "Dislocation: the shoulder is the most commonly dislocated major joint, and 95-97% of dislocations are forward (anterior) (StatPearls); a dislocated shoulder is an emergency treated in the ER (AAOS OrthoInfo). Broken collarbone (clavicle): usually a fall onto the shoulder or an outstretched arm; about 2.6-5% of adult fractures. Separation: an injury to the acromioclavicular (AC) joint, where the collarbone meets the shoulder blade, usually from a fall onto the point of the shoulder; its ligaments stretch or tear. Rotator cuff tear: four muscles and their tendons keep the ball of the humerus in its socket; the supraspinatus tendon on top tears most often. Labral tear: the labrum is the rim of cartilage around the socket; tears come from dislocations, falls and repeated overhead throwing. Impingement: the rotator cuff tendon on top rubs or is pinched against the acromion as the arm is lifted, common in swimming, tennis, baseball and overhead work.",
+  "hashtags": [
+   "#shoulderinjury",
+   "#rotatorcuff",
+   "#sportsinjury",
+   "#gym",
+   "#anatomy"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/dislocated-shoulder/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK459125/",
+   "https://www.orthoinfo.org/en/diseases--conditions/clavicle-fracture-broken-collarbone/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK507892/",
+   "https://www.orthoinfo.org/en/diseases--conditions/shoulder-separation/",
+   "https://www.orthoinfo.org/en/diseases--conditions/rotator-cuff-tears/",
+   "https://www.orthoinfo.org/en/diseases--conditions/slap-tears/",
+   "https://www.orthoinfo.org/en/diseases--conditions/shoulder-impingementrotator-cuff-tendinitis/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your gym partner with the bad shoulder 💪",
+  "music": "ambient-1"
+ }
+]

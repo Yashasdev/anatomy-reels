@@ -1,0 +1,546 @@
+[
+ {
+  "id": "fmt-types-20",
+  "scene": "parts",
+  "for": "Anyone who has broken a bone, or has a friend who breaks everything. They argue the order in the comments ('tailbone is #1, trust me') and send it to the friend who's broken the most bones.",
+  "experiment": {
+   "variable": "B: ranked Top 5 debate",
+   "compare_with": [
+    "fmt-types-14 (Top 5 most anatomically challenging sports: 86K, 36%)",
+    "fmt-types-06 (7 bones people break all the time: a flop)"
+   ],
+   "hypothesis": "The flopped broken-bones topic as the sports winner's ranked debate (our ranking, #1 kept out of the hook, 'What's your #1?'). If the ranking keeps people watching for #1, watch-through lands near the sports video's 36% and comments rise.",
+   "judge": "Instagram, at 1 day and 3 days old: % of the video watched first (the hits reached 29-36%, the flops 11-17%), then views, then shares per person reached."
+  },
+  "hold": true,
+  "title": "Top 5 most painful bones to break (our ranking)",
+  "question": "What would you put at #1?",
+  "hook": "Top 5 most painful bones to break. [#1](nˈʌmbɚ wˈʌn) isn't even close.",
+  "hook_title": "TOP 5 MOST PAINFUL BONES TO BREAK",
+  "intro": "Here's our ranking, from 5 to 1.",
+  "flash": [
+   "collar",
+   "tailbone",
+   "rib",
+   "pelvis"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "collar",
+    "label": "#5 COLLARBONE",
+    "chart": [
+     "#5 Collarbone",
+     "every arm move"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[#5](nˈʌmbɚ fˈaɪv), the collarbone. It's the only bone",
+     "that joins your arm to the rest of your skeleton,",
+     "so moving your arm pulls on the break."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r",
+      "Manubrium of sternum",
+      "First rib.r"
+     ],
+     "orient": [
+      0,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.26,
+       -0.06,
+       1.18
+      ],
+      [
+       0.0,
+       0.12,
+       1.45
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Scapula.r",
+        "Humerus.r"
+       ],
+       "pivot": {
+        "part": "Clavicle.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.18,
+         0,
+         0,
+         0,
+         0,
+         -0.004,
+         -0.012
+        ],
+        [
+         1.6,
+         0,
+         0,
+         0,
+         0,
+         -0.004,
+         -0.012
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Clavicle.r",
+       "at": {
+        "part": "Clavicle.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        -0.83,
+        0.56,
+        0.11
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.002,
+       "chips": 24
+      }
+     ],
+     "lit": [
+      "Clavicle.r"
+     ],
+     "hurt": [
+      "Clavicle.r"
+     ],
+     "pin": {
+      "part": "Clavicle.r",
+      "at": [
+       0.5,
+       0.2,
+       0.7
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "tailbone",
+    "label": "#4 TAILBONE",
+    "chart": [
+     "#4 Tailbone",
+     "every time you sit"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[#4](nˈʌmbɚ fˈɔːɹ), the tailbone. It usually breaks when you fall back onto it,",
+     "and then it hurts every time you sit down."
+    ],
+    "show": {
+     "model": "pelvis",
+     "orient": [
+      0,
+      0,
+      150
+     ],
+     "frame": [
+      [
+       -0.135,
+       -0.056,
+       0.797
+      ],
+      [
+       0.135,
+       0.087,
+       1.012
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Coccyx",
+       "at": {
+        "xyz": [
+         0.0,
+         0.077,
+         0.846
+        ]
+       },
+       "normal": [
+        0,
+        0.55,
+        0.83
+       ],
+       "jagged": 0.0018,
+       "seed": 6,
+       "gap": 0.004,
+       "delay": 0.05,
+       "chips": 14
+      }
+     ],
+     "lit": [
+      "Coccyx"
+     ],
+     "hurt": [
+      "Coccyx"
+     ],
+     "pin": {
+      "part": "Coccyx",
+      "at": [
+       0.5,
+       0.5,
+       0.2
+      ]
+     },
+     "zoom": 0.3,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "rib",
+    "label": "#3 RIB",
+    "chart": [
+     "#3 Rib",
+     "every breath"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[#3](nˈʌmbɚ θɹˈiː), a rib. There's no cast for a broken rib,",
+     "and it hurts with every breath, cough and laugh."
+    ],
+    "show": {
+     "model": "chest",
+     "parts": [
+      "Body of sternum",
+      "Costal cartilage of eighth rib.l",
+      "Costal cartilage of eighth rib.r",
+      "Costal cartilage of fifth rib.l",
+      "Costal cartilage of fifth rib.r",
+      "Costal cartilage of first rib.l",
+      "Costal cartilage of first rib.r",
+      "Costal cartilage of fourth rib.l",
+      "Costal cartilage of fourth rib.r",
+      "Costal cartilage of ninth rib.l",
+      "Costal cartilage of ninth rib.r",
+      "Costal cartilage of second rib.l",
+      "Costal cartilage of second rib.r",
+      "Costal cartilage of seventh rib.l",
+      "Costal cartilage of seventh rib.r",
+      "Costal cartilage of sixth rib.l",
+      "Costal cartilage of sixth rib.r",
+      "Costal cartilage of tenth rib.l",
+      "Costal cartilage of tenth rib.r",
+      "Costal cartilage of third rib.l",
+      "Costal cartilage of third rib.r",
+      "Eighth rib.l",
+      "Eighth rib.r",
+      "Eleventh rib.l",
+      "Eleventh rib.r",
+      "Fifth rib.l",
+      "Fifth rib.r",
+      "First rib.l",
+      "First rib.r",
+      "Fourth rib.l",
+      "Fourth rib.r",
+      "Manubrium of sternum",
+      "Ninth rib.l",
+      "Ninth rib.r",
+      "Second rib.l",
+      "Second rib.r",
+      "Seventh rib.l",
+      "Seventh rib.r",
+      "Sixth rib.l",
+      "Sixth rib.r",
+      "Tenth rib.l",
+      "Tenth rib.r",
+      "Third rib.l",
+      "Third rib.r",
+      "Twelfth rib.l",
+      "Twelfth rib.r",
+      "Xiphoid process"
+     ],
+     "orient": [
+      0,
+      0,
+      70
+     ],
+     "tears": [
+      {
+       "part": "Fifth rib.r",
+       "at": {
+        "part": "Fifth rib.r",
+        "at": [
+         0.0,
+         0.45,
+         0.4
+        ]
+       },
+       "normal": [
+        0,
+        1,
+        0.3
+       ],
+       "jagged": 0.0024,
+       "seed": 8,
+       "gap": 0.004,
+       "delay": 0.05,
+       "chips": 18
+      }
+     ],
+     "lit": [
+      "Fifth rib.r"
+     ],
+     "hurt": [
+      "Fifth rib.r"
+     ],
+     "pin": {
+      "part": "Fifth rib.r",
+      "at": [
+       0.0,
+       0.45,
+       0.4
+      ]
+     },
+     "zoom": 0.42,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "pelvis",
+    "label": "#2 PELVIS",
+    "chart": [
+     "#2 Pelvis",
+     "it can bleed"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[#2](nˈʌmbɚ tˈuː), the pelvis. A bad break here",
+     "usually takes a huge force, like a car crash,",
+     "and it can bleed enough to be life-threatening."
+    ],
+    "show": {
+     "model": "pelvis",
+     "orient": [
+      0,
+      0,
+      20
+     ],
+     "frame": [
+      [
+       -0.135,
+       -0.056,
+       0.797
+      ],
+      [
+       0.135,
+       0.087,
+       1.012
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Hip bone.r",
+       "at": {
+        "xyz": [
+         -0.045,
+         -0.04,
+         0.83
+        ]
+       },
+       "normal": [
+        1,
+        0,
+        0
+       ],
+       "jagged": 0.0024,
+       "seed": 2,
+       "gap": 0.005,
+       "delay": 0.05,
+       "chips": 22
+      }
+     ],
+     "lit": [
+      "Hip bone.r"
+     ],
+     "hurt": [
+      "Hip bone.r"
+     ],
+     "pin": {
+      "xyz": [
+       -0.045,
+       -0.045,
+       0.83
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "femur",
+    "label": "#1 FEMUR",
+    "chart": [
+     "#1 Femur",
+     "the strongest bone"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[#1](nˈʌmbɚ wˈʌn), the femur. It's your thigh bone, the strongest bone you have.",
+     "Breaking its shaft usually takes a huge force, like a car crash,",
+     "and it can bleed up to a liter and a half into your thigh."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r"
+     ],
+     "orient": [
+      0,
+      0,
+      25
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.42
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         10,
+         -6
+        ],
+        [
+         1.8,
+         0,
+         10,
+         -6
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Femur.r",
+       "at": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0.2,
+        0.3,
+        1
+       ],
+       "jagged": 0.0024,
+       "seed": 11,
+       "gap": 0.005,
+       "delay": 0.05,
+       "chips": 24,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "lit": [
+      "Femur.r"
+     ],
+     "hurt": [
+      "Femur.r"
+     ],
+     "pin": {
+      "part": "Femur.r",
+      "at": [
+       0.5,
+       0.2,
+       0.5
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.0
+    }
+   }
+  ],
+  "outro": [
+   "What's *your* [#1](nˈʌmbɚ wˈʌn)? Comment below.",
+   "Send this to the friend who's broken the most bones"
+  ],
+  "grid_title": "MOST PAINFUL BONES TO BREAK",
+  "why": "The order is our opinion; the facts are sourced. Collarbone (clavicle): the only bony connection between the arm and the trunk; pain gets worse with shoulder movement (AAOS OrthoInfo; StatPearls). Tailbone (coccyx): usually broken by a fall backward onto the buttocks; pain is typically worse when sitting (StatPearls). Rib: broken ribs aren't put in a cast or wrapped; they heal on their own over about six weeks, and pain with breathing, coughing and laughing is the main symptom (StatPearls). Pelvis: high-energy pelvic fractures, most often from car or motorcycle crashes, can cause severe, life-threatening bleeding (OrthoInfo). Femur: the longest and strongest bone in the body; breaking its shaft takes a great deal of force, most often a car crash (OrthoInfo), and a femoral shaft fracture can lose 1,000-1,500 mL of blood into the thigh (StatPearls; Merck Manual).",
+  "hashtags": [
+   "#brokenbone",
+   "#fracture",
+   "#anatomy",
+   "#xray",
+   "#premed"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/clavicle-fracture-broken-collarbone/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK507892/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK563139/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK541020/",
+   "https://www.orthoinfo.org/en/diseases--conditions/pelvic-fractures/",
+   "https://www.orthoinfo.org/en/diseases--conditions/femur-shaft-fractures-broken-thighbone/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK556057/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who's broken the most bones 🦴",
+  "music": "ambient-2"
+ }
+]
