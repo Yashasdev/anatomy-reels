@@ -1,0 +1,893 @@
+[
+ {
+  "id": "fmt-types-17",
+  "scene": "parts",
+  "for": "Anyone who plays a sport or has felt their knee pop: most people know someone with a bad knee. They send it to the teammate who just tweaked theirs, and the chart is their own knee history.",
+  "experiment": {
+   "variable": "A: title framing",
+   "compare_with": [
+    "fmt-types-02 (5 knee injuries athletes get: a flop, 1.5-5K views, 11-17% watched)",
+    "fmt-types-10 (Every way you can hurt your ankle: 84K, 29%)"
+   ],
+   "hypothesis": "Same topic and mostly the same shots as the flopped knee video; only the framing, the first frame and the title change. If the ankle winner's 'Every way you can hurt your X' framing (plus a break in frame 1 and the big title) is what won, watch-through rises from the flop's ~15% toward the ankle's 29%.",
+   "judge": "Instagram, at 1 day and 3 days old: % of the video watched first (the hits reached 29-36%, the flops 11-17%), then views, then shares per person reached."
+  },
+  "hold": true,
+  "title": "Every way you can hurt your knee: the 6 big ones",
+  "question": "6 ways people hurt their knee. Which one have you had?",
+  "hook": "Every way you can hurt your knee. You've probably had one.",
+  "hook_title": "EVERY WAY YOU CAN HURT YOUR KNEE",
+  "intro": "Here are the 6 big ones.",
+  "flash": [
+   "broken",
+   "acl",
+   "dislocation",
+   "meniscus"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "acl",
+    "label": "ACL TEAR",
+    "chart": [
+     "ACL tear",
+     "plant and twist"
+    ],
+    "sound": "pop",
+    "lines": [
+     "ACL [tear](tˈɛɹ). You plant your foot and twist,",
+     "and this ligament inside your knee can [tear](tˈɛɹ).",
+     "Most happen with *nobody* touching you."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r",
+      "Anterior cruciate ligament.r",
+      "Posterior cruciate ligament.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -25
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.35
+      ],
+      [
+       -0.03,
+       0.07,
+       0.53
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.22,
+         6,
+         6,
+         16,
+         0,
+         -0.008,
+         0
+        ],
+        [
+         1.4,
+         6,
+         6,
+         16,
+         0,
+         -0.008,
+         0
+        ],
+        [
+         2.4,
+         3,
+         3,
+         8,
+         0,
+         -0.004,
+         0
+        ]
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "from": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.2,
+         0.9,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.6,
+         0.1,
+         0.0
+        ],
+        "group": 1
+       }
+      },
+      {
+       "part": "Posterior cruciate ligament.r",
+       "from": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.7,
+         0.2,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.4,
+         0.9,
+         0.0
+        ],
+        "group": 1
+       }
+      }
+     ],
+     "tears": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "at": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        -0.6,
+        -0.8
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.003,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "Anterior cruciate ligament.r"
+     ],
+     "hurt": [
+      "Anterior cruciate ligament.r"
+     ],
+     "pin": {
+      "part": "Anterior cruciate ligament.r",
+      "at": [
+       0.5,
+       0.3,
+       0.6
+      ]
+     },
+     "zoom": 0.4,
+     "ghost": [
+      "Femur.r"
+     ]
+    }
+   },
+   {
+    "name": "meniscus",
+    "label": "MENISCUS TEAR",
+    "chart": [
+     "Meniscus tear",
+     "twist under load"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[Meniscus](mənˈɪskəs) [tear](tˈɛɹ). Two rubbery pads cushion your knee,",
+     "and a hard twist with your weight on it can rip one."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      62,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.125,
+       0.0,
+       0.4
+      ],
+      [
+       -0.03,
+       0.07,
+       0.445
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.078,
+         0.035,
+         0.43
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.12,
+         0,
+         0,
+         -10
+        ],
+        [
+         0.5,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Medial meniscus.r",
+       "at": {
+        "xyz": [
+         -0.05,
+         0.05,
+         0.43
+        ]
+       },
+       "normal": [
+        0.3,
+        1,
+        0
+       ],
+       "gap": 0.003,
+       "delay": 0.08
+      }
+     ],
+     "lit": [
+      "Medial meniscus.r"
+     ],
+     "hurt": [
+      "Medial meniscus.r"
+     ],
+     "pin": {
+      "part": "Medial meniscus.r",
+      "at": [
+       1.0,
+       0.5,
+       0.8
+      ]
+     },
+     "zoom": 0.7
+    }
+   },
+   {
+    "name": "mcl",
+    "label": "MCL SPRAIN",
+    "chart": [
+     "MCL sprain",
+     "hit from the outside"
+    ],
+    "sound": "thud",
+    "lines": [
+     "MCL sprain. A hit to the outside of your knee",
+     "pushes it inward and stretches or [tears](tˈɛɹz) the inside ligament."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -40
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.33
+      ],
+      [
+       -0.03,
+       0.07,
+       0.56
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.105,
+         0.03,
+         0.435
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.25,
+         0,
+         12,
+         0
+        ],
+        [
+         1.3,
+         0,
+         12,
+         0
+        ],
+        [
+         2.3,
+         0,
+         5,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "MCL",
+       "from": {
+        "part": "Femur.r",
+        "at": [
+         1.0,
+         0.45,
+         0.065
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         1.0,
+         0.4,
+         0.8
+        ]
+       },
+       "width": 0.016,
+       "thick": 0.0025
+      }
+     ],
+     "lit": [
+      "MCL"
+     ],
+     "hurt": [
+      "MCL"
+     ],
+     "pin": {
+      "part": "MCL",
+      "at": [
+       0.5,
+       0.5,
+       0.55
+      ]
+     },
+     "zoom": 0.55
+    }
+   },
+   {
+    "name": "broken",
+    "label": "BROKEN KNEECAP",
+    "chart": [
+     "Broken kneecap",
+     "a fall onto it"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Broken kneecap. Fall hard onto a bent knee,",
+     "and your kneecap can crack, sometimes into pieces."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      20
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.32
+      ],
+      [
+       -0.03,
+       0.07,
+       0.57
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Patella.r",
+       "at": {
+        "xyz": [
+         -0.0845,
+         -0.0073,
+         0.4443
+        ]
+       },
+       "normal": [
+        0,
+        0.25,
+        1
+       ],
+       "jagged": 0.0024,
+       "seed": 7,
+       "gap": 0.004,
+       "delay": 0.05,
+       "chips": 18
+      }
+     ],
+     "lit": [
+      "Patella.r"
+     ],
+     "hurt": [
+      "Patella.r"
+     ],
+     "pin": {
+      "part": "Patella.r",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "dislocation",
+    "label": "SLIPPED KNEECAP",
+    "chart": [
+     "Slipped kneecap",
+     "out of its groove"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Slipped kneecap. It slides out of its groove,",
+     "almost always to the *outside*."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.32
+      ],
+      [
+       -0.03,
+       0.07,
+       0.57
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.18,
+         0,
+         -8,
+         -30,
+         -0.034,
+         0.012,
+         -0.004
+        ],
+        [
+         1.4,
+         0,
+         -8,
+         -30,
+         -0.034,
+         0.012,
+         -0.004
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.2,
+         0.0
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.42,
+         0.0,
+         0.86
+        ]
+       },
+       "width": 0.02,
+       "thick": 0.0035
+      }
+     ],
+     "lit": [
+      "Patella.r"
+     ],
+     "pin": {
+      "part": "Patella.r",
+      "at": [
+       0.0,
+       0.0,
+       0.5
+      ]
+     },
+     "zoom": 0.6
+    }
+   },
+   {
+    "name": "jumpers",
+    "label": "JUMPER'S KNEE",
+    "chart": [
+     "Jumper's knee",
+     "too much jumping"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Jumper's knee. Lots of jumping overloads the tendon",
+     "just below your kneecap until it hurts."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      55
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         55,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         55,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         55,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         55,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         38,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         38,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         38,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         38,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.2,
+         0.0
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.42,
+         0.0,
+         0.86
+        ]
+       },
+       "width": 0.022,
+       "thick": 0.0045
+      }
+     ],
+     "lit": [
+      "Patellar tendon"
+     ],
+     "hurt": [
+      "Patellar tendon"
+     ],
+     "pin": {
+      "part": "Patellar tendon",
+      "at": [
+       0.5,
+       0.0,
+       0.8
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.2
+    }
+   }
+  ],
+  "outro": [
+   "Swelling, a pop, or a knee that gives way? Get it checked.",
+   "Which one have *you* had?",
+   "Send this to the teammate who just tweaked their knee"
+  ],
+  "grid_title": "WAYS TO HURT YOUR KNEE",
+  "why": "ACL tear: most ACL injuries (about 70%) happen without contact, from cutting, pivoting, sudden stops or bad landings; many people feel or hear a pop (AAOS OrthoInfo; AAFP 2010). Meniscus tear: the two C-shaped cartilage pads between the thigh and shin bones; in athletes usually a twist with the foot planted and the knee bent. MCL sprain: a blow to the outside of the knee stretches or tears the ligament on the inside. Kneecap (patella) fracture: usually a direct fall onto the knee or a blow to it; it can break into two or several pieces. Kneecap dislocation: the patella slips out of its groove on the femur, almost always toward the outside. Jumper's knee (patellar tendinitis): overuse of the tendon just below the kneecap, common in jumping sports. Swelling, a pop, or a knee that gives way: get it checked.",
+  "hashtags": [
+   "#kneeinjury",
+   "#acl",
+   "#sportsinjury",
+   "#athlete",
+   "#anatomy"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/anterior-cruciate-ligament-acl-injuries/",
+   "https://www.orthoinfo.org/en/diseases--conditions/meniscus-tears/",
+   "https://www.orthoinfo.org/en/diseases--conditions/collateral-ligament-injuries/",
+   "https://www.orthoinfo.org/en/diseases--conditions/patellar-kneecap-fractures/",
+   "https://www.orthoinfo.org/en/diseases--conditions/unstable-kneecap/",
+   "https://www.orthoinfo.org/en/diseases--conditions/patellar-tendon-tear/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK532969/",
+   "https://www.aafp.org/pubs/afp/issues/2010/1015/p917.html"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the teammate who just tweaked their knee 🦵",
+  "music": "ambient-4"
+ }
+]

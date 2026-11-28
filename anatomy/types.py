@@ -4,6 +4,7 @@ breakdowns that do well on Instagram. Rendered ahead on a Mac and posted in the 
     python -m anatomy.types release DIR [ids...]   # render each item in banks/types/ into DIR (<id>.mp4 + .json)
     python -m anatomy.types preview ID DIR         # half size, quick: check the timing and labels
     python -m anatomy.types say ID                 # voice the script and print what whisper hears, line by line
+    python -m anatomy.types stills ID DIR          # a few frames per type at half size, in minutes: check the framing
 
 The shot list, second by second (all timings come from the narration):
   0-3 s   the hook: the whole femur breaks a different way every half second, chips flying, tiny labels
@@ -887,7 +888,8 @@ def info(q: dict, seconds: float) -> dict:
     return {"id": q["id"], "format": "types", "title": q["title"], "hook": shown(q["hook"]), "question": q["question"],
             "choices": [], "answer": "", "why": q["why"], "seconds": round(seconds, 2), "music": q["music"],
             "hashtags": q["hashtags"][:5], "sources": q["sources"], "credit": q["credit"], "send": q["send"],
-            **{k: q[k] for k in ("caption_first", "caption_second", "caption_extra", "youtube_title", "first_comment") if q.get(k)}}
+            **{k: q[k] for k in ("caption_first", "caption_second", "caption_extra", "youtube_title", "first_comment", "hold",
+                                 "experiment") if q.get(k)}}  # "hold": waits for Yashas's OK (series.next_video)
 
 
 def release(folder: Path, ids: list[str], scale: float = 1.0) -> None:
@@ -900,6 +902,57 @@ def release(folder: Path, ids: list[str], scale: float = 1.0) -> None:
         seconds = build(q, folder / f"{q['id']}.mp4", scale=scale, samples=32 if scale == 1.0 else 12)
         (folder / f"{q['id']}.json").write_text(json.dumps(info(q, seconds), indent=1, ensure_ascii=False) + "\n")
         print(f"{q['id']}: {seconds:.1f} s video, {q['music']}, rendered in {time.time() - t:.0f} s", flush=True)
+
+
+def stills(q: dict, folder: Path, scale: float = 0.5) -> Path:
+    """A quick look before a full render (minutes, not an hour): every line counted as 2.2 s, Blender renders only a
+    few frames (the hook, and each type just after its event, mid-shot and before its whip out) at half size, drawn
+    over the studio with the hook title and a dot at the label's pin, in one contact sheet <id>-stills.jpg."""
+    lines = [(Path("x"), 2.2)] * len(q["script"])
+    segs, _, length = plan(q, lines)
+    W, H = int(1080 * scale), int(1920 * scale)
+    picks = {0: "hook 0.0 s", 10: "hook 0.3 s", 30: "hook 1.0 s"}
+    for sg in segs:
+        if sg["kind"] == "type":
+            for dt in (0.6, 1.6, sg["end"] - sg["start"] - 0.4):
+                picks[int((sg["start"] + dt) * FPS)] = f"{sg['name']} +{dt:.1f} s"
+    work = Path(tempfile.mkdtemp(prefix="stills-"))
+    script, spec = scene_for(q, segs, int(round(length * FPS)), work / "frames", W, H, 8)
+    spec["only"] = sorted(picks)
+    r = subprocess.run([blender(), "-b", "--factory-startup", "-t", os.environ.get("BLENDER_THREADS", "4"),
+                        "--python", str(script), "--", json.dumps(spec)], capture_output=True, text=True)
+    if r.returncode or not (work / "frames" / "anchors.json").exists():
+        print(r.stdout[-3000:], r.stderr[-3000:])
+        raise SystemExit("Blender failed")
+    anchors = {int(k): v for k, v in json.loads((work / "frames" / "anchors.json").read_text()).items()}
+    tiles = []
+    for k, what in sorted(picks.items()):
+        img = studio(W, H, True)
+        layer = Image.open(work / "frames" / f"{k:05d}.png").convert("RGBA")
+        img.paste(layer, mask=layer)
+        if k < 60 and q.get("hook_title"):
+            banner(img, q["hook_title"], 1.0, scale)
+        d = ImageDraw.Draw(img)
+        if anchors.get(k, {}).get("xy"):
+            x, y = anchors[k]["xy"]
+            d.ellipse([x - 8, y - 8, x + 8, y + 8], outline=YELLOW, width=3)
+        d.text((10, H - 40), what, font=BOLD(26), fill=(255, 255, 0))
+        tiles.append(img.resize((W // 2, H // 2)))
+    thumbs = sorted((work / "frames").glob("thumb_*.png"))
+    cols = 6
+    rows = -(-len(tiles) // cols)
+    sheet = Image.new("RGB", (cols * W // 2, rows * H // 2 + (H // 3 if thumbs else 0)), (20, 20, 20))
+    for i, t in enumerate(tiles):
+        sheet.paste(t, ((i % cols) * W // 2, (i // cols) * H // 2))
+    for i, p in enumerate(thumbs):  # the closing chart's pictures, along the bottom
+        th = crop(Image.open(p).convert("RGBA"))
+        th.thumbnail((W // 2, H // 3))
+        sheet.paste(th, (i * W // 2, rows * H // 2), th)
+    folder.mkdir(parents=True, exist_ok=True)
+    out = folder / f"{q['id']}-stills.jpg"
+    sheet.save(out, quality=85)
+    shutil.rmtree(work, ignore_errors=True)
+    return out
 
 
 WHISPER = Path.home() / "ysq" / "models" / "ggml-small.bin"
@@ -936,6 +989,8 @@ if __name__ == "__main__":
         word_check(next(q for q in items() if q["id"] == sys.argv[2]))
     elif sys.argv[1:2] == ["release"] and len(sys.argv) >= 3:
         release(Path(sys.argv[2]).expanduser(), sys.argv[3:])
+    elif sys.argv[1:2] == ["stills"] and len(sys.argv) == 4:
+        print(stills(next(q for q in items() if q["id"] == sys.argv[2]), Path(sys.argv[3]).expanduser()))
     elif sys.argv[1:2] == ["preview"] and len(sys.argv) == 4:
         release(Path(sys.argv[3]).expanduser(), [sys.argv[2]], scale=0.5)
     else:

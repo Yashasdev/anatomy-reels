@@ -1,0 +1,938 @@
+[
+ {
+  "id": "fmt-types-19",
+  "scene": "parts",
+  "for": "Skaters, snowboarders, goalies and anyone who has fallen on an outstretched hand. They send it to the friend who always catches themselves with their hands, and comment which one they've had.",
+  "experiment": {
+   "variable": "A: title framing",
+   "compare_with": [
+    "fmt-types-01 (11 types of fracture: 1.1M, 34% watched)",
+    "fmt-types-10 (Every way you can hurt your ankle: 84K, 29%)",
+    "fmt-types-06 (7 bones people break all the time: a flop)"
+   ],
+   "hypothesis": "A new topic in the winners' mold: bones breaking on screen like the fracture hit, under the ankle's framing ('break' for 'hurt'). If both carry over, it lands near the winners' 29-34% watched, not the 'bones people break' flop.",
+   "judge": "Instagram, at 1 day and 3 days old: % of the video watched first (the hits reached 29-36%, the flops 11-17%), then views, then shares per person reached."
+  },
+  "hold": true,
+  "title": "Every way you can break your wrist: the 6 big ones",
+  "question": "6 ways people break their wrist. Which one have you had?",
+  "hook": "Every way you can break your wrist. Some can hide on an X-ray.",
+  "hook_title": "EVERY WAY YOU CAN BREAK YOUR WRIST",
+  "intro": "Here are the 6 big ones.",
+  "flash": [
+   "colles",
+   "scaphoid",
+   "hamate",
+   "smith"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "colles",
+    "label": "COLLES'",
+    "chart": [
+     "Colles'",
+     "tilts back"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[Colles'](kˈɑlɪs) fracture. Fall onto an outstretched hand,",
+     "and the end of your forearm bone breaks",
+     "and tilts toward the back of your hand."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.335,
+       -0.1,
+       0.7
+      ],
+      [
+       -0.2,
+       0.065,
+       1.0
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.2707,
+         -0.0119,
+         0.8786
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.16,
+         20,
+         0,
+         0,
+         0,
+         0.004,
+         0
+        ],
+        [
+         1.6,
+         20,
+         0,
+         0,
+         0,
+         0.004,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "xyz": [
+         -0.2707,
+         -0.0119,
+         0.8786
+        ]
+       },
+       "normal": [
+        -0.155,
+        -0.192,
+        -0.969
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.0015,
+       "chips": 24
+      }
+     ],
+     "lit": [
+      "Radius.r"
+     ],
+     "hurt": [
+      "Radius.r"
+     ],
+     "pin": {
+      "part": "Radius.r",
+      "at": [
+       0.4,
+       0.5,
+       0.1
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "smith",
+    "label": "SMITH'S",
+    "chart": [
+     "Smith's",
+     "tilts to the palm"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Smith's fracture. The reverse. Land on the back of your hand,",
+     "and the broken end tilts toward your palm instead."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.335,
+       -0.1,
+       0.7
+      ],
+      [
+       -0.2,
+       0.065,
+       1.0
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.2707,
+         -0.0119,
+         0.8786
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.16,
+         -20,
+         0,
+         0,
+         0,
+         -0.004,
+         0
+        ],
+        [
+         1.6,
+         -20,
+         0,
+         0,
+         0,
+         -0.004,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "xyz": [
+         -0.2707,
+         -0.0119,
+         0.8786
+        ]
+       },
+       "normal": [
+        -0.155,
+        -0.192,
+        -0.969
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.0015,
+       "chips": 24
+      }
+     ],
+     "lit": [
+      "Radius.r"
+     ],
+     "hurt": [
+      "Radius.r"
+     ],
+     "pin": {
+      "part": "Radius.r",
+      "at": [
+       0.4,
+       0.5,
+       0.1
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "scaphoid",
+    "label": "SCAPHOID",
+    "chart": [
+     "Scaphoid",
+     "can hide on X-ray"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[Scaphoid](skˈæfɔɪd) fracture. Same fall, but a small wrist bone breaks.",
+     "It can hide on the first X-ray.",
+     "Pain at the base of your thumb after a fall? Get a second look."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r"
+     ],
+     "orient": [
+      15,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.05,
+       0.8
+      ],
+      [
+       -0.225,
+       0.03,
+       0.9
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Scaphoid bone.r",
+       "at": {
+        "xyz": [
+         -0.2703,
+         -0.0175,
+         0.8555
+        ]
+       },
+       "normal": [
+        0.904,
+        0.427,
+        0.057
+       ],
+       "gap": 0.0012,
+       "chips": 24
+      }
+     ],
+     "lit": [
+      "Scaphoid bone.r"
+     ],
+     "hurt": [
+      "Scaphoid bone.r"
+     ],
+     "pin": {
+      "part": "Scaphoid bone.r",
+      "at": [
+       0.3,
+       0.2,
+       0.5
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "chauffeur",
+    "label": "CHAUFFEUR'S",
+    "chart": [
+     "Chauffeur's",
+     "the thumb-side tip"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Chauffeur's fracture. On the thumb side,",
+     "the tip of your forearm bone snaps off.",
+     "It's named for drivers hurt by old hand-cranked car engines."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      0,
+      0,
+      60
+     ],
+     "frame": [
+      [
+       -0.335,
+       -0.1,
+       0.7
+      ],
+      [
+       -0.2,
+       0.065,
+       1.0
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "xyz": [
+         -0.276,
+         0.0,
+         0.868
+        ]
+       },
+       "normal": [
+        -0.7,
+        0,
+        -0.7
+       ],
+       "jagged": 0.0018,
+       "seed": 9,
+       "gap": 0.0035,
+       "delay": 0.05,
+       "chips": 16
+      }
+     ],
+     "lit": [
+      "Radius.r"
+     ],
+     "hurt": [
+      "Radius.r"
+     ],
+     "pin": {
+      "part": "Radius.r",
+      "at": [
+       0.0,
+       0.5,
+       0.0
+      ]
+     },
+     "zoom": 0.4,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "buckle",
+    "label": "BUCKLE (KIDS)",
+    "chart": [
+     "Buckle",
+     "kids' soft bones"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Buckle fracture. Kids' bones are softer,",
+     "so one side can squash and bulge instead of snapping."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      0,
+      0,
+      60
+     ],
+     "frame": [
+      [
+       -0.335,
+       -0.1,
+       0.7
+      ],
+      [
+       -0.2,
+       0.065,
+       1.0
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Radius.r",
+        "Ulna.r",
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "part": "Radius.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.05,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.0035
+        ],
+        [
+         0.24000000000000002,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.0035
+        ],
+        [
+         0.64,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.85,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.0035
+        ],
+        [
+         1.04,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "cracks": [
+      {
+       "part": "Radius.r",
+       "from": {
+        "part": "Radius.r",
+        "at": [
+         0.0,
+         0.7,
+         0.24
+        ]
+       },
+       "to": {
+        "part": "Radius.r",
+        "at": [
+         0.6,
+         0.0,
+         0.2
+        ]
+       },
+       "steps": [
+        0.1,
+        0.5,
+        0.9
+       ],
+       "width": 0.0024,
+       "jag": 0.0006,
+       "seed": 5
+      }
+     ],
+     "impacts": [
+      0.1,
+      0.5,
+      0.9
+     ],
+     "lit": [
+      "Radius.r"
+     ],
+     "pin": {
+      "part": "Radius.r",
+      "at": [
+       0.1,
+       0.2,
+       0.2
+      ]
+     },
+     "zoom": 0.4,
+     "chart_t": 1.5
+    }
+   },
+   {
+    "name": "hamate",
+    "label": "HAMATE HOOK",
+    "chart": [
+     "Hamate hook",
+     "bat, club, racket"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Hamate hook. Golfers, batters and tennis players break this one:",
+     "the handle presses on a tiny hook of bone in your palm."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -55
+     ],
+     "frame": [
+      [
+       -0.31,
+       -0.1,
+       0.72
+      ],
+      [
+       -0.2,
+       0.03,
+       0.92
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Hamate bone.r",
+       "at": {
+        "xyz": [
+         -0.252,
+         -0.025,
+         0.841
+        ]
+       },
+       "normal": [
+        0,
+        -1,
+        0
+       ],
+       "jagged": 0.0012,
+       "seed": 3,
+       "gap": 0.003,
+       "delay": 0.05,
+       "chips": 14
+      }
+     ],
+     "lit": [
+      "Hamate bone.r"
+     ],
+     "hurt": [
+      "Hamate bone.r"
+     ],
+     "pin": {
+      "part": "Hamate bone.r",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "zoom": 0.35,
+     "chart_t": 1.0
+    }
+   }
+  ],
+  "outro": [
+   "Wrist swollen or bent after a fall? Get an X-ray.",
+   "Which one have *you* had?",
+   "Send this to the friend who always breaks their fall with their hands"
+  ],
+  "grid_title": "WAYS TO BREAK YOUR WRIST",
+  "why": "Colles fracture: a break of the end of the radius (the forearm bone on the thumb side) with the broken end tilted toward the back of the hand, usually from a fall onto an outstretched hand; distal radius fractures are among the most common fractures (AAOS OrthoInfo). Smith fracture: the reverse, the fragment tilted toward the palm, often from a fall onto a flexed wrist. Scaphoid fracture: the most commonly broken wrist (carpal) bone, from the same kind of fall; pain in the hollow at the base of the thumb; it may not show on the first X-ray, so a repeat X-ray or MRI is used when it's suspected. Chauffeur's fracture: a break of the radial styloid, the tip of the radius on the thumb side; named for early chauffeurs whose wrists were hurt when a car's hand crank kicked back (Radiopaedia). Buckle (torus) fracture: in children, whose bones are softer, one side of the bone compresses and bulges without breaking all the way through. Hook of hamate fracture: a hook-shaped part of a wrist bone on the little-finger side of the palm, broken when a golf club, bat or racket handle presses into it.",
+  "hashtags": [
+   "#brokenwrist",
+   "#fracture",
+   "#anatomy",
+   "#sportsinjury",
+   "#xray"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/distal-radius-fractures-broken-wrist/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK553071/",
+   "https://www.orthoinfo.org/en/diseases--conditions/scaphoid-fracture-of-the-wrist/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK536989/",
+   "https://radiopaedia.org/articles/chauffeur-fracture",
+   "https://www.orthoinfo.org/en/diseases--conditions/hook-of-the-hamate-fracture-of-the-wrist/",
+   "https://www.orthoinfo.org/en/diseases--conditions/distal-forearm-fractures-in-children/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK558950/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who always breaks their fall with their hands ✋",
+  "music": "ambient-3"
+ }
+]
