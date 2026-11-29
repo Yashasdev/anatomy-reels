@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T21:17:03+00:00",
+ "generated_at": "2026-11-29T21:59:21+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46311239343",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -9,9 +9,9 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 27,
+ "unused": 21,
  "total": 177,
- "posted": 150,
+ "posted": 156,
  "ramp": [
   [
    0,
@@ -55,27 +55,27 @@
   },
   "pelvis": {
    "total": 12,
-   "unused": 4
+   "unused": 3
   },
   "chest": {
    "total": 12,
-   "unused": 4
+   "unused": 3
   },
   "thigh": {
    "total": 12,
-   "unused": 4
+   "unused": 3
   },
   "arm": {
    "total": 14,
-   "unused": 4
+   "unused": 3
   },
   "spine": {
    "total": 13,
-   "unused": 4
+   "unused": 3
   },
   "hand": {
    "total": 10,
-   "unused": 2
+   "unused": 1
   }
  },
  "hot": [
@@ -109,108 +109,6 @@
   }
  ],
  "posts": [
-  {
-   "slot": "2026-11-24T12:30:00-05:00",
-   "day": 121,
-   "id": "fmt-types-16",
-   "organ": null,
-   "title": "5 things to know: ibuprofen vs acetaminophen",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-24-1230-fmt-types-16.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-11-24T16:00:00-05:00",
-   "day": 122,
-   "id": "fmt-diagnose-09",
-   "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-24-1600-fmt-diagnose-09.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-24T18:00:00-05:00",
-   "day": 123,
-   "id": "dd-skin-layers",
-   "organ": null,
-   "title": "Why you get wrinkles",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-24-1800-dd-skin-layers.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-24T20:00:00-05:00",
-   "day": 124,
-   "id": "hand-06",
-   "organ": "hand",
-   "title": "The Hand",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-24-2000-hand-06.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-25T09:30:00-05:00",
-   "day": 125,
-   "id": "skull-09",
-   "organ": "skull",
-   "title": "The Skull",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-25-0930-skull-09.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-11-25T12:30:00-05:00",
-   "day": 126,
-   "id": "fmt-diagnose-11",
-   "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-25-1230-fmt-diagnose-11.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
   {
    "slot": "2026-11-25T16:00:00-05:00",
    "day": 127,
@@ -590,6 +488,86 @@
    "organ": "leg",
    "title": "The Leg",
    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-30-0930-leg-08.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-11-30T12:30:00-05:00",
+   "day": 151,
+   "id": "pelvis-09",
+   "organ": "pelvis",
+   "title": "The Pelvis",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-30-1230-pelvis-09.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-11-30T16:00:00-05:00",
+   "day": 152,
+   "id": "chest-09",
+   "organ": "chest",
+   "title": "The Rib Cage",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-30-1600-chest-09.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-11-30T18:00:00-05:00",
+   "day": 153,
+   "id": "thigh-09",
+   "organ": "thigh",
+   "title": "Leg Muscles",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-30-1800-thigh-09.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-11-30T20:00:00-05:00",
+   "day": 154,
+   "id": "arm-11",
+   "organ": "arm",
+   "title": "The Arm",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-30-2000-arm-11.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-01T09:30:00-05:00",
+   "day": 155,
+   "id": "spine-10",
+   "organ": "spine",
+   "title": "The Spine",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-0930-spine-10.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-01T12:30:00-05:00",
+   "day": 156,
+   "id": "hand-09",
+   "organ": "hand",
+   "title": "The Hand",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1230-hand-09.mp4",
    "platforms": [
     "instagram",
     "tiktok"
