@@ -6,6 +6,8 @@ cases 09 and 10). Edit this file and rerun it rather than the JSON.
 
     python scripts/writer_bank.py
 
+fmt-types-33 (Every way you can break your leg) follows fmt-types-19 (break your wrist) in the same mold.
+
 Every item copies what the winners do: something breaking in the first frame (a snap with chips), the big title from
 frame 0, a change every 2-3 s, a send line naming a person. Published without hold once the queue's checks pass.
 """
@@ -53,17 +55,17 @@ def ty(name, label, chart, sound, lines, show):
     return {"name": name, "label": label, "chart": chart, "sound": sound, "lines": lines, "show": show}
 
 
-def every(id_, file, part, hook2, types, flash, outro, send, why, sources, tags, music, who):
-    title = f"Every way you can hurt your {part}"
+def every(id_, file, part, hook2, types, flash, outro, send, why, sources, tags, music, who, verb="hurt"):
+    title = f"Every way you can {verb} your {part}"
     return file, {
         "id": id_, "scene": "parts", "for": who,
         "title": f"{title}: the {len(types)} big ones",
-        "question": f"{len(types)} ways people hurt their {part}. Which one have you had?",
+        "question": f"{len(types)} ways people {verb} their {part}. Which one have you had?",
         "hook": f"{title}. {hook2}", "hook_title": title.upper(),
         "intro": f"Here are the {len(types)} big ones.",
         "flash": flash, "flash_seconds": 2.0, "flash_close": True, "flash_hit": "snap",
         "types": types, "outro": outro + [send.rsplit(" ", 1)[0] + "."],
-        "grid_title": f"WAYS TO HURT YOUR {part.upper()}",
+        "grid_title": f"WAYS TO {verb.upper()} YOUR {part.upper()}",
         "why": why, "hashtags": tags, "sources": sources, "credit": CREDIT, "send": send, "music": music}
 
 
@@ -133,6 +135,21 @@ PULLED = {"model": "forearm", "orient": [0, 0, 70], "frame": ARM_FRAME,
           "focus": pt("Radius.r", [0.5, 0.5, 0.95]), "zoom": 0.42, "chart_t": 1.0}
 
 UCL = old("top_season", "ucl")
+
+# --- the leg (model "thigh" for the femur and hip, "knee" for the kneecap, "leg" for the shin and ankle) -----------
+FEMUR = old("top_painful", "femur")  # #1 of the painful-bones ranking (fmt-types-20)
+HIP = old("common", "hip")  # fmt-types-06
+KNEECAP = old("hurt_knee", "broken")  # fmt-types-17
+ANKLE = old("ankle", "broken")  # fmt-types-10
+STRESS = old("follower", "tibia")  # fmt-types-15: cracks build up, then it gives
+SHIN = old("follower", "tibia")["parts"]  # the tibia, fibula and talus
+TIBIA = {"model": "leg", "parts": SHIN, "orient": [0, 0, 30],
+         "moves": [{"parts": SHIN, "pivot": pt("Tibia.r", [0.5, 0.5, 0.5], snap=False), "keys": jolts([0.1], 0.004)}],
+         "tears": [{"part": "Tibia.r", **jagged(pt("Tibia.r", [0.5, 0.5, 0.45]), [0.2, 0.3, 1], 0.005, 24, 0.0024, 9)},
+                   {"part": "Fibula.r", **jagged(pt("Fibula.r", [0.5, 0.5, 0.4]), [-0.2, 0.2, 1], 0.003, 12, 0.0016, 10,
+                                                 0.2)}],
+         "impacts": [0.1], "lit": ["Tibia.r", "Fibula.r"], "hurt": ["Tibia.r", "Fibula.r"],
+         "pin": pt("Tibia.r", [0.5, 0.0, 0.45]), "zoom": 0.45, "chart_t": 1.0}
 
 ITEMS = [
     every("fmt-types-31", "hurt_foot", "foot", "One of them happens in the dark.", [
@@ -240,6 +257,52 @@ ITEMS = [
         "Lifters, climbers, pitchers, desk workers and parents of toddlers: everyone has hit their funny bone. Parents "
         "send it to the partner or grandparent who swings the toddler by the arms (protect), and everyone else to the "
         "friend with 'tennis elbow' who has never held a racket."),
+    every("fmt-types-33", "break_leg", "leg", "One of them needs no fall at all.", [
+        ty("femur", "BROKEN FEMUR", ["Femur", "a huge force"], "snap",
+           ["Broken thigh bone. Your femur is the strongest bone in your body.",
+            "Snapping it usually takes a huge force, like a car crash."], FEMUR),
+        ty("hip", "BROKEN HIP", ["Hip", "a fall, older adults"], "snap",
+           ["Broken hip. It's really the top of your thigh bone.",
+            "In older adults, a simple fall from standing can do it."], HIP),
+        ty("kneecap", "BROKEN KNEECAP", ["Kneecap", "a fall onto it"], "snap",
+           ["Broken kneecap. Fall hard onto a bent knee,", "and your kneecap can crack, sometimes into pieces."],
+           KNEECAP),
+        ty("tibia", "BROKEN SHIN", ["Shin bone", "a crash or a tackle"], "snap",
+           ["Broken shin bone. A car crash, a ski fall or a hard tackle can snap your tibia,",
+            "and the thin bone beside it often breaks too."], TIBIA),
+        ty("ankle", "BROKEN ANKLE", ["Ankle", "end of the fibula"], "snap",
+           ["Broken ankle. Most breaks are the end of your fibula,",
+            "the bump on the outside: the lateral malleolus."], ANKLE),
+        ty("stress", "STRESS FRACTURE", ["Stress fracture", "too much, too fast"], "thud",
+           ["Stress fracture. No fall at all.", "Run too much, too fast, and tiny cracks build up in your shin bone",
+            "until it hurts more and more, even when you walk."], STRESS),
+    ], ["femur", "tibia", "kneecap", "ankle"],
+        ["Can't stand on it, or your leg looks bent wrong? Get it checked right away.", "Which one have *you* had?"],
+        "Send this to the friend who jumps off everything 🦵",
+        "Femur: the thigh bone, the longest and strongest bone in the body; a break of its shaft usually takes a "
+        "high-energy force such as a car or motorcycle crash (AAOS OrthoInfo). Hip fracture: a break of the upper "
+        "part of the femur, just below the hip joint; in older adults most come from a fall, often from standing "
+        "height (OrthoInfo; StatPearls). Kneecap (patella) fracture: usually from a fall directly onto the knee or a "
+        "blow to it; it can break into two or more pieces (OrthoInfo). Tibia (shinbone) shaft fracture: causes "
+        "include car and motorcycle crashes, falls and sports such "
+        "as skiing and football, and the fibula, the thinner bone beside it, is often broken too (OrthoInfo). Ankle "
+        "fracture: the most common is a break of the lateral malleolus, the lower end of the fibula, the bump on "
+        "the outside of the ankle (OrthoInfo; StatPearls). Stress fracture: small cracks from repeated force rather "
+        "than a single injury, often from increasing running or training too fast; the tibia is one of the most "
+        "common sites, and the pain builds with activity (OrthoInfo; StatPearls). A leg that looks deformed, or one "
+        "you can't stand on: get it checked right away.",
+        ["https://www.orthoinfo.org/en/diseases--conditions/femur-shaft-fractures-broken-thighbone/",
+         "https://www.orthoinfo.org/en/diseases--conditions/hip-fractures/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK557514/",
+         "https://www.orthoinfo.org/en/diseases--conditions/patellar-kneecap-fractures/",
+         "https://www.orthoinfo.org/en/diseases--conditions/tibial-shaft-fractures/",
+         "https://www.orthoinfo.org/en/diseases--conditions/ankle-fractures-broken-ankle/",
+         "https://www.orthoinfo.org/en/diseases--conditions/stress-fractures/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK554538/"],
+        ["#brokenleg", "#fracture", "#anatomy", "#sportsinjury", "#xray"], "ambient-2",
+        "Skiers, snowboarders, football and soccer players, runners, and anyone with an older parent: everyone knows "
+        "someone who has broken a leg. They send it to the friend who jumps off everything (a tease, and a warning), "
+        "and comment which one they've had.", verb="break"),
 ]
 
 if __name__ == "__main__":

@@ -296,7 +296,67 @@ wrist = {
     "send": "Send this to the new parent who's lifting the baby all day 👶",
 }
 
-items = [tennis, heel, hamstring, phone, wrist]
+# --- 14: numb fingers at night (carpal tunnel: the median nerve), the ulnar nerve the trap; a sequel to 13 --------
+ULNAR = "Ulnar nerve"
+ULNAR_BAND = [{"name": ULNAR, "from": pt("Ulna.r", [0.5, 0.0, 0.08]), "to": pt("Hamate bone.r", [0.5, 0.0, 0.2]),
+               "width": 0.005, "thick": 0.004}]
+FINGERS = ["Distal phalanx of first finger of hand.r", "Middle phalanx of second finger of hand.r",
+           "Middle phalanx of third finger of hand.r"]
+NUMB = {"blobs": [{"name": f"numb{i}", "at": pt(f, [0.5, 0.0, 0.5]), "size": [0.006] * 3, "kind": "disc",
+                   "grow": [0.0, 0.25]} for i, f in enumerate(FINGERS)],
+        "hurt": [f"numb{i}" for i in range(3)], "pulse": 1.4}
+NERVE_PIN = pt(MEDIAN, [0.5, 0.5, 0.5])
+night = {
+    "id": "fmt-diagnose-14",
+    "subtitle": "Numb hands at night",
+    "for": "People who type, text, game, work with their hands, or are pregnant, and wake up with numb, tingling "
+           "fingers; they send it to the partner or friend who wakes up shaking their hand out (help: it puts a name "
+           "to it, and it can be treated).",
+    "hook_title": "NUMB FINGERS THAT WAKE YOU UP AT NIGHT",
+    "lines": {
+        "case": ["You wake up at night with your thumb and first two fingers numb and tingling.",
+                 "Shaking out your hand makes it better."],
+        "ask": ["Which structure is being squeezed?", "Comment your answer."],
+        "reveal": ["It's C, the median nerve.",
+                   "This nerve runs through a narrow tunnel in your wrist: the carpal tunnel.",
+                   "Squeeze the nerve there, and your thumb and first two fingers go numb."],
+        "trap": ["The ulnar nerve is the trap.", "Squeeze the ulnar nerve, and your ring and little fingers tingle instead."],
+        "send": ["Send this to the friend who wakes up with numb hands."],
+    },
+    "question": "Which structure is being squeezed?",
+    "choices": ["Ulnar nerve", "Thumb tendons", "Median nerve", "Scaphoid"],
+    "answer": "C", "trap": "A",
+    "symptom_label": "NUMB, TINGLING FINGERS",
+    "answer_label": "MEDIAN NERVE",
+    "trap_label": "TRAP: ULNAR NERVE",
+    "shows": {
+        "case": show("forearm", orient=[0, 0, 10], frame=WRIST_FRAME, bands=NERVE,
+                     pin={"part": "numb1", "at": [0.5, 0.5, 0.5]}, focus=pt(FINGERS[1], [0.5, 0.5, 0.5]), zoom=0.8,
+                     **NUMB),
+        "question": show("forearm", orient=[0, 0, 20], frame=WRIST_FRAME, bands=NERVE, pin=NERVE_PIN, zoom=0.9),
+        "answer": show("forearm", orient=[0, 0, 10], frame=WRIST_FRAME, bands=NERVE, lit=[MEDIAN], pin=NERVE_PIN,
+                       focus=NERVE_PIN, zoom=0.6),
+        "trap": show("forearm", orient=[0, 0, -15], frame=WRIST_FRAME, bands=ULNAR_BAND + NERVE, hurt=[ULNAR],
+                     ghost=[MEDIAN], pin=pt(ULNAR, [0.5, 0.5, 0.5]), focus=pt(ULNAR, [0.5, 0.5, 0.5]), zoom=0.6),
+        "send": show("forearm", orient=[0, 0, 15], frame=WRIST_FRAME, bands=NERVE, lit=[MEDIAN], pin=NERVE_PIN,
+                     zoom=0.95),
+    },
+    "why": "Numbness and tingling in the thumb, index and middle fingers (and half of the ring finger) that wake you "
+           "at night, eased by shaking the hand out, is the classic picture of carpal tunnel syndrome: the median "
+           "nerve is squeezed where it passes through the carpal tunnel, a narrow passage on the palm side of the "
+           "wrist formed by the wrist bones and a ligament across them. Symptoms are often worst at night, and many "
+           "people shake their hands to relieve them. The ulnar nerve (A) is the trap: when it's compressed (at the "
+           "elbow, or at the wrist in Guyon's canal), the numbness and tingling are in the ring and little fingers.",
+    "hashtags": ["#carpaltunnel", "#numbhands", "#anatomy", "#physicaltherapy", "#nursingstudent"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/carpal-tunnel-syndrome/",
+                "https://www.nhs.uk/conditions/carpal-tunnel-syndrome/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK448179/",
+                "https://www.orthoinfo.org/en/diseases--conditions/ulnar-nerve-entrapment-at-the-elbow-cubital-tunnel-syndrome/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK541103/"],
+    "send": "Send this to the friend who wakes up with numb hands 🖐️",
+}
+
+items = [tennis, heel, hamstring, phone, wrist, night]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)
