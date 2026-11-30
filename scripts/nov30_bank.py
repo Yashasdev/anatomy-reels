@@ -283,7 +283,7 @@ SPINE = item(
         ["Rounded upper back, called postural [kyphosis](kaɪfˈoʊsɪs).", "Slouching makes the upper back curve forward.",
          "This kind usually straightens out when you stand up tall."], KYPHOSIS),
      ty("lordosis", "SWAYBACK", ["Swayback", "hyperlordosis"], "thud",
-        ["Swayback, or [hyperlordosis](hˌaɪpɚlɔːɹdˈoʊsɪs). The lower back curves in too far,",
+        ["Swayback, or [hyperlordosis](hˌaɪpɚlɔːɹdˈoʊsɪs).", "The lower back curves in too far,",
          "and the belly and backside push out."], LORDOSIS),
      ty("flat", "FLAT BACK", ["Flat back", "curve lost"], "thud",
         ["Flat back. The lower back loses its normal inward curve,", "so it looks straight and the hips tuck under."], FLAT),
@@ -575,7 +575,7 @@ MUSCLES = item(
         [f"Rotator cuff {TEAR}. A tendon of the four muscles that steady the shoulder {TEARS},",
          "from a fall or years of overhead work."], CUFF)],
     ["achilles", "hamstring", "calf", "cuff"],
-    ["Heard a pop, or can't put weight on it? Get it checked.", "Which one have *you* had?"],
+    ["Felt a pop, or can't put weight on it?", "Get it looked at by a doctor.", "Which one have *you* had?"],
     "Send this to the friend who skips the warm-up 💪", "MUSCLES AND TENDONS YOU CAN TEAR",
     "Hamstring strain: a tear in the muscles at the back of the thigh, usually while sprinting; one of the most common "
     "sports injuries (AAOS OrthoInfo). Calf tear (tennis leg): a tear of the medial head of the gastrocnemius, the "
@@ -658,7 +658,7 @@ GROWTH_ITEM = item(
     "It's the growth plate, where bones grow. It breaks 5 ways.",
     "5 types of growth plate fracture. Did you know about this weak spot?",
     [ty("type1", "TYPE 1", ["Type 1", "slipped"], "snap",
-        ["Type 1. The break runs straight along the growth plate,", "and the end of the bone slips off."], SH1),
+        ["Type 1.", "The break runs straight along the growth plate,", "and the end of the bone slips off."], SH1),
      ty("type2", "TYPE 2", ["Type 2", "above"], "snap",
         ["Type 2. Along the plate, then up through the shaft.", "It's the most common."], SH2),
      ty("type3", "TYPE 3", ["Type 3", "lower"], "snap",
@@ -668,7 +668,7 @@ GROWTH_ITEM = item(
      ty("type5", "TYPE 5", ["Type 5", "rammed"], "thud",
         ["Type 5. The growth plate gets crushed.", "It's rare, but it can stop the bone from growing."], SH5)],
     ["type1", "type2", "type3", "type4"],
-    ["Medical students remember them as [SALTR](sˈɔːltɚ):", "slipped, above, lower, through, rammed.",
+    ["Medical students remember them as SALTR:", "slipped, above, lower, through, rammed.",
      "Kid hurt near a joint, and it swells or won't stop hurting?", "See a doctor soon."],
     "Send this to the parent of a kid who plays sports 🧒", "GROWTH PLATE FRACTURES",
     "Growth plates (physes) are layers of cartilage near the ends of children's long bones where the bone grows; they "
@@ -715,7 +715,7 @@ HIP = {"model": "hamstring", "parts": ["Hip bone.r", "Femur.r"], "orient": [0, 0
 
 DISLOCATE = item(
     "fmt-types-30", "dislocations", "Every joint you can dislocate: the 6 big ones",
-    f"Every joint you can {DISLOCATE}. Of the big joints, the shoulder goes most.", "EVERY JOINT YOU CAN DISLOCATE",
+    f"Every [joint](dʒˈɔɪnt) you can {DISLOCATE}. Shoulders go most.", "EVERY JOINT YOU CAN DISLOCATE",
     "Here are the 6 big ones.", "6 joints people dislocate. Which one have you had?",
     [ty("shoulder", "SHOULDER", ["Shoulder", "out the front"], "pop",
         ["Shoulder. The ball usually pops out the front of the socket."], SHOULDER),

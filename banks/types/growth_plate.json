@@ -37,7 +37,8 @@
     ],
     "sound": "snap",
     "lines": [
-     "Type 1. The break runs straight along the growth plate,",
+     "Type 1.",
+     "The break runs straight along the growth plate,",
      "and the end of the bone slips off."
     ],
     "show": {
@@ -1289,7 +1290,7 @@
    }
   ],
   "outro": [
-   "Medical students remember them as [SALTR](sˈɔːltɚ):",
+   "Medical students remember them as SALTR:",
    "slipped, above, lower, through, rammed.",
    "Kid hurt near a joint, and it swells or won't stop hurting?",
    "See a doctor soon.",
