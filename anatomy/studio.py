@@ -1,0 +1,736 @@
+"""The studio render queue on the Mac: studio videos never run out (config.json "studio", docs/STUDIO.md).
+
+launchd runs `python -m anatomy.studio run` every 30 minutes. Each run:
+
+  1. Heartbeat and alerts: texts Yashas (~/ysq/bin/text-me.sh) if the Mac was off or asleep for a day, the disk is
+     low, a render failed twice, a promotion didn't land, or a format has under alert_below_days of stock.
+  2. Vetoes: a sample dragged into "<samples>/Veto" goes back on hold, and if it's already queued in Buffer the next
+     ready studio video takes its slot.
+  3. Renders the next waiting job, one at a time: only on AC power (a render is paused on battery), never alongside
+     another Blender, Remotion or Manim job, Blender on 4 threads, a cool-down after each, and never under 4 GB of
+     free disk. Each job renders from its own temporary checkout of the commit the writer made, so nothing here
+     touches ~/anatomy-reels or another chat's work. Temporary frames are deleted; no 3D cache is kept.
+  4. Checks the video (length, sound, no blank frames, the caption builds, the fact-check and whisper reports passed),
+     publishes it to its release without "hold" (Yashas's Nov 29 rule), copies the sample, and logs it.
+  5. Promotes ready studio videos into the next queued quiz slots (the daily workflow's promote action): never over
+     a studio video, deep dives first into 18:00.
+
+State lives outside the repo, in ~/.anatomy-studio (STUDIO_HOME): queue.json (the jobs), ledger.jsonl (everything
+that happened, one JSON line each; other chats read it before promoting anything themselves), state.json, and
+reserved.json (video ids another chat has claimed: {"fmt-types-23": "who"}; the writer skips them). A job with
+"keep_hold": true is published with "hold" and never promoted (videos Yashas wants to approve one by one).
+
+    python -m anatomy.studio run          # one pass (what launchd runs)
+    python -m anatomy.studio status       # stock, the queue and the last ledger lines
+    python -m anatomy.studio add JOB.json # add a job (the writer does this)
+    python -m anatomy.studio lock -- CMD  # run CMD holding the Blender lock (the writer's stills and previews)
+    python -m anatomy.studio promote      # only the promote pass
+"""
+
+from __future__ import annotations
+
+import fcntl
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from . import series, stock
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = json.loads((ROOT / "config.json").read_text())
+TZ = ZoneInfo(CONFIG["timezone"])
+UTC = ZoneInfo("UTC")
+HOME = Path(os.environ.get("STUDIO_HOME", Path.home() / ".anatomy-studio"))
+QUEUE, LEDGER, STATE, LOCK = HOME / "queue.json", HOME / "ledger.jsonl", HOME / "state.json", HOME / "blender.lock"
+MAIN_REPO = Path(os.environ.get("STUDIO_MAIN_REPO", Path.home() / "anatomy-reels"))  # its object store holds the commits
+PY = os.environ.get("STUDIO_PY", str(Path.home() / ".venvs/explain/bin/python"))
+TEXT = Path.home() / "ysq/bin/text-me.sh"
+MIN_FREE_GB = 4
+COOL_DOWN = 120
+LENGTHS = {"types": (45, 80), "diagnose": (20, 45), "deepdive": (25, 80)}  # seconds a finished video may run
+QUIET = (22, 8)  # no texts from 10 PM to 8 AM; they wait for the morning
+PROMOTE_LEAD = timedelta(hours=2)  # a promotion needs a slot at least this far ahead (the workflow takes minutes)
+PROMOTE_WAIT = timedelta(minutes=50)  # a dispatched promotion not in history after this didn't land
+
+
+def samples() -> Path:
+    return Path(CONFIG.get("studio", {}).get("samples", "~/Anatomy Ace samples/Experiments")).expanduser()
+
+
+def now_utc() -> datetime:
+    return datetime.now(UTC)
+
+
+def log(msg: str) -> None:
+    print(f"{datetime.now(TZ):%Y-%m-%d %H:%M:%S} {msg}", flush=True)
+
+
+def read_json(path: Path, default):
+    try:
+        return json.loads(path.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def write_json(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+    tmp.replace(path)
+
+
+def ledger(event: str, **kw) -> None:
+    HOME.mkdir(parents=True, exist_ok=True)
+    with LEDGER.open("a") as f:
+        f.write(json.dumps({"at": now_utc().replace(microsecond=0).isoformat(), "event": event, **kw}, ensure_ascii=False) + "\n")
+
+
+def ledger_lines() -> list[dict]:
+    if not LEDGER.exists():
+        return []
+    return [json.loads(x) for x in LEDGER.read_text().splitlines() if x.strip()]
+
+
+# --- the queue ------------------------------------------------------------------------------------------------
+def jobs() -> list[dict]:
+    return read_json(QUEUE, [])
+
+
+def save_jobs(js: list[dict]) -> None:
+    write_json(QUEUE, js)
+
+
+def validate(job: dict) -> list[str]:
+    """What's missing before a job may render. The writer must have run the separate blind fact-check and the whisper
+    check and written their reports (each with "verdict": "pass")."""
+    bad = []
+    if job.get("kind") not in LENGTHS:
+        bad.append(f"kind must be one of {sorted(LENGTHS)}")
+    if not re.fullmatch(r"(fmt-(types|diagnose)|dd)-[a-z0-9-]+", job.get("id", "")):
+        bad.append("id looks wrong (fmt-types-NN, fmt-diagnose-NN or dd-<topic>)")
+    for key in ("fact_check", "whisper"):
+        report = read_json(Path(job.get(key, "")).expanduser(), None) if job.get(key) else None
+        if not report or report.get("verdict") != "pass" or report.get("id") != job.get("id"):
+            bad.append(f"{key}: needs a report file with \"id\": \"{job.get('id')}\" and \"verdict\": \"pass\"")
+    if job.get("kind") in ("types", "diagnose") and not job.get("commit"):
+        bad.append("commit: the writer's commit that has the bank item")
+    if job.get("kind") == "deepdive" and not (job.get("steps") and job.get("output")):
+        bad.append("deep dives need steps (commands run in project) and output (the mp4 and json they make)")
+    return bad
+
+
+def add(job: dict) -> int:
+    bad = validate(job)
+    if bad:
+        for b in bad:
+            print(f"not added: {b}", file=sys.stderr)
+        return 1
+    js = jobs()
+    if any(j["id"] == job["id"] and j.get("status") != "failed" for j in js):
+        print(f"{job['id']} is already in the queue", file=sys.stderr)
+        return 1
+    js.append({**job, "status": "waiting", "tries": 0, "added": now_utc().replace(microsecond=0).isoformat()})
+    save_jobs(js)
+    ledger("queued", id=job["id"], kind=job["kind"])
+    print(f"queued {job['id']} ({len([j for j in js if j['status'] == 'waiting'])} waiting)")
+    return 0
+
+
+# --- the Mac --------------------------------------------------------------------------------------------------
+def on_battery() -> bool:
+    r = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True)
+    return "Battery Power" in r.stdout
+
+
+HEAVY = re.compile(r"blender|remotion|manim|render_experiments\.sh|anatomy\.(types|diagnose|cinematic) (release|preview|stills)",
+                   re.I)
+NOT_RENDERS = {"claude", "timeout", "grep", "pgrep", "ps", "less", "tail", "vim", "nano", "code", "Electron"}
+
+
+def busy(ps_output: str | None = None) -> str | None:
+    """Another heavy render running (anyone's Blender, Remotion or Manim, or a render script between its videos), or
+    None. Goes by each process's own program, so a Claude session whose prompt mentions Blender isn't a render (it was,
+    with pgrep -f, and the writer's stills waited on themselves). render_experiments.sh counts as busy for its whole
+    run: its own check is case-sensitive and can't see Blender.app, so it must never find our Blender mid-cool-down."""
+    if ps_output is None:
+        ps_output = subprocess.run(["ps", "-axww", "-o", "pid=,comm=,args="], capture_output=True, text=True).stdout
+    me = os.getpid()
+    for line in ps_output.splitlines():
+        parts = line.strip().split(None, 2)
+        if len(parts) < 3 or int(parts[0]) == me:
+            continue
+        prog = os.path.basename(parts[1])
+        if prog in NOT_RENDERS or "anatomy.studio" in parts[2]:
+            continue
+        if HEAVY.search(parts[2]):
+            return f"{parts[0]} {parts[2]}"[:120]
+    return None
+
+
+def free_gb() -> float:
+    st = os.statvfs(Path.home())
+    return st.f_bavail * st.f_frsize / 1e9
+
+
+class Lock:
+    """The Blender lock: the queue holds it while rendering, the writer while it renders stills or previews."""
+
+    def __init__(self, wait: bool):
+        self.wait = wait
+
+    def __enter__(self):
+        HOME.mkdir(parents=True, exist_ok=True)
+        self.f = LOCK.open("w")
+        try:
+            fcntl.flock(self.f, fcntl.LOCK_EX | (0 if self.wait else fcntl.LOCK_NB))
+        except BlockingIOError:
+            self.f.close()
+            return None
+        return self
+
+    def __exit__(self, *exc):
+        fcntl.flock(self.f, fcntl.LOCK_UN)
+        self.f.close()
+
+
+def run_paused_on_battery(cmd: list[str], cwd: Path, env: dict, out) -> int:
+    """Run cmd in its own process group; pause it on battery, resume on AC; keep the Mac awake on AC meanwhile."""
+    p = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
+    awake = subprocess.Popen(["caffeinate", "-s", "-w", str(p.pid)])  # -s: only on AC, so a paused render lets it sleep
+    paused = False
+    while p.poll() is None:
+        battery = on_battery()
+        if battery and not paused:
+            log(f"on battery: pausing the render (pid {p.pid})")
+            os.killpg(p.pid, signal.SIGSTOP)
+            paused = True
+        elif not battery and paused:
+            log("back on AC: resuming the render")
+            os.killpg(p.pid, signal.SIGCONT)
+            paused = False
+        time.sleep(30)
+    awake.wait(timeout=30)
+    return p.returncode
+
+
+def checkout(commit: str) -> Path:
+    """A temporary checkout of the writer's commit (git worktree; the objects are shared, so it's ~35 MB)."""
+    where = Path(tempfile.mkdtemp(prefix="studio-src-"))
+    where.rmdir()
+    subprocess.run(["git", "-C", str(MAIN_REPO), "worktree", "add", "--detach", "-q", str(where), commit], check=True)
+    return where
+
+
+def drop_checkout(where: Path) -> None:
+    subprocess.run(["git", "-C", str(MAIN_REPO), "worktree", "remove", "--force", str(where)], capture_output=True)
+    shutil.rmtree(where, ignore_errors=True)
+
+
+def clean_temp(since: float) -> None:
+    """Frames our own render left in $TMPDIR (types-*, diagnose-*, say-*), never anyone else's older ones."""
+    tmp = Path(tempfile.gettempdir())
+    for d in list(tmp.glob("types-*")) + list(tmp.glob("diagnose-*")) + list(tmp.glob("say-*")) + list(tmp.glob("cine-*")):
+        try:
+            if d.is_dir() and d.stat().st_mtime >= since - 5:
+                shutil.rmtree(d, ignore_errors=True)
+        except FileNotFoundError:
+            pass
+
+
+# --- checking a finished video --------------------------------------------------------------------------------
+def ffmpeg() -> str:
+    from .make import ffmpeg as f
+    return f()
+
+
+def check_video(mp4: Path, info: dict, kind: str, log_text: str = "") -> list[str]:
+    """Problems with a finished video, or []. Writes a contact sheet <id>-check.jpg next to it."""
+    import numpy as np
+    from PIL import Image
+    bad = []
+    lo, hi = LENGTHS[kind]
+    sec = float(info.get("seconds") or 0)
+    if not lo <= sec <= hi:
+        bad.append(f"length {sec:.1f} s (expected {lo}-{hi})")
+    r = subprocess.run([ffmpeg(), "-i", str(mp4), "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True)
+    m = re.search(r"mean_volume: (-?[\d.inf]+) dB", r.stderr)
+    if not m or m.group(1) in ("-inf", "inf") or float(m.group(1)) < -45:
+        bad.append("no sound (or almost silent)")
+    tiles = []
+    for t in (0.0, 0.5, 1.5, 3.0, sec * 0.3, sec * 0.5, sec * 0.7, max(sec - 0.3, 0)):
+        raw = subprocess.run([ffmpeg(), "-loglevel", "error", "-ss", f"{t:.2f}", "-i", str(mp4), "-frames:v", "1", "-f",
+                              "rawvideo", "-pix_fmt", "rgb24", "-s", "270x480", "-"], capture_output=True).stdout
+        if len(raw) != 270 * 480 * 3:
+            bad.append(f"no frame at {t:.1f} s")
+            continue
+        img = np.frombuffer(raw, np.uint8).reshape(480, 270, 3)
+        if img.std() <= 8:
+            bad.append(f"blank frame at {t:.1f} s")
+        tiles.append(Image.fromarray(img))
+    if tiles:
+        sheet = Image.new("RGB", (270 * len(tiles), 480))
+        for i, t in enumerate(tiles):
+            sheet.paste(t, (270 * i, 0))
+        sheet.save(mp4.with_name(mp4.stem + "-check.jpg"), quality=85)
+    for key in ("id", "title", "seconds", "why", "hashtags"):
+        if not info.get(key):
+            bad.append(f"json is missing {key}")
+    if len(info.get("hashtags") or []) > 5:
+        bad.append("more than 5 hashtags")
+    try:
+        q = {**info, "kind": stock.series_of(kind), "series": stock.series_of(kind)}
+        text = series.caption(q)
+        if re.search(r"\[[^\]]+\]\(", text):
+            bad.append("a pronunciation mark is left in the caption")
+    except Exception as e:
+        bad.append(f"the caption doesn't build ({e})")
+    if "LABELOUT" in log_text:  # the One Take renders print this when a label leaves the screen
+        bad.append("a label went off screen (LABELOUT in the render log)")
+    return bad
+
+
+# --- one job --------------------------------------------------------------------------------------------------
+def render_job(job: dict) -> tuple[Path, Path, str] | None:
+    """Render one job into a fresh folder. Returns (mp4, json, log text), or None if it failed."""
+    out = HOME / "renders" / job["id"]
+    shutil.rmtree(out, ignore_errors=True)
+    out.mkdir(parents=True)
+    logf = out / "render.log"
+    env = {**os.environ, "BLENDER_THREADS": "4"}
+    env.pop("TYPES_CACHE", None)  # never keep a 3D cache (the disk is small)
+    started = time.time()
+    src = None
+    try:
+        with logf.open("w") as f:
+            if job["kind"] == "deepdive":
+                cwd = Path(job["project"]).expanduser()
+                for step in job["steps"]:
+                    log(f"{job['id']}: {' '.join(step)[:100]}")
+                    if run_paused_on_battery([os.path.expanduser(a) for a in step], cwd, env, f):
+                        return None
+                mp4 = (cwd / job["output"]["mp4"]).expanduser()
+                meta = (cwd / job["output"]["json"]).expanduser()
+            else:
+                src = checkout(job["commit"])
+                module = "anatomy.types" if job["kind"] == "types" else "anatomy.diagnose"
+                if run_paused_on_battery([PY, "-m", module, "release", str(out), job["id"]], src, env, f):
+                    return None
+                mp4, meta = out / f"{job['id']}.mp4", out / f"{job['id']}.json"
+        if not (mp4.exists() and meta.exists()):
+            return None
+        if mp4.parent != out:
+            shutil.copy2(mp4, out / f"{job['id']}.mp4")
+            shutil.copy2(meta, out / f"{job['id']}.json")
+            mp4, meta = out / f"{job['id']}.mp4", out / f"{job['id']}.json"
+        return mp4, meta, logf.read_text(errors="replace")[-200000:]
+    finally:
+        if src:
+            drop_checkout(src)
+        clean_temp(started)
+
+
+def publish_job(job: dict, mp4: Path, meta: Path) -> bool:
+    """Publish without hold (Yashas, Nov 29: checked studio videos post automatically), from the job's own code."""
+    info = json.loads(meta.read_text())
+    if job.get("keep_hold"):  # Yashas approves this one himself before it's queued (it never gets promoted)
+        info["hold"] = True
+    else:
+        info.pop("hold", None)
+    info["auto_checked"] = {"date": datetime.now(TZ).date().isoformat(), "fact_check": Path(job["fact_check"]).name,
+                            "whisper": Path(job["whisper"]).name, "video": "ok"}
+    pub = Path(tempfile.mkdtemp(prefix="studio-pub-"))
+    src = None
+    try:
+        shutil.copy2(mp4, pub / mp4.name)
+        (pub / meta.name).write_text(json.dumps(info, indent=1, ensure_ascii=False) + "\n")
+        name = stock.series_of(job["kind"])
+        src = checkout(job["commit"]) if job.get("commit") else ROOT
+        r = subprocess.run([PY, "-m", "anatomy.series", "publish", name, str(pub)], cwd=src, capture_output=True, text=True)
+        print(r.stdout + r.stderr, flush=True)
+        return r.returncode == 0
+    finally:
+        shutil.rmtree(pub, ignore_errors=True)
+        if src and src != ROOT:
+            drop_checkout(src)
+
+
+def copy_sample(mp4: Path, info: dict) -> Path:
+    title = re.sub(r"[:/]", " -", info.get("title", ""))[:80].strip()
+    dest = samples() / f"{info['id']} - {title}.mp4"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(mp4, dest)
+    return dest
+
+
+def do_one(job: dict) -> str:
+    """Render, check, publish one job. Returns its new status."""
+    log(f"{job['id']}: rendering ({job['kind']}, try {job['tries'] + 1})")
+    t = time.time()
+    got = render_job(job)
+    if not got:
+        log(f"{job['id']}: render FAILED (log in {HOME / 'renders' / job['id'] / 'render.log'})")
+        ledger("render_failed", id=job["id"], try_=job["tries"] + 1)
+        return "failed"
+    mp4, meta, text = got
+    info = json.loads(meta.read_text())
+    bad = check_video(mp4, info, job["kind"], text)
+    if bad:
+        log(f"{job['id']}: CHECK FAILED: {'; '.join(bad)}")
+        ledger("check_failed", id=job["id"], problems=bad)
+        return "check_failed"
+    if not publish_job(job, mp4, meta):
+        log(f"{job['id']}: PUBLISH FAILED")
+        ledger("publish_failed", id=job["id"])
+        return "failed"
+    sample = copy_sample(mp4, info)
+    ledger("published", id=job["id"], kind=job["kind"], hold=bool(job.get("keep_hold")), seconds=info["seconds"], minutes=round((time.time() - t) / 60),
+           sample=str(sample))
+    log(f"{job['id']}: published ({info['seconds']:.1f} s, {(time.time() - t) / 60:.0f} min); sample: {sample}")
+    shutil.rmtree(mp4.parent, ignore_errors=True)  # the sample and the release have it; keep the disk free
+    return "done"
+
+
+# --- promoting into quiz slots --------------------------------------------------------------------------------
+def pending_promotions(lines: list[dict], hist: list[dict], now: datetime) -> dict[str, str]:
+    """slot -> id for promotions dispatched recently that aren't in history yet."""
+    landed = {(h["slot"], h["id"]) for h in hist}
+    out = {}
+    for x in lines:
+        if x["event"] == "promote_dispatched" and (x["slot"], x["id"]) not in landed \
+                and now - datetime.fromisoformat(x["at"]) < PROMOTE_WAIT:
+            out[x["slot"]] = x["id"]
+    return out
+
+
+def promotable(indexes: dict[str, list[dict]], hist: list[dict], approved: set[str], pending: dict[str, str]) -> list[dict]:
+    """Ready winner-format videos, oldest first: deep dives, then the rest in release order."""
+    used = {h["id"] for h in hist} | set(pending.values())
+    want = set(stock.per_day())
+    out = []
+    for name in ("deepdive", "formats"):
+        for v in indexes.get(name, []):
+            fmt = stock.format_of(name, v)
+            if fmt in want and v["id"] not in used and (not v.get("hold") or v["id"] in approved):
+                out.append({**v, "_fmt": fmt})
+    return out
+
+
+def pick_slots(videos: list[dict], hist: list[dict], now: datetime, pending: dict[str, str],
+               deepdive_coming: bool, avoid: set[str] = frozenset(), experiments: set[str] = frozenset()) -> list[tuple[str, str]]:
+    """(slot, id) pairs: each video into the earliest queued quiz slot at least PROMOTE_LEAD away. Never over a
+    studio video, a Notify-me post or a slot in `avoid` (state.json "avoid_slots"). Deep dives take 18:00 first; other
+    formats leave an 18:00 more than a day away to a deep dive that's rendering. A day gets at most two of the same
+    format, and at most one experiment video (an "experiment" field, or an id in `experiments`), so each experiment is
+    judged on its own day."""
+    dd = set(CONFIG["deepdive"]["slots"])
+    free = [h for h in hist if h.get("kind") not in series.SERIES and h["slot"] not in pending and h["slot"] not in avoid
+            and not h.get("notify") and datetime.fromisoformat(h["slot"]) > now + PROMOTE_LEAD]
+    free.sort(key=lambda h: h["slot"])
+    on_day: dict[tuple[str, str], int] = {}
+    for h in hist:
+        if h.get("kind") in series.SERIES:
+            k = (h["slot"][:10], stock.format_of(h["kind"], h) or "")
+            on_day[k] = on_day.get(k, 0) + 1
+    is_exp = lambda v: bool(v.get("experiment")) or v["id"] in experiments  # noqa: E731
+    exp_days = {h["slot"][:10] for h in hist if h["id"] in experiments} | {pending_slot[:10] for pending_slot, vid in pending.items() if vid in experiments}
+    out = []
+    for v in videos:
+        local = lambda h: datetime.fromisoformat(h["slot"]).astimezone(TZ)  # noqa: E731
+        options = [h for h in free if on_day.get((h["slot"][:10], v["_fmt"]), 0) < 2
+                   and not (is_exp(v) and h["slot"][:10] in exp_days)]
+        if v["_fmt"] == "deepdive":
+            options = sorted(options, key=lambda h: (f"{local(h):%H:%M}" not in dd, h["slot"]))
+        elif deepdive_coming:
+            options = [h for h in options if f"{local(h):%H:%M}" not in dd or local(h) < now + timedelta(hours=24)]
+        if not options:
+            continue
+        h = options[0]
+        free.remove(h)
+        k = (h["slot"][:10], v["_fmt"])
+        on_day[k] = on_day.get(k, 0) + 1
+        if is_exp(v):
+            exp_days.add(h["slot"][:10])
+        out.append((h["slot"], v["id"]))
+    return out
+
+
+def dispatch(pairs: list[tuple[str, str]]) -> bool:
+    spec = "; ".join(f"{datetime.fromisoformat(s).astimezone(TZ):%Y-%m-%d %H:%M}={vid}" for s, vid in pairs)
+    r = subprocess.run(["gh", "workflow", "run", "daily.yml", "-R", series.REPO, "-f", "action=promote", "-f", f"promote={spec}"],
+                       capture_output=True, text=True)
+    log(f"promote dispatched: {spec}" if r.returncode == 0 else f"promote dispatch FAILED: {r.stderr.strip()[:200]}")
+    return r.returncode == 0
+
+
+def promote_pass(state: dict, now: datetime | None = None) -> None:
+    now = now or now_utc()
+    if os.environ.get("STUDIO_NO_PROMOTE") or state.get("promote") is False:
+        log("promotions are switched off (state.json \"promote\": false)")
+        return
+    hist = stock.remote_history()
+    indexes = {n: stock.remote_index(n) for n in series.SERIES}
+    lines = ledger_lines()
+    # promotions that should have landed by now and didn't
+    landed = {(h["slot"], h["id"]) for h in hist}
+    for x in lines:
+        if x["event"] == "promote_dispatched" and (x["slot"], x["id"]) not in landed and \
+                now - datetime.fromisoformat(x["at"]) >= PROMOTE_WAIT and not x.get("checked"):
+            if not any(y["event"] == "promote_missing" and y["slot"] == x["slot"] and y["id"] == x["id"] for y in lines):
+                ledger("promote_missing", slot=x["slot"], id=x["id"])
+                alert(state, f"promote:{x['id']}", f"Anatomy: promoting {x['id']} into {x['slot'][:16]} didn't go through. "
+                                                    "I'll try another slot; nothing for you to do yet.")
+    pending = pending_promotions(lines, hist, now)
+    approved = set(state.get("approved", []))
+    vids = promotable(indexes, hist, approved, pending)
+    coming = any(j["kind"] == "deepdive" and j["status"] in ("waiting", "rendering") for j in jobs())
+    experiments = {v["id"] for n in indexes for v in indexes[n] if v.get("experiment")} | set(state.get("experiments", []))
+    pairs = pick_slots(vids, hist, now, pending, coming, set(state.get("avoid_slots", [])), experiments)
+    if not pairs:
+        log(f"promote: nothing to do ({len(vids)} ready, no free quiz slot for them)" if vids else "promote: no ready studio video")
+        return
+    if dispatch(pairs):
+        for slot, vid in pairs:
+            ledger("promote_dispatched", slot=slot, id=vid,
+                   replaces=next(h["id"] for h in hist if h["slot"] == slot))
+
+
+# --- vetoes ---------------------------------------------------------------------------------------------------
+def veto_pass(state: dict) -> None:
+    """A sample moved into <samples>/Veto: hold it on its release, and swap it out of Buffer if it's queued."""
+    folder = samples() / "Veto"
+    folder.mkdir(parents=True, exist_ok=True)
+    done = set(state.setdefault("vetoed", []))
+    for f in sorted(folder.glob("*.mp4")):
+        vid = f.name.split(" - ")[0].strip()
+        if vid in done:
+            continue
+        name = "deepdive" if vid.startswith("dd-") else "formats"
+        work = Path(tempfile.mkdtemp(prefix="studio-veto-"))
+        try:
+            got = subprocess.run(["gh", "release", "download", series.release(name), "-R", series.REPO, "-p", f"{vid}.json",
+                                  "-D", str(work)], capture_output=True, text=True)
+            if got.returncode:
+                log(f"veto {vid}: not on the {name} release ({got.stderr.strip()[:120]})")
+                done.add(vid)
+                continue
+            info = json.loads((work / f"{vid}.json").read_text())
+            info["hold"] = True
+            info["vetoed"] = datetime.now(TZ).date().isoformat()
+            (work / f"{vid}.json").write_text(json.dumps(info, indent=1, ensure_ascii=False) + "\n")
+            # publish_dir needs the mp4 beside the json; upload just the json and rebuild the index by hand
+            subprocess.run(["gh", "release", "upload", series.release(name), "-R", series.REPO, "--clobber", str(work / f"{vid}.json")], check=True)
+            idx = stock.remote_index(name)
+            for v in idx:
+                if v["id"] == vid:
+                    v.update(hold=True, vetoed=info["vetoed"])
+            (work / "index.json").write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
+            subprocess.run(["gh", "release", "upload", series.release(name), "-R", series.REPO, "--clobber", str(work / "index.json")], check=True)
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
+        done.add(vid)
+        ledger("vetoed", id=vid)
+        hist = stock.remote_history()
+        queued = next((h for h in hist if h["id"] == vid and datetime.fromisoformat(h["slot"]) > now_utc() + PROMOTE_LEAD), None)
+        if not queued:
+            posted = any(h["id"] == vid for h in hist)
+            alert(state, f"veto:{vid}", f"Anatomy: {vid} is on hold now." + (" It already posted, so delete it in the app if you want it gone." if posted else " It won't post."), force=True)
+            continue
+        indexes = {n: stock.remote_index(n) for n in series.SERIES}
+        repl = promotable(indexes, hist, set(state.get("approved", [])), pending_promotions(ledger_lines(), hist, now_utc()))
+        if repl and dispatch([(queued["slot"], repl[0]["id"])]):
+            ledger("promote_dispatched", slot=queued["slot"], id=repl[0]["id"], replaces=vid, reason="veto")
+            alert(state, f"veto:{vid}", f"Anatomy: {vid} is on hold and swapped out of its {queued['slot'][11:16]} post for {repl[0]['id']}.", force=True)
+        else:
+            alert(state, f"veto:{vid}", f"Anatomy: {vid} is on hold, but it's still queued for {queued['slot'][:16]} and no other "
+                                        "studio video is ready. Delete that post in Buffer if you don't want it out.", force=True)
+    state["vetoed"] = sorted(done)
+
+
+# --- alerts and the heartbeat ---------------------------------------------------------------------------------
+def alert(state: dict, key: str, text: str, every: timedelta = timedelta(hours=20), force: bool = False) -> None:
+    """Text Yashas once per key per `every`; overnight texts wait in state.json for the morning."""
+    sent = state.setdefault("texted", {})
+    if not force and key in sent and now_utc() - datetime.fromisoformat(sent[key]) < every:
+        return
+    hour = datetime.now(TZ).hour
+    if QUIET[0] <= hour or hour < QUIET[1]:
+        waiting = state.setdefault("texts_waiting", {})
+        waiting[key] = text
+        return
+    if os.environ.get("STUDIO_NO_TEXT"):
+        log(f"(would text) {text}")
+    else:
+        subprocess.run([str(TEXT), text], capture_output=True, timeout=120)
+        log(f"texted Yashas: {text}")
+    sent[key] = now_utc().isoformat()
+    state.get("texts_waiting", {}).pop(key, None)
+
+
+def flush_waiting(state: dict) -> None:
+    hour = datetime.now(TZ).hour
+    if QUIET[0] <= hour or hour < QUIET[1]:
+        return
+    waiting = state.get("texts_waiting", {})
+    if waiting:
+        text = " | ".join(waiting.values()) if len(waiting) > 1 else next(iter(waiting.values()))
+        state["texts_waiting"] = {}
+        alert(state, "morning:" + datetime.now(TZ).date().isoformat(), text[:600])
+        for k in list(waiting):
+            state.setdefault("texted", {})[k] = now_utc().isoformat()
+
+
+def heartbeat(state: dict, current: dict) -> None:
+    """The Mac was off or asleep for a day: say so once it's back. Then upload studio.json for GitHub's watchdog."""
+    last = state.get("last_run")
+    if last and now_utc() - datetime.fromisoformat(last) > timedelta(hours=24):
+        hours = (now_utc() - datetime.fromisoformat(last)).total_seconds() / 3600
+        alert(state, "mac_off", f"Anatomy: the Mac was off or asleep for about {hours:.0f} hours, so no studio videos "
+                                "were made. It's back and rendering again; keep it plugged in overnight.")
+    state["last_run"] = now_utc().isoformat()
+    js = jobs()
+    info = {"checked_at": now_utc().replace(microsecond=0).isoformat(), "stock": current,
+            "queue": [{k: j.get(k) for k in ("id", "kind", "status", "tries", "added")} for j in js[-30:]],
+            "free_gb": round(free_gb(), 1)}
+    last_up = state.get("uploaded_at")
+    if last_up and now_utc() - datetime.fromisoformat(last_up) < timedelta(hours=3) and state.get("uploaded_stock") == current:
+        return
+    path = HOME / "studio.json"
+    write_json(path, info)
+    r = subprocess.run(["gh", "release", "upload", series.release("formats"), "-R", series.REPO, "--clobber", str(path)],
+                       capture_output=True, text=True)
+    if r.returncode == 0:
+        state["uploaded_at"], state["uploaded_stock"] = now_utc().isoformat(), current
+
+
+def stock_alerts(state: dict, current: dict) -> None:
+    below = CONFIG.get("studio", {}).get("alert_below_days", 3)
+    low = stock.low(current, below)
+    if low:
+        parts = [f"{f} {current[f]['days_with_renders']:g} days" for f in low]
+        alert(state, "stock", f"Anatomy: studio videos are low ({', '.join(parts)} incl. renders). Some slots will post "
+                              "quizzes until the writer and the Mac catch up. Keep the Mac on and plugged in.")
+
+
+# --- one pass -------------------------------------------------------------------------------------------------
+def current_stock(state: dict) -> dict:
+    return stock.count(stock.remote_history(), {n: stock.remote_index(n) for n in series.SERIES}, jobs(),
+                       approved=set(state.get("approved", [])))
+
+
+def run() -> int:
+    HOME.mkdir(parents=True, exist_ok=True)
+    with Lock(wait=False) as held:
+        if held is None:
+            log("another studio run (or the writer's stills) holds the Blender lock; leaving it")
+            return 0
+        state = read_json(STATE, {})
+        try:
+            flush_waiting(state)
+            try:
+                current = current_stock(state)
+                heartbeat(state, current)
+                stock_alerts(state, current)
+            except Exception as e:  # GitHub unreachable: still render, promote next time
+                log(f"couldn't read GitHub for the stock check: {e}")
+            veto_pass(state)
+            render_next(state)
+            try:
+                promote_pass(state)
+            except Exception as e:
+                log(f"promote pass failed: {e}")
+        finally:
+            write_json(STATE, state)
+    return 0
+
+
+def render_next(state: dict) -> None:
+    js = jobs()
+    waiting = [j for j in js if j["status"] == "waiting"]
+    if not waiting:
+        return
+    gb = free_gb()
+    if gb < MIN_FREE_GB:
+        log(f"only {gb:.1f} GB free; not rendering")
+        alert(state, "disk", f"Anatomy: only {gb:.0f} GB free on the Mac, so studio renders stopped. Free up some space "
+                             "(empty the Trash, delete big downloads) and they'll start again.")
+        return
+    if on_battery():
+        log("on battery; renders wait for AC power")
+        return
+    other = busy()
+    if other:
+        log(f"another render is running ({other}); waiting")
+        return
+    last = state.get("last_render_end")
+    if last and time.time() - last < COOL_DOWN:
+        log("cooling down after the last render")
+        return
+    job = waiting[0]
+    job["status"] = "rendering"
+    save_jobs(js)
+    try:
+        status = do_one(job)
+    except Exception as e:
+        log(f"{job['id']}: crashed: {e}")
+        status = "failed"
+    job["tries"] += 1
+    job["finished"] = now_utc().replace(microsecond=0).isoformat()
+    if status == "failed" and job["tries"] < 2:
+        status = "waiting"  # one more try after a cool-down
+    job["status"] = status
+    js = [job if j["id"] == job["id"] else j for j in jobs()]  # the writer may have added jobs meanwhile
+    save_jobs(js)
+    state["last_render_end"] = time.time()
+    if status in ("failed", "check_failed"):
+        why = "failed twice" if status == "failed" else "failed its video check"
+        alert(state, f"fail:{job['id']}", f"Anatomy: the studio video {job['id']} {why}, so it's skipped. The next one "
+                                          "is rendering; I'll look at it in the next writer run.", force=True)
+
+
+def status() -> int:
+    state = read_json(STATE, {})
+    print(stock.table(current_stock(state)))
+    print("\nqueue:")
+    for j in jobs()[-15:]:
+        print(f"  {j['id']:<22} {j['kind']:<9} {j['status']:<12} tries {j['tries']}  added {j['added'][:16]}")
+    print("\nledger (last 15):")
+    for x in ledger_lines()[-15:]:
+        print("  " + json.dumps(x, ensure_ascii=False)[:160])
+    print(f"\n{free_gb():.1f} GB free; {'battery' if on_battery() else 'AC power'}; busy: {busy() or 'no'}")
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    if argv[:1] == ["run"]:
+        return run()
+    if argv[:1] == ["status"]:
+        return status()
+    if argv[:1] == ["promote"]:
+        with Lock(wait=True):
+            state = read_json(STATE, {})
+            promote_pass(state)
+            write_json(STATE, state)
+        return 0
+    if argv[:1] == ["add"] and len(argv) == 2:
+        return add(json.loads(Path(argv[1]).read_text()))
+    if argv[:1] == ["lock"] and "--" in argv:
+        cmd = argv[argv.index("--") + 1:]
+        log("waiting for the Blender lock" if LOCK.exists() else "taking the Blender lock")
+        with Lock(wait=True):
+            while busy():
+                time.sleep(30)
+            return subprocess.call(cmd)
+    raise SystemExit(__doc__)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,103 @@
+# Studio stock: the writer and the Mac render queue
+
+Studio videos (Types breakdowns, Diagnose this, deep dives / One Takes) are the winners; plain quizzes are the
+least shared format. When studio stock ran out in late November 2026, almost every slot fell back to quizzes for days.
+This keeps that from happening again. Yashas approved (Nov 29, 2026) that studio videos which pass the automated
+checks post automatically. Every one is still copied to `~/Anatomy Ace samples/Experiments/` so he can veto it: he
+drags the file into its `Veto` folder, and the queue puts it on hold and swaps it out of Buffer.
+
+## The pieces
+
+| Piece | Where | When |
+| --- | --- | --- |
+| Stock check | `python -m anatomy.stock` (config.json `studio`) | every queue run; also on GitHub (watchdog) |
+| Render queue | `python -m anatomy.studio run`, launchd `com.anatomyace.studio-queue` | every 30 minutes on the Mac |
+| Writer | Claude Code task `~/.claude/scheduled-tasks/anatomy-studio-writer/SKILL.md`, launchd `com.anatomyace.studio-writer` | daily 11:15 AM, only when a format has under 7 days |
+| Watchdog | the `studio-watchdog` job in daily.yml | daily; fails (GitHub emails Yashas) when the Mac has been quiet for 36 h |
+
+State lives on the Mac in `~/.anatomy-studio/`: `queue.json`, `ledger.jsonl` (every render, publish and promotion;
+read it before promoting anything by hand), `state.json`, `reserved.json` (ids another chat has claimed),
+`renders/<id>/render.log`. Logs: `~/Library/Logs/AnatomyStudio-queue.log` and `AnatomyStudio-writer.log`.
+
+**Daily need** (config `studio.per_day`): Types 2 (the winner slot and the experiment slot), Diagnose 1, deep dive 1.
+Stock is counted in days: ready videos (published, not posted or queued, not on hold) divided by that need.
+
+## The queue's rules (anatomy/studio.py)
+
+- One render at a time, on AC power only (a render is paused on battery), never alongside another Blender, Remotion
+  or Manim job, Blender on 4 threads, 2 minutes of cool-down between renders, and no render with under 4 GB free.
+- Each job renders from a temporary checkout of the writer's commit, so `~/anatomy-reels` (and other chats' work)
+  is never touched. Temporary frames are deleted after every job; no 3D cache is kept.
+- The video check: its length (Types 45-80 s, Diagnose 20-45 s, deep dives 25-80 s), sound, no blank frames, the
+  caption builds with no pronunciation marks left, at most 5 hashtags, no `LABELOUT` (a label off screen) in the log.
+  It also writes a contact sheet. A job is only accepted with a passing fact-check report and a passing whisper report.
+- Published without `hold` (or with it, for `"keep_hold": true` jobs Yashas approves one by one, which are never
+  promoted). Then the sample is copied.
+- Promotion: each ready studio video goes into the earliest queued **quiz** slot at least 2 hours away, through
+  daily.yml's `promote` action. It never goes over a studio video. Deep dives take 18:00 first, and other formats
+  leave a far-off 18:00 to a deep dive that's rendering. A day gets at most two of one format.
+- Texts Yashas (`~/ysq/bin/text-me.sh`, at most once a day per problem, never 10 PM to 8 AM) when a render fails
+  twice or fails its check, disk is under 4 GB, the Mac was off or asleep for a day, a promotion didn't land, or any
+  format has under 3 days of stock (renders included).
+
+## Writing new items (the writer follows this)
+
+Pick topics share-first (the viral-reels skill). Every item names **who it's for**, **who they send it to** and
+**why sending helps** (the `for` field), and its send line names that person. Sources for topics, best first:
+
+1. Sequels of a hot series (`hits.json`, `status.json` "hot"): more of what just hit, within a day.
+2. The winners' molds: "Every way you can hurt / break your X" (the ankle, 84K), "Top 5 ... (our ranking)" with #1
+   kept out of the hook (the sports one, 86K), "N types of X" broken on screen (fracture, 1.1M). Check
+   `docs/EXPERIMENTS.md` for which molds are winning, and copy those.
+3. `~/anatomy-motion-topics/BACKLOG.md` (deep dives) and the experiment ledger's "make sequels of the topics that win".
+
+What the winners share: the first frame is the injury happening (a crack sound on frame 1), the big title from frame
+0 (`hook_title`), something changes every 2-3 s, 57-67 s for Types, a send line naming a person, Kokoro af_heart
+sentence by sentence, every line clear on its own to a first-time viewer, numbers spelled out for the voice.
+
+Use only the models in `assets/models/` (new models need a person to extract them). Never invent a fact: standard
+textbook anatomy and settled science, calm, no medical advice (an ER line where it's urgent).
+
+**Ids:** the next free number after everything in `banks/`, the formats and deepdives indexes, `queue.json` and
+`~/.anatomy-studio/reserved.json`.
+
+### Types (`banks/types/<slug>.json`)
+Write a script like `scripts/experiments_bank.py` (its `every()`, `top5()`, `ty()` and `old()` helpers reuse show
+blocks that already rendered well) and run it. Then:
+1. `python -m pytest -q tests/test_types.py`
+2. `python -m anatomy.types say ID`: every line must come back `ok`. Fix the wording or add a `[word](IPA)` mark
+   until it does.
+3. `python -m anatomy.studio lock -- python -m anatomy.types stills ID DIR` and look at every still: the title fits,
+   each pin sits on the right bone, labels stay in the safe area (header at y ≥ 245, nothing important below
+   about 1600, below y 1100 within x 60-900), and the break or tear is visible.
+
+### Diagnose this (`scripts/diagnose_bank.py` → `banks/diagnose/studio.json`)
+Append a case to the script, rerun it, then `python -m anatomy.diagnose say ID` and
+`python -m anatomy.studio lock -- python -m anatomy.diagnose stills ID DIR`. Four choices with a real trap,
+the answer spread across A-D, and the cover never shows the answer.
+
+### Deep dives (One Takes, in `~/anatomy-motion-topics`)
+Copy `onetake-water-3d` (Kokoro voice, Remotion + three.js, no Blender) to `onetake-<topic>-3d`. Symlink its
+`node_modules` instead of copying it (1 GB). Write `src/topic.json` and the topic's scene and HUD code, then build
+the audio (`~/.venvs/explain/bin/python scripts/build_audio_kokoro.py`). Then run `sync_check.py` and `gap_check.py`
+(the whisper checks), and `node scripts/stills.mjs` for stills (under `python -m anatomy.studio lock --`). The job's
+`steps` are the Remotion render, `release6-3d/tools/encode_final.sh` and a step that writes the published json (the
+fields of `stage-water-kokoro/dd-onetake-water.json`, with `seconds`). `output` names the mp4 and json.
+
+### The blind fact-check (required for every item)
+A separate agent gets only the list of claims: every spoken line, label, chart row, caption line, the answer and the
+trap. It doesn't get our sources or reasoning. It checks each claim against primary sources (textbooks, NCBI
+StatPearls, AAOS OrthoInfo, NHS, university anatomy pages) and marks each one confirmed, disputed or unsure. Fix or
+drop everything that isn't confirmed, then have it check the changed claims again. Save the result as
+`~/.anatomy-studio/checks/<id>-facts.json`: `{"id", "verdict": "pass", "claims": [...], "sources": [...]}`. The
+whisper result goes in `<id>-whisper.json`: `{"id", "verdict": "pass", "lines": [...]}`. The queue refuses a job
+without both.
+
+### Queue it
+Commit the item on the writer's branch `claude/anatomy-studio` in its own worktree, `~/anatomy-reels-wt/writer`
+(never in `~/anatomy-reels`). Push it, keep one open PR for that branch, and add the job:
+
+    python -m anatomy.studio add job.json
+    {"id": "fmt-types-31", "kind": "types", "commit": "<sha>",
+     "fact_check": "~/.anatomy-studio/checks/fmt-types-31-facts.json",
+     "whisper": "~/.anatomy-studio/checks/fmt-types-31-whisper.json"}
