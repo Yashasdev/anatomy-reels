@@ -95,7 +95,9 @@ without both.
 
 ### Queue it
 Commit the item on the writer's branch `claude/anatomy-studio` in its own worktree, `~/anatomy-reels-wt/writer`
-(never in `~/anatomy-reels`). Push it, keep one open PR for that branch, and add the job:
+(never in `~/anatomy-reels`). Push it, keep one open PR for that branch, and add the job. The PR merges by itself
+(writer-automerge.yml, on since Nov 30) when its checks pass and it only adds `banks/types/*.json` files, appends
+Diagnose cases or changes `scripts/*bank.py`; anything else waits for Yashas.
 
     python -m anatomy.studio add job.json
     {"id": "fmt-types-31", "kind": "types", "commit": "<sha>",
