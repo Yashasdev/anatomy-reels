@@ -1,0 +1,129 @@
+"""The studio stock check (anatomy/stock.py) and the Mac render queue's rules (anatomy/studio.py)."""
+
+import json
+from datetime import datetime
+
+from anatomy import stock, studio
+
+NOW = datetime.fromisoformat("2026-12-01T13:00:00+00:00")  # 8 AM Eastern
+
+
+def quiz(slot, id_):
+    return {"slot": slot, "id": id_, "day": 1, "buffer": {"instagram": "p"}}
+
+
+def vid(slot, id_, kind="formats", fmt="types"):
+    return {"slot": slot, "id": id_, "kind": kind, "format": fmt if kind == "formats" else None, "buffer": {}}
+
+
+HIST = [
+    quiz("2026-11-30T09:30:00-05:00", "leg-08"),                       # posted already
+    quiz("2026-12-01T09:30:00-05:00", "spine-10"),                     # 1.5 h away: too close to promote
+    vid("2026-12-01T12:30:00-05:00", "fmt-types-17"),
+    quiz("2026-12-01T16:00:00-05:00", "hand-09"),
+    quiz("2026-12-01T18:00:00-05:00", "arm-12"),
+    quiz("2026-12-01T20:00:00-05:00", "skull-12"),
+    quiz("2026-12-02T18:00:00-05:00", "leg-09"),
+]
+INDEXES = {
+    "formats": [{"id": "fmt-types-17", "format": "types"}, {"id": "fmt-types-23", "format": "types"},
+                {"id": "fmt-types-24", "format": "types", "hold": True}, {"id": "fmt-myth-03", "format": "myth"},
+                {"id": "fmt-diagnose-13", "format": "diagnose"}],
+    "deepdive": [{"id": "dd-knuckle-crack"}, {"id": "dd-onetake-water", "hold": True}],
+}
+
+
+def test_stock_counts_ready_videos_in_days():
+    s = stock.count(HIST, INDEXES, [{"id": "fmt-types-25", "kind": "types", "status": "waiting"}], NOW)
+    assert s["types"]["ready"] == ["fmt-types-23"] and s["types"]["held"] == ["fmt-types-24"]
+    assert s["types"]["days"] == 0.5 and s["types"]["days_with_renders"] == 1.0  # Types need 2 a day
+    assert s["types"]["queued_posts"] == ["fmt-types-17"]
+    assert s["deepdive"]["ready"] == ["dd-knuckle-crack"] and s["deepdive"]["days"] == 1.0
+    assert "myth" not in s  # dropped formats aren't stock
+    assert stock.low(s, 3) == ["types", "diagnose", "deepdive"]
+    # a held video Yashas's rule approved counts
+    assert "fmt-types-24" in stock.count(HIST, INDEXES, [], NOW, approved={"fmt-types-24"})["types"]["ready"]
+
+
+def test_promotions_fill_quiz_slots_never_studio_ones():
+    vids = studio.promotable(INDEXES, HIST, set(), {})
+    assert [v["id"] for v in vids] == ["dd-knuckle-crack", "fmt-types-23", "fmt-diagnose-13"]
+    pairs = dict((v, s) for s, v in studio.pick_slots(vids, HIST, NOW, {}, deepdive_coming=False))
+    assert pairs["dd-knuckle-crack"] == "2026-12-01T18:00:00-05:00"   # deep dives take 18:00 first
+    assert pairs["fmt-types-23"] == "2026-12-01T16:00:00-05:00"       # the earliest quiz slot 2+ hours away
+    assert pairs["fmt-diagnose-13"] == "2026-12-01T20:00:00-05:00"
+    taken = set(pairs.values())
+    assert "2026-12-01T12:30:00-05:00" not in taken and "2026-12-01T09:30:00-05:00" not in taken
+
+
+def test_an_18_00_slot_waits_for_a_deep_dive_that_is_rendering():
+    hist = [vid("2026-11-29T16:00:00-05:00", "fmt-types-17"),
+            quiz("2026-12-02T18:00:00-05:00", "leg-09"), quiz("2026-12-02T20:00:00-05:00", "arm-13")]
+    vids = studio.promotable(INDEXES, hist, set(), {})
+    vids = [v for v in vids if v["_fmt"] == "types"]
+    assert studio.pick_slots(vids, hist, NOW, {}, deepdive_coming=True) == [("2026-12-02T20:00:00-05:00", "fmt-types-23")]
+    assert studio.pick_slots(vids, hist, NOW, {}, deepdive_coming=False) == [("2026-12-02T18:00:00-05:00", "fmt-types-23")]
+
+
+def test_pending_promotions_are_not_dispatched_twice():
+    lines = [{"at": "2026-12-01T12:40:00+00:00", "event": "promote_dispatched", "slot": "2026-12-01T16:00:00-05:00",
+              "id": "fmt-types-23"}]
+    pending = studio.pending_promotions(lines, HIST, NOW)
+    assert pending == {"2026-12-01T16:00:00-05:00": "fmt-types-23"}
+    vids = studio.promotable(INDEXES, HIST, set(), pending)
+    assert "fmt-types-23" not in [v["id"] for v in vids]
+    assert all(s != "2026-12-01T16:00:00-05:00" for s, _ in studio.pick_slots(vids, HIST, NOW, pending, False))
+    # after the wait it no longer counts as pending (the pass reports it as missing instead)
+    assert studio.pending_promotions(lines, HIST, datetime.fromisoformat("2026-12-01T14:00:00+00:00")) == {}
+
+
+def test_a_job_needs_passing_fact_and_whisper_reports(tmp_path):
+    job = {"id": "fmt-types-23", "kind": "types", "commit": "abc123"}
+    assert len(studio.validate(job)) == 2
+    for key in ("fact_check", "whisper"):
+        p = tmp_path / f"{key}.json"
+        p.write_text(json.dumps({"id": "fmt-types-23", "verdict": "pass"}))
+        job[key] = str(p)
+    assert studio.validate(job) == []
+    (tmp_path / "whisper.json").write_text(json.dumps({"id": "fmt-types-23", "verdict": "fix"}))
+    assert len(studio.validate(job)) == 1
+    assert studio.validate({**job, "kind": "deepdive", "id": "dd-knuckle-crack"})  # deep dives need steps and output
+
+
+def test_config_has_the_studio_block():
+    s = stock.settings()
+    assert set(s["per_day"]) == {"types", "diagnose", "deepdive"}
+    assert s["alert_below_days"] < s["write_below_days"]
+
+
+def test_one_experiment_a_day_and_avoided_slots():
+    hist = [quiz("2026-12-01T20:00:00-05:00", "arm-12"), quiz("2026-12-02T09:30:00-05:00", "leg-09"),
+            quiz("2026-12-02T12:30:00-05:00", "hand-10"), quiz("2026-12-03T09:30:00-05:00", "skull-12"),
+            {**quiz("2026-12-03T16:00:00-05:00", "thigh-10"), "notify": "instagram"}]
+    idx = {"formats": [{"id": "fmt-types-19", "format": "types", "hold": True, "experiment": {"variable": "A"}},
+                       {"id": "fmt-types-20", "format": "types", "hold": True, "experiment": {"variable": "B"}}], "deepdive": []}
+    vids = studio.promotable(idx, hist, {"fmt-types-19", "fmt-types-20"}, {})
+    pairs = studio.pick_slots(vids, hist, NOW, {}, False, avoid={"2026-12-01T20:00:00-05:00"})
+    assert pairs == [("2026-12-02T09:30:00-05:00", "fmt-types-19"), ("2026-12-03T09:30:00-05:00", "fmt-types-20")]
+    assert studio.promotable(idx, hist, set(), {}) == []  # held and not approved: never promoted
+
+
+def test_busy_goes_by_the_program_not_a_prompt_that_mentions_blender():
+    ps = """  101 /opt/homebrew/bin/timeout /opt/homebrew/bin/timeout 18000 claude -p Run Blender only through the lock
+  102 claude claude -p Low formats. Blender, Remotion or Manim outside anatomy.studio lock
+  103 /bin/zsh /bin/zsh -c ~/.venvs/explain/bin/python -m anatomy.studio lock -- python -m anatomy.types stills x y"""
+    assert studio.busy(ps) is None
+    assert studio.busy(ps + "\n  104 /Applications/Blender.app/Contents/MacOS/Blender /Applications/Blender.app/Contents/MacOS/Blender -b -t 4")
+    assert studio.busy("  105 /bin/bash /bin/bash scripts/render_experiments.sh")  # between its videos too
+    assert studio.busy("  106 node node /x/node_modules/.bin/remotion render onetake-x out/v.mp4")
+
+
+def test_a_lock_someone_else_holds_is_left_cleanly(tmp_path, monkeypatch):
+    monkeypatch.setattr(studio, "HOME", tmp_path)
+    monkeypatch.setattr(studio, "LOCK", tmp_path / "blender.lock")
+    with studio.Lock(wait=False) as first:
+        assert first is not None
+        with studio.Lock(wait=False) as second:  # used to raise "I/O operation on closed file" on the way out
+            assert second is None
+    with studio.Lock(wait=False) as again:
+        assert again is not None

@@ -58,6 +58,11 @@ big, different install, and 3D rendering is slow, so it lives in its own repo.
   a video's own `"hint"` works too). Never on Notify-me posts. Each post is read back from Buffer; a dropped comment
   only warns. New hints get a separate check: true, and not giving the answer away.
 - `scripts/extract_organ.py`: pulls one organ out of the 300 MB Z-Anatomy atlas into a small model file.
+- `anatomy/stock.py`, `anatomy/studio.py` and `docs/STUDIO.md` (Nov 30, 2026): studio videos never run out. The stock
+  check counts ready Types, Diagnose and deep-dive videos in days (config `studio`); a daily Claude Code writer on the
+  Mac writes more when a format has under a week (blind fact-check and whisper check required), and a launchd render
+  queue renders one at a time (AC power, 4 threads, cool-downs, 4 GB disk floor), checks, publishes and promotes each
+  into the next queued quiz slot. It texts Yashas when something blocks. Install with `scripts/mac/install_studio.sh`.
 - `ATTRIBUTION.md`: model licenses (CC BY-SA) and credits every caption must carry.
 
 Facts must be standard textbook anatomy, checked by a separate blind pass like the other channels. Nothing is

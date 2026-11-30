@@ -349,5 +349,98 @@
   ],
   "ask_line": 2,
   "answer_line": 5
+ },
+ {
+  "id": "hand-11",
+  "model": "hand",
+  "title": "The Hand",
+  "highlight": [
+   "Pisiform bone.r"
+  ],
+  "start_degrees": 0,
+  "distance": 1.2,
+  "focus": true,
+  "question": "Which wrist bone is it?",
+  "choices": [
+   "Pisiform",
+   "Lunate",
+   "Hamate",
+   "Triquetrum"
+  ],
+  "answer_index": 0,
+  "trap_index": 3,
+  "lines": [
+   "You can feel this bone at the base of your palm, on the pinky side.",
+   "Watch the small glowing bone at the edge of the wrist.",
+   "Which wrist bone is it?",
+   "Its name comes from the Latin for pea, and it is pea-sized.",
+   "The triquetrum sits right behind it. This one sits in front.",
+   "It's A. The pisiform.",
+   "Why it matters: it works as a small pulley for a wrist tendon."
+  ],
+  "ask_line": 2,
+  "answer_line": 5
+ },
+ {
+  "id": "hand-12",
+  "model": "hand",
+  "title": "The Hand",
+  "highlight": [
+   "First metacarpal bone.r"
+  ],
+  "start_degrees": 0,
+  "distance": 1.6,
+  "focus": true,
+  "question": "Which digit does this palm bone belong to?",
+  "choices": [
+   "Index finger",
+   "Middle finger",
+   "Pinky",
+   "Thumb"
+  ],
+  "answer_index": 3,
+  "trap_index": 0,
+  "lines": [
+   "One palm bone is set apart from the rest. Which one?",
+   "Watch the glowing bone along the edge of the palm.",
+   "Which digit does this palm bone belong to?",
+   "The other four palm bones line up with the fingers.",
+   "This one angles away, which lets your thumb swing across the palm.",
+   "It's D. The thumb.",
+   "Why it matters: that wide swing lets you grip and pinch objects."
+  ],
+  "ask_line": 2,
+  "answer_line": 5
+ },
+ {
+  "id": "hand-13",
+  "model": "hand",
+  "title": "The Hand",
+  "highlight": [
+   "Hamate bone.r"
+  ],
+  "start_degrees": 0,
+  "distance": 1.6,
+  "focus": true,
+  "question": "Which wrist bone has a hook?",
+  "choices": [
+   "Capitate",
+   "Trapezoid",
+   "Scaphoid",
+   "Hamate"
+  ],
+  "answer_index": 3,
+  "trap_index": 0,
+  "lines": [
+   "One wrist bone has a hook sticking out of the palm side.",
+   "Watch the glowing bone on the pinky side of the wrist.",
+   "Which wrist bone has a hook?",
+   "The capitate is the biggest wrist bone, but it has no hook.",
+   "This bone lines up with the ring and pinky palm bones.",
+   "It's D. The hamate.",
+   "Why it matters: hamate is Latin for hooked, after its palm-side hook."
+  ],
+  "ask_line": 2,
+  "answer_line": 5
  }
 ]

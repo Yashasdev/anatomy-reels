@@ -1,8 +1,10 @@
 name: Writer auto-merge
 
-# Merges the Anatomy Writer's pull requests (branch claude/anatomy-writer-YYYY-MM-DD) once fully checked:
+# Merges the Anatomy Writer's pull requests (branch claude/anatomy-writer-YYYY-MM-DD) and the studio writer's
+# (branch claude/anatomy-studio, docs/STUDIO.md; Yashas turned this on Nov 30, 2026) once fully checked:
 #   1. "Check questions" passed on the PR's latest commit (tests + the 8-angle visibility render),
-#   2. the PR only appends questions to banks/*.json (and appends new banks to config.json "rotation"),
+#   2. the PR only appends questions to banks/*.json (and appends new banks to config.json "rotation"); a studio PR
+#      may also add new banks/types/*.json files, append Diagnose cases and change scripts/*bank.py,
 #   3. the tests pass on the PR merged into the current main.
 # Anything else waits for Yashas. Runs from main, so a pull request can't change these rules for itself.
 on:
@@ -23,7 +25,8 @@ jobs:
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'pull_request' &&
-      startsWith(github.event.workflow_run.head_branch, 'claude/anatomy-writer-')
+      (startsWith(github.event.workflow_run.head_branch, 'claude/anatomy-writer-') ||
+       github.event.workflow_run.head_branch == 'claude/anatomy-studio')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -64,6 +67,15 @@ jobs:
                   if {k: v for k, v in old.items() if k != "rotation"} != {k: v for k, v in new.items() if k != "rotation"} \
                           or rot_n[:len(rot_o)] != rot_o:
                       bad.append("config.json: only new banks may be added to the end of rotation")
+              elif os.environ["BRANCH"] == "claude/anatomy-studio" and re.fullmatch(r"banks/types/[a-z0-9_]+\.json", f):
+                  if old is not None:  # the studio writer adds a new file per video; never edits a made one
+                      bad.append(f"{f}: an existing studio video's item changed")
+              elif os.environ["BRANCH"] == "claude/anatomy-studio" and f == "banks/diagnose/studio.json":
+                  old = old or []
+                  if new is None or new[:len(old)] != old or len(new) <= len(old):
+                      bad.append(f"{f}: existing cases changed, or none added")
+              elif os.environ["BRANCH"] == "claude/anatomy-studio" and re.fullmatch(r"scripts/[a-z0-9_]*bank\.py", f):
+                  pass  # the bank-writing scripts the studio writer reruns (docs/STUDIO.md); tests check what they write
               else:
                   bad.append(f"{f} isn't a question bank")
           for b in bad:

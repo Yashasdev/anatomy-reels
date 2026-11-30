@@ -24,7 +24,8 @@
     "thigh",
     "arm",
     "spine",
-    "hand"
+    "hand",
+    "shoulder"
   ],
   "r2": {
     "bucket": "anatomy-ace-reels",
@@ -187,5 +188,16 @@
     "caption_second": "Requested by {handle}",
     "caption_extra": "Top comment picks the next video in the series 👇",
     "youtube_title": "Ask the Ace #{n}: {topic}"
+  },
+  "studio": {
+    "per_day": {
+      "types": 2,
+      "diagnose": 1,
+      "deepdive": 1
+    },
+    "write_below_days": 7,
+    "alert_below_days": 3,
+    "samples": "~/Anatomy Ace samples/Experiments",
+    "note": "Studio stock (Nov 30, 2026): studio videos must never run out again. Yashas approved (Nov 29) that studio videos which pass the automated checks (a separate blind fact-check, the whisper pronunciation check, the video check) post automatically; samples still go to the samples folder so he can veto (drag one into its Veto folder). Daily need: Types 2 (the winner slot and the experiment slot), Diagnose this 1, deep dive 1 (18:00). anatomy/stock.py counts ready videos in days; the Mac's writer (docs/STUDIO.md) writes more when a format has under write_below_days, and the render queue (anatomy/studio.py) renders, checks, publishes and promotes each into the next queued quiz slot, never over a studio video."
   }
 }

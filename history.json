@@ -2524,17 +2524,20 @@
   {
     "slot": "2026-12-01T09:30:00-05:00",
     "day": 155,
-    "id": "spine-10",
-    "organ": "spine",
-    "title": "The Spine",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-0930-spine-10.mp4",
-    "video_seconds": 23.01,
+    "id": "fmt-types-19",
+    "organ": null,
+    "title": "Every way you can break your wrist: the 6 big ones",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-0930-fmt-types-19.mp4",
+    "video_seconds": 66.83,
     "buffer": {
       "instagram": "6b0ca02cccd8867028334ca7",
       "tiktok": "6b0ca02cfdca5b489408419e"
     },
-    "music": "house-4",
-    "look": "studio"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-3",
+    "promoted": "2026-11-30",
+    "replaced": "spine-10"
   },
   {
     "slot": "2026-12-01T12:30:00-05:00",

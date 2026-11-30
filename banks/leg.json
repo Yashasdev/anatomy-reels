@@ -303,5 +303,91 @@
   ],
   "ask_line": 2,
   "answer_line": 5
+ },
+ {
+  "id": "leg-11",
+  "model": "leg",
+  "title": "The Leg",
+  "highlight": [
+   "Patella.r"
+  ],
+  "start_degrees": 0,
+  "distance": 1.0,
+  "focus": true,
+  "question": "What's its everyday name?",
+  "choices": [
+   "Shinbone",
+   "Heel bone",
+   "Ankle bone",
+   "Kneecap"
+  ],
+  "answer_index": 3,
+  "trap_index": 0,
+  "lines": [
+   "You can feel this bone moving when you bend your knee.",
+   "Watch the small glowing bone at the front of the knee.",
+   "What's its everyday name?",
+   "The shinbone is lower, in the leg. This one sits in front of the joint.",
+   "It's D. The kneecap, or patella.",
+   "Why it matters: it is the body's largest sesamoid bone, set in a tendon."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "leg-12",
+  "model": "leg",
+  "title": "The Leg",
+  "highlight": [
+   "Femur.r"
+  ],
+  "start_degrees": 0,
+  "question": "How many bones are in the thigh?",
+  "choices": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "answer_index": 0,
+  "trap_index": 1,
+  "lines": [
+   "Your thigh is built very differently from your lower leg.",
+   "Watch the glowing bone in the thigh.",
+   "How many bones are in the thigh?",
+   "The lower leg has two bones. The thigh has just one.",
+   "It's A. One, the femur.",
+   "Why it matters: that one bone, the femur, is the longest in the body."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "leg-13",
+  "model": "leg",
+  "title": "The Leg",
+  "highlight": [
+   "Tibia.r"
+  ],
+  "start_degrees": 0,
+  "question": "Which bone forms the inner ankle bump?",
+  "choices": [
+   "Fibula",
+   "Talus",
+   "Tibia",
+   "Calcaneus"
+  ],
+  "answer_index": 2,
+  "trap_index": 0,
+  "lines": [
+   "Feel the bump on the inside of your ankle. What bone is that?",
+   "Watch the glowing bone of the lower leg.",
+   "Which bone forms the inner ankle bump?",
+   "The fibula forms the bump on the outside of the ankle instead.",
+   "It's C. The tibia.",
+   "Why it matters: the end of the shinbone forms the inner side of the ankle."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
  }
 ]

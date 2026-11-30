@@ -418,5 +418,64 @@
   ],
   "ask_line": 2,
   "answer_line": 5
+ },
+ {
+  "id": "arm-15",
+  "model": "arm",
+  "title": "The Arm",
+  "highlight": [
+   "Scapula.r"
+  ],
+  "start_degrees": 180,
+  "question": "Which bone has a ridge called a spine?",
+  "choices": [
+   "Clavicle",
+   "Humerus",
+   "Scapula",
+   "Radius"
+  ],
+  "answer_index": 2,
+  "trap_index": 0,
+  "lines": [
+   "Your back has a bone with a ridge you can feel under the skin.",
+   "Watch the flat glowing bone on the upper back.",
+   "Which bone has a ridge called a spine?",
+   "The clavicle is a long, thin bone at the front. This one is flat.",
+   "It's C. The scapula, or shoulder blade.",
+   "Why it matters: its spine is where big shoulder muscles attach."
+  ],
+  "ask_line": 2,
+  "answer_line": 4,
+  "distance": 3.0
+ },
+ {
+  "id": "arm-16",
+  "model": "arm",
+  "title": "The Arm",
+  "highlight": [
+   "Radius.r"
+  ],
+  "question": "Which bone rolls over the ulna?",
+  "choices": [
+   "Ulna",
+   "Radius",
+   "Humerus",
+   "Scapula"
+  ],
+  "answer_index": 1,
+  "trap_index": 0,
+  "lines": [
+   "Turn your palm up, then down. One forearm bone is doing the work.",
+   "Watch the glowing forearm bone.",
+   "Which bone rolls over the other?",
+   "The ulna stays put at the elbow, and the other bone rolls around it.",
+   "It's B. The radius.",
+   "Why it matters: this crossover lets you turn a doorknob or pour a drink."
+  ],
+  "ask_line": 2,
+  "answer_line": 4,
+  "focus": true,
+  "distance": 1.8,
+  "start_degrees": -30
  }
 ]
