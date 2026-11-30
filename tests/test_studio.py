@@ -106,3 +106,13 @@ def test_one_experiment_a_day_and_avoided_slots():
     pairs = studio.pick_slots(vids, hist, NOW, {}, False, avoid={"2026-12-01T20:00:00-05:00"})
     assert pairs == [("2026-12-02T09:30:00-05:00", "fmt-types-19"), ("2026-12-03T09:30:00-05:00", "fmt-types-20")]
     assert studio.promotable(idx, hist, set(), {}) == []  # held and not approved: never promoted
+
+
+def test_busy_goes_by_the_program_not_a_prompt_that_mentions_blender():
+    ps = """  101 /opt/homebrew/bin/timeout /opt/homebrew/bin/timeout 18000 claude -p Run Blender only through the lock
+  102 claude claude -p Low formats. Blender, Remotion or Manim outside anatomy.studio lock
+  103 /bin/zsh /bin/zsh -c ~/.venvs/explain/bin/python -m anatomy.studio lock -- python -m anatomy.types stills x y"""
+    assert studio.busy(ps) is None
+    assert studio.busy(ps + "\n  104 /Applications/Blender.app/Contents/MacOS/Blender /Applications/Blender.app/Contents/MacOS/Blender -b -t 4")
+    assert studio.busy("  105 /bin/bash /bin/bash scripts/render_experiments.sh")  # between its videos too
+    assert studio.busy("  106 node node /x/node_modules/.bin/remotion render onetake-x out/v.mp4")

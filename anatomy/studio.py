@@ -151,11 +151,29 @@ def on_battery() -> bool:
     return "Battery Power" in r.stdout
 
 
-def busy() -> str | None:
-    """Another heavy render running (anyone's Blender, Remotion or Manim), or None."""
-    r = subprocess.run(["pgrep", "-fl", "Blender|blender|remotion|manim"], capture_output=True, text=True)
-    lines = [x for x in r.stdout.splitlines() if "pgrep" not in x and "anatomy.studio" not in x]
-    return lines[0][:120] if lines else None
+HEAVY = re.compile(r"blender|remotion|manim|render_experiments\.sh|anatomy\.(types|diagnose|cinematic) (release|preview|stills)",
+                   re.I)
+NOT_RENDERS = {"claude", "timeout", "grep", "pgrep", "ps", "less", "tail", "vim", "nano", "code", "Electron"}
+
+
+def busy(ps_output: str | None = None) -> str | None:
+    """Another heavy render running (anyone's Blender, Remotion or Manim, or a render script between its videos), or
+    None. Goes by each process's own program, so a Claude session whose prompt mentions Blender isn't a render (it was,
+    with pgrep -f, and the writer's stills waited on themselves). render_experiments.sh counts as busy for its whole
+    run: its own check is case-sensitive and can't see Blender.app, so it must never find our Blender mid-cool-down."""
+    if ps_output is None:
+        ps_output = subprocess.run(["ps", "-axww", "-o", "pid=,comm=,args="], capture_output=True, text=True).stdout
+    me = os.getpid()
+    for line in ps_output.splitlines():
+        parts = line.strip().split(None, 2)
+        if len(parts) < 3 or int(parts[0]) == me:
+            continue
+        prog = os.path.basename(parts[1])
+        if prog in NOT_RENDERS or "anatomy.studio" in parts[2]:
+            continue
+        if HEAVY.search(parts[2]):
+            return f"{parts[0]} {parts[2]}"[:120]
+    return None
 
 
 def free_gb() -> float:
