@@ -479,12 +479,12 @@
     "label": "ROTATOR CUFF",
     "chart": [
      "Rotator cuff",
-     "overhead work"
+     "wear over time"
     ],
     "sound": "pop",
     "lines": [
      "Rotator cuff [tear](tˈɛɹ). A tendon of the four muscles that steady the shoulder [tears](tˈɛɹz),",
-     "from a fall or years of overhead work."
+     "from a fall, or from wear over the years."
     ],
     "show": {
      "model": "shoulder",
@@ -571,7 +571,7 @@
    "Send this to the friend who skips the warm-up"
   ],
   "grid_title": "MUSCLES AND TENDONS YOU CAN TEAR",
-  "why": "Hamstring strain: a tear in the muscles at the back of the thigh, usually while sprinting; one of the most common sports injuries (AAOS OrthoInfo). Calf tear (tennis leg): a tear of the medial head of the gastrocnemius, the inner calf muscle, usually pushing off (StatPearls). Achilles rupture: the tendon at the back of the heel tears, often with a pop and a feeling of being kicked in the calf (Mayo Clinic). Quadriceps strain: a tear in the front thigh muscles, most often the rectus femoris, from kicking or sprinting (StatPearls). Rotator cuff tear: a tear in one of the tendons of the four muscles that hold the ball of the shoulder in its socket, from a fall or repeated overhead use over years (OrthoInfo). Structured warm-up programs reduce muscle injuries in sport.",
+  "why": "Hamstring strain: a tear in the muscles at the back of the thigh, usually while sprinting; one of the most common sports injuries (AAOS OrthoInfo; StatPearls). Calf tear (tennis leg): a tear of the medial head of the gastrocnemius, the inner calf muscle, usually pushing off (StatPearls). Achilles rupture: the tendon at the back of the heel tears, often with a pop and a feeling of being kicked in the calf (Mayo Clinic). Quadriceps strain: a tear in the front thigh muscles, common in sprinting and kicking sports (OrthoInfo). Rotator cuff tear: a tear in one of the tendons of the four muscles that hold the ball of the shoulder in its socket, from a fall, or, most often, wear of the tendon with age, which repeated overhead use speeds up (OrthoInfo). Warming up before sport is recommended to help prevent muscle strains (OrthoInfo).",
   "hashtags": [
    "#sportsinjury",
    "#muscle",
@@ -581,10 +581,11 @@
   ],
   "sources": [
    "https://www.orthoinfo.org/en/diseases--conditions/hamstring-muscle-injuries/",
-   "https://www.ncbi.nlm.nih.gov/books/NBK546627/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK534766/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK558936/",
    "https://www.mayoclinic.org/diseases-conditions/achilles-tendon-rupture/symptoms-causes/syc-20353234",
    "https://www.orthoinfo.org/en/diseases--conditions/rotator-cuff-tears/",
-   "https://www.ncbi.nlm.nih.gov/books/NBK546611/"
+   "https://www.orthoinfo.org/en/diseases--conditions/muscle-strains-in-the-thigh/"
   ],
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
   "send": "Send this to the friend who skips the warm-up 💪",

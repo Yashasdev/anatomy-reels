@@ -144,7 +144,7 @@
     "label": "PLATE & SCREWS",
     "chart": [
      "Plate & screws",
-     "on the outside"
+     "screwed to the bone"
     ],
     "sound": "snap",
     "lines": [
@@ -406,8 +406,8 @@
     "name": "exfix",
     "label": "EXTERNAL FIXATOR",
     "chart": [
-     "External",
-     "fixator"
+     "External fixator",
+     "a frame outside"
     ],
     "sound": "snap",
     "lines": [
@@ -873,7 +873,7 @@
    "Send this to the friend with metal in their body"
   ],
   "grid_title": "HOW DOCTORS FIX A BROKEN BONE",
-  "why": "Cast: a break that lines up, or can be put back in line without surgery (closed reduction), is held in a cast while it heals (AAOS OrthoInfo). Plate and screws: open reduction and internal fixation (ORIF) puts the pieces back in line and holds them with a metal plate screwed to the bone; plates and screws are often left in permanently unless they cause problems (OrthoInfo). Rod: a break in the femur's shaft is most often fixed with an intramedullary nail, a metal rod passed down the marrow canal and locked with screws, and it usually stays in (OrthoInfo). External fixator: pins or screws through the skin into the bone, clamped to a bar or frame outside the body, often used for open fractures and badly hurt soft tissue (OrthoInfo; StatPearls). Pins: smooth Kirschner wires (K-wires) hold small fragments, as in wrist and finger breaks, and are usually removed after a few weeks (StatPearls).",
+  "why": "Cast: a break that lines up, or can be put back in line without surgery (closed reduction), is held in a cast while it heals (AAOS OrthoInfo). Plate and screws: open reduction and internal fixation (ORIF) puts the pieces back in line and holds them with a metal plate screwed to the bone; plates and screws are often left in permanently unless they cause problems (OrthoInfo). Rod: a break in the femur's shaft is most often fixed with an intramedullary nail, a metal rod passed down the marrow canal and locked with screws, and it is often left in after healing (OrthoInfo). External fixator: pins or screws through the skin into the bone, clamped to a bar or frame outside the body, often used for open fractures and badly hurt soft tissue (OrthoInfo; StatPearls). Pins: smooth Kirschner wires (K-wires) hold small fragments, as in wrist and finger breaks, and are usually removed after a few weeks, for example at 3 to 4 weeks after a wrist break (StatPearls).",
   "hashtags": [
    "#brokenbone",
    "#orthopedics",
@@ -882,11 +882,11 @@
    "#fracture"
   ],
   "sources": [
-   "https://www.orthoinfo.org/en/treatment/fracture-treatment/",
+   "https://www.orthoinfo.org/en/diseases--conditions/fractures-broken-bones/",
    "https://www.orthoinfo.org/en/treatment/internal-fixation-for-fractures/",
    "https://www.orthoinfo.org/en/diseases--conditions/femur-shaft-fractures-broken-thighbone/",
    "https://www.ncbi.nlm.nih.gov/books/NBK547694/",
-   "https://www.ncbi.nlm.nih.gov/books/NBK535435/"
+   "https://www.ncbi.nlm.nih.gov/books/NBK536916/"
   ],
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
   "send": "Send this to the friend with metal in their body 🦴",

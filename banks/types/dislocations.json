@@ -598,7 +598,7 @@
     ],
     "sound": "pop",
     "lines": [
-     "Hip. It takes a huge force, like a car crash.",
+     "Hip. A healthy hip takes a huge force, like a car crash.",
      "It's an emergency."
     ],
     "show": {
@@ -694,7 +694,7 @@
    "Send this to the friend whose shoulder keeps popping out"
   ],
   "grid_title": "JOINTS YOU CAN DISLOCATE",
-  "why": "Shoulder: the most commonly dislocated major joint; about 95% go out the front (anterior) (AAOS OrthoInfo; StatPearls). Kneecap: the patella slips out of its groove, almost always toward the outside (OrthoInfo). Finger: the middle knuckle (PIP joint) most often dislocates backward (dorsally) (OrthoInfo). Elbow: most are posterior, the forearm bones pushed behind the humerus, after a fall on an outstretched hand (OrthoInfo). Jaw: the mandible's condyle slides forward out of the joint, often during a big yawn, and the mouth can't close (StatPearls). Hip: a dislocation of a healthy hip takes great force, most often a car crash, and is a medical emergency (OrthoInfo). Don't try to put a joint back in yourself; get medical help (NHS). Not medical advice.",
+  "why": "Shoulder: the most commonly dislocated major joint; about 95% go out the front (anterior) (AAOS OrthoInfo; StatPearls). Kneecap: the patella slips out of its groove, almost always toward the outside (StatPearls). Finger: the middle knuckle (PIP joint) most often dislocates backward (dorsally) (AAFP). Elbow: most are posterior, the forearm bones pushed behind the humerus, after a fall on an outstretched hand (OrthoInfo; StatPearls). Jaw: the mandible's condyle slides forward out of the joint, often during a big yawn, and the mouth can't close (StatPearls). Hip: a dislocation of a healthy hip takes great force, most often a car crash, and is a medical emergency (OrthoInfo). Don't try to put a joint back in yourself; get medical help (NHS). Not medical advice.",
   "hashtags": [
    "#dislocation",
    "#sportsinjury",
@@ -708,7 +708,11 @@
    "https://www.orthoinfo.org/en/diseases--conditions/elbow-dislocation/",
    "https://www.orthoinfo.org/en/diseases--conditions/hip-dislocation/",
    "https://www.ncbi.nlm.nih.gov/books/NBK549809/",
-   "https://www.nhs.uk/conditions/dislocated-shoulder/"
+   "https://www.nhs.uk/conditions/dislocated-shoulder/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK557862/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK538288/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK470574/",
+   "https://www.aafp.org/pubs/afp/issues/2012/0415/p805.html"
   ],
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
   "send": "Send this to the friend whose shoulder keeps popping out 💪",

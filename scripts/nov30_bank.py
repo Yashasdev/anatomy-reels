@@ -50,7 +50,7 @@ def item(id_, file, title, hook, hook_title, intro, question, types, flash, outr
         "id": id_, "scene": "parts", "for": who, "experiment": experiment, "hold": True, "title": title,
         "question": question, "hook": hook, "hook_title": hook_title, "intro": intro,
         "flash": flash, "flash_seconds": 2.0, "flash_close": True, "flash_hit": "snap",
-        "types": types, "outro": outro + [send.rstrip(" 🦴🦵💪✋🦷🔥🧒")], "grid_title": grid,
+        "types": types, "outro": outro + [send.rstrip(" 🦴🦵💪✋🦷🔥🧒🪑")], "grid_title": grid,
         "why": why, "hashtags": tags, "sources": sources, "credit": credit, "send": send, "music": music}
 
 
@@ -137,12 +137,12 @@ FIX = item(
     "Here are 5 ways.", "5 ways doctors fix a broken bone. Which one have you had?",
     [ty("cast", "CAST", ["Cast", "holds it still"], "snap",
         ["Cast. If the bone lines up, or can be pushed back in line,", "a hard cast holds it still while it heals."], CAST),
-     ty("plate", "PLATE & SCREWS", ["Plate & screws", "on the outside"], "snap",
+     ty("plate", "PLATE & SCREWS", ["Plate & screws", "screwed to the bone"], "snap",
         ["Plate and screws. A metal plate is screwed across the break", "to hold the pieces in line.",
          "Many plates are never taken out."], PLATE),
      ty("rod", "ROD", ["Rod", "down the middle"], "snap",
         ["Rod. For a break in the thigh bone's shaft,", "a metal rod goes down the marrow canal in the middle."], FEMUR_ROD),
-     ty("exfix", "EXTERNAL FIXATOR", ["External", "fixator"], "snap",
+     ty("exfix", "EXTERNAL FIXATOR", ["External fixator", "a frame outside"], "snap",
         ["External fixator. Pins go through the skin into the bone,", "and clamp to a frame outside the body.",
          "It's often used when the skin and muscle are badly hurt too."], EXFIX),
      ty("wires", "PINS", ["Pins", "small pieces"], "snap",
@@ -154,16 +154,16 @@ FIX = item(
     "while it heals (AAOS OrthoInfo). Plate and screws: open reduction and internal fixation (ORIF) puts the pieces "
     "back in line and holds them with a metal plate screwed to the bone; plates and screws are often left in "
     "permanently unless they cause problems (OrthoInfo). Rod: a break in the femur's shaft is most often fixed with "
-    "an intramedullary nail, a metal rod passed down the marrow canal and locked with screws, and it usually stays in "
+    "an intramedullary nail, a metal rod passed down the marrow canal and locked with screws, and it is often left in after healing "
     "(OrthoInfo). External fixator: pins or screws through the skin into the bone, clamped to a bar or frame outside "
     "the body, often used for open fractures and badly hurt soft tissue (OrthoInfo; StatPearls). Pins: smooth "
     "Kirschner wires (K-wires) hold small fragments, as in wrist and finger breaks, and are usually removed after a "
-    "few weeks (StatPearls).",
-    ["https://www.orthoinfo.org/en/treatment/fracture-treatment/",
+    "few weeks, for example at 3 to 4 weeks after a wrist break (StatPearls).",
+    ["https://www.orthoinfo.org/en/diseases--conditions/fractures-broken-bones/",
      "https://www.orthoinfo.org/en/treatment/internal-fixation-for-fractures/",
      "https://www.orthoinfo.org/en/diseases--conditions/femur-shaft-fractures-broken-thighbone/",
      "https://www.ncbi.nlm.nih.gov/books/NBK547694/",
-     "https://www.ncbi.nlm.nih.gov/books/NBK535435/"],
+     "https://www.ncbi.nlm.nih.gov/books/NBK536916/"],
     ["#brokenbone", "#orthopedics", "#surgery", "#anatomy", "#fracture"], "ambient-2",
     "Anyone who has had a cast, a plate or a rod, or knows someone with metal in their body. They comment their own "
     "hardware and send it to the friend who sets off airport metal detectors.",
@@ -294,7 +294,7 @@ SPINE = item(
     ["Back pain that won't go away? Get it checked.", "Which one have *you* got?"],
     "Send this to the friend who sits like this 🪑", "WAYS YOUR SPINE CAN CURVE",
     "Forward head posture: the head held forward of the shoulders; long periods looking down at phones and screens "
-    "are linked to it (StatPearls). Postural kyphosis: a rounded upper back from slouching; it is flexible and "
+    "are linked to it (Cleveland Clinic). Postural kyphosis: a rounded upper back from slouching; it is flexible and "
     "corrects when the person stands up straight, unlike Scheuermann's kyphosis (AAOS OrthoInfo). Hyperlordosis "
     "(swayback): an exaggerated inward curve of the lower back, with the pelvis tipped forward (Cleveland Clinic). "
     "Flat back: loss of the normal lumbar lordosis; as flatback syndrome it usually follows disc degeneration, "
@@ -303,8 +303,9 @@ SPINE = item(
     "around puberty; poor posture does not cause it (OrthoInfo).",
     ["https://www.orthoinfo.org/en/diseases--conditions/kyphosis-roundback-of-the-spine/",
      "https://www.orthoinfo.org/en/diseases--conditions/idiopathic-scoliosis-in-children-and-adolescents/",
-     "https://my.clevelandclinic.org/health/diseases/24093-lordosis",
-     "https://www.ncbi.nlm.nih.gov/books/NBK560741/",
+     "https://my.clevelandclinic.org/health/diseases/23908-lordosis",
+     "https://www.ncbi.nlm.nih.gov/books/NBK534858/",
+     "https://health.clevelandclinic.org/tech-neck",
      "https://www.ncbi.nlm.nih.gov/books/NBK499908/"],
     ["#posture", "#spine", "#scoliosis", "#anatomy", "#backpain"], "ambient-3",
     "Anyone who sits at a desk or looks at a phone all day, which is nearly everyone; a calm, everyday warning with "
@@ -389,14 +390,14 @@ HANDS = item(
     "that bends the fingertip is pulled off the bone when the finger is forced straight while gripping, as when "
     "grabbing a jersey; the ring finger is involved in about three quarters of cases (StatPearls). Skier's thumb: the "
     "ulnar collateral ligament on the index-finger side of the thumb's knuckle is torn when the thumb is bent back, "
-    "classically by a fall holding a ski pole (OrthoInfo). Jammed finger: a sprain of the middle knuckle (PIP joint) "
+    "classically by a fall holding a ski pole (StatPearls). Jammed finger: a sprain of the middle knuckle (PIP joint) "
     "when the fingertip is hit (OrthoInfo).",
-    ["https://www.ncbi.nlm.nih.gov/books/NBK448167/",
-     "https://www.ncbi.nlm.nih.gov/books/NBK525995/",
+    ["https://www.ncbi.nlm.nih.gov/books/NBK470428/",
+     "https://www.ncbi.nlm.nih.gov/books/NBK500035/",
      "https://www.orthoinfo.org/en/diseases--conditions/mallet-finger-baseball-finger/",
-     "https://www.ncbi.nlm.nih.gov/books/NBK525993/",
-     "https://www.orthoinfo.org/en/diseases--conditions/skiers-thumb/",
-     "https://www.orthoinfo.org/en/diseases--conditions/finger-fractures/"],
+     "https://www.ncbi.nlm.nih.gov/books/NBK545291/",
+     "https://www.ncbi.nlm.nih.gov/books/NBK482383/",
+     "https://www.orthoinfo.org/diseases--conditions/sprained-finger/"],
     ["#hand", "#sportsinjury", "#anatomy", "#boxing", "#basketball"], "ambient-4",
     "Anyone who plays ball sports, boxes, or has punched a wall in anger. They send it to the friend who punches walls "
     "and comment the one they've had.",
@@ -523,12 +524,12 @@ BURNS = item(
     "Second degree (partial thickness): into the dermis, with blisters; superficial ones are often the most painful. "
     "Third degree (full thickness): through the whole dermis; the skin can look white, leathery or charred, and may "
     "feel numb because the nerve endings are destroyed. Fourth degree: through the skin into the fat, muscle or bone "
-    "(Cleveland Clinic; StatPearls). First aid: cool the burn under cool or lukewarm running water for 20 minutes; "
-    "don't use ice, iced water, creams or butter (NHS). Get emergency care for large or deep burns, and burns to the "
-    "face, hands, feet or genitals, or chemical and electrical burns (NHS; Mayo Clinic). Not medical advice.",
+    "(Cleveland Clinic; StatPearls). First aid: hold the burn under cool running water for 20 minutes, and don't put "
+    "creams, oils or butter on it (NHS); don't use ice (Cleveland Clinic). Get emergency care for large or deep burns, "
+    "burns on the face, hands, feet or genitals, and chemical or electrical burns (NHS; Mayo Clinic). Not medical advice.",
     ["https://www.nhs.uk/conditions/burns-and-scalds/",
      "https://my.clevelandclinic.org/health/diseases/12063-burns",
-     "https://www.ncbi.nlm.nih.gov/books/NBK430795/",
+     "https://www.ncbi.nlm.nih.gov/books/NBK430730/",
      "https://www.mayoclinic.org/first-aid/first-aid-burns/basics/art-20056649"],
     ["#burns", "#firstaid", "#skin", "#anatomy", "#sunburn"], "ambient-4",
     "Everyone has had a sunburn or touched a hot pan; the first-aid line (water, no ice, no butter) is the thing worth "
@@ -571,24 +572,26 @@ MUSCLES = item(
         ["Achilles rupture. The tendon at the back of the heel snaps.", "People say it feels like being kicked."], ACHILLES),
      ty("quad", "QUAD STRAIN", ["Quad strain", "kicking, sprinting"], "pop",
         [f"Quad strain. A hard kick or a sprint {TEARS}", "the muscle at the front of the thigh."], QUAD),
-     ty("cuff", "ROTATOR CUFF", ["Rotator cuff", "overhead work"], "pop",
+     ty("cuff", "ROTATOR CUFF", ["Rotator cuff", "wear over time"], "pop",
         [f"Rotator cuff {TEAR}. A tendon of the four muscles that steady the shoulder {TEARS},",
-         "from a fall or years of overhead work."], CUFF)],
+         "from a fall, or from wear over the years."], CUFF)],
     ["achilles", "hamstring", "calf", "cuff"],
     ["Felt a pop, or can't put weight on it?", "Get it looked at by a doctor.", "Which one have *you* had?"],
     "Send this to the friend who skips the warm-up 💪", "MUSCLES AND TENDONS YOU CAN TEAR",
     "Hamstring strain: a tear in the muscles at the back of the thigh, usually while sprinting; one of the most common "
-    "sports injuries (AAOS OrthoInfo). Calf tear (tennis leg): a tear of the medial head of the gastrocnemius, the "
+    "sports injuries (AAOS OrthoInfo; StatPearls). Calf tear (tennis leg): a tear of the medial head of the gastrocnemius, the "
     "inner calf muscle, usually pushing off (StatPearls). Achilles rupture: the tendon at the back of the heel tears, "
     "often with a pop and a feeling of being kicked in the calf (Mayo Clinic). Quadriceps strain: a tear in the front "
-    "thigh muscles, most often the rectus femoris, from kicking or sprinting (StatPearls). Rotator cuff tear: a tear "
-    "in one of the tendons of the four muscles that hold the ball of the shoulder in its socket, from a fall or "
-    "repeated overhead use over years (OrthoInfo). Structured warm-up programs reduce muscle injuries in sport.",
+    "thigh muscles, common in sprinting and kicking sports (OrthoInfo). Rotator cuff tear: a tear "
+    "in one of the tendons of the four muscles that hold the ball of the shoulder in its socket, from a fall, or, most "
+    "often, wear of the tendon with age, which repeated overhead use speeds up (OrthoInfo). Warming up before sport is "
+    "recommended to help prevent muscle strains (OrthoInfo).",
     ["https://www.orthoinfo.org/en/diseases--conditions/hamstring-muscle-injuries/",
-     "https://www.ncbi.nlm.nih.gov/books/NBK546627/",
+     "https://www.ncbi.nlm.nih.gov/books/NBK534766/",
+     "https://www.ncbi.nlm.nih.gov/books/NBK558936/",
      "https://www.mayoclinic.org/diseases-conditions/achilles-tendon-rupture/symptoms-causes/syc-20353234",
      "https://www.orthoinfo.org/en/diseases--conditions/rotator-cuff-tears/",
-     "https://www.ncbi.nlm.nih.gov/books/NBK546611/"],
+     "https://www.orthoinfo.org/en/diseases--conditions/muscle-strains-in-the-thigh/"],
     ["#sportsinjury", "#muscle", "#anatomy", "#physicaltherapy", "#gym"], "ambient-5",
     "Anyone who plays a sport or lifts; most have pulled something. They send it to the friend who skips the warm-up "
     "and comment the one they've had.",
@@ -673,7 +676,7 @@ GROWTH_ITEM = item(
     "Send this to the parent of a kid who plays sports 🧒", "GROWTH PLATE FRACTURES",
     "Growth plates (physes) are layers of cartilage near the ends of children's long bones where the bone grows; they "
     "are weaker than the bone and ligaments around them, so children's injuries near joints often break through them "
-    "(AAOS OrthoInfo). The Salter-Harris types: 1, a break straight through the growth plate; 2, through the plate and "
+    "(AAOS OrthoInfo; StatPearls). The Salter-Harris types: 1, a break straight through the growth plate; 2, through the plate and "
     "up through the metaphysis (the shaft side), the most common type, about three quarters of cases; 3, through the "
     "plate and down through the epiphysis into the joint; 4, through the metaphysis, the plate and the epiphysis; 5, "
     "a crush injury of the plate, rare, with a high risk of stopping growth (OrthoInfo; StatPearls). Mnemonic SALTR: "
@@ -728,14 +731,14 @@ DISLOCATE = item(
      ty("jaw", "JAW", ["Jaw", "a huge yawn"], "pop",
         ["Jaw. A really big yawn can slide the jaw forward out of its joint,", "so the mouth won't close."], JAW),
      ty("hip", "HIP", ["Hip", "an emergency"], "pop",
-        ["Hip. It takes a huge force, like a car crash.", "It's an emergency."], HIP)],
+        ["Hip. A healthy hip takes a huge force, like a car crash.", "It's an emergency."], HIP)],
     ["shoulder", "kneecap", "elbow", "jaw"],
     ["Never pop a joint back in yourself. Get it checked.", "Which one have *you* had?"],
     "Send this to the friend whose shoulder keeps popping out 💪", "JOINTS YOU CAN DISLOCATE",
     "Shoulder: the most commonly dislocated major joint; about 95% go out the front (anterior) (AAOS OrthoInfo; "
-    "StatPearls). Kneecap: the patella slips out of its groove, almost always toward the outside (OrthoInfo). Finger: "
-    "the middle knuckle (PIP joint) most often dislocates backward (dorsally) (OrthoInfo). Elbow: most are posterior, "
-    "the forearm bones pushed behind the humerus, after a fall on an outstretched hand (OrthoInfo). Jaw: the "
+    "StatPearls). Kneecap: the patella slips out of its groove, almost always toward the outside (StatPearls). Finger: "
+    "the middle knuckle (PIP joint) most often dislocates backward (dorsally) (AAFP). Elbow: most are posterior, "
+    "the forearm bones pushed behind the humerus, after a fall on an outstretched hand (OrthoInfo; StatPearls). Jaw: the "
     "mandible's condyle slides forward out of the joint, often during a big yawn, and the mouth can't close "
     "(StatPearls). Hip: a dislocation of a healthy hip takes great force, most often a car crash, and is a medical "
     "emergency (OrthoInfo). Don't try to put a joint back in yourself; get medical help (NHS). Not medical advice.",
@@ -744,7 +747,11 @@ DISLOCATE = item(
      "https://www.orthoinfo.org/en/diseases--conditions/elbow-dislocation/",
      "https://www.orthoinfo.org/en/diseases--conditions/hip-dislocation/",
      "https://www.ncbi.nlm.nih.gov/books/NBK549809/",
-     "https://www.nhs.uk/conditions/dislocated-shoulder/"],
+     "https://www.nhs.uk/conditions/dislocated-shoulder/",
+     "https://www.ncbi.nlm.nih.gov/books/NBK557862/",
+     "https://www.ncbi.nlm.nih.gov/books/NBK538288/",
+     "https://www.ncbi.nlm.nih.gov/books/NBK470574/",
+     "https://www.aafp.org/pubs/afp/issues/2012/0415/p805.html"],
     ["#dislocation", "#sportsinjury", "#anatomy", "#shoulder", "#orthopedics"], "ambient-2",
     "Anyone who plays a contact sport, or knows the friend whose shoulder keeps popping out. They comment the one "
     "they've had, and send it to that friend.",

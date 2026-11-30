@@ -512,7 +512,7 @@
    "Send this to the friend who never wears sunscreen"
   ],
   "grid_title": "THE 4 DEGREES OF BURN",
-  "why": "First degree (superficial): only the epidermis; red, painful, no blisters; most sunburns; heals in about a week. Second degree (partial thickness): into the dermis, with blisters; superficial ones are often the most painful. Third degree (full thickness): through the whole dermis; the skin can look white, leathery or charred, and may feel numb because the nerve endings are destroyed. Fourth degree: through the skin into the fat, muscle or bone (Cleveland Clinic; StatPearls). First aid: cool the burn under cool or lukewarm running water for 20 minutes; don't use ice, iced water, creams or butter (NHS). Get emergency care for large or deep burns, and burns to the face, hands, feet or genitals, or chemical and electrical burns (NHS; Mayo Clinic). Not medical advice.",
+  "why": "First degree (superficial): only the epidermis; red, painful, no blisters; most sunburns; heals in about a week. Second degree (partial thickness): into the dermis, with blisters; superficial ones are often the most painful. Third degree (full thickness): through the whole dermis; the skin can look white, leathery or charred, and may feel numb because the nerve endings are destroyed. Fourth degree: through the skin into the fat, muscle or bone (Cleveland Clinic; StatPearls). First aid: hold the burn under cool running water for 20 minutes, and don't put creams, oils or butter on it (NHS); don't use ice (Cleveland Clinic). Get emergency care for large or deep burns, burns on the face, hands, feet or genitals, and chemical or electrical burns (NHS; Mayo Clinic). Not medical advice.",
   "hashtags": [
    "#burns",
    "#firstaid",
@@ -523,7 +523,7 @@
   "sources": [
    "https://www.nhs.uk/conditions/burns-and-scalds/",
    "https://my.clevelandclinic.org/health/diseases/12063-burns",
-   "https://www.ncbi.nlm.nih.gov/books/NBK430795/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK430730/",
    "https://www.mayoclinic.org/first-aid/first-aid-burns/basics/art-20056649"
   ],
   "credit": "3D skin layers: made in Blender for Anatomy Ace",
