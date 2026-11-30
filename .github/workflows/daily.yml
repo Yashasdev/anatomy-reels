@@ -88,6 +88,18 @@ jobs:
           for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
           exit 1
 
+  # The Mac's studio render queue (anatomy/studio.py, docs/STUDIO.md) uploads studio.json every run. If it's been quiet
+  # for 36 hours (Mac off or asleep, the queue stopped), this fails so GitHub emails Yashas.
+  studio-watchdog:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m anatomy.stock watchdog
+
   render:
     needs: plan
     if: needs.plan.outputs.slots != '[]'
