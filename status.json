@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-30T06:29:07+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46366585317",
+ "generated_at": "2026-11-30T06:40:38+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46367969910",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 23,
- "total": 179,
+ "unused": 24,
+ "total": 180,
  "posted": 156,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 43
+   "posted": 44
   }
  },
  "banks": {
@@ -63,7 +63,7 @@
   },
   "thigh": {
    "total": 12,
-   "unused": 3
+   "unused": 4
   },
   "arm": {
    "total": 14,
@@ -524,10 +524,10 @@
   {
    "slot": "2026-11-30T18:00:00-05:00",
    "day": 153,
-   "id": "thigh-09",
-   "organ": "thigh",
-   "title": "Leg Muscles",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-30-1800-thigh-09.mp4",
+   "id": "fmt-types-18",
+   "organ": null,
+   "title": "Every way you can hurt your shoulder: the 6 big ones",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-30-1800-fmt-types-18.mp4",
    "platforms": [
     "instagram",
     "tiktok"
