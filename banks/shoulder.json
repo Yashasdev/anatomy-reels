@@ -1,0 +1,94 @@
+[
+ {
+  "id": "shoulder-01",
+  "model": "shoulder",
+  "title": "The Shoulder",
+  "highlight": [
+   "Supraspinatus muscle.r",
+   "Infraspinatus muscle.r",
+   "Teres minor muscle.r",
+   "Subscapularis muscle.r"
+  ],
+  "start_degrees": 180,
+  "question": "Which muscle group is glowing?",
+  "choices": [
+   "Deltoid",
+   "Rotator cuff",
+   "Trapezius",
+   "Pectorals"
+  ],
+  "answer_index": 1,
+  "trap_index": 0,
+  "lines": [
+   "Four muscles hold your upper arm bone in its shallow socket.",
+   "Watch the glowing muscles that wrap around the shoulder blade.",
+   "Which muscle group is glowing?",
+   "The deltoid is the big rounded muscle on top. These lie deeper.",
+   "It's B. The rotator cuff.",
+   "Why it matters: they keep the arm bone's top snug in the shoulder socket."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "shoulder-02",
+  "model": "shoulder",
+  "title": "The Shoulder",
+  "highlight": [
+   "Supraspinatus muscle.r"
+  ],
+  "start_degrees": 180,
+  "distance": 1.6,
+  "focus": true,
+  "question": "Which rotator cuff muscle is glowing?",
+  "choices": [
+   "Infraspinatus",
+   "Teres minor",
+   "Supraspinatus",
+   "Subscapularis"
+  ],
+  "answer_index": 2,
+  "trap_index": 0,
+  "lines": [
+   "One rotator cuff muscle sits in a groove above the shoulder blade's ridge.",
+   "Watch the glowing muscle at the top of the shoulder blade.",
+   "Which rotator cuff muscle is it?",
+   "The infraspinatus sits below that ridge. This one sits above it.",
+   "It's C. The supraspinatus.",
+   "Why it matters: it helps you start lifting your arm out to the side."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "shoulder-03",
+  "model": "shoulder",
+  "title": "The Shoulder",
+  "highlight": [
+   "Infraspinatus muscle.r"
+  ],
+  "start_degrees": 180,
+  "distance": 1.6,
+  "focus": true,
+  "question": "What does the glowing muscle do?",
+  "choices": [
+   "Turns the arm outward",
+   "Turns the arm inward",
+   "Bends the elbow",
+   "Shrugs the shoulder"
+  ],
+  "answer_index": 0,
+  "trap_index": 1,
+  "lines": [
+   "Reach back to throw a ball, and this muscle goes to work.",
+   "Watch the glowing muscle below the ridge of the shoulder blade.",
+   "What does the glowing muscle do?",
+   "Turning the arm inward is the job of the subscapularis, on the front.",
+   "This one turns the arm outward, away from the body.",
+   "It's A. It turns the arm outward.",
+   "Why it matters: it turns the arm outward and steadies the shoulder joint."
+  ],
+  "ask_line": 2,
+  "answer_line": 5
+ }
+]

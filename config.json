@@ -24,7 +24,8 @@
     "thigh",
     "arm",
     "spine",
-    "hand"
+    "hand",
+    "shoulder"
   ],
   "r2": {
     "bucket": "anatomy-ace-reels",

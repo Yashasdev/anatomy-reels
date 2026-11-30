@@ -303,5 +303,99 @@
   ],
   "ask_line": 2,
   "answer_line": 5
+ },
+ {
+  "id": "leg-11",
+  "model": "leg",
+  "title": "The Leg",
+  "highlight": [
+   "Patella.r"
+  ],
+  "start_degrees": 0,
+  "distance": 1.4,
+  "focus": true,
+  "question": "What's its everyday name?",
+  "choices": [
+   "Shinbone",
+   "Heel bone",
+   "Ankle bone",
+   "Kneecap"
+  ],
+  "answer_index": 3,
+  "trap_index": 0,
+  "lines": [
+   "You can feel this bone moving when you bend your knee.",
+   "Watch the small glowing bone at the front of the knee.",
+   "What's its everyday name?",
+   "The shinbone is lower, in the leg. This one sits in front of the joint.",
+   "It's D. The kneecap, or patella.",
+   "Why it matters: it is the body's largest sesamoid bone, set in a tendon."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "leg-12",
+  "model": "leg",
+  "title": "The Leg",
+  "highlight": [
+   "Talus.r"
+  ],
+  "start_degrees": 90,
+  "distance": 1.6,
+  "focus": true,
+  "question": "Which ankle bone is glowing?",
+  "choices": [
+   "Talus",
+   "Calcaneus",
+   "Navicular",
+   "Cuboid"
+  ],
+  "answer_index": 0,
+  "trap_index": 1,
+  "lines": [
+   "Your whole body weight passes through this one bone.",
+   "Watch the glowing bone in the ankle, below the shin.",
+   "Which ankle bone is glowing?",
+   "The calcaneus is the heel bone, just below and behind it.",
+   "The shin bones rest on top of this bone.",
+   "It's A. The talus.",
+   "Why it matters: it passes body weight from the leg down into the foot."
+  ],
+  "ask_line": 2,
+  "answer_line": 5
+ },
+ {
+  "id": "leg-13",
+  "model": "leg",
+  "title": "The Leg",
+  "highlight": [
+   "First metatarsal bone.r",
+   "Second metatarsal bone.r",
+   "Third metatarsal bone.r",
+   "Fourth metatarsal bone.r",
+   "Fifth metatarsal bone.r"
+  ],
+  "start_degrees": 90,
+  "question": "Which foot bones are glowing?",
+  "choices": [
+   "Phalanges",
+   "Cuneiforms",
+   "Metatarsals",
+   "Tarsals"
+  ],
+  "answer_index": 2,
+  "trap_index": 3,
+  "lines": [
+   "The long bones in the middle of your foot do a lot of work.",
+   "Watch the five glowing bones between the ankle and the toes.",
+   "Which foot bones are glowing?",
+   "The tarsals are the ankle bones behind them. These are the long ones.",
+   "The toe bones, the phalanges, come after these.",
+   "It's C. The metatarsals.",
+   "Why it matters: they link the ankle bones to the toes and bear weight."
+  ],
+  "ask_line": 2,
+  "answer_line": 5
  }
 ]
