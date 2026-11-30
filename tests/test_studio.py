@@ -116,3 +116,14 @@ def test_busy_goes_by_the_program_not_a_prompt_that_mentions_blender():
     assert studio.busy(ps + "\n  104 /Applications/Blender.app/Contents/MacOS/Blender /Applications/Blender.app/Contents/MacOS/Blender -b -t 4")
     assert studio.busy("  105 /bin/bash /bin/bash scripts/render_experiments.sh")  # between its videos too
     assert studio.busy("  106 node node /x/node_modules/.bin/remotion render onetake-x out/v.mp4")
+
+
+def test_a_lock_someone_else_holds_is_left_cleanly(tmp_path, monkeypatch):
+    monkeypatch.setattr(studio, "HOME", tmp_path)
+    monkeypatch.setattr(studio, "LOCK", tmp_path / "blender.lock")
+    with studio.Lock(wait=False) as first:
+        assert first is not None
+        with studio.Lock(wait=False) as second:  # used to raise "I/O operation on closed file" on the way out
+            assert second is None
+    with studio.Lock(wait=False) as again:
+        assert again is not None

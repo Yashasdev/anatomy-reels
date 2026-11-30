@@ -190,16 +190,19 @@ class Lock:
     def __enter__(self):
         HOME.mkdir(parents=True, exist_ok=True)
         self.f = LOCK.open("w")
+        self.held = False
         try:
             fcntl.flock(self.f, fcntl.LOCK_EX | (0 if self.wait else fcntl.LOCK_NB))
         except BlockingIOError:
             self.f.close()
             return None
+        self.held = True
         return self
 
     def __exit__(self, *exc):
-        fcntl.flock(self.f, fcntl.LOCK_UN)
-        self.f.close()
+        if self.held:  # a lock we didn't get has nothing to release (this crashed every pass on Nov 30)
+            fcntl.flock(self.f, fcntl.LOCK_UN)
+            self.f.close()
 
 
 def run_paused_on_battery(cmd: list[str], cwd: Path, env: dict, out) -> int:
@@ -627,28 +630,31 @@ def current_stock(state: dict) -> dict:
 
 
 def run() -> int:
+    """One pass. The stock check, vetoes and promotions always run; only rendering needs the Blender lock, so the
+    writer holding it for its stills (sometimes for hours, waiting for another render) never stops promotions.
+    launchd's wrapper keeps two passes from running at once."""
     HOME.mkdir(parents=True, exist_ok=True)
-    with Lock(wait=False) as held:
-        if held is None:
-            log("another studio run (or the writer's stills) holds the Blender lock; leaving it")
-            return 0
-        state = read_json(STATE, {})
+    state = read_json(STATE, {})
+    try:
+        flush_waiting(state)
         try:
-            flush_waiting(state)
-            try:
-                current = current_stock(state)
-                heartbeat(state, current)
-                stock_alerts(state, current)
-            except Exception as e:  # GitHub unreachable: still render, promote next time
-                log(f"couldn't read GitHub for the stock check: {e}")
-            veto_pass(state)
-            render_next(state)
-            try:
-                promote_pass(state)
-            except Exception as e:
-                log(f"promote pass failed: {e}")
-        finally:
-            write_json(STATE, state)
+            current = current_stock(state)
+            heartbeat(state, current)
+            stock_alerts(state, current)
+        except Exception as e:  # GitHub unreachable: still render, promote next time
+            log(f"couldn't read GitHub for the stock check: {e}")
+        veto_pass(state)
+        with Lock(wait=False) as held:
+            if held is None:
+                log("the writer's stills (or another render) hold the Blender lock; no render this pass")
+            else:
+                render_next(state)
+        try:
+            promote_pass(state)
+        except Exception as e:
+            log(f"promote pass failed: {e}")
+    finally:
+        write_json(STATE, state)
     return 0
 
 
