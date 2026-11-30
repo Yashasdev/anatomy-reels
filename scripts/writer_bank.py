@@ -6,7 +6,8 @@ cases 09 and 10). Edit this file and rerun it rather than the JSON.
 
     python scripts/writer_bank.py
 
-fmt-types-33 (Every way you can break your leg) follows fmt-types-19 (break your wrist) in the same mold.
+fmt-types-33 (Every way you can break your leg) follows fmt-types-19 (break your wrist) in the same mold, and
+fmt-types-34 (Every way you can hurt your thigh) reuses the hamstring, avulsion and groin shots of fmt-types-21 and 22.
 
 Every item copies what the winners do: something breaking in the first frame (a snap with chips), the big title from
 frame 0, a change every 2-3 s, a send line naming a person. Published without hold once the queue's checks pass.
@@ -150,6 +151,21 @@ TIBIA = {"model": "leg", "parts": SHIN, "orient": [0, 0, 30],
                                                  0.2)}],
          "impacts": [0.1], "lit": ["Tibia.r", "Fibula.r"], "hurt": ["Tibia.r", "Fibula.r"],
          "pin": pt("Tibia.r", [0.5, 0.0, 0.45]), "zoom": 0.45, "chart_t": 1.0}
+
+# --- the thigh (model "hamstring" for the back of the thigh, "thigh" for the front and the inner thigh) -----------
+HAM_STRAIN = old("top_common", "hamstring")  # fmt-types-22
+AVULSION = old("top_season", "avulsion")  # fmt-types-21
+GROIN = old("top_common", "groin")  # fmt-types-22
+RF, VL, VM, SAR = "Rectus femoris muscle.r", "Vastus lateralis muscle.r", "Vastus medialis muscle.r", "Sartorius muscle.r"
+QUADS = ["Hip bone.r", "Femur.r", RF, VL, VM, SAR]
+THIGH_FRAME = [[-0.15, -0.06, 0.55], [0.0, 0.09, 1.02]]  # the groin shot's framing
+QUAD = {"model": "thigh", "parts": QUADS, "orient": [0, 0, 20], "frame": THIGH_FRAME,
+        "tears": [{"part": RF, "at": pt(RF, [0.5, 0.3, 0.6]), "normal": [0, 0, 1], "gap": 0.005, "delay": 0.1}],
+        "lit": [RF], "hurt": [RF], "ghost": [VL, VM, SAR], "pin": pt(RF, [0.5, 0.0, 0.6]), "zoom": 0.5, "chart_t": 1.0}
+BRUISE = {"model": "thigh", "parts": QUADS, "orient": [0, 0, 45], "frame": THIGH_FRAME,
+          "moves": [{"parts": QUADS, "pivot": pt("Femur.r", [0.5, 0.5, 0.5], snap=False), "keys": jolts([0.1], 0.006)}],
+          "impacts": [0.1], "lit": [VL], "hurt": [VL], "pulse": 1.2, "ghost": [RF, VM, SAR],
+          "pin": pt(VL, [0.5, 0.0, 0.55]), "zoom": 0.5, "chart_t": 1.0}
 
 ITEMS = [
     every("fmt-types-31", "hurt_foot", "foot", "One of them happens in the dark.", [
@@ -303,6 +319,48 @@ ITEMS = [
         "Skiers, snowboarders, football and soccer players, runners, and anyone with an older parent: everyone knows "
         "someone who has broken a leg. They send it to the friend who jumps off everything (a tease, and a warning), "
         "and comment which one they've had.", verb="break"),
+    every("fmt-types-34", "hurt_thigh", "thigh", "One rips a tendon off the bone.", [
+        ty("hamstring", "HAMSTRING STRAIN", ["Hamstring strain", "a flat-out sprint"], "pop",
+           ["Hamstring strain. Sprint flat out,", f"and a muscle at the back of your thigh can {TEAR}.",
+            "It's one of the most common injuries in pro soccer."], HAM_STRAIN),
+        ty("avulsion", "TORN OFF THE BONE", ["Avulsion", "a sudden split"], "pop",
+           ["Torn off the bone. Worse than a pull:", f"the hamstring tendon {TEARS} right off your sit bone.",
+            "It often takes surgery to reattach it."], AVULSION),
+        ty("quad", "QUAD STRAIN", ["Quad strain", "a hard kick"], "pop",
+           ["Quad strain. Kick a ball hard or sprint,", f"and a muscle at the front of your thigh can {TEAR}.",
+            "The usual one is the rectus femoris."], QUAD),
+        ty("bruise", "THIGH BRUISE", ["Thigh bruise", "a knee to the thigh"], "thud",
+           ["Thigh bruise. A knee or a helmet slams into your thigh,",
+            "and the muscle underneath bleeds, swells and stiffens."], BRUISE),
+        ty("groin", "INNER THIGH", ["Groin pull", "kicking, cutting"], "pop",
+           ["Inner thigh strain. Kick or cut hard,", f"and a muscle on the inside of your thigh can {TEAR}.",
+            "It's common in soccer and hockey."], GROIN),
+    ], ["hamstring", "quad", "groin", "avulsion"],
+        ["Felt a pop, or can't put weight on it? Get it checked.", "Which one have *you* had?"],
+        "Send this to your rec league teammates ⚽",
+        "Hamstring strain: a tear in one of the muscles at the back of the thigh, usually during a sprint; hamstring "
+        "injuries are the most common injury in men's professional soccer (UEFA Elite Club Injury Study). Hamstring "
+        "avulsion: the hamstring tendon pulls away from where it attaches to the pelvis at the ischial tuberosity "
+        "(the sit bone); complete avulsions often need surgery to reattach the tendon (AAOS OrthoInfo; StatPearls). "
+        "Quadriceps strain: a tear of a muscle at the front of the thigh, often from kicking or sprinting; the rectus "
+        "femoris, which crosses both the hip and the knee, is the one most often strained (StatPearls). Thigh bruise "
+        "(quadriceps contusion): a direct blow, such as a knee or helmet in contact sports, crushes the muscle "
+        "against the femur, causing bleeding, swelling and stiffness (StatPearls). Groin pull (inner thigh strain): a strain of the "
+        "adductor muscles on the inner thigh (most often the adductor longus), from kicking, cutting or quick "
+        "changes of direction; common in soccer and ice hockey (OrthoInfo; StatPearls). A pop, a big bruise, or a "
+        "leg you can't put weight on: get it checked.",
+        ["https://www.ncbi.nlm.nih.gov/books/NBK558936/",
+         "https://bjsm.bmj.com/content/45/7/553",
+         "https://www.orthoinfo.org/en/diseases--conditions/hamstring-muscle-injuries/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK541040/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK448111/",
+         "https://www.orthoinfo.org/en/diseases--conditions/muscle-contusion-bruise/",
+         "https://www.orthoinfo.org/en/diseases--conditions/groin-pull/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK557763/"],
+        ["#hamstring", "#groinpull", "#sportsinjury", "#soccer", "#anatomy"], "ambient-4",
+        "Rec league and high school soccer, football, rugby and hockey players, and runners: almost every player has "
+        "pulled or bruised a thigh. They send it to their team chat (this is us: the whole team has had one of these) "
+        "and comment which one they've had."),
 ]
 
 if __name__ == "__main__":
