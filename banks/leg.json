@@ -367,34 +367,27 @@
   "model": "leg",
   "title": "The Leg",
   "highlight": [
-   "First metatarsal bone.r",
-   "Second metatarsal bone.r",
-   "Third metatarsal bone.r",
-   "Fourth metatarsal bone.r",
-   "Fifth metatarsal bone.r"
+   "Tibia.r"
   ],
-  "start_degrees": 90,
-  "question": "Which foot bones are glowing?",
+  "start_degrees": 0,
+  "question": "Which bone forms the inner ankle bump?",
   "choices": [
-   "Phalanges",
-   "Cuneiforms",
-   "Metatarsals",
-   "Tarsals"
+   "Fibula",
+   "Talus",
+   "Tibia",
+   "Calcaneus"
   ],
   "answer_index": 2,
-  "trap_index": 3,
+  "trap_index": 0,
   "lines": [
-   "The long bones in the middle of your foot do a lot of work.",
-   "Watch the five glowing bones between the ankle and the toes.",
-   "Which foot bones are glowing?",
-   "The tarsals are the ankle bones behind them. These are the long ones.",
-   "The toe bones, the phalanges, come after these.",
-   "It's C. The metatarsals.",
-   "Why it matters: they link the ankle bones to the toes and bear weight."
+   "Feel the bump on the inside of your ankle. What bone is that?",
+   "Watch the glowing bone of the lower leg.",
+   "Which bone forms the inner ankle bump?",
+   "The fibula forms the bump on the outside of the ankle instead.",
+   "It's C. The tibia.",
+   "Why it matters: the end of the shinbone forms the inner side of the ankle."
   ],
   "ask_line": 2,
-  "answer_line": 5,
-  "focus": true,
-  "distance": 2.0
+  "answer_line": 4
  }
 ]
