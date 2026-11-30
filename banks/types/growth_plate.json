@@ -1,0 +1,1316 @@
+[
+ {
+  "id": "fmt-types-29",
+  "scene": "parts",
+  "for": "Parents of kids who play sports (the protective send) and nursing and pre-med students (the SALTR mnemonic, a save). They send it to a parent friend whose kid plays sports.",
+  "experiment": {
+   "variable": "G: a classification students save (numbered types and a mnemonic) plus a parent send",
+   "compare_with": [
+    "fmt-types-01 (11 types of fracture: 1.1M, 34% watched)",
+    "fmt-types-08 (8 movement terms: 47K, 3% shares)"
+   ],
+   "hypothesis": "A textbook classification shown on a breaking bone, with a memory trick. If students save and parents send, saves and shares per reach beat the Types averages (2.18% and 1.25%).",
+   "judge": "Instagram, at 1 day and 3 days old: % of the video watched first (the hits reached 29-36%, the flops 11-17%), then views, then shares per person reached."
+  },
+  "hold": true,
+  "title": "5 ways a kid's bone can break at the growth plate",
+  "question": "5 types of growth plate fracture. Did you know about this weak spot?",
+  "hook": "Kids have a weak spot in their bones that adults don't.",
+  "hook_title": "KIDS HAVE A WEAK SPOT ADULTS DON'T",
+  "intro": "It's the growth plate, where bones grow. It breaks 5 ways.",
+  "flash": [
+   "type1",
+   "type2",
+   "type3",
+   "type4"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "type1",
+    "label": "TYPE 1",
+    "chart": [
+     "Type 1",
+     "slipped"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Type 1. The break runs straight along the growth plate,",
+     "and the end of the bone slips off."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      0,
+      0,
+      70
+     ],
+     "frame": [
+      [
+       -0.305,
+       -0.06,
+       0.8
+      ],
+      [
+       -0.21,
+       0.07,
+       0.95
+      ]
+     ],
+     "cuts": [
+      {
+       "part": "Radius.r",
+       "planes": [
+        {
+         "at": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.8761
+          ]
+         },
+         "normal": [
+          0,
+          0,
+          1
+         ]
+        },
+        {
+         "at": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.8729
+          ]
+         },
+         "normal": [
+          0,
+          0,
+          1
+         ],
+         "only": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.866
+          ]
+         }
+        }
+       ],
+       "pieces": [
+        {
+         "near": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.8745
+          ]
+         },
+         "name": "Growth plate",
+         "kind": "cartilage",
+         "group": 1
+        },
+        {
+         "near": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.866
+          ]
+         },
+         "group": 1
+        }
+       ],
+       "always": true,
+       "delay": 0.0
+      }
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.2735,
+         -0.012,
+         0.8745
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         0,
+         0
+        ],
+        [
+         0.44999999999999996,
+         0,
+         0.0,
+         0,
+         -0.006,
+         0,
+         -0.0015
+        ],
+        [
+         4,
+         0,
+         0.0,
+         0,
+         -0.006,
+         0,
+         -0.0015
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Growth plate"
+     ],
+     "hurt": [
+      "Growth plate"
+     ],
+     "pin": {
+      "xyz": [
+       -0.2855,
+       -0.012,
+       0.8745
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2735,
+       -0.012,
+       0.8745
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.6
+    }
+   },
+   {
+    "name": "type2",
+    "label": "TYPE 2",
+    "chart": [
+     "Type 2",
+     "above"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Type 2. Along the plate, then up through the shaft.",
+     "It's the most common."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      0,
+      0,
+      70
+     ],
+     "frame": [
+      [
+       -0.305,
+       -0.06,
+       0.8
+      ],
+      [
+       -0.21,
+       0.07,
+       0.95
+      ]
+     ],
+     "cuts": [
+      {
+       "part": "Radius.r",
+       "planes": [
+        {
+         "at": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.8761
+          ]
+         },
+         "normal": [
+          0,
+          0,
+          1
+         ]
+        },
+        {
+         "at": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.8729
+          ]
+         },
+         "normal": [
+          0,
+          0,
+          1
+         ],
+         "only": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.866
+          ]
+         }
+        },
+        {
+         "at": {
+          "xyz": [
+           -0.2815,
+           -0.012,
+           0.8801
+          ]
+         },
+         "normal": [
+          -0.75,
+          0,
+          0.66
+         ],
+         "only": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.9
+          ]
+         }
+        }
+       ],
+       "pieces": [
+        {
+         "near": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.8745
+          ]
+         },
+         "name": "Growth plate",
+         "kind": "cartilage",
+         "group": 1
+        },
+        {
+         "near": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.866
+          ]
+         },
+         "group": 1
+        },
+        {
+         "near": {
+          "xyz": [
+           -0.2865,
+           -0.012,
+           0.8781
+          ]
+         },
+         "group": 1
+        }
+       ],
+       "always": true,
+       "delay": 0.0
+      }
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.2735,
+         -0.012,
+         0.8745
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         0,
+         0
+        ],
+        [
+         0.44999999999999996,
+         0,
+         6,
+         0,
+         -0.007,
+         0,
+         -0.0015
+        ],
+        [
+         4,
+         0,
+         6,
+         0,
+         -0.007,
+         0,
+         -0.0015
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Growth plate"
+     ],
+     "hurt": [
+      "Growth plate"
+     ],
+     "pin": {
+      "xyz": [
+       -0.2855,
+       -0.012,
+       0.8745
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2735,
+       -0.012,
+       0.8745
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.6
+    }
+   },
+   {
+    "name": "type3",
+    "label": "TYPE 3",
+    "chart": [
+     "Type 3",
+     "lower"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Type 3. Along the plate,",
+     "then down through the end of the bone, into the joint."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      0,
+      0,
+      70
+     ],
+     "frame": [
+      [
+       -0.305,
+       -0.06,
+       0.8
+      ],
+      [
+       -0.21,
+       0.07,
+       0.95
+      ]
+     ],
+     "cuts": [
+      {
+       "part": "Radius.r",
+       "planes": [
+        {
+         "at": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.8761
+          ]
+         },
+         "normal": [
+          0,
+          0,
+          1
+         ]
+        },
+        {
+         "at": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.8729
+          ]
+         },
+         "normal": [
+          0,
+          0,
+          1
+         ],
+         "only": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.866
+          ]
+         }
+        },
+        {
+         "at": {
+          "xyz": [
+           -0.2775,
+           -0.012,
+           0.868
+          ]
+         },
+         "normal": [
+          -1,
+          0,
+          0
+         ],
+         "only": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.866
+          ]
+         }
+        },
+        {
+         "at": {
+          "xyz": [
+           -0.2775,
+           -0.012,
+           0.8745
+          ]
+         },
+         "normal": [
+          -1,
+          0,
+          0
+         ],
+         "only": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.8745
+          ]
+         }
+        }
+       ],
+       "pieces": [
+        {
+         "near": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.8745
+          ]
+         },
+         "name": "Growth plate",
+         "kind": "cartilage"
+        },
+        {
+         "near": {
+          "xyz": [
+           -0.2855,
+           -0.012,
+           0.864
+          ]
+         },
+         "group": 1
+        },
+        {
+         "near": {
+          "xyz": [
+           -0.2855,
+           -0.012,
+           0.8745
+          ]
+         },
+         "group": 1
+        }
+       ],
+       "always": true,
+       "delay": 0.0
+      }
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.2795,
+         -0.012,
+         0.8745
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         0,
+         0
+        ],
+        [
+         0.44999999999999996,
+         0,
+         -10,
+         0,
+         -0.005,
+         0,
+         -0.0035
+        ],
+        [
+         4,
+         0,
+         -10,
+         0,
+         -0.005,
+         0,
+         -0.0035
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Growth plate"
+     ],
+     "hurt": [
+      "Growth plate"
+     ],
+     "pin": {
+      "xyz": [
+       -0.2855,
+       -0.012,
+       0.8745
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2735,
+       -0.012,
+       0.8745
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.6
+    }
+   },
+   {
+    "name": "type4",
+    "label": "TYPE 4",
+    "chart": [
+     "Type 4",
+     "through"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Type 4. Straight through the shaft,",
+     "the plate, and the end of the bone."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      0,
+      0,
+      70
+     ],
+     "frame": [
+      [
+       -0.305,
+       -0.06,
+       0.8
+      ],
+      [
+       -0.21,
+       0.07,
+       0.95
+      ]
+     ],
+     "cuts": [
+      {
+       "part": "Radius.r",
+       "planes": [
+        {
+         "at": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.8761
+          ]
+         },
+         "normal": [
+          0,
+          0,
+          1
+         ]
+        },
+        {
+         "at": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.8729
+          ]
+         },
+         "normal": [
+          0,
+          0,
+          1
+         ],
+         "only": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.866
+          ]
+         }
+        },
+        {
+         "at": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.896
+          ]
+         },
+         "normal": [
+          0,
+          0,
+          1
+         ],
+         "only": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.886
+          ]
+         }
+        },
+        {
+         "at": {
+          "xyz": [
+           -0.2775,
+           -0.012,
+           0.885
+          ]
+         },
+         "normal": [
+          -1,
+          0,
+          0
+         ],
+         "only": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.886
+          ]
+         }
+        },
+        {
+         "at": {
+          "xyz": [
+           -0.2775,
+           -0.012,
+           0.868
+          ]
+         },
+         "normal": [
+          -1,
+          0,
+          0
+         ],
+         "only": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.866
+          ]
+         }
+        },
+        {
+         "at": {
+          "xyz": [
+           -0.2775,
+           -0.012,
+           0.8745
+          ]
+         },
+         "normal": [
+          -1,
+          0,
+          0
+         ],
+         "only": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.8745
+          ]
+         }
+        }
+       ],
+       "pieces": [
+        {
+         "near": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.8745
+          ]
+         },
+         "name": "Growth plate",
+         "kind": "cartilage"
+        },
+        {
+         "near": {
+          "xyz": [
+           -0.2865,
+           -0.012,
+           0.886
+          ]
+         },
+         "group": 1
+        },
+        {
+         "near": {
+          "xyz": [
+           -0.2855,
+           -0.012,
+           0.864
+          ]
+         },
+         "group": 1
+        },
+        {
+         "near": {
+          "xyz": [
+           -0.2855,
+           -0.012,
+           0.8745
+          ]
+         },
+         "group": 1
+        }
+       ],
+       "always": true,
+       "delay": 0.0
+      }
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.2795,
+         -0.012,
+         0.8745
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         0,
+         0
+        ],
+        [
+         0.44999999999999996,
+         0,
+         -8,
+         0,
+         -0.0045,
+         0,
+         -0.004
+        ],
+        [
+         4,
+         0,
+         -8,
+         0,
+         -0.0045,
+         0,
+         -0.004
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Growth plate"
+     ],
+     "hurt": [
+      "Growth plate"
+     ],
+     "pin": {
+      "xyz": [
+       -0.2855,
+       -0.012,
+       0.8745
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2735,
+       -0.012,
+       0.8745
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.6
+    }
+   },
+   {
+    "name": "type5",
+    "label": "TYPE 5",
+    "chart": [
+     "Type 5",
+     "rammed"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Type 5. The growth plate gets crushed.",
+     "It's rare, but it can stop the bone from growing."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      0,
+      0,
+      70
+     ],
+     "frame": [
+      [
+       -0.305,
+       -0.06,
+       0.8
+      ],
+      [
+       -0.21,
+       0.07,
+       0.95
+      ]
+     ],
+     "cuts": [
+      {
+       "part": "Radius.r",
+       "planes": [
+        {
+         "at": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.8761
+          ]
+         },
+         "normal": [
+          0,
+          0,
+          1
+         ]
+        },
+        {
+         "at": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.8729
+          ]
+         },
+         "normal": [
+          0,
+          0,
+          1
+         ],
+         "only": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.866
+          ]
+         }
+        }
+       ],
+       "pieces": [
+        {
+         "near": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.8745
+          ]
+         },
+         "name": "Growth plate",
+         "kind": "cartilage"
+        },
+        {
+         "near": {
+          "xyz": [
+           -0.2735,
+           -0.012,
+           0.866
+          ]
+         },
+         "group": 1
+        }
+       ],
+       "always": true,
+       "delay": 0.0
+      }
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.2735,
+         -0.012,
+         0.8745
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         0,
+         0
+        ],
+        [
+         0.3,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0.0022
+        ],
+        [
+         4,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0.0022
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Growth plate"
+     ],
+     "hurt": [
+      "Growth plate"
+     ],
+     "pin": {
+      "xyz": [
+       -0.2855,
+       -0.012,
+       0.8745
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2735,
+       -0.012,
+       0.8745
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.6,
+     "pulse": 1.1
+    }
+   }
+  ],
+  "outro": [
+   "Medical students remember them as [SALTR](sˈɔːltɚ):",
+   "slipped, above, lower, through, rammed.",
+   "Kid hurt near a joint, and it swells or won't stop hurting?",
+   "See a doctor soon.",
+   "Send this to the parent of a kid who plays sports"
+  ],
+  "grid_title": "GROWTH PLATE FRACTURES",
+  "why": "Growth plates (physes) are layers of cartilage near the ends of children's long bones where the bone grows; they are weaker than the bone and ligaments around them, so children's injuries near joints often break through them (AAOS OrthoInfo). The Salter-Harris types: 1, a break straight through the growth plate; 2, through the plate and up through the metaphysis (the shaft side), the most common type, about three quarters of cases; 3, through the plate and down through the epiphysis into the joint; 4, through the metaphysis, the plate and the epiphysis; 5, a crush injury of the plate, rare, with a high risk of stopping growth (OrthoInfo; StatPearls). Mnemonic SALTR: slipped, above, lower, through, rammed. A child with pain near a joint after an injury, or pain that doesn't go away, should be seen promptly; some of these breaks don't show on X-ray (OrthoInfo). The bone shown is an adult radius with the growth plate drawn in. Not medical advice.",
+  "hashtags": [
+   "#growthplate",
+   "#pediatrics",
+   "#fracture",
+   "#premed",
+   "#anatomy"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/growth-plate-fractures/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK430688/",
+   "https://radiopaedia.org/articles/salter-harris-classification"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the parent of a kid who plays sports 🧒",
+  "music": "ambient-3"
+ }
+]

@@ -703,6 +703,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- pulse .*?# --- end pulse\n\n", "", text, flags=re.S)
     if not any(sh.get("model") == "pills" for sh in shows):
         text = re.sub(r"# --- pills .*?# --- end pills\n\n", "", text, flags=re.S)
+    if not any(sh.get("props") or sh.get("tint") or sh.get("cuts") or sh.get("model") == "skin" for sh in shows):
+        text = re.sub(r"# --- props .*?# --- end props\n\n", "", text, flags=re.S)
     if not any(sh.get("calm") for sh in shows):
         text = re.sub(r"# --- calm .*?# --- end calm\n\n", "", text, flags=re.S)
     if not any(sh.get("blobs") or sh.get("chart_hide") or sh.get("ghost_alpha") or sh.get("chart_frame") or sh.get("model") in ("cells", "skeleton") or sh.get("pin", {}).get("group") for sh in shows):

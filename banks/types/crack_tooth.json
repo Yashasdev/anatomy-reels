@@ -1,0 +1,578 @@
+[
+ {
+  "id": "fmt-types-26",
+  "scene": "parts",
+  "for": "Everyone has teeth; most adults have craze lines and many know the bite-down pain. They send it to the friend who chews ice and comment the one they've had.",
+  "experiment": {
+   "variable": "E: the fracture format on something that isn't bone (a tooth cracking)",
+   "compare_with": [
+    "fmt-types-01 (11 types of fracture: 1.1M, 34% watched)",
+    "fmt-types-19 (every way you can break your wrist)"
+   ],
+   "hypothesis": "The same cracking-on-screen mechanic on an object everyone owns. If the mechanic travels, it lands near 29-34% watched.",
+   "judge": "Instagram, at 1 day and 3 days old: % of the video watched first (the hits reached 29-36%, the flops 11-17%), then views, then shares per person reached."
+  },
+  "hold": true,
+  "title": "Every way you can crack a tooth: the 5 kinds",
+  "question": "5 ways a tooth cracks. Which one have you had?",
+  "hook": "Every way you can crack a tooth. One of them doesn't hurt at all.",
+  "hook_title": "EVERY WAY YOU CAN CRACK A TOOTH",
+  "intro": "Here are the 5 kinds.",
+  "flash": [
+   "cusp",
+   "split",
+   "cracked",
+   "craze"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "craze",
+    "label": "CRAZE LINES",
+    "chart": [
+     "Craze lines",
+     "harmless"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Craze lines. Tiny cracks in the outer enamel.",
+     "Most adults have them, and they don't hurt."
+    ],
+    "show": {
+     "model": "teeth",
+     "parts": [
+      "Lower first molar tooth.r"
+     ],
+     "orient": [
+      8,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.0315,
+       -0.068,
+       1.511
+      ],
+      [
+       -0.0135,
+       -0.0465,
+       1.5355
+      ]
+     ],
+     "cracks": [
+      {
+       "part": "Lower first molar tooth.r",
+       "from": {
+        "part": "Lower first molar tooth.r",
+        "at": [
+         0.0,
+         0.3,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Lower first molar tooth.r",
+        "at": [
+         0.0,
+         0.32,
+         0.72
+        ]
+       },
+       "steps": [
+        0.0
+       ],
+       "width": 6e-05,
+       "jag": 3e-05,
+       "seed": 4
+      },
+      {
+       "part": "Lower first molar tooth.r",
+       "from": {
+        "part": "Lower first molar tooth.r",
+        "at": [
+         0.0,
+         0.55,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Lower first molar tooth.r",
+        "at": [
+         0.0,
+         0.52,
+         0.68
+        ]
+       },
+       "steps": [
+        0.35
+       ],
+       "width": 6e-05,
+       "jag": 3e-05,
+       "seed": 5
+      },
+      {
+       "part": "Lower first molar tooth.r",
+       "from": {
+        "part": "Lower first molar tooth.r",
+        "at": [
+         0.0,
+         0.78,
+         0.98
+        ]
+       },
+       "to": {
+        "part": "Lower first molar tooth.r",
+        "at": [
+         0.0,
+         0.8,
+         0.74
+        ]
+       },
+       "steps": [
+        0.7
+       ],
+       "width": 6e-05,
+       "jag": 3e-05,
+       "seed": 6
+      }
+     ],
+     "pin": {
+      "part": "Lower first molar tooth.r",
+      "at": [
+       0.0,
+       0.55,
+       0.85
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.5
+    }
+   },
+   {
+    "name": "cusp",
+    "label": "FRACTURED CUSP",
+    "chart": [
+     "Fractured cusp",
+     "a corner breaks"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Fractured cusp. A pointed corner of a back tooth breaks off,",
+     "often next to a filling."
+    ],
+    "show": {
+     "model": "teeth",
+     "parts": [
+      "Lower first molar tooth.r"
+     ],
+     "orient": [
+      8,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.0315,
+       -0.068,
+       1.511
+      ],
+      [
+       -0.0135,
+       -0.0465,
+       1.5355
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "part": "Lower first molar tooth.r",
+        "at": [
+         0.2,
+         0.8,
+         0.85
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         14,
+         0,
+         10,
+         -0.0009,
+         0.0007,
+         0.0009
+        ],
+        [
+         3,
+         14,
+         0,
+         10,
+         -0.0009,
+         0.0007,
+         0.0009
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Lower first molar tooth.r",
+       "at": {
+        "part": "Lower first molar tooth.r",
+        "at": [
+         0.25,
+         0.75,
+         0.82
+        ],
+        "snap": false
+       },
+       "normal": [
+        -0.6,
+        0.5,
+        0.65
+       ],
+       "jagged": 0.002,
+       "seed": 13,
+       "gap": 0.0002,
+       "delay": 0.2,
+       "chips": 8,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "pin": {
+      "part": "Lower first molar tooth.r",
+      "at": [
+       0.1,
+       0.85,
+       0.95
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.5
+    }
+   },
+   {
+    "name": "cracked",
+    "label": "CRACKED TOOTH",
+    "chart": [
+     "Cracked tooth",
+     "top to root"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Cracked tooth. A crack runs from the chewing surface",
+     "down toward the root.",
+     "It can hurt when you bite, or when you drink something cold."
+    ],
+    "show": {
+     "model": "teeth",
+     "parts": [
+      "Lower first molar tooth.r"
+     ],
+     "orient": [
+      8,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.0315,
+       -0.068,
+       1.511
+      ],
+      [
+       -0.0135,
+       -0.0465,
+       1.5355
+      ]
+     ],
+     "cracks": [
+      {
+       "part": "Lower first molar tooth.r",
+       "from": {
+        "part": "Lower first molar tooth.r",
+        "at": [
+         0.0,
+         0.5,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Lower first molar tooth.r",
+        "at": [
+         0.0,
+         0.5,
+         0.42
+        ]
+       },
+       "steps": [
+        0.0,
+        0.6,
+        1.2,
+        1.8
+       ],
+       "width": 8e-05,
+       "jag": 4e-05,
+       "seed": 7
+      }
+     ],
+     "pin": {
+      "part": "Lower first molar tooth.r",
+      "at": [
+       0.0,
+       0.5,
+       0.7
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 2.4
+    }
+   },
+   {
+    "name": "split",
+    "label": "SPLIT TOOTH",
+    "chart": [
+     "Split tooth",
+     "two pieces"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Split tooth. Leave a cracked tooth alone,",
+     "and it can split into two pieces."
+    ],
+    "show": {
+     "model": "teeth",
+     "parts": [
+      "Lower first molar tooth.r"
+     ],
+     "orient": [
+      8,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.0315,
+       -0.068,
+       1.511
+      ],
+      [
+       -0.0135,
+       -0.0465,
+       1.5355
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "part": "Lower first molar tooth.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0,
+         0
+        ],
+        [
+         0.5,
+         0,
+         9,
+         0,
+         0,
+         0.0012,
+         0.0002
+        ],
+        [
+         3,
+         0,
+         9,
+         0,
+         0,
+         0.0012,
+         0.0002
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Lower first molar tooth.r",
+       "at": {
+        "part": "Lower first molar tooth.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "snap": false
+       },
+       "normal": [
+        0,
+        1,
+        0.05
+       ],
+       "jagged": 0.0026,
+       "seed": 17,
+       "gap": 0.0003,
+       "delay": 0.2,
+       "chips": 10,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "pin": {
+      "part": "Lower first molar tooth.r",
+      "at": [
+       0.0,
+       0.5,
+       0.9
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 1.5
+    }
+   },
+   {
+    "name": "root",
+    "label": "VERTICAL ROOT",
+    "chart": [
+     "Root fracture",
+     "hidden by the gum"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Vertical root fracture. The crack starts in the root, below the gum,",
+     "so you might not see it at all."
+    ],
+    "show": {
+     "model": "teeth",
+     "parts": [
+      "Lower first molar tooth.r"
+     ],
+     "orient": [
+      8,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.0315,
+       -0.068,
+       1.511
+      ],
+      [
+       -0.0135,
+       -0.0465,
+       1.5355
+      ]
+     ],
+     "cracks": [
+      {
+       "part": "Lower first molar tooth.r",
+       "from": {
+        "part": "Lower first molar tooth.r",
+        "at": [
+         0.0,
+         0.42,
+         0.02
+        ]
+       },
+       "to": {
+        "part": "Lower first molar tooth.r",
+        "at": [
+         0.0,
+         0.45,
+         0.45
+        ]
+       },
+       "steps": [
+        0.0,
+        0.6,
+        1.2
+       ],
+       "width": 7e-05,
+       "jag": 4e-05,
+       "seed": 9
+      }
+     ],
+     "pin": {
+      "part": "Lower first molar tooth.r",
+      "at": [
+       0.0,
+       0.45,
+       0.25
+      ]
+     },
+     "focus": {
+      "part": "Lower first molar tooth.r",
+      "at": [
+       0.0,
+       0.45,
+       0.3
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 2.0
+    }
+   }
+  ],
+  "outro": [
+   "Pain when you bite down? See a dentist.",
+   "Which one have *you* had?",
+   "Send this to the friend who chews ice"
+  ],
+  "grid_title": "WAYS TO CRACK A TOOTH",
+  "why": "The American Association of Endodontists names five kinds of cracked teeth. Craze lines: tiny cracks in the outer enamel only; common in adult teeth, painless, and usually need no treatment. Fractured cusp: a pointed chewing corner breaks off, often around a filling; it seldom damages the pulp, so it usually isn't very painful. Cracked tooth: a crack from the chewing surface toward the root; pain on biting, and sensitivity to heat and cold. Split tooth: often the result of a cracked tooth left untreated, the tooth separates into segments. Vertical root fracture: a crack that begins in the root and extends toward the chewing surface; there may be few signs, and it may only be found when the gum or bone around it gets infected (AAE). Chewing ice and hard foods is a known cause (AAE; Cleveland Clinic).",
+  "hashtags": [
+   "#teeth",
+   "#dentist",
+   "#dental",
+   "#anatomy",
+   "#tooth"
+  ],
+  "sources": [
+   "https://www.aae.org/patients/dental-symptoms/cracked-teeth/",
+   "https://my.clevelandclinic.org/health/diseases/21628-fractured-tooth-cracked-tooth",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4606573"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who chews ice 🦷",
+  "music": "ambient-1"
+ }
+]

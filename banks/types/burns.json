@@ -1,0 +1,533 @@
+[
+ {
+  "id": "fmt-types-27",
+  "scene": "parts",
+  "for": "Everyone has had a sunburn or touched a hot pan; the first-aid line (water, no ice, no butter) is the thing worth passing on. They send it to the friend who never wears sunscreen, or the one who puts butter on burns.",
+  "experiment": {
+   "variable": "F: a calm first-aid warning in the studio look (skin layers darkening, no gore)",
+   "compare_with": [
+    "fmt-types-01 (11 types of fracture: 1.1M, 34% watched)",
+    "fmt-types-11 (types of back pain: a flop)"
+   ],
+   "hypothesis": "Depth you can see happening layer by layer, plus a first-aid line people pass on. If an action line drives sends, shares per reach beat the Types average (1.25%).",
+   "judge": "Instagram, at 1 day and 3 days old: % of the video watched first (the hits reached 29-36%, the flops 11-17%), then views, then shares per person reached."
+  },
+  "hold": true,
+  "title": "Every degree of burn: the 4 depths",
+  "question": "4 degrees of burn. Which one have you had?",
+  "hook": "Every degree of burn. You've almost definitely had the first one.",
+  "hook_title": "EVERY DEGREE OF BURN",
+  "intro": "Here's how deep each of the 4 goes.",
+  "flash": [
+   "first",
+   "second",
+   "third",
+   "fourth"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "first",
+    "label": "FIRST DEGREE",
+    "chart": [
+     "First degree",
+     "top layer only"
+    ],
+    "sound": "none",
+    "lines": [
+     "First degree. Only the top layer of skin.",
+     "It's red and sore, like most sunburns.",
+     "It usually heals in about a week."
+    ],
+    "show": {
+     "model": "skin",
+     "parts": [
+      "Epidermis",
+      "Epidermis burn",
+      "Dermis",
+      "Dermis burn",
+      "Fat",
+      "Fat burn",
+      "Muscle",
+      "Muscle burn",
+      "Bone",
+      "Bone burn",
+      "Nerve"
+     ],
+     "orient": [
+      32,
+      0,
+      22
+     ],
+     "frame": [
+      [
+       -0.065,
+       -0.032,
+       -0.05
+      ],
+      [
+       0.065,
+       0.032,
+       0.002
+      ]
+     ],
+     "tint": [
+      {
+       "parts": [
+        "Epidermis burn"
+       ],
+       "to": [
+        0.78,
+        0.13,
+        0.1
+       ],
+       "at": [
+        0.0,
+        0.8
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       0.0,
+       -0.032,
+       -0.0015
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.0,
+       -0.02,
+       -0.012
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 2.2
+    }
+   },
+   {
+    "name": "second",
+    "label": "SECOND DEGREE",
+    "chart": [
+     "Second degree",
+     "blisters"
+    ],
+    "sound": "none",
+    "lines": [
+     "Second degree. Into the layer below, so the skin blisters.",
+     "These are often the most painful."
+    ],
+    "show": {
+     "model": "skin",
+     "parts": [
+      "Epidermis",
+      "Epidermis burn",
+      "Dermis",
+      "Dermis burn",
+      "Fat",
+      "Fat burn",
+      "Muscle",
+      "Muscle burn",
+      "Bone",
+      "Bone burn",
+      "Nerve"
+     ],
+     "orient": [
+      32,
+      0,
+      22
+     ],
+     "frame": [
+      [
+       -0.065,
+       -0.032,
+       -0.05
+      ],
+      [
+       0.065,
+       0.032,
+       0.002
+      ]
+     ],
+     "tint": [
+      {
+       "parts": [
+        "Epidermis burn"
+       ],
+       "to": [
+        0.74,
+        0.12,
+        0.09
+       ],
+       "at": [
+        0.0,
+        0.6
+       ]
+      },
+      {
+       "parts": [
+        "Dermis burn"
+       ],
+       "to": [
+        0.66,
+        0.08,
+        0.07
+       ],
+       "at": [
+        0.2,
+        1.0
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       0.0,
+       -0.032,
+       -0.006
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.0,
+       -0.02,
+       -0.012
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 2.4,
+     "blobs": [
+      {
+       "name": "Blister 1",
+       "at": {
+        "xyz": [
+         -0.008,
+         -0.008,
+         0.0
+        ]
+       },
+       "size": [
+        0.009,
+        0.0072,
+        0.00405
+       ],
+       "kind": "blister",
+       "grow": [
+        0.5,
+        1.1
+       ]
+      },
+      {
+       "name": "Blister 2",
+       "at": {
+        "xyz": [
+         0.012,
+         0.004,
+         0.0
+        ]
+       },
+       "size": [
+        0.007,
+        0.005600000000000001,
+        0.00315
+       ],
+       "kind": "blister",
+       "grow": [
+        0.75,
+        1.35
+       ]
+      },
+      {
+       "name": "Blister 3",
+       "at": {
+        "xyz": [
+         0.001,
+         0.014,
+         0.0
+        ]
+       },
+       "size": [
+        0.006,
+        0.0048000000000000004,
+        0.0027
+       ],
+       "kind": "blister",
+       "grow": [
+        1.0,
+        1.6
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "name": "third",
+    "label": "THIRD DEGREE",
+    "chart": [
+     "Third degree",
+     "every skin layer"
+    ],
+    "sound": "none",
+    "lines": [
+     "Third degree. Through every layer of skin.",
+     "It can look white or charred.",
+     "It may not hurt much, because the nerves there are burned."
+    ],
+    "show": {
+     "model": "skin",
+     "parts": [
+      "Epidermis",
+      "Epidermis burn",
+      "Dermis",
+      "Dermis burn",
+      "Fat",
+      "Fat burn",
+      "Muscle",
+      "Muscle burn",
+      "Bone",
+      "Bone burn",
+      "Nerve"
+     ],
+     "orient": [
+      32,
+      0,
+      22
+     ],
+     "frame": [
+      [
+       -0.065,
+       -0.032,
+       -0.05
+      ],
+      [
+       0.065,
+       0.032,
+       0.002
+      ]
+     ],
+     "tint": [
+      {
+       "parts": [
+        "Epidermis burn"
+       ],
+       "to": [
+        0.09,
+        0.055,
+        0.04
+       ],
+       "at": [
+        0.0,
+        0.6
+       ]
+      },
+      {
+       "parts": [
+        "Dermis burn"
+       ],
+       "to": [
+        0.88,
+        0.84,
+        0.76
+       ],
+       "at": [
+        0.2,
+        1.0
+       ]
+      },
+      {
+       "parts": [
+        "Nerve"
+       ],
+       "to": [
+        0.25,
+        0.2,
+        0.16
+       ],
+       "at": [
+        0.6,
+        1.4
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       0.0,
+       -0.032,
+       -0.008
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.0,
+       -0.02,
+       -0.012
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 2.2
+    }
+   },
+   {
+    "name": "fourth",
+    "label": "FOURTH DEGREE",
+    "chart": [
+     "Fourth degree",
+     "fat, muscle, bone"
+    ],
+    "sound": "none",
+    "lines": [
+     "Fourth degree. Past the skin,",
+     "into the fat, the muscle, or even the bone."
+    ],
+    "show": {
+     "model": "skin",
+     "parts": [
+      "Epidermis",
+      "Epidermis burn",
+      "Dermis",
+      "Dermis burn",
+      "Fat",
+      "Fat burn",
+      "Muscle",
+      "Muscle burn",
+      "Bone",
+      "Bone burn",
+      "Nerve"
+     ],
+     "orient": [
+      32,
+      0,
+      22
+     ],
+     "frame": [
+      [
+       -0.065,
+       -0.032,
+       -0.05
+      ],
+      [
+       0.065,
+       0.032,
+       0.002
+      ]
+     ],
+     "tint": [
+      {
+       "parts": [
+        "Epidermis burn",
+        "Dermis burn"
+       ],
+       "to": [
+        0.09,
+        0.055,
+        0.04
+       ],
+       "at": [
+        0.0,
+        0.6
+       ]
+      },
+      {
+       "parts": [
+        "Fat burn"
+       ],
+       "to": [
+        0.2,
+        0.11,
+        0.05
+       ],
+       "at": [
+        0.4,
+        1.0
+       ]
+      },
+      {
+       "parts": [
+        "Muscle burn"
+       ],
+       "to": [
+        0.14,
+        0.05,
+        0.035
+       ],
+       "at": [
+        0.8,
+        1.4
+       ]
+      },
+      {
+       "parts": [
+        "Bone burn"
+       ],
+       "to": [
+        0.32,
+        0.28,
+        0.24
+       ],
+       "at": [
+        1.2,
+        1.8
+       ]
+      },
+      {
+       "parts": [
+        "Nerve"
+       ],
+       "to": [
+        0.25,
+        0.2,
+        0.16
+       ],
+       "at": [
+        0.3,
+        1.0
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       0.0,
+       -0.032,
+       -0.03
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.0,
+       -0.02,
+       -0.012
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 2.4
+    }
+   }
+  ],
+  "outro": [
+   "Burned? Cool it under running water for 20 minutes.",
+   "No ice, and no butter.",
+   "A big burn, a deep one, or one on the face? Go to the ER.",
+   "Which one have *you* had?",
+   "Send this to the friend who never wears sunscreen"
+  ],
+  "grid_title": "THE 4 DEGREES OF BURN",
+  "why": "First degree (superficial): only the epidermis; red, painful, no blisters; most sunburns; heals in about a week. Second degree (partial thickness): into the dermis, with blisters; superficial ones are often the most painful. Third degree (full thickness): through the whole dermis; the skin can look white, leathery or charred, and may feel numb because the nerve endings are destroyed. Fourth degree: through the skin into the fat, muscle or bone (Cleveland Clinic; StatPearls). First aid: cool the burn under cool or lukewarm running water for 20 minutes; don't use ice, iced water, creams or butter (NHS). Get emergency care for large or deep burns, and burns to the face, hands, feet or genitals, or chemical and electrical burns (NHS; Mayo Clinic). Not medical advice.",
+  "hashtags": [
+   "#burns",
+   "#firstaid",
+   "#skin",
+   "#anatomy",
+   "#sunburn"
+  ],
+  "sources": [
+   "https://www.nhs.uk/conditions/burns-and-scalds/",
+   "https://my.clevelandclinic.org/health/diseases/12063-burns",
+   "https://www.ncbi.nlm.nih.gov/books/NBK430795/",
+   "https://www.mayoclinic.org/first-aid/first-aid-burns/basics/art-20056649"
+  ],
+  "credit": "3D skin layers: made in Blender for Anatomy Ace",
+  "send": "Send this to the friend who never wears sunscreen 🔥",
+  "music": "ambient-4"
+ }
+]

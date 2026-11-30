@@ -1,0 +1,895 @@
+[
+ {
+  "id": "fmt-types-23",
+  "scene": "parts",
+  "for": "Anyone who has had a cast, a plate or a rod, or knows someone with metal in their body. They comment their own hardware and send it to the friend who sets off airport metal detectors.",
+  "experiment": {
+   "variable": "C: the fracture hit's sequel (fixing instead of breaking)",
+   "compare_with": [
+    "fmt-types-01 (11 types of fracture: 1.1M, 34% watched)",
+    "fmt-types-05 (6 fractures and how you get them)"
+   ],
+   "hypothesis": "The same bones breaking on screen, then something satisfying happens to them (metal sliding into place). If repair is as watchable as breaking, it lands near the fracture hit's 34% watched.",
+   "judge": "Instagram, at 1 day and 3 days old: % of the video watched first (the hits reached 29-36%, the flops 11-17%), then views, then shares per person reached."
+  },
+  "hold": true,
+  "title": "How doctors fix a broken bone: 5 ways",
+  "question": "5 ways doctors fix a broken bone. Which one have you had?",
+  "hook": "How doctors fix a broken bone. Some of this metal stays in for life.",
+  "hook_title": "HOW DOCTORS FIX A BROKEN BONE",
+  "intro": "Here are 5 ways.",
+  "flash": [
+   "cast",
+   "plate",
+   "rod",
+   "exfix"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "cast",
+    "label": "CAST",
+    "chart": [
+     "Cast",
+     "holds it still"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Cast. If the bone lines up, or can be pushed back in line,",
+     "a hard cast holds it still while it heals."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -40
+     ],
+     "frame": [
+      [
+       -0.135,
+       -0.03,
+       0.06
+      ],
+      [
+       -0.03,
+       0.08,
+       0.44
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Tibia.r",
+       "at": {
+        "xyz": [
+         -0.0743,
+         0.0318,
+         0.25
+        ]
+       },
+       "normal": [
+        0.1,
+        0,
+        1
+       ],
+       "jagged": 0.0026,
+       "seed": 31,
+       "gap": 0.0012,
+       "delay": 0.05,
+       "chips": 22
+      }
+     ],
+     "props": [
+      {
+       "name": "Cast",
+       "shape": "tube",
+       "kind": "cast",
+       "from": {
+        "xyz": [
+         -0.085,
+         0.036,
+         0.41
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.082,
+         0.038,
+         0.09
+        ]
+       },
+       "radius": 0.043,
+       "alpha": 0.42,
+       "at": 1.0,
+       "dur": 0.6,
+       "slide": [
+        0,
+        0,
+        0.2
+       ]
+      }
+     ],
+     "lit": [
+      "Tibia.r"
+     ],
+     "hurt": [
+      "Tibia.r"
+     ],
+     "pin": {
+      "xyz": [
+       -0.0623,
+       0.0218,
+       0.25
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.0743,
+       0.0318,
+       0.25
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 2.4
+    }
+   },
+   {
+    "name": "plate",
+    "label": "PLATE & SCREWS",
+    "chart": [
+     "Plate & screws",
+     "on the outside"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Plate and screws. A metal plate is screwed across the break",
+     "to hold the pieces in line.",
+     "Many plates are never taken out."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -40
+     ],
+     "frame": [
+      [
+       -0.135,
+       -0.03,
+       0.06
+      ],
+      [
+       -0.03,
+       0.08,
+       0.44
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Tibia.r",
+       "at": {
+        "xyz": [
+         -0.0743,
+         0.0318,
+         0.25
+        ]
+       },
+       "normal": [
+        0.5,
+        0,
+        1
+       ],
+       "jagged": 0.0026,
+       "seed": 37,
+       "gap": 0.0045,
+       "delay": 0.05,
+       "chips": 22
+      }
+     ],
+     "props": [
+      {
+       "name": "Plate",
+       "shape": "plate",
+       "kind": "metal",
+       "from": {
+        "xyz": [
+         -0.0676,
+         0.0149,
+         0.33
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0649,
+         0.0196,
+         0.17
+        ]
+       },
+       "width": 0.012,
+       "thick": 0.0028,
+       "facing": [
+        0.55,
+        -0.83,
+        0.0
+       ],
+       "screws": 6,
+       "screw_len": 0.026,
+       "at": 0.9,
+       "dur": 0.5,
+       "slide": [
+        0.04,
+        -0.07,
+        0
+       ]
+      }
+     ],
+     "lit": [
+      "Plate"
+     ],
+     "hurt": [
+      "Tibia.r"
+     ],
+     "pin": {
+      "xyz": [
+       -0.0594,
+       0.0113,
+       0.29
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.0743,
+       0.0318,
+       0.25
+      ]
+     },
+     "zoom": 0.62,
+     "chart_t": 2.4
+    }
+   },
+   {
+    "name": "rod",
+    "label": "ROD",
+    "chart": [
+     "Rod",
+     "down the middle"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Rod. For a break in the thigh bone's shaft,",
+     "a metal rod goes down the marrow canal in the middle."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r"
+     ],
+     "orient": [
+      0,
+      0,
+      25
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.42
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Femur.r",
+       "at": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0.2,
+        0.3,
+        1
+       ],
+       "jagged": 0.0024,
+       "seed": 11,
+       "gap": 0.004,
+       "delay": 0.05,
+       "chips": 24
+      }
+     ],
+     "lit": [
+      "Rod"
+     ],
+     "hurt": [
+      "Femur.r"
+     ],
+     "pin": {
+      "xyz": [
+       -0.09,
+       0.02,
+       0.69
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 2.6,
+     "ghost": [
+      "Femur.r"
+     ],
+     "ghost_alpha": 0.4,
+     "props": [
+      {
+       "name": "Rod",
+       "shape": "rod",
+       "kind": "metal",
+       "from": {
+        "xyz": [
+         -0.118,
+         0.012,
+         0.86
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.074,
+         0.026,
+         0.5
+        ]
+       },
+       "radius": 0.0052,
+       "head": 0.0,
+       "at": 0.8,
+       "dur": 1.1,
+       "slide": [
+        0.044,
+        0.014,
+        -0.36
+       ]
+      },
+      {
+       "name": "Rod screw",
+       "shape": "rod",
+       "kind": "metal",
+       "from": {
+        "xyz": [
+         -0.052,
+         0.024,
+         0.53
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.098,
+         0.024,
+         0.53
+        ]
+       },
+       "radius": 0.0018,
+       "head": 0.0035,
+       "at": 2.0,
+       "dur": 0.35,
+       "slide": [
+        0.03,
+        0,
+        0
+       ]
+      }
+     ],
+     "focus": {
+      "xyz": [
+       -0.09,
+       0.02,
+       0.66
+      ]
+     }
+    }
+   },
+   {
+    "name": "exfix",
+    "label": "EXTERNAL FIXATOR",
+    "chart": [
+     "External",
+     "fixator"
+    ],
+    "sound": "snap",
+    "lines": [
+     "External fixator. Pins go through the skin into the bone,",
+     "and clamp to a frame outside the body.",
+     "It's often used when the skin and muscle are badly hurt too."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -40
+     ],
+     "frame": [
+      [
+       -0.135,
+       -0.11,
+       0.06
+      ],
+      [
+       0.0,
+       0.08,
+       0.44
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Tibia.r",
+       "at": {
+        "xyz": [
+         -0.0743,
+         0.0318,
+         0.25
+        ]
+       },
+       "normal": [
+        0.3,
+        0,
+        1
+       ],
+       "jagged": 0.0026,
+       "seed": 43,
+       "gap": 0.006,
+       "delay": 0.05,
+       "chips": 22
+      }
+     ],
+     "props": [
+      {
+       "name": "Pin 1",
+       "shape": "rod",
+       "kind": "metal",
+       "from": {
+        "xyz": [
+         -0.0274,
+         -0.0445,
+         0.36
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0754,
+         0.0305,
+         0.36
+        ]
+       },
+       "radius": 0.0024,
+       "at": 0.8,
+       "dur": 0.35,
+       "slide": [
+        0.025,
+        -0.04,
+        0
+       ]
+      },
+      {
+       "name": "Pin 2",
+       "shape": "rod",
+       "kind": "metal",
+       "from": {
+        "xyz": [
+         -0.0263,
+         -0.044,
+         0.32
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0743,
+         0.031,
+         0.32
+        ]
+       },
+       "radius": 0.0024,
+       "at": 1.0,
+       "dur": 0.35,
+       "slide": [
+        0.025,
+        -0.04,
+        0
+       ]
+      },
+      {
+       "name": "Pin 3",
+       "shape": "rod",
+       "kind": "metal",
+       "from": {
+        "xyz": [
+         -0.0222,
+         -0.0425,
+         0.18
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0702,
+         0.0325,
+         0.18
+        ]
+       },
+       "radius": 0.0024,
+       "at": 1.2000000000000002,
+       "dur": 0.35,
+       "slide": [
+        0.025,
+        -0.04,
+        0
+       ]
+      },
+      {
+       "name": "Pin 4",
+       "shape": "rod",
+       "kind": "metal",
+       "from": {
+        "xyz": [
+         -0.0211,
+         -0.042,
+         0.14
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0691,
+         0.033,
+         0.14
+        ]
+       },
+       "radius": 0.0024,
+       "at": 1.4000000000000001,
+       "dur": 0.35,
+       "slide": [
+        0.025,
+        -0.04,
+        0
+       ]
+      },
+      {
+       "name": "Frame",
+       "shape": "rod",
+       "kind": "metal",
+       "from": {
+        "xyz": [
+         -0.0286,
+         -0.0449,
+         0.4
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0199,
+         -0.0416,
+         0.1
+        ]
+       },
+       "radius": 0.0055,
+       "at": 1.8,
+       "dur": 0.5,
+       "slide": [
+        0.06,
+        -0.06,
+        0
+       ]
+      }
+     ],
+     "lit": [
+      "Frame"
+     ],
+     "hurt": [
+      "Tibia.r"
+     ],
+     "pin": {
+      "xyz": [
+       -0.0246,
+       -0.0433,
+       0.26
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.0543,
+       0.0018,
+       0.25
+      ]
+     },
+     "zoom": 0.7,
+     "chart_t": 2.8
+    }
+   },
+   {
+    "name": "wires",
+    "label": "PINS",
+    "chart": [
+     "Pins",
+     "small pieces"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Pins. Thin wires hold small pieces of bone in place,",
+     "like in the wrist or fingers.",
+     "They usually come out after a few weeks."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.335,
+       -0.1,
+       0.7
+      ],
+      [
+       -0.2,
+       0.065,
+       1.0
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.2707,
+         -0.0119,
+         0.8786
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.16,
+         20,
+         0,
+         0,
+         0,
+         0.004,
+         0
+        ],
+        [
+         0.9,
+         20,
+         0,
+         0,
+         0,
+         0.004,
+         0
+        ],
+        [
+         1.4,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         4,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "xyz": [
+         -0.2707,
+         -0.0119,
+         0.8786
+        ]
+       },
+       "normal": [
+        -0.155,
+        -0.192,
+        -0.969
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.0015,
+       "chips": 24
+      }
+     ],
+     "lit": [
+      "Wire 1",
+      "Wire 2"
+     ],
+     "hurt": [
+      "Radius.r"
+     ],
+     "pin": {
+      "xyz": [
+       -0.283,
+       -0.004,
+       0.873
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 2.8,
+     "props": [
+      {
+       "name": "Wire 1",
+       "shape": "rod",
+       "kind": "metal",
+       "from": {
+        "xyz": [
+         -0.297,
+         -0.012,
+         0.853
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.252,
+         0.004,
+         0.925
+        ]
+       },
+       "radius": 0.0009,
+       "at": 1.7,
+       "dur": 0.4,
+       "slide": [
+        -0.03,
+        -0.008,
+        -0.045
+       ],
+       "group": 0
+      },
+      {
+       "name": "Wire 2",
+       "shape": "rod",
+       "kind": "metal",
+       "from": {
+        "xyz": [
+         -0.276,
+         0.012,
+         0.852
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.262,
+         -0.022,
+         0.93
+        ]
+       },
+       "radius": 0.0009,
+       "at": 2.1,
+       "dur": 0.4,
+       "slide": [
+        -0.01,
+        0.02,
+        -0.05
+       ],
+       "group": 0
+      }
+     ]
+    }
+   }
+  ],
+  "outro": [
+   "Which one have *you* had?",
+   "Send this to the friend with metal in their body"
+  ],
+  "grid_title": "HOW DOCTORS FIX A BROKEN BONE",
+  "why": "Cast: a break that lines up, or can be put back in line without surgery (closed reduction), is held in a cast while it heals (AAOS OrthoInfo). Plate and screws: open reduction and internal fixation (ORIF) puts the pieces back in line and holds them with a metal plate screwed to the bone; plates and screws are often left in permanently unless they cause problems (OrthoInfo). Rod: a break in the femur's shaft is most often fixed with an intramedullary nail, a metal rod passed down the marrow canal and locked with screws, and it usually stays in (OrthoInfo). External fixator: pins or screws through the skin into the bone, clamped to a bar or frame outside the body, often used for open fractures and badly hurt soft tissue (OrthoInfo; StatPearls). Pins: smooth Kirschner wires (K-wires) hold small fragments, as in wrist and finger breaks, and are usually removed after a few weeks (StatPearls).",
+  "hashtags": [
+   "#brokenbone",
+   "#orthopedics",
+   "#surgery",
+   "#anatomy",
+   "#fracture"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/treatment/fracture-treatment/",
+   "https://www.orthoinfo.org/en/treatment/internal-fixation-for-fractures/",
+   "https://www.orthoinfo.org/en/diseases--conditions/femur-shaft-fractures-broken-thighbone/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK547694/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK535435/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend with metal in their body 🦴",
+  "music": "ambient-2"
+ }
+]

@@ -1,0 +1,717 @@
+[
+ {
+  "id": "fmt-types-30",
+  "scene": "parts",
+  "for": "Anyone who plays a contact sport, or knows the friend whose shoulder keeps popping out. They comment the one they've had, and send it to that friend.",
+  "experiment": {
+   "variable": "A: title framing ('Every joint you can ...') with joints visibly popping out",
+   "compare_with": [
+    "fmt-types-18 (every way you can hurt your shoulder)",
+    "fmt-types-10 (every way you can hurt your ankle: 84K, 29%)"
+   ],
+   "hypothesis": "Six joints visibly coming apart under the winners' framing. If it carries, it lands near 29% watched.",
+   "judge": "Instagram, at 1 day and 3 days old: % of the video watched first (the hits reached 29-36%, the flops 11-17%), then views, then shares per person reached."
+  },
+  "hold": true,
+  "title": "Every joint you can dislocate: the 6 big ones",
+  "question": "6 joints people dislocate. Which one have you had?",
+  "hook": "Every joint you can [dislocate](dˈɪsloʊkˌeɪt). Of the big joints, the shoulder goes most.",
+  "hook_title": "EVERY JOINT YOU CAN DISLOCATE",
+  "intro": "Here are the 6 big ones.",
+  "flash": [
+   "shoulder",
+   "kneecap",
+   "elbow",
+   "jaw"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "shoulder",
+    "label": "SHOULDER",
+    "chart": [
+     "Shoulder",
+     "out the front"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Shoulder. The ball usually pops out the front of the socket."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      15
+     ],
+     "frame": [
+      [
+       -0.26,
+       -0.06,
+       1.18
+      ],
+      [
+       -0.04,
+       0.12,
+       1.45
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Humerus.r"
+       ],
+       "pivot": {
+        "fit": "Humerus.r",
+        "at": [
+         0.9,
+         0.5,
+         0.92
+        ],
+        "r": 0.02
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.18,
+         0,
+         -12,
+         -8,
+         0.022,
+         -0.024,
+         -0.024
+        ],
+        [
+         1.6,
+         0,
+         -12,
+         -8,
+         0.022,
+         -0.024,
+         -0.024
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Humerus.r"
+     ],
+     "pin": {
+      "part": "Humerus.r",
+      "at": [
+       0.9,
+       0.3,
+       0.95
+      ]
+     },
+     "zoom": 0.55
+    }
+   },
+   {
+    "name": "kneecap",
+    "label": "KNEECAP",
+    "chart": [
+     "Kneecap",
+     "to the outside"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Kneecap. It slips out of its groove,",
+     "almost always toward the outside."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.32
+      ],
+      [
+       -0.03,
+       0.07,
+       0.57
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.18,
+         0,
+         -8,
+         -30,
+         -0.034,
+         0.012,
+         -0.004
+        ],
+        [
+         1.4,
+         0,
+         -8,
+         -30,
+         -0.034,
+         0.012,
+         -0.004
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.2,
+         0.0
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.42,
+         0.0,
+         0.86
+        ]
+       },
+       "width": 0.02,
+       "thick": 0.0035
+      }
+     ],
+     "lit": [
+      "Patella.r"
+     ],
+     "pin": {
+      "part": "Patella.r",
+      "at": [
+       0.0,
+       0.0,
+       0.5
+      ]
+     },
+     "zoom": 0.6
+    }
+   },
+   {
+    "name": "finger",
+    "label": "FINGER",
+    "chart": [
+     "Finger",
+     "bent backward"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Finger. The middle knuckle gets bent backward, out of place."
+    ],
+    "show": {
+     "model": "hand",
+     "parts": [
+      "Capitate bone.r",
+      "Distal phalanx of fifth finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Fifth metacarpal bone.r",
+      "First metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Pisiform bone.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Scaphoid bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -100
+     ],
+     "frame": [
+      [
+       -0.335,
+       -0.1,
+       0.69
+      ],
+      [
+       -0.215,
+       0.0,
+       0.86
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r"
+       ],
+       "pivot": {
+        "part": "Proximal phalanx of third finger of hand.r",
+        "at": [
+         0.5,
+         0.5,
+         0.0
+        ],
+        "snap": false
+       },
+       "axes": {
+        "x": [
+         {
+          "part": "Second metacarpal bone.r",
+          "at": [
+           0.5,
+           0.5,
+           0.0
+          ],
+          "snap": false
+         },
+         {
+          "part": "Fifth metacarpal bone.r",
+          "at": [
+           0.5,
+           0.5,
+           0.0
+          ],
+          "snap": false
+         }
+        ],
+        "z": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [
+           0.5,
+           0.5,
+           0.0
+          ],
+          "snap": false
+         },
+         {
+          "part": "Capitate bone.r",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ],
+          "snap": false
+         }
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.18,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         35,
+         0,
+         0,
+         0,
+         0.004,
+         0.006
+        ],
+        [
+         3,
+         35,
+         0,
+         0,
+         0,
+         0.004,
+         0.006
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Middle phalanx of third finger of hand.r"
+     ],
+     "pin": {
+      "part": "Middle phalanx of third finger of hand.r",
+      "at": [
+       0.5,
+       1.0,
+       0.9
+      ]
+     },
+     "zoom": 0.34,
+     "chart_t": 1.2
+    }
+   },
+   {
+    "name": "elbow",
+    "label": "ELBOW",
+    "chart": [
+     "Elbow",
+     "pushed behind"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Elbow. Fall on an outstretched hand,",
+     "and the forearm bones get pushed behind the upper arm bone."
+    ],
+    "show": {
+     "model": "elbow",
+     "parts": [
+      "Humerus.r",
+      "Ulna.r",
+      "Radius.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -80
+     ],
+     "frame": [
+      [
+       -0.27,
+       -0.03,
+       0.96
+      ],
+      [
+       -0.17,
+       0.08,
+       1.24
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Ulna.r",
+        "Radius.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.225,
+         0.03,
+         1.095
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.18,
+         0,
+         0,
+         0
+        ],
+        [
+         0.5,
+         -12,
+         0,
+         0,
+         0,
+         0.026,
+         0.016
+        ],
+        [
+         3,
+         -12,
+         0,
+         0,
+         0,
+         0.026,
+         0.016
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Ulna.r",
+      "Radius.r"
+     ],
+     "pin": {
+      "xyz": [
+       -0.225,
+       0.055,
+       1.105
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.2
+    }
+   },
+   {
+    "name": "jaw",
+    "label": "JAW",
+    "chart": [
+     "Jaw",
+     "a huge yawn"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Jaw. A really big yawn can slide the jaw forward out of its joint,",
+     "so the mouth won't close."
+    ],
+    "show": {
+     "model": "head",
+     "orient": [
+      0,
+      0,
+      -75
+     ],
+     "frame": [
+      [
+       -0.08,
+       -0.1,
+       1.48
+      ],
+      [
+       0.08,
+       0.11,
+       1.72
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Mandible"
+       ],
+       "pivot": {
+        "xyz": [
+         0.0,
+         -0.004,
+         1.566
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         0,
+         0
+        ],
+        [
+         0.5,
+         24,
+         0,
+         0,
+         0,
+         -0.01,
+         -0.006
+        ],
+        [
+         3,
+         24,
+         0,
+         0,
+         0,
+         -0.01,
+         -0.006
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Mandible"
+     ],
+     "pin": {
+      "xyz": [
+       -0.05,
+       -0.006,
+       1.56
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 1.2
+    }
+   },
+   {
+    "name": "hip",
+    "label": "HIP",
+    "chart": [
+     "Hip",
+     "an emergency"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Hip. It takes a huge force, like a car crash.",
+     "It's an emergency."
+    ],
+    "show": {
+     "model": "hamstring",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r"
+     ],
+     "orient": [
+      0,
+      0,
+      70
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.08,
+       0.42
+      ],
+      [
+       0.02,
+       0.12,
+       1.03
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Femur.r"
+       ],
+       "pivot": {
+        "fit": "Femur.r",
+        "at": [
+         0.85,
+         0.5,
+         0.95
+        ],
+        "r": 0.02
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         0,
+         0
+        ],
+        [
+         0.5,
+         -25,
+         0,
+         18,
+         0.004,
+         0.032,
+         0.018
+        ],
+        [
+         3,
+         -25,
+         0,
+         18,
+         0.004,
+         0.032,
+         0.018
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Femur.r"
+     ],
+     "pin": {
+      "part": "Femur.r",
+      "at": [
+       0.85,
+       0.5,
+       0.95
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.2
+    }
+   }
+  ],
+  "outro": [
+   "Never pop a joint back in yourself. Get it checked.",
+   "Which one have *you* had?",
+   "Send this to the friend whose shoulder keeps popping out"
+  ],
+  "grid_title": "JOINTS YOU CAN DISLOCATE",
+  "why": "Shoulder: the most commonly dislocated major joint; about 95% go out the front (anterior) (AAOS OrthoInfo; StatPearls). Kneecap: the patella slips out of its groove, almost always toward the outside (OrthoInfo). Finger: the middle knuckle (PIP joint) most often dislocates backward (dorsally) (OrthoInfo). Elbow: most are posterior, the forearm bones pushed behind the humerus, after a fall on an outstretched hand (OrthoInfo). Jaw: the mandible's condyle slides forward out of the joint, often during a big yawn, and the mouth can't close (StatPearls). Hip: a dislocation of a healthy hip takes great force, most often a car crash, and is a medical emergency (OrthoInfo). Don't try to put a joint back in yourself; get medical help (NHS). Not medical advice.",
+  "hashtags": [
+   "#dislocation",
+   "#sportsinjury",
+   "#anatomy",
+   "#shoulder",
+   "#orthopedics"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/dislocated-shoulder/",
+   "https://www.orthoinfo.org/en/diseases--conditions/unstable-kneecap/",
+   "https://www.orthoinfo.org/en/diseases--conditions/elbow-dislocation/",
+   "https://www.orthoinfo.org/en/diseases--conditions/hip-dislocation/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK549809/",
+   "https://www.nhs.uk/conditions/dislocated-shoulder/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend whose shoulder keeps popping out 💪",
+  "music": "ambient-2"
+ }
+]

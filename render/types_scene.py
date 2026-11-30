@@ -1150,6 +1150,302 @@ def _cvisible(self, t_event):
 Show.__init__, Show.visible = _cinit, _cvisible
 # --- end cracks
 
+# --- props (fmt-types-23 on): things the atlas lacks, all opt-in, so earlier videos keep their cache keys.
+#   "props": [{"name", "shape": "rod" | "plate" | "tube", "from": P, "to": P, "kind": "metal" | "cast" | "cartilage",
+#              "radius": m (rod, tube), "width": m, "thick": m (plate), "facing": [x, y, z] (plate: the side it sits on),
+#              "screws": n (plate: n screws through it into the bone, "screw_len" m deep), "head": m (rod: a screw
+#              head of this radius at "from"), "shift": [x, y, z] (body metres added to both ends), "alpha": 0-1,
+#              "at": t (seconds after the event it arrives; default 0), "slide": [x, y, z] (where it comes in from,
+#              body metres), "dur": s, "group": g (default: the group of "from"), "squash": [t, f] (shrinks to f along
+#              from->to after event + t)}]
+#       surgical metal (plates, screws, rods, wires, an external frame) and casts, sliding into place after a break
+#   "model": "skin": no atlas file; a textbook block of skin built here, z up, front -y: "Epidermis", "Dermis", "Fat",
+#       "Muscle", "Bone", each split into its sides and a "<layer> burn" column in the middle (narrower the deeper
+#       it is), plus a yellow "Nerve" running through the dermis
+#   "tint": [{"parts": [names], "to": [r, g, b], "at": [t0, t1]}]: those parts' colour fades to "to" between event
+#       + t0 and + t1 (a burn darkening layer by layer); a negative t0 sets it from the start
+#   "cuts": [{"part", "planes": [{"at": P, "normal": [x, y, z], "only": P}], "pieces": [{"near": P, "group": g,
+#       "name": n}], "delay": s}]: the part is cut by each plane in turn (with "only", just the piece nearest that
+#       point), every piece closed over its cut; a piece nearest a "pieces" point rides that group and, with "name",
+#       becomes a part of its own (its own colour, so it can be tinted or lit: a growth plate). Before the event +
+#       delay the intact part shows, unless "always": true
+KINDS.update({
+    "metal": ((0.80, 0.81, 0.84), 0.22, 0.0),
+    "cast": ((0.22, 0.46, 0.86), 0.55, 0.0),       # fibreglass casting tape, blue
+    "epidermis": ((0.86, 0.66, 0.54), 0.5, 0.25),
+    "dermis": ((0.88, 0.55, 0.52), 0.45, 0.3),
+    "fat": ((0.96, 0.84, 0.47), 0.4, 0.3),
+    "flesh": ((0.52, 0.09, 0.08), 0.45, 0.1),      # muscle, cut across
+    "blister": ((0.98, 0.93, 0.70), 0.12, 0.5),    # a fluid-filled blister: pale, glossy
+})
+SKIN_LAYERS = (("Epidermis", "epidermis", 0.0035, 0.030), ("Dermis", "dermis", 0.0125, 0.027), ("Fat", "fat", 0.014, 0.023),
+               ("Muscle", "flesh", 0.012, 0.019), ("Bone", "bone", 0.008, 0.015))  # name, kind, thickness, burn half-width
+SKIN_W, SKIN_D = 0.065, 0.032  # the block's half-width (x) and half-depth (y)
+_kind_of_props, _library_props, _material_props = kind_of, library, part_material
+_init_props, _visible_props, _pose_props = Show.__init__, Show.visible, Show.pose
+
+
+def kind_of(name):
+    for layer, kind, _, _ in SKIN_LAYERS:
+        if name in (layer, layer + " burn"):
+            return kind
+    if name == "Nerve":
+        return "nerve"
+    if name.startswith("Blister"):
+        return "blister"
+    return _kind_of_props(name)
+
+
+def part_material(tag, kind, lit=False, hurt=False):
+    m = _material_props(tag, kind, lit, hurt)
+    b = m.node_tree.nodes["Principled BSDF"]
+    if kind == "metal":
+        b.inputs["Metallic"].default_value = 1.0
+    if kind == "blister":
+        b.inputs["Alpha"].default_value = 0.8
+        m.surface_render_method = "DITHERED"
+    return m
+
+
+def slab(name, x0, x1, y0, y1, z0, z1):
+    verts = [(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)]
+    faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    o = _mesh(name, verts, faces)
+    o.data.polygons.foreach_set("use_smooth", [False] * len(o.data.polygons))
+    return o
+
+
+def skin_library():
+    out, top = {}, 0.0
+    for layer, _, h, w in SKIN_LAYERS:
+        z0, z1 = top - h, top
+        sides = slab(layer, -SKIN_W, -w, -SKIN_D, SKIN_D, z0, z1)
+        right = slab(layer + "+", w, SKIN_W, -SKIN_D, SKIN_D, z0, z1)
+        bm = bmesh.new()
+        bm.from_mesh(sides.data)
+        bm.from_mesh(right.data)
+        bm.to_mesh(sides.data)
+        bm.free()
+        out[layer] = sides
+        out[layer + " burn"] = slab(layer + " burn", -w, w, -SKIN_D, SKIN_D, z0, z1)
+        top = z0
+    nerve, _ = band_mesh("Nerve", Vector((-SKIN_W, -SKIN_D + 0.006, -0.0125)), Vector((SKIN_W, -SKIN_D + 0.006, -0.0105)),
+                         0.0022, 0.0022)
+    scene.collection.objects.unlink(nerve)
+    out["Nerve"] = nerve
+    return out
+
+
+def library(model):
+    if model == "skin":
+        if model not in LIB:
+            LIB[model] = skin_library()
+        return LIB[model]
+    return _library_props(model)
+
+
+def tube_mesh(name, a, b, radius, n=40, head=0.0, open_ends=False):
+    """A round rod (a screw, wire or nail) from a to b, or with open_ends a thin-walled sleeve (a cast)."""
+    d = (b - a).normalized()
+    side = d.cross(Vector((0, -1, 0)))
+    side = side.normalized() if side.length > 1e-6 else Vector((1, 0, 0))
+    up = side.cross(d).normalized()
+    m = 32
+    verts, faces = [], []
+    rings = [(a, radius), (b, radius)]
+    if head:  # a screw head: a short, wider cap just outside "from"
+        rings = [(a - d * head * 0.8, head), (a, head), (a, radius), (b, radius)]
+    for c, r in rings:
+        for j in range(m):
+            ang = 2 * math.pi * j / m
+            verts.append(c + side * math.cos(ang) * r + up * math.sin(ang) * r)
+    for i in range(len(rings) - 1):
+        faces += [(i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j) for j in range(m)]
+    if not open_ends:
+        faces += [tuple(range(m))[::-1], tuple((len(rings) - 1) * m + j for j in range(m))]
+    o = _mesh(name, verts, faces)
+    if open_ends:  # give the sleeve a wall, so it reads as a cast and not a ghost
+        s = o.modifiers.new("wall", "SOLIDIFY")
+        s.thickness = radius * 0.12
+        bake(o)
+    for p in o.data.polygons:
+        p.use_smooth = True
+    return o
+
+
+def plate_mesh(name, a, b, width, thick, facing):
+    """A bone plate: a flat bar from a to b lying on the side `facing`, with rounded ends."""
+    d = (b - a).normalized()
+    n = (Vector(facing) - d * Vector(facing).dot(d)).normalized()
+    side = d.cross(n).normalized()
+    verts, ring = [], []
+    k = 12
+    outline = []
+    L = (b - a).length
+    for i in range(k + 1):  # a stadium outline in the (d, side) plane
+        ang = math.pi * i / k
+        outline.append((-math.sin(ang) * width / 2, math.cos(ang) * width / 2))
+    outline = [(x, y) for x, y in outline] + [(L + math.sin(math.pi * i / k) * width / 2, -math.cos(math.pi * i / k) * width / 2)
+                                              for i in range(k + 1)]
+    for h in (0.0, thick):
+        for x, y in outline:
+            verts.append(a + d * x + side * y + n * h)
+    m = len(outline)
+    faces = [tuple(range(m))[::-1], tuple(m + j for j in range(m))]
+    faces += [(j, (j + 1) % m, m + (j + 1) % m, m + j) for j in range(m)]
+    o = _mesh(name, verts, faces)
+    return o, n
+
+
+def piece_near(pieces, p):
+    """The piece holding point p (the smallest whose box contains it), else the one with the nearest vertex."""
+    def box_of(h):
+        vs = [v.co for v in h.data.vertices]
+        return [min(v[i] for v in vs) for i in range(3)], [max(v[i] for v in vs) for i in range(3)]
+    inside = []
+    for h in pieces:
+        lo, hi = box_of(h)
+        if all(lo[i] - 1e-5 <= p[i] <= hi[i] + 1e-5 for i in range(3)):
+            inside.append(((hi[0] - lo[0]) * (hi[1] - lo[1]) * (hi[2] - lo[2]), h))
+    if inside:
+        return min(inside, key=lambda x: x[0])[1]
+    return min(pieces, key=lambda h: min((v.co - p).length for v in h.data.vertices))
+
+
+def _init(self, name, s, tag):
+    _init_props(self, name, s, tag)
+    self.props, self.tints, self.cut_parts = [], [], []
+    for pr in s.get("props", []):
+        (pa, ga), (pb, _) = self.point(pr["from"]), self.point(pr["to"])
+        sh = Vector(pr.get("shift", (0, 0, 0)))
+        pa, pb = pa + sh, pb + sh
+        g = pr.get("group", ga)
+        n = pr["name"]
+        objs = []
+        if pr["shape"] == "plate":
+            o, nrm = plate_mesh(f"{tag}:{n}", pa, pb, pr.get("width", 0.012), pr.get("thick", 0.003), pr.get("facing", (0, -1, 0)))
+            objs.append(o)
+            for i in range(pr.get("screws", 0)):  # screws through the plate's holes, into the bone
+                f = (i + 0.5) / pr["screws"]
+                c = pa.lerp(pb, f) + nrm * pr.get("thick", 0.003)
+                objs.append(tube_mesh(f"{tag}:{n} screw {i + 1}", c, c - nrm * pr.get("screw_len", 0.03),
+                                      pr.get("width", 0.012) * 0.14, head=pr.get("width", 0.012) * 0.3))
+        else:
+            objs.append(tube_mesh(f"{tag}:{n}", pa, pb, pr.get("radius", 0.003), head=pr.get("head", 0.0),
+                                  open_ends=pr["shape"] == "tube"))
+        m = part_material(f"{tag}:{n}", pr.get("kind", "metal"), n in self.lit, n in self.hurt)
+        if pr.get("alpha") is not None:
+            m.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = pr["alpha"]
+            m.surface_render_method = "DITHERED"
+        carrier = bpy.data.objects.new(f"{tag}:{n}:carrier", None)
+        scene.collection.objects.link(carrier)
+        carrier.parent = self.groups[g]
+        carrier.matrix_parent_inverse = self.inverse(g)
+        for o in objs:
+            o.data.materials.clear()
+            o.data.materials.append(m)
+            o.parent = carrier
+            self.objs.append(o)
+        self.mats[n] = m
+        self.props.append({"objs": objs, "carrier": carrier, "at": pr.get("at", 0.0), "slide": Vector(pr.get("slide", (0, 0, 0))),
+                           "dur": pr.get("dur", 0.45), "squash": pr.get("squash"), "axis": (pb - pa).normalized(), "base": pa})
+    for c in s.get("cuts", []):
+        o = self.parts[c["part"]]
+        pieces = [o]
+        for pl in c["planes"]:
+            p, nrm = self.point(pl["at"])[0], Vector(pl["normal"]).normalized()
+            target = piece_near(pieces, self.point(pl["only"])[0]) if pl.get("only") else None
+            nxt = []
+            for h in pieces:
+                if target is not None and h is not target:
+                    nxt.append(h)
+                    continue
+                halves = [x for x in split(h, p, nrm) if len(x.data.vertices) > 3]
+                if h is not o:
+                    bpy.data.objects.remove(h)
+                nxt += halves
+            pieces = nxt
+        assigned = {}
+        for spec_p in c.get("pieces", []):
+            h = piece_near(pieces, self.point(spec_p["near"])[0])
+            assigned[h.name] = spec_p
+        out = []
+        for h in pieces:
+            sp = assigned.get(h.name, {})
+            g = sp.get("group", self.group_of[c["part"]])
+            mat = self.mats[c["part"]]
+            if sp.get("name"):
+                pn = sp["name"]
+                mat = part_material(f"{tag}:{pn}", sp.get("kind", kind_of(c["part"])), pn in self.lit, pn in self.hurt)
+                self.mats[pn] = mat
+                self.parts[pn] = h
+                self.group_of[pn] = g
+            h.data.materials.clear()
+            h.data.materials.append(mat)
+            h.parent = None
+            self.attach(h, g)
+            self.objs.append(h)
+            out.append(h)
+        self.cut_parts.append({"part": c["part"], "obj": o, "pieces": out, "delay": c.get("delay", 0.0), "always": c.get("always", False)})
+    for t in s.get("tint", []):
+        for n in t["parts"]:
+            m = self.mats[n]
+            nt = m.node_tree
+            b = nt.nodes["Principled BSDF"]
+            src = b.inputs["Base Color"]
+            mix = nt.nodes.new("ShaderNodeMix")
+            mix.data_type = "RGBA"
+            if src.links:
+                nt.links.new(src.links[0].from_socket, mix.inputs["A"])
+            else:
+                mix.inputs["A"].default_value = tuple(src.default_value)
+            mix.inputs["B"].default_value = (*t["to"], 1)
+            nt.links.new(mix.outputs["Result"], src)
+            self.tints.append((mix, t["at"]))
+
+
+def _visible(self, t_event):
+    out = _visible_props(self, t_event)
+    for c in self.cut_parts:
+        if c["always"] or t_event >= c["delay"]:
+            out = [o for o in out if o is not c["obj"]] + [h for h in c["pieces"] if h not in out]
+        else:
+            out = [o for o in out if o not in c["pieces"]]
+    for pr in self.props:
+        if t_event < pr["at"]:
+            out = [o for o in out if o not in pr["objs"]]
+        else:
+            out += [o for o in pr["objs"] if o not in out]
+    return out
+
+
+def _pose(self, t_event, k=None):
+    _pose_props(self, t_event, k)
+    for pr in self.props:
+        f = ease((t_event - pr["at"]) / max(1e-3, pr["dur"])) if t_event >= pr["at"] else 0.0
+        c = pr["carrier"]
+        c.location = pr["slide"] * (1 - f)
+        if pr["squash"]:
+            t0, sq = pr["squash"]
+            q = 1 - (1 - sq) * ease((t_event - t0) / 0.3) if t_event > t0 else 1.0
+            ax = pr["axis"]  # shrink along the prop's axis, about its first end
+            m = Matrix.Identity(3) + (q - 1) * Matrix([[ax[i] * ax[j] for j in range(3)] for i in range(3)])
+            c.matrix_basis = Matrix.Translation(c.location + pr["base"]) @ m.to_4x4() @ Matrix.Translation(-pr["base"])
+        if k is not None:
+            c.keyframe_insert("location", frame=k)
+            if pr["squash"]:
+                c.keyframe_insert("rotation_euler", frame=k)
+                c.keyframe_insert("scale", frame=k)
+    for mix, (t0, t1) in self.tints:
+        f = 1.0 if t0 < 0 else (ease((t_event - t0) / max(1e-3, t1 - t0)) if t_event > t0 else 0.0)
+        mix.inputs["Factor"].default_value = f
+        if k is not None:
+            mix.inputs["Factor"].keyframe_insert("default_value", frame=k)
+
+
+Show.__init__, Show.visible, Show.pose = _init, _visible, _pose
+# --- end props
+
 SHOWN = {n: Show(n, s, n) for n, s in SHOWS.items()}
 
 
