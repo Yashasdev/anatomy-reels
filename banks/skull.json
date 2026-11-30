@@ -451,40 +451,39 @@
   "model": "skull",
   "title": "The Skull",
   "highlight": [
-   "Nasal bone.l",
-   "Nasal bone.r"
+   "Mandible",
+   "Maxilla.l",
+   "Maxilla.r"
   ],
-  "start_degrees": 0,
-  "distance": 2.4,
-  "question": "Which bones are glowing?",
+  "start_degrees": 40,
+  "question": "Which two bones hold all your teeth?",
   "choices": [
-   "Nasal",
-   "Maxilla",
-   "Zygomatic",
-   "Lacrimal"
+   "Maxilla and mandible",
+   "Zygomatic and maxilla",
+   "Mandible and temporal",
+   "Nasal and maxilla"
   ],
   "answer_index": 0,
   "trap_index": 1,
   "lines": [
-   "Pinch the top of your nose. The hard part is bone.",
-   "Watch the two small glowing bones in the middle of the face.",
-   "Which bones are glowing?",
-   "The maxilla is the upper jaw bone, just below and beside them.",
-   "The lower part of your nose is soft cartilage, not bone.",
-   "It's A. The nasal bones.",
-   "Why it matters: they form the bony bridge at the top of the nose."
+   "Every tooth you have is rooted in one of two bones.",
+   "Watch the glowing bones of the upper and lower jaw.",
+   "Which two bones hold all your teeth?",
+   "The cheekbone helps shape the face, but it holds no teeth.",
+   "It's A. The maxilla and the mandible.",
+   "Why it matters: the maxilla holds the upper teeth, the mandible the lower."
   ],
   "ask_line": 2,
-  "answer_line": 5
+  "answer_line": 4
  },
  {
   "id": "skull-16",
   "model": "skull",
   "title": "The Skull",
   "highlight": [
-   "Temporal bone.r"
+   "Temporal bone.l"
   ],
-  "start_degrees": -60,
+  "start_degrees": 60,
   "question": "Which bone holds the ear canal?",
   "choices": [
    "Sphenoid",

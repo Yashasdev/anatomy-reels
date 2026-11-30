@@ -312,7 +312,7 @@
    "Patella.r"
   ],
   "start_degrees": 0,
-  "distance": 1.4,
+  "distance": 1.0,
   "focus": true,
   "question": "What's its everyday name?",
   "choices": [
@@ -339,31 +339,28 @@
   "model": "leg",
   "title": "The Leg",
   "highlight": [
-   "Talus.r"
+   "Femur.r"
   ],
-  "start_degrees": 90,
-  "distance": 1.6,
-  "focus": true,
-  "question": "Which ankle bone is glowing?",
+  "start_degrees": 0,
+  "question": "How many bones are in the thigh?",
   "choices": [
-   "Talus",
-   "Calcaneus",
-   "Navicular",
-   "Cuboid"
+   "1",
+   "2",
+   "3",
+   "4"
   ],
   "answer_index": 0,
   "trap_index": 1,
   "lines": [
-   "Your whole body weight passes through this one bone.",
-   "Watch the glowing bone in the ankle, below the shin.",
-   "Which ankle bone is glowing?",
-   "The calcaneus is the heel bone, just below and behind it.",
-   "The shin bones rest on top of this bone.",
-   "It's A. The talus.",
-   "Why it matters: it passes body weight from the leg down into the foot."
+   "Your thigh is built very differently from your lower leg.",
+   "Watch the glowing bone in the thigh.",
+   "How many bones are in the thigh?",
+   "The lower leg has two bones. The thigh has just one.",
+   "It's A. One, the femur.",
+   "Why it matters: that one bone, the femur, is the longest in the body."
   ],
   "ask_line": 2,
-  "answer_line": 5
+  "answer_line": 4
  },
  {
   "id": "leg-13",
@@ -396,6 +393,8 @@
    "Why it matters: they link the ankle bones to the toes and bear weight."
   ],
   "ask_line": 2,
-  "answer_line": 5
+  "answer_line": 5,
+  "focus": true,
+  "distance": 2.0
  }
 ]

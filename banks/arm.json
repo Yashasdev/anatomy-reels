@@ -455,7 +455,6 @@
   "highlight": [
    "Radius.r"
   ],
-  "start_degrees": -30,
   "question": "Which bone rolls over the ulna?",
   "choices": [
    "Ulna",
@@ -474,6 +473,9 @@
    "Why it matters: this crossover lets you turn a doorknob or pour a drink."
   ],
   "ask_line": 2,
-  "answer_line": 4
+  "answer_line": 4,
+  "focus": true,
+  "distance": 1.8,
+  "start_degrees": -30
  }
 ]
