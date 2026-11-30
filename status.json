@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-29T21:59:21+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46311239343",
+ "generated_at": "2026-11-30T05:25:00+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46359376211",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 21,
- "total": 177,
+ "unused": 22,
+ "total": 178,
  "posted": 156,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 41
+   "posted": 42
   }
  },
  "banks": {
@@ -55,7 +55,7 @@
   },
   "pelvis": {
    "total": 12,
-   "unused": 3
+   "unused": 4
   },
   "chest": {
    "total": 12,
@@ -497,10 +497,10 @@
   {
    "slot": "2026-11-30T12:30:00-05:00",
    "day": 151,
-   "id": "pelvis-09",
-   "organ": "pelvis",
-   "title": "The Pelvis",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-30-1230-pelvis-09.mp4",
+   "id": "fmt-types-15",
+   "organ": null,
+   "title": "Ask the Ace #1: fatigue fractures, the 5 spots they hit",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-30-1230-fmt-types-15.mp4",
    "platforms": [
     "instagram",
     "tiktok"
