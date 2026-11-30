@@ -79,7 +79,7 @@ def leg_break(normal, gap, seed, groups=None, z=0.25):
 CAST = {"model": "leg", "parts": SHIN_PARTS, "orient": [0, 0, -40], "frame": SHIN_FRAME,
         "tears": [leg_break([0.1, 0, 1], 0.0012, 31)],
         "props": [{"name": "Cast", "shape": "tube", "kind": "cast", "from": xyz(-0.085, 0.036, 0.41),
-                   "to": xyz(-0.082, 0.038, 0.09), "radius": 0.043, "alpha": 0.42, "at": 1.0, "dur": 0.6,
+                   "to": xyz(-0.082, 0.038, 0.09), "radius": 0.03, "alpha": 0.5, "at": 1.0, "dur": 0.6,
                    "slide": [0, 0, 0.2]}],
         "lit": ["Tibia.r"], "hurt": ["Tibia.r"], "pin": xyz(*tib(0.25, 0.012, -0.01)), "focus": xyz(*tib(0.25)),
         "zoom": 0.6, "chart_t": 2.4}
@@ -91,7 +91,7 @@ PLATE = {"model": "leg", "parts": SHIN_PARTS, "orient": [0, 0, -40], "frame": SH
          "props": [{"name": "Plate", "shape": "plate", "kind": "metal", "from": xyz(*tib(0.33, 0.009, -0.016)),
                     "to": xyz(*tib(0.17, 0.007, -0.013)), "width": 0.012, "thick": 0.0028, "facing": PLATE_FACE,
                     "screws": 6, "screw_len": 0.026, "at": 0.9, "dur": 0.5, "slide": [0.04, -0.07, 0]}],
-         "lit": ["Plate"], "hurt": ["Tibia.r"], "pin": xyz(*tib(0.29, 0.016, -0.02)), "focus": xyz(*tib(0.25)),
+         "hurt": ["Tibia.r"], "pin": xyz(*tib(0.29, 0.016, -0.02)), "focus": xyz(*tib(0.25)),
          "zoom": 0.62, "chart_t": 2.4}
 FEMUR_ROD = old("top_painful", "femur")
 FEMUR_ROD.update({
@@ -104,20 +104,21 @@ FEMUR_ROD.update({
               {"name": "Rod screw", "shape": "rod", "kind": "metal", "from": xyz(-0.052, 0.024, 0.53),
                "to": xyz(-0.098, 0.024, 0.53), "radius": 0.0018, "head": 0.0035, "at": 2.0, "dur": 0.35,
                "slide": [0.03, 0, 0]}],
-    "lit": ["Rod"], "hurt": ["Femur.r"], "pin": xyz(-0.09, 0.02, 0.69), "focus": xyz(-0.09, 0.02, 0.66),
+    "lit": [], "hurt": [], "pin": xyz(-0.09, 0.02, 0.69), "focus": xyz(-0.09, 0.02, 0.66),
     "zoom": 0.55, "chart_t": 2.6})
 FEMUR_ROD.pop("moves")
+SIDE_OUT = (0.06 * 0.766, 0.06 * 0.643)
 EXFIX_PINS = []
 for i, z in enumerate((0.36, 0.32, 0.18, 0.14)):  # two pins above the break, two below, from the front-inner side
-    out = tib(z, 0.05, -0.075)
-    EXFIX_PINS.append({"name": f"Pin {i + 1}", "shape": "rod", "kind": "metal", "from": xyz(*out), "to": xyz(*tib(z, 0.002, 0.0)),
-                       "radius": 0.0024, "at": 0.8 + 0.2 * i, "dur": 0.35, "slide": [0.025, -0.04, 0]})
-EXFIX = {"model": "leg", "parts": SHIN_PARTS, "orient": [0, 0, -40], "frame": [[-0.135, -0.11, 0.06], [0.0, 0.08, 0.44]],
+    out = tib(z, *SIDE_OUT)  # out to the side the camera sees square-on (the shot is turned 40 degrees)
+    EXFIX_PINS.append({"name": f"Pin {i + 1}", "shape": "rod", "kind": "metal", "from": xyz(*out), "to": xyz(*tib(z, 0.004, 0.003)),
+                       "radius": 0.003, "at": 0.8 + 0.2 * i, "dur": 0.35, "slide": [0.03, 0.025, 0]})
+EXFIX = {"model": "leg", "parts": SHIN_PARTS, "orient": [0, 0, -40], "frame": [[-0.135, -0.03, 0.06], [-0.02, 0.1, 0.44]],
          "tears": [leg_break([0.3, 0, 1], 0.006, 43)],
          "props": EXFIX_PINS + [
-             {"name": "Frame", "shape": "rod", "kind": "metal", "from": xyz(*tib(0.40, 0.05, -0.075)),
-              "to": xyz(*tib(0.10, 0.05, -0.075)), "radius": 0.0055, "at": 1.8, "dur": 0.5, "slide": [0.06, -0.06, 0]}],
-         "lit": ["Frame"], "hurt": ["Tibia.r"], "pin": xyz(*tib(0.26, 0.05, -0.075)), "focus": xyz(*tib(0.25, 0.02, -0.03)),
+             {"name": "Frame", "shape": "rod", "kind": "metal", "from": xyz(*tib(0.40, *SIDE_OUT)),
+              "to": xyz(*tib(0.10, *SIDE_OUT)), "radius": 0.0055, "at": 1.8, "dur": 0.5, "slide": [0.06, 0.05, 0]}],
+         "hurt": ["Tibia.r"], "pin": xyz(*tib(0.255, 0.012, 0.0)), "focus": xyz(*tib(0.25, 0.02, 0.015)),
          "zoom": 0.7, "chart_t": 2.8}
 WIRES = old("break_wrist", "colles")
 WIRES["moves"][0]["keys"] = [[0, 0, 0, 0], [0.16, 20, 0, 0, 0, 0.004, 0], [0.9, 20, 0, 0, 0, 0.004, 0],
@@ -127,7 +128,7 @@ WIRES["props"] = [
      "radius": 0.0009, "at": 1.7, "dur": 0.4, "slide": [-0.03, -0.008, -0.045], "group": 0},
     {"name": "Wire 2", "shape": "rod", "kind": "metal", "from": xyz(-0.276, 0.012, 0.852), "to": xyz(-0.262, -0.022, 0.93),
      "radius": 0.0009, "at": 2.1, "dur": 0.4, "slide": [-0.01, 0.02, -0.05], "group": 0}]
-WIRES["lit"] = ["Wire 1", "Wire 2"]
+WIRES["lit"] = []
 WIRES["chart_t"] = 2.8
 WIRES["pin"] = xyz(-0.283, -0.004, 0.873)
 
@@ -253,13 +254,13 @@ CERV = ["Vertebra C7", "Vertebra C6", "Vertebra C5", "Vertebra C4", "Vertebra C3
 THOR = [f"Vertebra T{i}" for i in range(12, 0, -1)]
 LUMB = [f"Vertebra L{i}" for i in range(5, 0, -1)]
 SIDE = [0, 0, -90]  # the left side faces the camera: the front of the body is on the screen's left
-HEAD_FWD = spine_show(pose_keys(curve({"Vertebra C7": 7, "Vertebra C6": 7, "Vertebra C5": 6, "Vertebra C4": 5, "Vertebra C3": 3,
-                                        "Axis (C2)": -8, "Atlas (C1)": -14}, "x")),
+HEAD_FWD = spine_show(pose_keys(curve({"Vertebra C7": 9, "Vertebra C6": 9, "Vertebra C5": 8, "Vertebra C4": 6, "Vertebra C3": 4,
+                                        "Axis (C2)": -10, "Atlas (C1)": -16}, "x")),
                       CERV, SIDE, xyz(0.0, 0.03, 1.49), xyz(0.0, 0.0, 1.5), 0.55)
 KYPHOSIS = spine_show(pose_keys(curve({n: 3.4 for n in THOR} | {"Vertebra C7": -6, "Vertebra C5": -6, "Vertebra C3": -6, "Atlas (C1)": -8},
                                       "x"), back=(3.6, 4.6)),
                       THOR, SIDE, xyz(0.0, 0.08, 1.30), xyz(0.0, 0.05, 1.28), 0.62)
-LORDOSIS = spine_show(pose_keys(curve({n: -4.0 for n in LUMB} | {"Vertebra T12": 3, "Vertebra T10": 3, "Vertebra T8": 3, "Vertebra T6": 3},
+LORDOSIS = spine_show(pose_keys(curve({n: -5.0 for n in LUMB} | {"Vertebra T12": 3, "Vertebra T10": 3, "Vertebra T8": 3, "Vertebra T6": 3},
                                       "x", pelvis=12)),
                       LUMB, SIDE, xyz(0.0, 0.035, 1.04), xyz(0.0, 0.03, 1.0), 0.6)
 FLAT = spine_show(pose_keys(curve({n: 4.0 for n in LUMB} | {"Vertebra T12": -3, "Vertebra T10": -3, "Vertebra T8": -3, "Vertebra T6": -2},
@@ -320,42 +321,49 @@ HAND = json.loads((ROOT / "assets" / "models" / "parts.json").read_text())["hand
 HAND_FRAME = [[-0.335, -0.1, 0.69], [-0.215, 0.0, 0.86]]
 FINGER_AXES = old("common", "finger")["moves"][0]["axes"]  # x across the knuckles, z along the fingers
 F3 = ["Proximal phalanx of third finger of hand.r", "Middle phalanx of third finger of hand.r", "Distal phalanx of third finger of hand.r"]
+F2 = ["Proximal phalanx of second finger of hand.r", "Middle phalanx of second finger of hand.r", "Distal phalanx of second finger of hand.r"]
 F4 = ["Proximal phalanx of fourth finger of hand.r", "Middle phalanx of fourth finger of hand.r", "Distal phalanx of fourth finger of hand.r"]
 THUMB = ["Proximal phalanx of first finger of hand.r", "Distal phalanx of first finger of hand.r"]
 HAND_VIEW = [15, -25, -15]
 
 BOXER = old("causes", "boxer")
-BENNETT = {"model": "hand", "parts": HAND, "orient": [0, 0, -110], "frame": HAND_FRAME,
+BENNETT = {"model": "hand", "parts": HAND, "orient": [30, -25, -10], "frame": HAND_FRAME,
            "moves": [{"parts": THUMB, "pivot": pt("First metacarpal bone.r", [0.5, 0.5, 0.75], snap=False),
                       "keys": [[0, 0, 0, 0], [0.16, 0, 0, -14, -0.004, 0, 0.005], [2, 0, 0, -14, -0.004, 0, 0.005]]}],
            "tears": [{"part": "First metacarpal bone.r",
                       **jagged(pt("First metacarpal bone.r", [0.55, 0.5, 0.78], snap=False), [0.5, 0, 1], 0.0012, 18, 0.0016, 21, groups=[0, 1])}],
            "lit": ["First metacarpal bone.r"], "hurt": ["First metacarpal bone.r"],
-           "pin": pt("First metacarpal bone.r", [0.5, 0.5, 0.8]), "zoom": 0.42, "chart_t": 1.0}
-MALLET = {"model": "hand", "parts": HAND, "orient": [0, 0, -100], "frame": HAND_FRAME,
-          "moves": [{"parts": [F3[2]], "pivot": pt(F3[1], [0.5, 0.5, 0.0], snap=False), "axes": FINGER_AXES,
+           "pin": pt("First metacarpal bone.r", [0.5, 0.5, 0.8]), "focus": pt("First metacarpal bone.r", [0.5, 0.5, 0.6]),
+           "zoom": 0.5, "chart_t": 1.0}
+MALLET = {"model": "hand", "parts": HAND, "orient": [0, 0, 90], "frame": HAND_FRAME,
+          "moves": [{"parts": [F2[2]], "pivot": pt(F2[1], [0.5, 0.5, 0.0], snap=False), "axes": FINGER_AXES,
                      "keys": [[0, 0, 0, 0], [0.2, 0, 0, 0], [0.6, -45, 0, 0], [3, -45, 0, 0]]}],
-          "bands": [{"name": "Extensor tendon", "from": pt(F3[1], [0.5, 1.0, 0.5]), "to": pt(F3[2], [0.5, 1.0, 0.9]),
+          "bands": [{"name": "Extensor tendon", "from": pt(F2[1], [0.5, 1.0, 0.5]), "to": pt(F2[2], [0.5, 1.0, 0.9]),
                      "width": 0.004, "thick": 0.0012}],
           "tears": [{"part": "Extensor tendon", "at": pt("Extensor tendon", [0.5, 0.5, 0.4]), "normal": [0, 0, 1],
                      "groups": [0, 1], "gap": 0.002, "delay": 0.2}],
-          "lit": ["Extensor tendon"], "hurt": ["Extensor tendon"], "pin": pt(F3[2], [0.5, 1.0, 0.8]), "zoom": 0.32, "chart_t": 1.2}
-JERSEY = {"model": "hand", "parts": HAND, "orient": [0, 0, -60], "frame": HAND_FRAME,
+          "lit": ["Extensor tendon"], "hurt": ["Extensor tendon"], "pin": pt(F2[2], [0.5, 1.0, 0.8]),
+          "focus": pt(F2[1], [0.5, 0.5, 0.2]), "zoom": 0.36, "chart_t": 1.2}
+JERSEY = {"model": "hand", "parts": HAND, "orient": [0, 0, -90], "frame": HAND_FRAME,
+          "ghost": ["Fifth metacarpal bone.r", "Proximal phalanx of fifth finger of hand.r", "Middle phalanx of fifth finger of hand.r",
+                    "Distal phalanx of fifth finger of hand.r"],
           "moves": [{"parts": F4[1:], "pivot": pt(F4[0], [0.5, 0.5, 0.0], snap=False), "axes": FINGER_AXES,
                      "keys": [[0, -30, 0, 0], [0.15, -30, 0, 0], [0.45, 10, 0, 0], [3, 10, 0, 0]]}],
-          "bands": [{"name": "Flexor tendon", "from": pt(F4[0], [0.5, 0.0, 0.5]), "to": pt(F4[2], [0.5, 0.0, 0.9]),
+          "bands": [{"name": "Flexor tendon", "from": pt(F4[1], [0.5, 0.0, 0.7]), "to": pt(F4[2], [0.5, 0.0, 0.9]),
                      "width": 0.0045, "thick": 0.0014}],
           "tears": [{"part": "Flexor tendon", "at": pt("Flexor tendon", [0.5, 0.5, 0.15]), "normal": [0, 0, 1],
                      "groups": [0, 1], "gap": 0.004, "delay": 0.3}],
-          "lit": ["Flexor tendon"], "hurt": ["Flexor tendon"], "pin": pt(F4[2], [0.5, 0.0, 0.8]), "zoom": 0.34, "chart_t": 1.2}
-SKIER = {"model": "hand", "parts": HAND, "orient": [0, 0, -140], "frame": HAND_FRAME,
-         "moves": [{"parts": THUMB, "pivot": pt("First metacarpal bone.r", [0.5, 0.5, 0.0], snap=False),
-                    "keys": [[0, 0, 0, 0], [0.15, 0, 0, 0], [0.45, 0, -38, 0], [3, 0, -38, 0]]}],
+          "lit": ["Flexor tendon"], "hurt": ["Flexor tendon"], "pin": pt(F4[2], [0.5, 0.0, 0.8]),
+          "focus": pt(F4[1], [0.5, 0.5, 0.3]), "zoom": 0.42, "chart_t": 1.2}
+SKIER = {"model": "hand", "parts": HAND, "orient": [30, -25, -10], "frame": HAND_FRAME,
+         "moves": [{"parts": THUMB, "pivot": pt("First metacarpal bone.r", [0.5, 0.5, 0.0], snap=False), "axes": FINGER_AXES,
+                    "keys": [[0, 0, 0, 0], [0.15, 0, 0, 0], [0.45, 0, 0, 38], [3, 0, 0, 38]]}],
          "bands": [{"name": "Thumb ligament", "from": pt("First metacarpal bone.r", [1.0, 0.5, 0.08]),
                     "to": pt(THUMB[0], [1.0, 0.5, 0.92]), "width": 0.004, "thick": 0.0015}],
          "tears": [{"part": "Thumb ligament", "at": pt("Thumb ligament", [0.5, 0.5, 0.5]), "normal": [0, 0, 1],
                     "groups": [0, 1], "gap": 0.003, "delay": 0.3}],
-         "lit": ["Thumb ligament"], "hurt": ["Thumb ligament"], "pin": pt("Thumb ligament", [0.5, 0.5, 0.5]), "zoom": 0.36, "chart_t": 1.2}
+         "lit": ["Thumb ligament"], "hurt": ["Thumb ligament"], "pin": pt("Thumb ligament", [0.5, 0.5, 0.5]),
+         "focus": pt("First metacarpal bone.r", [0.5, 0.5, 0.1]), "zoom": 0.36, "chart_t": 1.2}
 JAMMED = {"model": "hand", "parts": HAND, "orient": HAND_VIEW, "frame": HAND_FRAME,
           "moves": [{"parts": F4[1:], "pivot": pt(F4[0], [0.5, 0.5, 0.0], snap=False), "axes": FINGER_AXES,
                      "keys": [[0, 0, 0, 0, 0, 0, -0.008], [0.1, 0, 0, 0, 0, 0, 0.0015], [0.3, 0, 0, 0, 0, 0, 0], [3, 0, 0, 0]]}],
@@ -424,7 +432,7 @@ CRAZE = tooth(cracks=[crack([0.0, 0.3, 1.0], [0.0, 0.32, 0.72], [0.0], seed=4), 
               pin=pt(MOLAR, [0.0, 0.55, 0.85]), zoom=0.55, chart_t=1.5)
 CUSP = tooth(moves=[{"parts": [], "pivot": pt(MOLAR, [0.2, 0.8, 0.85], snap=False),
                      "keys": [[0, 0, 0, 0], [0.2, 0, 0, 0], [0.45, 14, 0, 10, -0.0009, 0.0007, 0.0009], [3, 14, 0, 10, -0.0009, 0.0007, 0.0009]]}],
-             tears=[{"part": MOLAR, **jagged(pt(MOLAR, [0.25, 0.75, 0.82], snap=False), [-0.6, 0.5, 0.65], 0.0002, 8, 0.002, 13, delay=0.2, groups=[1, 0])}],
+             tears=[{"part": MOLAR, **jagged(pt(MOLAR, [0.25, 0.75, 0.82], snap=False), [-0.6, 0.5, 0.65], 0.0002, 8, 0.0008, 13, delay=0.2, groups=[1, 0])}],
              pin=pt(MOLAR, [0.1, 0.85, 0.95]), zoom=0.5, chart_t=1.5)
 CRACKED = tooth(cracks=[crack([0.0, 0.5, 1.0], [0.0, 0.5, 0.42], [0.0, 0.6, 1.2, 1.8], 0.00008, 0.00004, 7)],
                 pin=pt(MOLAR, [0.0, 0.5, 0.7]), zoom=0.55, chart_t=2.4)
@@ -479,8 +487,8 @@ RED, CHAR, WAXY = [0.78, 0.13, 0.10], [0.09, 0.055, 0.04], [0.88, 0.84, 0.76]
 
 
 def skin(tint, blobs=None, pin=None, chart_t=2.2):
-    s = {"model": "skin", "parts": SKIN, "orient": [32, 0, 22], "frame": [[-0.065, -0.032, -0.05], [0.065, 0.032, 0.002]],
-         "tint": tint, "pin": pin or xyz(0.0, -0.032, -0.001), "focus": xyz(0.0, -0.02, -0.012), "zoom": 0.6,
+    s = {"model": "skin", "parts": SKIN, "orient": [32, 0, 22], "frame": [[-0.042, -0.03, -0.05], [0.042, 0.03, 0.002]],
+         "tint": tint, "pin": pin or xyz(0.0, -0.03, -0.001), "focus": xyz(0.0, -0.02, -0.012), "zoom": 0.6,
          "chart_t": chart_t}
     if blobs:
         s["blobs"] = blobs
@@ -489,18 +497,18 @@ def skin(tint, blobs=None, pin=None, chart_t=2.2):
 
 BLISTERS = [{"name": f"Blister {i + 1}", "at": xyz(x, y, 0.0), "size": [r, r * 0.8, r * 0.45], "kind": "blister",
              "grow": [0.5 + 0.25 * i, 1.1 + 0.25 * i]}
-            for i, (x, y, r) in enumerate([(-0.008, -0.008, 0.009), (0.012, 0.004, 0.007), (0.001, 0.014, 0.006)])]
-BURN1 = skin([{"parts": ["Epidermis burn"], "to": RED, "at": [0.0, 0.8]}], pin=xyz(0.0, -0.032, -0.0015))
+            for i, (x, y, r) in enumerate([(-0.006, -0.008, 0.0075), (0.008, 0.003, 0.006), (-0.001, 0.013, 0.005)])]
+BURN1 = skin([{"parts": ["Epidermis burn"], "to": RED, "at": [0.0, 0.8]}], pin=xyz(0.0, -0.03, -0.0015))
 BURN2 = skin([{"parts": ["Epidermis burn"], "to": [0.74, 0.12, 0.09], "at": [0.0, 0.6]},
-              {"parts": ["Dermis burn"], "to": [0.66, 0.08, 0.07], "at": [0.2, 1.0]}], BLISTERS, xyz(0.0, -0.032, -0.006), 2.4)
+              {"parts": ["Dermis burn"], "to": [0.66, 0.08, 0.07], "at": [0.2, 1.0]}], BLISTERS, xyz(0.0, -0.03, -0.006), 2.4)
 BURN3 = skin([{"parts": ["Epidermis burn"], "to": CHAR, "at": [0.0, 0.6]},
               {"parts": ["Dermis burn"], "to": WAXY, "at": [0.2, 1.0]},
-              {"parts": ["Nerve"], "to": [0.25, 0.2, 0.16], "at": [0.6, 1.4]}], pin=xyz(0.0, -0.032, -0.008))
+              {"parts": ["Nerve"], "to": [0.25, 0.2, 0.16], "at": [0.6, 1.4]}], pin=xyz(0.0, -0.03, -0.008))
 BURN4 = skin([{"parts": ["Epidermis burn", "Dermis burn"], "to": CHAR, "at": [0.0, 0.6]},
               {"parts": ["Fat burn"], "to": [0.2, 0.11, 0.05], "at": [0.4, 1.0]},
               {"parts": ["Muscle burn"], "to": [0.14, 0.05, 0.035], "at": [0.8, 1.4]},
               {"parts": ["Bone burn"], "to": [0.32, 0.28, 0.24], "at": [1.2, 1.8]},
-              {"parts": ["Nerve"], "to": [0.25, 0.2, 0.16], "at": [0.3, 1.0]}], pin=xyz(0.0, -0.032, -0.03), chart_t=2.4)
+              {"parts": ["Nerve"], "to": [0.25, 0.2, 0.16], "at": [0.3, 1.0]}], pin=xyz(0.0, -0.03, -0.03), chart_t=2.4)
 
 BURNS = item(
     "fmt-types-27", "burns", "Every degree of burn: the 4 depths",
@@ -619,41 +627,45 @@ def plate_cuts(extra=(), pieces=(), delay=0.0, plate_group=None):
     return [{"part": "Radius.r", "planes": planes + list(extra), "pieces": growth + list(pieces), "always": True, "delay": delay}]
 
 
-def kid(cuts, moves, hurt=("Growth plate",), pin=None, chart_t=1.6, extra=None):
-    s = {"model": "forearm", "parts": FOREARM, "orient": [0, 0, 70], "frame": [[-0.305, -0.06, 0.80], [-0.21, 0.07, 0.95]],
-         "cuts": cuts, "moves": moves, "lit": ["Growth plate"], "hurt": list(hurt),
-         "pin": pin or xyz(RX - 0.012, RY, PLATE_Z), "focus": xyz(RX, RY, PLATE_Z), "zoom": 0.45, "chart_t": chart_t}
+def kid(cuts, moves, hurt=(), pin=None, chart_t=1.6, extra=None):
+    """The growth plate stays cartilage blue; the piece that breaks away turns red as it moves."""
+    s = {"model": "forearm", "parts": FOREARM, "orient": [0, 0, 70], "frame": [[-0.3, -0.045, 0.835], [-0.235, 0.05, 0.935]],
+         "cuts": cuts, "moves": moves, "hurt": list(hurt),
+         "pin": pin or xyz(RX - 0.012, RY, PLATE_Z), "focus": xyz(RX, RY, PLATE_Z - 0.004), "zoom": 0.6, "chart_t": chart_t}
     return s | (extra or {})
 
 
 def slide(dx, dy, dz, deg=0.0, at=0.15):
-    return [[0, 0, 0, 0], [at, 0, 0, 0], [at + 0.3, 0, deg, 0, dx, dy, dz], [4, 0, deg, 0, dx, dy, dz]]
+    return [[0, 0, 0, 0], [at, 0, 0, 0], [at + 0.35, 0, deg, 0, dx, dy, dz], [4, 0, deg, 0, dx, dy, dz]]
+
+
+def piece(x, z, name=None):
+    p = {"near": xyz(x, RY, z), "group": 1}
+    return p | ({"name": name} if name else {})
 
 
 # the lateral (thumb-side, -x) piece of the end of the bone breaks away in types 3 and 4
 SPLIT_X = [-1, 0, 0]
-SH1 = kid(plate_cuts(pieces=[{"near": xyz(RX, RY, 0.866), "group": 1}], plate_group=1),
-          [{"parts": HAND_BONES, "pivot": xyz(RX, RY, PLATE_Z), "keys": slide(-0.006, 0, -0.0015)}],
-          hurt=("Growth plate",))
-SH2 = kid(plate_cuts(extra=[{"at": xyz(RX - 0.008, RY, TOP + 0.004), "normal": [-0.75, 0, 0.66], "only": xyz(RX, RY, 0.9)}],
-                     pieces=[{"near": xyz(RX, RY, 0.866), "group": 1}, {"near": xyz(RX - 0.013, RY, TOP + 0.002), "group": 1}],
-                     plate_group=1),
-          [{"parts": HAND_BONES, "pivot": xyz(RX, RY, PLATE_Z), "keys": slide(-0.007, 0, -0.0015, 6)}])
+END = "Broken end"
+SH1 = kid(plate_cuts(pieces=[piece(RX, 0.866, END)], plate_group=1),
+          [{"parts": HAND_BONES, "pivot": xyz(RX, RY, PLATE_Z), "keys": slide(-0.014, 0, -0.004)}], hurt=(END,))
+SH2 = kid(plate_cuts(extra=[{"at": xyz(RX - 0.008, RY, TOP + 0.004), "normal": [-0.75, 0, -0.66], "only": xyz(RX, RY, 0.9)}],
+                     pieces=[piece(RX, 0.866, END), piece(RX - 0.013, TOP + 0.002, "Shaft corner")], plate_group=1),
+          [{"parts": HAND_BONES, "pivot": xyz(RX, RY, PLATE_Z), "keys": slide(-0.015, 0, -0.004, 8)}], hurt=(END, "Shaft corner"))
 SH3 = kid(plate_cuts(extra=[{"at": xyz(RX - 0.004, RY, 0.868), "normal": SPLIT_X, "only": xyz(RX, RY, 0.866)},
                             {"at": xyz(RX - 0.004, RY, PLATE_Z), "normal": SPLIT_X, "only": xyz(RX, RY, PLATE_Z)}],
-                     pieces=[{"near": xyz(RX - 0.012, RY, 0.864), "group": 1}, {"near": xyz(RX - 0.012, RY, PLATE_Z), "group": 1}]),
-          [{"parts": [], "pivot": xyz(RX - 0.006, RY, PLATE_Z), "keys": slide(-0.005, 0, -0.0035, -10)}])
+                     pieces=[piece(RX - 0.012, 0.864, END), piece(RX - 0.012, PLATE_Z)]),
+          [{"parts": [], "pivot": xyz(RX - 0.006, RY, PLATE_Z), "keys": slide(-0.011, 0, -0.008, -14)}], hurt=(END,))
 SH4 = kid(plate_cuts(extra=[{"at": xyz(RX, RY, 0.896), "normal": UP, "only": xyz(RX, RY, 0.886)},
                             {"at": xyz(RX - 0.004, RY, 0.885), "normal": SPLIT_X, "only": xyz(RX, RY, 0.886)},
                             {"at": xyz(RX - 0.004, RY, 0.868), "normal": SPLIT_X, "only": xyz(RX, RY, 0.866)},
                             {"at": xyz(RX - 0.004, RY, PLATE_Z), "normal": SPLIT_X, "only": xyz(RX, RY, PLATE_Z)}],
-                     pieces=[{"near": xyz(RX - 0.013, RY, 0.886), "group": 1}, {"near": xyz(RX - 0.012, RY, 0.864), "group": 1},
-                             {"near": xyz(RX - 0.012, RY, PLATE_Z), "group": 1}]),
-          [{"parts": [], "pivot": xyz(RX - 0.006, RY, PLATE_Z), "keys": slide(-0.0045, 0, -0.004, -8)}])
-SH5 = kid(plate_cuts(pieces=[{"near": xyz(RX, RY, 0.866), "group": 1}]),
+                     pieces=[piece(RX - 0.013, 0.886, "Shaft piece"), piece(RX - 0.012, 0.864, END), piece(RX - 0.012, PLATE_Z)]),
+          [{"parts": [], "pivot": xyz(RX - 0.006, RY, PLATE_Z), "keys": slide(-0.011, 0, -0.009, -12)}], hurt=(END, "Shaft piece"))
+SH5 = kid(plate_cuts(pieces=[piece(RX, 0.866)]),
           [{"parts": HAND_BONES, "pivot": xyz(RX, RY, PLATE_Z),
-            "keys": [[0, 0, 0, 0], [0.15, 0, 0, 0], [0.3, 0, 0, 0, 0, 0, 0.0022], [4, 0, 0, 0, 0, 0, 0.0022]]}],
-          extra={"pulse": 1.1})
+            "keys": [[0, 0, 0, 0], [0.15, 0, 0, 0], [0.3, 0, 0, 0, 0, 0, 0.0024], [4, 0, 0, 0, 0, 0, 0.0024]]}],
+          hurt=("Growth plate",), extra={"pulse": 1.1})
 
 GROWTH_ITEM = item(
     "fmt-types-29", "growth_plate", "5 ways a kid's bone can break at the growth plate",
@@ -700,7 +712,7 @@ KNEECAP = old("hurt_knee", "dislocation")
 F3_PIP = pt(F3[0], [0.5, 0.5, 0.0], snap=False)
 FINGER = {"model": "hand", "parts": HAND, "orient": [0, 0, -100], "frame": HAND_FRAME,
           "moves": [{"parts": F3[1:], "pivot": F3_PIP, "axes": FINGER_AXES,
-                     "keys": [[0, 0, 0, 0], [0.18, 0, 0, 0], [0.45, 35, 0, 0, 0, 0.004, 0.006], [3, 35, 0, 0, 0, 0.004, 0.006]]}],
+                     "keys": [[0, 0, 0, 0], [0.18, 0, 0, 0], [0.45, 40, 0, 0, 0, 0.002, 0.003], [3, 40, 0, 0, 0, 0.002, 0.003]]}],
           "lit": [F3[1]], "pin": pt(F3[1], [0.5, 1.0, 0.9]), "zoom": 0.34, "chart_t": 1.2}
 ELBOW = {"model": "elbow", "parts": ["Humerus.r", "Ulna.r", "Radius.r"], "orient": [0, 0, -80],
          "frame": [[-0.27, -0.03, 0.96], [-0.17, 0.08, 1.24]],

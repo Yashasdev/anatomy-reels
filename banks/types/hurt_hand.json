@@ -222,9 +222,9 @@
       "Triquetrum bone.r"
      ],
      "orient": [
-      0,
-      0,
-      -110
+      30,
+      -25,
+      -10
      ],
      "frame": [
       [
@@ -323,7 +323,15 @@
        0.8
       ]
      },
-     "zoom": 0.42,
+     "focus": {
+      "part": "First metacarpal bone.r",
+      "at": [
+       0.5,
+       0.5,
+       0.6
+      ]
+     },
+     "zoom": 0.5,
      "chart_t": 1.0
     }
    },
@@ -374,7 +382,7 @@
      "orient": [
       0,
       0,
-      -100
+      90
      ],
      "frame": [
       [
@@ -391,10 +399,10 @@
      "moves": [
       {
        "parts": [
-        "Distal phalanx of third finger of hand.r"
+        "Distal phalanx of second finger of hand.r"
        ],
        "pivot": {
-        "part": "Middle phalanx of third finger of hand.r",
+        "part": "Middle phalanx of second finger of hand.r",
         "at": [
          0.5,
          0.5,
@@ -476,7 +484,7 @@
       {
        "name": "Extensor tendon",
        "from": {
-        "part": "Middle phalanx of third finger of hand.r",
+        "part": "Middle phalanx of second finger of hand.r",
         "at": [
          0.5,
          1.0,
@@ -484,7 +492,7 @@
         ]
        },
        "to": {
-        "part": "Distal phalanx of third finger of hand.r",
+        "part": "Distal phalanx of second finger of hand.r",
         "at": [
          0.5,
          1.0,
@@ -526,14 +534,22 @@
       "Extensor tendon"
      ],
      "pin": {
-      "part": "Distal phalanx of third finger of hand.r",
+      "part": "Distal phalanx of second finger of hand.r",
       "at": [
        0.5,
        1.0,
        0.8
       ]
      },
-     "zoom": 0.32,
+     "focus": {
+      "part": "Middle phalanx of second finger of hand.r",
+      "at": [
+       0.5,
+       0.5,
+       0.2
+      ]
+     },
+     "zoom": 0.36,
      "chart_t": 1.2
     }
    },
@@ -585,7 +601,7 @@
      "orient": [
       0,
       0,
-      -60
+      -90
      ],
      "frame": [
       [
@@ -598,6 +614,12 @@
        0.0,
        0.86
       ]
+     ],
+     "ghost": [
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
      ],
      "moves": [
       {
@@ -688,11 +710,11 @@
       {
        "name": "Flexor tendon",
        "from": {
-        "part": "Proximal phalanx of fourth finger of hand.r",
+        "part": "Middle phalanx of fourth finger of hand.r",
         "at": [
          0.5,
          0.0,
-         0.5
+         0.7
         ]
        },
        "to": {
@@ -745,7 +767,15 @@
        0.8
       ]
      },
-     "zoom": 0.34,
+     "focus": {
+      "part": "Middle phalanx of fourth finger of hand.r",
+      "at": [
+       0.5,
+       0.5,
+       0.3
+      ]
+     },
+     "zoom": 0.42,
      "chart_t": 1.2
     }
    },
@@ -793,9 +823,9 @@
       "Triquetrum bone.r"
      ],
      "orient": [
-      0,
-      0,
-      -140
+      30,
+      -25,
+      -10
      ],
      "frame": [
       [
@@ -824,6 +854,48 @@
         ],
         "snap": false
        },
+       "axes": {
+        "x": [
+         {
+          "part": "Second metacarpal bone.r",
+          "at": [
+           0.5,
+           0.5,
+           0.0
+          ],
+          "snap": false
+         },
+         {
+          "part": "Fifth metacarpal bone.r",
+          "at": [
+           0.5,
+           0.5,
+           0.0
+          ],
+          "snap": false
+         }
+        ],
+        "z": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [
+           0.5,
+           0.5,
+           0.0
+          ],
+          "snap": false
+         },
+         {
+          "part": "Capitate bone.r",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ],
+          "snap": false
+         }
+        ]
+       },
        "keys": [
         [
          0,
@@ -840,14 +912,14 @@
         [
          0.45,
          0,
-         -38,
-         0
+         0,
+         38
         ],
         [
          3,
          0,
-         -38,
-         0
+         0,
+         38
         ]
        ]
       }
@@ -911,6 +983,14 @@
        0.5,
        0.5,
        0.5
+      ]
+     },
+     "focus": {
+      "part": "First metacarpal bone.r",
+      "at": [
+       0.5,
+       0.5,
+       0.1
       ]
      },
      "zoom": 0.36,

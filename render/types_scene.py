@@ -1172,15 +1172,15 @@ Show.__init__, Show.visible = _cinit, _cvisible
 KINDS.update({
     "metal": ((0.80, 0.81, 0.84), 0.22, 0.0),
     "cast": ((0.22, 0.46, 0.86), 0.55, 0.0),       # fibreglass casting tape, blue
-    "epidermis": ((0.86, 0.66, 0.54), 0.5, 0.25),
-    "dermis": ((0.88, 0.55, 0.52), 0.45, 0.3),
-    "fat": ((0.96, 0.84, 0.47), 0.4, 0.3),
-    "flesh": ((0.52, 0.09, 0.08), 0.45, 0.1),      # muscle, cut across
-    "blister": ((0.98, 0.93, 0.70), 0.12, 0.5),    # a fluid-filled blister: pale, glossy
+    "epidermis": ((0.70, 0.46, 0.34), 0.8, 0.05),
+    "dermis": ((0.84, 0.44, 0.42), 0.75, 0.05),
+    "fat": ((0.95, 0.80, 0.40), 0.62, 0.08),
+    "flesh": ((0.50, 0.08, 0.07), 0.6, 0.05),      # muscle, cut across
+    "blister": ((0.97, 0.88, 0.55), 0.18, 0.3),    # a fluid-filled blister: pale yellow, glossy
 })
-SKIN_LAYERS = (("Epidermis", "epidermis", 0.0035, 0.030), ("Dermis", "dermis", 0.0125, 0.027), ("Fat", "fat", 0.014, 0.023),
-               ("Muscle", "flesh", 0.012, 0.019), ("Bone", "bone", 0.008, 0.015))  # name, kind, thickness, burn half-width
-SKIN_W, SKIN_D = 0.065, 0.032  # the block's half-width (x) and half-depth (y)
+SKIN_LAYERS = (("Epidermis", "epidermis", 0.0035, 0.018), ("Dermis", "dermis", 0.0125, 0.016), ("Fat", "fat", 0.014, 0.014),
+               ("Muscle", "flesh", 0.012, 0.012), ("Bone", "bone", 0.008, 0.010))  # name, kind, thickness, burn half-width
+SKIN_W, SKIN_D = 0.042, 0.03  # the block's half-width (x) and half-depth (y)
 _kind_of_props, _library_props, _material_props = kind_of, library, part_material
 _init_props, _visible_props, _pose_props = Show.__init__, Show.visible, Show.pose
 
@@ -1264,6 +1264,7 @@ def tube_mesh(name, a, b, radius, n=40, head=0.0, open_ends=False):
     if not open_ends:
         faces += [tuple(range(m))[::-1], tuple((len(rings) - 1) * m + j for j in range(m))]
     o = _mesh(name, verts, faces)
+    scene.collection.objects.link(o)  # _mesh doesn't link; a prop must be in the scene to render (and to bake)
     if open_ends:  # give the sleeve a wall, so it reads as a cast and not a ghost
         s = o.modifiers.new("wall", "SOLIDIFY")
         s.thickness = radius * 0.12
@@ -1294,6 +1295,7 @@ def plate_mesh(name, a, b, width, thick, facing):
     faces = [tuple(range(m))[::-1], tuple(m + j for j in range(m))]
     faces += [(j, (j + 1) % m, m + (j + 1) % m, m + j) for j in range(m)]
     o = _mesh(name, verts, faces)
+    scene.collection.objects.link(o)
     return o, n
 
 
@@ -1336,7 +1338,7 @@ def _init(self, name, s, tag):
         m = part_material(f"{tag}:{n}", pr.get("kind", "metal"), n in self.lit, n in self.hurt)
         if pr.get("alpha") is not None:
             m.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = pr["alpha"]
-            m.surface_render_method = "DITHERED"
+            m.surface_render_method = "BLENDED" if pr.get("kind") == "cast" else "DITHERED"  # a cast: smooth, no grain
         carrier = bpy.data.objects.new(f"{tag}:{n}:carrier", None)
         scene.collection.objects.link(carrier)
         carrier.parent = self.groups[g]
