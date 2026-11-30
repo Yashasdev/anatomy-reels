@@ -231,7 +231,72 @@ phone = {
     "send": "Send this to the friend reading this with their head tipped down 📱",
 }
 
-items = [tennis, heel, hamstring, phone]
+# --- 13: the new parent's wrist (De Quervain's), carpal tunnel the trap -------------------------------------------
+WRIST_PARTS = PARTS["forearm"]
+WRIST_FRAME = [[-0.33, -0.06, 0.76], [-0.22, 0.06, 1.0]]
+APL, EPB, MEDIAN = "Thumb tendon (abductor pollicis longus)", "Thumb tendon (extensor pollicis brevis)", "Median nerve"
+THUMB_TENDONS = [  # the first dorsal compartment: past the radial styloid to the thumb's metacarpal and first phalanx
+    {"name": APL, "from": {"xyz": [-0.294, 0.0, 0.94]}, "to": pt("First metacarpal bone.r", [0.7, 0.5, 0.95]),
+     "width": 0.005, "thick": 0.003},
+    {"name": EPB, "from": {"xyz": [-0.293, 0.009, 0.94]}, "to": pt("Proximal phalanx of first finger of hand.r", [0.5, 0.6, 0.9]),
+     "width": 0.004, "thick": 0.003}]
+NERVE = [{"name": MEDIAN, "from": {"xyz": [-0.262, -0.033, 0.97]}, "to": {"xyz": [-0.268, -0.037, 0.815]},
+          "width": 0.006, "thick": 0.004}]
+STYLOID = {"xyz": [-0.293, 0.004, 0.872]}  # the thumb-side bump of the wrist, where the two tendons rub
+TENDON_PIN = pt(APL, [0.5, 0.5, 0.5])
+wrist = {
+    "id": "fmt-diagnose-13",
+    "subtitle": "The new parent's wrist",
+    "for": "New parents (and anyone who lifts, texts or games with the thumb spread); they send it to the new mom or "
+           "dad who keeps rubbing their wrist after lifting the baby (help: it puts a name to the pain, and it can be "
+           "treated).",
+    "hook_title": "WRIST PAIN EVERY TIME YOU LIFT THE BABY",
+    "lines": {
+        "case": ["You lift your new baby all day.",
+                 "Now the thumb side of your wrist hurts every time you pick them up."],
+        "ask": ["Which structure is it?", "Comment your answer."],
+        "reveal": ["It's A, the thumb tendons.",
+                   "Two tendons that move your thumb run along this edge of the wrist,",
+                   "and lifting with your thumb spread wide irritates them."],
+        "trap": ["Carpal tunnel is the trap.", "It squeezes a nerve in the middle of your wrist,",
+                 "and makes your fingers numb and tingly, often at night."],
+        "send": ["Send this to the new parent who's lifting the baby all day."],
+    },
+    "question": "Which structure is it?",
+    "choices": ["Thumb tendons", "Carpal tunnel", "Scaphoid", "Ulnar nerve"],
+    "answer": "A", "trap": "B",
+    "symptom_label": "THUMB SIDE OF WRIST",
+    "answer_label": "THUMB TENDONS",
+    "trap_label": "TRAP: CARPAL TUNNEL",
+    "shows": {
+        "case": show("forearm", orient=[0, 0, 80], frame=WRIST_FRAME, bands=THUMB_TENDONS,
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=STYLOID, zoom=0.7, **pain(STYLOID, 0.008)),
+        "question": show("forearm", orient=[0, 0, 60], frame=WRIST_FRAME, bands=THUMB_TENDONS, pin=TENDON_PIN, zoom=0.9),
+        "answer": show("forearm", orient=[0, 0, 85], frame=WRIST_FRAME, bands=THUMB_TENDONS, lit=[APL, EPB],
+                       pin=TENDON_PIN, focus=STYLOID, zoom=0.6),
+        "trap": show("forearm", orient=[0, 0, 10], frame=WRIST_FRAME, bands=NERVE, hurt=[MEDIAN],
+                     pin=pt(MEDIAN, [0.5, 0.5, 0.5]), focus=pt(MEDIAN, [0.5, 0.5, 0.5]), zoom=0.6),
+        "send": show("forearm", orient=[0, 0, 75], frame=WRIST_FRAME, bands=THUMB_TENDONS, lit=[APL, EPB],
+                     pin=TENDON_PIN, zoom=0.95),
+    },
+    "why": "Pain on the thumb side of the wrist, worse when lifting or gripping with the thumb spread, in a new parent "
+           "who lifts a baby all day, is the classic picture of De Quervain's tenosynovitis: irritation of the two "
+           "tendons that move the thumb (abductor pollicis longus and extensor pollicis brevis) where they run along "
+           "the thumb side of the wrist, past the bony bump of the radius (the radial styloid). It's common in new "
+           "parents. Carpal tunnel (B) is the trap: carpal tunnel syndrome squeezes the median nerve in the middle "
+           "of the wrist, on the palm side; it mainly causes numbness and tingling in the thumb, index, middle and "
+           "part of the ring finger, often at night, not pain pinned to the thumb-side edge of the wrist that comes on "
+           "with lifting.",
+    "hashtags": ["#newmom", "#wristpain", "#anatomy", "#physicaltherapy", "#nursingstudent"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/de-quervains-tendinosis/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK442005/",
+                "https://www2.hse.ie/conditions/thumb-wrist-pain-after-baby/",
+                "https://www.orthoinfo.org/en/diseases--conditions/carpal-tunnel-syndrome/",
+                "https://www.nhs.uk/conditions/carpal-tunnel-syndrome/"],
+    "send": "Send this to the new parent who's lifting the baby all day 👶",
+}
+
+items = [tennis, heel, hamstring, phone, wrist]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)

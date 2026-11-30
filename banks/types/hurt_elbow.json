@@ -1,0 +1,694 @@
+[
+ {
+  "id": "fmt-types-32",
+  "scene": "parts",
+  "for": "Lifters, climbers, pitchers, desk workers and parents of toddlers: everyone has hit their funny bone. Parents send it to the partner or grandparent who swings the toddler by the arms (protect), and everyone else to the friend with 'tennis elbow' who has never held a racket.",
+  "title": "Every way you can hurt your elbow: the 6 big ones",
+  "question": "6 ways people hurt their elbow. Which one have you had?",
+  "hook": "Every way you can hurt your elbow. One of them isn't even a bone.",
+  "hook_title": "EVERY WAY YOU CAN HURT YOUR ELBOW",
+  "intro": "Here are the 6 big ones.",
+  "flash": [
+   "radial",
+   "ucl",
+   "pulled",
+   "tennis",
+   "golfer"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "radial",
+    "label": "RADIAL HEAD",
+    "chart": [
+     "Radial head",
+     "fall on your hand"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Radial head fracture. Fall onto an outstretched hand,",
+     "and the top of your forearm bone cracks at the elbow.",
+     "It's the most common elbow break in adults."
+    ],
+    "show": {
+     "model": "forearm",
+     "orient": [
+      0,
+      0,
+      70
+     ],
+     "frame": [
+      [
+       -0.31,
+       -0.08,
+       0.98
+      ],
+      [
+       -0.16,
+       0.07,
+       1.22
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "part": "Radius.r",
+        "at": [
+         0.5,
+         0.5,
+         0.94
+        ]
+       },
+       "normal": [
+        0,
+        0.2,
+        1
+       ],
+       "jagged": 0.0015,
+       "seed": 7,
+       "gap": 0.003,
+       "delay": 0.05,
+       "chips": 16
+      }
+     ],
+     "lit": [
+      "Radius.r"
+     ],
+     "hurt": [
+      "Radius.r"
+     ],
+     "pin": {
+      "part": "Radius.r",
+      "at": [
+       0.0,
+       0.5,
+       0.94
+      ]
+     },
+     "focus": {
+      "part": "Radius.r",
+      "at": [
+       0.5,
+       0.5,
+       0.94
+      ]
+     },
+     "zoom": 0.42,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "funny",
+    "label": "FUNNY BONE",
+    "chart": [
+     "Funny bone",
+     "it's a nerve"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Funny bone. It's not a bone at all.",
+     "It's the ulnar nerve, lying close to the skin on the inside of your elbow.",
+     "Hit it, and your ring and little fingers tingle."
+    ],
+    "show": {
+     "model": "forearm",
+     "orient": [
+      0,
+      0,
+      -130
+     ],
+     "frame": [
+      [
+       -0.31,
+       -0.08,
+       0.98
+      ],
+      [
+       -0.16,
+       0.07,
+       1.22
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Radius.r",
+        "Ulna.r",
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r",
+        "Humerus.r"
+       ],
+       "pivot": {
+        "part": "Ulna.r",
+        "at": [
+         0.5,
+         0.5,
+         0.9
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.05,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.003
+        ],
+        [
+         0.24000000000000002,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Ulnar nerve",
+       "from": {
+        "part": "Humerus.r",
+        "at": [
+         0.9,
+         0.9,
+         0.18
+        ]
+       },
+       "to": {
+        "part": "Ulna.r",
+        "at": [
+         0.95,
+         0.85,
+         0.72
+        ]
+       },
+       "width": 0.006,
+       "thick": 0.004
+      }
+     ],
+     "impacts": [
+      0.1
+     ],
+     "lit": [
+      "Ulnar nerve"
+     ],
+     "hurt": [
+      "Ulnar nerve"
+     ],
+     "pulse": 1.0,
+     "pin": {
+      "part": "Ulnar nerve",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "tennis",
+    "label": "TENNIS ELBOW",
+    "chart": [
+     "Tennis elbow",
+     "the outer bump"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Tennis elbow. Gripping again and again strains a tendon",
+     "where it attaches to the outer bump of your elbow.",
+     "Most people who get it don't play tennis."
+    ],
+    "show": {
+     "model": "elbow",
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.04,
+       0.96
+      ],
+      [
+       -0.14,
+       0.07,
+       1.26
+      ]
+     ],
+     "lit": [
+      "Extensor carpi radialis brevis muscle.r"
+     ],
+     "ghost": [
+      "Extensor carpi radialis longus muscle.r",
+      "Brachioradialis muscle.r",
+      "Flexor carpi radialis muscle.r"
+     ],
+     "pin": {
+      "part": "Extensor carpi radialis brevis muscle.r",
+      "at": [
+       0.2,
+       0.6,
+       1.0
+      ]
+     },
+     "zoom": 0.62,
+     "chart_t": 1.0,
+     "hurt": [
+      "Extensor carpi radialis brevis muscle.r"
+     ],
+     "pulse": 1.2
+    }
+   },
+   {
+    "name": "golfer",
+    "label": "GOLFER'S ELBOW",
+    "chart": [
+     "Golfer's elbow",
+     "the inner bump"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Golfer's elbow. The same kind of strain, but on the inner bump.",
+     "That's where the muscles that bend your wrist start."
+    ],
+    "show": {
+     "model": "elbow",
+     "orient": [
+      0,
+      0,
+      -90
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.04,
+       0.96
+      ],
+      [
+       -0.14,
+       0.07,
+       1.26
+      ]
+     ],
+     "hurt": [
+      "Flexor carpi radialis muscle.r"
+     ],
+     "ghost": [
+      "Extensor carpi radialis brevis muscle.r",
+      "Extensor carpi radialis longus muscle.r",
+      "Brachioradialis muscle.r"
+     ],
+     "pin": {
+      "part": "Flexor carpi radialis muscle.r",
+      "at": [
+       0.9,
+       0.5,
+       1.0
+      ]
+     },
+     "zoom": 0.62,
+     "chart_t": 1.0,
+     "lit": [
+      "Flexor carpi radialis muscle.r"
+     ],
+     "pulse": 1.2
+    }
+   },
+   {
+    "name": "pulled",
+    "label": "PULLED ELBOW",
+    "chart": [
+     "Pulled elbow",
+     "toddlers"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[Pulled](pʰˈʊld) elbow, in toddlers.",
+     "Lift a little kid by the hand, or swing them by the arms,",
+     "and the top of a forearm bone can slip partly out of place.",
+     "A doctor can usually put it back in minutes."
+    ],
+    "show": {
+     "model": "forearm",
+     "orient": [
+      0,
+      0,
+      70
+     ],
+     "frame": [
+      [
+       -0.31,
+       -0.08,
+       0.98
+      ],
+      [
+       -0.16,
+       0.07,
+       1.22
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Radius.r"
+       ],
+       "pivot": {
+        "part": "Radius.r",
+        "at": [
+         0.5,
+         0.5,
+         0.95
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.004
+        ],
+        [
+         1.6,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.004
+        ],
+        [
+         2.6,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.0025
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Radius.r"
+     ],
+     "hurt": [
+      "Radius.r"
+     ],
+     "pin": {
+      "part": "Radius.r",
+      "at": [
+       0.0,
+       0.5,
+       0.97
+      ]
+     },
+     "focus": {
+      "part": "Radius.r",
+      "at": [
+       0.5,
+       0.5,
+       0.95
+      ]
+     },
+     "zoom": 0.42,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "ucl",
+    "label": "TORN UCL",
+    "chart": [
+     "Torn UCL",
+     "throwing"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Torn [UCL](jˈuː sˈiː ˈɛl). Throw hard again and again,",
+     "and the ligament on the inner side of your elbow can give way.",
+     "For a baseball pitcher with a full [tear](tˈɛɹ), the usual fix is [Tommy John surgery](tˈɑːmi dʒˈɑːn, sˈɜːdʒɚɹi)."
+    ],
+    "show": {
+     "model": "forearm",
+     "orient": [
+      0,
+      0,
+      -90
+     ],
+     "frame": [
+      [
+       -0.31,
+       -0.08,
+       0.98
+      ],
+      [
+       -0.16,
+       0.07,
+       1.22
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Distal phalanx of fifth finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Fifth metacarpal bone.r",
+        "First metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Pisiform bone.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Radius.r",
+        "Scaphoid bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "Ulna.r"
+       ],
+       "pivot": {
+        "part": "Humerus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.04
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         -70,
+         0,
+         0
+        ],
+        [
+         0.45,
+         -105,
+         0,
+         -30
+        ],
+        [
+         0.8,
+         -40,
+         0,
+         -5
+        ],
+        [
+         1.3,
+         -108,
+         0,
+         -38
+        ],
+        [
+         2.8,
+         -108,
+         0,
+         -38
+        ],
+        [
+         3.8,
+         -80,
+         0,
+         -20
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "UCL",
+       "from": {
+        "part": "Humerus.r",
+        "at": [
+         1.0,
+         0.5,
+         0.04
+        ]
+       },
+       "to": {
+        "part": "Ulna.r",
+        "at": [
+         1.0,
+         0.3,
+         0.93
+        ]
+       },
+       "width": 0.012,
+       "thick": 0.003
+      }
+     ],
+     "tears": [
+      {
+       "part": "UCL",
+       "at": {
+        "part": "UCL",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "groups": [
+        0,
+        1
+       ],
+       "gap": 0.006,
+       "delay": 1.3
+      }
+     ],
+     "lit": [
+      "UCL"
+     ],
+     "hurt": [
+      "UCL"
+     ],
+     "pin": {
+      "part": "UCL",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 2.0
+    }
+   }
+  ],
+  "outro": [
+   "Elbow looks bent wrong, or a toddler won't use their arm? Get it checked.",
+   "Which one have *you* had?",
+   "Send this to the parent who swings their toddler by the arms."
+  ],
+  "grid_title": "WAYS TO HURT YOUR ELBOW",
+  "why": "Radial head fracture: the radial head is the top of the radius at the elbow; these breaks usually come from a fall onto an outstretched hand, and they are the most common elbow fractures in adults (StatPearls; AAOS OrthoInfo). Funny bone: not a bone; it's the ulnar nerve, which runs close to the skin behind the bony bump on the inside of the elbow (the medial epicondyle); hitting it causes tingling in the ring and little fingers (OrthoInfo). Tennis elbow (lateral epicondylitis): overuse of the forearm muscles that straighten the wrist, which irritates their tendon where it attaches to the bony bump on the outside of the elbow (the lateral epicondyle); most people who get it don't play tennis (OrthoInfo; StatPearls). Golfer's elbow (medial epicondylitis): the same kind of overuse injury on the inside of the elbow, where the muscles that bend the wrist attach (the medial epicondyle) (OrthoInfo). Pulled elbow (nursemaid's elbow, radial head subluxation): common in toddlers; a pull on the hand or arm lets the top of the radius slip partly out of the ring-shaped annular ligament; a doctor can usually put it back quickly (StatPearls; OrthoInfo). UCL tear: the ulnar collateral ligament on the inner side of the elbow can be damaged by repeated hard throwing; rest and rehab come first, and for a full tear in a pitcher who wants to keep pitching, the usual fix is reconstruction, Tommy John surgery (OrthoInfo). An elbow that looks deformed, or a child who won't use their arm: get it checked.",
+  "hashtags": [
+   "#elbowpain",
+   "#tenniselbow",
+   "#funnybone",
+   "#sportsinjury",
+   "#anatomy"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/radial-head-fractures-of-the-elbow/",
+   "https://www.statpearls.com/point-of-care/28166",
+   "https://www.orthoinfo.org/diseases--conditions/ulnar-nerve-entrapment-at-the-elbow",
+   "https://my.clevelandclinic.org/health/body/21664-ulnar-nerve",
+   "https://www.orthoinfo.org/en/diseases--conditions/tennis-elbow-lateral-epicondylitis/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK431092/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK557869/",
+   "https://www.orthoinfo.org/en/diseases--conditions/nursemaids-elbow/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK430777/",
+   "https://www.orthoinfo.org/diseases--conditions/ulnar-collateral-ligament-ucl-injury/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the parent who swings their toddler by the arms 💪",
+  "music": "ambient-5"
+ }
+]
