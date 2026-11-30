@@ -2490,17 +2490,20 @@
   {
     "slot": "2026-11-30T18:00:00-05:00",
     "day": 153,
-    "id": "thigh-09",
-    "organ": "thigh",
-    "title": "Leg Muscles",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-30-1800-thigh-09.mp4",
-    "video_seconds": 21.98,
+    "id": "fmt-types-18",
+    "organ": null,
+    "title": "Every way you can hurt your shoulder: the 6 big ones",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-30-1800-fmt-types-18.mp4",
+    "video_seconds": 58.33,
     "buffer": {
       "instagram": "6b0ca028fdca5b489408402d",
       "tiktok": "6b0ca028fdca5b489408408e"
     },
-    "music": "lofi-1",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-1",
+    "promoted": "2026-11-30",
+    "replaced": "thigh-09"
   },
   {
     "slot": "2026-11-30T20:00:00-05:00",
