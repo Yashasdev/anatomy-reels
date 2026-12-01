@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T03:51:23+00:00",
+ "generated_at": "2026-12-01T04:28:22+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46571500179",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -9,9 +9,9 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 40,
- "total": 196,
- "posted": 156,
+ "unused": 34,
+ "total": 197,
+ "posted": 163,
  "ramp": [
   [
    0,
@@ -41,21 +41,21 @@
     "types",
     "diagnose"
    ],
-   "posted": 46
+   "posted": 47
   }
  },
  "banks": {
   "skull": {
    "total": 17,
-   "unused": 6
+   "unused": 5
   },
   "leg": {
    "total": 13,
-   "unused": 5
+   "unused": 4
   },
   "pelvis": {
    "total": 12,
-   "unused": 4
+   "unused": 3
   },
   "chest": {
    "total": 12,
@@ -71,15 +71,15 @@
   },
   "spine": {
    "total": 13,
-   "unused": 4
+   "unused": 3
   },
   "hand": {
    "total": 13,
-   "unused": 5
+   "unused": 4
   },
   "shoulder": {
    "total": 3,
-   "unused": 3
+   "unused": 2
   }
  },
  "hot": [
@@ -113,121 +113,6 @@
   }
  ],
  "posts": [
-  {
-   "slot": "2026-11-25T16:00:00-05:00",
-   "day": 127,
-   "id": "fmt-diagnose-10",
-   "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-25-1600-fmt-diagnose-10.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-25T18:00:00-05:00",
-   "day": 128,
-   "id": "dd-heart-electric",
-   "organ": null,
-   "title": "Your heart's own electricity",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-25-1800-dd-heart-electric.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-25T20:00:00-05:00",
-   "day": 129,
-   "id": "leg-06",
-   "organ": "leg",
-   "title": "The Leg",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-25-2000-leg-06.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-26T09:30:00-05:00",
-   "day": 130,
-   "id": "pelvis-07",
-   "organ": "pelvis",
-   "title": "The Pelvis",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-26-0930-pelvis-07.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-11-26T12:30:00-05:00",
-   "day": 131,
-   "id": "fmt-hiw-01",
-   "organ": null,
-   "title": "Deodorant vs antiperspirant: how it works on your body",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-26-1230-fmt-hiw-01.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-26T16:00:00-05:00",
-   "day": 132,
-   "id": "fmt-diagnose-12",
-   "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-26-1600-fmt-diagnose-12.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-26T18:00:00-05:00",
-   "day": 133,
-   "id": "dd-membrane-transport",
-   "organ": null,
-   "title": "Getting into a cell",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-26-1800-dd-membrane-transport.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
   {
    "slot": "2026-11-26T20:00:00-05:00",
    "day": 134,
@@ -594,6 +479,100 @@
    "organ": null,
    "title": "Every way you can hurt your foot: the 6 big ones",
    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1230-fmt-types-31.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-01T16:00:00-05:00",
+   "day": 157,
+   "id": "fmt-types-20",
+   "organ": null,
+   "title": "Top 5 most painful bones to break (our ranking)",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1600-fmt-types-20.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-01T18:00:00-05:00",
+   "day": 158,
+   "id": "spine-10",
+   "organ": "spine",
+   "title": "The Spine",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1800-spine-10.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-01T20:00:00-05:00",
+   "day": 159,
+   "id": "hand-09",
+   "organ": "hand",
+   "title": "The Hand",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-2000-hand-09.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-02T09:30:00-05:00",
+   "day": 160,
+   "id": "shoulder-01",
+   "organ": "shoulder",
+   "title": "The Shoulder",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-0930-shoulder-01.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-02T12:30:00-05:00",
+   "day": 161,
+   "id": "skull-12",
+   "organ": "skull",
+   "title": "The Skull",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-1230-skull-12.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-02T16:00:00-05:00",
+   "day": 162,
+   "id": "leg-09",
+   "organ": "leg",
+   "title": "The Leg",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-1600-leg-09.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-02T18:00:00-05:00",
+   "day": 163,
+   "id": "pelvis-09",
+   "organ": "pelvis",
+   "title": "The Pelvis",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-1800-pelvis-09.mp4",
    "platforms": [
     "instagram",
     "tiktok"
