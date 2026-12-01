@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-01T00:23:53+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46544814570",
+ "generated_at": "2026-12-01T00:58:45+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46549555512",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 39,
- "total": 195,
+ "unused": 40,
+ "total": 196,
  "posted": 156,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 45
+   "posted": 46
   }
  },
  "banks": {
@@ -75,7 +75,7 @@
   },
   "hand": {
    "total": 13,
-   "unused": 4
+   "unused": 5
   },
   "shoulder": {
    "total": 3,
@@ -590,10 +590,10 @@
   {
    "slot": "2026-12-01T12:30:00-05:00",
    "day": 156,
-   "id": "hand-09",
-   "organ": "hand",
-   "title": "The Hand",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1230-hand-09.mp4",
+   "id": "fmt-types-31",
+   "organ": null,
+   "title": "Every way you can hurt your foot: the 6 big ones",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1230-fmt-types-31.mp4",
    "platforms": [
     "instagram",
     "tiktok"
