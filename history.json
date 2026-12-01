@@ -2542,16 +2542,19 @@
   {
     "slot": "2026-12-01T12:30:00-05:00",
     "day": 156,
-    "id": "hand-09",
-    "organ": "hand",
-    "title": "The Hand",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1230-hand-09.mp4",
-    "video_seconds": 21.59,
+    "id": "fmt-types-31",
+    "organ": null,
+    "title": "Every way you can hurt your foot: the 6 big ones",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1230-fmt-types-31.mp4",
+    "video_seconds": 70.27,
     "buffer": {
       "instagram": "6b0ca02efdca5b48940841ec",
       "tiktok": "6b0ca02e3e3c740122ed8cb6"
     },
-    "music": "house-3",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-3",
+    "promoted": "2026-12-01",
+    "replaced": "hand-09"
   }
 ]
