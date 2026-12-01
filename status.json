@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-01T14:48:02+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46671449809",
+ "generated_at": "2026-12-01T16:18:51+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46689568550",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 36,
- "total": 199,
+ "unused": 37,
+ "total": 200,
  "posted": 163,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 49
+   "posted": 50
   }
  },
  "banks": {
@@ -71,7 +71,7 @@
   },
   "spine": {
    "total": 13,
-   "unused": 3
+   "unused": 4
   },
   "hand": {
    "total": 13,
@@ -502,10 +502,10 @@
   {
    "slot": "2026-12-01T18:00:00-05:00",
    "day": 158,
-   "id": "spine-10",
-   "organ": "spine",
-   "title": "The Spine",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1800-spine-10.mp4",
+   "id": "fmt-diagnose-14",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1800-fmt-diagnose-14.mp4",
    "platforms": [
     "instagram",
     "tiktok"
