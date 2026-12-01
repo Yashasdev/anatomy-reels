@@ -2626,17 +2626,20 @@
   {
     "slot": "2026-12-02T12:30:00-05:00",
     "day": 161,
-    "id": "skull-12",
-    "organ": "skull",
-    "title": "The Skull",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-1230-skull-12.mp4",
-    "video_seconds": 20.48,
+    "id": "fmt-types-32",
+    "organ": null,
+    "title": "Every way you can hurt your elbow: the 6 big ones",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-1230-fmt-types-32.mp4",
+    "video_seconds": 79.7,
     "buffer": {
       "instagram": "6b0e4cdaea667602cb87dc56",
       "tiktok": "6b0e4cdb0da1630b29c1b6ff"
     },
-    "music": "science-5",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-5",
+    "promoted": "2026-12-01",
+    "replaced": "skull-12"
   },
   {
     "slot": "2026-12-02T16:00:00-05:00",
