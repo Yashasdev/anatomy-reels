@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-30T07:25:01+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46373492383",
+ "generated_at": "2026-12-01T14:48:02+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46671449809",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,9 +9,9 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 25,
- "total": 181,
- "posted": 156,
+ "unused": 36,
+ "total": 199,
+ "posted": 163,
  "ramp": [
   [
    0,
@@ -41,21 +41,21 @@
     "types",
     "diagnose"
    ],
-   "posted": 45
+   "posted": 49
   }
  },
  "banks": {
   "skull": {
-   "total": 14,
-   "unused": 3
+   "total": 17,
+   "unused": 6
   },
   "leg": {
-   "total": 10,
-   "unused": 2
+   "total": 13,
+   "unused": 4
   },
   "pelvis": {
    "total": 12,
-   "unused": 4
+   "unused": 3
   },
   "chest": {
    "total": 12,
@@ -66,16 +66,20 @@
    "unused": 4
   },
   "arm": {
-   "total": 14,
-   "unused": 3
+   "total": 16,
+   "unused": 5
   },
   "spine": {
    "total": 13,
-   "unused": 4
+   "unused": 3
   },
   "hand": {
-   "total": 10,
-   "unused": 1
+   "total": 13,
+   "unused": 4
+  },
+  "shoulder": {
+   "total": 3,
+   "unused": 3
   }
  },
  "hot": [
@@ -109,121 +113,6 @@
   }
  ],
  "posts": [
-  {
-   "slot": "2026-11-25T16:00:00-05:00",
-   "day": 127,
-   "id": "fmt-diagnose-10",
-   "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-25-1600-fmt-diagnose-10.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-25T18:00:00-05:00",
-   "day": 128,
-   "id": "dd-heart-electric",
-   "organ": null,
-   "title": "Your heart's own electricity",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-25-1800-dd-heart-electric.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-25T20:00:00-05:00",
-   "day": 129,
-   "id": "leg-06",
-   "organ": "leg",
-   "title": "The Leg",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-25-2000-leg-06.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-26T09:30:00-05:00",
-   "day": 130,
-   "id": "pelvis-07",
-   "organ": "pelvis",
-   "title": "The Pelvis",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-26-0930-pelvis-07.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-11-26T12:30:00-05:00",
-   "day": 131,
-   "id": "fmt-hiw-01",
-   "organ": null,
-   "title": "Deodorant vs antiperspirant: how it works on your body",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-26-1230-fmt-hiw-01.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-26T16:00:00-05:00",
-   "day": 132,
-   "id": "fmt-diagnose-12",
-   "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-26-1600-fmt-diagnose-12.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-26T18:00:00-05:00",
-   "day": 133,
-   "id": "dd-membrane-transport",
-   "organ": null,
-   "title": "Getting into a cell",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-26-1800-dd-membrane-transport.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
   {
    "slot": "2026-11-26T20:00:00-05:00",
    "day": 134,
@@ -453,7 +342,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-11-29T18:00:00-05:00",
@@ -466,7 +358,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-11-29T20:00:00-05:00",
@@ -479,7 +374,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-11-30T09:30:00-05:00",
@@ -492,7 +390,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-11-30T12:30:00-05:00",
@@ -505,7 +406,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-11-30T16:00:00-05:00",
@@ -519,7 +423,11 @@
     "tiktok",
     "youtube"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ]
   },
   {
    "slot": "2026-11-30T18:00:00-05:00",
@@ -532,7 +440,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-11-30T20:00:00-05:00",
@@ -564,10 +475,104 @@
   {
    "slot": "2026-12-01T12:30:00-05:00",
    "day": 156,
+   "id": "fmt-types-31",
+   "organ": null,
+   "title": "Every way you can hurt your foot: the 6 big ones",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1230-fmt-types-31.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-01T16:00:00-05:00",
+   "day": 157,
+   "id": "fmt-types-20",
+   "organ": null,
+   "title": "Top 5 most painful bones to break (our ranking)",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1600-fmt-types-20.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-01T18:00:00-05:00",
+   "day": 158,
+   "id": "spine-10",
+   "organ": "spine",
+   "title": "The Spine",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1800-spine-10.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-01T20:00:00-05:00",
+   "day": 159,
    "id": "hand-09",
    "organ": "hand",
    "title": "The Hand",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1230-hand-09.mp4",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-2000-hand-09.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-02T09:30:00-05:00",
+   "day": 160,
+   "id": "fmt-types-21",
+   "organ": null,
+   "title": "Top 5 injuries that end an athlete's season (our ranking)",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-0930-fmt-types-21.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-02T12:30:00-05:00",
+   "day": 161,
+   "id": "fmt-types-32",
+   "organ": null,
+   "title": "Every way you can hurt your elbow: the 6 big ones",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-1230-fmt-types-32.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-02T16:00:00-05:00",
+   "day": 162,
+   "id": "leg-09",
+   "organ": "leg",
+   "title": "The Leg",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-1600-leg-09.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-02T18:00:00-05:00",
+   "day": 163,
+   "id": "pelvis-09",
+   "organ": "pelvis",
+   "title": "The Pelvis",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-1800-pelvis-09.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -576,33 +581,33 @@
   }
  ],
  "metrics": {
-  "updated_at": "2026-11-29T19:34:21Z",
+  "updated_at": "2026-12-01T00:23:46Z",
   "totals": {
-   "views": 2154452,
-   "reactions": 130603,
-   "comments": 1122,
-   "shares": 17829,
-   "saves": 21399
+   "views": 2185585,
+   "reactions": 132286,
+   "comments": 1152,
+   "shares": 17951,
+   "saves": 21481
   },
   "by_platform": [
    {
     "platform": "instagram",
-    "posts": 144,
-    "views": 1518894,
-    "watched": 25.1,
-    "watch_samples": 105
+    "posts": 151,
+    "views": 1534068,
+    "watched": 24.9,
+    "watch_samples": 112
    },
    {
     "platform": "tiktok",
-    "posts": 146,
-    "views": 594025,
-    "watched": 23.8,
-    "watch_samples": 123
+    "posts": 153,
+    "views": 608076,
+    "watched": 23.5,
+    "watch_samples": 130
    },
    {
     "platform": "youtube",
-    "posts": 111,
-    "views": 41533,
+    "posts": 112,
+    "views": 43441,
     "watched": null,
     "watch_samples": 0
    }
