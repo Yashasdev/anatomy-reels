@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-01T16:18:51+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46689568550",
+ "generated_at": "2026-12-01T18:37:00+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46716750159",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -108,7 +108,7 @@
    ],
    "date": "2026-11-27",
    "until": "2026-12-01",
-   "left": 0,
+   "left": 1,
    "make_more": true
   }
  ],
@@ -502,10 +502,10 @@
   {
    "slot": "2026-12-01T18:00:00-05:00",
    "day": 158,
-   "id": "fmt-diagnose-14",
+   "id": "fmt-types-22",
    "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1800-fmt-diagnose-14.mp4",
+   "title": "Top 5 most common sports injuries (our ranking)",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1800-fmt-types-22.mp4",
    "platforms": [
     "instagram",
     "tiktok"
