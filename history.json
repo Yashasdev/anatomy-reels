@@ -2608,17 +2608,20 @@
   {
     "slot": "2026-12-02T09:30:00-05:00",
     "day": 160,
-    "id": "shoulder-01",
-    "organ": "shoulder",
-    "title": "The Shoulder",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-0930-shoulder-01.mp4",
-    "video_seconds": 20.36,
+    "id": "fmt-types-21",
+    "organ": null,
+    "title": "Top 5 injuries that end an athlete's season (our ranking)",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-0930-fmt-types-21.mp4",
+    "video_seconds": 64.03,
     "buffer": {
       "instagram": "6b0e4cd9d9c179bf35516aba",
       "tiktok": "6b0e4cd9d9c179bf35516afc"
     },
-    "music": "lofi-1",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-5",
+    "promoted": "2026-12-01",
+    "replaced": "shoulder-01"
   },
   {
     "slot": "2026-12-02T12:30:00-05:00",
