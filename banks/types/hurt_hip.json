@@ -1,0 +1,843 @@
+[
+ {
+  "id": "fmt-types-40",
+  "scene": "parts",
+  "for": "Runners, football and hockey players, dancers, and anyone with an aging parent: the knee hit's audience, one joint up. Adults send it to the parent who still climbs on chairs to reach things (protect: a fall from standing is how older adults break a hip), athletes to a teammate with a hip pointer, and they comment which one they've had.",
+  "title": "Every way you can hurt your hip: the 6 big ones",
+  "question": "6 ways people hurt their hip. Which one have you had?",
+  "hook": "Every way you can hurt your hip. One can happen from a simple fall.",
+  "hook_title": "EVERY WAY YOU CAN HURT YOUR HIP",
+  "intro": "Here are the 6 big ones.",
+  "flash": [
+   "hip",
+   "disloc",
+   "pointer",
+   "flexor"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "hip",
+    "label": "BROKEN HIP",
+    "chart": [
+     "Broken hip",
+     "a fall, older adults"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Broken hip. It's really the top of your thigh bone.",
+     "In older adults, a simple fall from standing can do it."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r"
+     ],
+     "orient": [
+      0,
+      0,
+      30
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.62
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "part": "Femur.r",
+        "at": [
+         0.72,
+         0.45,
+         0.93
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.18,
+         0,
+         0,
+         -18,
+         0,
+         0,
+         0.007
+        ],
+        [
+         1.6,
+         0,
+         0,
+         -18,
+         0,
+         0,
+         0.007
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Femur.r",
+       "at": {
+        "part": "Femur.r",
+        "at": [
+         0.72,
+         0.45,
+         0.93
+        ]
+       },
+       "normal": [
+        -0.8,
+        0.0,
+        -0.6
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.003,
+       "chips": 24
+      }
+     ],
+     "lit": [
+      "Femur.r"
+     ],
+     "hurt": [
+      "Femur.r"
+     ],
+     "pin": {
+      "part": "Femur.r",
+      "at": [
+       0.72,
+       0.3,
+       0.93
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "disloc",
+    "label": "DISLOCATED HIP",
+    "chart": [
+     "Dislocated hip",
+     "the dashboard"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[Dislocated](dˈɪsloʊkˌeɪɾᵻd) hip. In a car crash, your knee slams into the dashboard,",
+     "and the ball of your thigh bone is shoved out the back of its socket.",
+     "That's an emergency."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.7
+      ],
+      [
+       0.0,
+       0.1,
+       1.02
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Femur.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.078,
+         0.006,
+         0.863
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.2,
+         -20,
+         0,
+         12,
+         0,
+         0.028,
+         0.012
+        ],
+        [
+         1.8,
+         -20,
+         0,
+         12,
+         0,
+         0.028,
+         0.012
+        ]
+       ]
+      }
+     ],
+     "impacts": [
+      0.1
+     ],
+     "lit": [
+      "Femur.r"
+     ],
+     "hurt": [
+      "Femur.r"
+     ],
+     "pin": {
+      "part": "Femur.r",
+      "at": [
+       0.6,
+       0.5,
+       0.97
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.2
+    }
+   },
+   {
+    "name": "pointer",
+    "label": "HIP POINTER",
+    "chart": [
+     "Hip pointer",
+     "a hit to the ridge"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Hip pointer. A helmet or a hard fall hits the top ridge of your hip bone,",
+     "and it bruises deep and hurts every time you move."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r"
+     ],
+     "orient": [
+      0,
+      0,
+      60
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.7
+      ],
+      [
+       0.0,
+       0.1,
+       1.02
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Hip bone.r",
+        "Femur.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.078,
+         0.006,
+         0.863
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.05,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.006
+        ],
+        [
+         0.24000000000000002,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Bruise",
+       "at": {
+        "part": "Hip bone.r",
+        "at": [
+         0.0,
+         0.2,
+         0.9
+        ],
+        "group": 1
+       },
+       "size": [
+        0.009,
+        0.009,
+        0.009
+       ],
+       "kind": "disc",
+       "grow": [
+        0.1,
+        0.4
+       ]
+      }
+     ],
+     "impacts": [
+      0.1
+     ],
+     "lit": [
+      "Hip bone.r"
+     ],
+     "hurt": [
+      "Bruise"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "part": "Hip bone.r",
+      "at": [
+       0.0,
+       0.2,
+       0.9
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "flexor",
+    "label": "HIP FLEXOR",
+    "chart": [
+     "Hip flexor strain",
+     "sprinting, kicking"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Hip flexor strain. Sprint or kick hard,",
+     "and a muscle at the front of your hip, the one that lifts your thigh, can [tear](tˈɛɹ)."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Rectus femoris muscle.r",
+      "Vastus lateralis muscle.r",
+      "Vastus medialis muscle.r",
+      "Sartorius muscle.r",
+      "Tensor fasciae latae.r"
+     ],
+     "orient": [
+      0,
+      0,
+      20
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.07,
+       0.66
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Rectus femoris muscle.r",
+       "at": {
+        "part": "Rectus femoris muscle.r",
+        "at": [
+         0.5,
+         0.4,
+         0.88
+        ]
+       },
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "gap": 0.005,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "Rectus femoris muscle.r"
+     ],
+     "hurt": [
+      "Rectus femoris muscle.r"
+     ],
+     "ghost": [
+      "Vastus lateralis muscle.r",
+      "Vastus medialis muscle.r",
+      "Sartorius muscle.r",
+      "Tensor fasciae latae.r"
+     ],
+     "pin": {
+      "part": "Rectus femoris muscle.r",
+      "at": [
+       0.5,
+       0.0,
+       0.88
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "bursa",
+    "label": "HIP BURSITIS",
+    "chart": [
+     "Hip bursitis",
+     "can't lie on that side"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Hip bursitis. A small fluid sac over the bony point on the outside of your hip",
+     "gets irritated, so lying on that side hurts."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r"
+     ],
+     "orient": [
+      0,
+      0,
+      80
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.7
+      ],
+      [
+       0.0,
+       0.1,
+       1.02
+      ]
+     ],
+     "blobs": [
+      {
+       "name": "Hip bursa",
+       "at": {
+        "xyz": [
+         -0.1515,
+         0.012,
+         0.835
+        ]
+       },
+       "size": [
+        0.0045,
+        0.011,
+        0.013
+       ],
+       "kind": "disc",
+       "grow": [
+        0.1,
+        1.0
+       ]
+      }
+     ],
+     "hurt": [
+      "Hip bursa"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "xyz": [
+       -0.1545,
+       0.012,
+       0.835
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.2
+    }
+   },
+   {
+    "name": "stress",
+    "label": "STRESS FRACTURE",
+    "chart": [
+     "Stress fracture",
+     "too many miles"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Stress fracture. Add running miles too fast,",
+     "and tiny cracks build up in the neck of your thigh bone, near the hip.",
+     "[Groin](ɡɹˈɔɪn) pain when you run? Get it checked fast."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Femur.r",
+      "Hip bone.r"
+     ],
+     "orient": [
+      0,
+      0,
+      0
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Femur.r",
+        "Hip bone.r"
+       ],
+       "pivot": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.25,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.3,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.0035
+        ],
+        [
+         0.44,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.05,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.0035
+        ],
+        [
+         1.2400000000000002,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.8499999999999999,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.9,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.0035
+        ],
+        [
+         2.04,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         2.6500000000000004,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.0035
+        ],
+        [
+         2.8400000000000003,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         3.45,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         3.5,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.0035
+        ],
+        [
+         3.64,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         4.25,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         4.3,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.0035
+        ],
+        [
+         4.4399999999999995,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "cracks": [
+      {
+       "part": "Femur.r",
+       "from": {
+        "xyz": [
+         -0.09,
+         -0.022,
+         0.862
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.104,
+         -0.022,
+         0.837
+        ]
+       },
+       "steps": [
+        0.3,
+        1.1,
+        1.9,
+        2.7,
+        3.5
+       ],
+       "width": 0.002,
+       "jag": 0.0012,
+       "seed": 11
+      }
+     ],
+     "impacts": [
+      0.3,
+      1.1,
+      1.9,
+      2.7,
+      3.5
+     ],
+     "tears": [
+      {
+       "part": "Femur.r",
+       "at": {
+        "xyz": [
+         -0.097,
+         -0.022,
+         0.8494999999999999
+        ]
+       },
+       "normal": [
+        1,
+        0,
+        0.8
+       ],
+       "jagged": 0.0024,
+       "seed": 11,
+       "gap": 0.008,
+       "delay": 4.3,
+       "chips": 22
+      }
+     ],
+     "pin": {
+      "xyz": [
+       -0.097,
+       -0.022,
+       0.8494999999999999
+      ]
+     },
+     "lit": [
+      "Femur.r"
+     ],
+     "zoom": 0.3,
+     "chart_t": 5.2,
+     "ghost": [
+      "Hip bone.r"
+     ]
+    }
+   }
+  ],
+  "outro": [
+   "Can't put weight on it after a fall? Get it checked right away.",
+   "Which one have *you* had?",
+   "Send this to the parent who still climbs on chairs to reach things."
+  ],
+  "grid_title": "WAYS TO HURT YOUR HIP",
+  "why": "Hip fracture: a break of the upper part of the thigh bone (femur), just below the hip joint; in older adults most come from a fall, often from standing height (AAOS OrthoInfo; StatPearls). Hip dislocation: the ball of the femur is forced out of its socket; most are posterior (out the back), classically when the bent knee hits the dashboard in a car crash; it is a medical emergency (OrthoInfo; StatPearls). Hip pointer: a bruise of the iliac crest, the top ridge of the hip bone, from a direct blow such as a helmet or a fall in contact sports; it hurts to move (StatPearls). Hip flexor strain: a tear in one of the muscles at the front of the hip that lift the thigh (the iliopsoas and the rectus femoris), often from sprinting or kicking (StatPearls; Cleveland Clinic). Hip bursitis (trochanteric bursitis): the bursa, a small fluid-filled sac over the bony point of the hip (the greater trochanter), gets irritated; the pain is at the outside of the hip and is worse lying on that side (OrthoInfo). Femoral neck stress fracture: small cracks in the neck of the femur from repeated loading, often in runners who increase their training too fast; groin pain with activity; it can break all the way through, so it needs prompt care (OrthoInfo; StatPearls). Can't put weight on the leg after a fall: get it checked right away.",
+  "hashtags": [
+   "#hippain",
+   "#hipinjury",
+   "#sportsinjury",
+   "#hip",
+   "#anatomy"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/hip-fractures/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK557514/",
+   "https://www.orthoinfo.org/en/diseases--conditions/hip-dislocation/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK459319/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK538203/",
+   "https://my.clevelandclinic.org/health/diseases/22626-hip-flexor-strain",
+   "https://www.orthoinfo.org/en/diseases--conditions/hip-bursitis/",
+   "https://www.orthoinfo.org/en/diseases--conditions/stress-fractures/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK554538/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the parent who still climbs on chairs to reach things 🦴",
+  "music": "ambient-2"
+ }
+]
