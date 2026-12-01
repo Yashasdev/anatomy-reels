@@ -341,9 +341,10 @@ ANKLE_CHART = [[-0.15, -0.135, 0.0], [-0.03, 0.095, 0.15]]
 FOOT_GROUP = ANKLE["moves"][0]["parts"]  # the talus and everything below it
 TALUS_PIVOT = pt("Talus.r", [0.5, 0.5, 0.6], snap=False)
 BOTH = copy.deepcopy(ANKLE)
-BOTH.update({"orient": [0, 0, 5], "lit": ["Fibula.r", "Tibia.r"], "hurt": ["Fibula.r", "Tibia.r"]})
+BOTH.update({"orient": [0, 0, 5], "lit": ["Fibula.r", "Tibia.r"], "hurt": ["Fibula.r", "Tibia.r"],
+             "focus": {"xyz": [-0.078, 0.04, 0.085]}, "zoom": 0.55})  # the close-up holds both bumps
 BOTH["tears"].append({"part": "Tibia.r", "at": {"xyz": [-0.056, 0.035, 0.094]}, "normal": [0.6, 0, -0.8],
-                      "groups": [1, 0], "gap": 0.0015, "chips": 16, "delay": 0.08})
+                      "groups": [1, 0], "gap": 0.004, "chips": 20, "delay": 0.08})
 INSIDE = {"model": "leg", "parts": ANKLE["parts"], "orient": [0, 0, -80], "frame": ANKLE_FRAME,
           "moves": [{"parts": FOOT_GROUP, "pivot": TALUS_PIVOT,
                      "keys": [[0, 0, 0, 0], [0.18, 0, 24, 0], [1.4, 0, 22, 0], [2.4, 0, 9, 0]]}],
