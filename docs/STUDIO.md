@@ -84,6 +84,18 @@ the audio (`~/.venvs/explain/bin/python scripts/build_audio_kokoro.py`). Then ru
 `steps` are the Remotion render, `release6-3d/tools/encode_final.sh` and a step that writes the published json (the
 fields of `stage-water-kokoro/dd-onetake-water.json`, with `seconds`). `output` names the mp4 and json.
 
+### Healing Clock (`banks/healing/`, `python -m anatomy.healing`)
+One bone healing under a running clock (`anatomy/healing.py`; docs/EXPERIMENTS.md batch 2). Items post as Types
+(job kind `types`: `anatomy.types release` hands them to `anatomy.healing`) and carry `"series_name": "healing"`. An
+item's `"bone"` picks an atlas bone (`{"model", "part", "break_at"}`; none: the CT femur) and `"bump"` keeps part of
+the callus for good (a collarbone). Check with `python -m anatomy.healing say ID` and
+`python -m anatomy.studio lock -- python -m anatomy.healing stills ID DIR`.
+
+**Sequels that wait for a hit:** an item with `"release_on_hit": "<series>"` is published on hold and isn't stock.
+While that series is hot (`hits.json`), the queue treats it as ready and promotes it first; it texts Yashas when that
+happens, or once if the series' first post is 80 hours old without a hit (`studio.hit_watch`). Write sequels this
+way whenever a new format's first video is an experiment, so a hit gets its follow-up within a day.
+
 ### The blind fact-check (required for every item)
 A separate agent gets only the list of claims: every spoken line, label, chart row, caption line, the answer and the
 trap. It doesn't get our sources or reasoning. It checks each claim against primary sources (textbooks, NCBI

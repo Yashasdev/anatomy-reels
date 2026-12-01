@@ -344,7 +344,9 @@ def render_job(job: dict) -> tuple[Path, Path, str] | None:
 def publish_job(job: dict, mp4: Path, meta: Path) -> bool:
     """Publish without hold (Yashas, Nov 29: checked studio videos post automatically), from the job's own code."""
     info = json.loads(meta.read_text())
-    if job.get("keep_hold"):  # Yashas approves this one himself before it's queued (it never gets promoted)
+    if job.get("keep_hold") or info.get("release_on_hit"):
+        # keep_hold: Yashas approves this one himself (it never gets promoted). release_on_hit: a sequel that waits
+        # for its series to hit (anatomy/hits.py), then posts first (promotable)
         info["hold"] = True
     else:
         info.pop("hold", None)
@@ -414,17 +416,21 @@ def pending_promotions(lines: list[dict], hist: list[dict], now: datetime) -> di
     return out
 
 
-def promotable(indexes: dict[str, list[dict]], hist: list[dict], approved: set[str], pending: dict[str, str]) -> list[dict]:
-    """Ready winner-format videos, oldest first: deep dives, then the rest in release order."""
+def promotable(indexes: dict[str, list[dict]], hist: list[dict], approved: set[str], pending: dict[str, str],
+               hot: frozenset[str] = frozenset()) -> list[dict]:
+    """Ready winner-format videos, oldest first: deep dives, then the rest in release order. A series with a recent
+    hit (`hot`, anatomy/hits.py) goes first, and its sequels held with "release_on_hit" become ready while it's hot."""
     used = {h["id"] for h in hist} | set(pending.values())
     want = set(stock.per_day())
     out = []
     for name in ("deepdive", "formats"):
         for v in indexes.get(name, []):
             fmt = stock.format_of(name, v)
-            if fmt in want and v["id"] not in used and (not v.get("hold") or v["id"] in approved):
-                out.append({**v, "_fmt": fmt})
-    return out
+            run = series.series_name(name, v, indexes.get(name, []))
+            free = not v.get("hold") or v["id"] in approved or (v.get("release_on_hit") and v["release_on_hit"] in hot)
+            if fmt in want and v["id"] not in used and free:
+                out.append({**v, "_fmt": fmt, "_hot": run in hot})
+    return sorted(out, key=lambda v: not v["_hot"])  # stable: hot first, release order kept within each
 
 
 def pick_slots(videos: list[dict], hist: list[dict], now: datetime, pending: dict[str, str],
@@ -493,7 +499,9 @@ def promote_pass(state: dict, now: datetime | None = None) -> None:
                                                     "I'll try another slot; nothing for you to do yet.")
     pending = pending_promotions(lines, hist, now)
     approved = set(state.get("approved", []))
-    vids = promotable(indexes, hist, approved, pending)
+    hot = hot_series(now)
+    hit_watch(state, indexes, hist, hot, now)
+    vids = promotable(indexes, hist, approved, pending, hot)
     coming = any(j["kind"] == "deepdive" and j["status"] in ("waiting", "rendering") for j in jobs())
     experiments = {v["id"] for n in indexes for v in indexes[n] if v.get("experiment")} | set(state.get("experiments", []))
     pairs = pick_slots(vids, hist, now, pending, coming, set(state.get("avoid_slots", [])), experiments)
@@ -504,6 +512,55 @@ def promote_pass(state: dict, now: datetime | None = None) -> None:
         for slot, vid in pairs:
             ledger("promote_dispatched", slot=slot, id=vid,
                    replaces=next(h["id"] for h in hist if h["slot"] == slot))
+
+
+# --- hits: held sequels post when their series takes off --------------------------------------------------------
+NO_HIT_AFTER = timedelta(hours=80)  # hits.py judges posts 12-72 h old, once a day after the tracker
+
+
+def hot_series(now: datetime) -> frozenset[str]:
+    """Series with a recent hit (hits.json on GitHub's main, written daily by track.yml). None if it can't be read."""
+    from . import hits
+    try:
+        data = json.loads(stock.gh("api", "-H", "Accept: application/vnd.github.raw", f"repos/{series.REPO}/contents/hits.json?ref=main"))
+    except Exception as e:  # noqa: BLE001
+        log(f"hits.json unreadable ({str(e)[:120]}); no series treated as hot this pass")
+        return frozenset()
+    today = now.astimezone(TZ).date()
+    return frozenset(hits.hot("formats", today, data) + hits.hot("deepdive", today, data))
+
+
+def hit_watch(state: dict, indexes: dict[str, list[dict]], hist: list[dict], hot: frozenset[str], now: datetime) -> list[str]:
+    """For every series with sequels waiting ("release_on_hit"): text Yashas once when it hits (its sequels post
+    next), or once when its first post is past the hit check's window with no hit (they stay on hold). Returns the
+    texts' keys (for the tests)."""
+    said = state.setdefault("hit_watch", {})
+    out = []
+    for name in series.SERIES:
+        videos = indexes.get(name, [])
+        waiting: dict[str, list[str]] = {}
+        for v in videos:
+            if v.get("release_on_hit") and v.get("hold"):
+                waiting.setdefault(v["release_on_hit"], []).append(v["id"])
+        for run, ids in waiting.items():
+            first = [v for v in videos if series.series_name(name, v, videos) == run and not v.get("release_on_hit")]
+            posted = sorted((h for h in hist if h["id"] in {v["id"] for v in first}
+                             and datetime.fromisoformat(h["slot"]) <= now), key=lambda h: h["slot"])
+            title = (first[0].get("title") if first else None) or run
+            if run in hot and said.get(run) != "hit":
+                said[run] = "hit"
+                ledger("hit_release", series=run, ids=ids)
+                alert(state, f"hit:{run}", f"Anatomy: \"{title}\" is a hit! Its {len(ids)} waiting sequel"
+                      f"{'s' if len(ids) > 1 else ''} ({', '.join(ids)}) now go into the next open slots. Drag one into "
+                      "the Veto folder to stop it.", force=True)
+                out.append(f"hit:{run}")
+            elif run not in hot and posted and not said.get(run) and now - datetime.fromisoformat(posted[0]["slot"]) > NO_HIT_AFTER:
+                said[run] = "no_hit"
+                ledger("no_hit", series=run, ids=ids, post=posted[0]["id"])
+                alert(state, f"nohit:{run}", f"Anatomy: \"{title}\" wasn't a hit after 3 days (under 3x the usual views and "
+                      f"shares), so its sequels ({', '.join(ids)}) stay on hold. Nothing for you to do.", force=True)
+                out.append(f"nohit:{run}")
+    return out
 
 
 # --- vetoes ---------------------------------------------------------------------------------------------------
