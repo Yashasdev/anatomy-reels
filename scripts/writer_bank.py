@@ -8,6 +8,8 @@ cases 09 and 10). Edit this file and rerun it rather than the JSON.
 
 fmt-types-33 (Every way you can break your leg) follows fmt-types-19 (break your wrist) in the same mold, and
 fmt-types-34 (Every way you can hurt your thigh) reuses the hamstring, avulsion and groin shots of fmt-types-21 and 22.
+Dec 1: fmt-types-38 (Every way you can hurt your hand) reuses the boxer's fracture shot of fmt-types-05; its
+other shots are new, built on finger-joint centres measured on the atlas hand.
 
 Every item copies what the winners do: something breaking in the first frame (a snap with chips), the big title from
 frame 0, a change every 2-3 s, a send line naming a person. Published without hold once the queue's checks pass.
@@ -168,6 +170,59 @@ BRUISE = {"model": "thigh", "parts": QUADS, "orient": [0, 0, 45], "frame": THIGH
           "moves": [{"parts": QUADS, "pivot": pt("Femur.r", [0.5, 0.5, 0.5], snap=False), "keys": jolts([0.1], 0.006)}],
           "impacts": [0.1], "lit": [VL], "hurt": [VL], "pulse": 1.2, "ghost": [RF, VM, SAR],
           "pin": pt(VL, [0.5, 0.0, 0.55]), "zoom": 0.5, "chart_t": 1.0}
+
+# --- the hand (model "hand", the right hand; joint centres measured on the atlas mesh, Dec 1) -----------------------
+BOXER = old("causes", "boxer")  # fmt-types-05
+AX = copy.deepcopy(BOXER["moves"][0]["axes"])  # a finger bends toward the palm about the line across the knuckles
+HAND_FRAME = [[-0.3, -0.1, 0.7], [-0.22, -0.01, 0.86]]  # fmt-types-06's finger shot
+ULNAR_FRAME = BOXER["frame"]  # the little-finger side
+HAND = ["Capitate bone.r", "Hamate bone.r", "Lunate bone.r", "Pisiform bone.r", "Scaphoid bone.r", "Trapezium bone.r",
+        "Trapezoid bone.r", "Triquetrum bone.r"] + [f"{o} metacarpal bone.r" for o in ("First", "Second", "Third", "Fourth", "Fifth")] + \
+       [f"{k} phalanx of {f} finger of hand.r" for f in ("first", "second", "third", "fourth", "fifth")
+        for k in ("Proximal", "Middle", "Distal") if not (f == "first" and k == "Middle")]
+def ph(kind, finger):
+    return f"{kind} phalanx of {finger} finger of hand.r"
+J = {"mcp1": [-0.3141, -0.0498, 0.8138], "dip3": [-0.2851, -0.0809, 0.7099], "pip2": [-0.308, -0.0552, 0.735],
+     "mcp4": [-0.2565, -0.0395, 0.7758], "dip5": [-0.2297, -0.0712, 0.7351], "tip5": [-0.2302, -0.0765, 0.7299]}
+
+MALLET = {"model": "hand", "orient": [15, -25, -15], "frame": HAND_FRAME,
+          "moves": [{"parts": [ph("Distal", "third")], "pivot": {"xyz": J["dip3"]},
+                     "keys": [[0, 0, 0, 0], [0.16, -40, 0, 0], [1.6, -40, 0, 0]], "axes": AX}],
+          "lit": [ph("Distal", "third")], "hurt": [ph("Distal", "third")], "pin": pt(ph("Distal", "third"), [0.5, 0.5, 0.5]),
+          "focus": {"xyz": J["dip3"]}, "zoom": 0.4, "chart_t": 1.0}
+
+INDEX = [ph("Proximal", "second"), ph("Middle", "second"), ph("Distal", "second")]
+JAMMED = {"model": "hand", "orient": [15, -25, -15], "frame": HAND_FRAME,
+          "moves": [{"parts": HAND, "pivot": pt("Capitate bone.r", [0.5, 0.5, 0.5], snap=False), "keys": jolts([0.1], 0.003)}],
+          "blobs": [{"name": "pain", "at": {"xyz": J["pip2"]}, "size": [0.0075] * 3, "kind": "disc", "grow": [0.1, 0.35]}],
+          "impacts": [0.1], "lit": INDEX, "hurt": ["pain"], "pulse": 1.4, "pin": {"xyz": J["pip2"]},
+          "focus": {"xyz": J["pip2"]}, "zoom": 0.4, "chart_t": 1.0}
+
+THUMB = [ph("Proximal", "first"), ph("Distal", "first")]
+UCL_T = "Thumb ligament (UCL)"
+m1 = J["mcp1"]
+SKIER = {"model": "hand", "orient": [0, 0, 60], "frame": HAND_FRAME,
+         "moves": [{"parts": THUMB, "pivot": {"xyz": m1}, "keys": [[0, 0, 0, 0], [0.15, 0, 35, 0], [1.3, 0, 35, 0], [2.3, 0, 12, 0]]}],
+         "bands": [{"name": UCL_T, "from": {"xyz": [m1[0] + 0.0045, m1[1], m1[2] + 0.006]},
+                    "to": {"xyz": [m1[0] + 0.0045, m1[1] - 0.002, m1[2] - 0.006], "group": 1}, "width": 0.004, "thick": 0.002}],
+         "tears": [{"part": UCL_T, "at": pt(UCL_T, [0.5, 0.5, 0.5]), "normal": [0, -0.16, -1], "groups": [0, 1],
+                    "gap": 0.0015, "delay": 0.15}],
+         "lit": [UCL_T] + THUMB, "hurt": [UCL_T], "pin": pt(UCL_T, [0.5, 0.5, 0.5]), "focus": {"xyz": m1},
+         "zoom": 0.4, "chart_t": 1.0}
+
+D5 = ph("Distal", "fifth")
+DOOR = {"model": "hand", "orient": [0, 0, -70], "frame": ULNAR_FRAME,
+        "moves": [{"parts": HAND, "pivot": pt("Capitate bone.r", [0.5, 0.5, 0.5], snap=False), "keys": jolts([0.1], 0.004)}],
+        "tears": [{"part": D5, "at": {"xyz": J["tip5"]}, "normal": [-0.07, -0.71, -0.7], "gap": 0.001, "chips": 16,
+                   "delay": 0.1}],
+        "impacts": [0.1], "lit": [D5], "hurt": [D5], "pin": pt(D5, [0.5, 0.5, 0.5]), "focus": {"xyz": J["tip5"]},
+        "zoom": 0.35, "chart_t": 1.0}
+
+RING = [ph("Proximal", "fourth"), ph("Middle", "fourth"), ph("Distal", "fourth")]
+TRIGGER = {"model": "hand", "orient": [15, -25, -15], "frame": HAND_FRAME,
+           "moves": [{"parts": RING, "pivot": {"xyz": J["mcp4"]},
+                      "keys": [[0, -55, 0, 0], [1.0, -55, 0, 0], [1.12, 0, 0, 0], [2.6, 0, 0, 0]], "axes": AX}],
+           "lit": RING, "pin": {"xyz": J["mcp4"]}, "focus": {"xyz": J["mcp4"]}, "zoom": 0.45, "chart_t": 1.6}
 
 ITEMS = [
     every("fmt-types-31", "hurt_foot", "foot", "One of them happens in the dark.", [
@@ -363,6 +418,54 @@ ITEMS = [
         "Rec league and high school soccer, football, rugby and hockey players, and runners: almost every player has "
         "pulled or bruised a thigh. They send it to their team chat (this is us: the whole team has had one of these) "
         "and comment which one they've had."),
+    every("fmt-types-38", "hurt_hand", "hand", "One of them starts with a punch.", [
+        ty("boxer", "BOXER'S FRACTURE", ["Boxer's fracture", "punching"], "snap",
+           ["Boxer's fracture. Punch something hard with a closed fist,",
+            "and the bone behind your pinky knuckle breaks at its neck."], BOXER),
+        ty("mallet", "MALLET FINGER", ["Mallet finger", "a ball to the tip"], "pop",
+           ["Mallet finger. A ball hits the tip of your straight finger,",
+            f"the tendon that straightens your fingertip {TEARS},",
+            "and the tip droops and won't straighten on its own."], MALLET),
+        ty("jammed", "JAMMED FINGER", ["Jammed finger", "ball sports"], "thud",
+           ["Jammed finger. A ball rams your fingertip back toward your hand,",
+            "and the middle knuckle of the finger sprains, swells and stiffens."], JAMMED),
+        ty("skier", "SKIER'S THUMB", ["Skier's thumb", "a fall on a ski pole"], "pop",
+           ["Skier's thumb. Fall onto your hand while gripping a ski pole,",
+            "and the pole bends your thumb back and away from your fingers.",
+            f"A ligament at your thumb's lower knuckle {TEARS}."], SKIER),
+        ty("door", "BROKEN FINGERTIP", ["Fingertip", "a car door"], "snap",
+           ["Broken fingertip. Slam your finger in a car door,",
+            "and the small bone in the tip of your finger can crack."], DOOR),
+        ty("trigger", "TRIGGER FINGER", ["Trigger finger", "stuck, then snaps"], "pop",
+           ["Trigger finger. Your finger gets stuck bent,",
+            "then it snaps straight all at once, like a trigger.",
+            "The tendon that bends the finger catches in a tight tunnel at its base."], TRIGGER),
+    ], ["boxer", "door", "skier", "mallet", "jammed"],
+        ["Finger bent wrong, or it won't straighten? Get it checked.", "Which one have *you* had?"],
+        "Send this to the friend who punched a wall 👊",
+        "Boxer's fracture: a break of the fifth metacarpal (the hand bone that leads to the little finger) at its "
+        "neck, just behind the knuckle, usually from punching a hard object with a closed fist. Mallet finger: an "
+        "injury to the extensor tendon that straightens the fingertip, often when a ball hits the tip of a straight "
+        "finger; the tip droops and can't be straightened on its own (sometimes a small piece of bone pulls off "
+        "with the tendon). Jammed finger: a sprain of the finger's middle joint (the PIP joint) when the tip is "
+        "rammed back toward the hand, common in ball sports; it swells and stiffens. Skier's thumb: a tear of the "
+        "ulnar collateral ligament at the thumb's lower knuckle (the MCP joint), on the side facing the fingers, often "
+        "from falling on a hand that grips a ski pole, which bends the thumb back and away from the hand. Broken "
+        "fingertip: a fracture of the distal phalanx, the small bone in the fingertip, often from crushing it, as "
+        "in a car door. Trigger finger: the tendon that bends the finger catches in its sheath, a tight tunnel at "
+        "the base of the finger, so the finger gets stuck bent and then snaps straight. A finger that looks "
+        "deformed, or won't straighten: get it checked.",
+        ["https://my.clevelandclinic.org/health/diseases/boxers-fracture",
+         "https://www.orthoinfo.org/en/diseases--conditions/mallet-finger-baseball-finger",
+         "https://www.orthoinfo.org/en/diseases--conditions/sprained-finger",
+         "https://www.merckmanuals.com/professional/injuries-poisoning/sprains-and-other-soft-tissue-injuries/ulnar-collateral-ligament-sprains",
+         "https://www.aafp.org/pubs/afp/issues/2006/0301/p827.html",
+         "https://www.aafp.org/pubs/afp/issues/2001/0515/p1961.html",
+         "https://www.orthoinfo.org/en/diseases--conditions/trigger-finger/"],
+        ["#boxersfracture", "#handinjury", "#sportsinjury", "#triggerfinger", "#anatomy"], "ambient-1",
+        "Teens and adults who play ball sports, climb, ski or lift, and anyone who has punched something in anger: "
+        "nearly everyone has jammed a finger. They send it to the friend who punched a wall (a tease, with a real "
+        "warning in it), and comment which one they've had."),
 ]
 
 if __name__ == "__main__":

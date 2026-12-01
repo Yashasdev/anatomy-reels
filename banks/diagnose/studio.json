@@ -2460,5 +2460,574 @@
   "send": "Send this to the friend who wakes up with numb hands 🖐️",
   "title": "Diagnose this",
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
+ },
+ {
+  "id": "fmt-diagnose-15",
+  "subtitle": "The stressed jaw",
+  "for": "Students, anyone stressed, and anyone who grinds their teeth at night; they send it to the friend who clenches their jaw when stressed ('this is you'), and it puts a name to a jaw that aches and clicks.",
+  "hook_title": "JAW ACHES AND CLICKS WHEN YOU CHEW",
+  "lines": {
+   "case": [
+    "Your jaw aches when you wake up, and it clicks when you chew.",
+    "You clench your teeth when you're stressed."
+   ],
+   "ask": [
+    "Where is the pain coming from?",
+    "Comment your answer."
+   ],
+   "reveal": [
+    "It's D, the jaw joint, called the [TMJ](tˈiː ˈɛm dʒˈeɪ).",
+    "It's the hinge in front of your ear, where your jaw meets your skull.",
+    "Clenching and grinding can overwork the joint and its muscles."
+   ],
+   "trap": [
+    "The middle ear is the trap.",
+    "The jaw joint sits right in front of your ear,",
+    "so its pain often feels like an earache."
+   ],
+   "send": [
+    "Send this to the friend who clenches their jaw when stressed."
+   ]
+  },
+  "question": "Where is the pain coming from?",
+  "choices": [
+   "Upper molars",
+   "Middle ear",
+   "Cheekbone",
+   "Jaw joint (TMJ)"
+  ],
+  "answer": "D",
+  "trap": "B",
+  "symptom_label": "ACHES AND CLICKS",
+  "answer_label": "JAW JOINT (TMJ)",
+  "trap_label": "TRAP: MIDDLE EAR",
+  "shows": {
+   "case": {
+    "model": "head",
+    "orient": [
+     0,
+     0,
+     80
+    ],
+    "frame": [
+     [
+      -0.08,
+      -0.1,
+      1.47
+     ],
+     [
+      0.06,
+      0.07,
+      1.68
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Mandible"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.0414,
+        -0.0074,
+        1.577
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.3,
+        9,
+        0,
+        0
+       ],
+       [
+        0.6,
+        0,
+        0,
+        0
+       ],
+       [
+        0.8999999999999999,
+        9,
+        0,
+        0
+       ],
+       [
+        1.2,
+        0,
+        0,
+        0
+       ],
+       [
+        1.5,
+        9,
+        0,
+        0
+       ],
+       [
+        1.7999999999999998,
+        0,
+        0,
+        0
+       ],
+       [
+        2.1,
+        9,
+        0,
+        0
+       ],
+       [
+        2.4,
+        0,
+        0,
+        0
+       ],
+       [
+        2.6999999999999997,
+        9,
+        0,
+        0
+       ],
+       [
+        3.0,
+        0,
+        0,
+        0
+       ],
+       [
+        3.3,
+        9,
+        0,
+        0
+       ],
+       [
+        3.5999999999999996,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "pin": {
+     "part": "pain",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.0414,
+      -0.0074,
+      1.577
+     ]
+    },
+    "zoom": 0.75,
+    "blobs": [
+     {
+      "name": "pain",
+      "at": {
+       "xyz": [
+        -0.0414,
+        -0.0074,
+        1.577
+       ]
+      },
+      "size": [
+       0.013,
+       0.013,
+       0.013
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "hurt": [
+     "pain"
+    ],
+    "pulse": 1.4
+   },
+   "question": {
+    "model": "head",
+    "orient": [
+     0,
+     0,
+     60
+    ],
+    "frame": [
+     [
+      -0.08,
+      -0.1,
+      1.47
+     ],
+     [
+      0.06,
+      0.07,
+      1.68
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Mandible"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.0414,
+        -0.0074,
+        1.577
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.3,
+        9,
+        0,
+        0
+       ],
+       [
+        0.6,
+        0,
+        0,
+        0
+       ],
+       [
+        0.8999999999999999,
+        9,
+        0,
+        0
+       ],
+       [
+        1.2,
+        0,
+        0,
+        0
+       ],
+       [
+        1.5,
+        9,
+        0,
+        0
+       ],
+       [
+        1.7999999999999998,
+        0,
+        0,
+        0
+       ],
+       [
+        2.1,
+        9,
+        0,
+        0
+       ],
+       [
+        2.4,
+        0,
+        0,
+        0
+       ],
+       [
+        2.6999999999999997,
+        9,
+        0,
+        0
+       ],
+       [
+        3.0,
+        0,
+        0,
+        0
+       ],
+       [
+        3.3,
+        9,
+        0,
+        0
+       ],
+       [
+        3.5999999999999996,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "pin": {
+     "xyz": [
+      -0.044,
+      -0.008,
+      1.572
+     ]
+    },
+    "zoom": 0.95
+   },
+   "answer": {
+    "model": "head",
+    "orient": [
+     0,
+     0,
+     85
+    ],
+    "frame": [
+     [
+      -0.08,
+      -0.1,
+      1.47
+     ],
+     [
+      0.06,
+      0.07,
+      1.68
+     ]
+    ],
+    "lit": [
+     "Mandible"
+    ],
+    "pin": {
+     "xyz": [
+      -0.044,
+      -0.008,
+      1.572
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.0414,
+      -0.0074,
+      1.577
+     ]
+    },
+    "zoom": 0.55,
+    "blobs": [
+     {
+      "name": "pain",
+      "at": {
+       "xyz": [
+        -0.0414,
+        -0.0074,
+        1.577
+       ]
+      },
+      "size": [
+       0.012,
+       0.012,
+       0.012
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "hurt": [
+     "pain"
+    ],
+    "pulse": 1.4
+   },
+   "trap": {
+    "model": "head",
+    "orient": [
+     0,
+     0,
+     95
+    ],
+    "frame": [
+     [
+      -0.08,
+      -0.1,
+      1.47
+     ],
+     [
+      0.06,
+      0.07,
+      1.68
+     ]
+    ],
+    "hurt": [
+     "Temporal bone.r"
+    ],
+    "ghost": [
+     "Mandible"
+    ],
+    "pin": {
+     "xyz": [
+      -0.052,
+      0.006,
+      1.575
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.052,
+      0.006,
+      1.575
+     ]
+    },
+    "zoom": 0.55
+   },
+   "send": {
+    "model": "head",
+    "orient": [
+     0,
+     0,
+     75
+    ],
+    "frame": [
+     [
+      -0.08,
+      -0.1,
+      1.47
+     ],
+     [
+      0.06,
+      0.07,
+      1.68
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Mandible"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.0414,
+        -0.0074,
+        1.577
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.3,
+        9,
+        0,
+        0
+       ],
+       [
+        0.6,
+        0,
+        0,
+        0
+       ],
+       [
+        0.8999999999999999,
+        9,
+        0,
+        0
+       ],
+       [
+        1.2,
+        0,
+        0,
+        0
+       ],
+       [
+        1.5,
+        9,
+        0,
+        0
+       ],
+       [
+        1.7999999999999998,
+        0,
+        0,
+        0
+       ],
+       [
+        2.1,
+        9,
+        0,
+        0
+       ],
+       [
+        2.4,
+        0,
+        0,
+        0
+       ],
+       [
+        2.6999999999999997,
+        9,
+        0,
+        0
+       ],
+       [
+        3.0,
+        0,
+        0,
+        0
+       ],
+       [
+        3.3,
+        9,
+        0,
+        0
+       ],
+       [
+        3.5999999999999996,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "lit": [
+     "Mandible"
+    ],
+    "pin": {
+     "xyz": [
+      -0.044,
+      -0.008,
+      1.572
+     ]
+    },
+    "zoom": 0.95
+   }
+  },
+  "why": "The temporomandibular joint (TMJ) is the jaw joint: the rounded top of the lower jaw (the condyle of the mandible) sits in a socket of the temporal bone, just in front of the ear. Temporomandibular disorders (TMD) cause pain in the jaw joint and the chewing muscles, often with clicking or popping when chewing or opening the mouth; clenching or grinding the teeth (often with stress, and often at night, so the jaw aches on waking) can contribute. The middle ear (B) is the trap: because the joint sits right in front of the ear, TMD pain is often felt as an earache even when the ear itself is healthy. A click with no pain is common and usually harmless.",
+  "hashtags": [
+   "#tmj",
+   "#jawpain",
+   "#anatomy",
+   "#teethgrinding",
+   "#stress"
+  ],
+  "sources": [
+   "https://www.nidcr.nih.gov/health-info/tmd",
+   "https://my.clevelandclinic.org/health/diseases/15066-temporomandibular-disorders-tmd-overview",
+   "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+   "https://www.nhs.uk/conditions/teeth-grinding/",
+   "https://my.clevelandclinic.org/health/diseases/10955-teeth-grinding-bruxism"
+  ],
+  "send": "Send this to the friend who clenches their jaw when stressed 😬",
+  "title": "Diagnose this",
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
  }
 ]

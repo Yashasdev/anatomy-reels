@@ -356,7 +356,65 @@ night = {
     "send": "Send this to the friend who wakes up with numb hands 🖐️",
 }
 
-items = [tennis, heel, hamstring, phone, wrist, night]
+# --- 15: the stressed jaw clencher (the jaw joint, TMJ), the middle ear the trap; the "this is you" mold of 12 ------
+CONDYLE = {"xyz": [-0.0414, -0.0074, 1.577]}  # the top of the right condyle, in its socket on the temporal bone
+EAR = {"xyz": [-0.052, 0.006, 1.575]}  # just behind it: where the ear canal opens
+HEAD_FRAME = [[-0.08, -0.10, 1.47], [0.06, 0.07, 1.68]]
+CHEW = [{"parts": ["Mandible"], "pivot": CONDYLE,
+         "keys": [[0, 0, 0, 0]] + [[0.3 * k, 9 if k % 2 else 0, 0, 0] for k in range(1, 13)]}]
+JAW_PIN = {"xyz": [-0.044, -0.008, 1.572]}
+jaw = {
+    "id": "fmt-diagnose-15",
+    "subtitle": "The stressed jaw",
+    "for": "Students, anyone stressed, and anyone who grinds their teeth at night; they send it to the friend who "
+           "clenches their jaw when stressed ('this is you'), and it puts a name to a jaw that aches and clicks.",
+    "hook_title": "JAW ACHES AND CLICKS WHEN YOU CHEW",
+    "lines": {
+        "case": ["Your jaw aches when you wake up, and it clicks when you chew.",
+                 "You clench your teeth when you're stressed."],
+        "ask": ["Where is the pain coming from?", "Comment your answer."],
+        "reveal": ["It's D, the jaw joint, called the [TMJ](tˈiː ˈɛm dʒˈeɪ).",
+                   "It's the hinge in front of your ear, where your jaw meets your skull.",
+                   "Clenching and grinding can overwork the joint and its muscles."],
+        "trap": ["The middle ear is the trap.",
+                 "The jaw joint sits right in front of your ear,",
+                 "so its pain often feels like an earache."],
+        "send": ["Send this to the friend who clenches their jaw when stressed."],
+    },
+    "question": "Where is the pain coming from?",
+    "choices": ["Upper molars", "Middle ear", "Cheekbone", "Jaw joint (TMJ)"],
+    "answer": "D", "trap": "B",
+    "symptom_label": "ACHES AND CLICKS",
+    "answer_label": "JAW JOINT (TMJ)",
+    "trap_label": "TRAP: MIDDLE EAR",
+    "shows": {
+        "case": show("head", orient=[0, 0, 80], frame=HEAD_FRAME, moves=CHEW,
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=CONDYLE, zoom=0.75, **pain(CONDYLE, 0.013)),
+        "question": show("head", orient=[0, 0, 60], frame=HEAD_FRAME, moves=CHEW, pin=JAW_PIN, zoom=0.95),
+        "answer": show("head", orient=[0, 0, 85], frame=HEAD_FRAME, lit=["Mandible"], pin=JAW_PIN, focus=CONDYLE,
+                       zoom=0.55, **pain(CONDYLE, 0.012)),  # the joint itself glows red, not just the jawbone
+        "trap": show("head", orient=[0, 0, 95], frame=HEAD_FRAME, hurt=["Temporal bone.r"], ghost=["Mandible"],
+                     pin=EAR, focus=EAR, zoom=0.55),
+        "send": show("head", orient=[0, 0, 75], frame=HEAD_FRAME, moves=CHEW, lit=["Mandible"], pin=JAW_PIN,
+                     zoom=0.95),
+    },
+    "why": "The temporomandibular joint (TMJ) is the jaw joint: the rounded top of the lower jaw (the condyle of the "
+           "mandible) sits in a socket of the temporal bone, just in front of the ear. Temporomandibular disorders "
+           "(TMD) cause pain in the jaw joint and the chewing muscles, often with clicking or popping when chewing "
+           "or opening the mouth; clenching or grinding the teeth (often with stress, and often at night, so the jaw "
+           "aches on waking) can contribute. The middle ear (B) is the trap: because the joint sits right in front "
+           "of the ear, TMD pain is often felt as an earache even when the ear itself is healthy. A click with no "
+           "pain is common and usually harmless.",
+    "hashtags": ["#tmj", "#jawpain", "#anatomy", "#teethgrinding", "#stress"],
+    "sources": ["https://www.nidcr.nih.gov/health-info/tmd",
+                "https://my.clevelandclinic.org/health/diseases/15066-temporomandibular-disorders-tmd-overview",
+                "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+                "https://www.nhs.uk/conditions/teeth-grinding/",
+                "https://my.clevelandclinic.org/health/diseases/10955-teeth-grinding-bruxism"],
+    "send": "Send this to the friend who clenches their jaw when stressed 😬",
+}
+
+items = [tennis, heel, hamstring, phone, wrist, night, jaw]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)
