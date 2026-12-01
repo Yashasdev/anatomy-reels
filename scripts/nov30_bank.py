@@ -280,14 +280,15 @@ SPINE = item(
     "Here are the 5 big ones.", "5 ways a spine can curve. Which one have you got?",
     [ty("head", "FORWARD HEAD", ["Forward head", "phone posture"], "thud",
         ["Forward head posture. Hours of looking down at a phone", "can pull the head forward of the shoulders."], HEAD_FWD),
-     ty("kyphosis", "ROUNDED BACK", ["Rounded back", "postural kyphosis"], "thud",
-        ["Rounded upper back, called postural [kyphosis](kaɪfˈoʊsɪs).", "Slouching makes the upper back curve forward.",
-         "This kind usually straightens out when you stand up tall."], KYPHOSIS),
-     ty("lordosis", "SWAYBACK", ["Swayback", "hyperlordosis"], "thud",
-        ["Swayback, or [hyperlordosis](hˌaɪpɚlɔːɹdˈoʊsɪs).", "The lower back curves in too far,",
+     ty("kyphosis", "KYPHOSIS", ["Kyphosis", "rounded upper back"], "thud",
+        ["[Kyphosis](kaɪfˈoʊsɪs). The upper back curves forward.", "Slouching causes the postural kind,",
+         "and it usually straightens out when you stand up tall."], KYPHOSIS),
+     ty("lordosis", "HYPERLORDOSIS", ["Hyperlordosis", "swayback"], "thud",
+        ["[Hyperlordosis](hˌaɪpɚlɔːɹdˈoʊsɪs), or swayback.", "The lower back curves in too far,",
          "and the belly and backside push out."], LORDOSIS),
-     ty("flat", "FLAT BACK", ["Flat back", "curve lost"], "thud",
-        ["Flat back. The lower back loses its normal inward curve,", "so it looks straight and the hips tuck under."], FLAT),
+     ty("flat", "HYPOLORDOSIS", ["Hypolordosis", "flat back"], "thud",
+        ["[Hypolordosis](hˌaɪpoʊlɔːɹdˈoʊsɪs), or flat back.", "The lower back loses its normal inward curve,",
+         "so it looks straight and the hips tuck under."], FLAT),
      ty("scoliosis", "SCOLIOSIS", ["Scoliosis", "sideways S"], "thud",
         ["[Scoliosis](skˌoʊliˈoʊsɪs). The spine curves sideways, into a C or an S shape.",
          "Bad posture doesn't cause it.", "Most cases start around puberty, and the cause isn't known."], SCOLIOSIS)],
@@ -298,7 +299,7 @@ SPINE = item(
     "are linked to it (Cleveland Clinic). Postural kyphosis: a rounded upper back from slouching; it is flexible and "
     "corrects when the person stands up straight, unlike Scheuermann's kyphosis (AAOS OrthoInfo). Hyperlordosis "
     "(swayback): an exaggerated inward curve of the lower back, with the pelvis tipped forward (Cleveland Clinic). "
-    "Flat back: loss of the normal lumbar lordosis; as flatback syndrome it usually follows disc degeneration, "
+    "Hypolordosis (flat back): loss of the normal lumbar lordosis; as flatback syndrome it usually follows disc degeneration, "
     "compression fractures or earlier spine surgery rather than posture (StatPearls). Scoliosis: a sideways curve of "
     "the spine, often with the vertebrae rotated; most cases are idiopathic (no known cause), most often starting "
     "around puberty; poor posture does not cause it (OrthoInfo).",
