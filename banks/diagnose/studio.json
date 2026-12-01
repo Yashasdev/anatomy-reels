@@ -1568,5 +1568,1549 @@
   "send": "Send this to the friend reading this with their head tipped down 📱",
   "title": "Diagnose this",
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
+ },
+ {
+  "id": "fmt-diagnose-13",
+  "subtitle": "The new parent's wrist",
+  "for": "New parents (and anyone who lifts, texts or games with the thumb spread); they send it to the new mom or dad who keeps rubbing their wrist after lifting the baby (help: it puts a name to the pain, and it can be treated).",
+  "hook_title": "WRIST PAIN EVERY TIME YOU LIFT THE BABY",
+  "lines": {
+   "case": [
+    "You lift your new baby all day.",
+    "Now the thumb side of your wrist hurts every time you pick them up."
+   ],
+   "ask": [
+    "Which structure is it?",
+    "Comment your answer."
+   ],
+   "reveal": [
+    "It's A, the thumb tendons.",
+    "Two tendons that move your thumb run along this edge of the wrist,",
+    "and lifting with your thumb spread wide irritates them."
+   ],
+   "trap": [
+    "Carpal tunnel is the trap.",
+    "It squeezes a nerve in the middle of your wrist,",
+    "and makes your fingers numb and tingly, often at night."
+   ],
+   "send": [
+    "Send this to the new parent who's lifting the baby all day."
+   ]
+  },
+  "question": "Which structure is it?",
+  "choices": [
+   "Thumb tendons",
+   "Carpal tunnel",
+   "Scaphoid",
+   "Ulnar nerve"
+  ],
+  "answer": "A",
+  "trap": "B",
+  "symptom_label": "THUMB SIDE OF WRIST",
+  "answer_label": "THUMB TENDONS",
+  "trap_label": "TRAP: CARPAL TUNNEL",
+  "shows": {
+   "case": {
+    "model": "forearm",
+    "orient": [
+     0,
+     0,
+     80
+    ],
+    "frame": [
+     [
+      -0.33,
+      -0.06,
+      0.76
+     ],
+     [
+      -0.22,
+      0.06,
+      1.0
+     ]
+    ],
+    "bands": [
+     {
+      "name": "Thumb tendon (abductor pollicis longus)",
+      "from": {
+       "xyz": [
+        -0.294,
+        0.0,
+        0.94
+       ]
+      },
+      "to": {
+       "part": "First metacarpal bone.r",
+       "at": [
+        0.7,
+        0.5,
+        0.95
+       ]
+      },
+      "width": 0.005,
+      "thick": 0.003
+     },
+     {
+      "name": "Thumb tendon (extensor pollicis brevis)",
+      "from": {
+       "xyz": [
+        -0.293,
+        0.009,
+        0.94
+       ]
+      },
+      "to": {
+       "part": "Proximal phalanx of first finger of hand.r",
+       "at": [
+        0.5,
+        0.6,
+        0.9
+       ]
+      },
+      "width": 0.004,
+      "thick": 0.003
+     }
+    ],
+    "pin": {
+     "part": "pain",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.293,
+      0.004,
+      0.872
+     ]
+    },
+    "zoom": 0.7,
+    "blobs": [
+     {
+      "name": "pain",
+      "at": {
+       "xyz": [
+        -0.293,
+        0.004,
+        0.872
+       ]
+      },
+      "size": [
+       0.008,
+       0.008,
+       0.008
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "hurt": [
+     "pain"
+    ],
+    "pulse": 1.4
+   },
+   "question": {
+    "model": "forearm",
+    "orient": [
+     0,
+     0,
+     60
+    ],
+    "frame": [
+     [
+      -0.33,
+      -0.06,
+      0.76
+     ],
+     [
+      -0.22,
+      0.06,
+      1.0
+     ]
+    ],
+    "bands": [
+     {
+      "name": "Thumb tendon (abductor pollicis longus)",
+      "from": {
+       "xyz": [
+        -0.294,
+        0.0,
+        0.94
+       ]
+      },
+      "to": {
+       "part": "First metacarpal bone.r",
+       "at": [
+        0.7,
+        0.5,
+        0.95
+       ]
+      },
+      "width": 0.005,
+      "thick": 0.003
+     },
+     {
+      "name": "Thumb tendon (extensor pollicis brevis)",
+      "from": {
+       "xyz": [
+        -0.293,
+        0.009,
+        0.94
+       ]
+      },
+      "to": {
+       "part": "Proximal phalanx of first finger of hand.r",
+       "at": [
+        0.5,
+        0.6,
+        0.9
+       ]
+      },
+      "width": 0.004,
+      "thick": 0.003
+     }
+    ],
+    "pin": {
+     "part": "Thumb tendon (abductor pollicis longus)",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "zoom": 0.9
+   },
+   "answer": {
+    "model": "forearm",
+    "orient": [
+     0,
+     0,
+     85
+    ],
+    "frame": [
+     [
+      -0.33,
+      -0.06,
+      0.76
+     ],
+     [
+      -0.22,
+      0.06,
+      1.0
+     ]
+    ],
+    "bands": [
+     {
+      "name": "Thumb tendon (abductor pollicis longus)",
+      "from": {
+       "xyz": [
+        -0.294,
+        0.0,
+        0.94
+       ]
+      },
+      "to": {
+       "part": "First metacarpal bone.r",
+       "at": [
+        0.7,
+        0.5,
+        0.95
+       ]
+      },
+      "width": 0.005,
+      "thick": 0.003
+     },
+     {
+      "name": "Thumb tendon (extensor pollicis brevis)",
+      "from": {
+       "xyz": [
+        -0.293,
+        0.009,
+        0.94
+       ]
+      },
+      "to": {
+       "part": "Proximal phalanx of first finger of hand.r",
+       "at": [
+        0.5,
+        0.6,
+        0.9
+       ]
+      },
+      "width": 0.004,
+      "thick": 0.003
+     }
+    ],
+    "lit": [
+     "Thumb tendon (abductor pollicis longus)",
+     "Thumb tendon (extensor pollicis brevis)"
+    ],
+    "pin": {
+     "part": "Thumb tendon (abductor pollicis longus)",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.293,
+      0.004,
+      0.872
+     ]
+    },
+    "zoom": 0.6
+   },
+   "trap": {
+    "model": "forearm",
+    "orient": [
+     0,
+     0,
+     10
+    ],
+    "frame": [
+     [
+      -0.33,
+      -0.06,
+      0.76
+     ],
+     [
+      -0.22,
+      0.06,
+      1.0
+     ]
+    ],
+    "bands": [
+     {
+      "name": "Median nerve",
+      "from": {
+       "xyz": [
+        -0.262,
+        -0.033,
+        0.97
+       ]
+      },
+      "to": {
+       "xyz": [
+        -0.268,
+        -0.037,
+        0.815
+       ]
+      },
+      "width": 0.006,
+      "thick": 0.004
+     }
+    ],
+    "hurt": [
+     "Median nerve"
+    ],
+    "pin": {
+     "part": "Median nerve",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "part": "Median nerve",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "zoom": 0.6
+   },
+   "send": {
+    "model": "forearm",
+    "orient": [
+     0,
+     0,
+     75
+    ],
+    "frame": [
+     [
+      -0.33,
+      -0.06,
+      0.76
+     ],
+     [
+      -0.22,
+      0.06,
+      1.0
+     ]
+    ],
+    "bands": [
+     {
+      "name": "Thumb tendon (abductor pollicis longus)",
+      "from": {
+       "xyz": [
+        -0.294,
+        0.0,
+        0.94
+       ]
+      },
+      "to": {
+       "part": "First metacarpal bone.r",
+       "at": [
+        0.7,
+        0.5,
+        0.95
+       ]
+      },
+      "width": 0.005,
+      "thick": 0.003
+     },
+     {
+      "name": "Thumb tendon (extensor pollicis brevis)",
+      "from": {
+       "xyz": [
+        -0.293,
+        0.009,
+        0.94
+       ]
+      },
+      "to": {
+       "part": "Proximal phalanx of first finger of hand.r",
+       "at": [
+        0.5,
+        0.6,
+        0.9
+       ]
+      },
+      "width": 0.004,
+      "thick": 0.003
+     }
+    ],
+    "lit": [
+     "Thumb tendon (abductor pollicis longus)",
+     "Thumb tendon (extensor pollicis brevis)"
+    ],
+    "pin": {
+     "part": "Thumb tendon (abductor pollicis longus)",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "zoom": 0.95
+   }
+  },
+  "why": "Pain on the thumb side of the wrist, worse when lifting or gripping with the thumb spread, in a new parent who lifts a baby all day, is the classic picture of De Quervain's tenosynovitis: irritation of the two tendons that move the thumb (abductor pollicis longus and extensor pollicis brevis) where they run along the thumb side of the wrist, past the bony bump of the radius (the radial styloid). It's common in new parents. Carpal tunnel (B) is the trap: carpal tunnel syndrome squeezes the median nerve in the middle of the wrist, on the palm side; it mainly causes numbness and tingling in the thumb, index, middle and part of the ring finger, often at night, not pain pinned to the thumb-side edge of the wrist that comes on with lifting.",
+  "hashtags": [
+   "#newmom",
+   "#wristpain",
+   "#anatomy",
+   "#physicaltherapy",
+   "#nursingstudent"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/de-quervains-tendinosis/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK442005/",
+   "https://www2.hse.ie/conditions/thumb-wrist-pain-after-baby/",
+   "https://www.orthoinfo.org/en/diseases--conditions/carpal-tunnel-syndrome/",
+   "https://www.nhs.uk/conditions/carpal-tunnel-syndrome/"
+  ],
+  "send": "Send this to the new parent who's lifting the baby all day 👶",
+  "title": "Diagnose this",
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
+ },
+ {
+  "id": "fmt-diagnose-14",
+  "subtitle": "Numb hands at night",
+  "for": "People who type, text, game, work with their hands, or are pregnant, and wake up with numb, tingling fingers; they send it to the partner or friend who wakes up shaking their hand out (help: it puts a name to it, and it can be treated).",
+  "hook_title": "NUMB FINGERS THAT WAKE YOU UP AT NIGHT",
+  "lines": {
+   "case": [
+    "Numb, tingling thumb and first two fingers wake you up at night.",
+    "Shaking out your hand makes it better."
+   ],
+   "ask": [
+    "Which structure is being squeezed?",
+    "Comment your answer."
+   ],
+   "reveal": [
+    "It's C, the median nerve.",
+    "This nerve runs through a narrow tunnel in your wrist: the carpal tunnel.",
+    "Squeeze the nerve there, and your thumb and first two fingers go numb."
+   ],
+   "trap": [
+    "The ulnar nerve is the trap.",
+    "Squeeze the ulnar nerve, and your ring and little fingers tingle instead."
+   ],
+   "send": [
+    "Send this to the friend who wakes up with numb hands."
+   ]
+  },
+  "question": "Which structure is being squeezed?",
+  "choices": [
+   "Ulnar nerve",
+   "Thumb tendons",
+   "Median nerve",
+   "Scaphoid"
+  ],
+  "answer": "C",
+  "trap": "A",
+  "symptom_label": "NUMB, TINGLING FINGERS",
+  "answer_label": "MEDIAN NERVE",
+  "trap_label": "TRAP: ULNAR NERVE",
+  "shows": {
+   "case": {
+    "model": "forearm",
+    "orient": [
+     0,
+     0,
+     10
+    ],
+    "frame": [
+     [
+      -0.33,
+      -0.06,
+      0.76
+     ],
+     [
+      -0.22,
+      0.06,
+      1.0
+     ]
+    ],
+    "pin": {
+     "part": "numb1",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "part": "Middle phalanx of second finger of hand.r",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "zoom": 0.8,
+    "blobs": [
+     {
+      "name": "numb0",
+      "at": {
+       "part": "Distal phalanx of first finger of hand.r",
+       "at": [
+        0.5,
+        0.0,
+        0.5
+       ]
+      },
+      "size": [
+       0.006,
+       0.006,
+       0.006
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     },
+     {
+      "name": "numb1",
+      "at": {
+       "part": "Middle phalanx of second finger of hand.r",
+       "at": [
+        0.5,
+        0.0,
+        0.5
+       ]
+      },
+      "size": [
+       0.006,
+       0.006,
+       0.006
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     },
+     {
+      "name": "numb2",
+      "at": {
+       "part": "Middle phalanx of third finger of hand.r",
+       "at": [
+        0.5,
+        0.0,
+        0.5
+       ]
+      },
+      "size": [
+       0.006,
+       0.006,
+       0.006
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "hurt": [
+     "numb0",
+     "numb1",
+     "numb2"
+    ],
+    "pulse": 1.4
+   },
+   "question": {
+    "model": "forearm",
+    "orient": [
+     0,
+     0,
+     20
+    ],
+    "frame": [
+     [
+      -0.33,
+      -0.06,
+      0.76
+     ],
+     [
+      -0.22,
+      0.06,
+      1.0
+     ]
+    ],
+    "pin": {
+     "part": "Middle phalanx of second finger of hand.r",
+     "at": [
+      0.5,
+      0.0,
+      0.5
+     ]
+    },
+    "zoom": 0.9
+   },
+   "answer": {
+    "model": "forearm",
+    "orient": [
+     0,
+     0,
+     10
+    ],
+    "frame": [
+     [
+      -0.33,
+      -0.06,
+      0.76
+     ],
+     [
+      -0.22,
+      0.06,
+      1.0
+     ]
+    ],
+    "bands": [
+     {
+      "name": "Median nerve",
+      "from": {
+       "xyz": [
+        -0.262,
+        -0.034,
+        0.97
+       ]
+      },
+      "to": {
+       "xyz": [
+        -0.267,
+        -0.038,
+        0.826
+       ]
+      },
+      "width": 0.0038,
+      "thick": 0.0028,
+      "kind": "nerve"
+     },
+     {
+      "name": "Median branch thumb",
+      "from": {
+       "xyz": [
+        -0.267,
+        -0.038,
+        0.826
+       ]
+      },
+      "to": {
+       "part": "First metacarpal bone.r",
+       "at": [
+        0.5,
+        0.0,
+        0.45
+       ]
+      },
+      "width": 0.002,
+      "thick": 0.0016,
+      "kind": "nerve"
+     },
+     {
+      "name": "Median branch index",
+      "from": {
+       "xyz": [
+        -0.267,
+        -0.038,
+        0.826
+       ]
+      },
+      "to": {
+       "part": "Second metacarpal bone.r",
+       "at": [
+        0.5,
+        0.0,
+        0.2
+       ]
+      },
+      "width": 0.002,
+      "thick": 0.0016,
+      "kind": "nerve"
+     },
+     {
+      "name": "Median branch middle",
+      "from": {
+       "xyz": [
+        -0.267,
+        -0.038,
+        0.826
+       ]
+      },
+      "to": {
+       "part": "Third metacarpal bone.r",
+       "at": [
+        0.5,
+        0.0,
+        0.2
+       ]
+      },
+      "width": 0.002,
+      "thick": 0.0016,
+      "kind": "nerve"
+     }
+    ],
+    "lit": [
+     "Median nerve",
+     "Median branch thumb",
+     "Median branch index",
+     "Median branch middle"
+    ],
+    "hurt": [
+     "Median nerve",
+     "Median branch thumb",
+     "Median branch index",
+     "Median branch middle"
+    ],
+    "pin": {
+     "part": "Median nerve",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "part": "Median nerve",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "zoom": 0.6
+   },
+   "trap": {
+    "model": "forearm",
+    "orient": [
+     0,
+     0,
+     -15
+    ],
+    "frame": [
+     [
+      -0.33,
+      -0.06,
+      0.76
+     ],
+     [
+      -0.22,
+      0.06,
+      1.0
+     ]
+    ],
+    "bands": [
+     {
+      "name": "Ulnar nerve",
+      "from": {
+       "part": "Ulna.r",
+       "at": [
+        0.5,
+        0.0,
+        0.08
+       ]
+      },
+      "to": {
+       "part": "Hamate bone.r",
+       "at": [
+        0.5,
+        0.0,
+        0.2
+       ]
+      },
+      "width": 0.0042,
+      "thick": 0.003,
+      "kind": "nerve"
+     }
+    ],
+    "hurt": [
+     "Ulnar nerve"
+    ],
+    "pin": {
+     "part": "Ulnar nerve",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "part": "Ulnar nerve",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "zoom": 0.6
+   },
+   "send": {
+    "model": "forearm",
+    "orient": [
+     0,
+     0,
+     15
+    ],
+    "frame": [
+     [
+      -0.33,
+      -0.06,
+      0.76
+     ],
+     [
+      -0.22,
+      0.06,
+      1.0
+     ]
+    ],
+    "bands": [
+     {
+      "name": "Median nerve",
+      "from": {
+       "xyz": [
+        -0.262,
+        -0.034,
+        0.97
+       ]
+      },
+      "to": {
+       "xyz": [
+        -0.267,
+        -0.038,
+        0.826
+       ]
+      },
+      "width": 0.0038,
+      "thick": 0.0028,
+      "kind": "nerve"
+     },
+     {
+      "name": "Median branch thumb",
+      "from": {
+       "xyz": [
+        -0.267,
+        -0.038,
+        0.826
+       ]
+      },
+      "to": {
+       "part": "First metacarpal bone.r",
+       "at": [
+        0.5,
+        0.0,
+        0.45
+       ]
+      },
+      "width": 0.002,
+      "thick": 0.0016,
+      "kind": "nerve"
+     },
+     {
+      "name": "Median branch index",
+      "from": {
+       "xyz": [
+        -0.267,
+        -0.038,
+        0.826
+       ]
+      },
+      "to": {
+       "part": "Second metacarpal bone.r",
+       "at": [
+        0.5,
+        0.0,
+        0.2
+       ]
+      },
+      "width": 0.002,
+      "thick": 0.0016,
+      "kind": "nerve"
+     },
+     {
+      "name": "Median branch middle",
+      "from": {
+       "xyz": [
+        -0.267,
+        -0.038,
+        0.826
+       ]
+      },
+      "to": {
+       "part": "Third metacarpal bone.r",
+       "at": [
+        0.5,
+        0.0,
+        0.2
+       ]
+      },
+      "width": 0.002,
+      "thick": 0.0016,
+      "kind": "nerve"
+     }
+    ],
+    "lit": [
+     "Median nerve",
+     "Median branch thumb",
+     "Median branch index",
+     "Median branch middle"
+    ],
+    "hurt": [
+     "Median nerve",
+     "Median branch thumb",
+     "Median branch index",
+     "Median branch middle"
+    ],
+    "pin": {
+     "part": "Median nerve",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "zoom": 0.95
+   }
+  },
+  "why": "Numbness and tingling in the thumb, index and middle fingers (and half of the ring finger) that wake you at night, eased by shaking the hand out, is the classic picture of carpal tunnel syndrome: the median nerve is squeezed where it passes through the carpal tunnel, a narrow passage on the palm side of the wrist formed by the wrist bones and a ligament across them. Symptoms are often worst at night, and many people shake their hands to relieve them. The ulnar nerve (A) is the trap: when it's compressed (at the elbow, or at the wrist in Guyon's canal), the numbness and tingling are in the ring and little fingers.",
+  "hashtags": [
+   "#carpaltunnel",
+   "#numbhands",
+   "#anatomy",
+   "#physicaltherapy",
+   "#nursingstudent"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/carpal-tunnel-syndrome/",
+   "https://www.nhs.uk/conditions/carpal-tunnel-syndrome/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK448179/",
+   "https://www.orthoinfo.org/en/diseases--conditions/ulnar-nerve-entrapment-at-the-elbow-cubital-tunnel-syndrome/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK541103/"
+  ],
+  "send": "Send this to the friend who wakes up with numb hands 🖐️",
+  "title": "Diagnose this",
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
+ },
+ {
+  "id": "fmt-diagnose-15",
+  "subtitle": "The stressed jaw",
+  "for": "Students, anyone stressed, and anyone who grinds their teeth at night; they send it to the friend who clenches their jaw when stressed ('this is you'), and it puts a name to a jaw that aches and clicks.",
+  "hook_title": "JAW ACHES AND CLICKS WHEN YOU CHEW",
+  "lines": {
+   "case": [
+    "Your jaw aches when you wake up, and it clicks when you chew.",
+    "You clench your teeth when you're stressed."
+   ],
+   "ask": [
+    "Where is the pain coming from?",
+    "Comment your answer."
+   ],
+   "reveal": [
+    "It's D, the jaw joint, called the [TMJ](tˈiː ˈɛm dʒˈeɪ).",
+    "It's the hinge in front of your ear, where your jaw meets your skull.",
+    "Clenching and grinding can overwork the joint and its muscles."
+   ],
+   "trap": [
+    "The middle ear is the trap.",
+    "The jaw joint sits right in front of your ear,",
+    "so its pain often feels like an earache."
+   ],
+   "send": [
+    "Send this to the friend who clenches their jaw when stressed."
+   ]
+  },
+  "question": "Where is the pain coming from?",
+  "choices": [
+   "Upper molars",
+   "Middle ear",
+   "Cheekbone",
+   "Jaw joint (TMJ)"
+  ],
+  "answer": "D",
+  "trap": "B",
+  "symptom_label": "ACHES AND CLICKS",
+  "answer_label": "JAW JOINT (TMJ)",
+  "trap_label": "TRAP: MIDDLE EAR",
+  "shows": {
+   "case": {
+    "model": "head",
+    "orient": [
+     0,
+     0,
+     80
+    ],
+    "frame": [
+     [
+      -0.08,
+      -0.1,
+      1.47
+     ],
+     [
+      0.06,
+      0.07,
+      1.68
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Mandible"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.0414,
+        -0.0074,
+        1.577
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.3,
+        9,
+        0,
+        0
+       ],
+       [
+        0.6,
+        0,
+        0,
+        0
+       ],
+       [
+        0.8999999999999999,
+        9,
+        0,
+        0
+       ],
+       [
+        1.2,
+        0,
+        0,
+        0
+       ],
+       [
+        1.5,
+        9,
+        0,
+        0
+       ],
+       [
+        1.7999999999999998,
+        0,
+        0,
+        0
+       ],
+       [
+        2.1,
+        9,
+        0,
+        0
+       ],
+       [
+        2.4,
+        0,
+        0,
+        0
+       ],
+       [
+        2.6999999999999997,
+        9,
+        0,
+        0
+       ],
+       [
+        3.0,
+        0,
+        0,
+        0
+       ],
+       [
+        3.3,
+        9,
+        0,
+        0
+       ],
+       [
+        3.5999999999999996,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "pin": {
+     "part": "pain",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.0414,
+      -0.0074,
+      1.577
+     ]
+    },
+    "zoom": 0.75,
+    "blobs": [
+     {
+      "name": "pain",
+      "at": {
+       "xyz": [
+        -0.0414,
+        -0.0074,
+        1.577
+       ]
+      },
+      "size": [
+       0.013,
+       0.013,
+       0.013
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "hurt": [
+     "pain"
+    ],
+    "pulse": 1.4
+   },
+   "question": {
+    "model": "head",
+    "orient": [
+     0,
+     0,
+     60
+    ],
+    "frame": [
+     [
+      -0.08,
+      -0.1,
+      1.47
+     ],
+     [
+      0.06,
+      0.07,
+      1.68
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Mandible"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.0414,
+        -0.0074,
+        1.577
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.3,
+        9,
+        0,
+        0
+       ],
+       [
+        0.6,
+        0,
+        0,
+        0
+       ],
+       [
+        0.8999999999999999,
+        9,
+        0,
+        0
+       ],
+       [
+        1.2,
+        0,
+        0,
+        0
+       ],
+       [
+        1.5,
+        9,
+        0,
+        0
+       ],
+       [
+        1.7999999999999998,
+        0,
+        0,
+        0
+       ],
+       [
+        2.1,
+        9,
+        0,
+        0
+       ],
+       [
+        2.4,
+        0,
+        0,
+        0
+       ],
+       [
+        2.6999999999999997,
+        9,
+        0,
+        0
+       ],
+       [
+        3.0,
+        0,
+        0,
+        0
+       ],
+       [
+        3.3,
+        9,
+        0,
+        0
+       ],
+       [
+        3.5999999999999996,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "pin": {
+     "xyz": [
+      -0.044,
+      -0.008,
+      1.572
+     ]
+    },
+    "zoom": 0.95
+   },
+   "answer": {
+    "model": "head",
+    "orient": [
+     0,
+     0,
+     85
+    ],
+    "frame": [
+     [
+      -0.08,
+      -0.1,
+      1.47
+     ],
+     [
+      0.06,
+      0.07,
+      1.68
+     ]
+    ],
+    "lit": [
+     "Mandible"
+    ],
+    "pin": {
+     "xyz": [
+      -0.044,
+      -0.008,
+      1.572
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.0414,
+      -0.0074,
+      1.577
+     ]
+    },
+    "zoom": 0.55,
+    "blobs": [
+     {
+      "name": "pain",
+      "at": {
+       "xyz": [
+        -0.0414,
+        -0.0074,
+        1.577
+       ]
+      },
+      "size": [
+       0.012,
+       0.012,
+       0.012
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "hurt": [
+     "pain"
+    ],
+    "pulse": 1.4
+   },
+   "trap": {
+    "model": "head",
+    "orient": [
+     0,
+     0,
+     95
+    ],
+    "frame": [
+     [
+      -0.08,
+      -0.1,
+      1.47
+     ],
+     [
+      0.06,
+      0.07,
+      1.68
+     ]
+    ],
+    "hurt": [
+     "Temporal bone.r"
+    ],
+    "ghost": [
+     "Mandible"
+    ],
+    "pin": {
+     "xyz": [
+      -0.052,
+      0.006,
+      1.575
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.052,
+      0.006,
+      1.575
+     ]
+    },
+    "zoom": 0.55
+   },
+   "send": {
+    "model": "head",
+    "orient": [
+     0,
+     0,
+     75
+    ],
+    "frame": [
+     [
+      -0.08,
+      -0.1,
+      1.47
+     ],
+     [
+      0.06,
+      0.07,
+      1.68
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Mandible"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.0414,
+        -0.0074,
+        1.577
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.3,
+        9,
+        0,
+        0
+       ],
+       [
+        0.6,
+        0,
+        0,
+        0
+       ],
+       [
+        0.8999999999999999,
+        9,
+        0,
+        0
+       ],
+       [
+        1.2,
+        0,
+        0,
+        0
+       ],
+       [
+        1.5,
+        9,
+        0,
+        0
+       ],
+       [
+        1.7999999999999998,
+        0,
+        0,
+        0
+       ],
+       [
+        2.1,
+        9,
+        0,
+        0
+       ],
+       [
+        2.4,
+        0,
+        0,
+        0
+       ],
+       [
+        2.6999999999999997,
+        9,
+        0,
+        0
+       ],
+       [
+        3.0,
+        0,
+        0,
+        0
+       ],
+       [
+        3.3,
+        9,
+        0,
+        0
+       ],
+       [
+        3.5999999999999996,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "lit": [
+     "Mandible"
+    ],
+    "pin": {
+     "xyz": [
+      -0.044,
+      -0.008,
+      1.572
+     ]
+    },
+    "zoom": 0.95
+   }
+  },
+  "why": "The temporomandibular joint (TMJ) is the jaw joint: the rounded top of the lower jaw (the condyle of the mandible) sits in a socket of the temporal bone, just in front of the ear. Temporomandibular disorders (TMD) cause pain in the jaw joint and the chewing muscles, often with clicking or popping when chewing or opening the mouth; clenching or grinding the teeth (often with stress, and often at night, so the jaw aches on waking) can contribute. The middle ear (B) is the trap: because the joint sits right in front of the ear, TMD pain is often felt as an earache even when the ear itself is healthy. A click with no pain is common and usually harmless.",
+  "hashtags": [
+   "#tmj",
+   "#jawpain",
+   "#anatomy",
+   "#teethgrinding",
+   "#stress"
+  ],
+  "sources": [
+   "https://www.nidcr.nih.gov/health-info/tmd",
+   "https://my.clevelandclinic.org/health/diseases/15066-temporomandibular-disorders-tmd-overview",
+   "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+   "https://www.nhs.uk/conditions/teeth-grinding/",
+   "https://my.clevelandclinic.org/health/diseases/10955-teeth-grinding-bruxism"
+  ],
+  "send": "Send this to the friend who clenches their jaw when stressed 😬",
+  "title": "Diagnose this",
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
  }
 ]

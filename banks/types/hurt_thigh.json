@@ -1,0 +1,547 @@
+[
+ {
+  "id": "fmt-types-34",
+  "scene": "parts",
+  "for": "Rec league and high school soccer, football, rugby and hockey players, and runners: almost every player has pulled or bruised a thigh. They send it to their team chat (this is us: the whole team has had one of these) and comment which one they've had.",
+  "title": "Every way you can hurt your thigh: the 5 big ones",
+  "question": "5 ways people hurt their thigh. Which one have you had?",
+  "hook": "Every way you can hurt your thigh. One rips a tendon off the bone.",
+  "hook_title": "EVERY WAY YOU CAN HURT YOUR THIGH",
+  "intro": "Here are the 5 big ones.",
+  "flash": [
+   "hamstring",
+   "quad",
+   "groin",
+   "avulsion"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "hamstring",
+    "label": "HAMSTRING STRAIN",
+    "chart": [
+     "Hamstring strain",
+     "a flat-out sprint"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Hamstring strain. Sprint flat out,",
+     "and a muscle at the back of your thigh can [tear](tˈɛɹ).",
+     "It's one of the most common injuries in pro soccer."
+    ],
+    "show": {
+     "model": "hamstring",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Long head of biceps femoris muscle.r",
+      "Short head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r"
+     ],
+     "orient": [
+      0,
+      0,
+      190
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.4
+      ],
+      [
+       0.0,
+       0.1,
+       0.92
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Long head of biceps femoris muscle.r",
+       "at": {
+        "part": "Long head of biceps femoris muscle.r",
+        "at": [
+         0.5,
+         0.6,
+         0.55
+        ]
+       },
+       "normal": [
+        0.15,
+        0,
+        1
+       ],
+       "gap": 0.005,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "Long head of biceps femoris muscle.r"
+     ],
+     "hurt": [
+      "Long head of biceps femoris muscle.r"
+     ],
+     "ghost": [
+      "Short head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r"
+     ],
+     "pin": {
+      "part": "Long head of biceps femoris muscle.r",
+      "at": [
+       0.5,
+       1.0,
+       0.55
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "avulsion",
+    "label": "TORN OFF THE BONE",
+    "chart": [
+     "Avulsion",
+     "a sudden split"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Torn off the bone. Worse than a pull:",
+     "the hamstring tendon [tears](tˈɛɹz) right off your sit bone.",
+     "It often takes surgery to reattach it."
+    ],
+    "show": {
+     "model": "hamstring",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Long head of biceps femoris muscle.r",
+      "Short head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r"
+     ],
+     "orient": [
+      0,
+      0,
+      180
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.4
+      ],
+      [
+       0.0,
+       0.1,
+       0.92
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Long head of biceps femoris muscle.r",
+        "Semitendinosus muscle.r",
+        "Semimembranosus muscle.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.07,
+         0.05,
+         0.8
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         0,
+         0,
+         0,
+         0.004,
+         -0.03
+        ],
+        [
+         1.6,
+         0,
+         0,
+         0,
+         0,
+         0.004,
+         -0.03
+        ],
+        [
+         2.6,
+         0,
+         0,
+         0,
+         0,
+         0.002,
+         -0.022
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Long head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r"
+     ],
+     "hurt": [
+      "Long head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r"
+     ],
+     "ghost": [
+      "Short head of biceps femoris muscle.r"
+     ],
+     "pin": {
+      "part": "Hip bone.r",
+      "at": [
+       0.6,
+       0.8,
+       0.0
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.065,
+       0.06,
+       0.78
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "quad",
+    "label": "QUAD STRAIN",
+    "chart": [
+     "Quad strain",
+     "a hard kick"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Quad strain. Kick a ball hard or sprint,",
+     "and a muscle at the front of your thigh can [tear](tˈɛɹ).",
+     "The usual one is the rectus femoris."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Rectus femoris muscle.r",
+      "Vastus lateralis muscle.r",
+      "Vastus medialis muscle.r",
+      "Sartorius muscle.r"
+     ],
+     "orient": [
+      0,
+      0,
+      20
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.06,
+       0.55
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Rectus femoris muscle.r",
+       "at": {
+        "part": "Rectus femoris muscle.r",
+        "at": [
+         0.5,
+         0.3,
+         0.6
+        ]
+       },
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "gap": 0.005,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "Rectus femoris muscle.r"
+     ],
+     "hurt": [
+      "Rectus femoris muscle.r"
+     ],
+     "ghost": [
+      "Vastus lateralis muscle.r",
+      "Vastus medialis muscle.r",
+      "Sartorius muscle.r"
+     ],
+     "pin": {
+      "part": "Rectus femoris muscle.r",
+      "at": [
+       0.5,
+       0.0,
+       0.6
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "bruise",
+    "label": "THIGH BRUISE",
+    "chart": [
+     "Thigh bruise",
+     "a knee to the thigh"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Thigh bruise. A knee or a helmet slams into your thigh,",
+     "and the muscle underneath bleeds, swells and stiffens."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Rectus femoris muscle.r",
+      "Vastus lateralis muscle.r",
+      "Vastus medialis muscle.r",
+      "Sartorius muscle.r"
+     ],
+     "orient": [
+      0,
+      0,
+      45
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.06,
+       0.55
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Hip bone.r",
+        "Femur.r",
+        "Rectus femoris muscle.r",
+        "Vastus lateralis muscle.r",
+        "Vastus medialis muscle.r",
+        "Sartorius muscle.r"
+       ],
+       "pivot": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.05,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.006
+        ],
+        [
+         0.24000000000000002,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "impacts": [
+      0.1
+     ],
+     "lit": [
+      "Vastus lateralis muscle.r"
+     ],
+     "hurt": [
+      "Vastus lateralis muscle.r"
+     ],
+     "pulse": 1.2,
+     "ghost": [
+      "Rectus femoris muscle.r",
+      "Vastus medialis muscle.r",
+      "Sartorius muscle.r"
+     ],
+     "pin": {
+      "part": "Vastus lateralis muscle.r",
+      "at": [
+       0.5,
+       0.0,
+       0.55
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "groin",
+    "label": "INNER THIGH",
+    "chart": [
+     "Groin pull",
+     "kicking, cutting"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Inner thigh strain. Kick or cut hard,",
+     "and a muscle on the inside of your thigh can [tear](tˈɛɹ).",
+     "It's common in soccer and hockey."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Adductor longus.r",
+      "Gracilis muscle.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -35
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.06,
+       0.55
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "ghost": [
+      "Gracilis muscle.r"
+     ],
+     "tears": [
+      {
+       "part": "Adductor longus.r",
+       "at": {
+        "part": "Adductor longus.r",
+        "at": [
+         0.6,
+         0.3,
+         0.75
+        ]
+       },
+       "normal": [
+        0.26,
+        0,
+        0.97
+       ],
+       "gap": 0.005,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "Adductor longus.r"
+     ],
+     "hurt": [
+      "Adductor longus.r"
+     ],
+     "pin": {
+      "part": "Adductor longus.r",
+      "at": [
+       0.6,
+       0.2,
+       0.75
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0
+    }
+   }
+  ],
+  "outro": [
+   "Felt a pop, or can't put weight on it? Get it checked.",
+   "Which one have *you* had?",
+   "Send this to your rec league teammates."
+  ],
+  "grid_title": "WAYS TO HURT YOUR THIGH",
+  "why": "Hamstring strain: a tear in one of the muscles at the back of the thigh, usually during a sprint; hamstring injuries are the most common injury in men's professional soccer (UEFA Elite Club Injury Study). Hamstring avulsion: the hamstring tendon pulls away from where it attaches to the pelvis at the ischial tuberosity (the sit bone); complete avulsions often need surgery to reattach the tendon (AAOS OrthoInfo; StatPearls). Quadriceps strain: a tear of a muscle at the front of the thigh, often from kicking or sprinting; the rectus femoris, which crosses both the hip and the knee, is the one most often strained (StatPearls). Thigh bruise (quadriceps contusion): a direct blow, such as a knee or helmet in contact sports, crushes the muscle against the femur, causing bleeding, swelling and stiffness (StatPearls). Groin pull (inner thigh strain): a strain of the adductor muscles on the inner thigh (most often the adductor longus), from kicking, cutting or quick changes of direction; common in soccer and ice hockey (OrthoInfo; StatPearls). A pop, a big bruise, or a leg you can't put weight on: get it checked.",
+  "hashtags": [
+   "#hamstring",
+   "#groinpull",
+   "#sportsinjury",
+   "#soccer",
+   "#anatomy"
+  ],
+  "sources": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK558936/",
+   "https://bjsm.bmj.com/content/45/7/553",
+   "https://www.orthoinfo.org/en/diseases--conditions/hamstring-muscle-injuries/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK541040/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK448111/",
+   "https://www.orthoinfo.org/en/diseases--conditions/muscle-contusion-bruise/",
+   "https://www.orthoinfo.org/en/diseases--conditions/groin-pull/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK557763/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your rec league teammates ⚽",
+  "music": "ambient-4"
+ }
+]

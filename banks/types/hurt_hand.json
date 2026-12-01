@@ -1,0 +1,940 @@
+[
+ {
+  "id": "fmt-types-38",
+  "scene": "parts",
+  "for": "Teens and adults who play ball sports, climb, ski or lift, and anyone who has punched something in anger: nearly everyone has jammed a finger. They send it to the friend who punched a wall (a tease, with a real warning in it), and comment which one they've had.",
+  "title": "Every way you can hurt your hand: the 6 big ones",
+  "question": "6 ways people hurt their hand. Which one have you had?",
+  "hook": "Every way you can hurt your hand. One of them starts with a punch.",
+  "hook_title": "EVERY WAY YOU CAN HURT YOUR HAND",
+  "intro": "Here are the 6 big ones.",
+  "flash": [
+   "boxer",
+   "door",
+   "skier",
+   "mallet",
+   "jammed"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "boxer",
+    "label": "BOXER'S FRACTURE",
+    "chart": [
+     "Boxer's fracture",
+     "punching"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Boxer's fracture. Punch something hard with a closed fist,",
+     "and the bone behind your pinky knuckle breaks at its neck."
+    ],
+    "show": {
+     "model": "hand",
+     "orient": [
+      0,
+      0,
+      -70
+     ],
+     "frame": [
+      [
+       -0.275,
+       -0.09,
+       0.72
+      ],
+      [
+       -0.22,
+       -0.01,
+       0.86
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.2402,
+         -0.0368,
+         0.7916
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.16,
+         -30,
+         0,
+         0
+        ],
+        [
+         1.6,
+         -30,
+         0,
+         0
+        ]
+       ],
+       "axes": {
+        "x": [
+         {
+          "part": "Second metacarpal bone.r",
+          "at": [
+           0.5,
+           0.5,
+           0.0
+          ],
+          "snap": false
+         },
+         {
+          "part": "Fifth metacarpal bone.r",
+          "at": [
+           0.5,
+           0.5,
+           0.0
+          ],
+          "snap": false
+         }
+        ],
+        "z": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [
+           0.5,
+           0.5,
+           0.0
+          ],
+          "snap": false
+         },
+         {
+          "part": "Capitate bone.r",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ],
+          "snap": false
+         }
+        ]
+       }
+      }
+     ],
+     "tears": [
+      {
+       "part": "Fifth metacarpal bone.r",
+       "at": {
+        "xyz": [
+         -0.2402,
+         -0.0368,
+         0.7916
+        ]
+       },
+       "normal": [
+        0.184,
+        -0.291,
+        -0.939
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.0015,
+       "chips": 24
+      }
+     ],
+     "lit": [
+      "Fifth metacarpal bone.r"
+     ],
+     "hurt": [
+      "Fifth metacarpal bone.r"
+     ],
+     "pin": {
+      "part": "Fifth metacarpal bone.r",
+      "at": [
+       0.5,
+       0.5,
+       0.2
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "mallet",
+    "label": "MALLET FINGER",
+    "chart": [
+     "Mallet finger",
+     "a ball to the tip"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Mallet finger. A ball hits the tip of your straight finger,",
+     "the tendon that straightens your fingertip [tears](tˈɛɹz),",
+     "and the tip droops and won't straighten on its own."
+    ],
+    "show": {
+     "model": "hand",
+     "orient": [
+      15,
+      -25,
+      -15
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.1,
+       0.7
+      ],
+      [
+       -0.22,
+       -0.01,
+       0.86
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Distal phalanx of third finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.2851,
+         -0.0809,
+         0.7099
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.16,
+         -40,
+         0,
+         0
+        ],
+        [
+         1.6,
+         -40,
+         0,
+         0
+        ]
+       ],
+       "axes": {
+        "x": [
+         {
+          "part": "Second metacarpal bone.r",
+          "at": [
+           0.5,
+           0.5,
+           0.0
+          ],
+          "snap": false
+         },
+         {
+          "part": "Fifth metacarpal bone.r",
+          "at": [
+           0.5,
+           0.5,
+           0.0
+          ],
+          "snap": false
+         }
+        ],
+        "z": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [
+           0.5,
+           0.5,
+           0.0
+          ],
+          "snap": false
+         },
+         {
+          "part": "Capitate bone.r",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ],
+          "snap": false
+         }
+        ]
+       }
+      }
+     ],
+     "lit": [
+      "Distal phalanx of third finger of hand.r"
+     ],
+     "hurt": [
+      "Distal phalanx of third finger of hand.r"
+     ],
+     "pin": {
+      "part": "Distal phalanx of third finger of hand.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2851,
+       -0.0809,
+       0.7099
+      ]
+     },
+     "zoom": 0.4,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "jammed",
+    "label": "JAMMED FINGER",
+    "chart": [
+     "Jammed finger",
+     "ball sports"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Jammed finger. A ball rams your fingertip back toward your hand,",
+     "and the middle knuckle of the finger sprains, swells and stiffens."
+    ],
+    "show": {
+     "model": "hand",
+     "orient": [
+      15,
+      -25,
+      -15
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.1,
+       0.7
+      ],
+      [
+       -0.22,
+       -0.01,
+       0.86
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "part": "Capitate bone.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.05,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.003
+        ],
+        [
+         0.24000000000000002,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "pain",
+       "at": {
+        "xyz": [
+         -0.308,
+         -0.0552,
+         0.735
+        ]
+       },
+       "size": [
+        0.0075,
+        0.0075,
+        0.0075
+       ],
+       "kind": "disc",
+       "grow": [
+        0.1,
+        0.35
+       ]
+      }
+     ],
+     "impacts": [
+      0.1
+     ],
+     "lit": [
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r"
+     ],
+     "hurt": [
+      "pain"
+     ],
+     "pulse": 1.4,
+     "pin": {
+      "xyz": [
+       -0.308,
+       -0.0552,
+       0.735
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.308,
+       -0.0552,
+       0.735
+      ]
+     },
+     "zoom": 0.4,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "skier",
+    "label": "SKIER'S THUMB",
+    "chart": [
+     "Skier's thumb",
+     "a fall on a ski pole"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Skier's thumb. Fall onto your hand while gripping a ski pole,",
+     "and the pole bends your thumb back and away from your fingers.",
+     "A ligament at your thumb's lower knuckle [tears](tˈɛɹz)."
+    ],
+    "show": {
+     "model": "hand",
+     "orient": [
+      0,
+      0,
+      60
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.1,
+       0.7
+      ],
+      [
+       -0.22,
+       -0.01,
+       0.86
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.3141,
+         -0.0498,
+         0.8138
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         35,
+         0
+        ],
+        [
+         1.3,
+         0,
+         35,
+         0
+        ],
+        [
+         2.3,
+         0,
+         12,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Thumb ligament (UCL)",
+       "from": {
+        "xyz": [
+         -0.3096,
+         -0.0498,
+         0.8198
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.3096,
+         -0.0518,
+         0.8078
+        ],
+        "group": 1
+       },
+       "width": 0.004,
+       "thick": 0.002
+      }
+     ],
+     "tears": [
+      {
+       "part": "Thumb ligament (UCL)",
+       "at": {
+        "part": "Thumb ligament (UCL)",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        -0.16,
+        -1
+       ],
+       "groups": [
+        0,
+        1
+       ],
+       "gap": 0.0015,
+       "delay": 0.15
+      }
+     ],
+     "lit": [
+      "Thumb ligament (UCL)",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r"
+     ],
+     "hurt": [
+      "Thumb ligament (UCL)"
+     ],
+     "pin": {
+      "part": "Thumb ligament (UCL)",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.3141,
+       -0.0498,
+       0.8138
+      ]
+     },
+     "zoom": 0.4,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "door",
+    "label": "BROKEN FINGERTIP",
+    "chart": [
+     "Fingertip",
+     "a car door"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Broken fingertip. Slam your finger in a car door,",
+     "and the small bone in the tip of your finger can crack."
+    ],
+    "show": {
+     "model": "hand",
+     "orient": [
+      0,
+      0,
+      -70
+     ],
+     "frame": [
+      [
+       -0.275,
+       -0.09,
+       0.72
+      ],
+      [
+       -0.22,
+       -0.01,
+       0.86
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "part": "Capitate bone.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.05,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.004
+        ],
+        [
+         0.24000000000000002,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Distal phalanx of fifth finger of hand.r",
+       "at": {
+        "xyz": [
+         -0.2302,
+         -0.0765,
+         0.7299
+        ]
+       },
+       "normal": [
+        -0.07,
+        -0.71,
+        -0.7
+       ],
+       "gap": 0.001,
+       "chips": 16,
+       "delay": 0.1
+      }
+     ],
+     "impacts": [
+      0.1
+     ],
+     "lit": [
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "hurt": [
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "pin": {
+      "part": "Distal phalanx of fifth finger of hand.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2302,
+       -0.0765,
+       0.7299
+      ]
+     },
+     "zoom": 0.35,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "trigger",
+    "label": "TRIGGER FINGER",
+    "chart": [
+     "Trigger finger",
+     "stuck, then snaps"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Trigger finger. Your finger gets stuck bent,",
+     "then it snaps straight all at once, like a trigger.",
+     "The tendon that bends the finger catches in a tight tunnel at its base."
+    ],
+    "show": {
+     "model": "hand",
+     "orient": [
+      15,
+      -25,
+      -15
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.1,
+       0.7
+      ],
+      [
+       -0.22,
+       -0.01,
+       0.86
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.2565,
+         -0.0395,
+         0.7758
+        ]
+       },
+       "keys": [
+        [
+         0,
+         -55,
+         0,
+         0
+        ],
+        [
+         1.0,
+         -55,
+         0,
+         0
+        ],
+        [
+         1.12,
+         0,
+         0,
+         0
+        ],
+        [
+         2.6,
+         0,
+         0,
+         0
+        ]
+       ],
+       "axes": {
+        "x": [
+         {
+          "part": "Second metacarpal bone.r",
+          "at": [
+           0.5,
+           0.5,
+           0.0
+          ],
+          "snap": false
+         },
+         {
+          "part": "Fifth metacarpal bone.r",
+          "at": [
+           0.5,
+           0.5,
+           0.0
+          ],
+          "snap": false
+         }
+        ],
+        "z": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [
+           0.5,
+           0.5,
+           0.0
+          ],
+          "snap": false
+         },
+         {
+          "part": "Capitate bone.r",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ],
+          "snap": false
+         }
+        ]
+       }
+      }
+     ],
+     "lit": [
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r"
+     ],
+     "pin": {
+      "xyz": [
+       -0.2565,
+       -0.0395,
+       0.7758
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2565,
+       -0.0395,
+       0.7758
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.6
+    }
+   }
+  ],
+  "outro": [
+   "Finger bent wrong, or it won't straighten? Get it checked.",
+   "Which one have *you* had?",
+   "Send this to the friend who punched a wall."
+  ],
+  "grid_title": "WAYS TO HURT YOUR HAND",
+  "why": "Boxer's fracture: a break of the fifth metacarpal (the hand bone that leads to the little finger) at its neck, just behind the knuckle, usually from punching a hard object with a closed fist. Mallet finger: an injury to the extensor tendon that straightens the fingertip, often when a ball hits the tip of a straight finger; the tip droops and can't be straightened on its own (sometimes a small piece of bone pulls off with the tendon). Jammed finger: a sprain of the finger's middle joint (the PIP joint) when the tip is rammed back toward the hand, common in ball sports; it swells and stiffens. Skier's thumb: a tear of the ulnar collateral ligament at the thumb's lower knuckle (the MCP joint), on the side facing the fingers, often from falling on a hand that grips a ski pole, which bends the thumb back and away from the hand. Broken fingertip: a fracture of the distal phalanx, the small bone in the fingertip, often from crushing it, as in a car door. Trigger finger: the tendon that bends the finger catches in its sheath, a tight tunnel at the base of the finger, so the finger gets stuck bent and then snaps straight. A finger that looks deformed, or won't straighten: get it checked.",
+  "hashtags": [
+   "#boxersfracture",
+   "#handinjury",
+   "#sportsinjury",
+   "#triggerfinger",
+   "#anatomy"
+  ],
+  "sources": [
+   "https://my.clevelandclinic.org/health/diseases/boxers-fracture",
+   "https://www.orthoinfo.org/en/diseases--conditions/mallet-finger-baseball-finger",
+   "https://www.orthoinfo.org/en/diseases--conditions/sprained-finger",
+   "https://www.merckmanuals.com/professional/injuries-poisoning/sprains-and-other-soft-tissue-injuries/ulnar-collateral-ligament-sprains",
+   "https://www.aafp.org/pubs/afp/issues/2006/0301/p827.html",
+   "https://www.aafp.org/pubs/afp/issues/2001/0515/p1961.html",
+   "https://www.orthoinfo.org/en/diseases--conditions/trigger-finger/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who punched a wall 👊",
+  "music": "ambient-1"
+ }
+]

@@ -231,7 +231,201 @@ phone = {
     "send": "Send this to the friend reading this with their head tipped down 📱",
 }
 
-items = [tennis, heel, hamstring, phone]
+# --- 13: the new parent's wrist (De Quervain's), carpal tunnel the trap -------------------------------------------
+WRIST_PARTS = PARTS["forearm"]
+WRIST_FRAME = [[-0.33, -0.06, 0.76], [-0.22, 0.06, 1.0]]
+APL, EPB, MEDIAN = "Thumb tendon (abductor pollicis longus)", "Thumb tendon (extensor pollicis brevis)", "Median nerve"
+THUMB_TENDONS = [  # the first dorsal compartment: past the radial styloid to the thumb's metacarpal and first phalanx
+    {"name": APL, "from": {"xyz": [-0.294, 0.0, 0.94]}, "to": pt("First metacarpal bone.r", [0.7, 0.5, 0.95]),
+     "width": 0.005, "thick": 0.003},
+    {"name": EPB, "from": {"xyz": [-0.293, 0.009, 0.94]}, "to": pt("Proximal phalanx of first finger of hand.r", [0.5, 0.6, 0.9]),
+     "width": 0.004, "thick": 0.003}]
+NERVE = [{"name": MEDIAN, "from": {"xyz": [-0.262, -0.033, 0.97]}, "to": {"xyz": [-0.268, -0.037, 0.815]},
+          "width": 0.006, "thick": 0.004}]
+STYLOID = {"xyz": [-0.293, 0.004, 0.872]}  # the thumb-side bump of the wrist, where the two tendons rub
+TENDON_PIN = pt(APL, [0.5, 0.5, 0.5])
+wrist = {
+    "id": "fmt-diagnose-13",
+    "subtitle": "The new parent's wrist",
+    "for": "New parents (and anyone who lifts, texts or games with the thumb spread); they send it to the new mom or "
+           "dad who keeps rubbing their wrist after lifting the baby (help: it puts a name to the pain, and it can be "
+           "treated).",
+    "hook_title": "WRIST PAIN EVERY TIME YOU LIFT THE BABY",
+    "lines": {
+        "case": ["You lift your new baby all day.",
+                 "Now the thumb side of your wrist hurts every time you pick them up."],
+        "ask": ["Which structure is it?", "Comment your answer."],
+        "reveal": ["It's A, the thumb tendons.",
+                   "Two tendons that move your thumb run along this edge of the wrist,",
+                   "and lifting with your thumb spread wide irritates them."],
+        "trap": ["Carpal tunnel is the trap.", "It squeezes a nerve in the middle of your wrist,",
+                 "and makes your fingers numb and tingly, often at night."],
+        "send": ["Send this to the new parent who's lifting the baby all day."],
+    },
+    "question": "Which structure is it?",
+    "choices": ["Thumb tendons", "Carpal tunnel", "Scaphoid", "Ulnar nerve"],
+    "answer": "A", "trap": "B",
+    "symptom_label": "THUMB SIDE OF WRIST",
+    "answer_label": "THUMB TENDONS",
+    "trap_label": "TRAP: CARPAL TUNNEL",
+    "shows": {
+        "case": show("forearm", orient=[0, 0, 80], frame=WRIST_FRAME, bands=THUMB_TENDONS,
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=STYLOID, zoom=0.7, **pain(STYLOID, 0.008)),
+        "question": show("forearm", orient=[0, 0, 60], frame=WRIST_FRAME, bands=THUMB_TENDONS, pin=TENDON_PIN, zoom=0.9),
+        "answer": show("forearm", orient=[0, 0, 85], frame=WRIST_FRAME, bands=THUMB_TENDONS, lit=[APL, EPB],
+                       pin=TENDON_PIN, focus=STYLOID, zoom=0.6),
+        "trap": show("forearm", orient=[0, 0, 10], frame=WRIST_FRAME, bands=NERVE, hurt=[MEDIAN],
+                     pin=pt(MEDIAN, [0.5, 0.5, 0.5]), focus=pt(MEDIAN, [0.5, 0.5, 0.5]), zoom=0.6),
+        "send": show("forearm", orient=[0, 0, 75], frame=WRIST_FRAME, bands=THUMB_TENDONS, lit=[APL, EPB],
+                     pin=TENDON_PIN, zoom=0.95),
+    },
+    "why": "Pain on the thumb side of the wrist, worse when lifting or gripping with the thumb spread, in a new parent "
+           "who lifts a baby all day, is the classic picture of De Quervain's tenosynovitis: irritation of the two "
+           "tendons that move the thumb (abductor pollicis longus and extensor pollicis brevis) where they run along "
+           "the thumb side of the wrist, past the bony bump of the radius (the radial styloid). It's common in new "
+           "parents. Carpal tunnel (B) is the trap: carpal tunnel syndrome squeezes the median nerve in the middle "
+           "of the wrist, on the palm side; it mainly causes numbness and tingling in the thumb, index, middle and "
+           "part of the ring finger, often at night, not pain pinned to the thumb-side edge of the wrist that comes on "
+           "with lifting.",
+    "hashtags": ["#newmom", "#wristpain", "#anatomy", "#physicaltherapy", "#nursingstudent"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/de-quervains-tendinosis/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK442005/",
+                "https://www2.hse.ie/conditions/thumb-wrist-pain-after-baby/",
+                "https://www.orthoinfo.org/en/diseases--conditions/carpal-tunnel-syndrome/",
+                "https://www.nhs.uk/conditions/carpal-tunnel-syndrome/"],
+    "send": "Send this to the new parent who's lifting the baby all day 👶",
+}
+
+# --- 14: numb fingers at night (carpal tunnel: the median nerve), the ulnar nerve the trap; a sequel to 13 --------
+ULNAR = "Ulnar nerve"
+ULNAR_BAND = [{"name": ULNAR, "from": pt("Ulna.r", [0.5, 0.0, 0.08]), "to": pt("Hamate bone.r", [0.5, 0.0, 0.2]),
+               "width": 0.0042, "thick": 0.003, "kind": "nerve"}]
+FINGERS = ["Distal phalanx of first finger of hand.r", "Middle phalanx of second finger of hand.r",
+           "Middle phalanx of third finger of hand.r"]
+NUMB = {"blobs": [{"name": f"numb{i}", "at": pt(f, [0.5, 0.0, 0.5]), "size": [0.006] * 3, "kind": "disc",
+                   "grow": [0.0, 0.25]} for i, f in enumerate(FINGERS)],
+        "hurt": [f"numb{i}" for i in range(3)], "pulse": 1.4}
+NERVE_PIN = pt(MEDIAN, [0.5, 0.5, 0.5])
+# Dec 1 (Yashas: "a bone just running in the front"): the median nerve is drawn as a nerve (thin, yellow), goes under
+# the carpal ligament (the tunnel's roof, see-through) and branches to the thumb, index and middle fingers
+NERVE14 = [{"name": MEDIAN, "from": {"xyz": [-0.262, -0.034, 0.97]}, "to": {"xyz": [-0.267, -0.038, 0.826]},
+            "width": 0.0038, "thick": 0.0028, "kind": "nerve"},
+           {"name": "Median branch thumb", "from": {"xyz": [-0.267, -0.038, 0.826]},
+            "to": pt("First metacarpal bone.r", [0.5, 0.0, 0.45]), "width": 0.002, "thick": 0.0016, "kind": "nerve"},
+           {"name": "Median branch index", "from": {"xyz": [-0.267, -0.038, 0.826]},
+            "to": pt("Second metacarpal bone.r", [0.5, 0.0, 0.2]), "width": 0.002, "thick": 0.0016, "kind": "nerve"},
+           {"name": "Median branch middle", "from": {"xyz": [-0.267, -0.038, 0.826]},
+            "to": pt("Third metacarpal bone.r", [0.5, 0.0, 0.2]), "width": 0.002, "thick": 0.0016, "kind": "nerve"}]
+MEDIAN_ALL = [MEDIAN, "Median branch thumb", "Median branch index", "Median branch middle"]
+night = {
+    "id": "fmt-diagnose-14",
+    "subtitle": "Numb hands at night",
+    "for": "People who type, text, game, work with their hands, or are pregnant, and wake up with numb, tingling "
+           "fingers; they send it to the partner or friend who wakes up shaking their hand out (help: it puts a name "
+           "to it, and it can be treated).",
+    "hook_title": "NUMB FINGERS THAT WAKE YOU UP AT NIGHT",
+    "lines": {
+        "case": ["Numb, tingling thumb and first two fingers wake you up at night.",
+                 "Shaking out your hand makes it better."],
+        "ask": ["Which structure is being squeezed?", "Comment your answer."],
+        "reveal": ["It's C, the median nerve.",
+                   "This nerve runs through a narrow tunnel in your wrist: the carpal tunnel.",
+                   "Squeeze the nerve there, and your thumb and first two fingers go numb."],
+        "trap": ["The ulnar nerve is the trap.", "Squeeze the ulnar nerve, and your ring and little fingers tingle instead."],
+        "send": ["Send this to the friend who wakes up with numb hands."],
+    },
+    "question": "Which structure is being squeezed?",
+    "choices": ["Ulnar nerve", "Thumb tendons", "Median nerve", "Scaphoid"],
+    "answer": "C", "trap": "A",
+    "symptom_label": "NUMB, TINGLING FINGERS",
+    "answer_label": "MEDIAN NERVE",
+    "trap_label": "TRAP: ULNAR NERVE",
+    "shows": {
+        "case": show("forearm", orient=[0, 0, 10], frame=WRIST_FRAME,
+                     pin={"part": "numb1", "at": [0.5, 0.5, 0.5]}, focus=pt(FINGERS[1], [0.5, 0.5, 0.5]), zoom=0.8,
+                     **NUMB),
+        "question": show("forearm", orient=[0, 0, 20], frame=WRIST_FRAME, pin=pt(FINGERS[1], [0.5, 0.0, 0.5]), zoom=0.9),
+        "answer": show("forearm", orient=[0, 0, 10], frame=WRIST_FRAME, bands=NERVE14, lit=MEDIAN_ALL, hurt=MEDIAN_ALL, pin=NERVE_PIN,
+                       focus=NERVE_PIN, zoom=0.6),
+        "trap": show("forearm", orient=[0, 0, -15], frame=WRIST_FRAME, bands=ULNAR_BAND, hurt=[ULNAR],
+                     pin=pt(ULNAR, [0.5, 0.5, 0.5]), focus=pt(ULNAR, [0.5, 0.5, 0.5]), zoom=0.6),
+        "send": show("forearm", orient=[0, 0, 15], frame=WRIST_FRAME, bands=NERVE14, lit=MEDIAN_ALL, hurt=MEDIAN_ALL, pin=NERVE_PIN,
+                     zoom=0.95),
+    },
+    "why": "Numbness and tingling in the thumb, index and middle fingers (and half of the ring finger) that wake you "
+           "at night, eased by shaking the hand out, is the classic picture of carpal tunnel syndrome: the median "
+           "nerve is squeezed where it passes through the carpal tunnel, a narrow passage on the palm side of the "
+           "wrist formed by the wrist bones and a ligament across them. Symptoms are often worst at night, and many "
+           "people shake their hands to relieve them. The ulnar nerve (A) is the trap: when it's compressed (at the "
+           "elbow, or at the wrist in Guyon's canal), the numbness and tingling are in the ring and little fingers.",
+    "hashtags": ["#carpaltunnel", "#numbhands", "#anatomy", "#physicaltherapy", "#nursingstudent"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/carpal-tunnel-syndrome/",
+                "https://www.nhs.uk/conditions/carpal-tunnel-syndrome/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK448179/",
+                "https://www.orthoinfo.org/en/diseases--conditions/ulnar-nerve-entrapment-at-the-elbow-cubital-tunnel-syndrome/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK541103/"],
+    "send": "Send this to the friend who wakes up with numb hands 🖐️",
+}
+
+# --- 15: the stressed jaw clencher (the jaw joint, TMJ), the middle ear the trap; the "this is you" mold of 12 ------
+CONDYLE = {"xyz": [-0.0414, -0.0074, 1.577]}  # the top of the right condyle, in its socket on the temporal bone
+EAR = {"xyz": [-0.052, 0.006, 1.575]}  # just behind it: where the ear canal opens
+HEAD_FRAME = [[-0.08, -0.10, 1.47], [0.06, 0.07, 1.68]]
+CHEW = [{"parts": ["Mandible"], "pivot": CONDYLE,
+         "keys": [[0, 0, 0, 0]] + [[0.3 * k, 9 if k % 2 else 0, 0, 0] for k in range(1, 13)]}]
+JAW_PIN = {"xyz": [-0.044, -0.008, 1.572]}
+jaw = {
+    "id": "fmt-diagnose-15",
+    "subtitle": "The stressed jaw",
+    "for": "Students, anyone stressed, and anyone who grinds their teeth at night; they send it to the friend who "
+           "clenches their jaw when stressed ('this is you'), and it puts a name to a jaw that aches and clicks.",
+    "hook_title": "JAW ACHES AND CLICKS WHEN YOU CHEW",
+    "lines": {
+        "case": ["Your jaw aches when you wake up, and it clicks when you chew.",
+                 "You clench your teeth when you're stressed."],
+        "ask": ["Where is the pain coming from?", "Comment your answer."],
+        "reveal": ["It's D, the jaw joint, called the [TMJ](tˈiː ˈɛm dʒˈeɪ).",
+                   "It's the hinge in front of your ear, where your jaw meets your skull.",
+                   "Clenching and grinding can overwork the joint and its muscles."],
+        "trap": ["The middle ear is the trap.",
+                 "The jaw joint sits right in front of your ear,",
+                 "so its pain often feels like an earache."],
+        "send": ["Send this to the friend who clenches their jaw when stressed."],
+    },
+    "question": "Where is the pain coming from?",
+    "choices": ["Upper molars", "Middle ear", "Cheekbone", "Jaw joint (TMJ)"],
+    "answer": "D", "trap": "B",
+    "symptom_label": "ACHES AND CLICKS",
+    "answer_label": "JAW JOINT (TMJ)",
+    "trap_label": "TRAP: MIDDLE EAR",
+    "shows": {
+        "case": show("head", orient=[0, 0, 80], frame=HEAD_FRAME, moves=CHEW,
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=CONDYLE, zoom=0.75, **pain(CONDYLE, 0.013)),
+        "question": show("head", orient=[0, 0, 60], frame=HEAD_FRAME, moves=CHEW, pin=JAW_PIN, zoom=0.95),
+        "answer": show("head", orient=[0, 0, 85], frame=HEAD_FRAME, lit=["Mandible"], pin=JAW_PIN, focus=CONDYLE,
+                       zoom=0.55, **pain(CONDYLE, 0.012)),  # the joint itself glows red, not just the jawbone
+        "trap": show("head", orient=[0, 0, 95], frame=HEAD_FRAME, hurt=["Temporal bone.r"], ghost=["Mandible"],
+                     pin=EAR, focus=EAR, zoom=0.55),
+        "send": show("head", orient=[0, 0, 75], frame=HEAD_FRAME, moves=CHEW, lit=["Mandible"], pin=JAW_PIN,
+                     zoom=0.95),
+    },
+    "why": "The temporomandibular joint (TMJ) is the jaw joint: the rounded top of the lower jaw (the condyle of the "
+           "mandible) sits in a socket of the temporal bone, just in front of the ear. Temporomandibular disorders "
+           "(TMD) cause pain in the jaw joint and the chewing muscles, often with clicking or popping when chewing "
+           "or opening the mouth; clenching or grinding the teeth (often with stress, and often at night, so the jaw "
+           "aches on waking) can contribute. The middle ear (B) is the trap: because the joint sits right in front "
+           "of the ear, TMD pain is often felt as an earache even when the ear itself is healthy. A click with no "
+           "pain is common and usually harmless.",
+    "hashtags": ["#tmj", "#jawpain", "#anatomy", "#teethgrinding", "#stress"],
+    "sources": ["https://www.nidcr.nih.gov/health-info/tmd",
+                "https://my.clevelandclinic.org/health/diseases/15066-temporomandibular-disorders-tmd-overview",
+                "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+                "https://www.nhs.uk/conditions/teeth-grinding/",
+                "https://my.clevelandclinic.org/health/diseases/10955-teeth-grinding-bruxism"],
+    "send": "Send this to the friend who clenches their jaw when stressed 😬",
+}
+
+items = [tennis, heel, hamstring, phone, wrist, night, jaw]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)

@@ -58,7 +58,7 @@ def test_shows_name_real_parts(q):
         assert (ROOT / "assets" / "models" / f"{s['model']}.blend").exists()
         parts = set(s.get("parts") or model)
         assert parts <= set(model), name
-        known = parts | {b["name"] for b in s.get("blobs", [])}
+        known = parts | {b["name"] for b in s.get("blobs", []) + s.get("bands", [])}  # bands: drawn straps (types_scene.py)
         for key in ("lit", "hurt", "ghost"):
             assert set(s.get(key, [])) <= known, (name, key)
         for mv in s.get("moves", []):
