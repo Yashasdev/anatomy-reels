@@ -1,0 +1,110 @@
+[
+ {
+  "id": "fmt-types-35",
+  "scene": "healing",
+  "series_name": "healing",
+  "series_label": "HEALING CLOCK",
+  "for": "Anyone who has broken a bone (most people have, or know someone in a cast right now), plus anatomy and pre-med students. They send it to the friend in a cast: half help (here's what's happening in there), half tease (it takes HOW long?).",
+  "title": "How a broken bone heals, from day 0 to 1 year",
+  "hook": "This is how a broken bone heals.",
+  "headline": "HOW A BONE HEALS",
+  "intro": "The clock starts the moment it snaps.",
+  "question": "How long were you in a cast?",
+  "note": "TYPICAL TIMES · A THIGHBONE OFTEN TAKES LONGER",
+  "stages": [
+   {
+    "name": "hematoma",
+    "label": "HEMATOMA",
+    "clock": [
+     0,
+     5
+    ],
+    "unit": "days",
+    "lines": [
+     "Day zero. Blood from torn vessels fills the gap, then clots.",
+     "That clot is called a hematoma.",
+     "It's the first scaffold for the repair."
+    ]
+   },
+   {
+    "name": "soft",
+    "label": "SOFT CALLUS",
+    "clock": [
+     5,
+     21
+    ],
+    "unit": "days",
+    "lines": [
+     "Within about a week, soft tissue and cartilage start replacing the clot.",
+     "This soft callus bridges the two broken ends.",
+     "It isn't strong yet, so the bone is held still while it heals."
+    ]
+   },
+   {
+    "name": "hard",
+    "label": "HARD CALLUS",
+    "clock": [
+     21,
+     84
+    ],
+    "unit": "days",
+    "lines": [
+     "From about week three, that cartilage slowly turns into new bone.",
+     "This hard callus is a lump of new bone around the break.",
+     "Many broken bones join back together in about six to twelve weeks."
+    ]
+   },
+   {
+    "name": "remodel",
+    "label": "REMODELING",
+    "clock": [
+     84,
+     365
+    ],
+    "unit": "days",
+    "lines": [
+     "Then comes the slowest part: remodeling.",
+     "Over months to years, the extra bone is slowly carved away.",
+     "Bit by bit, the bone gets back close to its original shape."
+    ]
+   }
+  ],
+  "end_label": "NEW BONE, NO SCAR",
+  "end_lines": [
+   "Unlike skin, bone usually heals with new bone, not a scar."
+  ],
+  "outro": [
+   "How long were *you* in a cast?",
+   "Send this to whoever's in a cast right now."
+  ],
+  "why": "How a broken bone heals, in 4 overlapping stages (typical times for an adult long bone; they vary with the bone, the break, age, health and treatment). 1) Hematoma (the first days): blood from torn vessels fills the fracture gap and clots; the clot is the temporary frame the repair is built on, and it brings in the cells that start it. 2) Soft callus (from about the first week to about week 3): granulation tissue, fibrous tissue and cartilage replace the clot and bridge the ends; it is not strong yet, which is why a fracture is kept stable (a cast, splint or surgery). 3) Hard callus (from about week 3 to about 3 months): the cartilage is turned into woven bone (endochondral ossification), a lump of new bone around the break; many fractures have joined in about 6 to 12 weeks, though full strength takes longer (a thighbone often takes 3 to 6 months). 4) Remodeling (months to years): the extra bone is carved away and woven bone is replaced by stronger lamellar bone, restoring the bone's shape, often completely. Unlike most tissues, bone usually heals by making new bone rather than a scar.",
+  "hashtags": [
+   "#brokenbone",
+   "#fracture",
+   "#anatomy",
+   "#orthopedics",
+   "#premed"
+  ],
+  "sources": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK551678/",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-5-fractures-bone-repair",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4464690",
+   "https://www.orthoinfo.org/en/diseases--conditions/fractures-broken-bones/",
+   "https://www.orthoinfo.org/en/diseases--conditions/femur-shaft-fractures-broken-thighbone/",
+   "https://rch.org.au/fracture-education/fracture_healing/",
+   "https://www.nhs.uk/conditions/broken-leg/"
+  ],
+  "credit": "3D femur: CT scan from NIH 3D (3DPX-000168), public domain",
+  "send": "Send this to whoever's in a cast right now 🦴",
+  "music": "ambient-4",
+  "experiment": {
+   "variable": "C: Healing Clock (a running clock over one process: the Ortho Tidbits bone-healing reel, 109K likes, Oct 18, 2026)",
+   "compare_with": [
+    "fmt-types-01 (11 types of fracture: 1.1M views, 34% watched; same bone, same studio)",
+    "the Types median (the hit check's baseline)"
+   ],
+   "hypothesis": "One process with a big clock climbing from 0 days to 1 year and a 1/4-4/4 stage tracker keeps people to the end (like the One Takes' counters), and the loop (the last frame is the first) adds rewatches: watch-through at or above the fracture video's 34%. Everyone knows someone in a cast, so shares per reach beat the Types median.",
+   "judge": "Instagram, at 1 day and 3 days old: % of the video watched first, then views, then shares per person reached. A hit (anatomy/hits.py: 3x the Types median) releases the held Healing Clock sequels (fmt-types-36, 37) the next day."
+  }
+ }
+]

@@ -14,7 +14,10 @@ A type with fewer than 6 such posts is compared with all of the last 30 Instagra
 (the 3x-of-its-own rule can't apply yet).
 
 A hit makes its series **hot** for 5 days (the day it's found and the 4 after): a deep dive's series is its family
-(anatomy/series.py series_name: dd-onetake-rbc -> onetake, or one-offs by their own id), a format's is the format.
+(anatomy/series.py series_name: dd-onetake-rbc -> onetake, or one-offs by their own id), a format's is the format,
+or a named run inside it (a video's "series_name": the Healing Clock is "healing" inside "types"). A run's sequels can
+wait on hold with "release_on_hit": "<series>": they post only while that series is hot (anatomy/studio.py texts
+Yashas when that happens, and when an experiment with sequels waiting passes 3 days without a hit).
 Quizzes aren't a series: their hits are recorded and reported but change nothing. While a series is hot, its slot
 posts it first (publish.plan): the deep dive slot takes the hot series' next video, and a formats slot gives the hot
 format its turn first, at most once a day. With nothing of it in stock, nothing changes. History still stores ids,
@@ -135,8 +138,9 @@ def series_of(hit: dict) -> str | None:
     from . import series
     if hit["kind"] == "quiz":
         return None
-    if hit["kind"] == "formats":
-        return hit.get("series") or hit.get("format")
+    if hit["kind"] == "formats":  # a format, or a named run inside one (series_name: "healing")
+        v = next((x for x in series.index("formats") if x["id"] == hit["post"]), None)
+        return series.series_name("formats", v, []) if v else hit.get("series") or hit.get("format")
     videos = series.index("deepdive")
     if videos and any(v["id"] == hit["post"] for v in videos):
         return series.series_name("deepdive", hit["post"], videos)

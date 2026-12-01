@@ -894,6 +894,13 @@ def info(q: dict, seconds: float) -> dict:
 
 def release(folder: Path, ids: list[str], scale: float = 1.0) -> None:
     folder.mkdir(parents=True, exist_ok=True)
+    from . import healing  # Healing Clock videos (banks/healing/) post as Types, so the studio queue renders them here
+    clock = [i for i in ids if i in {q["id"] for q in healing.items()}]
+    if clock:
+        healing.release(folder, clock, scale)
+        ids = [i for i in ids if i not in clock]
+        if not ids:
+            return
     for q in items():
         if ids and q["id"] not in ids:
             continue

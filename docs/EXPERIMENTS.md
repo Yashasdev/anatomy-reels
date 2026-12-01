@@ -71,3 +71,22 @@ the ranking is what draws comments. Make ranked sequels of the topics that win.
   Places 2-5 are our ranking, and the video says so.
 - Jumper's knee appears in both 17 and 22.
 - Music is ambient on all six (pinned per item) to keep it out of the comparison.
+
+## Batch 2: Nov 30, 2026 (Healing Clock)
+
+### C) A running clock over one process (fmt-types-35)
+
+Copied from a format, not a topic: @ortho_tidbits' bone-healing reel (109K likes, Oct 18, 2026): one bone, a big
+counter climbing from 0 DAYS to 1 YEAR, a stage tracker (1/4 to 4/4), one picture changing, and a last frame that
+matches the first so it loops. Ours is drawn in the studio with the CT femur from "11 types of fracture"
+(anatomy/healing.py, render/healing_scene.py, banks/healing/), narrated like the Types videos.
+
+| id | Title | Compared with | Hypothesis | 1 day: watched / views / shares per reach | 3 days |
+| --- | --- | --- | --- | --- | --- |
+| fmt-types-35 | How a broken bone heals, from day 0 to 1 year | fmt-types-01 (fracture: 1.1M, 34%); the Types median | The climbing clock and the tracker keep people to the end and the loop adds rewatches: at or above 34% watched; everyone knows someone in a cast, so shares per reach beat the Types median | | |
+
+**Sequels wait for the result.** fmt-types-36 (a broken wrist) and fmt-types-37 (a collarbone, and where the bump
+comes from) are published on hold with `"release_on_hit": "healing"`. If fmt-types-35 is a hit (anatomy/hits.py:
+3x the Types median in views, or in shares per reach), the series "healing" is hot for 5 days, the studio queue
+promotes the sequels into the next open slots and texts Yashas. If it isn't a hit 80 hours after it posts, he gets
+one text and they stay on hold.

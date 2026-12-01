@@ -1,0 +1,209 @@
+[
+ {
+  "id": "fmt-types-36",
+  "scene": "healing",
+  "series_name": "healing",
+  "series_label": "HEALING CLOCK",
+  "release_on_hit": "healing",
+  "music": "ambient-4",
+  "for": "Anyone who has broken a wrist (the classic cast break, from a fall on an outstretched hand) or knows someone in a wrist cast right now. They send it to that friend: here's what's going on under the cast.",
+  "title": "How a broken wrist heals, from day 0 to 1 year",
+  "hook": "This is how a broken wrist heals.",
+  "headline": "HOW A BROKEN WRIST HEALS",
+  "intro": "Most broken wrists are a break in the radius, just above the wrist.",
+  "question": "Which wrist did you break, left or right?",
+  "note": "TYPICAL ADULT WRIST FRACTURE · TIMES VARY",
+  "bone": {
+   "model": "forearm",
+   "part": "Radius.r",
+   "break_at": 0.16
+  },
+  "stages": [
+   {
+    "name": "hematoma",
+    "label": "HEMATOMA",
+    "clock": [
+     0,
+     5
+    ],
+    "unit": "days",
+    "lines": [
+     "Day zero. Blood fills the gap and clots into a hematoma.",
+     "That clot is the frame the repair is built on."
+    ]
+   },
+   {
+    "name": "soft",
+    "label": "SOFT BRIDGE",
+    "clock": [
+     5,
+     21
+    ],
+    "unit": "days",
+    "lines": [
+     "Within about a week, soft new tissue starts bridging the break.",
+     "It's still soft, which is why the wrist is kept in a splint or cast."
+    ]
+   },
+   {
+    "name": "hard",
+    "label": "NEW BONE",
+    "clock": [
+     21,
+     42
+    ],
+    "unit": "days",
+    "lines": [
+     "Over the next few weeks, it hardens into new bone.",
+     "Many casts come off after four to six weeks."
+    ]
+   },
+   {
+    "name": "remodel",
+    "label": "REMODELING",
+    "clock": [
+     42,
+     365
+    ],
+    "unit": "days",
+    "lines": [
+     "But the bone keeps remodeling for months after that.",
+     "Many people are back to sports in about three to six months.",
+     "Full recovery can take up to a year."
+    ]
+   }
+  ],
+  "end_label": "NEW BONE, NO SCAR",
+  "end_lines": [
+   "Unlike skin, bone usually heals with new bone, not a scar."
+  ],
+  "outro": [
+   "Which wrist did you break, left or right?",
+   "Send this to whoever's in a wrist cast right now."
+  ],
+  "why": "A broken wrist heals in overlapping stages (typical times for an adult; they vary). In the first hours, blood at the break clots into a hematoma, the framework the repair is built on. Over the next week or two, soft new tissue bridges the break and then hardens into new bone over the following weeks, while a splint or cast holds the wrist still (many casts come off after 4 to 6 weeks). Demanding sports often resume at 3 to 6 months. The bone keeps remodeling for months, full recovery can take up to a year, and unlike skin, bone heals with new bone instead of a scar. Most wrist breaks are in the spongy bone near the joint, which usually heals with little outside lump, so the callus is drawn small.",
+  "hashtags": [
+   "#brokenwrist",
+   "#fracture",
+   "#anatomy",
+   "#orthopedics",
+   "#premed"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/distal-radius-fractures-broken-wrist/",
+   "https://www.nhs.uk/conditions/broken-arm-or-wrist/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK536916/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK551678/",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-5-fractures-bone-repair",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3105171/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5016903/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to whoever's in a wrist cast right now 🦴",
+  "callus_scale": 0.45
+ },
+ {
+  "id": "fmt-types-37",
+  "scene": "healing",
+  "series_name": "healing",
+  "series_label": "HEALING CLOCK",
+  "release_on_hit": "healing",
+  "music": "ambient-4",
+  "for": "Anyone who broke a collarbone (very common in kids, cyclists and contact sports) and can still feel the bump. They send it to the friend with the collarbone bump: 'that's where it came from'.",
+  "title": "How a broken collarbone heals (and where the bump comes from)",
+  "hook": "This is how a broken collarbone heals.",
+  "headline": "HOW A COLLARBONE HEALS",
+  "intro": "Most collarbone breaks are in the middle of the bone.",
+  "question": "Can you still feel your bump?",
+  "note": "TYPICAL ADULT COLLARBONE · TIMES VARY",
+  "bone": {
+   "model": "shoulder",
+   "part": "Clavicle.r",
+   "break_at": 0.5
+  },
+  "bump": 0.35,
+  "stages": [
+   {
+    "name": "hematoma",
+    "label": "HEMATOMA",
+    "clock": [
+     0,
+     5
+    ],
+    "unit": "days",
+    "lines": [
+     "Day zero. Blood fills the gap and clots into a hematoma.",
+     "That clot is the frame the repair is built on."
+    ]
+   },
+   {
+    "name": "soft",
+    "label": "SOFT CALLUS",
+    "clock": [
+     5,
+     21
+    ],
+    "unit": "days",
+    "lines": [
+     "Within about a week, cartilage starts bridging the break.",
+     "Most broken collarbones heal in a sling, with no cast."
+    ]
+   },
+   {
+    "name": "hard",
+    "label": "HARD CALLUS",
+    "clock": [
+     21,
+     84
+    ],
+    "unit": "days",
+    "lines": [
+     "Over the next few weeks, that cartilage turns into new bone.",
+     "This new bone forms a lump around the break.",
+     "In adults, it usually knits together in six to twelve weeks.",
+     "Kids' collarbones often heal in just three to six weeks."
+    ]
+   },
+   {
+    "name": "remodel",
+    "label": "REMODELING",
+    "clock": [
+     84,
+     365
+    ],
+    "unit": "days",
+    "lines": [
+     "Over months, that lump slowly gets smaller.",
+     "But on a collarbone, a bump can stay for good."
+    ]
+   }
+  ],
+  "end_label": "THE BUMP IS HEALED BONE",
+  "end_lines": [
+   "That bump you can feel is healing bone.",
+   "Sometimes the ends also healed slightly out of line."
+  ],
+  "outro": [
+   "Can *you* still feel your bump?",
+   "Send this to the friend with the collarbone bump."
+  ],
+  "why": "Most broken collarbones are in the middle of the bone and heal in a sling, with no cast (typical times; they vary). First, blood at the break clots into a hematoma, the framework for repair. Within about a week, a soft callus of cartilage starts bridging the break, and over the next few weeks it turns into new bone, which forms a lump. In adults the bone usually knits together in 6 to 12 weeks (children are often faster, about 3 to 6 weeks). The lump usually shrinks over months, but a small bump often stays for good, from leftover healing bone or ends that healed slightly out of line. A painful or growing lump is worth getting checked.",
+  "hashtags": [
+   "#collarbone",
+   "#brokenbone",
+   "#anatomy",
+   "#orthopedics",
+   "#premed"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/clavicle-fracture-broken-collarbone/",
+   "https://www.nhs.uk/conditions/broken-collarbone/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK507892/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK551678/",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-5-fractures-bone-repair",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3105171/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend with the collarbone bump 🦴"
+ }
+]
