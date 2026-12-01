@@ -293,8 +293,8 @@ SPINE = item(
         ["[Scoliosis](skˌoʊliˈoʊsɪs). The spine curves sideways, into a C or an S shape.",
          "Bad posture doesn't cause it.", "Most cases start around puberty, and the cause isn't known."], SCOLIOSIS)],
     ["head", "kyphosis", "lordosis", "scoliosis"],
-    ["Back pain that won't go away? Get it checked.", "Which one have *you* got?"],
-    "Send this to the friend who sits like this 🪑", "WAYS YOUR SPINE CAN CURVE",
+    ["Which one have *you* got?"],
+    "Send this to a loved one with bad posture 🪑", "WAYS YOUR SPINE CAN CURVE",
     "Forward head posture: the head held forward of the shoulders; long periods looking down at phones and screens "
     "are linked to it (Cleveland Clinic). Postural kyphosis: a rounded upper back from slouching; it is flexible and "
     "corrects when the person stands up straight, unlike Scheuermann's kyphosis (AAOS OrthoInfo). Hyperlordosis "
@@ -302,7 +302,7 @@ SPINE = item(
     "Hypolordosis (flat back): loss of the normal lumbar lordosis; as flatback syndrome it usually follows disc degeneration, "
     "compression fractures or earlier spine surgery rather than posture (StatPearls). Scoliosis: a sideways curve of "
     "the spine, often with the vertebrae rotated; most cases are idiopathic (no known cause), most often starting "
-    "around puberty; poor posture does not cause it (OrthoInfo).",
+    "around puberty; poor posture does not cause it (OrthoInfo). Back pain that won't go away: get it checked.",
     ["https://www.orthoinfo.org/en/diseases--conditions/kyphosis-roundback-of-the-spine/",
      "https://www.orthoinfo.org/en/diseases--conditions/idiopathic-scoliosis-in-children-and-adolescents/",
      "https://my.clevelandclinic.org/health/diseases/23908-lordosis",
@@ -382,14 +382,14 @@ HANDS = item(
      ty("mallet", "MALLET FINGER", ["Mallet finger", "the tip droops"], "pop",
         ["Mallet finger. A ball jams the fingertip,", f"the tendon that straightens it {TEARS},", "and the tip droops."], MALLET),
      ty("jersey", "JERSEY FINGER", ["Jersey finger", "can't bend the tip"], "pop",
-        ["Jersey finger. Grab someone's jersey,", "the finger gets yanked straight,",
+        ["Jersey finger. Grab someone's jersey,", "the finger gets pulled straight,",
          "and the tendon that bends the tip rips off.", "It's usually the ring finger."], JERSEY),
      ty("skier", "SKIER'S THUMB", ["Skier's thumb", "bent back"], "pop",
         ["Skier's thumb. A fall bends the thumb back,", f"and the ligament on the side facing your pointer finger {TEARS}."], SKIER),
      ty("jammed", "JAMMED FINGER", ["Jammed finger", "a sprain"], "thud",
-        ["Jammed finger. The ball hits the fingertip", "and sprains the middle knuckle."], JAMMED)],
+        ["Jammed finger. The ball hits the fingertip,", "and the middle knuckle gets sprained."], JAMMED)],
     ["boxer", "bennett", "mallet", "skier"],
-    ["Finger won't straighten, or a knuckle looks sunken?", "Get it checked.", "Which one have *you* had?"],
+    ["Which one have *you* had?"],
     "Send this to the friend who punches walls ✋", "WAYS TO HURT YOUR HAND",
     "Boxer's fracture: a break of the neck of the fifth metacarpal, the bone behind the little-finger knuckle, usually "
     "from punching with a closed fist; the knuckle tips toward the palm and can look sunken (StatPearls). Bennett's "
@@ -400,7 +400,7 @@ HANDS = item(
     "grabbing a jersey; the ring finger is involved in about three quarters of cases (StatPearls). Skier's thumb: the "
     "ulnar collateral ligament on the index-finger side of the thumb's knuckle is torn when the thumb is bent back, "
     "classically by a fall holding a ski pole (StatPearls). Jammed finger: a sprain of the middle knuckle (PIP joint) "
-    "when the fingertip is hit (OrthoInfo).",
+    "when the fingertip is hit (OrthoInfo). A finger that won't straighten, or a knuckle that looks sunken: get it checked.",
     ["https://www.ncbi.nlm.nih.gov/books/NBK470428/",
      "https://www.ncbi.nlm.nih.gov/books/NBK500035/",
      "https://www.orthoinfo.org/en/diseases--conditions/mallet-finger-baseball-finger/",
@@ -585,7 +585,7 @@ MUSCLES = item(
         [f"Rotator cuff {TEAR}. A tendon of the four muscles that steady the shoulder {TEARS},",
          "from a fall, or from wear over the years."], CUFF)],
     ["achilles", "hamstring", "calf", "cuff"],
-    ["Felt a pop, or can't put weight on it?", "Get it looked at by a doctor.", "Which one have *you* had?"],
+    ["Which one have *you* had?"],
     "Send this to the friend who skips the warm-up 💪", "MUSCLES AND TENDONS YOU CAN TEAR",
     "Hamstring strain: a tear in the muscles at the back of the thigh, usually while sprinting; one of the most common "
     "sports injuries (AAOS OrthoInfo; StatPearls). Calf tear (tennis leg): a tear of the medial head of the gastrocnemius, the "
@@ -594,7 +594,7 @@ MUSCLES = item(
     "thigh muscles, common in sprinting and kicking sports (OrthoInfo). Rotator cuff tear: a tear "
     "in one of the tendons of the four muscles that hold the ball of the shoulder in its socket, from a fall, or, most "
     "often, wear of the tendon with age, which repeated overhead use speeds up (OrthoInfo). Warming up before sport is "
-    "recommended to help prevent muscle strains (OrthoInfo).",
+    "recommended to help prevent muscle strains (OrthoInfo). Felt a pop, or can't put weight on it: get it checked.",
     ["https://www.orthoinfo.org/en/diseases--conditions/hamstring-muscle-injuries/",
      "https://www.ncbi.nlm.nih.gov/books/NBK534766/",
      "https://www.ncbi.nlm.nih.gov/books/NBK558936/",

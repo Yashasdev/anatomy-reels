@@ -6285,12 +6285,11 @@
    }
   ],
   "outro": [
-   "Back pain that won't go away? Get it checked.",
    "Which one have *you* got?",
-   "Send this to the friend who sits like this"
+   "Send this to a loved one with bad posture"
   ],
   "grid_title": "WAYS YOUR SPINE CAN CURVE",
-  "why": "Forward head posture: the head held forward of the shoulders; long periods looking down at phones and screens are linked to it (Cleveland Clinic). Postural kyphosis: a rounded upper back from slouching; it is flexible and corrects when the person stands up straight, unlike Scheuermann's kyphosis (AAOS OrthoInfo). Hyperlordosis (swayback): an exaggerated inward curve of the lower back, with the pelvis tipped forward (Cleveland Clinic). Hypolordosis (flat back): loss of the normal lumbar lordosis; as flatback syndrome it usually follows disc degeneration, compression fractures or earlier spine surgery rather than posture (StatPearls). Scoliosis: a sideways curve of the spine, often with the vertebrae rotated; most cases are idiopathic (no known cause), most often starting around puberty; poor posture does not cause it (OrthoInfo).",
+  "why": "Forward head posture: the head held forward of the shoulders; long periods looking down at phones and screens are linked to it (Cleveland Clinic). Postural kyphosis: a rounded upper back from slouching; it is flexible and corrects when the person stands up straight, unlike Scheuermann's kyphosis (AAOS OrthoInfo). Hyperlordosis (swayback): an exaggerated inward curve of the lower back, with the pelvis tipped forward (Cleveland Clinic). Hypolordosis (flat back): loss of the normal lumbar lordosis; as flatback syndrome it usually follows disc degeneration, compression fractures or earlier spine surgery rather than posture (StatPearls). Scoliosis: a sideways curve of the spine, often with the vertebrae rotated; most cases are idiopathic (no known cause), most often starting around puberty; poor posture does not cause it (OrthoInfo). Back pain that won't go away: get it checked.",
   "hashtags": [
    "#posture",
    "#spine",
@@ -6307,7 +6306,7 @@
    "https://www.ncbi.nlm.nih.gov/books/NBK499908/"
   ],
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
-  "send": "Send this to the friend who sits like this 🪑",
+  "send": "Send this to a loved one with bad posture 🪑",
   "music": "ambient-3"
  }
 ]

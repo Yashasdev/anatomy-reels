@@ -563,7 +563,7 @@
     "sound": "pop",
     "lines": [
      "Jersey finger. Grab someone's jersey,",
-     "the finger gets yanked straight,",
+     "the finger gets pulled straight,",
      "and the tendon that bends the tip rips off.",
      "It's usually the ring finger."
     ],
@@ -1006,8 +1006,8 @@
     ],
     "sound": "thud",
     "lines": [
-     "Jammed finger. The ball hits the fingertip",
-     "and sprains the middle knuckle."
+     "Jammed finger. The ball hits the fingertip,",
+     "and the middle knuckle gets sprained."
     ],
     "show": {
      "model": "hand",
@@ -1174,13 +1174,11 @@
    }
   ],
   "outro": [
-   "Finger won't straighten, or a knuckle looks sunken?",
-   "Get it checked.",
    "Which one have *you* had?",
    "Send this to the friend who punches walls"
   ],
   "grid_title": "WAYS TO HURT YOUR HAND",
-  "why": "Boxer's fracture: a break of the neck of the fifth metacarpal, the bone behind the little-finger knuckle, usually from punching with a closed fist; the knuckle tips toward the palm and can look sunken (StatPearls). Bennett's fracture: a break at the base of the thumb's metacarpal that extends into the joint at the base of the thumb (StatPearls). Mallet finger: the tendon that straightens the fingertip is torn (or pulls off a chip of bone), often when a ball jams the fingertip, so the tip droops (AAOS OrthoInfo). Jersey finger: the deep flexor tendon that bends the fingertip is pulled off the bone when the finger is forced straight while gripping, as when grabbing a jersey; the ring finger is involved in about three quarters of cases (StatPearls). Skier's thumb: the ulnar collateral ligament on the index-finger side of the thumb's knuckle is torn when the thumb is bent back, classically by a fall holding a ski pole (StatPearls). Jammed finger: a sprain of the middle knuckle (PIP joint) when the fingertip is hit (OrthoInfo).",
+  "why": "Boxer's fracture: a break of the neck of the fifth metacarpal, the bone behind the little-finger knuckle, usually from punching with a closed fist; the knuckle tips toward the palm and can look sunken (StatPearls). Bennett's fracture: a break at the base of the thumb's metacarpal that extends into the joint at the base of the thumb (StatPearls). Mallet finger: the tendon that straightens the fingertip is torn (or pulls off a chip of bone), often when a ball jams the fingertip, so the tip droops (AAOS OrthoInfo). Jersey finger: the deep flexor tendon that bends the fingertip is pulled off the bone when the finger is forced straight while gripping, as when grabbing a jersey; the ring finger is involved in about three quarters of cases (StatPearls). Skier's thumb: the ulnar collateral ligament on the index-finger side of the thumb's knuckle is torn when the thumb is bent back, classically by a fall holding a ski pole (StatPearls). Jammed finger: a sprain of the middle knuckle (PIP joint) when the fingertip is hit (OrthoInfo). A finger that won't straighten, or a knuckle that looks sunken: get it checked.",
   "hashtags": [
    "#hand",
    "#sportsinjury",
