@@ -299,13 +299,24 @@ wrist = {
 # --- 14: numb fingers at night (carpal tunnel: the median nerve), the ulnar nerve the trap; a sequel to 13 --------
 ULNAR = "Ulnar nerve"
 ULNAR_BAND = [{"name": ULNAR, "from": pt("Ulna.r", [0.5, 0.0, 0.08]), "to": pt("Hamate bone.r", [0.5, 0.0, 0.2]),
-               "width": 0.005, "thick": 0.004}]
+               "width": 0.0042, "thick": 0.003, "kind": "nerve"}]
 FINGERS = ["Distal phalanx of first finger of hand.r", "Middle phalanx of second finger of hand.r",
            "Middle phalanx of third finger of hand.r"]
 NUMB = {"blobs": [{"name": f"numb{i}", "at": pt(f, [0.5, 0.0, 0.5]), "size": [0.006] * 3, "kind": "disc",
                    "grow": [0.0, 0.25]} for i, f in enumerate(FINGERS)],
         "hurt": [f"numb{i}" for i in range(3)], "pulse": 1.4}
 NERVE_PIN = pt(MEDIAN, [0.5, 0.5, 0.5])
+# Dec 1 (Yashas: "a bone just running in the front"): the median nerve is drawn as a nerve (thin, yellow), goes under
+# the carpal ligament (the tunnel's roof, see-through) and branches to the thumb, index and middle fingers
+NERVE14 = [{"name": MEDIAN, "from": {"xyz": [-0.262, -0.034, 0.97]}, "to": {"xyz": [-0.267, -0.038, 0.826]},
+            "width": 0.0038, "thick": 0.0028, "kind": "nerve"},
+           {"name": "Median branch thumb", "from": {"xyz": [-0.267, -0.038, 0.826]},
+            "to": pt("First metacarpal bone.r", [0.5, 0.0, 0.45]), "width": 0.002, "thick": 0.0016, "kind": "nerve"},
+           {"name": "Median branch index", "from": {"xyz": [-0.267, -0.038, 0.826]},
+            "to": pt("Second metacarpal bone.r", [0.5, 0.0, 0.2]), "width": 0.002, "thick": 0.0016, "kind": "nerve"},
+           {"name": "Median branch middle", "from": {"xyz": [-0.267, -0.038, 0.826]},
+            "to": pt("Third metacarpal bone.r", [0.5, 0.0, 0.2]), "width": 0.002, "thick": 0.0016, "kind": "nerve"}]
+MEDIAN_ALL = [MEDIAN, "Median branch thumb", "Median branch index", "Median branch middle"]
 night = {
     "id": "fmt-diagnose-14",
     "subtitle": "Numb hands at night",
@@ -330,15 +341,15 @@ night = {
     "answer_label": "MEDIAN NERVE",
     "trap_label": "TRAP: ULNAR NERVE",
     "shows": {
-        "case": show("forearm", orient=[0, 0, 10], frame=WRIST_FRAME, bands=NERVE,
+        "case": show("forearm", orient=[0, 0, 10], frame=WRIST_FRAME,
                      pin={"part": "numb1", "at": [0.5, 0.5, 0.5]}, focus=pt(FINGERS[1], [0.5, 0.5, 0.5]), zoom=0.8,
                      **NUMB),
-        "question": show("forearm", orient=[0, 0, 20], frame=WRIST_FRAME, bands=NERVE, pin=NERVE_PIN, zoom=0.9),
-        "answer": show("forearm", orient=[0, 0, 10], frame=WRIST_FRAME, bands=NERVE, lit=[MEDIAN], pin=NERVE_PIN,
+        "question": show("forearm", orient=[0, 0, 20], frame=WRIST_FRAME, pin=pt(FINGERS[1], [0.5, 0.0, 0.5]), zoom=0.9),
+        "answer": show("forearm", orient=[0, 0, 10], frame=WRIST_FRAME, bands=NERVE14, lit=MEDIAN_ALL, hurt=MEDIAN_ALL, pin=NERVE_PIN,
                        focus=NERVE_PIN, zoom=0.6),
-        "trap": show("forearm", orient=[0, 0, -15], frame=WRIST_FRAME, bands=ULNAR_BAND + NERVE, hurt=[ULNAR],
-                     ghost=[MEDIAN], pin=pt(ULNAR, [0.5, 0.5, 0.5]), focus=pt(ULNAR, [0.5, 0.5, 0.5]), zoom=0.6),
-        "send": show("forearm", orient=[0, 0, 15], frame=WRIST_FRAME, bands=NERVE, lit=[MEDIAN], pin=NERVE_PIN,
+        "trap": show("forearm", orient=[0, 0, -15], frame=WRIST_FRAME, bands=ULNAR_BAND, hurt=[ULNAR],
+                     pin=pt(ULNAR, [0.5, 0.5, 0.5]), focus=pt(ULNAR, [0.5, 0.5, 0.5]), zoom=0.6),
+        "send": show("forearm", orient=[0, 0, 15], frame=WRIST_FRAME, bands=NERVE14, lit=MEDIAN_ALL, hurt=MEDIAN_ALL, pin=NERVE_PIN,
                      zoom=0.95),
     },
     "why": "Numbness and tingling in the thumb, index and middle fingers (and half of the ring finger) that wake you "

@@ -2082,27 +2082,6 @@
       1.0
      ]
     ],
-    "bands": [
-     {
-      "name": "Median nerve",
-      "from": {
-       "xyz": [
-        -0.262,
-        -0.033,
-        0.97
-       ]
-      },
-      "to": {
-       "xyz": [
-        -0.268,
-        -0.037,
-        0.815
-       ]
-      },
-      "width": 0.006,
-      "thick": 0.004
-     }
-    ],
     "pin": {
      "part": "numb1",
      "at": [
@@ -2211,32 +2190,11 @@
       1.0
      ]
     ],
-    "bands": [
-     {
-      "name": "Median nerve",
-      "from": {
-       "xyz": [
-        -0.262,
-        -0.033,
-        0.97
-       ]
-      },
-      "to": {
-       "xyz": [
-        -0.268,
-        -0.037,
-        0.815
-       ]
-      },
-      "width": 0.006,
-      "thick": 0.004
-     }
-    ],
     "pin": {
-     "part": "Median nerve",
+     "part": "Middle phalanx of second finger of hand.r",
      "at": [
       0.5,
-      0.5,
+      0.0,
       0.5
      ]
     },
@@ -2267,23 +2225,96 @@
       "from": {
        "xyz": [
         -0.262,
-        -0.033,
+        -0.034,
         0.97
        ]
       },
       "to": {
        "xyz": [
-        -0.268,
-        -0.037,
-        0.815
+        -0.267,
+        -0.038,
+        0.826
        ]
       },
-      "width": 0.006,
-      "thick": 0.004
+      "width": 0.0038,
+      "thick": 0.0028,
+      "kind": "nerve"
+     },
+     {
+      "name": "Median branch thumb",
+      "from": {
+       "xyz": [
+        -0.267,
+        -0.038,
+        0.826
+       ]
+      },
+      "to": {
+       "part": "First metacarpal bone.r",
+       "at": [
+        0.5,
+        0.0,
+        0.45
+       ]
+      },
+      "width": 0.002,
+      "thick": 0.0016,
+      "kind": "nerve"
+     },
+     {
+      "name": "Median branch index",
+      "from": {
+       "xyz": [
+        -0.267,
+        -0.038,
+        0.826
+       ]
+      },
+      "to": {
+       "part": "Second metacarpal bone.r",
+       "at": [
+        0.5,
+        0.0,
+        0.2
+       ]
+      },
+      "width": 0.002,
+      "thick": 0.0016,
+      "kind": "nerve"
+     },
+     {
+      "name": "Median branch middle",
+      "from": {
+       "xyz": [
+        -0.267,
+        -0.038,
+        0.826
+       ]
+      },
+      "to": {
+       "part": "Third metacarpal bone.r",
+       "at": [
+        0.5,
+        0.0,
+        0.2
+       ]
+      },
+      "width": 0.002,
+      "thick": 0.0016,
+      "kind": "nerve"
      }
     ],
     "lit": [
-     "Median nerve"
+     "Median nerve",
+     "Median branch thumb",
+     "Median branch index",
+     "Median branch middle"
+    ],
+    "hurt": [
+     "Median nerve",
+     "Median branch thumb",
+     "Median branch index",
+     "Median branch middle"
     ],
     "pin": {
      "part": "Median nerve",
@@ -2341,34 +2372,13 @@
         0.2
        ]
       },
-      "width": 0.005,
-      "thick": 0.004
-     },
-     {
-      "name": "Median nerve",
-      "from": {
-       "xyz": [
-        -0.262,
-        -0.033,
-        0.97
-       ]
-      },
-      "to": {
-       "xyz": [
-        -0.268,
-        -0.037,
-        0.815
-       ]
-      },
-      "width": 0.006,
-      "thick": 0.004
+      "width": 0.0042,
+      "thick": 0.003,
+      "kind": "nerve"
      }
     ],
     "hurt": [
      "Ulnar nerve"
-    ],
-    "ghost": [
-     "Median nerve"
     ],
     "pin": {
      "part": "Ulnar nerve",
@@ -2413,23 +2423,96 @@
       "from": {
        "xyz": [
         -0.262,
-        -0.033,
+        -0.034,
         0.97
        ]
       },
       "to": {
        "xyz": [
-        -0.268,
-        -0.037,
-        0.815
+        -0.267,
+        -0.038,
+        0.826
        ]
       },
-      "width": 0.006,
-      "thick": 0.004
+      "width": 0.0038,
+      "thick": 0.0028,
+      "kind": "nerve"
+     },
+     {
+      "name": "Median branch thumb",
+      "from": {
+       "xyz": [
+        -0.267,
+        -0.038,
+        0.826
+       ]
+      },
+      "to": {
+       "part": "First metacarpal bone.r",
+       "at": [
+        0.5,
+        0.0,
+        0.45
+       ]
+      },
+      "width": 0.002,
+      "thick": 0.0016,
+      "kind": "nerve"
+     },
+     {
+      "name": "Median branch index",
+      "from": {
+       "xyz": [
+        -0.267,
+        -0.038,
+        0.826
+       ]
+      },
+      "to": {
+       "part": "Second metacarpal bone.r",
+       "at": [
+        0.5,
+        0.0,
+        0.2
+       ]
+      },
+      "width": 0.002,
+      "thick": 0.0016,
+      "kind": "nerve"
+     },
+     {
+      "name": "Median branch middle",
+      "from": {
+       "xyz": [
+        -0.267,
+        -0.038,
+        0.826
+       ]
+      },
+      "to": {
+       "part": "Third metacarpal bone.r",
+       "at": [
+        0.5,
+        0.0,
+        0.2
+       ]
+      },
+      "width": 0.002,
+      "thick": 0.0016,
+      "kind": "nerve"
      }
     ],
     "lit": [
-     "Median nerve"
+     "Median nerve",
+     "Median branch thumb",
+     "Median branch index",
+     "Median branch middle"
+    ],
+    "hurt": [
+     "Median nerve",
+     "Median branch thumb",
+     "Median branch index",
+     "Median branch middle"
     ],
     "pin": {
      "part": "Median nerve",
