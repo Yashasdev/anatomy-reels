@@ -515,6 +515,12 @@ for i in range(22):
 
 # the callus: each stage grows in over its first 1.4 s (the clot from nothing), the one before giving way
 GROW = F(1.4)
+
+
+def grow(s):
+    """Frames a stage takes to reach its full shape: 1.4 s, but remodeling carves the lump away over most of its stage
+    (the narration says "slowly carved away")."""
+    return max(GROW, int(0.85 * (F(s["end"]) - F(s["start"])))) if s["name"] == "remodel" else GROW
 blocks = {n: SLEEVE.data.shape_keys.key_blocks[n] for n in SHAPES}
 for n, kb in blocks.items():
     kb.value = 0.0
@@ -527,15 +533,15 @@ for j, s in enumerate(stages):
     kb.value = 0.0
     kb.keyframe_insert("value", frame=a)
     kb.value = 1.0
-    kb.keyframe_insert("value", frame=a + GROW)
+    kb.keyframe_insert("value", frame=a + grow(s))
     if j:
         prev = blocks[order[j - 1]]
         prev.value = 1.0
         prev.keyframe_insert("value", frame=a)
         prev.value = 0.0
-        prev.keyframe_insert("value", frame=a + GROW)
+        prev.keyframe_insert("value", frame=a + grow(s))
     key_look(float(max(0, j - 1)) if j else 0.0, a)
-    key_look(float(j) if j < 3 else 3.0, a + GROW)
+    key_look(float(j) if j < 3 else 3.0, a + grow(s))
     if j == 2:  # new bone hardens on through its stage: rough at first, a touch smoother by the end
         key_look(2.0, F(s["end"]) - 2)
 key_look(3.0, F(stages[-1]["end"]))
@@ -602,7 +608,7 @@ for o in (cam, pivot):
 # label pins: each stage's name pinned to the callus's edge, from 0.5 s into the stage until it ends
 for j, s in enumerate(stages):
     for k in range(F(s["start"]) + F(0.5), F(s["end"])):
-        g = min(1.0, (k - F(s["start"])) / GROW)
+        g = min(1.0, (k - F(s["start"])) / grow(s))
         prev = SHAPES[order[j - 1]][0] if j else 0.0
         pins[k] = {"label": s["name"], "pin": pin_at(prev + (SHAPES[s["name"]][0] - prev) * g)}
 
