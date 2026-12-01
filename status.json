@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-01T04:28:22+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46571500179",
+ "generated_at": "2026-12-01T04:30:11+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46576124642",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 34,
- "total": 197,
+ "unused": 35,
+ "total": 198,
  "posted": 163,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 47
+   "posted": 48
   }
  },
  "banks": {
@@ -79,7 +79,7 @@
   },
   "shoulder": {
    "total": 3,
-   "unused": 2
+   "unused": 3
   }
  },
  "hot": [
@@ -529,10 +529,10 @@
   {
    "slot": "2026-12-02T09:30:00-05:00",
    "day": 160,
-   "id": "shoulder-01",
-   "organ": "shoulder",
-   "title": "The Shoulder",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-0930-shoulder-01.mp4",
+   "id": "fmt-types-21",
+   "organ": null,
+   "title": "Top 5 injuries that end an athlete's season (our ranking)",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-0930-fmt-types-21.mp4",
    "platforms": [
     "instagram",
     "tiktok"
