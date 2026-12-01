@@ -2577,17 +2577,20 @@
   {
     "slot": "2026-12-01T18:00:00-05:00",
     "day": 158,
-    "id": "spine-10",
-    "organ": "spine",
-    "title": "The Spine",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1800-spine-10.mp4",
-    "video_seconds": 23.01,
+    "id": "fmt-diagnose-14",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1800-fmt-diagnose-14.mp4",
+    "video_seconds": 32.43,
     "buffer": {
       "instagram": "6b0e4cd60da1630b29c1b002",
       "tiktok": "6b0e4cd648bc0a8b6edcbb2e"
     },
+    "kind": "formats",
+    "format": "diagnose",
     "music": "science-1",
-    "look": "classic"
+    "promoted": "2026-12-01",
+    "replaced": "spine-10"
   },
   {
     "slot": "2026-12-01T20:00:00-05:00",
