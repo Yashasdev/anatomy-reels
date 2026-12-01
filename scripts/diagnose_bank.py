@@ -314,7 +314,7 @@ night = {
            "to it, and it can be treated).",
     "hook_title": "NUMB FINGERS THAT WAKE YOU UP AT NIGHT",
     "lines": {
-        "case": ["You wake up at night with your thumb and first two fingers numb and tingling.",
+        "case": ["You wake at night with your thumb and first two fingers numb and tingling.",
                  "Shaking out your hand makes it better."],
         "ask": ["Which structure is being squeezed?", "Comment your answer."],
         "reveal": ["It's C, the median nerve.",

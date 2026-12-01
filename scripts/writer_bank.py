@@ -146,11 +146,13 @@ STRESS = old("follower", "tibia")  # fmt-types-15: cracks build up, then it give
 SHIN = old("follower", "tibia")["parts"]  # the tibia, fibula and talus
 TIBIA = {"model": "leg", "parts": SHIN, "orient": [0, 0, 30],
          "moves": [{"parts": SHIN, "pivot": pt("Tibia.r", [0.5, 0.5, 0.5], snap=False), "keys": jolts([0.1], 0.004)}],
-         "tears": [{"part": "Tibia.r", **jagged(pt("Tibia.r", [0.5, 0.5, 0.45]), [0.2, 0.3, 1], 0.005, 24, 0.0024, 9)},
-                   {"part": "Fibula.r", **jagged(pt("Fibula.r", [0.5, 0.5, 0.4]), [-0.2, 0.2, 1], 0.003, 12, 0.0016, 10,
-                                                 0.2)}],
+         # the cut points sit inside each shaft where the mesh has a full ring of vertices (Dec 1: the box-fraction
+         # points of Nov 30 found an empty cross-section on the sparse shaft, and Blender divided by zero)
+         "tears": [{"part": "Tibia.r", **jagged({"xyz": [-0.08, 0.02, 0.217]}, [0.1, 0.15, 1], 0.005, 24, 0.0024, 9)},
+                   {"part": "Fibula.r", **jagged({"xyz": [-0.1037, 0.047, 0.218]}, [-0.1, 0.1, 1], 0.003, 12, 0.0016,
+                                                 10, 0.2)}],
          "impacts": [0.1], "lit": ["Tibia.r", "Fibula.r"], "hurt": ["Tibia.r", "Fibula.r"],
-         "pin": pt("Tibia.r", [0.5, 0.0, 0.45]), "zoom": 0.45, "chart_t": 1.0}
+         "pin": pt("Tibia.r", [0.5, 0.0, 0.4]), "zoom": 0.45, "chart_t": 1.0}
 
 # --- the thigh (model "hamstring" for the back of the thigh, "thigh" for the front and the inner thigh) -----------
 HAM_STRAIN = old("top_common", "hamstring")  # fmt-types-22
