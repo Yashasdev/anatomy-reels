@@ -6,7 +6,18 @@ them. Judge each one on **Instagram** at **1 day** and **3 days** old, against t
 
 1. **% of the video watched**: the clearest gap so far (hits 29-36%, flops 11-17%).
 2. Views.
-3. Shares per person reached (the channel's main score).
+3. Shares per person reached (reach).
+4. **Follows per 1,000 views** (the goal is 10K followers by Dec 31) and **saves as % of views**. Follows per video
+   come from Instagram's Edits app (Insights), not Buffer, so they're filled in by hand. Saves are in `metrics.json`.
+
+**Two kinds of winner (Dec 1, 2026, Edits Insights):** reach videos and follow videos are different formats.
+- Study videos are followed and saved: supination vs pronation (fmt-types-08) 8.6 follows per 1K views and 3.6%
+  saved; 6 kinds of freely moving joints (fmt-types-03) 5.4 and 4.2%; Diagnose (arm abduction) 4.7.
+- Injury and ranking videos are shared but rarely followed: 11 types of fracture 1.7 per 1K, ankle 1.2,
+  knee (fmt-types-17: 71K views, 1.59% shares per reach) 0.5, Top 5 sports 0.4.
+
+Since Dec 1, the studio writer alternates the two: knee-mold injury sequels for reach, and "X vs Y, you'll never mix
+them up again" study videos for follows, about half each.
 
 Fill in the result columns from `metrics.json` (or Reels HQ). A result counts only once the post is 1 or 3 days old.
 
