@@ -333,6 +333,55 @@ COMPRESS = {"model": "spine", "parts": SPINE, "orient": [0, 0, 100], "frame": [[
             "impacts": [0.1], "lit": ["Vertebra L1"], "hurt": ["Vertebra L1"], "pin": pt("Vertebra L1", [0.5, 0.0, 0.5]),
             "zoom": 0.45, "chart_t": 1.0, "chart_frame": [[-0.07, -0.03, 1.0], [0.07, 0.1, 1.19]]}
 
+# --- the ankle, part 2 (model "leg"; fmt-types-10's shots and framing). Landmarks measured Dec 1: the medial
+# malleolus' tip at (-0.054, 0.032, 0.075), its most medial point (-0.046, 0.038, 0.085), the talus' lateral process
+# at (-0.096, 0.048, 0.059) just inside the fibula's tip, the tibia's front lip at (-0.070, 0.018, 0.096)
+ANKLE_FRAME = [[-0.15, -0.135, 0.0], [-0.03, 0.095, 0.2]]
+ANKLE_CHART = [[-0.15, -0.135, 0.0], [-0.03, 0.095, 0.15]]
+FOOT_GROUP = ANKLE["moves"][0]["parts"]  # the talus and everything below it
+TALUS_PIVOT = pt("Talus.r", [0.5, 0.5, 0.6], snap=False)
+BOTH = copy.deepcopy(ANKLE)
+BOTH.update({"orient": [0, 0, 5], "lit": ["Fibula.r", "Tibia.r"], "hurt": ["Fibula.r", "Tibia.r"]})
+BOTH["tears"].append({"part": "Tibia.r", "at": {"xyz": [-0.056, 0.035, 0.094]}, "normal": [0.6, 0, -0.8],
+                      "groups": [1, 0], "gap": 0.0015, "chips": 16, "delay": 0.08})
+INSIDE = {"model": "leg", "parts": ANKLE["parts"], "orient": [0, 0, -80], "frame": ANKLE_FRAME,
+          "moves": [{"parts": FOOT_GROUP, "pivot": TALUS_PIVOT,
+                     "keys": [[0, 0, 0, 0], [0.18, 0, 24, 0], [1.4, 0, 22, 0], [2.4, 0, 9, 0]]}],
+          "bands": [{"name": "Deltoid ligament", "from": {"xyz": [-0.048, 0.034, 0.083]},
+                     "to": {"xyz": [-0.051, 0.04, 0.058], "group": 1}, "width": 0.012, "thick": 0.003}],
+          "tears": [{"part": "Deltoid ligament", "at": pt("Deltoid ligament", [0.5, 0.5, 0.5]), "normal": [0, 0, 1],
+                     "groups": [0, 1], "gap": 0.002, "delay": 0.1}],
+          "lit": ["Deltoid ligament"], "hurt": ["Deltoid ligament"], "pin": pt("Deltoid ligament", [0.5, 0.5, 0.5]),
+          "focus": {"xyz": [-0.05, 0.037, 0.07]}, "zoom": 0.42, "chart_t": 1.0, "chart_frame": ANKLE_CHART}
+SNOW = {"model": "leg", "parts": ANKLE["parts"], "orient": [0, 0, 90], "frame": ANKLE_FRAME,
+        "moves": [{"parts": FOOT_GROUP, "pivot": TALUS_PIVOT,
+                   "keys": [[0, 0, 0, 0], [0.12, -14, 0, 0, 0, 0, -0.002], [0.3, -14, 0, 0], [1.6, -6, 0, 0]]}],
+        "tears": [{"part": "Talus.r", "at": {"xyz": [-0.0915, 0.048, 0.059]}, "normal": [-1, 0, -0.2], "gap": 0.002,
+                   "chips": 12, "delay": 0.1}],
+        "impacts": [0.1], "lit": ["Talus.r"], "hurt": ["Talus.r"], "ghost": ["Fibula.r"],
+        "pin": {"xyz": [-0.0965, 0.048, 0.059], "group": 1}, "focus": {"xyz": [-0.094, 0.045, 0.062]},
+        "zoom": 0.4, "chart_t": 1.0, "chart_frame": ANKLE_CHART}
+ACH = old("ankle", "achilles")
+ACH.pop("tears")
+ACH["moves"][0]["keys"] = [[0, 0, 0, 0], [0.4, 18, 0, 0], [0.8, 0, 0, 0], [1.2, 18, 0, 0], [1.6, 0, 0, 0],
+                           [2.0, 18, 0, 0], [2.4, 0, 0, 0]]
+ACH.update({"pulse": 1.2, "pin": pt("Achilles tendon", [0.5, 0.5, 0.3])})
+SPURS = [{"name": "Shin spur", "at": {"xyz": [-0.07, 0.0165, 0.094]}, "size": [0.006, 0.003, 0.004], "kind": "spur",
+          "grow": [0.1, 0.8]},
+         {"name": "Talus spur", "at": {"xyz": [-0.072, 0.0135, 0.074], "group": 1}, "size": [0.006, 0.003, 0.004],
+          "kind": "spur", "grow": [0.1, 0.8]}]
+IMPINGE = {"model": "leg", "parts": ANKLE["parts"], "orient": [0, 0, 90], "frame": ANKLE_FRAME,
+           "moves": [{"parts": FOOT_GROUP, "pivot": TALUS_PIVOT,
+                      "keys": [[0, 0, 0, 0], [0.9, 0, 0, 0], [1.3, -18, 0, 0], [1.8, 0, 0, 0], [2.2, -18, 0, 0],
+                               [2.7, 0, 0, 0]]}],
+           "blobs": SPURS, "hurt": ["Shin spur", "Talus spur"], "pulse": 1.2, "pin": {"xyz": [-0.07, 0.012, 0.09]},
+           "focus": {"xyz": [-0.071, 0.016, 0.084]}, "zoom": 0.4, "chart_t": 1.6, "chart_frame": ANKLE_CHART}
+WEAK = old("ankle", "rolled")
+WEAK.pop("tears")
+WEAK["moves"][0]["keys"] = [[0, 0, 0, 0], [0.25, 0, -25, 0], [0.6, 0, 0, 0], [0.95, 0, -25, 0], [1.3, 0, 0, 0],
+                            [1.65, 0, -25, 0], [2.0, 0, 0, 0]]
+WEAK.update({"pulse": 1.2})
+
 ITEMS = [
     every("fmt-types-31", "hurt_foot", "foot", "One of them happens in the dark.", [
         ty("toe", "BROKEN TOE", ["Broken toe", "stub it hard"], "snap",
@@ -733,6 +782,56 @@ ITEMS = [
         "most adults have hurt their lower back. They send it to the friend who lifts with their back (a tease with "
         "a real warning), and the closing chart is their own back history (comment which one). Built as an injury "
         "video (things breaking on screen), not the back-pain list that flopped (fmt-types-11)."),
+    every("fmt-types-42", "hurt_ankle_2", "ankle", "You've probably had one.", [
+        ty("both", "BOTH SIDES", ["Both broken", "a bad twist"], "snap",
+           ["Both sides broken. A bad twist can snap",
+            "the bony bumps on both sides of your ankle at once.", "Breaks like this often need surgery."], BOTH),
+        ty("snow", "SNOWBOARDER'S", ["Snowboarder's", "a hard landing"], "snap",
+           ["Snowboarder's ankle. A hard landing while snowboarding",
+            "can break a small piece off the outside of the talus, the bone under your shin.",
+            "It's often mistaken for a sprain."], SNOW),
+        ty("inside", "INSIDE SPRAIN", ["Inside sprain", "foot rolls outward"], "pop",
+           ["Inside sprain. Your foot rolls outward,",
+            f"and the thick ligament on the inside of your ankle stretches or {TEARS}.",
+            "It's much rarer than rolling it inward."], INSIDE),
+        ty("achilles", "ACHILLES PAIN", ["Achilles pain", "too much, too soon"], "thud",
+           ["Achilles tendinitis. Run or jump more than you're used to,",
+            "and the tendon at the back of your heel gets sore and stiff,", "worst first thing in the morning."], ACH),
+        ty("spurs", "FOOTBALLER'S", ["Footballer's", "bone spurs"], "thud",
+           ["Footballer's ankle. Bone spurs grow on the front of your ankle,",
+            "and they pinch when your foot bends all the way up, like in a deep squat."], IMPINGE),
+        ty("weak", "UNSTABLE ANKLE", ["Unstable ankle", "it keeps giving way"], "thud",
+           ["Unstable ankle. Roll the same ankle again and again,",
+            "and the stretched ligaments stop holding it steady,", "so it keeps giving way."], WEAK),
+    ], ["both", "snow", "inside", "weak"],
+        ["Can't take four steps on it? Get it checked.", "Which one have *you* had?"],
+        "Send this to the friend who's rolled the same ankle ten times 🏀",
+        "Bimalleolar fracture: both the lateral malleolus (the end of the fibula, the bump on the outside of the "
+        "ankle) and the medial malleolus (the end of the tibia, the bump on the inside) break, usually from twisting "
+        "or rolling the ankle; because the ankle becomes unstable, most need surgery (AAOS OrthoInfo). Snowboarder's "
+        "ankle: a fracture of the lateral process of the talus, the bone that sits under the shinbone, common in "
+        "snowboarders; it is often mistaken for an ankle sprain and missed on first X-rays (StatPearls). Medial "
+        "(inside) ankle sprain: the deltoid ligament on the inner side of the ankle is stretched or torn when the "
+        "foot rolls outward (eversion); it is much less common than the usual outside sprain from rolling the foot "
+        "inward (StatPearls). Achilles tendinitis: overuse irritation of the Achilles tendon at the back of the "
+        "heel, often from a sudden increase in running or jumping; pain and stiffness are typically worst in the "
+        "morning (OrthoInfo). Footballer's ankle (anterior ankle impingement): bone spurs on the front of the tibia "
+        "and the talus pinch the front of the ankle when the foot bends all the way up, as in a deep squat (StatPearls). Chronic "
+        "ankle instability: after repeated sprains, the stretched outer ligaments no longer hold the ankle steady, "
+        "so it keeps giving way (OrthoInfo). Unable to take four steps on the ankle after an injury: get it "
+        "checked (the Ottawa ankle rules).",
+        ["https://www.orthoinfo.org/en/diseases--conditions/ankle-fractures-broken-ankle/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK542324/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK459212/",
+         "https://www.orthoinfo.org/en/diseases--conditions/achilles-tendinitis/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK559293/",
+         "https://www.orthoinfo.org/en/diseases--conditions/chronic-ankle-instability/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK537058/"],
+        ["#ankleinjury", "#anklesprain", "#sportsinjury", "#snowboarding", "#anatomy"], "ambient-4",
+        "Basketball, soccer and volleyball players, runners and snowboarders: the ankle winner (fmt-types-10, 84K) "
+        "and the knee hit (fmt-types-17, 71K) showed nearly everyone has rolled an ankle. They send it to the friend "
+        "who's rolled the same ankle ten times (a tease that's also help: the unstable ankle is that friend), and the chart "
+        "is their own ankle history (comment which one)."),
 ]
 
 def sequel(item, part=2):
@@ -749,7 +848,7 @@ def sequel(item, part=2):
     return file, q
 
 
-ITEMS = [sequel(i) if i[1]["id"] == "fmt-types-39" else i for i in ITEMS]
+ITEMS = [sequel(i) if i[1]["id"] in ("fmt-types-39", "fmt-types-42") else i for i in ITEMS]
 
 if __name__ == "__main__":
     for file, q in ITEMS:
