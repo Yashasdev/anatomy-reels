@@ -21,7 +21,8 @@ ITEMS = types.items()
 FRACTURE = next(q for q in ITEMS if q["id"] == "fmt-types-01")
 PARTS_ITEMS = [q for q in ITEMS if q.get("scene") == "parts"]
 CELL_TYPES = re.search(r"CELL_TYPES = (\{.*?\})", (ROOT / "render" / "types_scene.py").read_text()).group(1)
-SKIN = [n for layer in ("Epidermis", "Dermis", "Fat", "Muscle", "Bone") for n in (layer, layer + " burn")] + ["Nerve"]
+SKIN = [n for layer in ("Epidermis", "Dermis", "Fat", "Muscle", "Bone") for n in (layer, layer + " burn")] + ["Nerve", "Gland"] + \
+    [n for k in ("Hair", "Follicle", "Artery", "Vein") for n in (k, k + " burn")]
 CELLS = [f"{t} {k}{m}" for t, marks in eval(CELL_TYPES).items() for k in range(1, 5)  # noqa: S307
          for m in [""] + [" " + x for x in marks.split()]]
 # the joined skeleton (fmt-types-12 on): the bones of these models, right-side parts mirrored to make the left

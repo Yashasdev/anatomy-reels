@@ -483,12 +483,14 @@ TEETH = item(
 
 # --- fmt-types-27: every degree of burn -------------------------------------------------------------------------------
 SKIN = ["Epidermis", "Epidermis burn", "Dermis", "Dermis burn", "Fat", "Fat burn", "Muscle", "Muscle burn", "Bone",
-        "Bone burn", "Nerve"]
-RED, CHAR, WAXY = [0.78, 0.13, 0.10], [0.09, 0.055, 0.04], [0.88, 0.84, 0.76]
+        "Bone burn", "Nerve", "Hair", "Hair burn", "Follicle", "Follicle burn", "Gland", "Artery", "Artery burn", "Vein",
+        "Vein burn"]
+RED, CHAR, WAXY = [0.80, 0.16, 0.12], [0.07, 0.045, 0.035], [0.88, 0.84, 0.74]
+SCORCHED = ["Hair burn", "Follicle burn"]
 
 
 def skin(tint, blobs=None, pin=None, chart_t=2.2):
-    s = {"model": "skin", "parts": SKIN, "orient": [32, 0, 22], "frame": [[-0.042, -0.03, -0.05], [0.042, 0.03, 0.002]],
+    s = {"model": "skin", "parts": SKIN, "orient": [30, 0, 22], "frame": [[-0.042, -0.03, -0.05], [0.042, 0.03, 0.004]],
          "tint": tint, "pin": pin or xyz(0.0, -0.03, -0.001), "focus": xyz(0.0, -0.02, -0.012), "zoom": 0.6,
          "chart_t": chart_t}
     if blobs:
@@ -496,17 +498,19 @@ def skin(tint, blobs=None, pin=None, chart_t=2.2):
     return s
 
 
-BLISTERS = [{"name": f"Blister {i + 1}", "at": xyz(x, y, 0.0), "size": [r, r * 0.8, r * 0.45], "kind": "blister",
+BLISTERS = [{"name": f"Blister {i + 1}", "at": xyz(x, y, 0.0), "size": [r, r * 0.8, r * 0.5], "kind": "blister",
              "grow": [0.5 + 0.25 * i, 1.1 + 0.25 * i]}
             for i, (x, y, r) in enumerate([(-0.006, -0.008, 0.0075), (0.008, 0.003, 0.006), (-0.001, 0.013, 0.005)])]
 BURN1 = skin([{"parts": ["Epidermis burn"], "to": RED, "at": [0.0, 0.8]}], pin=xyz(0.0, -0.03, -0.0015))
-BURN2 = skin([{"parts": ["Epidermis burn"], "to": [0.74, 0.12, 0.09], "at": [0.0, 0.6]},
-              {"parts": ["Dermis burn"], "to": [0.66, 0.08, 0.07], "at": [0.2, 1.0]}], BLISTERS, xyz(0.0, -0.03, -0.006), 2.4)
+BURN2 = skin([{"parts": ["Epidermis burn"], "to": [0.76, 0.13, 0.10], "at": [0.0, 0.6]},
+              {"parts": ["Dermis burn"], "to": [0.70, 0.10, 0.09], "at": [0.2, 1.0]}], BLISTERS, xyz(0.0, -0.03, -0.006), 2.4)
 BURN3 = skin([{"parts": ["Epidermis burn"], "to": CHAR, "at": [0.0, 0.6]},
               {"parts": ["Dermis burn"], "to": WAXY, "at": [0.2, 1.0]},
+              {"parts": SCORCHED + ["Artery burn", "Vein burn"], "to": CHAR, "at": [0.3, 1.0]},
               {"parts": ["Nerve"], "to": [0.25, 0.2, 0.16], "at": [0.6, 1.4]}], pin=xyz(0.0, -0.03, -0.008))
-BURN4 = skin([{"parts": ["Epidermis burn", "Dermis burn"], "to": CHAR, "at": [0.0, 0.6]},
-              {"parts": ["Fat burn"], "to": [0.2, 0.11, 0.05], "at": [0.4, 1.0]},
+BURN4 = skin([{"parts": ["Epidermis burn", "Dermis burn"] + SCORCHED, "to": CHAR, "at": [0.0, 0.6]},
+              {"parts": ["Artery burn", "Vein burn"], "to": CHAR, "at": [0.2, 0.8]},
+              {"parts": ["Fat burn"], "to": [0.22, 0.12, 0.05], "at": [0.4, 1.0]},
               {"parts": ["Muscle burn"], "to": [0.14, 0.05, 0.035], "at": [0.8, 1.4]},
               {"parts": ["Bone burn"], "to": [0.32, 0.28, 0.24], "at": [1.2, 1.8]},
               {"parts": ["Nerve"], "to": [0.25, 0.2, 0.16], "at": [0.3, 1.0]}], pin=xyz(0.0, -0.03, -0.03), chart_t=2.4)

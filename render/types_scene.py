@@ -1172,27 +1172,35 @@ Show.__init__, Show.visible = _cinit, _cvisible
 KINDS.update({
     "metal": ((0.80, 0.81, 0.84), 0.22, 0.0),
     "cast": ((0.22, 0.46, 0.86), 0.55, 0.0),       # fibreglass casting tape, blue
-    "epidermis": ((0.70, 0.46, 0.34), 0.8, 0.05),
-    "dermis": ((0.84, 0.44, 0.42), 0.75, 0.05),
-    "fat": ((0.95, 0.80, 0.40), 0.62, 0.08),
-    "flesh": ((0.50, 0.08, 0.07), 0.6, 0.05),      # muscle, cut across
-    "blister": ((0.97, 0.88, 0.55), 0.18, 0.3),    # a fluid-filled blister: pale yellow, glossy
+    "epidermis": ((0.60, 0.38, 0.28), 0.5, 0.15),   # skin: warm, with light passing into it
+    "dermis": ((0.86, 0.50, 0.48), 0.6, 0.2),
+    "fat": ((0.96, 0.80, 0.38), 0.45, 0.25),
+    "flesh": ((0.48, 0.07, 0.06), 0.55, 0.1),      # muscle, cut across
+    "blister": ((0.97, 0.90, 0.62), 0.06, 0.3),    # a fluid-filled blister: pale, glassy
+    "hair": ((0.07, 0.045, 0.03), 0.35, 0.0),
+    "follicle": ((0.93, 0.78, 0.68), 0.5, 0.2),
+    "gland": ((0.95, 0.86, 0.74), 0.5, 0.2),
+    "artery": ((0.62, 0.04, 0.05), 0.35, 0.1),
+    "vein": ((0.12, 0.20, 0.55), 0.35, 0.1),
 })
-SKIN_LAYERS = (("Epidermis", "epidermis", 0.0035, 0.018), ("Dermis", "dermis", 0.0125, 0.016), ("Fat", "fat", 0.014, 0.014),
-               ("Muscle", "flesh", 0.012, 0.012), ("Bone", "bone", 0.008, 0.010))  # name, kind, thickness, burn half-width
+SKIN_LAYERS = (("Epidermis", "epidermis", 0.018), ("Dermis", "dermis", 0.016), ("Fat", "fat", 0.014),
+               ("Muscle", "flesh", 0.012), ("Bone", "bone", 0.010))  # name, kind, burn half-width
 SKIN_W, SKIN_D = 0.042, 0.03  # the block's half-width (x) and half-depth (y)
 _kind_of_props, _library_props, _material_props = kind_of, library, part_material
 _init_props, _visible_props, _pose_props = Show.__init__, Show.visible, Show.pose
 
 
 def kind_of(name):
-    for layer, kind, _, _ in SKIN_LAYERS:
+    for layer, kind, _ in SKIN_LAYERS:
         if name in (layer, layer + " burn"):
             return kind
     if name == "Nerve":
         return "nerve"
     if name.startswith("Blister"):
         return "blister"
+    for pre, k in (("Hair", "hair"), ("Follicle", "follicle"), ("Gland", "gland"), ("Artery", "artery"), ("Vein", "vein")):
+        if name.startswith(pre):
+            return k
     return _kind_of_props(name)
 
 
@@ -1202,9 +1210,82 @@ def part_material(tag, kind, lit=False, hurt=False):
     if kind == "metal":
         b.inputs["Metallic"].default_value = 1.0
     if kind == "blister":
-        b.inputs["Alpha"].default_value = 0.8
+        b.inputs["Transmission Weight"].default_value = 0.25
+        b.inputs["Coat Weight"].default_value = 1.0
+        b.inputs["Alpha"].default_value = 0.85
         m.surface_render_method = "DITHERED"
+    if kind in SKIN_TEX:
+        SKIN_TEX[kind](m)
     return m
+
+
+def _tex(m, node, scale, link=True, **inputs):
+    nt = m.node_tree
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    t = nt.nodes.new(node)
+    t.inputs["Scale"].default_value = scale
+    for k, v in inputs.items():
+        t.inputs[k].default_value = v
+    nt.links.new(tc.outputs["Object"], t.inputs["Vector"])
+    return t
+
+
+def _colour(m, fac_socket, dark, light):
+    """Base colour from a texture: dark where fac is 0, light where it's 1."""
+    nt = m.node_tree
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = (*dark, 1)
+    ramp.color_ramp.elements[1].color = (*light, 1)
+    nt.links.new(fac_socket, ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    return ramp
+
+
+def _bump(m, height_socket, strength, distance=0.0004):
+    nt = m.node_tree
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = strength
+    bump.inputs["Distance"].default_value = distance
+    nt.links.new(height_socket, bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
+
+
+def _skin_epidermis(m):
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Roughness"].default_value = 0.72
+    b.inputs["Specular IOR Level"].default_value = 0.22  # skin is matte: less glare, so its colour reads
+    b.inputs["Subsurface Radius"].default_value = (0.006, 0.0025, 0.0012)
+    b.inputs["Subsurface Scale"].default_value = 0.4
+    pores = _tex(m, "ShaderNodeTexVoronoi", 1800)
+    blotch = _tex(m, "ShaderNodeTexNoise", 120, Detail=6.0)
+    _colour(m, blotch.outputs["Fac"], (0.40, 0.22, 0.15), (0.54, 0.32, 0.23))
+    _bump(m, pores.outputs["Distance"], 0.25)
+
+
+def _skin_dermis(m):
+    fib = _tex(m, "ShaderNodeTexNoise", 700, Detail=8.0, Distortion=2.5)
+    _colour(m, fib.outputs["Fac"], (0.70, 0.33, 0.33), (0.90, 0.58, 0.55))
+    _bump(m, fib.outputs["Fac"], 0.15)
+
+
+def _skin_fat(m):
+    nt = m.node_tree
+    cells = _tex(m, "ShaderNodeTexVoronoi", 260)
+    cells.feature = "DISTANCE_TO_EDGE"
+    _colour(m, cells.outputs["Distance"], (0.80, 0.55, 0.22), (0.98, 0.85, 0.42))
+    ramp = [n for n in nt.nodes if n.type == "VALTORGB"][-1]
+    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = 0.0, 0.08
+    _bump(m, cells.outputs["Distance"], 0.6)
+
+
+def _skin_flesh(m):
+    stri = _tex(m, "ShaderNodeTexWave", 900, Distortion=1.5, Detail=2.0)
+    stri.wave_type, stri.bands_direction = "BANDS", "X"
+    _colour(m, stri.outputs["Fac"], (0.36, 0.04, 0.04), (0.58, 0.10, 0.09))
+    _bump(m, stri.outputs["Fac"], 0.2)
+
+
+SKIN_TEX = {"epidermis": _skin_epidermis, "dermis": _skin_dermis, "fat": _skin_fat, "flesh": _skin_flesh}
 
 
 def slab(name, x0, x1, y0, y1, z0, z1):
@@ -1215,22 +1296,127 @@ def slab(name, x0, x1, y0, y1, z0, z1):
     return o
 
 
+def hf_block(name, x0, x1, top, bot, nx=None, ny=36):
+    """A solid between two height functions top(x, y) and bot(x, y), over x0..x1 and the block's depth."""
+    nx = nx or max(4, int((x1 - x0) / 0.0007))
+    xs = [x0 + (x1 - x0) * i / nx for i in range(nx + 1)]
+    ys = [-SKIN_D + 2 * SKIN_D * j / ny for j in range(ny + 1)]
+    verts, faces = [], []
+    T = [[len(verts) + i * (ny + 1) + j for j in range(ny + 1)] for i in range(nx + 1)]
+    verts += [(x, y, top(x, y)) for x in xs for y in ys]
+    B = [[len(verts) + i * (ny + 1) + j for j in range(ny + 1)] for i in range(nx + 1)]
+    verts += [(x, y, bot(x, y)) for x in xs for y in ys]
+    for i in range(nx):
+        for j in range(ny):
+            faces.append((T[i][j], T[i + 1][j], T[i + 1][j + 1], T[i][j + 1]))
+            faces.append((B[i][j], B[i][j + 1], B[i + 1][j + 1], B[i + 1][j]))
+    edge = [(i, 0) for i in range(nx)] + [(nx, j) for j in range(ny)] + [(i, ny) for i in range(nx, 0, -1)] + \
+           [(0, j) for j in range(ny, 0, -1)]
+    for k, (i, j) in enumerate(edge):
+        i2, j2 = edge[(k + 1) % len(edge)]
+        faces.append((T[i][j], B[i][j], B[i2][j2], T[i2][j2]))
+    o = _mesh(name, verts, faces)
+    for p in o.data.polygons:
+        p.use_smooth = True
+    return o
+
+
+def _n(x, y, f, seed):
+    from mathutils import noise as mn
+    return mn.noise(Vector((x * f + seed, y * f - seed, seed * 0.37)))
+
+
+# the layer boundaries, z (metres, 0 is the skin's surface): wavy where real skin is (the rete ridges under the
+# epidermis, the uneven fat), so the cut face reads as tissue and not as stacked slabs
+SURF = lambda x, y: 0.00022 * _n(x, y, 700, 1) + 0.00008 * _n(x, y, 2400, 5)  # noqa: E731  fine wrinkles
+DEJ = lambda x, y: -0.0032 - 0.0007 * (0.5 + 0.5 * math.sin(x * 1300) * math.sin(y * 1100))  # noqa: E731
+DF = lambda x, y: -0.0165 + 0.0016 * _n(x, y, 220, 2)  # noqa: E731  dermis / fat
+FM = lambda x, y: -0.031 + 0.0012 * _n(x, y, 160, 3)  # noqa: E731  fat / muscle
+MB = lambda x, y: -0.042  # noqa: E731
+BOT = lambda x, y: -0.05  # noqa: E731
+BOUNDS = (SURF, DEJ, DF, FM, MB, BOT)
+
+
+def _tube(name, pts, r, seg=10):
+    """A smooth tube through points (a hair, vessel or gland)."""
+    verts, faces = [], []
+    n = len(pts)
+    for i, p in enumerate(pts):
+        a = Vector(pts[min(i + 1, n - 1)]) - Vector(pts[max(i - 1, 0)])
+        d = a.normalized()
+        side = d.cross(Vector((0, 1, 0)))
+        side = side.normalized() if side.length > 1e-6 else Vector((1, 0, 0))
+        up = side.cross(d).normalized()
+        rr = r(i / (n - 1)) if callable(r) else r
+        for k in range(seg):
+            t = 2 * math.pi * k / seg
+            verts.append(Vector(p) + side * math.cos(t) * rr + up * math.sin(t) * rr)
+    for i in range(n - 1):
+        faces += [(i * seg + k, i * seg + (k + 1) % seg, (i + 1) * seg + (k + 1) % seg, (i + 1) * seg + k) for k in range(seg)]
+    faces += [tuple(range(seg))[::-1], tuple((n - 1) * seg + k for k in range(seg))]
+    o = _mesh(name, verts, faces)
+    for p in o.data.polygons:
+        p.use_smooth = True
+    return o
+
+
+def _join(name, objs):
+    bm = bmesh.new()
+    for o in objs:
+        bm.from_mesh(o.data)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    for p in me.polygons:
+        p.use_smooth = True
+    return o
+
+
 def skin_library():
-    out, top = {}, 0.0
-    for layer, _, h, w in SKIN_LAYERS:
-        z0, z1 = top - h, top
-        sides = slab(layer, -SKIN_W, -w, -SKIN_D, SKIN_D, z0, z1)
-        right = slab(layer + "+", w, SKIN_W, -SKIN_D, SKIN_D, z0, z1)
-        bm = bmesh.new()
-        bm.from_mesh(sides.data)
-        bm.from_mesh(right.data)
-        bm.to_mesh(sides.data)
-        bm.free()
-        out[layer] = sides
-        out[layer + " burn"] = slab(layer + " burn", -w, w, -SKIN_D, SKIN_D, z0, z1)
-        top = z0
-    nerve, _ = band_mesh("Nerve", Vector((-SKIN_W, -SKIN_D + 0.006, -0.0125)), Vector((SKIN_W, -SKIN_D + 0.006, -0.0105)),
-                         0.0022, 0.0022)
+    import random as _r
+    rnd = _r.Random(7)
+    out = {}
+    for k, (layer, _, w) in enumerate(SKIN_LAYERS):
+        top, bot = BOUNDS[k], BOUNDS[k + 1]
+        out[layer] = _join(layer, [hf_block(layer + "-", -SKIN_W, -w, top, bot), hf_block(layer + "+", w, SKIN_W, top, bot)])
+        out[layer + " burn"] = hf_block(layer + " burn", -w, w, top, bot)
+    # hairs: each from a bulb deep in the dermis, slanting up out of the skin; split by side and burn zone
+    hairs = {"": [], " burn": []}
+    follicles = {"": [], " burn": []}
+    w0 = SKIN_LAYERS[0][2]
+    for i in range(26):
+        x = rnd.uniform(-SKIN_W + 0.004, SKIN_W - 0.004)
+        y = -SKIN_D + 0.0002 if i % 3 == 0 else rnd.uniform(-SKIN_D + 0.004, SKIN_D - 0.004)  # a third on the cut face
+        zone = " burn" if abs(x) < w0 else ""
+        lean = rnd.uniform(0.35, 0.6)
+        base = Vector((x, y, -0.0125 + rnd.uniform(-0.002, 0.001)))
+        pts = [base + Vector((lean * t * 0.016, 0, t * 0.016 + 0.0035 * t * t)) for t in [j / 14 for j in range(15)]]
+        hairs[zone].append(_tube(f"h{i}", pts, lambda f: 0.00018 * (1 - 0.6 * f), 6))
+        bulb = _tube(f"f{i}", [base + Vector((0, 0, -0.0007)), base + Vector((0.0007 * lean, 0, 0.0012))], 0.00055, 10)
+        follicles[zone].append(bulb)
+    for zone in hairs:
+        out["Hair" + zone] = _join("Hair" + zone, hairs[zone])
+        out["Follicle" + zone] = _join("Follicle" + zone, follicles[zone])
+    # sweat glands: coils low in the dermis (sides only), each with a duct up toward the surface
+    glands = []
+    for i, x in enumerate((-0.034, -0.026, 0.024, 0.033)):
+        y = -SKIN_D + 0.0004
+        coil = [(x + 0.0012 * math.cos(t), y + 0.0012 * math.sin(t), -0.0145 + 0.00012 * t) for t in [j * 0.35 for j in range(40)]]
+        duct = [(x, y, -0.0145 + 0.00012 * 13.65 + 0.0011 * j) for j in range(1, 11)]
+        glands.append(_tube(f"g{i}", coil + duct, 0.00028, 8))
+    out["Gland"] = _join("Gland", glands)
+    # blood vessels: a red artery and a blue vein along the dermis / fat border, near the front face, in three
+    # pieces (left side, burn zone, right side) so the burnt stretch can darken with the tissue around it
+    wd = SKIN_LAYERS[1][2]
+    for kind, dy, dz, r in (("Artery", 0.0001, -0.0158, 0.0007), ("Vein", 0.0001, -0.0182, 0.0009)):
+        for zone, (xa, xb) in (("", (-SKIN_W + 0.0005, -wd)), (" burn", (-wd, wd)), ("+", (wd, SKIN_W - 0.0005))):
+            pts = [(xa + (xb - xa) * j / 30, -SKIN_D + dy, dz + 0.0005 * math.sin((xa + (xb - xa) * j / 30) * 400)) for j in range(31)]
+            out[f"{kind}{zone}"] = _tube(f"{kind}{zone}", pts, r, 12)
+    for k in ("Artery", "Vein"):
+        out[k] = _join(k, [out[k], out.pop(k + "+")])
+    nerve, _ = band_mesh("Nerve", Vector((-SKIN_W, -SKIN_D + 0.0002, -0.0125)), Vector((SKIN_W, -SKIN_D + 0.0002, -0.0115)),
+                         0.0018, 0.0018)
     scene.collection.objects.unlink(nerve)
     out["Nerve"] = nerve
     return out
