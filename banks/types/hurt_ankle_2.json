@@ -1,0 +1,1308 @@
+[
+ {
+  "id": "fmt-types-42",
+  "scene": "parts",
+  "for": "Basketball, soccer and volleyball players, runners and snowboarders: the ankle winner (fmt-types-10, 84K) and the knee hit (fmt-types-17, 71K) showed nearly everyone has rolled an ankle. They send it to the friend who's rolled the same ankle ten times (a tease that's also help: the unstable ankle is that friend), and the chart is their own ankle history (comment which one).",
+  "title": "Every way you can hurt your ankle, part 2: 6 more",
+  "question": "6 more ways people hurt their ankle. Which one have you had?",
+  "hook": "Every way you can hurt your ankle, part two. You've probably had one.",
+  "hook_title": "EVERY WAY YOU CAN HURT YOUR ANKLE, PART 2",
+  "intro": "Here are 6 more.",
+  "flash": [
+   "both",
+   "snow",
+   "inside",
+   "weak"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "both",
+    "label": "BOTH SIDES",
+    "chart": [
+     "Both broken",
+     "a bad twist"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Both sides broken. A bad twist can snap",
+     "the bony bumps on both sides of your ankle at once.",
+     "Breaks like this often need surgery."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      0,
+      0,
+      5
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.2
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.6
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         -22,
+         0
+        ],
+        [
+         1.6,
+         0,
+         -10,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [],
+       "pivot": {
+        "part": "Fibula.r",
+        "at": [
+         0.5,
+         0.5,
+         0.07
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         -8,
+         0,
+         -0.003,
+         0,
+         0
+        ],
+        [
+         1.6,
+         0,
+         -8,
+         0,
+         -0.003,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Fibula.r",
+       "at": {
+        "part": "Fibula.r",
+        "at": [
+         0.5,
+         0.5,
+         0.07
+        ]
+       },
+       "normal": [
+        0.2,
+        0.5,
+        1.0
+       ],
+       "groups": [
+        0,
+        2
+       ],
+       "gap": 0.0015,
+       "chips": 24
+      },
+      {
+       "part": "Tibia.r",
+       "at": {
+        "xyz": [
+         -0.056,
+         0.035,
+         0.094
+        ]
+       },
+       "normal": [
+        0.6,
+        0,
+        -0.8
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.004,
+       "chips": 20,
+       "delay": 0.08
+      }
+     ],
+     "lit": [
+      "Fibula.r",
+      "Tibia.r"
+     ],
+     "hurt": [
+      "Fibula.r",
+      "Tibia.r"
+     ],
+     "pin": {
+      "part": "Fibula.r",
+      "at": [
+       0.3,
+       0.5,
+       0.06
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.15
+      ]
+     ],
+     "focus": {
+      "xyz": [
+       -0.078,
+       0.04,
+       0.085
+      ]
+     }
+    }
+   },
+   {
+    "name": "snow",
+    "label": "SNOWBOARDER'S",
+    "chart": [
+     "Snowboarder's",
+     "a hard landing"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Snowboarder's ankle. A hard landing while snowboarding",
+     "can break a small piece off the outside of the talus, the bone under your shin.",
+     "It's often mistaken for a sprain."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.2
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.6
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.12,
+         -14,
+         0,
+         0,
+         0,
+         0,
+         -0.002
+        ],
+        [
+         0.3,
+         -14,
+         0,
+         0
+        ],
+        [
+         1.6,
+         -6,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Talus.r",
+       "at": {
+        "xyz": [
+         -0.0915,
+         0.048,
+         0.059
+        ]
+       },
+       "normal": [
+        -1,
+        0,
+        -0.2
+       ],
+       "gap": 0.002,
+       "chips": 12,
+       "delay": 0.1
+      }
+     ],
+     "impacts": [
+      0.1
+     ],
+     "lit": [
+      "Talus.r"
+     ],
+     "hurt": [
+      "Talus.r"
+     ],
+     "ghost": [
+      "Fibula.r"
+     ],
+     "pin": {
+      "xyz": [
+       -0.0965,
+       0.048,
+       0.059
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       -0.094,
+       0.045,
+       0.062
+      ]
+     },
+     "zoom": 0.4,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.15
+      ]
+     ]
+    }
+   },
+   {
+    "name": "inside",
+    "label": "INSIDE SPRAIN",
+    "chart": [
+     "Inside sprain",
+     "foot rolls outward"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Inside sprain. Your foot rolls outward,",
+     "and the thick ligament on the inside of your ankle stretches or [tears](tˈɛɹz).",
+     "It's much rarer than rolling it inward."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -80
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.2
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.6
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.18,
+         0,
+         24,
+         0
+        ],
+        [
+         1.4,
+         0,
+         22,
+         0
+        ],
+        [
+         2.4,
+         0,
+         9,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Deltoid ligament",
+       "from": {
+        "xyz": [
+         -0.048,
+         0.034,
+         0.083
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.051,
+         0.04,
+         0.058
+        ],
+        "group": 1
+       },
+       "width": 0.012,
+       "thick": 0.003
+      }
+     ],
+     "tears": [
+      {
+       "part": "Deltoid ligament",
+       "at": {
+        "part": "Deltoid ligament",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "groups": [
+        0,
+        1
+       ],
+       "gap": 0.002,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "Deltoid ligament"
+     ],
+     "hurt": [
+      "Deltoid ligament"
+     ],
+     "pin": {
+      "part": "Deltoid ligament",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.05,
+       0.037,
+       0.07
+      ]
+     },
+     "zoom": 0.42,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.15
+      ]
+     ]
+    }
+   },
+   {
+    "name": "achilles",
+    "label": "ACHILLES PAIN",
+    "chart": [
+     "Achilles pain",
+     "too much, too soon"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Achilles tendinitis. Run or jump more than you're used to,",
+     "and the tendon at the back of your heel gets sore and stiff,",
+     "worst first thing in the morning."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Calcaneus.r",
+      "Cuboid bone.r",
+      "Distal phalanx of fifth finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Fibula.r",
+      "Fifth metatarsal bone.r",
+      "First metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Medial cuneiform bone.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Navicular bone.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Second metatarsal bone.r",
+      "Talus.r",
+      "Third metatarsal bone.r",
+      "Tibia.r"
+     ],
+     "orient": [
+      0,
+      0,
+      95
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.3
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.6
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.4,
+         18,
+         0,
+         0
+        ],
+        [
+         0.8,
+         0,
+         0,
+         0
+        ],
+        [
+         1.2,
+         18,
+         0,
+         0
+        ],
+        [
+         1.6,
+         0,
+         0,
+         0
+        ],
+        [
+         2.0,
+         18,
+         0,
+         0
+        ],
+        [
+         2.4,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Achilles tendon",
+       "from": {
+        "xyz": [
+         -0.074,
+         0.088,
+         0.27
+        ]
+       },
+       "to": {
+        "part": "Calcaneus.r",
+        "at": [
+         0.5,
+         1.0,
+         0.6
+        ]
+       },
+       "width": 0.017,
+       "thick": 0.009
+      }
+     ],
+     "lit": [
+      "Achilles tendon"
+     ],
+     "hurt": [
+      "Achilles tendon"
+     ],
+     "pin": {
+      "part": "Achilles tendon",
+      "at": [
+       0.5,
+       0.5,
+       0.3
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.22
+      ]
+     ],
+     "pulse": 1.2
+    }
+   },
+   {
+    "name": "spurs",
+    "label": "FOOTBALLER'S",
+    "chart": [
+     "Footballer's",
+     "bone spurs"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Footballer's ankle. Bone spurs grow on the front of your ankle,",
+     "and they pinch when your foot bends all the way up, like in a deep squat."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.2
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.6
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.3,
+         -18,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.2,
+         -18,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Shin spur",
+       "at": {
+        "xyz": [
+         -0.07,
+         0.0165,
+         0.094
+        ]
+       },
+       "size": [
+        0.006,
+        0.003,
+        0.004
+       ],
+       "kind": "spur",
+       "grow": [
+        0.1,
+        0.8
+       ]
+      },
+      {
+       "name": "Talus spur",
+       "at": {
+        "xyz": [
+         -0.072,
+         0.0135,
+         0.074
+        ],
+        "group": 1
+       },
+       "size": [
+        0.006,
+        0.003,
+        0.004
+       ],
+       "kind": "spur",
+       "grow": [
+        0.1,
+        0.8
+       ]
+      }
+     ],
+     "hurt": [
+      "Shin spur",
+      "Talus spur"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "xyz": [
+       -0.07,
+       0.012,
+       0.09
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.071,
+       0.016,
+       0.084
+      ]
+     },
+     "zoom": 0.4,
+     "chart_t": 1.6,
+     "chart_frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.15
+      ]
+     ]
+    }
+   },
+   {
+    "name": "weak",
+    "label": "UNSTABLE ANKLE",
+    "chart": [
+     "Unstable ankle",
+     "it keeps giving way"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Unstable ankle. Roll the same ankle again and again,",
+     "and the stretched ligaments stop holding it steady,",
+     "so it keeps giving way."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Calcaneus.r",
+      "Cuboid bone.r",
+      "Distal phalanx of fifth finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Fibula.r",
+      "Fifth metatarsal bone.r",
+      "First metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Medial cuneiform bone.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Navicular bone.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Second metatarsal bone.r",
+      "Talus.r",
+      "Third metatarsal bone.r",
+      "Tibia.r"
+     ],
+     "orient": [
+      0,
+      0,
+      40
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.2
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.6
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.25,
+         0,
+         -25,
+         0
+        ],
+        [
+         0.6,
+         0,
+         0,
+         0
+        ],
+        [
+         0.95,
+         0,
+         -25,
+         0
+        ],
+        [
+         1.3,
+         0,
+         0,
+         0
+        ],
+        [
+         1.65,
+         0,
+         -25,
+         0
+        ],
+        [
+         2.0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "ATFL",
+       "from": {
+        "part": "Fibula.r",
+        "at": [
+         0.25,
+         0.1,
+         0.02
+        ]
+       },
+       "to": {
+        "part": "Talus.r",
+        "at": [
+         0.05,
+         0.12,
+         0.55
+        ]
+       },
+       "width": 0.008,
+       "thick": 0.003
+      }
+     ],
+     "lit": [
+      "ATFL"
+     ],
+     "hurt": [
+      "ATFL"
+     ],
+     "pin": {
+      "part": "ATFL",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.42,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.15
+      ]
+     ],
+     "pulse": 1.2
+    }
+   }
+  ],
+  "outro": [
+   "Can't take four steps on it? Get it checked.",
+   "Which one have *you* had?",
+   "Send this to the friend who's rolled the same ankle ten times."
+  ],
+  "grid_title": "MORE WAYS TO HURT YOUR ANKLE",
+  "why": "Bimalleolar fracture: both the lateral malleolus (the end of the fibula, the bump on the outside of the ankle) and the medial malleolus (the end of the tibia, the bump on the inside) break, usually from twisting or rolling the ankle; because the ankle becomes unstable, most need surgery (AAOS OrthoInfo). Snowboarder's ankle: a fracture of the lateral process of the talus, the bone that sits under the shinbone, common in snowboarders; it is often mistaken for an ankle sprain and missed on first X-rays (StatPearls). Medial (inside) ankle sprain: the deltoid ligament on the inner side of the ankle is stretched or torn when the foot rolls outward (eversion); it is much less common than the usual outside sprain from rolling the foot inward (StatPearls). Achilles tendinitis: overuse irritation of the Achilles tendon at the back of the heel, often from a sudden increase in running or jumping; pain and stiffness are typically worst in the morning (OrthoInfo). Footballer's ankle (anterior ankle impingement): bone spurs on the front of the tibia and the talus pinch the front of the ankle when the foot bends all the way up, as in a deep squat (StatPearls). Chronic ankle instability: after repeated sprains, the stretched outer ligaments no longer hold the ankle steady, so it keeps giving way (OrthoInfo). Unable to take four steps on the ankle after an injury: get it checked (the Ottawa ankle rules).",
+  "hashtags": [
+   "#ankleinjury",
+   "#anklesprain",
+   "#sportsinjury",
+   "#snowboarding",
+   "#anatomy"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/ankle-fractures-broken-ankle/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK542324/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK459212/",
+   "https://www.orthoinfo.org/en/diseases--conditions/achilles-tendinitis/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK559293/",
+   "https://www.orthoinfo.org/en/diseases--conditions/chronic-ankle-instability/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK537058/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who's rolled the same ankle ten times 🏀",
+  "music": "ambient-4"
+ }
+]

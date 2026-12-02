@@ -1,0 +1,1426 @@
+[
+ {
+  "id": "fmt-types-41",
+  "scene": "parts",
+  "for": "Gym-goers, movers, nurses, warehouse workers, gymnasts and their parents, and anyone with an aging parent: most adults have hurt their lower back. They send it to the friend who lifts with their back (a tease with a real warning), and the closing chart is their own back history (comment which one). Built as an injury video (things breaking on screen), not the back-pain list that flopped (fmt-types-11).",
+  "title": "Every way you can hurt your lower back: the 6 big ones",
+  "question": "6 ways people hurt their lower back. Which one have you had?",
+  "hook": "Every way you can hurt your lower back. You've probably had one.",
+  "hook_title": "EVERY WAY YOU CAN HURT YOUR LOWER BACK",
+  "intro": "Here are the 6 big ones.",
+  "flash": [
+   "compress",
+   "tailbone",
+   "disc",
+   "strain"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "compress",
+    "label": "CRUSHED VERTEBRA",
+    "chart": [
+     "Compression",
+     "thin bones"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Crushed vertebra. When bones are thin from osteoporosis,",
+     "a hard fall, or even a lift, can crack a vertebra",
+     "and squash it flatter. It's called a compression fracture."
+    ],
+    "show": {
+     "model": "spine",
+     "parts": [
+      "Vertebra T11",
+      "Vertebra T12",
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5",
+      "Sacrum",
+      "Coccyx"
+     ],
+     "orient": [
+      0,
+      0,
+      100
+     ],
+     "frame": [
+      [
+       -0.07,
+       -0.03,
+       0.84
+      ],
+      [
+       0.07,
+       0.1,
+       1.19
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Vertebra T11",
+        "Vertebra T12",
+        "Vertebra L1",
+        "Vertebra L2",
+        "Vertebra L3",
+        "Vertebra L4",
+        "Vertebra L5",
+        "Sacrum",
+        "Coccyx"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0.03,
+         1.0
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.05,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.004
+        ],
+        [
+         0.24000000000000002,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Disc T12-L1",
+       "at": {
+        "xyz": [
+         0,
+         0.007,
+         1.135
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L1-L2",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         1.1007
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L2-L3",
+       "at": {
+        "xyz": [
+         0,
+         -0.0035,
+         1.066
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L3-L4",
+       "at": {
+        "xyz": [
+         0,
+         -0.004,
+         1.0308
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L4-L5",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         0.9958
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L5-S1",
+       "at": {
+        "xyz": [
+         0,
+         0.011,
+         0.9605
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      }
+     ],
+     "tears": [
+      {
+       "part": "Vertebra L1",
+       "at": {
+        "xyz": [
+         0.0,
+         0.004,
+         1.117
+        ]
+       },
+       "normal": [
+        0,
+        0.25,
+        1
+       ],
+       "jagged": 0.0016,
+       "seed": 12,
+       "gap": 0.003,
+       "delay": 0.05,
+       "chips": 18
+      }
+     ],
+     "impacts": [
+      0.1
+     ],
+     "lit": [
+      "Vertebra L1"
+     ],
+     "hurt": [
+      "Vertebra L1"
+     ],
+     "pin": {
+      "part": "Vertebra L1",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [
+       -0.07,
+       -0.03,
+       1.0
+      ],
+      [
+       0.07,
+       0.1,
+       1.19
+      ]
+     ]
+    }
+   },
+   {
+    "name": "strain",
+    "label": "MUSCLE STRAIN",
+    "chart": [
+     "Muscle strain",
+     "lift or twist wrong"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Muscle strain. Lift or twist wrong,",
+     "and a muscle in your lower back gets overstretched.",
+     "It's very common, and usually gets better in a few weeks."
+    ],
+    "show": {
+     "model": "spine",
+     "parts": [
+      "Vertebra T11",
+      "Vertebra T12",
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5",
+      "Sacrum",
+      "Coccyx"
+     ],
+     "orient": [
+      0,
+      0,
+      215
+     ],
+     "frame": [
+      [
+       -0.07,
+       -0.03,
+       0.84
+      ],
+      [
+       0.07,
+       0.1,
+       1.19
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Vertebra T11",
+        "Vertebra T12",
+        "Vertebra L1",
+        "Vertebra L2",
+        "Vertebra L3",
+        "Vertebra L4"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0.0,
+         0.9958
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.3,
+         22,
+         0,
+         -5
+        ],
+        [
+         1.5,
+         22,
+         0,
+         -5
+        ],
+        [
+         2.6,
+         8,
+         0,
+         -2
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Back muscle L",
+       "from": {
+        "xyz": [
+         0.027,
+         0.08,
+         0.9
+        ]
+       },
+       "to": {
+        "xyz": [
+         0.027,
+         0.078,
+         1.17
+        ],
+        "group": 1
+       },
+       "width": 0.02,
+       "thick": 0.011,
+       "kind": "muscle"
+      },
+      {
+       "name": "Back muscle R",
+       "from": {
+        "xyz": [
+         -0.027,
+         0.08,
+         0.9
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.027,
+         0.078,
+         1.17
+        ],
+        "group": 1
+       },
+       "width": 0.02,
+       "thick": 0.011,
+       "kind": "muscle"
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Disc T12-L1",
+       "at": {
+        "xyz": [
+         0,
+         0.007,
+         1.135
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L1-L2",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         1.1007
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L2-L3",
+       "at": {
+        "xyz": [
+         0,
+         -0.0035,
+         1.066
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L3-L4",
+       "at": {
+        "xyz": [
+         0,
+         -0.004,
+         1.0308
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L4-L5",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         0.9958
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L5-S1",
+       "at": {
+        "xyz": [
+         0,
+         0.011,
+         0.9605
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      }
+     ],
+     "lit": [
+      "Back muscle L",
+      "Back muscle R"
+     ],
+     "hurt": [
+      "Back muscle L",
+      "Back muscle R"
+     ],
+     "pin": {
+      "xyz": [
+       -0.03,
+       0.095,
+       1.0
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0,
+       0.07,
+       1.0
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.2,
+     "chart_frame": [
+      [
+       -0.07,
+       -0.03,
+       0.88
+      ],
+      [
+       0.07,
+       0.1,
+       1.19
+      ]
+     ]
+    }
+   },
+   {
+    "name": "disc",
+    "label": "HERNIATED DISC",
+    "chart": [
+     "Herniated disc",
+     "pain down the leg"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Herniated disc. The soft center of a disc between two vertebrae pushes out",
+     "and presses on a nerve. That's the top cause of sciatica:",
+     "pain shooting down your leg."
+    ],
+    "show": {
+     "model": "spine",
+     "parts": [
+      "Vertebra T11",
+      "Vertebra T12",
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5",
+      "Sacrum",
+      "Coccyx"
+     ],
+     "orient": [
+      0,
+      0,
+      95
+     ],
+     "frame": [
+      [
+       -0.07,
+       -0.03,
+       0.84
+      ],
+      [
+       0.07,
+       0.1,
+       1.19
+      ]
+     ],
+     "blobs": [
+      {
+       "name": "Disc T12-L1",
+       "at": {
+        "xyz": [
+         0,
+         0.007,
+         1.135
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L1-L2",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         1.1007
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L2-L3",
+       "at": {
+        "xyz": [
+         0,
+         -0.0035,
+         1.066
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L3-L4",
+       "at": {
+        "xyz": [
+         0,
+         -0.004,
+         1.0308
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L4-L5",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         0.9958
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L5-S1",
+       "at": {
+        "xyz": [
+         0,
+         0.011,
+         0.9605
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Bulge",
+       "at": {
+        "xyz": [
+         -0.016,
+         0.015,
+         0.9958
+        ]
+       },
+       "size": [
+        0.01,
+        0.009,
+        0.0052
+       ],
+       "kind": "nucleus",
+       "grow": [
+        0.0,
+        0.35
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Nerve root",
+       "from": {
+        "xyz": [
+         -0.015,
+         0.022,
+         1.0
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.036,
+         0.0,
+         0.94
+        ]
+       },
+       "width": 0.006,
+       "thick": 0.006,
+       "kind": "nerve"
+      },
+      {
+       "name": "Sciatic nerve",
+       "from": {
+        "xyz": [
+         -0.036,
+         0.0,
+         0.94
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.058,
+         0.012,
+         0.84
+        ]
+       },
+       "width": 0.008,
+       "thick": 0.008,
+       "kind": "nerve"
+      }
+     ],
+     "lit": [
+      "Bulge"
+     ],
+     "hurt": [
+      "Nerve root",
+      "Sciatic nerve"
+     ],
+     "pulse": 2.0,
+     "pin": {
+      "xyz": [
+       -0.02,
+       0.015,
+       0.9958
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.015,
+       0.015,
+       0.975
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.5,
+     "chart_frame": [
+      [
+       -0.07,
+       -0.03,
+       0.86
+      ],
+      [
+       0.07,
+       0.1,
+       1.08
+      ]
+     ]
+    }
+   },
+   {
+    "name": "stress",
+    "label": "STRESS FRACTURE",
+    "chart": [
+     "Stress fracture",
+     "arching sports"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Stress fracture. In teens whose sport arches the back,",
+     "like gymnastics, a thin bridge at the back of a vertebra can crack."
+    ],
+    "show": {
+     "model": "spine",
+     "parts": [
+      "Vertebra T11",
+      "Vertebra T12",
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5",
+      "Sacrum",
+      "Coccyx"
+     ],
+     "orient": [
+      0,
+      0,
+      205
+     ],
+     "frame": [
+      [
+       -0.07,
+       -0.03,
+       0.84
+      ],
+      [
+       0.07,
+       0.1,
+       1.19
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Vertebra T11",
+        "Vertebra T12",
+        "Vertebra L1",
+        "Vertebra L2",
+        "Vertebra L3",
+        "Vertebra L4",
+        "Vertebra L5"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0.011,
+         0.9605
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         -7,
+         0,
+         0
+        ],
+        [
+         0.3,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         -7,
+         0,
+         0
+        ],
+        [
+         0.6,
+         0,
+         0,
+         0
+        ],
+        [
+         0.75,
+         -8,
+         0,
+         0
+        ],
+        [
+         0.95,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Disc T12-L1",
+       "at": {
+        "xyz": [
+         0,
+         0.007,
+         1.135
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L1-L2",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         1.1007
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L2-L3",
+       "at": {
+        "xyz": [
+         0,
+         -0.0035,
+         1.066
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L3-L4",
+       "at": {
+        "xyz": [
+         0,
+         -0.004,
+         1.0308
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L4-L5",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         0.9958
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L5-S1",
+       "at": {
+        "xyz": [
+         0,
+         0.011,
+         0.9605
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      }
+     ],
+     "tears": [
+      {
+       "part": "Vertebra L5",
+       "at": {
+        "part": "Vertebra L5",
+        "at": [
+         0.3,
+         0.62,
+         0.45
+        ]
+       },
+       "normal": [
+        0.2,
+        0.5,
+        0.85
+       ],
+       "groups": [
+        1,
+        1
+       ],
+       "gap": 0.0008,
+       "delay": 0.75,
+       "chips": 10
+      }
+     ],
+     "lit": [
+      "Vertebra L5"
+     ],
+     "hurt": [
+      "Vertebra L5"
+     ],
+     "pin": {
+      "part": "Vertebra L5",
+      "at": [
+       0.3,
+       0.65,
+       0.45
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.5,
+     "chart_frame": [
+      [
+       -0.07,
+       -0.03,
+       0.9
+      ],
+      [
+       0.07,
+       0.1,
+       1.06
+      ]
+     ]
+    }
+   },
+   {
+    "name": "slip",
+    "label": "SLIPPED VERTEBRA",
+    "chart": [
+     "Slipped vertebra",
+     "one slides forward"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Slipped vertebra. One vertebra slides forward over the one below.",
+     "It's called [spondylolisthesis](spˌɑːndɪloʊlɪsθˈiːsɪs)."
+    ],
+    "show": {
+     "model": "spine",
+     "parts": [
+      "Vertebra T11",
+      "Vertebra T12",
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5",
+      "Sacrum",
+      "Coccyx"
+     ],
+     "orient": [
+      0,
+      0,
+      80
+     ],
+     "frame": [
+      [
+       -0.07,
+       -0.03,
+       0.84
+      ],
+      [
+       0.07,
+       0.1,
+       1.19
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Vertebra T11",
+        "Vertebra T12",
+        "Vertebra L1",
+        "Vertebra L2",
+        "Vertebra L3",
+        "Vertebra L4",
+        "Vertebra L5"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0.003,
+         0.977
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.35,
+         0,
+         0,
+         0,
+         0,
+         -0.016,
+         -0.003
+        ],
+        [
+         1.6,
+         0,
+         0,
+         0,
+         0,
+         -0.016,
+         -0.003
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Disc T12-L1",
+       "at": {
+        "xyz": [
+         0,
+         0.007,
+         1.135
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L1-L2",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         1.1007
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L2-L3",
+       "at": {
+        "xyz": [
+         0,
+         -0.0035,
+         1.066
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L3-L4",
+       "at": {
+        "xyz": [
+         0,
+         -0.004,
+         1.0308
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L4-L5",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         0.9958
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L5-S1",
+       "at": {
+        "xyz": [
+         0,
+         0.011,
+         0.9605
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      }
+     ],
+     "lit": [
+      "Vertebra L5"
+     ],
+     "pin": {
+      "part": "Vertebra L5",
+      "at": [
+       0.5,
+       0.1,
+       0.5
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0,
+       0.01,
+       0.97
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [
+       -0.07,
+       -0.03,
+       0.88
+      ],
+      [
+       0.07,
+       0.1,
+       1.06
+      ]
+     ]
+    }
+   },
+   {
+    "name": "tailbone",
+    "label": "BROKEN TAILBONE",
+    "chart": [
+     "Broken tailbone",
+     "a fall onto it"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Broken tailbone. Slip on ice and land on your butt,",
+     "and the tailbone at the bottom of your spine can crack.",
+     "Then it hurts every time you sit down."
+    ],
+    "show": {
+     "model": "pelvis",
+     "orient": [
+      0,
+      0,
+      150
+     ],
+     "frame": [
+      [
+       -0.135,
+       -0.056,
+       0.797
+      ],
+      [
+       0.135,
+       0.087,
+       1.012
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Coccyx",
+       "at": {
+        "xyz": [
+         0.0,
+         0.077,
+         0.846
+        ]
+       },
+       "normal": [
+        0,
+        0.55,
+        0.83
+       ],
+       "jagged": 0.0018,
+       "seed": 6,
+       "gap": 0.004,
+       "delay": 0.05,
+       "chips": 14
+      }
+     ],
+     "lit": [
+      "Coccyx"
+     ],
+     "hurt": [
+      "Coccyx"
+     ],
+     "pin": {
+      "part": "Coccyx",
+      "at": [
+       0.5,
+       0.5,
+       0.2
+      ]
+     },
+     "zoom": 0.3,
+     "chart_t": 1.0
+    }
+   }
+  ],
+  "outro": [
+   "Back pain with a numb [groin](ɡɹˈɔɪn), or bladder trouble? Go to the ER.",
+   "Which one have *you* had?",
+   "Send this to the friend who lifts with their back."
+  ],
+  "grid_title": "WAYS TO HURT YOUR LOWER BACK",
+  "why": "Vertebral compression fracture: a vertebra cracks and loses height; in people with osteoporosis it can happen from a minor fall or even everyday activities like lifting, bending or coughing (OrthoInfo; StatPearls). Low back muscle strain: overstretching or tearing of back muscles, often from lifting or twisting; very common, and most get better within weeks (OrthoInfo; NHS). Herniated disc: the soft centre of an intervertebral disc pushes out through its tough outer ring and can press on a nerve root; it is the most common cause of sciatica, pain that shoots down the leg (OrthoInfo; StatPearls). Spondylolysis: a stress fracture of the pars interarticularis, a thin bridge of bone at the back of a vertebra, most common in teens in sports that repeatedly arch the back, such as gymnastics (OrthoInfo). Spondylolisthesis: one vertebra slips forward over the one below it (OrthoInfo). Broken tailbone (coccyx fracture): usually from falling backward onto it, as when slipping on ice; sitting hurts (Cleveland Clinic; StatPearls). Back pain with numbness in the groin or loss of bladder control can be cauda equina syndrome: go to the ER (NHS; StatPearls).",
+  "hashtags": [
+   "#backpain",
+   "#lowerbackpain",
+   "#herniateddisc",
+   "#sciatica",
+   "#anatomy"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/osteoporosis-and-spinal-fractures/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK448171/",
+   "https://www.orthoinfo.org/en/diseases--conditions/low-back-pain/",
+   "https://www.orthoinfo.org/en/diseases--conditions/herniated-disk-in-the-lower-back/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK441822/",
+   "https://www.orthoinfo.org/en/diseases--conditions/spondylolysis-and-spondylolisthesis/",
+   "https://my.clevelandclinic.org/health/diseases/21970-broken-tailbone",
+   "https://www.nhs.uk/conditions/cauda-equina-syndrome/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who lifts with their back 🏋️",
+  "music": "ambient-5"
+ }
+]

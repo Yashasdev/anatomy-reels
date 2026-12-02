@@ -1,0 +1,1215 @@
+[
+ {
+  "id": "fmt-types-39",
+  "scene": "parts",
+  "for": "Runners, cyclists, teen athletes and their parents, and anyone who kneels for work: the knee hit (fmt-types-17: 71K views, 973 shares) showed nearly everyone has a knee story. They send it to the friend whose knees hurt on the stairs (a tease that's also help: runner's knee is the stairs one), parents send it about a teen's sore bump, and the chart is their own knee history (comment which one).",
+  "title": "Every way you can hurt your knee, part 2: 6 more",
+  "question": "6 more ways people hurt their knee. Which one have you had?",
+  "hook": "Every way you can hurt your knee, part two. These are the ones we missed.",
+  "hook_title": "EVERY WAY YOU CAN HURT YOUR KNEE, PART 2",
+  "intro": "Here are 6 more.",
+  "flash": [
+   "tendon",
+   "pcl",
+   "osgood",
+   "itband"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "tendon",
+    "label": "TORN TENDON",
+    "chart": [
+     "Kneecap tendon",
+     "a hard landing"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Torn tendon. Land hard from a jump,",
+     "and the thick tendon below your kneecap can [tear](tˈɛɹ) right through.",
+     "Your kneecap rides up, and you can't straighten your leg."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      55
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         -8,
+         0,
+         0,
+         0,
+         0.003,
+         0.022
+        ],
+        [
+         1.8,
+         -8,
+         0,
+         0,
+         0,
+         0.003,
+         0.022
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.2,
+         0.0
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.42,
+         0.0,
+         0.86
+        ]
+       },
+       "width": 0.022,
+       "thick": 0.0045
+      }
+     ],
+     "tears": [
+      {
+       "part": "Patellar tendon",
+       "at": {
+        "part": "Patellar tendon",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        0.25,
+        1
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.004,
+       "delay": 0.08
+      }
+     ],
+     "lit": [
+      "Patellar tendon",
+      "Patella.r"
+     ],
+     "hurt": [
+      "Patellar tendon"
+     ],
+     "pin": {
+      "part": "Patellar tendon",
+      "at": [
+       0.5,
+       0.0,
+       0.3
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "pcl",
+    "label": "TORN PCL",
+    "chart": [
+     "Torn PCL",
+     "the dashboard injury"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Torn [PCL](pˈiː sˈiː ˈɛl). In a car crash, your bent knee slams into the dashboard,",
+     "your shin is shoved backward,",
+     "and the ligament behind the ACL, inside your knee, gives way."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r",
+      "Anterior cruciate ligament.r",
+      "Posterior cruciate ligament.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -75
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.35
+      ],
+      [
+       -0.03,
+       0.07,
+       0.53
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.22,
+         14,
+         0,
+         0,
+         0,
+         0.009,
+         0
+        ],
+        [
+         1.4,
+         14,
+         0,
+         0,
+         0,
+         0.009,
+         0
+        ],
+        [
+         2.4,
+         7,
+         0,
+         0,
+         0,
+         0.0045,
+         0
+        ]
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "from": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.2,
+         0.9,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.6,
+         0.1,
+         0.0
+        ],
+        "group": 1
+       }
+      },
+      {
+       "part": "Posterior cruciate ligament.r",
+       "from": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.7,
+         0.2,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.4,
+         0.9,
+         0.0
+        ],
+        "group": 1
+       }
+      }
+     ],
+     "tears": [
+      {
+       "part": "Posterior cruciate ligament.r",
+       "at": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        0.35,
+        -0.94
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.003,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "Posterior cruciate ligament.r"
+     ],
+     "hurt": [
+      "Posterior cruciate ligament.r"
+     ],
+     "pin": {
+      "part": "Posterior cruciate ligament.r",
+      "at": [
+       0.5,
+       0.7,
+       0.5
+      ]
+     },
+     "zoom": 0.4,
+     "ghost": [
+      "Femur.r"
+     ],
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "runners",
+    "label": "RUNNER'S KNEE",
+    "chart": [
+     "Runner's knee",
+     "stairs and squats"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Runner's knee. A dull ache around or behind your kneecap.",
+     "It gets worse on stairs, in squats,",
+     "or after sitting a long time with your knees bent."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      55
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         55,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         55,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         55,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         55,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         38,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         38,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         38,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         38,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Patella.r"
+     ],
+     "hurt": [
+      "Patella.r"
+     ],
+     "pin": {
+      "part": "Patella.r",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.0,
+     "pulse": 1.2
+    }
+   },
+   {
+    "name": "itband",
+    "label": "IT BAND",
+    "chart": [
+     "IT band",
+     "outside of the knee"
+    ],
+    "sound": "thud",
+    "lines": [
+     "IT band syndrome. A long band of tissue runs down the outside of your thigh.",
+     "In runners and cyclists, it gets sore where it crosses the knee,",
+     "so the outside of the knee hurts with every stride."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      85
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         40,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         40,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         40,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         40,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         28,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         28,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         28,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         28,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "IT band",
+       "from": {
+        "xyz": [
+         -0.1215,
+         0.03,
+         0.6
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.1205,
+         0.033,
+         0.462
+        ]
+       },
+       "width": 0.02,
+       "thick": 0.0025
+      },
+      {
+       "name": "IT band end",
+       "from": {
+        "xyz": [
+         -0.1205,
+         0.033,
+         0.462
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.1095,
+         0.01,
+         0.414
+        ],
+        "group": 1
+       },
+       "width": 0.016,
+       "thick": 0.0025
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Sore spot",
+       "at": {
+        "xyz": [
+         -0.1225,
+         0.033,
+         0.462
+        ]
+       },
+       "size": [
+        0.003,
+        0.009,
+        0.009
+       ],
+       "kind": "disc",
+       "grow": [
+        0.1,
+        0.5
+       ]
+      }
+     ],
+     "lit": [
+      "IT band",
+      "IT band end"
+     ],
+     "hurt": [
+      "Sore spot"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "xyz": [
+       -0.1205,
+       0.033,
+       0.462
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "osgood",
+    "label": "TEEN KNEE BUMP",
+    "chart": [
+     "Teen knee bump",
+     "Osgood-Schlatter"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Teen knee bump. In kids in a growth spurt who run and jump,",
+     "the kneecap tendon pulls on the growing top of the shin bone,",
+     "and a sore bump forms just below the knee."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      70
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         50,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         50,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         50,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         35,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         35,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         35,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.2,
+         0.0
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.42,
+         0.0,
+         0.86
+        ]
+       },
+       "width": 0.022,
+       "thick": 0.0045
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Bump",
+       "at": {
+        "xyz": [
+         -0.0855,
+         -0.0068,
+         0.392
+        ],
+        "group": 1
+       },
+       "size": [
+        0.0065,
+        0.0045,
+        0.009
+       ],
+       "kind": "spur",
+       "grow": [
+        0.1,
+        1.4
+       ]
+      }
+     ],
+     "lit": [
+      "Patellar tendon"
+     ],
+     "hurt": [
+      "Bump"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "xyz": [
+       -0.0855,
+       -0.011,
+       0.392
+      ],
+      "group": 1
+     },
+     "zoom": 0.5,
+     "chart_t": 2.0
+    }
+   },
+   {
+    "name": "bursa",
+    "label": "HOUSEMAID'S KNEE",
+    "chart": [
+     "Knee bursitis",
+     "lots of kneeling"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Housemaid's knee. Kneel a lot, like plumbers, roofers and gardeners do,",
+     "and a small cushion of fluid in front of your kneecap swells up."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      60
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Femur.r",
+        "Tibia.r",
+        "Fibula.r",
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.05,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.003
+        ],
+        [
+         0.24000000000000002,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.75,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.8,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.003
+        ],
+        [
+         0.9400000000000001,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Bursa",
+       "at": {
+        "xyz": [
+         -0.086,
+         -0.0215,
+         0.447
+        ],
+        "group": 1
+       },
+       "size": [
+        0.016,
+        0.006,
+        0.019
+       ],
+       "kind": "disc",
+       "grow": [
+        0.2,
+        1.6
+       ]
+      }
+     ],
+     "impacts": [
+      0.1,
+      0.8
+     ],
+     "hurt": [
+      "Bursa"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "xyz": [
+       -0.086,
+       -0.027,
+       0.447
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.8
+    }
+   }
+  ],
+  "outro": [
+   "Can't straighten your leg, or it gives way? Get it checked.",
+   "Which one have *you* had?",
+   "Send this to the friend whose knees hurt on the stairs."
+  ],
+  "grid_title": "MORE WAYS TO HURT YOUR KNEE",
+  "why": "Patellar tendon tear: the patellar tendon runs from the bottom of the kneecap to the top of the shinbone (the tibial tuberosity); it can tear, often completely, when landing awkwardly from a jump with the knee partly bent; with a complete tear the kneecap can move up into the thigh and the person can't straighten the knee (AAOS OrthoInfo). PCL tear: the posterior cruciate ligament, inside the knee behind the ACL, keeps the shinbone from moving too far backward; a classic cause is the bent knee hitting the dashboard in a car crash, which pushes the shinbone backward ('dashboard injury'); in sports, a fall onto a bent knee (OrthoInfo; StatPearls). Runner's knee (patellofemoral pain syndrome): a dull pain around or behind the kneecap, worse going up or down stairs, squatting, kneeling or sitting a long time with the knees bent (OrthoInfo; NHS). IT band syndrome: the iliotibial band runs along the outside of the thigh from the hip to just below the knee; in runners and cyclists it gets irritated where it crosses the outside of the knee (the lateral femoral epicondyle), causing pain there (StatPearls). Osgood-Schlatter disease: in children in a growth spurt who run and jump, the patellar tendon pulls on the growth plate at the top of the shinbone (the tibial tuberosity), causing a painful bump below the knee; it usually goes away when growth stops (OrthoInfo; NHS). Housemaid's knee (prepatellar bursitis): the bursa, a small fluid-filled sac in front of the kneecap, swells, often from kneeling a lot, as plumbers, roofers, carpet layers and gardeners do (OrthoInfo; NHS). A knee you can't straighten, or one that gives way: get it checked.",
+  "hashtags": [
+   "#kneepain",
+   "#runnersknee",
+   "#sportsinjury",
+   "#knee",
+   "#anatomy"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/patellar-tendon-tear/",
+   "https://www.orthoinfo.org/en/diseases--conditions/posterior-cruciate-ligament-injuries/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK430726/",
+   "https://www.orthoinfo.org/en/diseases--conditions/patellofemoral-pain-syndrome/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK542185/",
+   "https://www.orthoinfo.org/en/diseases--conditions/osgood-schlatter-disease-knee-pain/",
+   "https://www.nhs.uk/conditions/osgood-schlatter-disease/",
+   "https://www.orthoinfo.org/en/diseases--conditions/knee-bursitis/",
+   "https://www.nhs.uk/conditions/knee-pain/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend whose knees hurt on the stairs 🦵",
+  "music": "ambient-4"
+ }
+]

@@ -889,7 +889,7 @@ def info(q: dict, seconds: float) -> dict:
             "choices": [], "answer": "", "why": q["why"], "seconds": round(seconds, 2), "music": q["music"],
             "hashtags": q["hashtags"][:5], "sources": q["sources"], "credit": q["credit"], "send": q["send"],
             **{k: q[k] for k in ("caption_first", "caption_second", "caption_extra", "youtube_title", "first_comment", "hold",
-                                 "experiment") if q.get(k)}}  # "hold": waits for Yashas's OK (series.next_video)
+                                 "experiment", "goal") if q.get(k)}}  # "hold": waits for Yashas's OK (series.next_video)
 
 
 def release(folder: Path, ids: list[str], scale: float = 1.0) -> None:
@@ -979,7 +979,7 @@ def heard(wav: Path) -> str:
 def word_check(q: dict) -> list[tuple[str, str]]:
     """Voice every line and list the ones whisper hears differently (words only, ignoring case and punctuation)."""
     work = Path(tempfile.mkdtemp(prefix="say-"))
-    same = {"5": "five", "6": "six", "4": "four", "3": "three", "tendonitis": "tendinitis"}
+    same = {"5": "five", "6": "six", "7": "seven", "4": "four", "3": "three", "tendonitis": "tendinitis"}
     norm = lambda t: [same.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", re.sub(r"[\s-]+", " ", t.lower())).split()]  # noqa: E731
     bad = []
     for line, (wav, sec) in zip(q["script"], speak(q["script"], work)):

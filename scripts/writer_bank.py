@@ -224,6 +224,165 @@ TRIGGER = {"model": "hand", "orient": [15, -25, -15], "frame": HAND_FRAME,
                       "keys": [[0, -55, 0, 0], [1.0, -55, 0, 0], [1.12, 0, 0, 0], [2.6, 0, 0, 0]], "axes": AX}],
            "lit": RING, "pin": {"xyz": J["mcp4"]}, "focus": {"xyz": J["mcp4"]}, "zoom": 0.45, "chart_t": 1.6}
 
+# --- Dec 1 (2nd run): sequels of the knee hit (fmt-types-17: 71K views, 1.59% shares), per priority.md ------------
+# landmarks measured on the atlas meshes (Dec 1): the tibial tuberosity's front at about (-0.084, -0.005, 0.395),
+# the kneecap's front at y -0.0187, the lateral femoral epicondyle at (-0.116, 0.034, 0.46), the femoral head's
+# centre near (-0.078, 0.006, 0.863), the greater trochanter's outer face at (-0.1485, 0.012, 0.835)
+KJ = {"xyz": [-0.088, 0.028, 0.455]}  # the knee's hinge, as fmt-types-17 bends it
+KNEE_BONES = ["Femur.r", "Tibia.r", "Fibula.r", "Patella.r"]
+KNEE_FRAME = [[-0.14, -0.03, 0.3], [-0.03, 0.07, 0.58]]
+P_TENDON = {"name": "Patellar tendon", "from": pt("Patella.r", [0.5, 0.2, 0.0]), "to": pt("Tibia.r", [0.42, 0.0, 0.86]),
+            "width": 0.022, "thick": 0.0045}
+
+
+def bends(deg, n, step=0.45):
+    """Keys for n bends of the knee (fmt-types-17's jumper's knee: the shin swings back deg, then straightens)."""
+    keys = [[0, 0, 0, 0]]
+    for i in range(n):
+        keys += [[step * (2 * i + 1), deg, 0, 0], [step * (2 * i + 2), 0, 0, 0]]
+    return keys
+
+
+TENDON = {"model": "knee", "parts": KNEE_BONES, "orient": [0, 0, 55], "frame": KNEE_FRAME,
+          "moves": [{"parts": ["Patella.r"], "pivot": pt("Patella.r", [0.5, 0.5, 0.5], snap=False),
+                     "keys": [[0, 0, 0, 0], [0.15, -8, 0, 0, 0, 0.003, 0.022], [1.8, -8, 0, 0, 0, 0.003, 0.022]]}],
+          "bands": [P_TENDON],
+          "tears": [{"part": "Patellar tendon", "at": pt("Patellar tendon", [0.5, 0.5, 0.5]), "normal": [0, 0.25, 1],
+                     "groups": [1, 0], "gap": 0.004, "delay": 0.08}],
+          "lit": ["Patellar tendon", "Patella.r"], "hurt": ["Patellar tendon"],
+          "pin": pt("Patellar tendon", [0.5, 0.0, 0.3]), "zoom": 0.55, "chart_t": 1.0}
+
+PCL = old("hurt_knee", "acl")
+PCL.update({"orient": [0, 0, -75], "lit": ["Posterior cruciate ligament.r"], "hurt": ["Posterior cruciate ligament.r"],
+            "pin": pt("Posterior cruciate ligament.r", [0.5, 0.7, 0.5]), "chart_t": 1.0})
+PCL["moves"][0]["keys"] = [[0, 0, 0, 0], [0.22, 14, 0, 0, 0, 0.009, 0], [1.4, 14, 0, 0, 0, 0.009, 0],
+                           [2.4, 7, 0, 0, 0, 0.0045, 0]]
+PCL["tears"] = [{"part": "Posterior cruciate ligament.r", "at": pt("Posterior cruciate ligament.r", [0.5, 0.5, 0.5]),
+                 "normal": [0, 0.35, -0.94], "groups": [1, 0], "gap": 0.003, "delay": 0.1}]
+
+RUNNERS = old("hurt_knee", "jumpers")
+RUNNERS.pop("bands")
+RUNNERS.update({"lit": ["Patella.r"], "hurt": ["Patella.r"], "pulse": 1.2, "pin": pt("Patella.r", [0.5, 0.0, 0.5]),
+                "chart_t": 1.0})
+
+EPI = [-0.1205, 0.033, 0.462]  # just outside the lateral femoral epicondyle
+ITB = {"model": "knee", "parts": KNEE_BONES, "orient": [0, 0, 85], "frame": KNEE_FRAME,
+       "moves": [{"parts": ["Tibia.r", "Fibula.r"], "pivot": KJ, "keys": bends(40, 4)},
+                 {"parts": ["Patella.r"], "pivot": KJ, "keys": bends(28, 4)}],
+       "bands": [{"name": "IT band", "from": {"xyz": [-0.1215, 0.03, 0.6]}, "to": {"xyz": EPI}, "width": 0.02,
+                  "thick": 0.0025},
+                 {"name": "IT band end", "from": {"xyz": EPI}, "to": {"xyz": [-0.1095, 0.01, 0.414], "group": 1},
+                  "width": 0.016, "thick": 0.0025}],
+       "blobs": [{"name": "Sore spot", "at": {"xyz": [-0.1225, 0.033, 0.462]}, "size": [0.003, 0.009, 0.009],
+                  "kind": "disc", "grow": [0.1, 0.5]}],
+       "lit": ["IT band", "IT band end"], "hurt": ["Sore spot"], "pulse": 1.2, "pin": {"xyz": EPI},
+       "zoom": 0.55, "chart_t": 1.0}
+
+OSGOOD = {"model": "knee", "parts": KNEE_BONES, "orient": [0, 0, 70], "frame": KNEE_FRAME,
+          "moves": [{"parts": ["Tibia.r", "Fibula.r"], "pivot": KJ, "keys": bends(50, 3)},
+                    {"parts": ["Patella.r"], "pivot": KJ, "keys": bends(35, 3)}],
+          "bands": [{**P_TENDON, "from": pt("Patella.r", [0.5, 0.2, 0.0])}],
+          "blobs": [{"name": "Bump", "at": {"xyz": [-0.0855, -0.0068, 0.392], "group": 1}, "size": [0.0065, 0.0045, 0.009],
+                     "kind": "spur", "grow": [0.1, 1.4]}],
+          "lit": ["Patellar tendon"], "hurt": ["Bump"], "pulse": 1.2, "pin": {"xyz": [-0.0855, -0.011, 0.392], "group": 1},
+          "zoom": 0.5, "chart_t": 2.0}
+
+BURSA = {"model": "knee", "parts": KNEE_BONES, "orient": [0, 0, 60], "frame": KNEE_FRAME,
+         "moves": [{"parts": KNEE_BONES, "pivot": KJ, "keys": jolts([0.1, 0.8], 0.003)}],
+         "blobs": [{"name": "Bursa", "at": {"xyz": [-0.086, -0.0215, 0.447], "group": 1}, "size": [0.016, 0.006, 0.019],
+                    "kind": "disc", "grow": [0.2, 1.6]}],
+         "impacts": [0.1, 0.8], "hurt": ["Bursa"], "pulse": 1.2, "pin": {"xyz": [-0.086, -0.027, 0.447]},
+         "zoom": 0.5, "chart_t": 1.8}
+
+# --- the hip (model "thigh": the hip bone, the femur and the thigh muscles) ----------------------------------------
+HIP_FRAME = [[-0.16, -0.06, 0.7], [0.0, 0.1, 1.02]]
+HEAD = {"xyz": [-0.078, 0.006, 0.863]}  # the femoral head's centre
+DISLOC = {"model": "thigh", "parts": ["Hip bone.r", "Femur.r"], "orient": [0, 0, 90], "frame": HIP_FRAME,
+          "moves": [{"parts": ["Femur.r"], "pivot": HEAD,
+                     "keys": [[0, 0, 0, 0], [0.2, -20, 0, 12, 0, 0.028, 0.012], [1.8, -20, 0, 12, 0, 0.028, 0.012]]}],
+          "impacts": [0.1], "lit": ["Femur.r"], "hurt": ["Femur.r"], "pin": pt("Femur.r", [0.6, 0.5, 0.97]),
+          "zoom": 0.5, "chart_t": 1.2}
+POINTER = {"model": "thigh", "parts": ["Hip bone.r", "Femur.r"], "orient": [0, 0, 60], "frame": HIP_FRAME,
+           "moves": [{"parts": ["Hip bone.r", "Femur.r"], "pivot": HEAD, "keys": jolts([0.1], 0.006)}],
+           "blobs": [{"name": "Bruise", "at": {**pt("Hip bone.r", [0.0, 0.2, 0.9]), "group": 1}, "size": [0.009] * 3,
+                      "kind": "disc", "grow": [0.1, 0.4]}],
+           "impacts": [0.1], "lit": ["Hip bone.r"], "hurt": ["Bruise"], "pulse": 1.2,
+           "pin": pt("Hip bone.r", [0.0, 0.2, 0.9]), "zoom": 0.5, "chart_t": 1.0}
+TROCH = [-0.1485, 0.012, 0.835]
+HIP_BURSA = {"model": "thigh", "parts": ["Hip bone.r", "Femur.r"], "orient": [0, 0, 80], "frame": HIP_FRAME,
+             "blobs": [{"name": "Hip bursa", "at": {"xyz": [TROCH[0] - 0.003, TROCH[1], TROCH[2]]},
+                        "size": [0.0045, 0.011, 0.013], "kind": "disc", "grow": [0.1, 1.0]}],
+             "hurt": ["Hip bursa"], "pulse": 1.2, "pin": {"xyz": [TROCH[0] - 0.006, TROCH[1], TROCH[2]]},
+             "zoom": 0.5, "chart_t": 1.2}
+TFL = "Tensor fasciae latae.r"
+FLEXOR = {"model": "thigh", "parts": ["Hip bone.r", "Femur.r", RF, VL, VM, SAR, TFL], "orient": [0, 0, 20],
+          "frame": [[-0.16, -0.07, 0.66], [0.0, 0.09, 1.02]],
+          "tears": [{"part": RF, "at": pt(RF, [0.5, 0.4, 0.88]), "normal": [0, 0, 1], "gap": 0.005, "delay": 0.1}],
+          "lit": [RF], "hurt": [RF], "ghost": [VL, VM, SAR, TFL], "pin": pt(RF, [0.5, 0.0, 0.88]), "zoom": 0.5,
+          "chart_t": 1.0}
+NECK = old("follower", "femoral")  # fmt-types-15: cracks build up, then the neck gives
+
+# --- the lower back (model "spine"; fmt-types-11's shots, plus a compression fracture and the tailbone) -----------
+BACK_STRAIN, DISC, SPONDY, SLIP = (old("back", n) for n in ("strain", "disc", "stress", "slip"))
+TAILBONE = old("top_painful", "tailbone")
+SPINE = BACK_STRAIN["parts"]
+COMPRESS = {"model": "spine", "parts": SPINE, "orient": [0, 0, 100], "frame": [[-0.07, -0.03, 0.84], [0.07, 0.1, 1.19]],
+            "moves": [{"parts": SPINE, "pivot": {"xyz": [0, 0.03, 1.0]}, "keys": jolts([0.1], 0.004)}],
+            "blobs": [{**b, "at": {**b["at"], "group": 1}} for b in BACK_STRAIN["blobs"]],
+            "tears": [{"part": "Vertebra L1", **jagged({"xyz": [0.0, 0.004, 1.117]}, [0, 0.25, 1], 0.003, 18, 0.0016, 12)}],
+            "impacts": [0.1], "lit": ["Vertebra L1"], "hurt": ["Vertebra L1"], "pin": pt("Vertebra L1", [0.5, 0.0, 0.5]),
+            "zoom": 0.45, "chart_t": 1.0, "chart_frame": [[-0.07, -0.03, 1.0], [0.07, 0.1, 1.19]]}
+
+# --- the ankle, part 2 (model "leg"; fmt-types-10's shots and framing). Landmarks measured Dec 1: the medial
+# malleolus' tip at (-0.054, 0.032, 0.075), its most medial point (-0.046, 0.038, 0.085), the talus' lateral process
+# at (-0.096, 0.048, 0.059) just inside the fibula's tip, the tibia's front lip at (-0.070, 0.018, 0.096)
+ANKLE_FRAME = [[-0.15, -0.135, 0.0], [-0.03, 0.095, 0.2]]
+ANKLE_CHART = [[-0.15, -0.135, 0.0], [-0.03, 0.095, 0.15]]
+FOOT_GROUP = ANKLE["moves"][0]["parts"]  # the talus and everything below it
+TALUS_PIVOT = pt("Talus.r", [0.5, 0.5, 0.6], snap=False)
+BOTH = copy.deepcopy(ANKLE)
+BOTH.update({"orient": [0, 0, 5], "lit": ["Fibula.r", "Tibia.r"], "hurt": ["Fibula.r", "Tibia.r"],
+             "focus": {"xyz": [-0.078, 0.04, 0.085]}, "zoom": 0.55})  # the close-up holds both bumps
+BOTH["tears"].append({"part": "Tibia.r", "at": {"xyz": [-0.056, 0.035, 0.094]}, "normal": [0.6, 0, -0.8],
+                      "groups": [1, 0], "gap": 0.004, "chips": 20, "delay": 0.08})
+INSIDE = {"model": "leg", "parts": ANKLE["parts"], "orient": [0, 0, -80], "frame": ANKLE_FRAME,
+          "moves": [{"parts": FOOT_GROUP, "pivot": TALUS_PIVOT,
+                     "keys": [[0, 0, 0, 0], [0.18, 0, 24, 0], [1.4, 0, 22, 0], [2.4, 0, 9, 0]]}],
+          "bands": [{"name": "Deltoid ligament", "from": {"xyz": [-0.048, 0.034, 0.083]},
+                     "to": {"xyz": [-0.051, 0.04, 0.058], "group": 1}, "width": 0.012, "thick": 0.003}],
+          "tears": [{"part": "Deltoid ligament", "at": pt("Deltoid ligament", [0.5, 0.5, 0.5]), "normal": [0, 0, 1],
+                     "groups": [0, 1], "gap": 0.002, "delay": 0.1}],
+          "lit": ["Deltoid ligament"], "hurt": ["Deltoid ligament"], "pin": pt("Deltoid ligament", [0.5, 0.5, 0.5]),
+          "focus": {"xyz": [-0.05, 0.037, 0.07]}, "zoom": 0.42, "chart_t": 1.0, "chart_frame": ANKLE_CHART}
+SNOW = {"model": "leg", "parts": ANKLE["parts"], "orient": [0, 0, 90], "frame": ANKLE_FRAME,
+        "moves": [{"parts": FOOT_GROUP, "pivot": TALUS_PIVOT,
+                   "keys": [[0, 0, 0, 0], [0.12, -14, 0, 0, 0, 0, -0.002], [0.3, -14, 0, 0], [1.6, -6, 0, 0]]}],
+        "tears": [{"part": "Talus.r", "at": {"xyz": [-0.0915, 0.048, 0.059]}, "normal": [-1, 0, -0.2], "gap": 0.002,
+                   "chips": 12, "delay": 0.1}],
+        "impacts": [0.1], "lit": ["Talus.r"], "hurt": ["Talus.r"], "ghost": ["Fibula.r"],
+        "pin": {"xyz": [-0.0965, 0.048, 0.059], "group": 1}, "focus": {"xyz": [-0.094, 0.045, 0.062]},
+        "zoom": 0.4, "chart_t": 1.0, "chart_frame": ANKLE_CHART}
+ACH = old("ankle", "achilles")
+ACH.pop("tears")
+ACH["moves"][0]["keys"] = [[0, 0, 0, 0], [0.4, 18, 0, 0], [0.8, 0, 0, 0], [1.2, 18, 0, 0], [1.6, 0, 0, 0],
+                           [2.0, 18, 0, 0], [2.4, 0, 0, 0]]
+ACH.update({"pulse": 1.2, "pin": pt("Achilles tendon", [0.5, 0.5, 0.3])})
+SPURS = [{"name": "Shin spur", "at": {"xyz": [-0.07, 0.0165, 0.094]}, "size": [0.006, 0.003, 0.004], "kind": "spur",
+          "grow": [0.1, 0.8]},
+         {"name": "Talus spur", "at": {"xyz": [-0.072, 0.0135, 0.074], "group": 1}, "size": [0.006, 0.003, 0.004],
+          "kind": "spur", "grow": [0.1, 0.8]}]
+IMPINGE = {"model": "leg", "parts": ANKLE["parts"], "orient": [0, 0, 90], "frame": ANKLE_FRAME,
+           "moves": [{"parts": FOOT_GROUP, "pivot": TALUS_PIVOT,
+                      "keys": [[0, 0, 0, 0], [0.9, 0, 0, 0], [1.3, -18, 0, 0], [1.8, 0, 0, 0], [2.2, -18, 0, 0],
+                               [2.7, 0, 0, 0]]}],
+           "blobs": SPURS, "hurt": ["Shin spur", "Talus spur"], "pulse": 1.2, "pin": {"xyz": [-0.07, 0.012, 0.09]},
+           "focus": {"xyz": [-0.071, 0.016, 0.084]}, "zoom": 0.4, "chart_t": 1.6, "chart_frame": ANKLE_CHART}
+WEAK = old("ankle", "rolled")
+WEAK.pop("tears")
+WEAK["moves"][0]["keys"] = [[0, 0, 0, 0], [0.25, 0, -25, 0], [0.6, 0, 0, 0], [0.95, 0, -25, 0], [1.3, 0, 0, 0],
+                            [1.65, 0, -25, 0], [2.0, 0, 0, 0]]
+WEAK.update({"pulse": 1.2})
+
 ITEMS = [
     every("fmt-types-31", "hurt_foot", "foot", "One of them happens in the dark.", [
         ty("toe", "BROKEN TOE", ["Broken toe", "stub it hard"], "snap",
@@ -466,7 +625,231 @@ ITEMS = [
         "Teens and adults who play ball sports, climb, ski or lift, and anyone who has punched something in anger: "
         "nearly everyone has jammed a finger. They send it to the friend who punched a wall (a tease, with a real "
         "warning in it), and comment which one they've had."),
+    every("fmt-types-39", "hurt_knee_2", "knee", "These are the ones we missed.", [
+        ty("tendon", "TORN TENDON", ["Kneecap tendon", "a hard landing"], "pop",
+           ["Torn tendon. Land hard from a jump,",
+            f"and the thick tendon below your kneecap can {TEAR} right through.",
+            "Your kneecap rides up, and you can't straighten your leg."], TENDON),
+        ty("pcl", "TORN PCL", ["Torn PCL", "the dashboard injury"], "pop",
+           ["Torn [PCL](pˈiː sˈiː ˈɛl). In a car crash, your bent knee slams into the dashboard,",
+            "your shin is shoved backward,",
+            "and the ligament behind the ACL, inside your knee, gives way."], PCL),
+        ty("runners", "RUNNER'S KNEE", ["Runner's knee", "stairs and squats"], "thud",
+           ["Runner's knee. A dull ache around or behind your kneecap.",
+            "It gets worse on stairs, in squats,",
+            "or after sitting a long time with your knees bent."], RUNNERS),
+        ty("itband", "IT BAND", ["IT band", "outside of the knee"], "thud",
+           ["IT band syndrome. A long band of tissue runs down the outside of your thigh.",
+            "In runners and cyclists, it gets sore where it crosses the knee,",
+            "so the outside of the knee hurts with every stride."], ITB),
+        ty("osgood", "TEEN KNEE BUMP", ["Teen knee bump", "Osgood-Schlatter"], "thud",
+           ["Teen knee bump. In kids in a growth spurt who run and jump,",
+            "the kneecap tendon pulls on the growing top of the shin bone,",
+            "and a sore bump forms just below the knee."], OSGOOD),
+        ty("bursa", "HOUSEMAID'S KNEE", ["Knee bursitis", "lots of kneeling"], "thud",
+           ["Housemaid's knee. Kneel a lot, like plumbers, roofers and gardeners do,",
+            "and a small cushion of fluid in front of your kneecap swells up."], BURSA),
+    ], ["tendon", "pcl", "osgood", "itband"],
+        ["Can't straighten your leg, or it gives way? Get it checked.", "Which one have *you* had?"],
+        "Send this to the friend whose knees hurt on the stairs 🦵",
+        "Patellar tendon tear: the patellar tendon runs from the bottom of the kneecap to the top of the shinbone "
+        "(the tibial tuberosity); it can tear, often completely, when landing awkwardly from a jump with the knee "
+        "partly bent; with a complete tear the kneecap can move up into the thigh and the person can't straighten "
+        "the knee (AAOS OrthoInfo). PCL tear: the posterior cruciate ligament, inside the knee behind the ACL, keeps "
+        "the shinbone from moving too far backward; a classic cause is the bent knee hitting the dashboard in a car "
+        "crash, which pushes the shinbone backward ('dashboard injury'); in sports, a fall onto a bent knee "
+        "(OrthoInfo; StatPearls). Runner's knee (patellofemoral pain syndrome): a dull pain around or behind the "
+        "kneecap, worse going up or down stairs, squatting, kneeling or sitting a long time with the knees bent "
+        "(OrthoInfo; NHS). IT band syndrome: the iliotibial band runs along the outside of the thigh from the hip to "
+        "just below the knee; in runners and cyclists it gets irritated where it crosses the outside of the knee "
+        "(the lateral femoral epicondyle), causing pain there (StatPearls). Osgood-Schlatter disease: in children in "
+        "a growth spurt who run and jump, the patellar tendon pulls on the growth plate at the top of the shinbone "
+        "(the tibial tuberosity), causing a painful bump below the knee; it usually goes away when growth stops "
+        "(OrthoInfo; NHS). Housemaid's knee (prepatellar bursitis): the bursa, a small fluid-filled sac in front of "
+        "the kneecap, swells, often from kneeling a lot, as plumbers, roofers, carpet layers and gardeners do "
+        "(OrthoInfo; NHS). A knee you can't straighten, or one that gives way: get it checked.",
+        ["https://www.orthoinfo.org/en/diseases--conditions/patellar-tendon-tear/",
+         "https://www.orthoinfo.org/en/diseases--conditions/posterior-cruciate-ligament-injuries/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK430726/",
+         "https://www.orthoinfo.org/en/diseases--conditions/patellofemoral-pain-syndrome/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK542185/",
+         "https://www.orthoinfo.org/en/diseases--conditions/osgood-schlatter-disease-knee-pain/",
+         "https://www.nhs.uk/conditions/osgood-schlatter-disease/",
+         "https://www.orthoinfo.org/en/diseases--conditions/knee-bursitis/",
+         "https://www.nhs.uk/conditions/knee-pain/"],
+        ["#kneepain", "#runnersknee", "#sportsinjury", "#knee", "#anatomy"], "ambient-4",
+        "Runners, cyclists, teen athletes and their parents, and anyone who kneels for work: the knee hit "
+        "(fmt-types-17: 71K views, 973 shares) showed nearly everyone has a knee story. They send it to the friend "
+        "whose knees hurt on the stairs (a tease that's also help: runner's knee is the stairs one), parents send "
+        "it about a teen's sore bump, and the chart is their own knee history (comment which one)."),
+    every("fmt-types-40", "hurt_hip", "hip", "One can happen from a simple fall.", [
+        ty("hip", "BROKEN HIP", ["Broken hip", "a fall, older adults"], "snap",
+           ["Broken hip. It's really the top of your thigh bone.",
+            "In older adults, a simple fall from standing can do it."], HIP),
+        ty("disloc", "DISLOCATED HIP", ["Dislocated hip", "the dashboard"], "pop",
+           ["[Dislocated](dˈɪsloʊkˌeɪɾᵻd) hip. In a car crash, your knee slams into the dashboard,",
+            "and the ball of your thigh bone is shoved out the back of its socket.",
+            "That's an emergency."], DISLOC),
+        ty("pointer", "HIP POINTER", ["Hip pointer", "a hit to the ridge"], "thud",
+           ["Hip pointer. A helmet or a hard fall hits the top ridge of your hip bone,",
+            "and it bruises deep and hurts every time you move."], POINTER),
+        ty("flexor", "HIP FLEXOR", ["Hip flexor strain", "sprinting, kicking"], "pop",
+           ["Hip flexor strain. Sprint or kick hard,",
+            f"and a muscle at the front of your hip, the one that lifts your thigh, can {TEAR}."], FLEXOR),
+        ty("bursa", "HIP BURSITIS", ["Hip bursitis", "can't lie on that side"], "thud",
+           ["Hip bursitis. A small fluid sac over the bony point on the outside of your hip",
+            "gets irritated, so lying on that side hurts."], HIP_BURSA),
+        ty("stress", "STRESS FRACTURE", ["Stress fracture", "too many miles"], "snap",
+           ["Stress fracture. Add running miles too fast,",
+            "and tiny cracks build up in the neck of your thigh bone, near the hip.",
+            "[Groin](ɡɹˈɔɪn) pain when you run? Get it checked fast."], NECK),
+    ], ["hip", "disloc", "pointer", "flexor"],
+        ["Can't put weight on it after a fall? Get it checked right away.", "Which one have *you* had?"],
+        "Send this to the parent who still climbs on chairs to reach things 🦴",
+        "Hip fracture: a break of the upper part of the thigh bone (femur), just below the hip joint; in older adults "
+        "most come from a fall, often from standing height (AAOS OrthoInfo; StatPearls). Hip dislocation: the ball "
+        "of the femur is forced out of its socket; most are posterior (out the back), classically when the bent knee "
+        "hits the dashboard in a car crash; it is a medical emergency (OrthoInfo; StatPearls). Hip pointer: a bruise "
+        "of the iliac crest, the top ridge of the hip bone, from a direct blow such as a helmet or a fall in contact "
+        "sports; it hurts to move (StatPearls). Hip flexor strain: a tear in one of the muscles at the front of the "
+        "hip that lift the thigh (the iliopsoas and the rectus femoris), often from sprinting or kicking "
+        "(StatPearls; Cleveland Clinic). Hip bursitis (trochanteric bursitis): the bursa, a small fluid-filled sac "
+        "over the bony point of the hip (the greater trochanter), gets irritated; the pain is at the outside of the "
+        "hip and is worse lying on that side (OrthoInfo). Femoral neck stress fracture: small cracks in the neck of "
+        "the femur from repeated loading, often in runners who increase their training too fast; groin pain with "
+        "activity; it can break all the way through, so it needs prompt care (OrthoInfo; StatPearls). Can't put "
+        "weight on the leg after a fall: get it checked right away.",
+        ["https://www.orthoinfo.org/en/diseases--conditions/hip-fractures/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK557514/",
+         "https://www.orthoinfo.org/en/diseases--conditions/hip-dislocation/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK459319/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK538203/",
+         "https://my.clevelandclinic.org/health/diseases/22626-hip-flexor-strain",
+         "https://www.orthoinfo.org/en/diseases--conditions/hip-bursitis/",
+         "https://www.orthoinfo.org/en/diseases--conditions/stress-fractures/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK554538/"],
+        ["#hippain", "#hipinjury", "#sportsinjury", "#hip", "#anatomy"], "ambient-2",
+        "Runners, football and hockey players, dancers, and anyone with an aging parent: the knee hit's audience, one "
+        "joint up. Adults send it to the parent who still climbs on chairs to reach things (protect: a fall from "
+        "standing is how older adults break a hip), athletes to a teammate with a hip pointer, and they comment which "
+        "one they've had."),
+    every("fmt-types-41", "hurt_lower_back", "lower back", "You've probably had one.", [
+        ty("compress", "CRUSHED VERTEBRA", ["Compression", "thin bones"], "snap",
+           ["Crushed vertebra. When bones are thin from osteoporosis,",
+            "a hard fall, or even a lift, can crack a vertebra",
+            "and squash it flatter. It's called a compression fracture."], COMPRESS),
+        ty("strain", "MUSCLE STRAIN", ["Muscle strain", "lift or twist wrong"], "pop",
+           ["Muscle strain. Lift or twist wrong,", "and a muscle in your lower back gets overstretched.",
+            "It's very common, and usually gets better in a few weeks."], BACK_STRAIN),
+        ty("disc", "HERNIATED DISC", ["Herniated disc", "pain down the leg"], "pop",
+           ["Herniated disc. The soft center of a disc between two vertebrae pushes out",
+            "and presses on a nerve. That's the top cause of sciatica:", "pain shooting down your leg."], DISC),
+        ty("stress", "STRESS FRACTURE", ["Stress fracture", "arching sports"], "snap",
+           ["Stress fracture. In teens whose sport arches the back,",
+            "like gymnastics, a thin bridge at the back of a vertebra can crack."], SPONDY),
+        ty("slip", "SLIPPED VERTEBRA", ["Slipped vertebra", "one slides forward"], "thud",
+           ["Slipped vertebra. One vertebra slides forward over the one below.",
+            "It's called [spondylolisthesis](spˌɑːndɪloʊlɪsθˈiːsɪs)."], SLIP),
+        ty("tailbone", "BROKEN TAILBONE", ["Broken tailbone", "a fall onto it"], "snap",
+           ["Broken tailbone. Slip on ice and land on your butt,",
+            "and the tailbone at the bottom of your spine can crack.",
+            "Then it hurts every time you sit down."], TAILBONE),
+    ], ["compress", "tailbone", "disc", "strain"],
+        ["Back pain with a numb [groin](ɡɹˈɔɪn), or bladder trouble? Go to the ER.",
+         "Which one have *you* had?"],
+        "Send this to the friend who lifts with their back 🏋️",
+        "Vertebral compression fracture: a vertebra cracks and loses height; in people with osteoporosis it can "
+        "happen from a minor fall or even everyday activities like lifting, bending or coughing (OrthoInfo; "
+        "StatPearls). Low back muscle strain: overstretching or tearing of back muscles, often from lifting or "
+        "twisting; very common, and most get better within weeks (OrthoInfo; NHS). Herniated disc: the soft centre "
+        "of an intervertebral disc pushes out through its tough outer ring and can press on a nerve root; it is the "
+        "most common cause of sciatica, pain that shoots down the leg (OrthoInfo; StatPearls). Spondylolysis: a "
+        "stress fracture of the pars interarticularis, a thin bridge of bone at the back of a vertebra, most "
+        "common in teens in sports that repeatedly arch the back, such as gymnastics (OrthoInfo). "
+        "Spondylolisthesis: one vertebra slips forward over the one below it (OrthoInfo). Broken tailbone (coccyx "
+        "fracture): usually from falling backward onto it, as when slipping on ice; sitting hurts (Cleveland "
+        "Clinic; StatPearls). Back pain with numbness in the groin or loss of bladder control can be cauda equina "
+        "syndrome: go to the ER (NHS; StatPearls).",
+        ["https://www.orthoinfo.org/en/diseases--conditions/osteoporosis-and-spinal-fractures/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK448171/",
+         "https://www.orthoinfo.org/en/diseases--conditions/low-back-pain/",
+         "https://www.orthoinfo.org/en/diseases--conditions/herniated-disk-in-the-lower-back/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK441822/",
+         "https://www.orthoinfo.org/en/diseases--conditions/spondylolysis-and-spondylolisthesis/",
+         "https://my.clevelandclinic.org/health/diseases/21970-broken-tailbone",
+         "https://www.nhs.uk/conditions/cauda-equina-syndrome/"],
+        ["#backpain", "#lowerbackpain", "#herniateddisc", "#sciatica", "#anatomy"], "ambient-5",
+        "Gym-goers, movers, nurses, warehouse workers, gymnasts and their parents, and anyone with an aging parent: "
+        "most adults have hurt their lower back. They send it to the friend who lifts with their back (a tease with "
+        "a real warning), and the closing chart is their own back history (comment which one). Built as an injury "
+        "video (things breaking on screen), not the back-pain list that flopped (fmt-types-11)."),
+    every("fmt-types-42", "hurt_ankle_2", "ankle", "You've probably had one.", [
+        ty("both", "BOTH SIDES", ["Both broken", "a bad twist"], "snap",
+           ["Both sides broken. A bad twist can snap",
+            "the bony bumps on both sides of your ankle at once.", "Breaks like this often need surgery."], BOTH),
+        ty("snow", "SNOWBOARDER'S", ["Snowboarder's", "a hard landing"], "snap",
+           ["Snowboarder's ankle. A hard landing while snowboarding",
+            "can break a small piece off the outside of the talus, the bone under your shin.",
+            "It's often mistaken for a sprain."], SNOW),
+        ty("inside", "INSIDE SPRAIN", ["Inside sprain", "foot rolls outward"], "pop",
+           ["Inside sprain. Your foot rolls outward,",
+            f"and the thick ligament on the inside of your ankle stretches or {TEARS}.",
+            "It's much rarer than rolling it inward."], INSIDE),
+        ty("achilles", "ACHILLES PAIN", ["Achilles pain", "too much, too soon"], "thud",
+           ["Achilles tendinitis. Run or jump more than you're used to,",
+            "and the tendon at the back of your heel gets sore and stiff,", "worst first thing in the morning."], ACH),
+        ty("spurs", "FOOTBALLER'S", ["Footballer's", "bone spurs"], "thud",
+           ["Footballer's ankle. Bone spurs grow on the front of your ankle,",
+            "and they pinch when your foot bends all the way up, like in a deep squat."], IMPINGE),
+        ty("weak", "UNSTABLE ANKLE", ["Unstable ankle", "it keeps giving way"], "thud",
+           ["Unstable ankle. Roll the same ankle again and again,",
+            "and the stretched ligaments stop holding it steady,", "so it keeps giving way."], WEAK),
+    ], ["both", "snow", "inside", "weak"],
+        ["Can't take four steps on it? Get it checked.", "Which one have *you* had?"],
+        "Send this to the friend who's rolled the same ankle ten times 🏀",
+        "Bimalleolar fracture: both the lateral malleolus (the end of the fibula, the bump on the outside of the "
+        "ankle) and the medial malleolus (the end of the tibia, the bump on the inside) break, usually from twisting "
+        "or rolling the ankle; because the ankle becomes unstable, most need surgery (AAOS OrthoInfo). Snowboarder's "
+        "ankle: a fracture of the lateral process of the talus, the bone that sits under the shinbone, common in "
+        "snowboarders; it is often mistaken for an ankle sprain and missed on first X-rays (StatPearls). Medial "
+        "(inside) ankle sprain: the deltoid ligament on the inner side of the ankle is stretched or torn when the "
+        "foot rolls outward (eversion); it is much less common than the usual outside sprain from rolling the foot "
+        "inward (StatPearls). Achilles tendinitis: overuse irritation of the Achilles tendon at the back of the "
+        "heel, often from a sudden increase in running or jumping; pain and stiffness are typically worst in the "
+        "morning (OrthoInfo). Footballer's ankle (anterior ankle impingement): bone spurs on the front of the tibia "
+        "and the talus pinch the front of the ankle when the foot bends all the way up, as in a deep squat (StatPearls). Chronic "
+        "ankle instability: after repeated sprains, the stretched outer ligaments no longer hold the ankle steady, "
+        "so it keeps giving way (OrthoInfo). Unable to take four steps on the ankle after an injury: get it "
+        "checked (the Ottawa ankle rules).",
+        ["https://www.orthoinfo.org/en/diseases--conditions/ankle-fractures-broken-ankle/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK542324/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK459212/",
+         "https://www.orthoinfo.org/en/diseases--conditions/achilles-tendinitis/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK559293/",
+         "https://www.orthoinfo.org/en/diseases--conditions/chronic-ankle-instability/",
+         "https://www.ncbi.nlm.nih.gov/books/NBK537058/"],
+        ["#ankleinjury", "#anklesprain", "#sportsinjury", "#snowboarding", "#anatomy"], "ambient-4",
+        "Basketball, soccer and volleyball players, runners and snowboarders: the ankle winner (fmt-types-10, 84K) "
+        "and the knee hit (fmt-types-17, 71K) showed nearly everyone has rolled an ankle. They send it to the friend "
+        "who's rolled the same ankle ten times (a tease that's also help: the unstable ankle is that friend), and the chart "
+        "is their own ankle history (comment which one)."),
 ]
+
+def sequel(item, part=2):
+    """A numbered sequel of an "every way" video (fmt-types-39: the knee hit's part 2): the same big title from frame 0
+    with ", PART 2", "six more" instead of "the six big ones"."""
+    file, q = item
+    n = len(q["types"])
+    words = {2: "two", 3: "three"}[part]
+    base = q["title"].split(":")[0]
+    q.update({"title": f"{base}, part {part}: {n} more", "hook_title": f"{q['hook_title']}, PART {part}",
+              "hook": q["hook"].replace(base + ".", f"{base}, part {words}."),
+              "question": q["question"].replace(f"{n} ways", f"{n} more ways"), "intro": f"Here are {n} more.",
+              "grid_title": "MORE " + q["grid_title"]})
+    return file, q
+
+
+ITEMS = [sequel(i) if i[1]["id"] in ("fmt-types-39", "fmt-types-42") else i for i in ITEMS]
 
 if __name__ == "__main__":
     for file, q in ITEMS:
