@@ -571,7 +571,8 @@ def promote_pass(state: dict, now: datetime | None = None) -> None:
     vids = [v for v in vids if v["id"] not in {vid for _, vid in pinned}]
     coming = any(j["kind"] == "deepdive" and j["status"] in ("waiting", "rendering") for j in jobs())
     experiments = {v["id"] for n in indexes for v in indexes[n] if v.get("experiment")} | set(state.get("experiments", []))
-    pairs = pinned + pick_slots(vids, hist, now, pending, coming, set(state.get("avoid_slots", [])), experiments,
+    pairs = pinned + pick_slots(vids, hist, now, pending, coming,
+                                set(state.get("avoid_slots", [])) | set(state.get("pins", {})), experiments,
                                 state.get("mix"), goals)
     if not pairs:
         log(f"promote: nothing to do ({len(vids)} ready, no free quiz slot for them)" if vids else "promote: no ready studio video")
