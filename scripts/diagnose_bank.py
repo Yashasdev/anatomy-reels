@@ -425,7 +425,180 @@ jaw = {
     "send": "Send this to the friend who clenches their jaw when stressed 😬",
 }
 
-items = [tennis, heel, hamstring, phone, wrist, night, jaw]
+# --- 16: chest pain after a week of coughing (the rib cartilage: costochondritis), the heart the trap ---------------
+CHEST = PARTS["chest"]
+CC = [f"Costal cartilage of {n} rib.l" for n in ("second", "third", "fourth", "fifth")]
+CC_PIN = pt("Costal cartilage of fourth rib.l", [0.0, 0.0, 0.5])
+STERNUM_SIDE = pt("Costal cartilage of fourth rib.l", [0.0, 0.0, 0.5])
+# the atlas heart is stored y-up (its valves sit at the origin), so only the four chambers, turned upright
+HEART = ["Right atrium", "Right ventricle", "Left atrium", "Left ventricle"]
+cough = {
+    "id": "fmt-diagnose-16",
+    "subtitle": "The cough that hurts",
+    "for": "Anyone who's had a bad cold or chest infection and a sore chest after it; they send it to the friend who's "
+           "been coughing for a week and now holds their chest (help: it names a common, usually harmless pain, and "
+           "it says plainly that new chest pain still gets checked).",
+    "hook_title": "CHEST PAIN AFTER A WEEK OF COUGHING",
+    "lines": {
+        "case": ["After a week of coughing, a sharp pain next to your breastbone appears.",
+                 "Pressing on the spot, or taking a deep breath, makes it worse."],
+        "ask": ["Where is the pain coming from?", "Comment your answer."],
+        "reveal": ["It's A, the rib cartilage.",
+                   "Cartilage joins your upper ribs to your breastbone,",
+                   "and it can get inflamed and sore."],
+        "trap": ["The heart is the trap.",
+                 "Rib cartilage pain can feel like a heart attack.",
+                 "So never guess. Get new chest pain checked right away,",
+                 "and if it might be a heart attack, call [911](nˈaɪn wˈʌn wˈʌn)."],
+        "send": ["Send this to the friend who's been coughing for a week."],
+    },
+    "question": "Where is the pain coming from?",
+    "choices": ["Rib cartilage", "Lung", "Breastbone", "Heart"],
+    "answer": "A", "trap": "D",
+    "symptom_label": "NEXT TO THE BREASTBONE",
+    "answer_label": "RIB CARTILAGE",
+    "trap_label": "TRAP: HEART",
+    "shows": {
+        "case": show("chest", orient=[0, 0, 15], pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=STERNUM_SIDE,
+                     zoom=0.6, **pain(STERNUM_SIDE, 0.016)),
+        "question": show("chest", orient=[0, 0, 10], pin=CC_PIN, zoom=0.9),
+        "answer": show("chest", orient=[0, 0, 20], lit=CC, hurt=CC, pin=CC_PIN, focus=CC_PIN, zoom=0.55),
+        "trap": show("heart", parts=HEART, orient=[90, 0, 0], frame=[[-0.037, 1.237, -0.032], [0.082, 1.346, 0.081]],
+                     hurt=HEART, pin=pt("Left ventricle", [0.7, 0.4, 0.9]), focus={"xyz": [0.016, 1.29, 0.04]},
+                     zoom=1.25),
+        "send": show("chest", orient=[0, 0, 15], lit=CC, pin=CC_PIN, zoom=0.95),
+    },
+    "why": "Costochondritis is inflammation of the costal cartilage, the cartilage that joins the upper ribs to the "
+           "breastbone (sternum). It causes sharp chest pain next to the breastbone that gets worse when "
+           "you press on the spot, breathe deeply or cough; it can follow a chest infection or a lot of coughing, and "
+           "it usually gets better on its own. The heart (D) is the trap: costochondritis pain can feel like a heart "
+           "attack, and the two can't be told apart safely at home, so new chest pain should be checked by a doctor right "
+           "away. Chest pain or discomfort that could be a heart attack (even if it starts mild), or chest pain with "
+           "shortness of breath, a cold sweat, or pain spreading to the arm or jaw, means calling 911.",
+    "hashtags": ["#chestpain", "#costochondritis", "#anatomy", "#nursingstudent", "#premed"],
+    "sources": ["https://www.nhs.uk/conditions/costochondritis/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK532931/",
+                "https://my.clevelandclinic.org/health/diseases/15977-costochondritis",
+                "https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack"],
+    "send": "Send this to the friend who's been coughing for a week 🤧",
+}
+
+# --- 17: the pebble in your shoe (Morton's neuroma: the nerve between the 3rd and 4th toes), a metatarsal the trap --
+M3, M4 = "Third metatarsal bone.r", "Fourth metatarsal bone.r"
+NEURO = "Interdigital nerve"
+# under the sole, in the gap between the third and fourth metatarsals, out to the web between the third and fourth toes
+TOES_NERVE = [{"name": NEURO, "from": {"xyz": [-0.103, -0.035, 0.011]}, "to": {"xyz": [-0.116, -0.094, 0.008]},
+               "width": 0.0032, "thick": 0.0026, "kind": "nerve"}]
+NEURO_AT = {"xyz": [-0.1095, -0.071, 0.0095]}  # the thickening: between the metatarsal heads
+NEUROMA = {"blobs": [{"name": "Neuroma", "at": NEURO_AT, "size": [0.0042, 0.0075, 0.0034], "kind": "nerve"}]}
+NEURO_PIN = {"part": "Neuroma", "at": [0.5, 0.5, 0.5]}
+BALL = NEURO_AT
+pebble = {
+    "id": "fmt-diagnose-17",
+    "subtitle": "The pebble in your shoe",
+    "for": "People who walk or stand all day, runners, and anyone who wears tight or high-heeled shoes; they send it to "
+           "the friend who keeps checking their shoe for a stone that isn't there (help: it names the pain, and the "
+           "fix often starts with roomier shoes).",
+    "hook_title": "FEELS LIKE A PEBBLE IN YOUR SHOE",
+    "lines": {
+        "case": ["It feels like you're standing on a pebble, but your shoe is empty.",
+                 "The ball of your foot burns, and it's worst in tight shoes."],
+        "ask": ["Which structure is it?", "Comment your answer."],
+        "reveal": ["It's D, the interdigital nerve.",
+                   "A nerve, usually between your third and fourth toes, gets squeezed,",
+                   "and the tissue around it thickens.",
+                   "That's called a Morton's [neuroma](nʊɹˈoʊmə)."],
+        "trap": ["Metatarsal bone is the trap.",
+                 "A stress fracture there usually comes from too much running or walking,",
+                 "and the bone itself is sore when you press on it."],
+        "send": ["Send this to the friend who keeps checking their shoe for a stone."],
+    },
+    "question": "Which structure is it?",
+    "choices": ["Plantar fascia", "Metatarsal bone", "Big toe joint", "Interdigital nerve"],
+    "answer": "D", "trap": "B",
+    "symptom_label": "BALL OF THE FOOT",
+    "answer_label": "NERVE BETWEEN THE TOES",
+    "trap_label": "TRAP: METATARSAL BONE",
+    "shows": {
+        "case": show("foot", parts=FOOT_BONES, orient=[-50, 0, -40], frame=FOOT_FRAME,
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=BALL, zoom=0.55, **pain(BALL, 0.008)),
+        "question": show("foot", parts=FOOT_BONES, orient=[-40, 0, -30], frame=FOOT_FRAME, pin=pt(M3, [0.0, 0.1, 0.1]),
+                         zoom=0.8),
+        "answer": show("foot", parts=FOOT_BONES, orient=[-55, 0, -40], frame=FOOT_FRAME, bands=TOES_NERVE, **NEUROMA,
+                       lit=[NEURO, "Neuroma"], hurt=["Neuroma"], pin=NEURO_PIN, focus=NEURO_AT, zoom=0.5),
+        "trap": show("foot", parts=FOOT_BONES, orient=[-55, 0, -40], frame=FOOT_FRAME, hurt=["Second metatarsal bone.r"],
+                     pin=pt("Second metatarsal bone.r", [0.5, 0.5, 1.0]), focus=pt("Second metatarsal bone.r", [0.5, 0.5, 1.0]),
+                     zoom=0.55),
+        "send": show("foot", parts=FOOT_BONES, orient=[-50, 0, -40], frame=FOOT_FRAME, bands=TOES_NERVE, **NEUROMA,
+                     lit=[NEURO, "Neuroma"], pin=NEURO_PIN, focus=NEURO_AT, zoom=0.85),
+    },
+    "why": "A Morton's neuroma is a thickening of the tissue around one of the nerves leading to the toes (an "
+           "interdigital nerve), most often between the third and fourth toes. It causes a burning pain in the ball of "
+           "the foot, often with the feeling of standing on a pebble or a fold in the sock, and sometimes numbness or "
+           "tingling in the toes; tight, narrow shoes and high heels make it worse. A metatarsal stress fracture (B) is "
+           "the trap: it's a small crack in a long bone of the foot (the second metatarsal is a common one), usually from "
+           "repeated stress such as running or a lot of walking, and the bone itself is tender to touch.",
+    "hashtags": ["#footpain", "#mortonsneuroma", "#anatomy", "#podiatry", "#physicaltherapy"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/mortons-neuroma/",
+                "https://www.nhs.uk/conditions/mortons-neuroma/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK470249/",
+                "https://www.orthoinfo.org/en/diseases--conditions/stress-fractures-of-the-foot-and-ankle/"],
+    "send": "Send this to the friend who keeps checking their shoe for a stone 👟",
+}
+
+# --- 18: the big toe that wakes you at night (gout), a bunion the trap --------------------------------------------
+MT1, PP1 = "First metatarsal bone.r", "Proximal phalanx of first finger of foot.r"
+TOE_JOINT = pt(MT1, [0.8, 0.0, 0.7])  # the big toe's knuckle (first metatarsophalangeal joint), top and inner side
+gout = {
+    "id": "fmt-diagnose-18",
+    "subtitle": "The big toe at night",
+    "for": "Adults, especially men over 40 and anyone with a parent who's had it; they send it to the dad or uncle whose "
+           "big toe flares up after a big dinner (help and a gentle tease: it names the cause, and it's treatable).",
+    "hook_title": "YOUR BIG TOE WAKES YOU UP AT NIGHT",
+    "lines": {
+        "case": ["Your big toe wakes you up at night: red, hot and swollen.",
+                 "Even the weight of a bed sheet on it hurts."],
+        "ask": ["What's causing it?", "Comment your answer."],
+        "reveal": ["It's C, the uric acid crystals.",
+                   "That's gout. When there's too much uric acid in your blood,",
+                   "it can form sharp crystals in a joint, most often the big toe."],
+        "trap": ["A [bunion](bˈʌnjən) is the trap.", "It's a bony bump on that same joint,",
+                 "but it forms slowly over time. It doesn't appear overnight."],
+        "send": ["Send this to the uncle whose big toe flares up after a big dinner."],
+    },
+    "question": "What's causing it?",
+    "choices": ["A bunion", "Stress fracture", "Uric acid crystals", "Ingrown toenail"],
+    "answer": "C", "trap": "A",
+    "symptom_label": "BIG TOE JOINT",
+    "answer_label": "URIC ACID CRYSTALS (GOUT)",
+    "trap_label": "TRAP: A BUNION",
+    "shows": {
+        "case": show("foot", parts=FOOT_BONES, orient=[-30, 0, -110], frame=FOOT_FRAME,
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=TOE_JOINT, zoom=0.55, **pain(TOE_JOINT, 0.009)),
+        "question": show("foot", parts=FOOT_BONES, orient=[-25, 0, -100], frame=FOOT_FRAME, pin=TOE_JOINT, zoom=0.85),
+        "answer": show("foot", parts=FOOT_BONES, orient=[-30, 0, -115], frame=FOOT_FRAME, lit=[MT1, PP1], pin=TOE_JOINT,
+                       focus=TOE_JOINT, zoom=0.5, **pain(TOE_JOINT, 0.009)),
+        "trap": show("foot", parts=FOOT_BONES, orient=[-20, 0, -120], frame=FOOT_FRAME, hurt=[MT1],
+                     pin=pt(MT1, [1.0, 0.1, 0.5]), focus=pt(MT1, [1.0, 0.1, 0.5]), zoom=0.55),
+        "send": show("foot", parts=FOOT_BONES, orient=[-30, 0, -110], frame=FOOT_FRAME, lit=[MT1, PP1], pin=TOE_JOINT,
+                     zoom=0.9),
+    },
+    "why": "Gout is a type of arthritis caused by too much uric acid in the blood, which can form sharp, needle-like "
+           "crystals in a joint. An attack comes on suddenly, often at night, and most often hits the big toe joint "
+           "(the first metatarsophalangeal joint): it turns red, hot and swollen, and is so tender that even the weight "
+           "of a bedsheet can hurt. Alcohol, red meat, some seafood (especially shellfish) and sugary drinks raise the risk of attacks, and it's treatable. "
+           "A bunion (A) is the trap: it's a bony bump on the inside of the same joint, but it forms slowly over time; it "
+           "doesn't appear overnight like a gout attack.",
+    "hashtags": ["#gout", "#footpain", "#anatomy", "#nursingstudent", "#premed"],
+    "sources": ["https://www.nhs.uk/conditions/gout/",
+                "https://www.niams.nih.gov/health-topics/gout",
+                "https://www.mayoclinic.org/diseases-conditions/gout/symptoms-causes/syc-20372897",
+                "https://www.ncbi.nlm.nih.gov/books/NBK546606/",
+                "https://www.orthoinfo.org/en/diseases--conditions/bunions/"],
+    "send": "Send this to the uncle whose big toe flares up after a big dinner 🦶",
+}
+
+items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)
