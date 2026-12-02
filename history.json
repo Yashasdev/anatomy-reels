@@ -2647,18 +2647,21 @@
   {
     "slot": "2026-12-02T16:00:00-05:00",
     "day": 162,
-    "id": "leg-09",
-    "organ": "leg",
-    "title": "The Leg",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-1600-leg-09.mp4",
-    "video_seconds": 21.2,
+    "id": "fmt-types-39",
+    "organ": null,
+    "title": "Every way you can hurt your knee, part 2: 6 more",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-1600-fmt-types-39.mp4",
+    "video_seconds": 78.63,
     "buffer": {
       "instagram": "6b0e4cdcea667602cb87e105",
       "tiktok": "6b0e4cdccf30ce2bf03ceeff",
       "youtube": "6b0e4cdd10c83b182a8e6093"
     },
-    "music": "science-3",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-4",
+    "promoted": "2026-12-02",
+    "replaced": "leg-09"
   },
   {
     "slot": "2026-12-02T18:00:00-05:00",
