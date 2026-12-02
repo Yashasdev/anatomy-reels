@@ -2680,5 +2680,36 @@
     "music": "ambient-3",
     "promoted": "2026-12-02",
     "replaced": "pelvis-09"
+  },
+  {
+    "slot": "2026-12-02T20:00:00-05:00",
+    "day": 164,
+    "id": "shoulder-01",
+    "organ": "shoulder",
+    "title": "The Shoulder",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-2000-shoulder-01.mp4",
+    "video_seconds": 20.36,
+    "buffer": {
+      "instagram": "6b100d09e982dcd4e48008b3",
+      "tiktok": "6b100d0a60f4a9e9a546e986",
+      "youtube": "6b100d0a2aec3e7dab9aea89"
+    },
+    "music": "ambient-2",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-03T09:30:00-05:00",
+    "day": 165,
+    "id": "skull-12",
+    "organ": "skull",
+    "title": "The Skull",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-03-0930-skull-12.mp4",
+    "video_seconds": 20.48,
+    "buffer": {
+      "instagram": "6b100d0c60f4a9e9a546eab3",
+      "tiktok": "6b100d0d2aec3e7dab9aef9e"
+    },
+    "music": "science-1",
+    "look": "studio"
   }
 ]
