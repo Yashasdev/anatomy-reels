@@ -99,7 +99,7 @@ FRACTURE = old("common", "wrist")  # the wrist snapping (fmt-types-06)
 # --- fmt-types-46: ligament vs tendon, the patellar "tendon", cartilage, meniscus, bursa, fascia -------------------
 ACL = bare(old("hurt_knee", "acl"), chart_t=1.0)  # the shin twisting, the ACL stretching between the bones
 ACHILLES = bare(ACH, chart_t=1.0)  # the foot pointing and the Achilles tendon pulling (fmt-types-42)
-PATELLAR = bare(TENDON, ["Patellar tendon", "Patella.r", "Tibia.r"], moves=[])
+PATELLAR = bare(TENDON, ["Patellar tendon", "Patella.r"], moves=[])  # the band and the kneecap lit, the shin white
 MENISCUS = bare(old("hurt_knee", "meniscus"), ["Medial meniscus.r", "Lateral meniscus.r"],
                 pin=pt("Lateral meniscus.r", [0.0, 0.5, 0.8]), chart_t=0.3)
 CARTILAGE_PARTS = [f"Costal cartilage of {n} rib.{s}" for n in ("first", "second", "third", "fourth", "fifth",
