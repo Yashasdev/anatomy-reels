@@ -122,8 +122,8 @@ def series_name(name: str, video: dict | str, videos: list[dict] | None = None) 
     videos = index(name) if videos is None else videos
     vid = video if isinstance(video, str) else video["id"]
     v = video if isinstance(video, dict) else next((x for x in videos if x["id"] == vid), {"id": vid})
-    if name == "formats":
-        return v.get("format")
+    if name == "formats":  # a run within a format (Healing Clock: "series_name": "healing"), else the format
+        return v.get("series_name") or v.get("format")
     if named := named_series(v):
         return named
     fam = family(vid)
@@ -140,9 +140,12 @@ def next_video(name: str, at: datetime, used: list[str], today: tuple[str, ...] 
     fresh = [v for v in videos if v["id"] not in used and not v.get("hold")]  # "hold": waiting for Yashas's OK
     cycle_now = settings(name).get("cycle")
     for s in hot:
-        if name == "formats" and cycle_now and s not in cycle_now:
+        mine = [v for v in videos if series_name(name, v, videos) == s]
+        if name == "formats" and cycle_now and not any(v.get("format") in cycle_now for v in mine) and s not in cycle_now:
             continue  # a dropped format stays dropped even when its old posts were a hit (Nov 24, 2026)
-        pick = next((v for v in fresh if series_name(name, v, videos) == s), None)
+        # a sequel held until its series hits ("release_on_hit") is free to post while that series is hot
+        pick = next((v for v in videos if v["id"] not in used and series_name(name, v, videos) == s
+                     and (not v.get("hold") or v.get("release_on_hit") == s)), None)
         if pick:
             return {**pick, "hot": s}
     want = wanted_format(name, at)

@@ -6,7 +6,18 @@ them. Judge each one on **Instagram** at **1 day** and **3 days** old, against t
 
 1. **% of the video watched**: the clearest gap so far (hits 29-36%, flops 11-17%).
 2. Views.
-3. Shares per person reached (the channel's main score).
+3. Shares per person reached (reach).
+4. **Follows per 1,000 views** (the goal is 10K followers by Dec 31) and **saves as % of views**. Follows per video
+   come from Instagram's Edits app (Insights), not Buffer, so they're filled in by hand. Saves are in `metrics.json`.
+
+**Two kinds of winner (Dec 1, 2026, Edits Insights):** reach videos and follow videos are different formats.
+- Study videos are followed and saved: supination vs pronation (fmt-types-08) 8.6 follows per 1K views and 3.6%
+  saved; 6 kinds of freely moving joints (fmt-types-03) 5.4 and 4.2%; Diagnose (arm abduction) 4.7.
+- Injury and ranking videos are shared but rarely followed: 11 types of fracture 1.7 per 1K, ankle 1.2,
+  knee (fmt-types-17: 71K views, 1.59% shares per reach) 0.5, Top 5 sports 0.4.
+
+Since Dec 1, the studio writer alternates the two: knee-mold injury sequels for reach, and "X vs Y, you'll never mix
+them up again" study videos for follows, about half each.
 
 Fill in the result columns from `metrics.json` (or Reels HQ). A result counts only once the post is 1 or 3 days old.
 
@@ -60,3 +71,22 @@ the ranking is what draws comments. Make ranked sequels of the topics that win.
   Places 2-5 are our ranking, and the video says so.
 - Jumper's knee appears in both 17 and 22.
 - Music is ambient on all six (pinned per item) to keep it out of the comparison.
+
+## Batch 2: Nov 30, 2026 (Healing Clock)
+
+### C) A running clock over one process (fmt-types-35)
+
+Copied from a format, not a topic: @ortho_tidbits' bone-healing reel (109K likes, Oct 18, 2026): one bone, a big
+counter climbing from 0 DAYS to 1 YEAR, a stage tracker (1/4 to 4/4), one picture changing, and a last frame that
+matches the first so it loops. Ours is drawn in the studio with the CT femur from "11 types of fracture"
+(anatomy/healing.py, render/healing_scene.py, banks/healing/), narrated like the Types videos.
+
+| id | Title | Compared with | Hypothesis | 1 day: watched / views / shares per reach | 3 days |
+| --- | --- | --- | --- | --- | --- |
+| fmt-types-35 | How a broken bone heals, from day 0 to 1 year | fmt-types-01 (fracture: 1.1M, 34%); the Types median | The climbing clock and the tracker keep people to the end and the loop adds rewatches: at or above 34% watched; everyone knows someone in a cast, so shares per reach beat the Types median | | |
+
+**Sequels wait for the result.** fmt-types-36 (a broken wrist) and fmt-types-37 (a collarbone, and where the bump
+comes from) are published on hold with `"release_on_hit": "healing"`. If fmt-types-35 is a hit (anatomy/hits.py:
+3x the Types median in views, or in shares per reach), the series "healing" is hot for 5 days, the studio queue
+promotes the sequels into the next open slots and texts Yashas. If it isn't a hit 80 hours after it posts, he gets
+one text and they stay on hold.
