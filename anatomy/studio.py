@@ -15,7 +15,8 @@ launchd runs `python -m anatomy.studio run` every 30 minutes. Each run:
   5. Promotes ready studio videos into the next queued quiz slots (the daily workflow's promote action): never over
      a studio video, deep dives first into 18:00.
 
-State lives outside the repo, in ~/.anatomy-studio (STUDIO_HOME): queue.json (the jobs), ledger.jsonl (everything
+Yashas's decisions live in ~/.anatomy-studio/settings.json (approved, approve_after, pins, mix, study, avoid_slots;
+the queue only reads it). Its own state lives outside the repo, in ~/.anatomy-studio (STUDIO_HOME): queue.json (the jobs), ledger.jsonl (everything
 that happened, one JSON line each; other chats read it before promoting anything themselves), state.json, and
 reserved.json (video ids another chat has claimed: {"fmt-types-23": "who"}; the writer skips them). A job with
 "keep_hold": true is published with "hold" and never promoted (videos Yashas wants to approve one by one).
@@ -51,6 +52,8 @@ TZ = ZoneInfo(CONFIG["timezone"])
 UTC = ZoneInfo("UTC")
 HOME = Path(os.environ.get("STUDIO_HOME", Path.home() / ".anatomy-studio"))
 QUEUE, LEDGER, STATE, LOCK = HOME / "queue.json", HOME / "ledger.jsonl", HOME / "state.json", HOME / "blender.lock"
+SETTINGS = HOME / "settings.json"  # Yashas's decisions (approved, pins, mix, study...): edited by people, only read here
+DECISIONS = ("approved", "approve_after", "pins", "mix", "study", "avoid_slots", "experiments", "promote")
 MAIN_REPO = Path(os.environ.get("STUDIO_MAIN_REPO", Path.home() / "anatomy-reels"))  # its object store holds the commits
 PY = os.environ.get("STUDIO_PY", str(Path.home() / ".venvs/explain/bin/python"))
 TEXT = Path.home() / "ysq/bin/text-me.sh"
@@ -86,6 +89,12 @@ def write_json(path: Path, data) -> None:
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
     tmp.replace(path)
+
+
+def decisions() -> dict:
+    """settings.json, read fresh every time. The queue never writes it, so a long render pass can't overwrite a
+    decision made while it ran (on Dec 2 a pass that started before an edit saved its stale state.json over it)."""
+    return read_json(SETTINGS, {})
 
 
 def ledger(event: str, **kw) -> None:
@@ -512,7 +521,7 @@ def dispatch(pairs: list[tuple[str, str]]) -> bool:
 
 
 def approved_after(state: dict, lines: list[dict]) -> set[str]:
-    """state.json "approve_after": {id: time}: approved once the video is published again after that time (a fix
+    """settings.json "approve_after": {id: time}: approved once the video is published again after that time (a fix
     Yashas asked for before it may post)."""
     out = set()
     for vid, t in state.get("approve_after", {}).items():
@@ -522,7 +531,7 @@ def approved_after(state: dict, lines: list[dict]) -> set[str]:
 
 
 def pin_pairs(state: dict, vids: list[dict], hist: list[dict], now: datetime, pending: dict[str, str]) -> list[tuple[str, str]]:
-    """state.json "pins": {slot: [ids, best first]}: Yashas's picks for a slot. The first ready one goes in as soon as
+    """settings.json "pins": {slot: [ids, best first]}: Yashas's picks for a slot. The first ready one goes in as soon as
     the slot is queued (a quiz there, 2+ hours away). Pins win over the automatic choice."""
     ready = {v["id"] for v in vids}
     used = set(pending.values())
@@ -541,7 +550,7 @@ def pin_pairs(state: dict, vids: list[dict], hist: list[dict], now: datetime, pe
 
 def promote_pass(state: dict, now: datetime | None = None) -> None:
     now = now or now_utc()
-    if os.environ.get("STUDIO_NO_PROMOTE") or state.get("promote") is False:
+    if os.environ.get("STUDIO_NO_PROMOTE") or decisions().get("promote") is False:
         log("promotions are switched off (state.json \"promote\": false)")
         return
     hist = stock.remote_history()
@@ -557,23 +566,23 @@ def promote_pass(state: dict, now: datetime | None = None) -> None:
                 alert(state, f"promote:{x['id']}", f"Anatomy: promoting {x['id']} into {x['slot'][:16]} didn't go through. "
                                                     "I'll try another slot; nothing for you to do yet.")
     pending = pending_promotions(lines, hist, now)
-    approved = set(state.get("approved", [])) | approved_after(state, lines)
+    approved = set(decisions().get("approved", [])) | approved_after(decisions(), lines)
     hot = hot_series(now)
     hit_watch(state, indexes, hist, hot, now)
     vids = promotable(indexes, hist, approved, pending, hot)
-    study = set(state.get("study", []))
+    study = set(decisions().get("study", []))
     goals = {v["id"]: goal_of({**v, "kind": n}, study) for n in indexes for v in indexes[n]}
     for v in vids:
         v["_goal"] = goal_of(v, study)
-    pinned = pin_pairs(state, vids, hist, now, pending)
+    pinned = pin_pairs(decisions(), vids, hist, now, pending)
     for slot, vid in pinned:
         pending[slot] = vid
     vids = [v for v in vids if v["id"] not in {vid for _, vid in pinned}]
     coming = any(j["kind"] == "deepdive" and j["status"] in ("waiting", "rendering") for j in jobs())
-    experiments = {v["id"] for n in indexes for v in indexes[n] if v.get("experiment")} | set(state.get("experiments", []))
+    experiments = {v["id"] for n in indexes for v in indexes[n] if v.get("experiment")} | set(decisions().get("experiments", []))
     pairs = pinned + pick_slots(vids, hist, now, pending, coming,
-                                set(state.get("avoid_slots", [])) | set(state.get("pins", {})), experiments,
-                                state.get("mix"), goals)
+                                set(decisions().get("avoid_slots", [])) | set(decisions().get("pins", {})), experiments,
+                                decisions().get("mix"), goals)
     if not pairs:
         log(f"promote: nothing to do ({len(vids)} ready, no free quiz slot for them)" if vids else "promote: no ready studio video")
         return
@@ -674,7 +683,7 @@ def veto_pass(state: dict) -> None:
             alert(state, f"veto:{vid}", f"Anatomy: {vid} is on hold now." + (" It already posted, so delete it in the app if you want it gone." if posted else " It won't post."), force=True)
             continue
         indexes = {n: stock.remote_index(n) for n in series.SERIES}
-        repl = promotable(indexes, hist, set(state.get("approved", [])), pending_promotions(ledger_lines(), hist, now_utc()))
+        repl = promotable(indexes, hist, set(decisions().get("approved", [])), pending_promotions(ledger_lines(), hist, now_utc()))
         if repl and dispatch([(queued["slot"], repl[0]["id"])]):
             ledger("promote_dispatched", slot=queued["slot"], id=repl[0]["id"], replaces=vid, reason="veto")
             alert(state, f"veto:{vid}", f"Anatomy: {vid} is on hold and swapped out of its {queued['slot'][11:16]} post for {repl[0]['id']}.", force=True)
@@ -752,7 +761,15 @@ def stock_alerts(state: dict, current: dict) -> None:
 # --- one pass -------------------------------------------------------------------------------------------------
 def current_stock(state: dict) -> dict:
     return stock.count(stock.remote_history(), {n: stock.remote_index(n) for n in series.SERIES}, jobs(),
-                       approved=set(state.get("approved", [])))
+                       approved=set(decisions().get("approved", [])))
+
+
+def save_state(state: dict) -> None:
+    """Write the queue's own bookkeeping without dropping keys someone else added while this pass ran."""
+    fresh = read_json(STATE, {})
+    for k in DECISIONS:
+        state.pop(k, None)
+    write_json(STATE, {**{k: v for k, v in fresh.items() if k not in state}, **state})
 
 
 def run() -> int:
@@ -780,7 +797,7 @@ def run() -> int:
         except Exception as e:
             log(f"promote pass failed: {e}")
     finally:
-        write_json(STATE, state)
+        save_state(state)
     return 0
 
 
@@ -853,7 +870,7 @@ def main(argv: list[str]) -> int:
         with Lock(wait=True):
             state = read_json(STATE, {})
             promote_pass(state)
-            write_json(STATE, state)
+            save_state(state)
         return 0
     if argv[:1] == ["add"] and len(argv) == 2:
         return add(json.loads(Path(argv[1]).read_text()))
