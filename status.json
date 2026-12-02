@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T11:47:37+00:00",
+ "generated_at": "2026-12-02T12:20:32+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46874667866",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -9,9 +9,9 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 39,
+ "unused": 37,
  "total": 202,
- "posted": 163,
+ "posted": 165,
  "ramp": [
   [
    0,
@@ -47,7 +47,7 @@
  "banks": {
   "skull": {
    "total": 17,
-   "unused": 6
+   "unused": 5
   },
   "leg": {
    "total": 13,
@@ -79,7 +79,7 @@
   },
   "shoulder": {
    "total": 3,
-   "unused": 3
+   "unused": 2
   }
  },
  "hot": [
@@ -95,44 +95,11 @@
    ],
    "date": "2026-12-02",
    "until": "2026-12-06",
-   "left": 8,
+   "left": 9,
    "make_more": false
   }
  ],
  "posts": [
-  {
-   "slot": "2026-11-26T20:00:00-05:00",
-   "day": 134,
-   "id": "chest-07",
-   "organ": "chest",
-   "title": "The Rib Cage",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-26-2000-chest-07.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-27T09:30:00-05:00",
-   "day": 135,
-   "id": "thigh-07",
-   "organ": "thigh",
-   "title": "Leg Muscles",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-27-0930-thigh-07.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
   {
    "slot": "2026-11-27T12:30:00-05:00",
    "day": 136,
@@ -581,6 +548,33 @@
    "organ": null,
    "title": "Every way your spine can curve: the 5 big ones",
    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-1800-fmt-types-24.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-02T20:00:00-05:00",
+   "day": 164,
+   "id": "shoulder-01",
+   "organ": "shoulder",
+   "title": "The Shoulder",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-2000-shoulder-01.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-03T09:30:00-05:00",
+   "day": 165,
+   "id": "skull-12",
+   "organ": "skull",
+   "title": "The Skull",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-03-0930-skull-12.mp4",
    "platforms": [
     "instagram",
     "tiktok"
