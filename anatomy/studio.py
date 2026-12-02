@@ -433,14 +433,43 @@ def promotable(indexes: dict[str, list[dict]], hist: list[dict], approved: set[s
     return sorted(out, key=lambda v: not v["_hot"])  # stable: hot first, release order kept within each
 
 
+def goal_of(v: dict, study: set[str] = frozenset()) -> str:
+    """"study" (saved and followed: X vs Y, classifications, Diagnose, deep dives) or "reach" (injury and ranking
+    videos: shared, rarely followed). Yashas, Dec 2, 2026: 3 reach + 2 study a day."""
+    if v.get("goal") in ("study", "reach"):
+        return v["goal"]
+    if v["id"] in study or v.get("format") == "diagnose" or v.get("_fmt") in ("diagnose", "deepdive") \
+            or v.get("kind") == "deepdive":
+        return "study"
+    return "reach"
+
+
 def pick_slots(videos: list[dict], hist: list[dict], now: datetime, pending: dict[str, str],
-               deepdive_coming: bool, avoid: set[str] = frozenset(), experiments: set[str] = frozenset()) -> list[tuple[str, str]]:
+               deepdive_coming: bool, avoid: set[str] = frozenset(), experiments: set[str] = frozenset(),
+               mix: dict | None = None, goals: dict[str, str] | None = None) -> list[tuple[str, str]]:
     """(slot, id) pairs: each video into the earliest queued quiz slot at least PROMOTE_LEAD away. Never over a
     studio video, a Notify-me post or a slot in `avoid` (state.json "avoid_slots"). Deep dives take 18:00 first; other
     formats leave an 18:00 more than a day away to a deep dive that's rendering. A day gets at most two of the same
     format, and at most one experiment video (an "experiment" field, or an id in `experiments`), so each experiment is
-    judged on its own day."""
+    judged on its own day. `mix` ({"from": date, "reach": 3, "study": 2}): from that day, at most that many of each
+    goal a day (`goals`: id -> goal for videos already in history)."""
     dd = set(CONFIG["deepdive"]["slots"])
+    goals = goals or {}
+    per_goal: dict[tuple[str, str], int] = {}
+    for h in hist:
+        if h.get("kind") in series.SERIES:
+            k = (datetime.fromisoformat(h["slot"]).astimezone(TZ).date().isoformat(), goals.get(h["id"], "reach"))
+            per_goal[k] = per_goal.get(k, 0) + 1
+    for slot, vid in pending.items():
+        k = (datetime.fromisoformat(slot).astimezone(TZ).date().isoformat(), goals.get(vid, "reach"))
+        per_goal[k] = per_goal.get(k, 0) + 1
+
+    def mix_ok(h: dict, v: dict) -> bool:
+        day = datetime.fromisoformat(h["slot"]).astimezone(TZ).date().isoformat()
+        if not mix or day < mix.get("from", ""):
+            return True
+        g = v.get("_goal", "reach")
+        return per_goal.get((day, g), 0) < mix.get(g, 5)
     free = [h for h in hist if h.get("kind") not in series.SERIES and h["slot"] not in pending and h["slot"] not in avoid
             and not h.get("notify") and datetime.fromisoformat(h["slot"]) > now + PROMOTE_LEAD]
     free.sort(key=lambda h: h["slot"])
@@ -454,8 +483,8 @@ def pick_slots(videos: list[dict], hist: list[dict], now: datetime, pending: dic
     out = []
     for v in videos:
         local = lambda h: datetime.fromisoformat(h["slot"]).astimezone(TZ)  # noqa: E731
-        options = [h for h in free if on_day.get((h["slot"][:10], v["_fmt"]), 0) < 2
-                   and not (is_exp(v) and h["slot"][:10] in exp_days)]
+        options = [h for h in free if on_day.get((h["slot"][:10], v["_fmt"]), 0) < (5 if mix else 2)
+                   and not (is_exp(v) and h["slot"][:10] in exp_days) and mix_ok(h, v)]
         if v["_fmt"] == "deepdive":
             options = sorted(options, key=lambda h: (f"{local(h):%H:%M}" not in dd, h["slot"]))
         elif deepdive_coming:
@@ -468,6 +497,8 @@ def pick_slots(videos: list[dict], hist: list[dict], now: datetime, pending: dic
         on_day[k] = on_day.get(k, 0) + 1
         if is_exp(v):
             exp_days.add(h["slot"][:10])
+        gk = (datetime.fromisoformat(h["slot"]).astimezone(TZ).date().isoformat(), v.get("_goal", "reach"))
+        per_goal[gk] = per_goal.get(gk, 0) + 1
         out.append((h["slot"], v["id"]))
     return out
 
@@ -478,6 +509,34 @@ def dispatch(pairs: list[tuple[str, str]]) -> bool:
                        capture_output=True, text=True)
     log(f"promote dispatched: {spec}" if r.returncode == 0 else f"promote dispatch FAILED: {r.stderr.strip()[:200]}")
     return r.returncode == 0
+
+
+def approved_after(state: dict, lines: list[dict]) -> set[str]:
+    """state.json "approve_after": {id: time}: approved once the video is published again after that time (a fix
+    Yashas asked for before it may post)."""
+    out = set()
+    for vid, t in state.get("approve_after", {}).items():
+        if any(x["event"] == "published" and x["id"] == vid and x["at"] >= t for x in lines):
+            out.add(vid)
+    return out
+
+
+def pin_pairs(state: dict, vids: list[dict], hist: list[dict], now: datetime, pending: dict[str, str]) -> list[tuple[str, str]]:
+    """state.json "pins": {slot: [ids, best first]}: Yashas's picks for a slot. The first ready one goes in as soon as
+    the slot is queued (a quiz there, 2+ hours away). Pins win over the automatic choice."""
+    ready = {v["id"] for v in vids}
+    used = set(pending.values())
+    out = []
+    for slot, ids in sorted(state.get("pins", {}).items()):
+        h = next((x for x in hist if x["slot"] == slot), None)
+        if h is None or h.get("kind") in series.SERIES or slot in pending or \
+                datetime.fromisoformat(slot) <= now + PROMOTE_LEAD:
+            continue
+        pick = next((i for i in ids if i in ready and i not in used), None)
+        if pick:
+            out.append((slot, pick))
+            used.add(pick)
+    return out
 
 
 def promote_pass(state: dict, now: datetime | None = None) -> None:
@@ -498,13 +557,22 @@ def promote_pass(state: dict, now: datetime | None = None) -> None:
                 alert(state, f"promote:{x['id']}", f"Anatomy: promoting {x['id']} into {x['slot'][:16]} didn't go through. "
                                                     "I'll try another slot; nothing for you to do yet.")
     pending = pending_promotions(lines, hist, now)
-    approved = set(state.get("approved", []))
+    approved = set(state.get("approved", [])) | approved_after(state, lines)
     hot = hot_series(now)
     hit_watch(state, indexes, hist, hot, now)
     vids = promotable(indexes, hist, approved, pending, hot)
+    study = set(state.get("study", []))
+    goals = {v["id"]: goal_of({**v, "kind": n}, study) for n in indexes for v in indexes[n]}
+    for v in vids:
+        v["_goal"] = goal_of(v, study)
+    pinned = pin_pairs(state, vids, hist, now, pending)
+    for slot, vid in pinned:
+        pending[slot] = vid
+    vids = [v for v in vids if v["id"] not in {vid for _, vid in pinned}]
     coming = any(j["kind"] == "deepdive" and j["status"] in ("waiting", "rendering") for j in jobs())
     experiments = {v["id"] for n in indexes for v in indexes[n] if v.get("experiment")} | set(state.get("experiments", []))
-    pairs = pick_slots(vids, hist, now, pending, coming, set(state.get("avoid_slots", [])), experiments)
+    pairs = pinned + pick_slots(vids, hist, now, pending, coming, set(state.get("avoid_slots", [])), experiments,
+                                state.get("mix"), goals)
     if not pairs:
         log(f"promote: nothing to do ({len(vids)} ready, no free quiz slot for them)" if vids else "promote: no ready studio video")
         return
@@ -721,6 +789,9 @@ def render_next(state: dict) -> None:
     if not waiting:
         return
     gb = free_gb()
+    if MIN_FREE_GB <= gb < MIN_FREE_GB + 2:  # Yashas, Dec 2: a heads-up before renders stop, not after
+        alert(state, "disk_soon", f"Anatomy: the Mac is down to {gb:.0f} GB free; studio renders stop at {MIN_FREE_GB}. "
+                                  "Empty the Trash or delete big downloads when you can.")
     if gb < MIN_FREE_GB:
         log(f"only {gb:.1f} GB free; not rendering")
         alert(state, "disk", f"Anatomy: only {gb:.0f} GB free on the Mac, so studio renders stopped. Free up some space "
