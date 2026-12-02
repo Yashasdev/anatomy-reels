@@ -28,7 +28,7 @@
      "Supraspinatus. Supra means above.",
      "It sits above the bony ridge on your shoulder blade.",
      "It helps lift your arm out to the side, and it's the cuff muscle that [tears](tˈɛɹz) most.",
-     "The empty can test checks it: arm out, thumb down, push up."
+     "Its check is called the empty can: thumb down, like emptying a can."
     ],
     "show": {
      "model": "shoulder",
@@ -133,7 +133,7 @@
     ],
     "sound": "none",
     "lines": [
-     "Infraspinatus. Infra means below: it sits below that ridge.",
+     "[Infraspinatus](ˌɪnfɹəspaɪnˈeɪtəs). It sits below that ridge: [infra](ˈɪnfɹɑ) means below.",
      "It rotates your arm outward."
     ],
     "show": {
@@ -189,15 +189,16 @@
    },
    {
     "name": "teres",
-    "label": "TERES MINOR",
+    "label": "THE TERES MINOR",
     "chart": [
      "Teres minor",
      "turns out; not major"
     ],
     "sound": "none",
     "lines": [
-     "Teres minor sits just below it, and also rotates your arm outward.",
-     "Exam trap: teres major, right under it, is not a rotator cuff muscle."
+     "The [teres](tˈɛɹiːz) minor muscle sits just below it.",
+     "It rotates your arm outward too.",
+     "Exam trap: the [teres](tˈɛɹiːz) major muscle, right under it, isn't part of the cuff."
     ],
     "show": {
      "model": "shoulder",
@@ -260,8 +261,7 @@
     "sound": "none",
     "lines": [
      "Subscapularis. Sub means under: it lies under your shoulder blade.",
-     "The only cuff muscle on the front, it rotates your arm inward.",
-     "The lift-off test checks it: hand behind your back, lift it away."
+     "The only cuff muscle on the front, it rotates your arm inward."
     ],
     "show": {
      "model": "shoulder",
@@ -323,8 +323,9 @@
     ],
     "sound": "none",
     "lines": [
-     "[SITS](sˈɪts). Supraspinatus, infraspinatus, teres minor, subscapularis.",
-     "Their tendons form a cuff that holds the ball of your arm bone in its socket."
+     "[SITS](sˈɪts). Supraspinatus is on top, and infraspinatus is behind,",
+     "the [teres](tˈɛɹiːz) minor muscle behind it, and subscapularis in front.",
+     "Together, they hold your arm bone in its socket."
     ],
     "show": {
      "model": "shoulder",

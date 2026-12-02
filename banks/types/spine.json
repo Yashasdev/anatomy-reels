@@ -74,7 +74,6 @@
     "sound": "none",
     "lines": [
      "Atlas. Your top vertebra holds up your skull, like Atlas held up the sky.",
-     "Nod yes, and your skull rocks on the atlas.",
      "Exam trap: the atlas has no body, just a ring of bone."
     ],
     "show": {
@@ -201,7 +200,7 @@
     "sound": "none",
     "lines": [
      "Thoracic. Twelve vertebrae in your upper back. Lunch at twelve.",
-     "Your ribs attach here: one pair for each thoracic vertebra."
+     "They're the only vertebrae that your ribs attach to."
     ],
     "show": {
      "model": "spine",
@@ -254,7 +253,6 @@
     "sound": "none",
     "lines": [
      "Lumbar. Five big vertebrae in your lower back. Dinner at five.",
-     "They're the biggest, because they carry the most weight.",
      "Exam trap: the spinal cord ends near the top of them, so spinal taps go lower."
     ],
     "show": {
@@ -342,7 +340,7 @@
     ],
     "sound": "none",
     "lines": [
-     "Tailbone. Its real name is the [coccyx](kˈɑksɪks), usually four tiny fused vertebrae.",
+     "Tailbone. Its real name is [coccyx](kˈɑksɪks), usually four tiny vertebrae, mostly fused.",
      "Its name is Greek for cuckoo, for its shape like a cuckoo's beak."
     ],
     "show": {
