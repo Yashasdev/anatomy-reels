@@ -889,7 +889,7 @@ def info(q: dict, seconds: float) -> dict:
             "choices": [], "answer": "", "why": q["why"], "seconds": round(seconds, 2), "music": q["music"],
             "hashtags": q["hashtags"][:5], "sources": q["sources"], "credit": q["credit"], "send": q["send"],
             **{k: q[k] for k in ("caption_first", "caption_second", "caption_extra", "youtube_title", "first_comment", "hold",
-                                 "experiment") if q.get(k)}}  # "hold": waits for Yashas's OK (series.next_video)
+                                 "experiment", "goal") if q.get(k)}}  # "hold": waits for Yashas's OK (series.next_video)
 
 
 def release(folder: Path, ids: list[str], scale: float = 1.0) -> None:

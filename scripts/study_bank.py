@@ -39,7 +39,8 @@ def study(id_, file, a, b, a_said, b_said, title, intro, types, flash, ask, send
         "outro": [ask.replace("you", "*you*", 1), send.rsplit(" ", 1)[0] + "."],
         "grid_title": f"{a.upper()} VS {b.upper()}",
         "why": why, "hashtags": tags, "sources": sources, "credit": CREDIT, "send": send, "music": music,
-        "caption_extra": f"Never Mix Them Up Again #{n}. Follow for #{n + 1} 👀", **extra}
+        "caption_extra": f"Never Mix Them Up Again #{n}. Follow for #{n + 1} 👀",
+        "goal": "study", **extra}  # the queue posts 3 reach + 2 study videos a day (priority.md, Dec 2)
 
 
 def two(t, label2):
