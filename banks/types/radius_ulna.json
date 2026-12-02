@@ -1,0 +1,774 @@
+[
+ {
+  "id": "fmt-types-44",
+  "scene": "parts",
+  "for": "A&P, nursing, pre-med and PT students before a bone practical, where radius vs ulna and tibia vs fibula are classic mix-ups. They send it to their lab partner before the bone practical (help: a trick and the exam trap for each bone), and the closing chart is a study sheet worth saving.",
+  "title": "Radius vs ulna: 6 arm and leg bones you'll never mix up again",
+  "question": "Radius vs Ulna. Which one do you always swap?",
+  "hook": "The radius versus the ulna. You'll never mix them up again.",
+  "hook_title": "RADIUS VS ULNA",
+  "intro": "6 bones, and how to tell them apart.",
+  "flash": [
+   "radius",
+   "ulna",
+   "femur",
+   "tibia",
+   "fibula"
+  ],
+  "types": [
+   {
+    "name": "radius",
+    "label": "RADIUS",
+    "chart": [
+     "Radius",
+     "thumbs up, rad"
+    ],
+    "sound": "none",
+    "lines": [
+     "Radius. The forearm bone on your thumb side. Thumbs up, rad.",
+     "Turn your palm down, and the radius rolls over the ulna."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      10,
+      0,
+      0
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Radius.r",
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.2365,
+         0.0305,
+         1.0927
+        ]
+       },
+       "axes": {
+        "x": [
+         {
+          "xyz": [
+           -0.2481,
+           -0.016,
+           0.8571
+          ]
+         },
+         {
+          "xyz": [
+           -0.2365,
+           0.0305,
+           1.0927
+          ]
+         }
+        ],
+        "z": [
+         {
+          "xyz": [
+           -0.3,
+           0.0,
+           0.95
+          ]
+         },
+         {
+          "xyz": [
+           -0.2,
+           0.0,
+           0.95
+          ]
+         }
+        ]
+       },
+       "keys": [
+        [
+         0,
+         85,
+         0,
+         0
+        ],
+        [
+         0.8,
+         0,
+         0,
+         0
+        ],
+        [
+         3.0,
+         0,
+         0,
+         0
+        ],
+        [
+         3.9,
+         85,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Radius.r"
+     ],
+     "pin": {
+      "part": "Radius.r",
+      "at": [
+       0.4,
+       0.5,
+       0.3
+      ]
+     },
+     "zoom": 0.7,
+     "chart_t": 0.75
+    }
+   },
+   {
+    "name": "ulna",
+    "label": "ULNA",
+    "chart": [
+     "Ulna",
+     "pinky side, elbow tip"
+    ],
+    "sound": "none",
+    "lines": [
+     "Ulna. The forearm bone on your pinky side.",
+     "Its tip is the bony point of your elbow.",
+     "Exam trap: at the elbow the ulna is bigger. At the wrist, the radius is."
+    ],
+    "show": {
+     "model": "forearm",
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Radius.r",
+        "Ulna.r",
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "part": "Humerus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.04
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.8,
+         -100,
+         0,
+         0
+        ],
+        [
+         1.8,
+         -100,
+         0,
+         0
+        ],
+        [
+         2.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "frame": [
+      [
+       -0.34,
+       -0.28,
+       0.7
+      ],
+      [
+       -0.14,
+       0.07,
+       1.41
+      ]
+     ],
+     "lit": [
+      "Ulna.r"
+     ],
+     "pin": {
+      "part": "Ulna.r",
+      "at": [
+       0.5,
+       0.5,
+       0.95
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.6
+    }
+   },
+   {
+    "name": "humerus",
+    "label": "UPPER ARM",
+    "chart": [
+     "Humerus",
+     "upper arm, one bone"
+    ],
+    "sound": "none",
+    "lines": [
+     "Upper arm: the humerus, one bone from shoulder to elbow.",
+     "Your funny bone isn't a bone. It's a nerve crossing the humerus at the elbow."
+    ],
+    "show": {
+     "model": "forearm",
+     "orient": [
+      0,
+      0,
+      -130
+     ],
+     "frame": [
+      [
+       -0.31,
+       -0.08,
+       0.98
+      ],
+      [
+       -0.16,
+       0.07,
+       1.22
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Radius.r",
+        "Ulna.r",
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r",
+        "Humerus.r"
+       ],
+       "pivot": {
+        "part": "Ulna.r",
+        "at": [
+         0.5,
+         0.5,
+         0.9
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.05,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.003
+        ],
+        [
+         0.24000000000000002,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Ulnar nerve",
+       "from": {
+        "part": "Humerus.r",
+        "at": [
+         0.9,
+         0.9,
+         0.18
+        ]
+       },
+       "to": {
+        "part": "Ulna.r",
+        "at": [
+         0.95,
+         0.85,
+         0.72
+        ]
+       },
+       "width": 0.006,
+       "thick": 0.004
+      }
+     ],
+     "impacts": [
+      0.1
+     ],
+     "lit": [
+      "Humerus.r",
+      "Ulnar nerve"
+     ],
+     "hurt": [
+      "Ulnar nerve"
+     ],
+     "pulse": 1.0,
+     "pin": {
+      "part": "Humerus.r",
+      "at": [
+       0.5,
+       0.5,
+       0.2
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "femur",
+    "label": "FEMUR",
+    "chart": [
+     "Femur",
+     "thigh, longest bone"
+    ],
+    "sound": "none",
+    "lines": [
+     "Femur. Your thigh bone, the longest bone in your body.",
+     "Arm and leg share a plan: one bone above the elbow or knee, two below."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r"
+     ],
+     "orient": [
+      0,
+      0,
+      25
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.42
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         10,
+         -6
+        ],
+        [
+         1.8,
+         0,
+         10,
+         -6
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Femur.r"
+     ],
+     "pin": {
+      "part": "Femur.r",
+      "at": [
+       0.5,
+       0.2,
+       0.5
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "tibia",
+    "label": "TIBIA",
+    "chart": [
+     "Tibia",
+     "shin, bears weight"
+    ],
+    "sound": "none",
+    "lines": [
+     "Tibia. The thick shin bone, on the inside of your leg.",
+     "It carries most of your weight. Its front edge is right under your skin."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r"
+     ],
+     "orient": [
+      0,
+      0,
+      70
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.26
+      ],
+      [
+       -0.03,
+       0.07,
+       0.62
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.6,
+         85,
+         0,
+         0
+        ],
+        [
+         1.2,
+         0,
+         0,
+         0
+        ],
+        [
+         1.8,
+         85,
+         0,
+         0
+        ],
+        [
+         2.4,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Tibia.r"
+     ],
+     "pin": {
+      "part": "Tibia.r",
+      "at": [
+       0.5,
+       0.0,
+       0.9
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.45
+    }
+   },
+   {
+    "name": "fibula",
+    "label": "FIBULA",
+    "chart": [
+     "Fibula",
+     "thin, outside: a fib"
+    ],
+    "sound": "none",
+    "lines": [
+     "Fibula. The thin bone on the outside of your leg.",
+     "Think little fib: it carries only a small share of your weight.",
+     "Exam trap: the outer ankle bump is the fibula. The inner one is the tibia."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Femur.r",
+      "Patella.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      110
+     ],
+     "frame": [
+      [
+       -0.17,
+       -0.08,
+       0.0
+      ],
+      [
+       0.0,
+       0.1,
+       0.62
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Talus.r",
+        "Calcaneus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.6,
+         50,
+         0,
+         0
+        ],
+        [
+         1.2,
+         0,
+         0,
+         0
+        ],
+        [
+         1.7999999999999998,
+         50,
+         0,
+         0
+        ],
+        [
+         2.4,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Fibula.r"
+     ],
+     "pin": {
+      "part": "Fibula.r",
+      "at": [
+       0.5,
+       0.5,
+       0.55
+      ]
+     },
+     "zoom": 1.0,
+     "chart_t": 0.0
+    }
+   }
+  ],
+  "outro": [
+   "Which one do *you* always swap?",
+   "Send this to your lab partner before the bone practical."
+  ],
+  "grid_title": "RADIUS VS ULNA",
+  "why": "Radius: the forearm bone on the lateral (thumb) side in anatomical position. Ulna: the forearm bone on the medial (little finger) side; its olecranon process is the bony point of the elbow. In pronation (palm turned down or back), the radius rotates and crosses over the ulna, which stays largely in place. The ulna is the larger bone at the elbow (proximally), and the radius is the larger bone at the wrist (distally). Humerus: the upper arm bone, from shoulder to elbow. The 'funny bone' is the ulnar nerve, which runs behind the medial epicondyle of the humerus at the elbow. Femur: the thigh bone, the longest bone in the body. Both limbs follow one plan: one bone in the proximal segment, above the elbow or knee (humerus, femur), and two in the distal segment, below it (radius and ulna, tibia and fibula). Tibia: the shin bone, the larger, medial bone of the leg, which bears most of the body's weight; its anterior border (the shin) lies just under the skin. Fibula: the thin bone on the lateral side of the leg, which carries only a small share of the weight (roughly a sixth or less) and mainly anchors muscles and helps form the ankle. The outer ankle bump is the fibula's lateral malleolus; the inner ankle bump is the tibia's medial malleolus. Memory tricks: 'thumbs up, rad' (radius on the thumb side); 'a little fib' for the thin fibula (a memory aid only, not the word's origin).",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb",
+   "https://teachmeanatomy.info/upper-limb/bones/ulna/",
+   "https://teachmeanatomy.info/lower-limb/bones/fibula/",
+   "https://teachmeanatomy.info/lower-limb/bones/femur/",
+   "https://my.clevelandclinic.org/health/body/22432-funny-bone"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your lab partner before the bone practical 📚",
+  "music": "lofi-2",
+  "caption_extra": "Never Mix Them Up Again #3. Follow for #4 👀"
+ }
+]
