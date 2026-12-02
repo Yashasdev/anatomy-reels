@@ -127,3 +127,32 @@ def test_a_lock_someone_else_holds_is_left_cleanly(tmp_path, monkeypatch):
             assert second is None
     with studio.Lock(wait=False) as again:
         assert again is not None
+
+
+def test_pins_and_the_daily_mix():
+    hist = [quiz("2026-12-02T16:00:00-05:00", "leg-09"), quiz("2026-12-03T09:30:00-05:00", "a"),
+            quiz("2026-12-03T12:30:00-05:00", "b"), quiz("2026-12-03T16:00:00-05:00", "c"),
+            quiz("2026-12-03T18:00:00-05:00", "d"), quiz("2026-12-03T20:00:00-05:00", "e")]
+    vids = [{"id": f"fmt-types-{n}", "format": "types", "_fmt": "types"} for n in (40, 41, 33, 38, 39)] + \
+           [{"id": "fmt-types-24", "format": "types", "_fmt": "types"}, {"id": "fmt-types-29", "format": "types", "_fmt": "types"},
+            {"id": "fmt-types-50", "format": "types", "_fmt": "types", "goal": "study"}]
+    study = {"fmt-types-24", "fmt-types-29"}
+    for v in vids:
+        v["_goal"] = studio.goal_of(v, study)
+    state = {"pins": {"2026-12-02T16:00:00-05:00": ["fmt-types-39", "fmt-types-40"]}}
+    pinned = studio.pin_pairs(state, vids, hist, NOW, {})
+    assert pinned == [("2026-12-02T16:00:00-05:00", "fmt-types-39")]
+    rest = [v for v in vids if v["id"] != "fmt-types-39"]
+    pairs = studio.pick_slots(rest, hist, NOW, dict((s, i) for s, i in pinned), False,
+                              mix={"from": "2026-12-03", "reach": 3, "study": 2})
+    on_dec3 = [i for s, i in pairs if s.startswith("2026-12-03")]
+    goals = [studio.goal_of(next(v for v in vids if v["id"] == i), study) for i in on_dec3]
+    assert goals.count("reach") == 3 and goals.count("study") == 2
+
+
+def test_approve_after_a_rerender():
+    lines = [{"event": "published", "id": "fmt-types-27", "at": "2026-12-01T02:05:00+00:00"}]
+    state = {"approve_after": {"fmt-types-27": "2026-12-02T00:00:00+00:00"}}
+    assert studio.approved_after(state, lines) == set()
+    lines.append({"event": "published", "id": "fmt-types-27", "at": "2026-12-02T09:00:00+00:00"})
+    assert studio.approved_after(state, lines) == {"fmt-types-27"}
