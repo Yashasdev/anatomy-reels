@@ -1,0 +1,469 @@
+[
+ {
+  "id": "fmt-types-48",
+  "scene": "parts",
+  "for": "A&P, PT, kinesiology and nursing students before a muscle practical (SITS and supra vs infra are classic exam swaps), plus gym-goers and throwers with a cranky shoulder. They send it to their lab partner before the shoulder practical (help: each muscle's job, a trick, the test that checks it and the exam trap), and the closing chart is a study sheet worth saving.",
+  "title": "Supraspinatus vs infraspinatus: 6 shoulder parts you'll never mix up again",
+  "question": "Supraspinatus vs Infraspinatus. Which one did you have backwards?",
+  "hook": "Supraspinatus versus infraspinatus. You'll never mix them up again.",
+  "hook_title": "SUPRASPINATUS VS INFRASPINATUS",
+  "intro": "Your rotator cuff, in 6 parts.",
+  "flash": [
+   "supra",
+   "infra",
+   "subscap",
+   "sits",
+   "labrum"
+  ],
+  "types": [
+   {
+    "name": "supra",
+    "label": "SUPRASPINATUS",
+    "chart": [
+     "Supraspinatus",
+     "above the ridge"
+    ],
+    "sound": "none",
+    "lines": [
+     "Supraspinatus. Supra means above.",
+     "It sits above the bony ridge on your shoulder blade.",
+     "It helps lift your arm out to the side, and it's the cuff muscle that [tears](tˈɛɹz) most.",
+     "Its check is called the empty can: thumb down, like emptying a can."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r",
+      "Supraspinatus muscle.r",
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "orient": [
+      60,
+      0,
+      180
+     ],
+     "frame": [
+      [
+       -0.21,
+       0.0,
+       1.3
+      ],
+      [
+       -0.06,
+       0.11,
+       1.43
+      ]
+     ],
+     "lit": [
+      "Supraspinatus muscle.r"
+     ],
+     "pin": {
+      "part": "Supraspinatus muscle.r",
+      "at": [
+       0.15,
+       0.5,
+       0.8
+      ]
+     },
+     "zoom": 0.6,
+     "ghost": [],
+     "focus": {
+      "part": "Supraspinatus muscle.r",
+      "at": [
+       0.3,
+       0.5,
+       0.7
+      ]
+     },
+     "chart_t": 0.5,
+     "moves": [
+      {
+       "parts": [
+        "Humerus.r"
+       ],
+       "pivot": {
+        "fit": "Humerus.r",
+        "at": [
+         0.9,
+         0.5,
+         0.92
+        ],
+        "r": 0.02
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         45,
+         0
+        ],
+        [
+         1.9,
+         0,
+         45,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "name": "infra",
+    "label": "INFRASPINATUS",
+    "chart": [
+     "Infraspinatus",
+     "below it: turns out"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Infraspinatus](ˌɪnfɹəspaɪnˈeɪtəs). It sits below that ridge: [infra](ˈɪnfɹɑ) means below.",
+     "It rotates your arm outward."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r",
+      "Supraspinatus muscle.r",
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "orient": [
+      20,
+      0,
+      180
+     ],
+     "frame": [
+      [
+       -0.21,
+       0.0,
+       1.3
+      ],
+      [
+       -0.06,
+       0.11,
+       1.43
+      ]
+     ],
+     "lit": [
+      "Infraspinatus muscle.r"
+     ],
+     "pin": {
+      "part": "Infraspinatus muscle.r",
+      "at": [
+       0.5,
+       1.0,
+       0.6
+      ]
+     },
+     "focus": {
+      "part": "Infraspinatus muscle.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "teres",
+    "label": "THE TERES MINOR",
+    "chart": [
+     "Teres minor",
+     "turns out; not major"
+    ],
+    "sound": "none",
+    "lines": [
+     "The [teres](tˈɛɹiːz) minor muscle sits just below it.",
+     "It rotates your arm outward too.",
+     "Exam trap: the [teres](tˈɛɹiːz) major muscle, right under it, isn't part of the cuff."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r",
+      "Supraspinatus muscle.r",
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "orient": [
+      20,
+      0,
+      180
+     ],
+     "frame": [
+      [
+       -0.21,
+       0.0,
+       1.3
+      ],
+      [
+       -0.06,
+       0.11,
+       1.43
+      ]
+     ],
+     "lit": [
+      "Teres minor muscle.r"
+     ],
+     "pin": {
+      "part": "Teres minor muscle.r",
+      "at": [
+       0.5,
+       1.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Teres minor muscle.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "subscap",
+    "label": "SUBSCAPULARIS",
+    "chart": [
+     "Subscapularis",
+     "under, front: turns in"
+    ],
+    "sound": "none",
+    "lines": [
+     "Subscapularis. Sub means under: it lies under your shoulder blade.",
+     "The only cuff muscle on the front, it rotates your arm inward."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r",
+      "Supraspinatus muscle.r",
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "orient": [
+      0,
+      0,
+      25
+     ],
+     "frame": [
+      [
+       -0.21,
+       0.0,
+       1.3
+      ],
+      [
+       -0.06,
+       0.11,
+       1.43
+      ]
+     ],
+     "lit": [
+      "Subscapularis muscle.r"
+     ],
+     "pin": {
+      "part": "Subscapularis muscle.r",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Subscapularis muscle.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.7,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "sits",
+    "label": "SITS",
+    "chart": [
+     "SITS",
+     "the 4 cuff muscles"
+    ],
+    "sound": "none",
+    "lines": [
+     "[SITS](sˈɪts). Supraspinatus is on top, and infraspinatus is behind,",
+     "the [teres](tˈɛɹiːz) minor muscle behind it, and subscapularis in front.",
+     "Together, they hold your arm bone in its socket."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r",
+      "Supraspinatus muscle.r",
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "orient": [
+      30,
+      0,
+      150
+     ],
+     "frame": [
+      [
+       -0.21,
+       0.0,
+       1.3
+      ],
+      [
+       -0.06,
+       0.11,
+       1.43
+      ]
+     ],
+     "lit": [
+      "Supraspinatus muscle.r",
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "pin": {
+      "part": "Supraspinatus muscle.r",
+      "at": [
+       0.15,
+       0.5,
+       0.8
+      ]
+     },
+     "focus": {
+      "part": "Supraspinatus muscle.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.9,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "labrum",
+    "label": "LABRUM",
+    "chart": [
+     "Labrum",
+     "cartilage, not muscle"
+    ],
+    "sound": "none",
+    "lines": [
+     "Labrum. Not a muscle: a rim of cartilage deepening the socket.",
+     "Exam trap: a labral [tear](tˈɛɹ) is not a rotator cuff [tear](tˈɛɹ)."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Scapula.r",
+      "Humerus.r",
+      "Glenoid labrum.r"
+     ],
+     "smooth": [
+      "Glenoid labrum.r"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.17,
+       -0.0,
+       1.31
+      ],
+      [
+       -0.12,
+       0.075,
+       1.44
+      ]
+     ],
+     "ghost": [
+      "Humerus.r"
+     ],
+     "lit": [
+      "Glenoid labrum.r"
+     ],
+     "pin": {
+      "part": "Glenoid labrum.r",
+      "at": [
+       0.3,
+       0.1,
+       0.25
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.0
+    }
+   }
+  ],
+  "outro": [
+   "Which one did *you* have backwards?",
+   "Send this to your lab partner before the shoulder practical."
+  ],
+  "grid_title": "SUPRASPINATUS VS INFRASPINATUS",
+  "why": "The rotator cuff is four muscles whose tendons blend into the shoulder (glenohumeral) joint capsule and hold the head of the humerus in the shallow glenoid fossa; the mnemonic is SITS: supraspinatus, infraspinatus, teres minor, subscapularis. Supraspinatus lies above the spine of the scapula (the bony ridge across the back of the shoulder blade) in the supraspinous fossa; 'supra' is Latin for above; it helps start abduction (lifting the arm out to the side) with the deltoid, and it is the most commonly torn rotator cuff tendon. The empty can (Jobe) test checks it: the arm is raised to shoulder height slightly forward of the side, thumb pointing down, and the patient pushes up against resistance. Infraspinatus lies below the spine of the scapula ('infra', below) in the infraspinous fossa and laterally (externally) rotates the arm. Teres minor lies just below infraspinatus and also laterally rotates the arm. Teres major, just below teres minor, is not part of the rotator cuff. Subscapularis lies on the front (costal surface) of the scapula, in the subscapular fossa ('sub', under); it is the only cuff muscle on the front and medially (internally) rotates the arm; it is the largest and strongest of the four. Gerber's lift-off test checks it: the back of the hand rests on the lower back and the patient lifts it away. The glenoid labrum is a ring of fibrocartilage around the rim of the glenoid that deepens the socket; it is not a muscle, and a labral tear (such as a SLAP or Bankart lesion) is a different injury from a rotator cuff tear.",
+  "hashtags": [
+   "#anatomy",
+   "#rotatorcuff",
+   "#nursingstudent",
+   "#physicaltherapy",
+   "#premed"
+  ],
+  "sources": [
+   "https://teachmeanatomy.info/upper-limb/muscles/rotator-cuff/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK441844/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK547664/",
+   "https://www.orthoinfo.org/en/diseases--conditions/rotator-cuff-tears/",
+   "https://www.orthoinfo.org/en/diseases--conditions/slap-tears/",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your lab partner before the shoulder practical 📚",
+  "music": "lofi-6",
+  "caption_extra": "Never Mix Them Up Again #7. Follow for #8 👀",
+  "goal": "study"
+ }
+]
