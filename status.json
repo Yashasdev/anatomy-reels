@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-02T12:20:32+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46874667866",
+ "generated_at": "2026-12-02T15:01:03+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46909327731",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 37,
- "total": 202,
+ "unused": 39,
+ "total": 204,
  "posted": 165,
  "ramp": [
   [
@@ -41,13 +41,13 @@
     "types",
     "diagnose"
    ],
-   "posted": 52
+   "posted": 54
   }
  },
  "banks": {
   "skull": {
    "total": 17,
-   "unused": 5
+   "unused": 6
   },
   "leg": {
    "total": 13,
@@ -79,7 +79,7 @@
   },
   "shoulder": {
    "total": 3,
-   "unused": 2
+   "unused": 3
   }
  },
  "hot": [
@@ -95,7 +95,7 @@
    ],
    "date": "2026-12-02",
    "until": "2026-12-06",
-   "left": 9,
+   "left": 8,
    "make_more": false
   }
  ],
@@ -557,10 +557,10 @@
   {
    "slot": "2026-12-02T20:00:00-05:00",
    "day": 164,
-   "id": "shoulder-01",
-   "organ": "shoulder",
-   "title": "The Shoulder",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-2000-shoulder-01.mp4",
+   "id": "fmt-types-29",
+   "organ": null,
+   "title": "5 ways a kid's bone can break at the growth plate",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-2000-fmt-types-29.mp4",
    "platforms": [
     "instagram",
     "tiktok",
@@ -571,10 +571,10 @@
   {
    "slot": "2026-12-03T09:30:00-05:00",
    "day": 165,
-   "id": "skull-12",
-   "organ": "skull",
-   "title": "The Skull",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-03-0930-skull-12.mp4",
+   "id": "fmt-types-27",
+   "organ": null,
+   "title": "Every degree of burn: the 4 depths",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-03-0930-fmt-types-27.mp4",
    "platforms": [
     "instagram",
     "tiktok"
