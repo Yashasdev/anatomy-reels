@@ -477,7 +477,31 @@
    "series": null,
    "date": "2026-11-27",
    "until": "2026-12-01"
+  },
+  {
+   "post": "fmt-types-17",
+   "buffer_id": "6b0ca025fdca5b4894083f25",
+   "day": 152,
+   "title": "Every way you can hurt your knee: the 6 big ones",
+   "kind": "formats",
+   "format": "types",
+   "age_hours": 36.5,
+   "views": 67789,
+   "baseline": 2624,
+   "shares": 1062,
+   "reach": 57437,
+   "share_rate": 0.0185,
+   "share_baseline": 0.0053,
+   "compared_with": "types (19 posts)",
+   "factor": 3,
+   "by": [
+    "views",
+    "shares"
+   ],
+   "series": "types",
+   "date": "2026-12-02",
+   "until": "2026-12-06"
   }
  ],
- "updated_at": "2026-12-01T00:23:52Z"
+ "updated_at": "2026-12-02T09:30:14Z"
 }

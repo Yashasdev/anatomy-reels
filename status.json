@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-02T08:08:19+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46838497529",
+ "generated_at": "2026-12-02T09:30:15+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46851545319",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -82,7 +82,23 @@
    "unused": 3
   }
  },
- "hot": [],
+ "hot": [
+  {
+   "series": "types",
+   "kind": "formats",
+   "post": "fmt-types-17",
+   "views": 67789,
+   "baseline": 2624,
+   "by": [
+    "views",
+    "shares"
+   ],
+   "date": "2026-12-02",
+   "until": "2026-12-06",
+   "left": 8,
+   "make_more": false
+  }
+ ],
  "posts": [
   {
    "slot": "2026-11-26T20:00:00-05:00",
@@ -428,7 +444,11 @@
     "tiktok",
     "youtube"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ]
   },
   {
    "slot": "2026-12-01T09:30:00-05:00",
@@ -441,7 +461,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-01T12:30:00-05:00",
@@ -454,7 +477,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-01T16:00:00-05:00",
@@ -468,7 +494,11 @@
     "tiktok",
     "youtube"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ]
   },
   {
    "slot": "2026-12-01T18:00:00-05:00",
@@ -481,7 +511,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-01T20:00:00-05:00",
@@ -495,7 +528,11 @@
     "tiktok",
     "youtube"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ]
   },
   {
    "slot": "2026-12-02T09:30:00-05:00",
@@ -552,33 +589,33 @@
   }
  ],
  "metrics": {
-  "updated_at": "2026-12-01T00:23:46Z",
+  "updated_at": "2026-12-02T09:30:03Z",
   "totals": {
-   "views": 2185585,
-   "reactions": 132286,
-   "comments": 1152,
-   "shares": 17951,
-   "saves": 21481
+   "views": 2280146,
+   "reactions": 137220,
+   "comments": 1195,
+   "shares": 19087,
+   "saves": 22089
   },
   "by_platform": [
    {
     "platform": "instagram",
-    "posts": 151,
-    "views": 1534068,
-    "watched": 24.9,
-    "watch_samples": 112
+    "posts": 157,
+    "views": 1620289,
+    "watched": 25.0,
+    "watch_samples": 118
    },
    {
     "platform": "tiktok",
-    "posts": 153,
-    "views": 608076,
+    "posts": 159,
+    "views": 615318,
     "watched": 23.5,
-    "watch_samples": 130
+    "watch_samples": 136
    },
    {
     "platform": "youtube",
-    "posts": 112,
-    "views": 43441,
+    "posts": 115,
+    "views": 44539,
     "watched": null,
     "watch_samples": 0
    }
