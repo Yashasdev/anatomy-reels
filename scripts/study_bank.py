@@ -108,6 +108,48 @@ CARTILAGE = {"model": "chest", "orient": [0, 0, 20], "lit": CARTILAGE_PARTS,
              "pin": pt("Costal cartilage of fifth rib.r", [0.5, 0.2, 0.5]),
              "focus": pt("Costal cartilage of fifth rib.r", [0.5, 0.5, 0.5]), "zoom": 0.6, "chart_t": 0.0}
 
+# --- fmt-types-47: cervical, thoracic, lumbar, the atlas and axis, sacrum, coccyx (model "spine", "pelvis") ---------
+C_SPINE = ["Atlas (C1)", "Axis (C2)"] + [f"Vertebra C{i}" for i in range(3, 8)]
+T_SPINE = [f"Vertebra T{i}" for i in range(1, 13)]
+L_SPINE = [f"Vertebra L{i}" for i in range(1, 6)]
+
+
+def group(lit, at, zoom):
+    """The whole spine from the side (its curves show), one group lit and the camera closing in on it."""
+    return {"model": "spine", "orient": [0, 0, 90], "lit": lit, "pin": pt(at, [0.5, 1.0, 0.5]),
+            "focus": pt(at, [0.5, 0.5, 0.5]), "zoom": zoom, "chart_t": 0.0}
+
+
+CERVICAL = group(C_SPINE, "Vertebra C4", 0.45)
+THORACIC = group(T_SPINE, "Vertebra T7", 0.7)
+LUMBAR = group(L_SPINE, "Vertebra L3", 0.5)
+ATLAS = bare(old("joints", "pivot"), moves=[], chart_t=0.0)  # C1 to C3 from above and in front, the atlas lit
+AXIS = {**old("joints", "pivot"), "lit": ["Axis (C2)"], "pin": pt("Axis (C2)", [0.5, 0.25, 0.6])}  # C1 turning on C2
+SACRUM = {"model": "pelvis", "orient": [0, 0, 180], "lit": ["Sacrum"], "pin": pt("Sacrum", [0.5, 1.0, 0.6]),
+          "focus": pt("Sacrum", [0.5, 0.5, 0.5]), "zoom": 0.55, "chart_t": 0.0}
+COCCYX = bare(old("top_painful", "tailbone"), chart_t=0.0)  # fmt-types-20's tailbone, whole
+
+# --- fmt-types-48: the rotator cuff (SITS) and the labrum (model "shoulder") ---------------------------------------
+CUFF = old("hurt_shoulder", "impinge")  # from behind and above, the arm lifting out (fmt-types-18)
+CUFF_M = ["Supraspinatus muscle.r", "Infraspinatus muscle.r", "Teres minor muscle.r", "Subscapularis muscle.r"]
+SUPRA = bare(CUFF, ghost=[], chart_t=0.5)
+SUPRA["moves"][0]["keys"] = [[0, 0, 0, 0], [0.9, 0, 45, 0], [1.9, 0, 45, 0], [2.7, 0, 0, 0]]
+
+
+def cuff(muscle, at, orient=(60, 0, 180), zoom=0.6):
+    """The four cuff muscles on the bones, one lit, the camera closing in on it."""
+    return {"model": "shoulder", "parts": CUFF["parts"], "orient": list(orient), "frame": CUFF["frame"],
+            "lit": [muscle], "pin": pt(muscle, at), "focus": pt(muscle, [0.5, 0.5, 0.5]), "zoom": zoom,
+            "chart_t": 0.0}
+
+
+INFRA = cuff("Infraspinatus muscle.r", [0.5, 1.0, 0.6], (20, 0, 180))
+TERES = cuff("Teres minor muscle.r", [0.5, 1.0, 0.5], (20, 0, 180))
+SUBSCAP = cuff("Subscapularis muscle.r", [0.5, 0.0, 0.5], (0, 0, 25), 0.7)
+SITS = {**cuff("Supraspinatus muscle.r", [0.15, 0.5, 0.8], (30, 0, 150), 0.9), "lit": CUFF_M}
+LABRUM = bare(old("hurt_shoulder", "labrum"), chart_t=0.0)  # the rim around the socket, the arm bone see-through
+
+
 ITEMS = [
     study("fmt-types-43", "abduction", "Abduction", "Adduction", AB, ADS,
           "Abduction vs adduction: 5 moves you'll never mix up again", "5 moves, all from anatomical position.", [
@@ -313,6 +355,120 @@ ITEMS = [
           "before the practical: the patellar 'tendon' that's really a ligament is a classic exam trick. The chart "
           "is a study sheet of the 7 parts.",
           5),
+    study("fmt-types-47", "spine", "Cervical", "Lumbar", "Cervical", "lumbar",
+          "Cervical, thoracic, lumbar: 7 spine parts you'll never mix up again",
+          "7 parts of your spine, top to bottom.", [
+              ty("cervical", "CERVICAL", ["Cervical", "7: breakfast at 7"], "none",
+                 ["Cervical. The seven vertebrae of your neck. Breakfast at seven.",
+                  "Exam trap: seven neck vertebrae, but eight cervical nerves."], CERVICAL),
+              ty("atlas", "ATLAS (C1)", ["Atlas (C1)", "holds up your head"], "none",
+                 ["Atlas. Your top vertebra holds up your skull, like Atlas held up the sky.",
+                  "Nod yes, and your skull rocks on the atlas.",
+                  "Exam trap: the atlas has no body, just a ring of bone."], ATLAS),
+              ty("axis", "AXIS (C2)", ["Axis (C2)", "shake no: a pivot"], "none",
+                 ["Axis. The second vertebra has a peg that the atlas turns around.",
+                  "Shake your head no, and the atlas pivots on the axis."], AXIS),
+              ty("thoracic", "THORACIC", ["Thoracic", "12: lunch at 12"], "none",
+                 ["Thoracic. Twelve vertebrae in your upper back. Lunch at twelve.",
+                  "Your ribs attach here: one pair for each thoracic vertebra."], THORACIC),
+              ty("lumbar", "LUMBAR", ["Lumbar", "5: dinner at 5"], "none",
+                 ["Lumbar. Five big vertebrae in your lower back. Dinner at five.",
+                  "They're the biggest, because they carry the most weight.",
+                  "Exam trap: the spinal cord ends near the top of them, so spinal taps go lower."],
+                 LUMBAR),
+              ty("sacrum", "SACRUM", ["Sacrum", "5 fused: sacred bone"], "none",
+                 ["Sacrum. Five vertebrae fused into one bone, at the back of your pelvis.",
+                  "Its name comes from the Latin for sacred bone."], SACRUM),
+              ty("coccyx", "TAILBONE", ["Coccyx", "tailbone, cuckoo beak"], "none",
+                 ["Tailbone. Its real name is the [coccyx](kˈɑksɪks), usually four tiny fused vertebrae.",
+                  "Its name is Greek for cuckoo, for its shape like a cuckoo's beak."], COCCYX),
+          ], ["cervical", "atlas", "thoracic", "lumbar", "coccyx"], "Which one did you forget?",
+          "Send this to your lab partner before the spine practical 📚",
+          "The vertebral column has five regions. Cervical (neck): 7 vertebrae, C1-C7. Thoracic (upper and middle "
+          "back): 12 vertebrae, T1-T12. Lumbar (lower back): 5 vertebrae, L1-L5. The common mnemonic is 'breakfast "
+          "at 7, lunch at 12, dinner at 5'. There are 8 pairs of cervical spinal nerves (C1-C8) but only 7 "
+          "cervical vertebrae: C1-C7 exit above their vertebrae and C8 exits below C7. The atlas (C1) is the top "
+          "vertebra and supports the skull; it is named after Atlas, the Titan of Greek myth who held up the sky. "
+          "Nodding 'yes' happens mainly at the atlanto-occipital joint, between the skull's occipital condyles and "
+          "the atlas. The atlas has no vertebral body and no spinous process: it is a ring of bone (anterior and "
+          "posterior arches with lateral masses). The axis (C2) has the dens (odontoid process), a peg that projects "
+          "up into the ring of the atlas; the atlanto-axial joint is a pivot joint, and turning the head side to "
+          "side ('no') happens mainly there. The thoracic vertebrae are the ones the ribs attach to: each of the "
+          "12 pairs of ribs articulates with the thoracic vertebrae (costal facets). The lumbar vertebrae have the "
+          "largest bodies because they bear the most body weight. In adults the spinal cord ends around L1-L2 (the "
+          "conus medullaris), so a lumbar puncture (spinal tap) is done lower, usually at L3-L4 or L4-L5. Sacrum: 5 "
+          "vertebrae that fuse into one triangular bone forming the back wall of the pelvis; the name is from the "
+          "Latin os sacrum, 'sacred bone'. Coccyx: the tailbone, usually 4 (3 to 5) small fused vertebrae; from the "
+          "Greek kokkyx, 'cuckoo', because its shape resembles a cuckoo's beak.",
+          ["https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column",
+           "https://teachmeanatomy.info/neck/bones/cervical-spine/",
+           "https://teachmeanatomy.info/back/bones/thoracic-spine/",
+           "https://teachmeanatomy.info/back/bones/lumbar-spine/",
+           "https://www.ncbi.nlm.nih.gov/books/NBK557711/",
+           "https://www.etymonline.com/word/coccyx",
+           "https://www.etymonline.com/word/sacrum"],
+          TAGS, "lofi-5",
+          "A&P, nursing, pre-med, PT and kinesiology students before a spine or bone practical (counting C, T and L "
+          "vertebrae is a classic exam question), and anyone who's heard 'L4-L5' or 'C-spine' and wondered. They "
+          "send it to their lab partner before the spine practical (help: the breakfast-lunch-dinner trick plus an "
+          "exam trap for each part), and the closing chart is a study sheet worth saving.",
+          6, hook="Cervical, thoracic, lumbar. You'll never mix them up again.",
+          hook_title="CERVICAL, THORACIC, LUMBAR", grid_title="YOUR SPINE, TOP TO BOTTOM",
+          question="Cervical, thoracic, lumbar. Which one did you forget?"),
+    study("fmt-types-48", "rotator_cuff", "Supraspinatus", "Infraspinatus", "Supraspinatus", "infraspinatus",
+          "Supraspinatus vs infraspinatus: 6 shoulder parts you'll never mix up again",
+          "Your rotator cuff, in 6 parts.", [
+              ty("supra", "SUPRASPINATUS", ["Supraspinatus", "above the ridge"], "none",
+                 ["Supraspinatus. Supra means above.",
+                  "It sits above the bony ridge on your shoulder blade.",
+                  "It helps lift your arm out to the side, and it's the cuff muscle that [tears](tˈɛɹz) most.",
+                  "The empty can test checks it: arm out, thumb down, push up."], SUPRA),
+              ty("infra", "INFRASPINATUS", ["Infraspinatus", "below it: turns out"], "none",
+                 ["Infraspinatus. Infra means below: it sits below that ridge.",
+                  "It rotates your arm outward."], INFRA),
+              ty("teres", "TERES MINOR", ["Teres minor", "turns out; not major"], "none",
+                 ["Teres minor sits just below it, and also rotates your arm outward.",
+                  "Exam trap: teres major, right under it, is not a rotator cuff muscle."], TERES),
+              ty("subscap", "SUBSCAPULARIS", ["Subscapularis", "under, front: turns in"], "none",
+                 ["Subscapularis. Sub means under: it lies under your shoulder blade.",
+                  "The only cuff muscle on the front, it rotates your arm inward.",
+                  "The lift-off test checks it: hand behind your back, lift it away."], SUBSCAP),
+              ty("sits", "SITS", ["SITS", "the 4 cuff muscles"], "none",
+                 ["[SITS](sˈɪts). Supraspinatus, infraspinatus, teres minor, subscapularis.",
+                  "Their tendons form a cuff that holds the ball of your arm bone in its socket."], SITS),
+              ty("labrum", "LABRUM", ["Labrum", "cartilage, not muscle"], "none",
+                 ["Labrum. Not a muscle: a rim of cartilage deepening the socket.",
+                  "Exam trap: a labral [tear](tˈɛɹ) is not a rotator cuff [tear](tˈɛɹ)."], LABRUM),
+          ], ["supra", "infra", "subscap", "sits", "labrum"], "Which one did you have backwards?",
+          "Send this to your lab partner before the shoulder practical 📚",
+          "The rotator cuff is four muscles whose tendons blend into the shoulder (glenohumeral) joint capsule and "
+          "hold the head of the humerus in the shallow glenoid fossa; the mnemonic is SITS: supraspinatus, "
+          "infraspinatus, teres minor, subscapularis. Supraspinatus lies above the spine of the scapula (the bony "
+          "ridge across the back of the shoulder blade) in the supraspinous fossa; 'supra' is Latin for above; it "
+          "helps start abduction (lifting the arm out to the side) with the deltoid, and it is the most commonly "
+          "torn rotator cuff tendon. The empty can (Jobe) test checks it: the arm is raised to shoulder height "
+          "slightly forward of the side, thumb pointing down, and the patient pushes up against resistance. "
+          "Infraspinatus lies below the spine of the scapula ('infra', below) in the infraspinous fossa and "
+          "laterally (externally) rotates the arm. Teres minor lies just below infraspinatus and also laterally "
+          "rotates the arm. Teres major, just below teres minor, is not part of the rotator cuff. Subscapularis lies "
+          "on the front (costal surface) of the scapula, in the subscapular fossa ('sub', under); it is the only "
+          "cuff muscle on the front and medially (internally) rotates the arm; it is the largest and strongest of "
+          "the four. Gerber's lift-off test checks it: the back of the hand rests on the lower back and the patient "
+          "lifts it away. The glenoid labrum is a ring of fibrocartilage around the rim of the glenoid that deepens "
+          "the socket; it is not a muscle, and a labral tear (such as a SLAP or Bankart lesion) is a different "
+          "injury from a rotator cuff tear.",
+          ["https://teachmeanatomy.info/upper-limb/muscles/rotator-cuff/",
+           "https://www.ncbi.nlm.nih.gov/books/NBK441844/",
+           "https://www.ncbi.nlm.nih.gov/books/NBK547664/",
+           "https://www.orthoinfo.org/en/diseases--conditions/rotator-cuff-tears/",
+           "https://www.orthoinfo.org/en/diseases--conditions/slap-tears/",
+           "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs"],
+          ["#anatomy", "#rotatorcuff", "#nursingstudent", "#physicaltherapy", "#premed"], "lofi-6",
+          "A&P, PT, kinesiology and nursing students before a muscle practical (SITS and supra vs infra are classic "
+          "exam swaps), plus gym-goers and throwers with a cranky shoulder. They send it to their lab partner before "
+          "the shoulder practical (help: each muscle's job, a trick, the test that checks it and the exam trap), and "
+          "the closing chart is a study sheet worth saving.",
+          7),
 ]
 
 if __name__ == "__main__":

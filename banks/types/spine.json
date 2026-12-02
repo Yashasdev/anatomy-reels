@@ -1,0 +1,411 @@
+[
+ {
+  "id": "fmt-types-47",
+  "scene": "parts",
+  "for": "A&P, nursing, pre-med, PT and kinesiology students before a spine or bone practical (counting C, T and L vertebrae is a classic exam question), and anyone who's heard 'L4-L5' or 'C-spine' and wondered. They send it to their lab partner before the spine practical (help: the breakfast-lunch-dinner trick plus an exam trap for each part), and the closing chart is a study sheet worth saving.",
+  "title": "Cervical, thoracic, lumbar: 7 spine parts you'll never mix up again",
+  "question": "Cervical, thoracic, lumbar. Which one did you forget?",
+  "hook": "Cervical, thoracic, lumbar. You'll never mix them up again.",
+  "hook_title": "CERVICAL, THORACIC, LUMBAR",
+  "intro": "7 parts of your spine, top to bottom.",
+  "flash": [
+   "cervical",
+   "atlas",
+   "thoracic",
+   "lumbar",
+   "coccyx"
+  ],
+  "types": [
+   {
+    "name": "cervical",
+    "label": "CERVICAL",
+    "chart": [
+     "Cervical",
+     "7: breakfast at 7"
+    ],
+    "sound": "none",
+    "lines": [
+     "Cervical. The seven vertebrae of your neck. Breakfast at seven.",
+     "Exam trap: seven neck vertebrae, but eight cervical nerves."
+    ],
+    "show": {
+     "model": "spine",
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "lit": [
+      "Atlas (C1)",
+      "Axis (C2)",
+      "Vertebra C3",
+      "Vertebra C4",
+      "Vertebra C5",
+      "Vertebra C6",
+      "Vertebra C7"
+     ],
+     "pin": {
+      "part": "Vertebra C4",
+      "at": [
+       0.5,
+       1.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Vertebra C4",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "atlas",
+    "label": "ATLAS (C1)",
+    "chart": [
+     "Atlas (C1)",
+     "holds up your head"
+    ],
+    "sound": "none",
+    "lines": [
+     "Atlas. Your top vertebra holds up your skull, like Atlas held up the sky.",
+     "Nod yes, and your skull rocks on the atlas.",
+     "Exam trap: the atlas has no body, just a ring of bone."
+    ],
+    "show": {
+     "model": "spine",
+     "parts": [
+      "Atlas (C1)",
+      "Axis (C2)",
+      "Vertebra C3"
+     ],
+     "orient": [
+      32,
+      0,
+      0
+     ],
+     "moves": [],
+     "lit": [
+      "Atlas (C1)"
+     ],
+     "pin": {
+      "part": "Atlas (C1)",
+      "at": [
+       0.9,
+       0.3,
+       0.6
+      ]
+     },
+     "zoom": 0.75,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "axis",
+    "label": "AXIS (C2)",
+    "chart": [
+     "Axis (C2)",
+     "shake no: a pivot"
+    ],
+    "sound": "none",
+    "lines": [
+     "Axis. The second vertebra has a peg that the atlas turns around.",
+     "Shake your head no, and the atlas pivots on the axis."
+    ],
+    "show": {
+     "model": "spine",
+     "parts": [
+      "Atlas (C1)",
+      "Axis (C2)",
+      "Vertebra C3"
+     ],
+     "orient": [
+      32,
+      0,
+      0
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Atlas (C1)"
+       ],
+       "pivot": {
+        "part": "Axis (C2)",
+        "at": [
+         0.5,
+         0.25,
+         1.0
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.5,
+         0,
+         0,
+         32
+        ],
+        [
+         1.2,
+         0,
+         0,
+         -32
+        ],
+        [
+         1.9,
+         0,
+         0,
+         32
+        ],
+        [
+         2.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Axis (C2)"
+     ],
+     "pin": {
+      "part": "Axis (C2)",
+      "at": [
+       0.5,
+       0.25,
+       0.6
+      ]
+     },
+     "zoom": 0.75,
+     "chart_t": 0.5
+    }
+   },
+   {
+    "name": "thoracic",
+    "label": "THORACIC",
+    "chart": [
+     "Thoracic",
+     "12: lunch at 12"
+    ],
+    "sound": "none",
+    "lines": [
+     "Thoracic. Twelve vertebrae in your upper back. Lunch at twelve.",
+     "Your ribs attach here: one pair for each thoracic vertebra."
+    ],
+    "show": {
+     "model": "spine",
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "lit": [
+      "Vertebra T1",
+      "Vertebra T2",
+      "Vertebra T3",
+      "Vertebra T4",
+      "Vertebra T5",
+      "Vertebra T6",
+      "Vertebra T7",
+      "Vertebra T8",
+      "Vertebra T9",
+      "Vertebra T10",
+      "Vertebra T11",
+      "Vertebra T12"
+     ],
+     "pin": {
+      "part": "Vertebra T7",
+      "at": [
+       0.5,
+       1.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Vertebra T7",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.7,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "lumbar",
+    "label": "LUMBAR",
+    "chart": [
+     "Lumbar",
+     "5: dinner at 5"
+    ],
+    "sound": "none",
+    "lines": [
+     "Lumbar. Five big vertebrae in your lower back. Dinner at five.",
+     "They're the biggest, because they carry the most weight.",
+     "Exam trap: the spinal cord ends near the top of them, so spinal taps go lower."
+    ],
+    "show": {
+     "model": "spine",
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "lit": [
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5"
+     ],
+     "pin": {
+      "part": "Vertebra L3",
+      "at": [
+       0.5,
+       1.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Vertebra L3",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "sacrum",
+    "label": "SACRUM",
+    "chart": [
+     "Sacrum",
+     "5 fused: sacred bone"
+    ],
+    "sound": "none",
+    "lines": [
+     "Sacrum. Five vertebrae fused into one bone, at the back of your pelvis.",
+     "Its name comes from the Latin for sacred bone."
+    ],
+    "show": {
+     "model": "pelvis",
+     "orient": [
+      0,
+      0,
+      180
+     ],
+     "lit": [
+      "Sacrum"
+     ],
+     "pin": {
+      "part": "Sacrum",
+      "at": [
+       0.5,
+       1.0,
+       0.6
+      ]
+     },
+     "focus": {
+      "part": "Sacrum",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "coccyx",
+    "label": "TAILBONE",
+    "chart": [
+     "Coccyx",
+     "tailbone, cuckoo beak"
+    ],
+    "sound": "none",
+    "lines": [
+     "Tailbone. Its real name is the [coccyx](kˈɑksɪks), usually four tiny fused vertebrae.",
+     "Its name is Greek for cuckoo, for its shape like a cuckoo's beak."
+    ],
+    "show": {
+     "model": "pelvis",
+     "orient": [
+      0,
+      0,
+      150
+     ],
+     "frame": [
+      [
+       -0.135,
+       -0.056,
+       0.797
+      ],
+      [
+       0.135,
+       0.087,
+       1.012
+      ]
+     ],
+     "lit": [
+      "Coccyx"
+     ],
+     "pin": {
+      "part": "Coccyx",
+      "at": [
+       0.5,
+       0.5,
+       0.2
+      ]
+     },
+     "zoom": 0.3,
+     "chart_t": 0.0
+    }
+   }
+  ],
+  "outro": [
+   "Which one did *you* forget?",
+   "Send this to your lab partner before the spine practical."
+  ],
+  "grid_title": "YOUR SPINE, TOP TO BOTTOM",
+  "why": "The vertebral column has five regions. Cervical (neck): 7 vertebrae, C1-C7. Thoracic (upper and middle back): 12 vertebrae, T1-T12. Lumbar (lower back): 5 vertebrae, L1-L5. The common mnemonic is 'breakfast at 7, lunch at 12, dinner at 5'. There are 8 pairs of cervical spinal nerves (C1-C8) but only 7 cervical vertebrae: C1-C7 exit above their vertebrae and C8 exits below C7. The atlas (C1) is the top vertebra and supports the skull; it is named after Atlas, the Titan of Greek myth who held up the sky. Nodding 'yes' happens mainly at the atlanto-occipital joint, between the skull's occipital condyles and the atlas. The atlas has no vertebral body and no spinous process: it is a ring of bone (anterior and posterior arches with lateral masses). The axis (C2) has the dens (odontoid process), a peg that projects up into the ring of the atlas; the atlanto-axial joint is a pivot joint, and turning the head side to side ('no') happens mainly there. The thoracic vertebrae are the ones the ribs attach to: each of the 12 pairs of ribs articulates with the thoracic vertebrae (costal facets). The lumbar vertebrae have the largest bodies because they bear the most body weight. In adults the spinal cord ends around L1-L2 (the conus medullaris), so a lumbar puncture (spinal tap) is done lower, usually at L3-L4 or L4-L5. Sacrum: 5 vertebrae that fuse into one triangular bone forming the back wall of the pelvis; the name is from the Latin os sacrum, 'sacred bone'. Coccyx: the tailbone, usually 4 (3 to 5) small fused vertebrae; from the Greek kokkyx, 'cuckoo', because its shape resembles a cuckoo's beak.",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column",
+   "https://teachmeanatomy.info/neck/bones/cervical-spine/",
+   "https://teachmeanatomy.info/back/bones/thoracic-spine/",
+   "https://teachmeanatomy.info/back/bones/lumbar-spine/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK557711/",
+   "https://www.etymonline.com/word/coccyx",
+   "https://www.etymonline.com/word/sacrum"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your lab partner before the spine practical 📚",
+  "music": "lofi-5",
+  "caption_extra": "Never Mix Them Up Again #6. Follow for #7 👀",
+  "goal": "study"
+ }
+]
