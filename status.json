@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-01T18:37:00+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46716750159",
+ "generated_at": "2026-12-02T06:02:03+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46821438525",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 37,
- "total": 200,
+ "unused": 38,
+ "total": 201,
  "posted": 163,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 50
+   "posted": 51
   }
  },
  "banks": {
@@ -55,7 +55,7 @@
   },
   "pelvis": {
    "total": 12,
-   "unused": 3
+   "unused": 4
   },
   "chest": {
    "total": 12,
@@ -82,36 +82,7 @@
    "unused": 3
   }
  },
- "hot": [
-  {
-   "series": "dd-membrane-transport",
-   "kind": "deepdive",
-   "post": "dd-membrane-transport",
-   "views": 2383,
-   "baseline": 1233,
-   "by": [
-    "shares"
-   ],
-   "date": "2026-11-27",
-   "until": "2026-12-01",
-   "left": 0,
-   "make_more": true
-  },
-  {
-   "series": "diagnose",
-   "kind": "formats",
-   "post": "fmt-diagnose-12",
-   "views": 1942,
-   "baseline": 1346,
-   "by": [
-    "shares"
-   ],
-   "date": "2026-11-27",
-   "until": "2026-12-01",
-   "left": 1,
-   "make_more": true
-  }
- ],
+ "hot": [],
  "posts": [
   {
    "slot": "2026-11-26T20:00:00-05:00",
@@ -569,10 +540,10 @@
   {
    "slot": "2026-12-02T18:00:00-05:00",
    "day": 163,
-   "id": "pelvis-09",
-   "organ": "pelvis",
-   "title": "The Pelvis",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-1800-pelvis-09.mp4",
+   "id": "fmt-types-24",
+   "organ": null,
+   "title": "Every way your spine can curve: the 5 big ones",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-1800-fmt-types-24.mp4",
    "platforms": [
     "instagram",
     "tiktok"
