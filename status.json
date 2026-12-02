@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-02T06:02:03+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46821438525",
+ "generated_at": "2026-12-02T08:08:19+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/46838497529",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 38,
- "total": 201,
+ "unused": 39,
+ "total": 202,
  "posted": 163,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 51
+   "posted": 52
   }
  },
  "banks": {
@@ -51,7 +51,7 @@
   },
   "leg": {
    "total": 13,
-   "unused": 4
+   "unused": 5
   },
   "pelvis": {
    "total": 12,
@@ -526,10 +526,10 @@
   {
    "slot": "2026-12-02T16:00:00-05:00",
    "day": 162,
-   "id": "leg-09",
-   "organ": "leg",
-   "title": "The Leg",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-1600-leg-09.mp4",
+   "id": "fmt-types-39",
+   "organ": null,
+   "title": "Every way you can hurt your knee, part 2: 6 more",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-1600-fmt-types-39.mp4",
    "platforms": [
     "instagram",
     "tiktok",
