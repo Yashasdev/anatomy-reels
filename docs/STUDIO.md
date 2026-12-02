@@ -15,7 +15,7 @@ drags the file into its `Veto` folder, and the queue puts it on hold and swaps i
 | Writer | Claude Code task `~/.claude/scheduled-tasks/anatomy-studio-writer/SKILL.md`, launchd `com.anatomyace.studio-writer` | daily 11:15 AM, only when a format has under 7 days |
 | Watchdog | the `studio-watchdog` job in daily.yml | daily; fails (GitHub emails Yashas) when the Mac has been quiet for 36 h |
 
-State lives on the Mac in `~/.anatomy-studio/`: `queue.json`, `ledger.jsonl` (every render, publish and promotion;
+State lives on the Mac in `~/.anatomy-studio/`: `settings.json` (Yashas's decisions: approved, pins, the daily mix; edit this one, the queue only reads it), `queue.json`, `ledger.jsonl` (every render, publish and promotion;
 read it before promoting anything by hand), `state.json`, `reserved.json` (ids another chat has claimed),
 `renders/<id>/render.log`. Logs: `~/Library/Logs/AnatomyStudio-queue.log` and `AnatomyStudio-writer.log`.
 

@@ -156,3 +156,15 @@ def test_approve_after_a_rerender():
     assert studio.approved_after(state, lines) == set()
     lines.append({"event": "published", "id": "fmt-types-27", "at": "2026-12-02T09:00:00+00:00"})
     assert studio.approved_after(state, lines) == {"fmt-types-27"}
+
+
+def test_decisions_survive_a_long_pass(tmp_path, monkeypatch):
+    monkeypatch.setattr(studio, "STATE", tmp_path / "state.json")
+    monkeypatch.setattr(studio, "SETTINGS", tmp_path / "settings.json")
+    old = {"texted": {}, "approved": ["x"]}           # what a pass read when it started
+    (tmp_path / "state.json").write_text(json.dumps({"texted": {}, "new_key": 1}))  # changed while it ran
+    studio.save_state(old)
+    saved = json.loads((tmp_path / "state.json").read_text())
+    assert saved["new_key"] == 1 and "approved" not in saved
+    (tmp_path / "settings.json").write_text(json.dumps({"approved": ["fmt-types-24"]}))
+    assert studio.decisions()["approved"] == ["fmt-types-24"]
