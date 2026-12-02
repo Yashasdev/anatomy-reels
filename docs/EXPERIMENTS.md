@@ -45,9 +45,9 @@ Fill in the result columns from `metrics.json` (or Reels HQ). A result counts on
 
 | id | Title | Compared with | Hypothesis | 1 day: watched / views / shares per reach | 3 days |
 | --- | --- | --- | --- | --- | --- |
-| fmt-types-17 | Every way you can hurt your knee | fmt-types-02 (5 knee injuries athletes get, flop) | Same topic, mostly the same shots; the framing, first frame and title alone lift watch-through from ~15% toward the ankle's 29% | | |
-| fmt-types-18 | Every way you can hurt your shoulder | fmt-types-04 (4 shoulder injuries athletes get, flop) | Same as above, with two new shots (a collarbone snapping, impingement) | | |
-| fmt-types-19 | Every way you can break your wrist | fmt-types-10 and fmt-types-01 (winners); fmt-types-06 (bones people break, flop) | A new topic in the winners' mold (bones breaking on screen, the ankle's framing) lands near 29-34% watched | | |
+| fmt-types-17 | Every way you can hurt your knee | fmt-types-02 (5 knee injuries athletes get, flop) | Same topic, mostly the same shots; the framing, first frame and title alone lift watch-through from ~15% toward the ankle's 29% | **126,705 views, 21 s of 57 (37%) watched, 1.99% shares per reach, 0.80% saved, 0.54 follows per 1K. HIT** (still growing) | |
+| fmt-types-18 | Every way you can hurt your shoulder | fmt-types-04 (4 shoulder injuries athletes get, flop) | Same as above, with two new shots (a collarbone snapping, impingement) | 3,683 views, 14 s of 58 (24%), 0.71% shares, 1.03% saved, 0.54 follows per 1K | |
+| fmt-types-19 | Every way you can break your wrist | fmt-types-10 and fmt-types-01 (winners); fmt-types-06 (bones people break, flop) | A new topic in the winners' mold (bones breaking on screen, the ankle's framing) lands near 29-34% watched | 3,784 views, 16 s of 67 (24%), 0.30% shares, 0.42% saved, 0.53 follows per 1K | |
 
 How to read it: if 17 and 18 beat their flopped twins clearly (about 2x watch-through), the framing is a lever, so
 re-title the other flops' topics. If they stay near 15%, the topic was the problem, not the title.
@@ -59,9 +59,9 @@ All three say "our ranking", count 5 to 1, keep #1 out of the hook montage ("#1 
 
 | id | Title | Compared with | Hypothesis | 1 day: watched / views / shares per reach / comments | 3 days |
 | --- | --- | --- | --- | --- | --- |
-| fmt-types-20 | Top 5 most painful bones to break | fmt-types-14 (winner); fmt-types-06 (flop, same subject) | Waiting for #1 holds viewers near 36% watched, and the order draws arguing comments | | |
-| fmt-types-21 | Top 5 injuries that end an athlete's season | fmt-types-14 (winner); fmt-types-02 and 04 (athlete-injury flops) | The flopped athlete-injury topic works as a debate | | |
-| fmt-types-22 | Top 5 most common sports injuries | fmt-types-14 and fmt-types-10 (both winners) | A ranking plus "which one have you had" stacks and beats both winners' 29-36% | | |
+| fmt-types-20 | Top 5 most painful bones to break | fmt-types-14 (winner); fmt-types-06 (flop, same subject) | Waiting for #1 holds viewers near 36% watched, and the order draws arguing comments | 7,587 views, 27 s of 60 (45%, the best watch-through), 0.69% shares, 0.33% saved, 0.40 follows per 1K | |
+| fmt-types-21 | Top 5 injuries that end an athlete's season | fmt-types-14 (winner); fmt-types-02 and 04 (athlete-injury flops) | The flopped athlete-injury topic works as a debate | 6,299 views, 24 s (about 40%), 0.34% shares, 0.70% saved, **1.27 follows per 1K** (the batch's best) | |
+| fmt-types-22 | Top 5 most common sports injuries | fmt-types-14 and fmt-types-10 (both winners) | A ranking plus "which one have you had" stacks and beats both winners' 29-36% | **56,476 views, 22 s (about 37%), 0.65% shares, 0.36% saved, 0.25 follows per 1K. Second hit** | |
 
 How to read it: if the ranked videos average clearly more comments per view than batch A at similar watch-through,
 the ranking is what draws comments. Make ranked sequels of the topics that win.
@@ -71,6 +71,25 @@ the ranking is what draws comments. Make ranked sequels of the topics that win.
   Places 2-5 are our ranking, and the video says so.
 - Jumper's knee appears in both 17 and 22.
 - Music is ambient on all six (pinned per item) to keep it out of the comparison.
+
+### Batch 1 results at 1 day (Instagram, Meta Business Suite, read Dec 2, 1:25 PM)
+
+Also posted the same days, for comparison: foot (fmt-types-31, writer, same "every way" mold) 5,370 views, 19 s,
+0.13% shares, 0.28% saved, 0.56 follows per 1K. Elbow (fmt-types-32) too early. Ask the Ace #1 (fmt-types-15) 1,988
+views, 10 s, 0.12% shares, 0 follows. Quizzes about 1,500 views, 6-7 s, 0.1% shares, 0 follows.
+
+**What we learned:**
+- **A) The title framing is not the lever on its own; the topic is.** The same "Every way you can hurt your X" mold
+  gave the knee 127K views but shoulder, wrist, foot and elbow 0.5-5K. The knee, like the ankle (89K), is the injury
+  nearly everyone has had or fears. Body parts with a low ceiling (wrist, elbow, foot) don't spread in this mold.
+- **B) The ranked Top 5 holds attention best** (22-27 s watched, more than anything else we post) and made a second
+  hit (common sports injuries, 56K). The countdown to #1 is what keeps people watching.
+- **C) Injury videos bring few followers, whatever the mold** (about 0.5 per 1K views; the Top 5s 0.25-1.27). Study
+  videos bring 5-9 per 1K (supination vs pronation 8.6), so the 2 study slots a day stay.
+
+**So, from Dec 2:** reach videos are universal knee- and ankle-level topics in Top 5 form ("Top 5 knee injuries ranked
+by recovery time", "Top 5 most common gym injuries", "Top 5 injuries runners get"). Low-ceiling body parts (wrist,
+elbow, foot, hand) only as a ranking, if at all. The 3-day columns get filled on Dec 3-4.
 
 ## Batch 2: Nov 30, 2026 (Healing Clock)
 
