@@ -2684,32 +2684,38 @@
   {
     "slot": "2026-12-02T20:00:00-05:00",
     "day": 164,
-    "id": "shoulder-01",
-    "organ": "shoulder",
-    "title": "The Shoulder",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-2000-shoulder-01.mp4",
-    "video_seconds": 20.36,
+    "id": "fmt-types-29",
+    "organ": null,
+    "title": "5 ways a kid's bone can break at the growth plate",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-02-2000-fmt-types-29.mp4",
+    "video_seconds": 50.2,
     "buffer": {
       "instagram": "6b100d09e982dcd4e48008b3",
       "tiktok": "6b100d0a60f4a9e9a546e986",
       "youtube": "6b100d0a2aec3e7dab9aea89"
     },
-    "music": "ambient-2",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-3",
+    "promoted": "2026-12-02",
+    "replaced": "shoulder-01"
   },
   {
     "slot": "2026-12-03T09:30:00-05:00",
     "day": 165,
-    "id": "skull-12",
-    "organ": "skull",
-    "title": "The Skull",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-03-0930-skull-12.mp4",
-    "video_seconds": 20.48,
+    "id": "fmt-types-27",
+    "organ": null,
+    "title": "Every degree of burn: the 4 depths",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-03-0930-fmt-types-27.mp4",
+    "video_seconds": 50.6,
     "buffer": {
       "instagram": "6b100d0c60f4a9e9a546eab3",
       "tiktok": "6b100d0d2aec3e7dab9aef9e"
     },
-    "music": "science-1",
-    "look": "studio"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-4",
+    "promoted": "2026-12-02",
+    "replaced": "skull-12"
   }
 ]
