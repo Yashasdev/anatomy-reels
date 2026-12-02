@@ -979,8 +979,8 @@ def heard(wav: Path) -> str:
 def word_check(q: dict) -> list[tuple[str, str]]:
     """Voice every line and list the ones whisper hears differently (words only, ignoring case and punctuation)."""
     work = Path(tempfile.mkdtemp(prefix="say-"))
-    same = {"5": "five", "6": "six", "7": "seven", "4": "four", "3": "three", "12": "twelve",
-            "tendonitis": "tendinitis"}
+    same = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight",
+            "9": "nine", "10": "ten", "11": "eleven", "12": "twelve", "tendonitis": "tendinitis"}
     norm = lambda t: [same.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", re.sub(r"[\s-]+", " ", t.lower())).split()]  # noqa: E731
     bad = []
     for line, (wav, sec) in zip(q["script"], speak(q["script"], work)):

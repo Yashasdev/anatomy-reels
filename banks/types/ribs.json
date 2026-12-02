@@ -1,0 +1,380 @@
+[
+ {
+  "id": "fmt-types-49",
+  "scene": "parts",
+  "for": "A&P, nursing, pre-med and PT students before a bone practical (true vs false vs floating ribs and the sternum's parts are classic exam questions; nurses find the sternal angle to count ribs). They send it to their lab partner before the bone practical (help: a count trick, a sword trick and the exam traps), and the closing chart is a study sheet worth saving.",
+  "title": "True vs false ribs: 7 rib cage parts you'll never mix up again",
+  "question": "True ribs vs False ribs. Which one did you get wrong?",
+  "hook": "True ribs versus false ribs. You'll never mix them up again.",
+  "hook_title": "TRUE RIBS VS FALSE RIBS",
+  "intro": "7 parts of your rib cage.",
+  "flash": [
+   "true",
+   "false",
+   "floating",
+   "manubrium",
+   "xiphoid"
+  ],
+  "types": [
+   {
+    "name": "true",
+    "label": "TRUE RIBS",
+    "chart": [
+     "True ribs",
+     "1-7: own cartilage"
+    ],
+    "sound": "none",
+    "lines": [
+     "True ribs. Ribs one to seven connect straight to your sternum.",
+     "Count them: seven true, three false, two floating."
+    ],
+    "show": {
+     "model": "chest",
+     "orient": [
+      0,
+      0,
+      20
+     ],
+     "lit": [
+      "First rib.l",
+      "First rib.r",
+      "Second rib.l",
+      "Second rib.r",
+      "Third rib.l",
+      "Third rib.r",
+      "Fourth rib.l",
+      "Fourth rib.r",
+      "Fifth rib.l",
+      "Fifth rib.r",
+      "Sixth rib.l",
+      "Sixth rib.r",
+      "Seventh rib.l",
+      "Seventh rib.r"
+     ],
+     "pin": {
+      "part": "Fourth rib.r",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Body of sternum",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.9,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "false",
+    "label": "FALSE RIBS",
+    "chart": [
+     "False ribs",
+     "8-10 via rib above"
+    ],
+    "sound": "none",
+    "lines": [
+     "False ribs. Ribs eight to ten join the cartilage of the rib above.",
+     "Exam trap: in many textbooks, floating ribs count as false ribs too."
+    ],
+    "show": {
+     "model": "chest",
+     "orient": [
+      0,
+      0,
+      20
+     ],
+     "lit": [
+      "Eighth rib.l",
+      "Eighth rib.r",
+      "Ninth rib.l",
+      "Ninth rib.r",
+      "Tenth rib.l",
+      "Tenth rib.r",
+      "Costal cartilage of eighth rib.l",
+      "Costal cartilage of eighth rib.r",
+      "Costal cartilage of ninth rib.l",
+      "Costal cartilage of ninth rib.r",
+      "Costal cartilage of tenth rib.l",
+      "Costal cartilage of tenth rib.r"
+     ],
+     "pin": {
+      "part": "Ninth rib.r",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Ninth rib.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.8,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "floating",
+    "label": "FLOATING RIBS",
+    "chart": [
+     "Floating ribs",
+     "11-12: free tips"
+    ],
+    "sound": "none",
+    "lines": [
+     "Floating ribs. Ribs eleven and twelve never reach the front.",
+     "Their tips end free, in the muscles of your side."
+    ],
+    "show": {
+     "model": "chest",
+     "orient": [
+      0,
+      0,
+      120
+     ],
+     "lit": [
+      "Eleventh rib.l",
+      "Eleventh rib.r",
+      "Twelfth rib.l",
+      "Twelfth rib.r"
+     ],
+     "pin": {
+      "part": "Eleventh rib.r",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Eleventh rib.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.75,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "cartilage",
+    "label": "COSTAL CARTILAGE",
+    "chart": [
+     "Costal cartilage",
+     "bendy links: breathing"
+    ],
+    "sound": "none",
+    "lines": [
+     "Costal cartilage. Bendy bars that join your ribs to your sternum.",
+     "They flex, so your chest can expand when you breathe in."
+    ],
+    "show": {
+     "model": "chest",
+     "orient": [
+      0,
+      0,
+      20
+     ],
+     "lit": [
+      "Costal cartilage of first rib.l",
+      "Costal cartilage of first rib.r",
+      "Costal cartilage of second rib.l",
+      "Costal cartilage of second rib.r",
+      "Costal cartilage of third rib.l",
+      "Costal cartilage of third rib.r",
+      "Costal cartilage of fourth rib.l",
+      "Costal cartilage of fourth rib.r",
+      "Costal cartilage of fifth rib.l",
+      "Costal cartilage of fifth rib.r",
+      "Costal cartilage of sixth rib.l",
+      "Costal cartilage of sixth rib.r",
+      "Costal cartilage of seventh rib.l",
+      "Costal cartilage of seventh rib.r"
+     ],
+     "pin": {
+      "part": "Costal cartilage of fifth rib.r",
+      "at": [
+       0.5,
+       0.2,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Costal cartilage of fifth rib.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "manubrium",
+    "label": "MANUBRIUM",
+    "chart": [
+     "Manubrium",
+     "the handle"
+    ],
+    "sound": "none",
+    "lines": [
+     "Manubrium. The top of your sternum. It's Latin for handle.",
+     "Exam trap: the ridge where it meets the body marks the second rib."
+    ],
+    "show": {
+     "model": "chest",
+     "orient": [
+      0,
+      0,
+      10
+     ],
+     "lit": [
+      "Manubrium of sternum"
+     ],
+     "pin": {
+      "part": "Manubrium of sternum",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Manubrium of sternum",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.4,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "body",
+    "label": "BODY",
+    "chart": [
+     "Body of sternum",
+     "the blade"
+    ],
+    "sound": "none",
+    "lines": [
+     "Body. The long middle of your sternum: the blade."
+    ],
+    "show": {
+     "model": "chest",
+     "orient": [
+      0,
+      0,
+      10
+     ],
+     "lit": [
+      "Body of sternum"
+     ],
+     "pin": {
+      "part": "Body of sternum",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Body of sternum",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "xiphoid",
+    "label": "XIPHOID",
+    "chart": [
+     "Xiphoid process",
+     "the sword's tip"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Xiphoid](zˈaɪfɔɪd) process. The small tip at the bottom. It means sword-shaped.",
+     "Handle, blade, tip: your sternum, the breastbone, is shaped like a sword."
+    ],
+    "show": {
+     "model": "chest",
+     "orient": [
+      0,
+      0,
+      10
+     ],
+     "lit": [
+      "Xiphoid process"
+     ],
+     "pin": {
+      "part": "Xiphoid process",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Xiphoid process",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.35,
+     "chart_t": 0.0
+    }
+   }
+  ],
+  "outro": [
+   "Which one did *you* get wrong?",
+   "Send this to your lab partner before the bone practical."
+  ],
+  "grid_title": "TRUE RIBS VS FALSE RIBS",
+  "why": "There are 12 pairs of ribs. True ribs (vertebrosternal ribs), 1-7, attach directly to the sternum by their own costal cartilage. False ribs, 8-12 in many textbooks (some count only 8-10), do not attach directly: the costal cartilages of ribs 8-10 join the costal cartilage of the rib above (vertebrochondral ribs). Floating ribs, 11-12, are the last two false ribs; their short ends do not attach to the sternum or other cartilage and end free in the muscles of the posterolateral abdominal wall. A common way to remember the count is 7, 3, 2 (7 true, 3 false that join the cartilage above, 2 floating). Costal cartilage is hyaline cartilage joining the ribs to the sternum; its flexibility lets the rib cage expand during breathing. The sternum (breastbone) has three parts: the manubrium at the top ('manubrium' is Latin for handle), the body in the middle and the small xiphoid process at the bottom ('xiphoid' is from Greek xiphos, sword, so 'sword-shaped'); the whole sternum is often likened to a sword, with the manubrium as the handle, the body as the blade and the xiphoid as the tip. The sternal angle (angle of Louis), the ridge where the manubrium meets the body, lies at the level of the second rib's costal cartilage, so clinicians use it to find the second rib and count ribs from there.",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-4-the-thoracic-cage",
+   "https://teachmeanatomy.info/thorax/bones/ribs/",
+   "https://teachmeanatomy.info/thorax/bones/sternum/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK541104/",
+   "https://www.etymonline.com/word/xiphoid",
+   "https://www.etymonline.com/word/manubrium"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your lab partner before the bone practical 📚",
+  "music": "lofi-7",
+  "caption_extra": "Never Mix Them Up Again #8. Follow for #9 👀",
+  "goal": "study"
+ }
+]

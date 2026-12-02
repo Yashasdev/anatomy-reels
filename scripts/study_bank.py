@@ -150,6 +150,30 @@ SITS = {**cuff("Supraspinatus muscle.r", [0.15, 0.5, 0.8], (30, 0, 150), 0.9), "
 LABRUM = bare(old("hurt_shoulder", "labrum"), chart_t=0.0)  # the rim around the socket, the arm bone see-through
 
 
+# --- fmt-types-49: true, false and floating ribs, costal cartilage, the sternum's three parts (model "chest") -------
+NUM = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh",
+       "twelfth"]
+
+
+def ribs(a, b, cart=False):
+    """Ribs a to b (1-based), both sides; with their costal cartilages if asked."""
+    out = [f"{NUM[i].capitalize()} rib.{s}" for i in range(a - 1, b) for s in "lr"]
+    return out + ([f"Costal cartilage of {NUM[i]} rib.{s}" for i in range(a - 1, b) for s in "lr"] if cart else [])
+
+
+def chest(lit, at, orient=(0, 0, 20), zoom=0.9, focus=None):
+    return {"model": "chest", "orient": list(orient), "lit": lit, "pin": pt(at, [0.5, 0.0, 0.5]),
+            "focus": pt(focus or at, [0.5, 0.5, 0.5]), "zoom": zoom, "chart_t": 0.0}
+
+
+TRUE_RIBS = chest(ribs(1, 7), "Fourth rib.r", focus="Body of sternum")
+FALSE_RIBS = chest(ribs(8, 10, cart=True), "Ninth rib.r", zoom=0.8)
+FLOATING = chest(ribs(11, 12), "Eleventh rib.r", orient=(0, 0, 120), zoom=0.75)
+MANUBRIUM = chest(["Manubrium of sternum"], "Manubrium of sternum", orient=(0, 0, 10), zoom=0.4)
+STERNUM_BODY = chest(["Body of sternum"], "Body of sternum", orient=(0, 0, 10), zoom=0.5)
+XIPHOID = chest(["Xiphoid process"], "Xiphoid process", orient=(0, 0, 10), zoom=0.35)
+
+
 ITEMS = [
     study("fmt-types-43", "abduction", "Abduction", "Adduction", AB, ADS,
           "Abduction vs adduction: 5 moves you'll never mix up again", "5 moves, all from anatomical position.", [
@@ -468,6 +492,55 @@ ITEMS = [
           "the shoulder practical (help: each muscle's job, a trick, the test that checks it and the exam trap), and "
           "the closing chart is a study sheet worth saving.",
           7),
+    study("fmt-types-49", "ribs", "True ribs", "False ribs", "True ribs", "false ribs",
+          "True vs false ribs: 7 rib cage parts you'll never mix up again", "7 parts of your rib cage.", [
+              ty("true", "TRUE RIBS", ["True ribs", "1-7: own cartilage"], "none",
+                 ["True ribs. Ribs one to seven connect straight to your sternum.",
+                  "Count them: seven true, three false, two floating."], TRUE_RIBS),
+              ty("false", "FALSE RIBS", ["False ribs", "8-10 via rib above"], "none",
+                 ["False ribs. Ribs eight to ten join the cartilage of the rib above.",
+                  "Exam trap: in many textbooks, floating ribs count as false ribs too."], FALSE_RIBS),
+              ty("floating", "FLOATING RIBS", ["Floating ribs", "11-12: free tips"], "none",
+                 ["Floating ribs. Ribs eleven and twelve never reach the front.",
+                  "Their tips end free, in the muscles of your side."], FLOATING),
+              ty("cartilage", "COSTAL CARTILAGE", ["Costal cartilage", "bendy links: breathing"], "none",
+                 ["Costal cartilage. Bendy bars that join your ribs to your sternum.",
+                  "They flex, so your chest can expand when you breathe in."], CARTILAGE),
+              ty("manubrium", "MANUBRIUM", ["Manubrium", "the handle"], "none",
+                 ["Manubrium. The top of your sternum. It's Latin for handle.",
+                  "Exam trap: the ridge where it meets the body marks the second rib."], MANUBRIUM),
+              ty("body", "BODY", ["Body of sternum", "the blade"], "none",
+                 ["Body. The long middle of your sternum: the blade."], STERNUM_BODY),
+              ty("xiphoid", "XIPHOID", ["Xiphoid process", "the sword's tip"], "none",
+                 ["[Xiphoid](zˈaɪfɔɪd) process. The small tip at the bottom. It means sword-shaped.",
+                  "Handle, blade, tip: your sternum, the breastbone, is shaped like a sword."], XIPHOID),
+          ], ["true", "false", "floating", "manubrium", "xiphoid"], "Which one did you get wrong?",
+          "Send this to your lab partner before the bone practical 📚",
+          "There are 12 pairs of ribs. True ribs (vertebrosternal ribs), 1-7, attach directly to the sternum by "
+          "their own costal cartilage. False ribs, 8-12 in many textbooks (some count only 8-10), do not attach directly: the costal cartilages of ribs 8-10 "
+          "join the costal cartilage of the rib above (vertebrochondral ribs). Floating ribs, 11-12, are the last "
+          "two false ribs; their short ends do not attach to the sternum or other cartilage and end free in the "
+          "muscles of the posterolateral abdominal wall. A common way to remember the count is 7, 3, 2 (7 true, 3 "
+          "false that join the cartilage above, 2 floating). Costal cartilage is hyaline cartilage joining the ribs "
+          "to the sternum; its flexibility lets the rib cage expand during breathing. The sternum (breastbone) has "
+          "three parts: the manubrium at the top ('manubrium' is Latin for handle), the body in the middle and the "
+          "small xiphoid process at the bottom ('xiphoid' is from Greek xiphos, sword, so 'sword-shaped'); the whole "
+          "sternum is often likened to a sword, with the manubrium as the handle, the body as the blade and the "
+          "xiphoid as the tip. The sternal angle (angle of Louis), the ridge where the manubrium meets the body, "
+          "lies at the level of the second rib's costal cartilage, so clinicians use it to find the second rib and "
+          "count ribs from there.",
+          ["https://openstax.org/books/anatomy-and-physiology-2e/pages/7-4-the-thoracic-cage",
+           "https://teachmeanatomy.info/thorax/bones/ribs/",
+           "https://teachmeanatomy.info/thorax/bones/sternum/",
+           "https://www.ncbi.nlm.nih.gov/books/NBK541104/",
+           "https://www.etymonline.com/word/xiphoid",
+           "https://www.etymonline.com/word/manubrium"],
+          TAGS, "lofi-7",
+          "A&P, nursing, pre-med and PT students before a bone practical (true vs false vs floating ribs and the "
+          "sternum's parts are classic exam questions; nurses find the sternal angle to count ribs). They send it "
+          "to their lab partner before the bone practical (help: a count trick, a sword trick and the exam traps), "
+          "and the closing chart is a study sheet worth saving.",
+          8),
 ]
 
 if __name__ == "__main__":
