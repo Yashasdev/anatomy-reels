@@ -192,3 +192,11 @@ def test_external_jobs_wait_while_anatomy_is_short():
     assert studio.next_job(waiting, 4.0)["id"] == "ball-1"
     assert studio.next_job([waiting[0]], 1.0)["id"] == "ball-1"
     assert studio.validate({"id": "ball-1", "kind": "external", "brand": "ball", "project": "~/x", "steps": [["true"]]}) == []
+
+
+def test_deep_dives_jump_the_queue_and_refill_early():
+    waiting = [{"id": "fmt-types-50", "kind": "types"}, {"id": "dd-onetake-osmosis", "kind": "deepdive"}]
+    assert studio.next_job(waiting, 2.0, {"deepdive": 1.0, "types": 4.5})["id"] == "dd-onetake-osmosis"
+    assert studio.next_job(waiting, 2.0, {"deepdive": 4.0, "types": 4.5})["id"] == "fmt-types-50"
+    s = {"types": {"days_with_renders": 8.0}, "deepdive": {"days_with_renders": 8.0}, "diagnose": {"days_with_renders": 6.0}}
+    assert stock.to_write(s) == ["deepdive", "diagnose"]
