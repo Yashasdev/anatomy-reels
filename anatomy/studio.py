@@ -122,6 +122,10 @@ def validate(job: dict) -> list[str]:
     """What's missing before a job may render. The writer must have run the separate blind fact-check and the whisper
     check and written their reports (each with "verdict": "pass")."""
     bad = []
+    if job.get("kind") == "external":  # another tab's render (Ball, Finance, Anatomy long-form): it checks and posts
+        if not (job.get("brand") and job.get("id") and job.get("project") and job.get("steps")):
+            bad.append("external jobs need brand, id, project (folder) and steps (commands run there)")
+        return bad
     if job.get("kind") not in LENGTHS:
         bad.append(f"kind must be one of {sorted(LENGTHS)}")
     if not re.fullmatch(r"(fmt-(types|diagnose)|dd)-[a-z0-9-]+", job.get("id", "")):
@@ -385,8 +389,42 @@ def copy_sample(mp4: Path, info: dict) -> Path:
     return dest
 
 
+def run_external(job: dict) -> str:
+    """Another tab's render: run its steps under the queue's rules (one at a time, AC power, cool-downs). That tab
+    checks and publishes the result itself; "done_file" (optional) must exist afterwards."""
+    out = HOME / "renders" / job["id"]
+    out.mkdir(parents=True, exist_ok=True)
+    started = time.time()
+    try:
+        with (out / "render.log").open("w") as f:
+            for step in job["steps"]:
+                log(f"{job['id']} ({job['brand']}): {' '.join(step)[:100]}")
+                if run_paused_on_battery([os.path.expanduser(a) for a in step], Path(job["project"]).expanduser(),
+                                         {**os.environ, "BLENDER_THREADS": "4"}, f):
+                    ledger("render_failed", id=job["id"], brand=job["brand"])
+                    return "failed"
+    finally:
+        clean_temp(started)
+    if job.get("done_file") and not Path(job["done_file"]).expanduser().exists():
+        ledger("render_failed", id=job["id"], brand=job["brand"], why="done_file missing")
+        return "failed"
+    ledger("external_done", id=job["id"], brand=job["brand"], minutes=round((time.time() - started) / 60))
+    return "done"
+
+
+def next_job(waiting: list[dict], anatomy_days: float | None) -> dict:
+    """Anatomy's daily slots come first while its studio stock (renders included) is under 3 days; otherwise jobs
+    take turns in the order they were added."""
+    ours = [j for j in waiting if j.get("kind") != "external"]
+    if ours and (anatomy_days is None or anatomy_days < 3):
+        return ours[0]
+    return waiting[0]
+
+
 def do_one(job: dict) -> str:
     """Render, check, publish one job. Returns its new status."""
+    if job.get("kind") == "external":
+        return run_external(job)
     log(f"{job['id']}: rendering ({job['kind']}, try {job['tries'] + 1})")
     t = time.time()
     got = render_job(job)
@@ -694,8 +732,18 @@ def veto_pass(state: dict) -> None:
 
 
 # --- alerts and the heartbeat ---------------------------------------------------------------------------------
+TEXTS = ("hit:", "milestone:", "mac_off", "disk", "veto:")  # Yashas, Dec 3: text only wins, and what only he can fix
+
+
 def alert(state: dict, key: str, text: str, every: timedelta = timedelta(hours=20), force: bool = False) -> None:
-    """Text Yashas once per key per `every`; overnight texts wait in state.json for the morning."""
+    """Text Yashas once per key per `every`; overnight texts wait in state.json for the morning. Only wins (a hit, a
+    milestone) and what only he can fix (plug the Mac in, free disk space) text him; everything else is ledgered as
+    "attention" for the studio chats to handle (Yashas, Dec 3, 2026: hands-off, no progress reports)."""
+    if not key.startswith(TEXTS):
+        if not any(x.get("event") == "attention" and x.get("key") == key and
+                   now_utc() - datetime.fromisoformat(x["at"]) < every for x in ledger_lines()[-200:]):
+            ledger("attention", key=key, text=text)
+        return
     sent = state.setdefault("texted", {})
     if not force and key in sent and now_utc() - datetime.fromisoformat(sent[key]) < every:
         return
@@ -826,7 +874,11 @@ def render_next(state: dict) -> None:
     if last and time.time() - last < COOL_DOWN:
         log("cooling down after the last render")
         return
-    job = waiting[0]
+    try:
+        days = min(v["days_with_renders"] for v in current_stock(state).values())
+    except Exception:
+        days = None
+    job = next_job(waiting, days)
     job["status"] = "rendering"
     save_jobs(js)
     try:
@@ -844,8 +896,7 @@ def render_next(state: dict) -> None:
     state["last_render_end"] = time.time()
     if status in ("failed", "check_failed"):
         why = "failed twice" if status == "failed" else "failed its video check"
-        alert(state, f"fail:{job['id']}", f"Anatomy: the studio video {job['id']} {why}, so it's skipped. The next one "
-                                          "is rendering; I'll look at it in the next writer run.", force=True)
+        alert(state, f"fail:{job['id']}", f"{job.get('brand', 'Anatomy')}: render {job['id']} {why}; skipped.", force=True)
 
 
 def status() -> int:

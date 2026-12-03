@@ -168,3 +168,27 @@ def test_decisions_survive_a_long_pass(tmp_path, monkeypatch):
     assert saved["new_key"] == 1 and "approved" not in saved
     (tmp_path / "settings.json").write_text(json.dumps({"approved": ["fmt-types-24"]}))
     assert studio.decisions()["approved"] == ["fmt-types-24"]
+
+
+def test_only_wins_and_blockers_text(tmp_path, monkeypatch):
+    monkeypatch.setattr(studio, "LEDGER", tmp_path / "ledger.jsonl")
+    monkeypatch.setattr(studio, "HOME", tmp_path)
+    monkeypatch.setenv("STUDIO_NO_TEXT", "1")
+    texted = []
+    monkeypatch.setattr(studio, "log", lambda m: texted.append(m))
+    monkeypatch.setattr(studio, "QUIET", (24, 0))
+    state = {}
+    studio.alert(state, "stock", "low")
+    studio.alert(state, "fail:fmt-types-50", "failed", force=True)
+    assert texted == [] and len(studio.ledger_lines()) == 2
+    studio.alert(state, "hit:knee", "a hit")
+    studio.alert(state, "disk", "full")
+    assert len(texted) == 2
+
+
+def test_external_jobs_wait_while_anatomy_is_short():
+    waiting = [{"id": "ball-1", "kind": "external"}, {"id": "fmt-types-50", "kind": "types"}]
+    assert studio.next_job(waiting, 1.5)["id"] == "fmt-types-50"
+    assert studio.next_job(waiting, 4.0)["id"] == "ball-1"
+    assert studio.next_job([waiting[0]], 1.0)["id"] == "ball-1"
+    assert studio.validate({"id": "ball-1", "kind": "external", "brand": "ball", "project": "~/x", "steps": [["true"]]}) == []

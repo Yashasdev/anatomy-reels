@@ -26,5 +26,5 @@ $prompt" --model claude-opus-5-5 --dangerously-skip-permissions \
 code=$?
 echo "=== writer finished with $code at $(date)"
 if [ $code -ne 0 ]; then
-  $HOME/ysq/bin/text-me.sh "Anatomy: today's studio writer run stopped early (code $code). The queue keeps rendering what it has; I'll look at it." > /dev/null 2>&1
+  echo "{\"at\": \"$(date -u +%Y-%m-%dT%H:%M:%S+00:00)\", \"event\": \"attention\", \"key\": \"writer\", \"text\": \"writer stopped with code $code\"}" >> $H/ledger.jsonl
 fi
