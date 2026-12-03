@@ -280,6 +280,16 @@ def ffmpeg() -> str:
     return f()
 
 
+def label_out(log_text: str) -> bool:
+    """The One Take HUD logs LABELOUT with a label's position BEFORE it clamps the label into the safe area, so a
+    label that's merely placed wrong is drawn fine. Only one wider than the allowed span can't fit anywhere
+    (Dec 3, 2026: muscle and mitosis were held for 1-8 px of pre-clamp overshoot)."""
+    for a, b, lo, hi in re.findall(r"LABELOUT \d+ \".*?\" (-?\d+)-(-?\d+) \(limit (\d+)-(\d+)\)", log_text):
+        if int(b) - int(a) > int(hi) - int(lo):
+            return True
+    return False
+
+
 def check_video(mp4: Path, info: dict, kind: str, log_text: str = "") -> list[str]:
     """Problems with a finished video, or []. Writes a contact sheet <id>-check.jpg next to it."""
     import numpy as np
@@ -321,8 +331,8 @@ def check_video(mp4: Path, info: dict, kind: str, log_text: str = "") -> list[st
             bad.append("a pronunciation mark is left in the caption")
     except Exception as e:
         bad.append(f"the caption doesn't build ({e})")
-    if "LABELOUT" in log_text:  # the One Take renders print this when a label leaves the screen
-        bad.append("a label went off screen (LABELOUT in the render log)")
+    if label_out(log_text):
+        bad.append("a label is too wide to fit the screen (LABELOUT in the render log)")
     return bad
 
 
