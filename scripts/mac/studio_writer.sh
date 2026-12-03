@@ -12,7 +12,7 @@ echo "=== $(date)"
 low=$(cd $R && $PY -c "
 from anatomy import stock, studio, series
 s = stock.count(stock.remote_history(), {n: stock.remote_index(n) for n in series.SERIES}, studio.jobs())
-print(' '.join(stock.low(s, stock.settings().get('write_below_days', 7))))") || { echo "stock check failed"; exit 1; }
+print(' '.join(stock.to_write(s)))") || { echo "stock check failed"; exit 1; }
 [ -z "$low" ] && { echo "stock is fine; nothing to write"; exit 0; }
 echo "low: $low"
 git -C $MAIN fetch -q origin

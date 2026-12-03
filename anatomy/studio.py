@@ -424,9 +424,15 @@ def run_external(job: dict) -> str:
     return "done"
 
 
-def next_job(waiting: list[dict], anatomy_days: float | None) -> dict:
-    """Anatomy's daily slots come first while its studio stock (renders included) is under 3 days; otherwise jobs
-    take turns in the order they were added."""
+def next_job(waiting: list[dict], anatomy_days: float | None, ready: dict[str, float] | None = None) -> dict:
+    """A format under its front_until_days of ready videos (deep dives: 4) renders first. Then Anatomy's daily slots
+    come first while its studio stock (renders included) is under 3 days; otherwise jobs take turns in order."""
+    front = stock.settings().get("front_until_days", {})
+    for fmt, floor in front.items():
+        if ready is not None and ready.get(fmt, 0) < floor:
+            pick = next((j for j in waiting if j.get("kind") == fmt), None)
+            if pick:
+                return pick
     ours = [j for j in waiting if j.get("kind") != "external"]
     if ours and (anatomy_days is None or anatomy_days < 3):
         return ours[0]
@@ -887,10 +893,12 @@ def render_next(state: dict) -> None:
         log("cooling down after the last render")
         return
     try:
-        days = min(v["days_with_renders"] for v in current_stock(state).values())
+        cur = current_stock(state)
+        days = min(v["days_with_renders"] for v in cur.values())
+        ready = {f: v["days"] for f, v in cur.items()}
     except Exception:
-        days = None
-    job = next_job(waiting, days)
+        days, ready = None, None
+    job = next_job(waiting, days, ready)
     job["status"] = "rendering"
     save_jobs(js)
     try:

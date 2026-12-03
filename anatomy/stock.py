@@ -89,6 +89,14 @@ def low(stock: dict, below: float, with_renders: bool = True) -> list[str]:
     return [f for f, s in stock.items() if s[key] < below]
 
 
+def to_write(stock: dict) -> list[str]:
+    """Formats the writer should refill: under write_below_days (7), or a format's own threshold
+    (write_below_days_by_format: deep dives refill under 10, since each takes hours to build)."""
+    st = settings()
+    own = st.get("write_below_days_by_format", {})
+    return [f for f, s in stock.items() if s["days_with_renders"] < own.get(f, st.get("write_below_days", 7))]
+
+
 def table(stock: dict) -> str:
     rows = [f"{'format':<10} {'ready':>5} {'days':>5}  {'+renders':>8}  {'queued in Buffer':>16}  held"]
     for f, s in stock.items():
