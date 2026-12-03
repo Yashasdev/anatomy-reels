@@ -2717,5 +2717,149 @@
     "music": "ambient-4",
     "promoted": "2026-12-02",
     "replaced": "skull-12"
+  },
+  {
+    "slot": "2026-12-03T12:30:00-05:00",
+    "day": 166,
+    "id": "fmt-types-35",
+    "organ": null,
+    "title": "How a broken bone heals, from day 0 to 1 year",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-03-1230-fmt-types-35.mp4",
+    "video_seconds": 57.77,
+    "buffer": {
+      "instagram": "6b1198bac1fb49176673757b",
+      "tiktok": "6b1198bbb9ee8a2976d0c634"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-4"
+  },
+  {
+    "slot": "2026-12-03T16:00:00-05:00",
+    "day": 167,
+    "id": "fmt-diagnose-16",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-03-1600-fmt-diagnose-16.mp4",
+    "video_seconds": 35.83,
+    "buffer": {
+      "instagram": "6b1198bdcdbf63cbfa258922",
+      "tiktok": "6b1198bec1fb491766737808",
+      "youtube": "6b1198be0d0c71d80672bed0"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "lofi-3"
+  },
+  {
+    "slot": "2026-12-03T18:00:00-05:00",
+    "day": 168,
+    "id": "dd-onetake-osmosis",
+    "organ": null,
+    "title": "Osmosis, three ways. One take.",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-03-1800-dd-onetake-osmosis.mp4",
+    "video_seconds": 53.04,
+    "buffer": {
+      "instagram": "6b1198c1c1fb491766737ad7",
+      "tiktok": "6b1198c1b9ee8a2976d0c908"
+    },
+    "kind": "deepdive",
+    "music": "drone-A"
+  },
+  {
+    "slot": "2026-12-03T20:00:00-05:00",
+    "day": 169,
+    "id": "shoulder-01",
+    "organ": "shoulder",
+    "title": "The Shoulder",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-03-2000-shoulder-01.mp4",
+    "video_seconds": 20.36,
+    "buffer": {
+      "instagram": "6b1198c20d0c71d80672c2b6",
+      "tiktok": "6b1198c30d0c71d80672c317",
+      "youtube": "6b1198c3615a08b78b3cbf82"
+    },
+    "music": "ambient-2",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-04T09:30:00-05:00",
+    "day": 170,
+    "id": "skull-12",
+    "organ": "skull",
+    "title": "The Skull",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-04-0930-skull-12.mp4",
+    "video_seconds": 20.48,
+    "buffer": {
+      "instagram": "6b1198c5615a08b78b3cc03d",
+      "tiktok": "6b1198c5cdbf63cbfa258be7"
+    },
+    "music": "house-1",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-04T12:30:00-05:00",
+    "day": 171,
+    "id": "fmt-types-43",
+    "organ": null,
+    "title": "Abduction vs adduction: 5 moves you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-04-1230-fmt-types-43.mp4",
+    "video_seconds": 72.9,
+    "buffer": {
+      "instagram": "6b1198c90d0c71d80672c5d6",
+      "tiktok": "6b1198cacdbf63cbfa258ef3"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-4",
+    "hot": "types"
+  },
+  {
+    "slot": "2026-12-04T16:00:00-05:00",
+    "day": 172,
+    "id": "fmt-diagnose-17",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-04-1600-fmt-diagnose-17.mp4",
+    "video_seconds": 36.7,
+    "buffer": {
+      "instagram": "6b1198ccc1fb49176673806a",
+      "tiktok": "6b1198cd0d0c71d80672c6ce",
+      "youtube": "6b1198ceb9ee8a2976d0cdc8"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "house-2"
+  },
+  {
+    "slot": "2026-12-04T18:00:00-05:00",
+    "day": 173,
+    "id": "dd-onetake-vaccine",
+    "organ": null,
+    "title": "How a vaccine trains you. One take.",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-04-1800-dd-onetake-vaccine.mp4",
+    "video_seconds": 50.3,
+    "buffer": {
+      "instagram": "6b1198d0cdbf63cbfa259197",
+      "tiktok": "6b1198d1cdbf63cbfa2591d3"
+    },
+    "kind": "deepdive",
+    "music": "drone-A"
+  },
+  {
+    "slot": "2026-12-04T20:00:00-05:00",
+    "day": 174,
+    "id": "leg-09",
+    "organ": "leg",
+    "title": "The Leg",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-04-2000-leg-09.mp4",
+    "video_seconds": 21.2,
+    "buffer": {
+      "instagram": "6b1198d20d0c71d80672cb41",
+      "tiktok": "6b1198d3b9ee8a2976d0d3a9",
+      "youtube": "6b1198d3615a08b78b3cc7f8"
+    },
+    "music": "ambient-2",
+    "look": "classic"
   }
 ]
