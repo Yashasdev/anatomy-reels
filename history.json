@@ -2769,33 +2769,39 @@
   {
     "slot": "2026-12-03T20:00:00-05:00",
     "day": 169,
-    "id": "shoulder-01",
-    "organ": "shoulder",
-    "title": "The Shoulder",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-03-2000-shoulder-01.mp4",
-    "video_seconds": 20.36,
+    "id": "fmt-types-40",
+    "organ": null,
+    "title": "Every way you can hurt your hip: the 6 big ones",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-03-2000-fmt-types-40.mp4",
+    "video_seconds": 69.6,
     "buffer": {
       "instagram": "6b1198c20d0c71d80672c2b6",
       "tiktok": "6b1198c30d0c71d80672c317",
       "youtube": "6b1198c3615a08b78b3cbf82"
     },
+    "kind": "formats",
+    "format": "types",
     "music": "ambient-2",
-    "look": "classic"
+    "promoted": "2026-12-03",
+    "replaced": "shoulder-01"
   },
   {
     "slot": "2026-12-04T09:30:00-05:00",
     "day": 170,
-    "id": "skull-12",
-    "organ": "skull",
-    "title": "The Skull",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-04-0930-skull-12.mp4",
-    "video_seconds": 20.48,
+    "id": "fmt-types-25",
+    "organ": null,
+    "title": "Every way you can hurt your hand: the 6 big ones",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-04-0930-fmt-types-25.mp4",
+    "video_seconds": 54.2,
     "buffer": {
       "instagram": "6b1198c5615a08b78b3cc03d",
       "tiktok": "6b1198c5cdbf63cbfa258be7"
     },
-    "music": "house-1",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-4",
+    "promoted": "2026-12-03",
+    "replaced": "skull-12"
   },
   {
     "slot": "2026-12-04T12:30:00-05:00",
