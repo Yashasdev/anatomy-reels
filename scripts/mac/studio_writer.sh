@@ -5,8 +5,14 @@ H=$HOME/.anatomy-studio; R=$H/runner; MAIN=$HOME/anatomy-reels; W=$HOME/anatomy-
 TASK=$HOME/.claude/scheduled-tasks/anatomy-studio-writer/SKILL.md
 PY=$HOME/.venvs/explain/bin/python
 mkdir -p $H
-mkdir $H/writer.lock 2> /dev/null || { echo "$(date) a writer run is already going"; exit 0; }
-trap 'rmdir $H/writer.lock' EXIT
+# the lock holds the running writer's process id; a lock left by a run that died (Dec 3: it blocked two runs) is cleared
+if ! mkdir $H/writer.lock 2> /dev/null; then
+  old=$(cat $H/writer.lock/pid 2> /dev/null)
+  if [ -n "$old" ] && kill -0 "$old" 2> /dev/null; then echo "$(date) a writer run is already going"; exit 0; fi
+  echo "$(date) clearing a stale writer lock"; rm -rf $H/writer.lock; mkdir $H/writer.lock
+fi
+echo $$ > $H/writer.lock/pid
+trap 'rm -rf $H/writer.lock' EXIT
 echo "=== $(date)"
 # The long-lasting sign-in from `claude setup-token`, saved in the Keychain by save_claude_token.sh (Dec 2). Without it
 # the writer uses the normal login, which expires about every 10 days.
