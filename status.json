@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-03T16:29:21+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/47143687262",
+ "generated_at": "2026-12-03T16:58:47+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/47156934073",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 36,
- "total": 210,
+ "unused": 38,
+ "total": 212,
  "posted": 174,
  "ramp": [
   [
@@ -41,13 +41,13 @@
     "types",
     "diagnose"
    ],
-   "posted": 58
+   "posted": 60
   }
  },
  "banks": {
   "skull": {
    "total": 17,
-   "unused": 5
+   "unused": 6
   },
   "leg": {
    "total": 13,
@@ -79,7 +79,7 @@
   },
   "shoulder": {
    "total": 3,
-   "unused": 2
+   "unused": 3
   }
  },
  "hot": [
@@ -94,7 +94,7 @@
    ],
    "date": "2026-12-03",
    "until": "2026-12-07",
-   "left": 8,
+   "left": 6,
    "make_more": false
   }
  ],
@@ -491,10 +491,10 @@
   {
    "slot": "2026-12-03T20:00:00-05:00",
    "day": 169,
-   "id": "shoulder-01",
-   "organ": "shoulder",
-   "title": "The Shoulder",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-03-2000-shoulder-01.mp4",
+   "id": "fmt-types-40",
+   "organ": null,
+   "title": "Every way you can hurt your hip: the 6 big ones",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-03-2000-fmt-types-40.mp4",
    "platforms": [
     "instagram",
     "tiktok",
@@ -505,10 +505,10 @@
   {
    "slot": "2026-12-04T09:30:00-05:00",
    "day": 170,
-   "id": "skull-12",
-   "organ": "skull",
-   "title": "The Skull",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-04-0930-skull-12.mp4",
+   "id": "fmt-types-25",
+   "organ": null,
+   "title": "Every way you can hurt your hand: the 6 big ones",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-04-0930-fmt-types-25.mp4",
    "platforms": [
     "instagram",
     "tiktok"
