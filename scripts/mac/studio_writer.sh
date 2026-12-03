@@ -8,6 +8,11 @@ mkdir -p $H
 mkdir $H/writer.lock 2> /dev/null || { echo "$(date) a writer run is already going"; exit 0; }
 trap 'rmdir $H/writer.lock' EXIT
 echo "=== $(date)"
+# The long-lasting sign-in from `claude setup-token`, saved in the Keychain by save_claude_token.sh (Dec 2). Without it
+# the writer uses the normal login, which expires about every 10 days.
+TOKEN=$(security find-generic-password -s anatomy-studio-claude-token -w 2>/dev/null)
+if [ -n "$TOKEN" ]; then export CLAUDE_CODE_OAUTH_TOKEN="$TOKEN"; echo "sign-in: saved long-lasting token"; else echo "sign-in: normal login (no saved token)"; fi
+unset TOKEN
 [ -d $R ] || { echo "no runner checkout yet (the queue makes it)"; exit 0; }
 low=$(cd $R && $PY -c "
 from anatomy import stock, studio, series

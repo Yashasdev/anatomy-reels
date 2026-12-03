@@ -3,7 +3,7 @@
 set -e
 H=$HOME/.anatomy-studio; LA=$HOME/Library/LaunchAgents
 mkdir -p $H/bin $H/checks "$HOME/Anatomy Ace samples/Experiments/Veto"
-cp "$(dirname $0)/studio_queue.sh" "$(dirname $0)/studio_writer.sh" $H/bin/ && chmod +x $H/bin/*.sh
+cp "$(dirname $0)/studio_queue.sh" "$(dirname $0)/studio_writer.sh" "$(dirname $0)/save_claude_token.sh" $H/bin/ && chmod +x $H/bin/*.sh
 plist() {  # label, script, schedule xml
   cat > $LA/$1.plist <<P
 <?xml version="1.0" encoding="UTF-8"?>
