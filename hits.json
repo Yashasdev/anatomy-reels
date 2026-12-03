@@ -485,23 +485,69 @@
    "title": "Every way you can hurt your knee: the 6 big ones",
    "kind": "formats",
    "format": "types",
-   "age_hours": 36.5,
-   "views": 67789,
-   "baseline": 2624,
-   "shares": 1062,
-   "reach": 57437,
-   "share_rate": 0.0185,
-   "share_baseline": 0.0053,
+   "age_hours": 64.9,
+   "views": 131578,
+   "baseline": 3024,
+   "shares": 2320,
+   "reach": 113241,
+   "share_rate": 0.0205,
+   "share_baseline": 0.0059,
    "compared_with": "types (19 posts)",
    "factor": 3,
    "by": [
-    "views",
-    "shares"
+    "shares",
+    "views"
    ],
    "series": "types",
    "date": "2026-12-02",
    "until": "2026-12-06"
+  },
+  {
+   "post": "fmt-types-22",
+   "buffer_id": "6b0e4cd60da1630b29c1b002",
+   "day": 158,
+   "title": "Top 5 most common sports injuries (our ranking)",
+   "kind": "formats",
+   "format": "types",
+   "age_hours": 38.9,
+   "views": 73516,
+   "baseline": 3024,
+   "shares": 416,
+   "reach": 64113,
+   "share_rate": 0.0065,
+   "share_baseline": 0.0059,
+   "compared_with": "types (25 posts)",
+   "factor": 3,
+   "by": [
+    "views"
+   ],
+   "series": "types",
+   "date": "2026-12-03",
+   "until": "2026-12-07"
+  },
+  {
+   "post": "fmt-types-21",
+   "buffer_id": "6b0e4cd9d9c179bf35516aba",
+   "day": 160,
+   "title": "Top 5 injuries that end an athlete's season (our ranking)",
+   "kind": "formats",
+   "format": "types",
+   "age_hours": 23.4,
+   "views": 15212,
+   "baseline": 3024,
+   "shares": 116,
+   "reach": 12692,
+   "share_rate": 0.0091,
+   "share_baseline": 0.0059,
+   "compared_with": "types (25 posts)",
+   "factor": 3,
+   "by": [
+    "views"
+   ],
+   "series": "types",
+   "date": "2026-12-03",
+   "until": "2026-12-07"
   }
  ],
- "updated_at": "2026-12-02T09:30:14Z"
+ "updated_at": "2026-12-03T13:54:11Z"
 }
