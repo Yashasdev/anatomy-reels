@@ -17,7 +17,7 @@
   "question": "Which one would you know what to do for?",
   "hook": "Top 5 emergencies where you have minutes to act, and what to do first.",
   "hook_title": "TOP 5 EMERGENCIES: MINUTES TO ACT",
-  "intro": "Here's our ranking, from 5 to 1.",
+  "intro": "Our top 5.",
   "flash": [
    "choking",
    "allergy",
@@ -37,7 +37,7 @@
     ],
     "sound": "thud",
     "lines": [
-     "[#5](fˈaɪv), choking. Food can block the windpipe, so no air gets in.",
+     "[#5](fˈaɪv), choking. Food can block the windpipe.",
      "If they can't cough, speak or breathe, call [911](nˈaɪn wˈʌn wˈʌn),",
      "then give five back blows and five abdominal thrusts."
     ],
@@ -417,8 +417,7 @@
     ],
     "sound": "thud",
     "lines": [
-     "[#2](tˈuː), heart attack. A blocked artery cuts off blood",
-     "to part of the heart muscle.",
+     "[#2](tˈuː), heart attack. A blocked artery starves part of the heart.",
      "Chest pain or pressure? Call [911](nˈaɪn wˈʌn wˈʌn).",
      "Don't drive yourself to the hospital."
     ],
@@ -596,8 +595,7 @@
     ],
     "sound": "thud",
     "lines": [
-     "[#1](wˈʌn), cardiac arrest. The heart suddenly stops pumping blood,",
-     "often because its rhythm turns into a quiver.",
+     "[#1](wˈʌn), cardiac arrest. The heart suddenly stops pumping blood.",
      "Without CPR, the chance of survival drops with every minute.",
      "Call [911](nˈaɪn wˈʌn wˈʌn), start CPR, and use an AED as soon as you can."
     ],
@@ -1164,7 +1162,6 @@
   ],
   "outro": [
    "Which one would *you* know what to do for?",
-   "Follow, because each one gets its own video.",
    "Send this to someone you'd want next to you in an emergency."
   ],
   "grid_title": "MINUTES TO ACT",
