@@ -115,3 +115,21 @@ Diagnose cases or changes `scripts/*bank.py`; anything else waits for Yashas.
     {"id": "fmt-types-31", "kind": "types", "commit": "<sha>",
      "fact_check": "~/.anatomy-studio/checks/fmt-types-31-facts.json",
      "whisper": "~/.anatomy-studio/checks/fmt-types-31-whisper.json"}
+
+## Other brands' renders (Ball Knowledge, Finance Explained, Anatomy long-form)
+
+Every Blender, Remotion or Manim render on the Mac goes through this queue, so only one runs at a time. Another tab
+adds a job with `python -m anatomy.studio add job.json`:
+
+    {"id": "ball-crazy-12", "kind": "external", "brand": "ball", "project": "~/ball-breakdowns",
+     "steps": [["npm", "run", "render", "--", "crazy-12"]], "done_file": "~/ball-breakdowns/out/crazy-12.mp4"}
+
+The queue runs the steps under its rules (AC power, cool-downs, the disk floor) and logs `external_done` or
+`render_failed` in the ledger. The owning tab checks, publishes and posts the result itself. Anatomy's own jobs go
+first while its studio stock is under 3 days; otherwise jobs take turns in the order they were added.
+
+## Texts (Yashas, Dec 3, 2026: hands-off)
+
+Yashas gets a text only for a win (a hit, a milestone) or something only he can fix (the Mac off or on battery for a
+day, disk space). Everything else (low stock, a failed render, a promotion that didn't land, the writer stopping) is
+logged as an `attention` event in the ledger for the studio chats to handle.
