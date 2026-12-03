@@ -200,3 +200,9 @@ def test_deep_dives_jump_the_queue_and_refill_early():
     assert studio.next_job(waiting, 2.0, {"deepdive": 4.0, "types": 4.5})["id"] == "fmt-types-50"
     s = {"types": {"days_with_renders": 8.0}, "deepdive": {"days_with_renders": 8.0}, "diagnose": {"days_with_renders": 6.0}}
     assert stock.to_write(s) == ["deepdive", "diagnose"]
+
+
+def test_labelout_only_fails_when_a_label_cannot_fit():
+    ok = '[Tab 0] LABELOUT 637 "binding site" 87-259 (limit 90-990)'
+    bad = '[Tab 0] LABELOUT 12 "a very long label" 80-1000 (limit 90-900)'
+    assert not studio.label_out(ok) and studio.label_out(ok + "\n" + bad)
