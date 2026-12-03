@@ -164,6 +164,17 @@ def on_battery() -> bool:
     return "Battery Power" in r.stdout
 
 
+def battery_pauses() -> bool:
+    """Whether renders wait for AC power (config "studio" "render_on_battery": true turns the wait off; Yashas, Dec 3,
+    on the new M5 Mac: keep rendering on battery)."""
+    return not CONFIG.get("studio", {}).get("render_on_battery", False)
+
+
+def blender_threads() -> str:
+    """Blender's thread count (config "studio" "blender_threads"; 4 kept the old Mac cool, the M5 has 10 cores)."""
+    return str(CONFIG.get("studio", {}).get("blender_threads", 4))
+
+
 HEAVY = re.compile(r"blender|remotion|manim|render_experiments\.sh|anatomy\.(types|diagnose|cinematic) (release|preview|stills)",
                    re.I)
 NOT_RENDERS = {"claude", "timeout", "grep", "pgrep", "ps", "less", "tail", "vim", "nano", "code", "Electron"}
@@ -221,10 +232,11 @@ class Lock:
 def run_paused_on_battery(cmd: list[str], cwd: Path, env: dict, out) -> int:
     """Run cmd in its own process group; pause it on battery, resume on AC; keep the Mac awake on AC meanwhile."""
     p = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
-    awake = subprocess.Popen(["caffeinate", "-s", "-w", str(p.pid)])  # -s: only on AC, so a paused render lets it sleep
+    # -s keeps it awake on AC only (a paused render lets it sleep); rendering on battery keeps it awake on both (-i)
+    awake = subprocess.Popen(["caffeinate", "-s" if battery_pauses() else "-is", "-w", str(p.pid)])
     paused = False
     while p.poll() is None:
-        battery = on_battery()
+        battery = on_battery() and battery_pauses()
         if battery and not paused:
             log(f"on battery: pausing the render (pid {p.pid})")
             os.killpg(p.pid, signal.SIGSTOP)
@@ -321,7 +333,7 @@ def render_job(job: dict) -> tuple[Path, Path, str] | None:
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     logf = out / "render.log"
-    env = {**os.environ, "BLENDER_THREADS": "4"}
+    env = {**os.environ, "BLENDER_THREADS": blender_threads()}
     env.pop("TYPES_CACHE", None)  # never keep a 3D cache (the disk is small)
     started = time.time()
     src = None
@@ -400,7 +412,7 @@ def run_external(job: dict) -> str:
             for step in job["steps"]:
                 log(f"{job['id']} ({job['brand']}): {' '.join(step)[:100]}")
                 if run_paused_on_battery([os.path.expanduser(a) for a in step], Path(job["project"]).expanduser(),
-                                         {**os.environ, "BLENDER_THREADS": "4"}, f):
+                                         {**os.environ, "BLENDER_THREADS": blender_threads()}, f):
                     ledger("render_failed", id=job["id"], brand=job["brand"])
                     return "failed"
     finally:
@@ -863,7 +875,7 @@ def render_next(state: dict) -> None:
         alert(state, "disk", f"Anatomy: only {gb:.0f} GB free on the Mac, so studio renders stopped. Free up some space "
                              "(empty the Trash, delete big downloads) and they'll start again.")
         return
-    if on_battery():
+    if on_battery() and battery_pauses():
         log("on battery; renders wait for AC power")
         return
     other = busy()

@@ -198,6 +198,9 @@
     "write_below_days": 7,
     "alert_below_days": 3,
     "samples": "~/Anatomy Ace samples/Experiments",
-    "note": "Studio stock (Nov 30, 2026): studio videos must never run out again. Yashas approved (Nov 29) that studio videos which pass the automated checks (a separate blind fact-check, the whisper pronunciation check, the video check) post automatically; samples still go to the samples folder so he can veto (drag one into its Veto folder). Daily need: Types 2 (the winner slot and the experiment slot), Diagnose this 1, deep dive 1 (18:00). anatomy/stock.py counts ready videos in days; the Mac's writer (docs/STUDIO.md) writes more when a format has under write_below_days, and the render queue (anatomy/studio.py) renders, checks, publishes and promotes each into the next queued quiz slot, never over a studio video."
+    "note": "Studio stock (Nov 30, 2026): studio videos must never run out again. Yashas approved (Nov 29) that studio videos which pass the automated checks (a separate blind fact-check, the whisper pronunciation check, the video check) post automatically; samples still go to the samples folder so he can veto (drag one into its Veto folder). Daily need: Types 2 (the winner slot and the experiment slot), Diagnose this 1, deep dive 1 (18:00). anatomy/stock.py counts ready videos in days; the Mac's writer (docs/STUDIO.md) writes more when a format has under write_below_days, and the render queue (anatomy/studio.py) renders, checks, publishes and promotes each into the next queued quiz slot, never over a studio video.",
+    "render_on_battery": true,
+    "blender_threads": 8,
+    "render_note": "Dec 3, 2026 (Yashas, new M5 MacBook Air, 10 cores): keep rendering on battery, and use more cores. 8 Blender threads leaves 2 cores for the rest of the Mac. The old Mac used 4 threads and paused on battery because it overheated."
   }
 }
