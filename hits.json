@@ -509,13 +509,13 @@
    "title": "Top 5 most common sports injuries (our ranking)",
    "kind": "formats",
    "format": "types",
-   "age_hours": 38.9,
-   "views": 73516,
-   "baseline": 3024,
-   "shares": 416,
-   "reach": 64113,
-   "share_rate": 0.0065,
-   "share_baseline": 0.0059,
+   "age_hours": 68.9,
+   "views": 75540,
+   "baseline": 2838,
+   "shares": 440,
+   "reach": 65785,
+   "share_rate": 0.0067,
+   "share_baseline": 0.0053,
    "compared_with": "types (25 posts)",
    "factor": 3,
    "by": [
@@ -532,13 +532,13 @@
    "title": "Top 5 injuries that end an athlete's season (our ranking)",
    "kind": "formats",
    "format": "types",
-   "age_hours": 23.4,
-   "views": 15212,
-   "baseline": 3024,
-   "shares": 116,
-   "reach": 12692,
-   "share_rate": 0.0091,
-   "share_baseline": 0.0059,
+   "age_hours": 53.4,
+   "views": 26500,
+   "baseline": 2838,
+   "shares": 192,
+   "reach": 22528,
+   "share_rate": 0.0085,
+   "share_baseline": 0.0053,
    "compared_with": "types (25 posts)",
    "factor": 3,
    "by": [
@@ -547,7 +547,30 @@
    "series": "types",
    "date": "2026-12-03",
    "until": "2026-12-07"
+  },
+  {
+   "post": "fmt-types-20",
+   "buffer_id": "6b0e4cd4ea667602cb87d919",
+   "day": 157,
+   "title": "Top 5 most painful bones to break (our ranking)",
+   "kind": "formats",
+   "format": "types",
+   "age_hours": 70.8,
+   "views": 9651,
+   "baseline": 2838,
+   "shares": 52,
+   "reach": 7619,
+   "share_rate": 0.0068,
+   "share_baseline": 0.0053,
+   "compared_with": "types (28 posts)",
+   "factor": 3,
+   "by": [
+    "views"
+   ],
+   "series": "types",
+   "date": "2026-12-04",
+   "until": "2026-12-08"
   }
  ],
- "updated_at": "2026-12-03T13:54:11Z"
+ "updated_at": "2026-12-04T19:55:23Z"
 }
