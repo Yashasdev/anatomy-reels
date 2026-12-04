@@ -2867,5 +2867,116 @@
     },
     "music": "ambient-2",
     "look": "classic"
+  },
+  {
+    "slot": "2026-12-05T09:30:00-05:00",
+    "day": 175,
+    "id": "pelvis-09",
+    "organ": "pelvis",
+    "title": "The Pelvis",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-05-0930-pelvis-09.mp4",
+    "video_seconds": 21.62,
+    "buffer": {
+      "instagram": "6b1338dce6d8f4e4b9b41560",
+      "tiktok": "6b1338dd6a4ff8487fbf21c6"
+    },
+    "music": "house-4",
+    "look": "studio"
+  },
+  {
+    "slot": "2026-12-05T12:30:00-05:00",
+    "day": 176,
+    "id": "fmt-types-44",
+    "organ": null,
+    "title": "Radius vs ulna: 6 arm and leg bones you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-05-1230-fmt-types-44.mp4",
+    "video_seconds": 71.9,
+    "buffer": {
+      "instagram": "6b1338e0e6d8f4e4b9b41702",
+      "tiktok": "6b1338e1e6d8f4e4b9b41785"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-2",
+    "hot": "types"
+  },
+  {
+    "slot": "2026-12-05T16:00:00-05:00",
+    "day": 177,
+    "id": "fmt-diagnose-18",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-05-1600-fmt-diagnose-18.mp4",
+    "video_seconds": 33.6,
+    "buffer": {
+      "instagram": "6b1338e38375ebce2d8a1267",
+      "tiktok": "6b1338e3e6d8f4e4b9b4185a",
+      "youtube": "6b1338e46a4ff8487fbf24a5"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "lofi-3"
+  },
+  {
+    "slot": "2026-12-05T18:00:00-05:00",
+    "day": 178,
+    "id": "dd-onetake-water",
+    "organ": null,
+    "title": "One sip of water. One take.",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-05-1800-dd-onetake-water.mp4",
+    "video_seconds": 54.92,
+    "buffer": {
+      "instagram": "6b1338e6eeb274c85c131d7c",
+      "tiktok": "6b1338e71925655da3cd2859"
+    },
+    "kind": "deepdive",
+    "music": "drone-A (synthesized, scripts/build_audio_kokoro.py)"
+  },
+  {
+    "slot": "2026-12-05T20:00:00-05:00",
+    "day": 179,
+    "id": "chest-09",
+    "organ": "chest",
+    "title": "The Rib Cage",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-05-2000-chest-09.mp4",
+    "video_seconds": 21.81,
+    "buffer": {
+      "instagram": "6b1338e9eeb274c85c131e3e",
+      "tiktok": "6b1338eaeeb274c85c131e89",
+      "youtube": "6b1338ea1925655da3cd28f8"
+    },
+    "music": "ambient-2",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-06T09:30:00-05:00",
+    "day": 180,
+    "id": "thigh-09",
+    "organ": "thigh",
+    "title": "Leg Muscles",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-0930-thigh-09.mp4",
+    "video_seconds": 21.98,
+    "buffer": {
+      "instagram": "6b1338eb6a4ff8487fbf2689",
+      "tiktok": "6b1338ec6a4ff8487fbf26c5"
+    },
+    "music": "lofi-1",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-06T12:30:00-05:00",
+    "day": 181,
+    "id": "fmt-diagnose-15",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-1230-fmt-diagnose-15.mp4",
+    "video_seconds": 32.93,
+    "buffer": {
+      "instagram": "6b1338eed295acd338453e63",
+      "tiktok": "6b1338ef6a4ff8487fbf2754"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "house-4"
   }
 ]
