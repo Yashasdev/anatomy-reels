@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T21:29:00+00:00",
+ "generated_at": "2026-12-04T22:04:43+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/47429005012",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -9,9 +9,9 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 38,
- "total": 212,
- "posted": 174,
+ "unused": 35,
+ "total": 216,
+ "posted": 181,
  "ramp": [
   [
    0,
@@ -29,7 +29,7 @@
    ],
    "from": "2026-11-07",
    "cycle": null,
-   "posted": 25
+   "posted": 26
   },
   "formats": {
    "slots": [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 60
+   "posted": 63
   }
  },
  "banks": {
@@ -55,15 +55,15 @@
   },
   "pelvis": {
    "total": 12,
-   "unused": 4
+   "unused": 3
   },
   "chest": {
    "total": 12,
-   "unused": 4
+   "unused": 3
   },
   "thigh": {
    "total": 12,
-   "unused": 4
+   "unused": 3
   },
   "arm": {
    "total": 16,
@@ -94,127 +94,11 @@
    ],
    "date": "2026-12-04",
    "until": "2026-12-08",
-   "left": 7,
+   "left": 6,
    "make_more": false
   }
  ],
  "posts": [
-  {
-   "slot": "2026-11-29T09:30:00-05:00",
-   "day": 145,
-   "id": "thigh-08",
-   "organ": "thigh",
-   "title": "Leg Muscles",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-29-0930-thigh-08.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-11-29T12:30:00-05:00",
-   "day": 146,
-   "id": "arm-10",
-   "organ": "arm",
-   "title": "The Arm",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-29-1230-arm-10.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-11-29T16:00:00-05:00",
-   "day": 147,
-   "id": "spine-09",
-   "organ": "spine",
-   "title": "The Spine",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-29-1600-spine-09.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-29T18:00:00-05:00",
-   "day": 148,
-   "id": "hand-08",
-   "organ": "hand",
-   "title": "The Hand",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-29-1800-hand-08.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-29T20:00:00-05:00",
-   "day": 149,
-   "id": "skull-11",
-   "organ": "skull",
-   "title": "The Skull",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-29-2000-skull-11.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-30T09:30:00-05:00",
-   "day": 150,
-   "id": "leg-08",
-   "organ": "leg",
-   "title": "The Leg",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-30-0930-leg-08.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-30T12:30:00-05:00",
-   "day": 151,
-   "id": "fmt-types-15",
-   "organ": null,
-   "title": "Ask the Ace #1: fatigue fractures, the 5 spots they hit",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-30-1230-fmt-types-15.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
   {
    "slot": "2026-11-30T16:00:00-05:00",
    "day": 152,
@@ -589,6 +473,99 @@
     "instagram",
     "tiktok",
     "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-05T09:30:00-05:00",
+   "day": 175,
+   "id": "pelvis-09",
+   "organ": "pelvis",
+   "title": "The Pelvis",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-05-0930-pelvis-09.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-05T12:30:00-05:00",
+   "day": 176,
+   "id": "fmt-types-44",
+   "organ": null,
+   "title": "Radius vs ulna: 6 arm and leg bones you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-05-1230-fmt-types-44.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-05T16:00:00-05:00",
+   "day": 177,
+   "id": "fmt-diagnose-18",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-05-1600-fmt-diagnose-18.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-05T18:00:00-05:00",
+   "day": 178,
+   "id": "dd-onetake-water",
+   "organ": null,
+   "title": "One sip of water. One take.",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-05-1800-dd-onetake-water.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-05T20:00:00-05:00",
+   "day": 179,
+   "id": "chest-09",
+   "organ": "chest",
+   "title": "The Rib Cage",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-05-2000-chest-09.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-06T09:30:00-05:00",
+   "day": 180,
+   "id": "thigh-09",
+   "organ": "thigh",
+   "title": "Leg Muscles",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-0930-thigh-09.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-06T12:30:00-05:00",
+   "day": 181,
+   "id": "fmt-diagnose-15",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-1230-fmt-diagnose-15.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
    ],
    "sent": []
   }
