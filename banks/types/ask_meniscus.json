@@ -1,0 +1,968 @@
+[
+ {
+  "id": "fmt-types-51",
+  "scene": "parts",
+  "for": "Anyone who's torn a meniscus or fears it (athletes, runners, and adults over 40 whose knee started catching), plus PT, kinesiology and nursing students who learn the tear patterns and the red and white zones. A viewer request (Ask the Ace #2: nilscepo, 'What about meniscus?'), so the asker shares it too. They send it to the friend who tore theirs, because it shows which tear they had and why their surgeon said it can or can't heal.",
+  "title": "Ask the Ace #2: 6 ways to tear your meniscus, and 7: which ones can heal",
+  "question": "6 ways to tear a meniscus. Which one did you have?",
+  "hook": "6 ways to [tear](tˈɛɹ) your [meniscus](mənˈɪskəs). And which ones can heal.",
+  "hook_title": "6 WAYS TO TEAR YOUR MENISCUS",
+  "intro": "Here are 7 things to know.",
+  "flash": [
+   "radial",
+   "horizontal",
+   "bucket",
+   "root"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "radial",
+    "label": "RADIAL TEAR",
+    "chart": [
+     "Radial",
+     "straight across"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Radial [tear](tˈɛɹ). It cuts straight across the pad, from the inner edge outward."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      62,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.125,
+       0.0,
+       0.4
+      ],
+      [
+       -0.03,
+       0.07,
+       0.445
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.078,
+         0.035,
+         0.43
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.12,
+         0,
+         0,
+         -10
+        ],
+        [
+         0.5,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Medial meniscus.r",
+       "at": {
+        "xyz": [
+         -0.046,
+         0.038,
+         0.427
+        ]
+       },
+       "normal": [
+        0,
+        1,
+        0
+       ],
+       "gap": 0.003,
+       "delay": 0.08
+      }
+     ],
+     "lit": [
+      "Medial meniscus.r"
+     ],
+     "hurt": [
+      "Medial meniscus.r"
+     ],
+     "pin": {
+      "part": "Medial meniscus.r",
+      "at": [
+       0.9,
+       0.45,
+       0.8
+      ]
+     },
+     "zoom": 0.75,
+     "focus": {
+      "xyz": [
+       -0.046,
+       0.038,
+       0.427
+      ]
+     },
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "horizontal",
+    "label": "HORIZONTAL TEAR",
+    "chart": [
+     "Horizontal",
+     "top from bottom"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Horizontal [tear](tˈɛɹ). It splits the pad into a top and a bottom layer."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      20,
+      0,
+      -90
+     ],
+     "frame": [
+      [
+       -0.125,
+       0.0,
+       0.4
+      ],
+      [
+       -0.03,
+       0.07,
+       0.445
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.078,
+         0.035,
+         0.43
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.12,
+         0,
+         0,
+         -10
+        ],
+        [
+         0.5,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Medial meniscus.r",
+       "at": {
+        "xyz": [
+         -0.046,
+         0.038,
+         0.4265
+        ]
+       },
+       "normal": [
+        0,
+        0.19,
+        1
+       ],
+       "gap": 0.0022,
+       "delay": 0.08
+      }
+     ],
+     "lit": [
+      "Medial meniscus.r"
+     ],
+     "hurt": [
+      "Medial meniscus.r"
+     ],
+     "pin": {
+      "part": "Medial meniscus.r",
+      "at": [
+       1.0,
+       0.5,
+       0.6
+      ]
+     },
+     "zoom": 0.7,
+     "focus": {
+      "xyz": [
+       -0.046,
+       0.038,
+       0.4265
+      ]
+     },
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "flap",
+    "label": "FLAP TEAR",
+    "chart": [
+     "Flap",
+     "a loose slanted flap"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Flap [tear](tˈɛɹ). It runs at a slant, leaving a loose flap",
+     "that can catch inside the joint."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      62,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.125,
+       0.0,
+       0.4
+      ],
+      [
+       -0.03,
+       0.07,
+       0.445
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.078,
+         0.035,
+         0.43
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.12,
+         0,
+         0,
+         -10
+        ],
+        [
+         0.5,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Medial meniscus.r",
+       "at": {
+        "xyz": [
+         -0.046,
+         0.044,
+         0.427
+        ]
+       },
+       "normal": [
+        0.6,
+        -0.6,
+        0.5
+       ],
+       "gap": 0.003,
+       "delay": 0.08
+      }
+     ],
+     "lit": [
+      "Medial meniscus.r"
+     ],
+     "hurt": [
+      "Medial meniscus.r"
+     ],
+     "pin": {
+      "part": "Medial meniscus.r",
+      "at": [
+       0.9,
+       0.6,
+       0.8
+      ]
+     },
+     "zoom": 0.75,
+     "focus": {
+      "xyz": [
+       -0.046,
+       0.044,
+       0.427
+      ]
+     },
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "bucket",
+    "label": "BUCKET HANDLE",
+    "chart": [
+     "Bucket-handle",
+     "can lock the knee"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Bucket-handle [tear](tˈɛɹ). A long split runs along its length,",
+     "and the inner strip flips into the middle of the knee,",
+     "like the handle of a bucket. It can lock your knee."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      62,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.125,
+       0.0,
+       0.4
+      ],
+      [
+       -0.03,
+       0.07,
+       0.445
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.078,
+         0.035,
+         0.43
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.12,
+         0,
+         0,
+         -10
+        ],
+        [
+         0.5,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Medial meniscus.r",
+       "at": {
+        "xyz": [
+         -0.0465,
+         0.038,
+         0.427
+        ]
+       },
+       "normal": [
+        1,
+        0,
+        0
+       ],
+       "gap": 0.005,
+       "delay": 0.08
+      }
+     ],
+     "lit": [
+      "Medial meniscus.r"
+     ],
+     "hurt": [
+      "Medial meniscus.r"
+     ],
+     "pin": {
+      "part": "Medial meniscus.r",
+      "at": [
+       0.2,
+       0.5,
+       0.8
+      ]
+     },
+     "zoom": 0.75,
+     "focus": {
+      "xyz": [
+       -0.0465,
+       0.038,
+       0.427
+      ]
+     },
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "root",
+    "label": "ROOT TEAR",
+    "chart": [
+     "Root",
+     "torn from its anchor"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Root [tear](tˈɛɹ). The pad rips off its anchor on the shin bone,",
+     "and it can get squeezed out toward the edge of the joint."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      62,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.125,
+       0.0,
+       0.4
+      ],
+      [
+       -0.03,
+       0.07,
+       0.445
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.078,
+         0.035,
+         0.43
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.12,
+         0,
+         0,
+         -10
+        ],
+        [
+         0.5,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Medial meniscus.r",
+       "at": {
+        "xyz": [
+         -0.063,
+         0.0585,
+         0.424
+        ]
+       },
+       "normal": [
+        -0.894,
+        0.447,
+        0
+       ],
+       "gap": 0.004,
+       "delay": 0.08
+      }
+     ],
+     "lit": [
+      "Medial meniscus.r"
+     ],
+     "hurt": [
+      "Medial meniscus.r"
+     ],
+     "pin": {
+      "part": "Medial meniscus.r",
+      "at": [
+       0.1,
+       0.95,
+       0.6
+      ]
+     },
+     "zoom": 0.75,
+     "focus": {
+      "xyz": [
+       -0.063,
+       0.0585,
+       0.424
+      ]
+     },
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "degenerative",
+    "label": "DEGENERATIVE",
+    "chart": [
+     "Degenerative",
+     "wear with age"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Degenerative [tear](tˈɛɹ). No injury needed:",
+     "with age, the cartilage weakens and frays until it splits."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      62,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.125,
+       0.0,
+       0.4
+      ],
+      [
+       -0.03,
+       0.07,
+       0.445
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Medial meniscus.r",
+       "at": {
+        "xyz": [
+         -0.048,
+         0.047,
+         0.426
+        ]
+       },
+       "normal": [
+        0,
+        0.35,
+        1
+       ],
+       "jagged": 0.0012,
+       "seed": 4,
+       "gap": 0.002,
+       "delay": 0.05,
+       "chips": 6
+      }
+     ],
+     "lit": [
+      "Medial meniscus.r"
+     ],
+     "hurt": [
+      "Medial meniscus.r"
+     ],
+     "pin": {
+      "part": "Medial meniscus.r",
+      "at": [
+       0.6,
+       0.8,
+       0.8
+      ]
+     },
+     "zoom": 0.75,
+     "focus": {
+      "xyz": [
+       -0.048,
+       0.047,
+       0.426
+      ]
+     },
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "zones",
+    "label": "RED VS WHITE ZONE",
+    "chart": [
+     "Red vs white",
+     "edge can heal"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Red zone, white zone. Here's why some heal.",
+     "The outer edge, the red zone, has blood vessels, so [tears](tˈɛɹz) there can heal.",
+     "The inner part, the white zone, has almost none, so [tears](tˈɛɹz) there usually don't."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      62,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.125,
+       0.0,
+       0.4
+      ],
+      [
+       -0.03,
+       0.07,
+       0.445
+      ]
+     ],
+     "tears": [],
+     "lit": [
+      "Medial meniscus.r"
+     ],
+     "hurt": [
+      "vessel0",
+      "vessel1",
+      "vessel2",
+      "vessel3",
+      "vessel4",
+      "vessel5",
+      "vessel6"
+     ],
+     "pin": {
+      "part": "Medial meniscus.r",
+      "at": [
+       1.0,
+       0.5,
+       0.8
+      ]
+     },
+     "zoom": 0.7,
+     "focus": {
+      "part": "Medial meniscus.r",
+      "at": [
+       1.0,
+       0.5,
+       0.8
+      ]
+     },
+     "chart_t": 1.0,
+     "blobs": [
+      {
+       "name": "vessel0",
+       "at": {
+        "xyz": [
+         -0.0447,
+         0.0256,
+         0.4285
+        ]
+       },
+       "size": [
+        0.0016,
+        0.0016,
+        0.0016
+       ],
+       "kind": "disc",
+       "grow": [
+        0.15,
+        0.5
+       ]
+      },
+      {
+       "name": "vessel1",
+       "at": {
+        "xyz": [
+         -0.0426,
+         0.0294,
+         0.4285
+        ]
+       },
+       "size": [
+        0.0016,
+        0.0016,
+        0.0016
+       ],
+       "kind": "disc",
+       "grow": [
+        0.27,
+        0.62
+       ]
+      },
+      {
+       "name": "vessel2",
+       "at": {
+        "xyz": [
+         -0.0413,
+         0.0332,
+         0.4285
+        ]
+       },
+       "size": [
+        0.0016,
+        0.0016,
+        0.0016
+       ],
+       "kind": "disc",
+       "grow": [
+        0.39,
+        0.74
+       ]
+      },
+      {
+       "name": "vessel3",
+       "at": {
+        "xyz": [
+         -0.041,
+         0.037,
+         0.4285
+        ]
+       },
+       "size": [
+        0.0016,
+        0.0016,
+        0.0016
+       ],
+       "kind": "disc",
+       "grow": [
+        0.51,
+        0.86
+       ]
+      },
+      {
+       "name": "vessel4",
+       "at": {
+        "xyz": [
+         -0.0409,
+         0.0408,
+         0.4285
+        ]
+       },
+       "size": [
+        0.0016,
+        0.0016,
+        0.0016
+       ],
+       "kind": "disc",
+       "grow": [
+        0.63,
+        0.98
+       ]
+      },
+      {
+       "name": "vessel5",
+       "at": {
+        "xyz": [
+         -0.0412,
+         0.0447,
+         0.4285
+        ]
+       },
+       "size": [
+        0.0016,
+        0.0016,
+        0.0016
+       ],
+       "kind": "disc",
+       "grow": [
+        0.75,
+        1.1
+       ]
+      },
+      {
+       "name": "vessel6",
+       "at": {
+        "xyz": [
+         -0.043,
+         0.049,
+         0.4285
+        ]
+       },
+       "size": [
+        0.0016,
+        0.0016,
+        0.0016
+       ],
+       "kind": "disc",
+       "grow": [
+        0.87,
+        1.22
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "outro": [
+   "Knee locking, catching, or giving way? Get it checked.",
+   "Which one did you have?",
+   "Send this to the friend who tore their [meniscus](mənˈɪskəs)."
+  ],
+  "grid_title": "MENISCUS TEARS",
+  "why": "Each knee has two menisci, C-shaped pads of fibrocartilage between the thigh bone and the shin bone that spread load and steady the joint (StatPearls). Tears are named by their pattern: radial tears run from the inner edge outward, and a complete one disrupts the hoop fibres that let the meniscus carry load; horizontal (cleavage) tears split it into upper and lower parts and are typical of older, degenerative menisci; flap (oblique) tears leave a loose flap that can catch; a bucket-handle tear is a long vertical tear whose inner fragment flips into the middle of the joint and can lock the knee; a root tear detaches the meniscus from its bony attachment (usually the back, or posterior, root) and lets it extrude; degenerative tears come from age-related wear, often without an injury (OrthoInfo, StatPearls, Radiopaedia). Blood vessels reach only the outer part of the adult meniscus (the red zone, roughly the outer 10-30%); the inner part (the white zone) has almost none, so tears there rarely heal on their own (Arnoczky and Warren; StatPearls). Anatomy only, not medical advice.",
+  "hashtags": [
+   "#meniscus",
+   "#meniscustear",
+   "#kneeinjury",
+   "#physicaltherapy",
+   "#anatomy"
+  ],
+  "sources": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK430844/",
+   "https://www.orthoinfo.org/en/diseases--conditions/meniscus-tears/",
+   "https://radiopaedia.org/articles/meniscal-tear",
+   "https://pubmed.ncbi.nlm.nih.gov/7102531/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who tore their meniscus 🦵",
+  "music": "ambient-4",
+  "series": "ask the ace",
+  "goal": "study",
+  "ask": {
+   "episode": 2,
+   "handle": "@nilscepo",
+   "request": "What about meniscus?",
+   "topic": "6 ways to tear your meniscus"
+  }
+ }
+]

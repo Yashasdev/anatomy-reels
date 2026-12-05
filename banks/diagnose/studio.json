@@ -4608,5 +4608,606 @@
   "caption_extra": "You asked for it: @edward_wilson_12 🙌",
   "title": "Diagnose this",
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
+ },
+ {
+  "id": "fmt-diagnose-20",
+  "subtitle": "The stairs knee",
+  "for": "Runners, gym-goers and anyone whose knees ache on stairs or after a long movie (it's one of the most common knee complaints, so almost everyone knows someone); they send it to the friend who groans on every staircase (help and a light tease: it names the pain and shows it's around the kneecap, not the tendon below it).",
+  "hook_title": "YOUR KNEE ACHES ON THE STAIRS AND AFTER A MOVIE",
+  "lines": {
+   "case": [
+    "Your knee aches around the kneecap on stairs and squats.",
+    "It even aches after sitting through a long movie."
+   ],
+   "ask": [
+    "Which structure is it?",
+    "Comment your answer."
+   ],
+   "reveal": [
+    "It's C, the joint behind your kneecap.",
+    "The kneecap glides on the thigh bone, and that joint gets irritated.",
+    "That's runner's knee."
+   ],
+   "trap": [
+    "The [patellar](pətˈɛlɚ) tendon is the trap.",
+    "Jumper's knee hurts just below the kneecap, not around it."
+   ],
+   "send": [
+    "Send this to the friend whose knees ache on every staircase."
+   ]
+  },
+  "question": "Which structure is it?",
+  "choices": [
+   "Meniscus",
+   "ACL",
+   "Kneecap (patella)",
+   "Patellar tendon"
+  ],
+  "answer": "C",
+  "trap": "D",
+  "symptom_label": "AROUND THE KNEECAP",
+  "answer_label": "KNEECAP (PATELLA)",
+  "trap_label": "TRAP: PATELLAR TENDON",
+  "shows": {
+   "case": {
+    "model": "knee",
+    "parts": [
+     "Femur.r",
+     "Tibia.r",
+     "Fibula.r",
+     "Patella.r"
+    ],
+    "orient": [
+     0,
+     0,
+     20
+    ],
+    "frame": [
+     [
+      -0.14,
+      -0.02,
+      0.32
+     ],
+     [
+      -0.03,
+      0.07,
+      0.57
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Tibia.r",
+       "Fibula.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.088,
+        0.028,
+        0.455
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.8,
+        40,
+        0,
+        0
+       ],
+       [
+        1.6,
+        0,
+        0,
+        0
+       ],
+       [
+        2.4000000000000004,
+        40,
+        0,
+        0
+       ],
+       [
+        3.2,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     {
+      "parts": [
+       "Patella.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.088,
+        0.028,
+        0.455
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0.0,
+        0,
+        0
+       ],
+       [
+        0.8,
+        28.0,
+        0,
+        0
+       ],
+       [
+        1.6,
+        0.0,
+        0,
+        0
+       ],
+       [
+        2.4000000000000004,
+        28.0,
+        0,
+        0
+       ],
+       [
+        3.2,
+        0.0,
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "pin": {
+     "part": "pain",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "part": "Patella.r",
+     "at": [
+      0.5,
+      0.0,
+      0.5
+     ]
+    },
+    "zoom": 0.5,
+    "blobs": [
+     {
+      "name": "pain",
+      "at": {
+       "part": "Patella.r",
+       "at": [
+        0.5,
+        0.0,
+        0.5
+       ]
+      },
+      "size": [
+       0.014,
+       0.014,
+       0.014
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "hurt": [
+     "pain"
+    ],
+    "pulse": 1.4
+   },
+   "question": {
+    "model": "knee",
+    "parts": [
+     "Femur.r",
+     "Tibia.r",
+     "Fibula.r",
+     "Patella.r"
+    ],
+    "orient": [
+     0,
+     0,
+     30
+    ],
+    "frame": [
+     [
+      -0.14,
+      -0.02,
+      0.32
+     ],
+     [
+      -0.03,
+      0.07,
+      0.57
+     ]
+    ],
+    "pin": {
+     "part": "Patella.r",
+     "at": [
+      0.5,
+      0.0,
+      0.5
+     ]
+    },
+    "zoom": 0.75
+   },
+   "answer": {
+    "model": "knee",
+    "parts": [
+     "Femur.r",
+     "Tibia.r",
+     "Fibula.r",
+     "Patella.r"
+    ],
+    "orient": [
+     0,
+     0,
+     55
+    ],
+    "frame": [
+     [
+      -0.14,
+      -0.02,
+      0.32
+     ],
+     [
+      -0.03,
+      0.07,
+      0.57
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Tibia.r",
+       "Fibula.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.088,
+        0.028,
+        0.455
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.8,
+        55,
+        0,
+        0
+       ],
+       [
+        1.6,
+        0,
+        0,
+        0
+       ],
+       [
+        2.4000000000000004,
+        55,
+        0,
+        0
+       ],
+       [
+        3.2,
+        0,
+        0,
+        0
+       ],
+       [
+        4.0,
+        55,
+        0,
+        0
+       ],
+       [
+        4.800000000000001,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     {
+      "parts": [
+       "Patella.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.088,
+        0.028,
+        0.455
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0.0,
+        0,
+        0
+       ],
+       [
+        0.8,
+        38.5,
+        0,
+        0
+       ],
+       [
+        1.6,
+        0.0,
+        0,
+        0
+       ],
+       [
+        2.4000000000000004,
+        38.5,
+        0,
+        0
+       ],
+       [
+        3.2,
+        0.0,
+        0,
+        0
+       ],
+       [
+        4.0,
+        38.5,
+        0,
+        0
+       ],
+       [
+        4.800000000000001,
+        0.0,
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "lit": [
+     "Patella.r"
+    ],
+    "pin": {
+     "part": "Patella.r",
+     "at": [
+      0.5,
+      0.0,
+      0.8
+     ]
+    },
+    "zoom": 0.55
+   },
+   "trap": {
+    "model": "knee",
+    "parts": [
+     "Femur.r",
+     "Tibia.r",
+     "Fibula.r",
+     "Patella.r"
+    ],
+    "orient": [
+     0,
+     0,
+     55
+    ],
+    "frame": [
+     [
+      -0.14,
+      -0.02,
+      0.32
+     ],
+     [
+      -0.03,
+      0.07,
+      0.57
+     ]
+    ],
+    "bands": [
+     {
+      "name": "Patellar tendon",
+      "from": {
+       "part": "Patella.r",
+       "at": [
+        0.5,
+        0.2,
+        0.0
+       ]
+      },
+      "to": {
+       "part": "Tibia.r",
+       "at": [
+        0.42,
+        0.0,
+        0.86
+       ]
+      },
+      "width": 0.022,
+      "thick": 0.0045
+     }
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Tibia.r",
+       "Fibula.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.088,
+        0.028,
+        0.455
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.8,
+        55,
+        0,
+        0
+       ],
+       [
+        1.6,
+        0,
+        0,
+        0
+       ],
+       [
+        2.4000000000000004,
+        55,
+        0,
+        0
+       ],
+       [
+        3.2,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     {
+      "parts": [
+       "Patella.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.088,
+        0.028,
+        0.455
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0.0,
+        0,
+        0
+       ],
+       [
+        0.8,
+        38.5,
+        0,
+        0
+       ],
+       [
+        1.6,
+        0.0,
+        0,
+        0
+       ],
+       [
+        2.4000000000000004,
+        38.5,
+        0,
+        0
+       ],
+       [
+        3.2,
+        0.0,
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "lit": [
+     "Patellar tendon"
+    ],
+    "hurt": [
+     "Patellar tendon"
+    ],
+    "pin": {
+     "part": "Patellar tendon",
+     "at": [
+      0.5,
+      0.0,
+      0.8
+     ]
+    },
+    "zoom": 0.55
+   },
+   "send": {
+    "model": "knee",
+    "parts": [
+     "Femur.r",
+     "Tibia.r",
+     "Fibula.r",
+     "Patella.r"
+    ],
+    "orient": [
+     0,
+     0,
+     20
+    ],
+    "frame": [
+     [
+      -0.14,
+      -0.02,
+      0.32
+     ],
+     [
+      -0.03,
+      0.07,
+      0.57
+     ]
+    ],
+    "lit": [
+     "Patella.r"
+    ],
+    "pin": {
+     "part": "Patella.r",
+     "at": [
+      0.5,
+      0.0,
+      0.5
+     ]
+    },
+    "zoom": 0.8
+   }
+  },
+  "why": "Runner's knee (patellofemoral pain syndrome) is a dull ache around or behind the kneecap, where the back of the kneecap glides in a groove at the end of the thigh bone. It is one of the most common causes of knee pain in runners and active people. It typically hurts with running, squatting, kneeling, going up or down stairs, and after sitting for a long time with the knees bent (as in a movie theater). The patellar tendon (D) is the trap: patellar tendinitis, jumper's knee, hurts just below the kneecap, where the tendon runs down to the shin bone.",
+  "hashtags": [
+   "#runnersknee",
+   "#kneepain",
+   "#runner",
+   "#anatomy",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/patellofemoral-pain-syndrome/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK557657/",
+   "https://www.nhs.uk/conditions/knee-pain/",
+   "https://www.orthoinfo.org/en/diseases--conditions/patellar-tendon-tear/"
+  ],
+  "send": "Send this to the friend whose knees ache on every staircase 🦵",
+  "title": "Diagnose this",
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
  }
 ]
