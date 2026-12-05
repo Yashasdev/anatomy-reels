@@ -1,0 +1,125 @@
+{
+ "_about": "Words Kokoro says wrong, as the Kokoro phonemes to say instead (stress marks before the stressed vowel, the way Kokoro writes them). Every Anatomy Ace voice line swaps them in: anatomy/make.py (quizzes, Types, Diagnose, Healing Clock) and the One Take builders in ~/anatomy-motion-topics (shared/acronyms.py reads this file from the studio runner's checkout of main). Add a word here once and every future video says it right. 'dictionary' is the source checked (Merriam-Webster / Cambridge, US), 'kokoro_default' what Kokoro said on its own.",
+ "words": {
+  "vertebrae": {
+   "phonemes": "vˈɜːtəbɹiː",
+   "dictionary": "/ˈvɜːrtəbriː/ VER-tuh-bree",
+   "kokoro_default": "vˈɜːɾɪbɹˌiː"
+  },
+  "vertebra": {
+   "phonemes": "vˈɜːtəbɹə",
+   "dictionary": "/ˈvɜːrtəbrə/ VER-tuh-bruh",
+   "kokoro_default": "vˈɜːɾɪbɹə"
+  },
+  "vertebral": {
+   "phonemes": "vˈɜːtəbɹəl",
+   "dictionary": "/ˈvɜːrtəbrəl/ VER-tuh-brul",
+   "kokoro_default": "vˈɜːɾɪbɹəl"
+  },
+  "mitral": {
+   "phonemes": "mˈaɪtɹəl",
+   "dictionary": "MW \\ˈmī-trəl\\, Cambridge /ˈmaɪ.trəl/: MY-trul",
+   "kokoro_default": "mˈɪtɹəl"
+  },
+  "tricuspid": {
+   "phonemes": "tɹaɪkˈʌspɪd",
+   "dictionary": "MW \\(ˌ)trī-ˈkə-spəd\\, Cambridge /traɪˈkʌs.pɪd/: try-KUS-pid",
+   "kokoro_default": "tɹˈaɪkəspˌɪd"
+  },
+  "bicuspid": {
+   "phonemes": "baɪkˈʌspɪd",
+   "dictionary": "MW \\(ˌ)bī-ˈkə-spəd\\, Cambridge /baɪˈkʌs.pɪd/: by-KUS-pid",
+   "kokoro_default": "baɪkˈʌspɪd"
+  },
+  "aortic": {
+   "phonemes": "eɪˈɔːɹtɪk",
+   "dictionary": "MW \\ā-ˈȯr-tik\\, Cambridge /eɪˈɔːr.t̬ɪk/: ay-OR-tik",
+   "kokoro_default": "eɪˈɔːɹɾɪk"
+  },
+  "aorta": {
+   "phonemes": "eɪˈɔːɹtə",
+   "dictionary": "MW \\ā-ˈȯr-tə\\, Cambridge /eɪˈɔːr.t̬ə/: ay-OR-tuh",
+   "kokoro_default": "eɪˈɔːɹɾə"
+  },
+  "pulmonary": {
+   "phonemes": "pˈʊlmənˌɛɹi",
+   "dictionary": "MW \\ˈpu̇l-mə-ˌner-ē\\ (also \\ˈpəl-\\), Cambridge /ˈpʊl.mə.ner.i/: PULL-muh-nair-ee",
+   "kokoro_default": "pˈʌlmənˌɛɹi"
+  },
+  "semilunar": {
+   "phonemes": "sˌɛmiˈluːnɚ",
+   "dictionary": "MW \\ˌse-mē-ˈlü-nər\\, Cambridge /ˌsem.iˈluː.nɚ/: sem-ee-LOO-ner",
+   "kokoro_default": "sˌɛmɪlˈuːnɚ"
+  },
+  "atrium": {
+   "phonemes": "ˈeɪtɹiəm",
+   "dictionary": "MW \\ˈā-trē-əm\\, Cambridge /ˈeɪ.tri.əm/: AY-tree-um",
+   "kokoro_default": "ˈeɪtɹiəm"
+  },
+  "atria": {
+   "phonemes": "ˈeɪtɹiə",
+   "dictionary": "MW \\ˈā-trē-ə\\: AY-tree-uh",
+   "kokoro_default": "ˈeɪtɹiə"
+  },
+  "ventricle": {
+   "phonemes": "vˈɛntɹɪkəl",
+   "dictionary": "MW \\ˈven-tri-kəl\\, Cambridge /ˈven.trɪ.kəl/: VEN-trih-kul",
+   "kokoro_default": "vˈɛntɹɪkəl"
+  },
+  "ventricles": {
+   "phonemes": "vˈɛntɹɪkəlz",
+   "dictionary": "MW \\ˈven-tri-kəl\\ + z",
+   "kokoro_default": "vˈɛntɹɪkəlz"
+  },
+  "septum": {
+   "phonemes": "sˈɛptəm",
+   "dictionary": "MW \\ˈsep-təm\\, Cambridge /ˈsep.təm/: SEP-tum",
+   "kokoro_default": "sˈɛptəm"
+  },
+  "chordae": {
+   "phonemes": "kˈɔːɹdi",
+   "dictionary": "MW Medical \\ˈkȯr-ˌdē\\: KOR-dee",
+   "kokoro_default": "kˈɔːɹdiː"
+  },
+  "tendineae": {
+   "phonemes": "tɛndˈɪniˌi",
+   "dictionary": "MW Medical \\ˌten-ˈdin-ē-ˌē\\: ten-DIN-ee-ee",
+   "kokoro_default": "tˈɛndɪnˌiː"
+  },
+  "papillary": {
+   "phonemes": "pˈæpəlˌɛɹi",
+   "dictionary": "MW \\ˈpa-pə-ˌler-ē\\ (US; Cambridge gives the British /pəˈpɪl.ər.i/): PAP-uh-lair-ee",
+   "kokoro_default": "pˈæpɪlɚɹi"
+  },
+  "vena": {
+   "phonemes": "vˈiːnə",
+   "dictionary": "MW \\ˌvē-nə-ˈkā-və\\, Cambridge /ˌviː.nə ˈkeɪ.və/: VEE-nuh",
+   "kokoro_default": "vˈiːnə"
+  },
+  "cava": {
+   "phonemes": "kˈeɪvə",
+   "dictionary": "MW \\ˌvē-nə-ˈkā-və\\: KAY-vuh",
+   "kokoro_default": "kˈɑːvə"
+  },
+  "venae": {
+   "phonemes": "vˈiːni",
+   "dictionary": "MW \\ˌvē-(ˌ)nē-ˈkā-(ˌ)vē\\, Cambridge /ˌvi·ni ˈkeɪ·vi/: VEE-nee",
+   "kokoro_default": "vˈɛniː"
+  },
+  "cavae": {
+   "phonemes": "kˈeɪvi",
+   "dictionary": "MW \\ˌvē-(ˌ)nē-ˈkā-(ˌ)vē\\: KAY-vee",
+   "kokoro_default": "kˈæviː"
+  },
+  "sinoatrial": {
+   "phonemes": "sˌaɪnoʊˈeɪtɹiəl",
+   "dictionary": "MW \\ˌsī-nō-ˈā-trē-əl\\, Cambridge /ˌsaɪ.noʊˈeɪ.tri.əl/: sy-no-AY-tree-ul",
+   "kokoro_default": "sɪnˈoʊtɹɪəl"
+  },
+  "atrioventricular": {
+   "phonemes": "ˌeɪtɹioʊvɛntɹˈɪkjəlɚ",
+   "dictionary": "MW \\ˌā-trē-ō-ven-ˈtri-kyə-lər\\, Cambridge /ˌeɪ.tri.oʊ.venˈtrɪk.jə.lɚ/",
+   "kokoro_default": "ˌeɪtɹɪˌoʊvəntɹˈɪkjʊlɚ"
+  }
+ }
+}
