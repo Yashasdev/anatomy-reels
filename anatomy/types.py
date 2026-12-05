@@ -245,6 +245,15 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
                      "whip_in": i > 0})
         if ty.get("label2"):  # a pair (fmt-types-08): the second term's line starts its own move and label
             segs[-1]["switch"] = round(starts[ty.get("switch_line", 1)] - (t + 0.45), 3)
+        if "break_line" in ty:  # cause, then effect (fmt-types-52): the force shows from the cause line (after the
+            sg = segs[-1]       # name), the bone breaks on the effect line; "hits" repeated loads end on the break
+            sg["cause"] = round(starts[0] + ty.get("cause_delay", 0.7) - t, 3)
+            sg["crack"] = round(starts[ty["break_line"]] + ty.get("break_delay", 0.15) - t, 3)
+            if ty.get("hits"):
+                n = ty["hits"]
+                sg["hits"] = [round(sg["cause"] + (sg["crack"] - sg["cause"]) * (j + 1) / n, 3) for j in range(n)]
+            if ty.get("cam"):
+                sg["cam"] = ty["cam"]
         t = seg_end
     segs.append({"kind": "outro", "start": t, "end": t + outro})
     t += outro
@@ -370,6 +379,58 @@ def small_label(img: Image.Image, pin, text: str, s: float, big: bool = False) -
                stroke_width=max(2, int(4 * s)), stroke_fill=(12, 12, 14))
         return
     d.text((pin[0] + 40 * s, pin[1] - 4 * s), text, font=CAPTION(int(22 * s)), fill=(225, 228, 234), anchor="lm")
+
+
+ARROW = (255, 96, 64)  # the remake's force arrows: warm red, apart from the yellow names and white captions
+
+
+def force_arrow(img: Image.Image, ar: dict, s: float) -> None:
+    """A force (fmt-types-52): a thick red arrow along screen points ar["pts"] (the tip last), grown to ar["grow"] of
+    its length, pushed ar["shift"] arrow-lengths along its direction, with its word in white by the tail."""
+    pts = [tuple(p) for p in ar["pts"]]
+    if ar["shift"]:
+        dx, dy = pts[-1][0] - pts[0][0], pts[-1][1] - pts[0][1]
+        pts = [(x + dx * ar["shift"], y + dy * ar["shift"]) for x, y in pts]
+    seg = [math.dist(p, q) for p, q in zip(pts, pts[1:])]
+    total = sum(seg)
+    if total < 2 or ar["alpha"] <= 0.02 or ar["grow"] <= 0.02:
+        return
+    want, run, keep = total * ar["grow"], 0.0, [pts[0]]
+    for p, q, ln in zip(pts, pts[1:], seg):  # the curve up to `grow` of its length
+        if run + ln >= want:
+            f = (want - run) / ln
+            keep.append((p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f))
+            break
+        keep.append(q)
+        run += ln
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    a = int(255 * ar["alpha"])
+    w = (22 if ar.get("big") else 15) * s
+    head = w * 2.3
+    tip = keep[-1]
+    back = next((p for p in reversed(keep[:-1]) if math.dist(p, tip) > head * 0.6), keep[0])
+    ux, uy = tip[0] - back[0], tip[1] - back[1]
+    n = math.hypot(ux, uy) or 1.0
+    ux, uy = ux / n, uy / n
+    base = (tip[0] - ux * head, tip[1] - uy * head)
+    shaft = [p for p in keep[:-1] if math.dist(p, tip) > head] + [base]
+    tri = [tip, (base[0] - uy * head * 0.62, base[1] + ux * head * 0.62), (base[0] + uy * head * 0.62, base[1] - ux * head * 0.62)]
+    for col, extra in (((14, 14, 18, int(a * 0.8)), 5 * s), ((*ARROW, a), 0)):  # a dark edge, then the red
+        if len(shaft) > 1:
+            d.line(shaft, fill=col, width=int(w + extra), joint="curve")
+        d.polygon(tri, fill=col, outline=col if extra else None, width=int(extra) if extra else 0)
+    if ar.get("word"):
+        f = BOLD(int(42 * s))
+        tw = d.textlength(ar["word"], font=f)
+        x0, y0 = keep[0]
+        x = min(max(x0 - ux * 30 * s, LABEL_X[0] * s + tw / 2), 900 * s - tw / 2)
+        y = min(max(y0 - uy * 30 * s + (34 * s if abs(uy) < 0.5 else 0), 330 * s), 1240 * s)  # under a sideways arrow
+        d.text((x, y), ar["word"], font=f, fill=(255, 255, 255, a), anchor="mm", stroke_width=max(2, int(5 * s)),
+               stroke_fill=(14, 14, 18, a))
+    shadow = layer.getchannel("A").filter(ImageFilter.GaussianBlur(6 * s))
+    img.paste((0, 0, 0), mask=shadow.point(lambda v: v * 0.35))
+    img.paste(layer, mask=layer)
 
 
 def coverage(frames: Path, a: int, b: int) -> np.ndarray:
@@ -694,6 +755,8 @@ def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int,
     """The Blender script and its spec. The fracture item (no "scene") gets exactly what it always got."""
     spec = {"root": str(ROOT), "out": str(out), "fps": FPS, "width": W, "height": H,
             "samples": samples, "frames": frames, "timeline": segs}
+    if q.get("scene") == "remake":  # fmt-types-52: the cause-then-effect remake of the fracture video
+        return ROOT / "render" / "fracture_remake_scene.py", {**spec, "types": [t["name"] for t in q["types"]]}
     if q.get("scene") == "parts":
         spec["shows"] = {t["name"]: paired(t["show"], next((s.get("switch") for s in segs if s.get("name") == t["name"]), None))
                          for t in q["types"]}
@@ -785,6 +848,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         layer = Image.open(work / "frames" / f"{k:05d}.png").convert("RGBA")
         img.paste(layer, mask=layer)
         a = anchors.get(k)
+        for ar in (a or {}).get("arrows", []):  # the remake's forces, under the label
+            force_arrow(img, ar, scale)
         if a and "grid" in a:
             d = ImageDraw.Draw(img)
             fade = min(1.0, (t - sg["start"]) / 0.5)
@@ -802,6 +867,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
                     d.text((g["xy"][0], g["xy"][1] + j * 26 * scale), word, font=BOLD(int(20 * scale)),
                            fill=col, anchor="mt")
         elif a and a.get("small") and not labels[a["label"]]:  # a hook shot that names itself (fmt-types-16's bottles)
+            pass
+        elif a and "label" not in a:  # the remake's force arrows before its label
             pass
         elif a and a.get("small"):
             mystery = a["label"] in q.get("flash_mystery", [])  # the hook asks about it: no answer in second 1
@@ -887,7 +954,10 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             if q.get("scene") == "parts":
                 add(event_sound(hits[sg["name"]], zlib.crc32(sg["name"].encode())), sg["start"] + 0.45, 0.75)
             else:
-                add(snap(zlib.crc32(sg["name"].encode())), sg["start"] + 0.45, 0.8)
+                gain = next((t.get("snap_gain", 0.8) for t in q["types"] if t["name"] == sg["name"]), 0.8)
+                add(snap(zlib.crc32(sg["name"].encode())), sg["start"] + sg.get("crack", 0.45), gain)
+                for j, h in enumerate(sg.get("hits", [])[:-1]):  # each load before the one that breaks it
+                    add(event_sound("thud", 90 + j), sg["start"] + h, 0.7)
             add(whoosh(), sg["end"] - WHIP - 0.05, 0.7)
         if sg["kind"] == "intro":
             add(whoosh(0.6), sg["start"], 0.4)
@@ -913,7 +983,7 @@ def info(q: dict, seconds: float) -> dict:
             "choices": [], "answer": "", "why": q["why"], "seconds": round(seconds, 2), "music": q["music"],
             "hashtags": q["hashtags"][:5], "sources": q["sources"], "credit": q["credit"], "send": q["send"],
             **{k: q[k] for k in ("caption_first", "caption_second", "caption_extra", "youtube_title", "first_comment", "hold",
-                                 "experiment", "goal") if q.get(k)}}  # "hold": waits for Yashas's OK (series.next_video)
+                                 "experiment", "goal", "series_name", "trial_reel") if q.get(k)}}  # "hold": waits for Yashas's OK (series.next_video)
 
 
 def release(folder: Path, ids: list[str], scale: float = 1.0) -> None:
@@ -945,7 +1015,8 @@ def stills(q: dict, folder: Path, scale: float = 0.5) -> Path:
     picks = {0: "hook 0.0 s", 10: "hook 0.3 s", 30: "hook 1.0 s"}
     for sg in segs:
         if sg["kind"] == "type":
-            for dt in (0.6, 1.6, sg["end"] - sg["start"] - 0.4):
+            for dt in (0.6, 1.6, sg["end"] - sg["start"] - 0.4) if "crack" not in sg else \
+                    (sg["cause"] + 0.5, sg["crack"] - 0.1, sg["crack"] + 0.5, sg["end"] - sg["start"] - 0.4):
                 picks[int((sg["start"] + dt) * FPS)] = f"{sg['name']} +{dt:.1f} s"
     work = Path(tempfile.mkdtemp(prefix="stills-"))
     script, spec = scene_for(q, segs, int(round(length * FPS)), work / "frames", W, H, 8, cues, lines)
@@ -964,6 +1035,8 @@ def stills(q: dict, folder: Path, scale: float = 0.5) -> Path:
         if k < 60 and q.get("hook_title"):
             banner(img, q["hook_title"], 1.0, scale)
         d = ImageDraw.Draw(img)
+        for ar in anchors.get(k, {}).get("arrows", []):
+            force_arrow(img, ar, scale)
         if anchors.get(k, {}).get("xy"):
             x, y = anchors[k]["xy"]
             d.ellipse([x - 8, y - 8, x + 8, y + 8], outline=YELLOW, width=3)
@@ -1006,7 +1079,10 @@ def word_check(q: dict) -> list[tuple[str, str]]:
     same = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight",
             "9": "nine", "10": "ten", "11": "eleven", "12": "twelve", "tendonitis": "tendinitis"}
     # "#2" on screen is voiced "number two" (its [#2](nˈʌmbɚ tˈuː) mark), so that's what whisper should hear
+    joined = {"green stick": "greenstick"}  # whisper writes these one-word terms as two (fmt-types-52, Dec 5)
     norm = lambda t: [same.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", re.sub(r"[\s-]+", " ", re.sub(r"#(\d+)", r"number \1", t.lower()))).split()]  # noqa: E731,E501
+    _norm = norm
+    norm = lambda t: _norm(re.sub("|".join(joined), lambda m: joined[m.group(0).lower()], t, flags=re.I))  # noqa: E731
     bad = []
     for line, (wav, sec) in zip(q["script"], speak(q["script"], work)):
         got = heard(wav)

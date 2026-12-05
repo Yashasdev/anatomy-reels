@@ -1,0 +1,287 @@
+[
+ {
+  "id": "fmt-types-52",
+  "scene": "remake",
+  "series_name": "fracture-remake",
+  "trial_reel": true,
+  "goal": "reach",
+  "hold": true,
+  "for": "Anyone who has broken a bone or plays a contact sport. They argue in the comments over which break would hurt most, and send it to the friend who never admits they're hurt ('this is you on one leg'), because it's a joke and a warning at once.",
+  "remake_of": "fmt-types-01 (11 types of fracture, 1.1M views): new hook, new first frame, a new order, butterfly and pathologic in place of transverse, displaced, segmental and buckle, every break shown cause first, new camera moves, new narration and music",
+  "title": "9 ways a bone breaks",
+  "question": "Which one would hurt the most?",
+  "hook": "Nine ways a bone breaks, and what *causes* each one.",
+  "hook_title": "9 WAYS A BONE BREAKS",
+  "intro": "Here's your thigh bone, and 9 ways it breaks.",
+  "line_gap": 0.25,
+  "type_tail": 0.14,
+  "flash": [
+   "comminuted",
+   "butterfly",
+   "spiral",
+   "pathologic",
+   "oblique"
+  ],
+  "types": [
+   {
+    "name": "spiral",
+    "label": "SPIRAL",
+    "break_line": 1,
+    "cam": {
+     "turn": [
+      -28,
+      8
+     ],
+     "elev": [
+      -8,
+      2
+     ],
+     "near": [
+      0.45,
+      0.72,
+      1.0
+     ],
+     "whip": "up",
+     "oy": -0.04
+    },
+    "lines": [
+     "Spiral. The leg *twists* over a planted foot.",
+     "So the crack curls around the bone, like a corkscrew."
+    ]
+   },
+   {
+    "name": "butterfly",
+    "label": "BUTTERFLY",
+    "break_line": 1,
+    "cam": {
+     "turn": [
+      -35,
+      -8
+     ],
+     "elev": [
+      22,
+      8
+     ],
+     "near": [
+      0.5,
+      0.7,
+      1.0
+     ],
+     "whip": "left"
+    },
+    "lines": [
+     "Butterfly. A hard hit from the side *bends* the bone.",
+     "A wedge-shaped piece snaps loose."
+    ]
+   },
+   {
+    "name": "avulsion",
+    "label": "AVULSION",
+    "break_line": 1,
+    "cam": {
+     "turn": [
+      30,
+      50
+     ],
+     "elev": [
+      10,
+      0
+     ],
+     "near": [
+      0.55,
+      0.8,
+      0.72
+     ],
+     "whip": "down",
+     "oy": 0.0
+    },
+    "lines": [
+     "[Avulsion](ɑːvˈʌlʃən). A tendon *pulls* hard on the bone.",
+     "It rips off a chip of bone with it."
+    ]
+   },
+   {
+    "name": "stress",
+    "label": "STRESS",
+    "break_line": 1,
+    "hits": 3,
+    "snap_gain": 0.45,
+    "cam": {
+     "turn": [
+      0,
+      -18
+     ],
+     "elev": [
+      2,
+      6
+     ],
+     "near": [
+      0.45,
+      0.5,
+      1.0
+     ],
+     "whip": "up",
+     "oy": 0.0
+    },
+    "lines": [
+     "Stress fracture. Running loads it again and again.",
+     "Tiny cracks add up to a hairline break."
+    ]
+   },
+   {
+    "name": "pathologic",
+    "label": "PATHOLOGIC",
+    "break_line": 1,
+    "break_delay": 1.2,
+    "snap_gain": 0.6,
+    "cam": {
+     "turn": [
+      -45,
+      -15
+     ],
+     "elev": [
+      12,
+      2
+     ],
+     "near": [
+      0.6,
+      0.85,
+      1.05
+     ],
+     "whip": "right"
+    },
+    "lines": [
+     "Pathologic. Disease, like a tumor, weakens the bone.",
+     "Then even a *small* bump can break it."
+    ]
+   },
+   {
+    "name": "greenstick",
+    "label": "GREENSTICK",
+    "break_line": 1,
+    "snap_gain": 0.6,
+    "cam": {
+     "turn": [
+      25,
+      -10
+     ],
+     "elev": [
+      -10,
+      8
+     ],
+     "near": [
+      0.45,
+      0.65,
+      0.95
+     ],
+     "whip": "down"
+    },
+    "lines": [
+     "Greenstick. A child's bone is flexible, so it *bends*.",
+     "It cracks on one side and bends on the other."
+    ]
+   },
+   {
+    "name": "impacted",
+    "label": "IMPACTED",
+    "break_line": 1,
+    "cam": {
+     "turn": [
+      -20,
+      15
+     ],
+     "elev": [
+      24,
+      10
+     ],
+     "near": [
+      0.45,
+      0.62,
+      0.95
+     ],
+     "whip": "left",
+     "oy": 0.0
+    },
+    "lines": [
+     "[Impacted](ɪmpˈæktᵻd). A fall drives the two ends together.",
+     "They get *jammed* into each other."
+    ]
+   },
+   {
+    "name": "oblique",
+    "label": "OBLIQUE",
+    "break_line": 1,
+    "cam": {
+     "turn": [
+      55,
+      20
+     ],
+     "elev": [
+      6,
+      14
+     ],
+     "near": [
+      0.5,
+      0.7,
+      1.0
+     ],
+     "whip": "up"
+    },
+    "lines": [
+     "Oblique. A force hits the bone at an *angle*.",
+     "So it breaks on a slant, not straight across."
+    ]
+   },
+   {
+    "name": "comminuted",
+    "label": "COMMINUTED",
+    "break_line": 1,
+    "cam": {
+     "turn": [
+      -20,
+      28
+     ],
+     "elev": [
+      -8,
+      6
+     ],
+     "near": [
+      0.45,
+      0.75,
+      1.1
+     ],
+     "whip": "down"
+    },
+    "lines": [
+     "[Comminuted](kˈɑːmᵻnuːɾᵻd). A huge force, like a car crash.",
+     "The bone *shatters* into three or more pieces."
+    ]
+   }
+  ],
+  "outro": [
+   "So which one would hurt the *most*?",
+   "Send this to the friend who always tries to walk it off."
+  ],
+  "grid_title": "9 WAYS A BONE BREAKS",
+  "caption_first": "9 ways a bone breaks, and what causes each one 🦴",
+  "why": "Spiral: a twisting force, the break curls around the bone. Butterfly: a bending blow, a wedge-shaped piece breaks loose. Avulsion: a tendon or ligament pulls off a chip of bone. Stress: repeated loads cause tiny cracks. Pathologic: bone weakened by disease (like a tumor) breaks with little force. Greenstick: a child's flexible bone cracks on one side and bends on the other. Impacted: the broken ends are driven into each other. Oblique: an angled break. Comminuted: a high-energy injury shatters the bone into 3 or more pieces.",
+  "music": "house-2",
+  "hashtags": [
+   "#anatomy",
+   "#fracture",
+   "#brokenbone",
+   "#orthopedics",
+   "#medstudent"
+  ],
+  "sources": [
+   "https://my.clevelandclinic.org/health/diseases/15241-bone-fractures",
+   "https://www.ncbi.nlm.nih.gov/books/NBK554538/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK513279/",
+   "https://radiopaedia.org/articles/12606",
+   "https://www.orthoinfo.org/en/diseases--conditions/fractures-broken-bones/"
+  ],
+  "credit": "3D femur: CT scan from NIH 3D (3DPX-000168), public domain",
+  "send": "Send this to the friend who always tries to walk it off 🦴",
+  "caption_extra": "If you think a bone is broken, get it checked."
+ }
+]

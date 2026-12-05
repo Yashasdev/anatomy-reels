@@ -16,6 +16,8 @@ from anatomy import make, publish, series, types
 ROOT = Path(__file__).resolve().parent.parent
 BUILT = set(re.findall(r'"(\w+)": \w+', re.search(r"BUILDERS = \{(.*?)\}", (ROOT / "render" / "fracture_scene.py")
                                                              .read_text(), re.S).group(1)))
+REMAKE_BUILT = set(re.findall(r'"(\w+)": \w+', re.search(r"BUILDERS = \{(.*?)\}", (ROOT / "render" / "fracture_remake_scene.py")
+                                                                  .read_text(), re.S).group(1)))
 PARTS = json.loads((ROOT / "assets" / "models" / "parts.json").read_text())
 ITEMS = types.items()
 FRACTURE = next(q for q in ITEMS if q["id"] == "fmt-types-01")
@@ -35,7 +37,9 @@ d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
 def test_item(q):
     names = [t["name"] for t in q["types"]]
     assert len(set(names)) == len(names), "each type once"
-    if q.get("scene") != "parts":
+    if q.get("scene") == "remake":
+        assert set(names) <= REMAKE_BUILT, "a type the remake's script builds"
+    elif q.get("scene") != "parts":
         assert set(names) <= BUILT, "a type the fracture script builds"
     assert set(q["flash"]) <= set(names) | set(q.get("hook_shows", {})) and 4 <= len(q["flash"]) <= 6 or \
         q["id"] == "fmt-types-12" and len(q["flash"]) == 3 or \
@@ -333,3 +337,29 @@ def test_older_parts_items_get_no_line_times():
         segs, cues, _ = types.plan(q, lines)
         assert types.scene_for(q, segs, 10, Path("/tmp/x"), 1080, 1920, 32, cues, lines)[1] == \
             types.scene_for(q, segs, 10, Path("/tmp/x"), 1080, 1920, 32)[1]
+
+
+REMAKES = [q for q in ITEMS if q.get("scene") == "remake"]
+
+
+@pytest.mark.parametrize("q", REMAKES, ids=[q["id"] for q in REMAKES])
+def test_a_remake_is_new_and_shows_cause_then_effect(q):
+    """fmt-types-52 (Dec 5, 2026): a remake of the fracture video for an Instagram trial reel must be new content,
+    not a re-cut (new hook, order and types), and every break shows its cause before the break itself."""
+    old = [t["name"] for t in FRACTURE["types"]]
+    names = [t["name"] for t in q["types"]]
+    assert types.shown(q["hook"]) != types.shown(FRACTURE["hook"]) and q["flash"][0] != FRACTURE["flash"][0]
+    assert 1 <= len(set(names) - set(old)) <= 3, "swap in one to three breaks the original never showed"
+    assert [n for n in names if n in old] != [n for n in old if n in names], "a different order"
+    assert q["music"] != "ambient-2" and q["send"] != FRACTURE["send"]
+    assert q.get("trial_reel") and q.get("hold") and q.get("series_name")
+    lines = [(Path("x"), 2.4)] * len(q["script"])
+    segs, _, length = types.plan(q, lines)
+    for sg in (s for s in segs if s["kind"] == "type"):
+        assert 0.45 < sg["cause"] < sg["crack"] - 0.8 < sg["end"] - sg["start"] - 1.5, sg["name"]
+        assert set(sg["cam"]) <= {"turn", "elev", "near", "whip", "oy"} and sg["cam"]["whip"] in ("left", "right", "up", "down")
+        assert not sg.get("hits") or sg["hits"][-1] == sg["crack"]
+    script, spec = types.scene_for(q, segs, 10, Path("/tmp/x"), 1080, 1920, 32)
+    assert script.name == "fracture_remake_scene.py" and spec["types"] == names
+    info = types.info(q, length)
+    assert info["series_name"] == q["series_name"] and info["trial_reel"] and info["hold"]
