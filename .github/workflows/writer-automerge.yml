@@ -52,9 +52,10 @@ jobs:
           import json, os, re, subprocess, sys
           head = os.environ["CHECKED_SHA"]
           git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout
-          def show(ref, f):
+          def show(ref, f):  # only .json files are parsed (Dec 5: a .py file failed here with "Extra data")
+              if not f.endswith(".json"): return None
               try: return json.loads(git("show", f"{ref}:{f}"))
-              except subprocess.CalledProcessError: return None
+              except (subprocess.CalledProcessError, json.JSONDecodeError): return None
           bad = []
           for f in [x for x in git("diff", "--name-only", f"origin/main...{head}").split() if x]:
               old, new = show("origin/main", f), show(head, f)

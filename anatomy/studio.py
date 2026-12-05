@@ -233,7 +233,8 @@ def run_paused_on_battery(cmd: list[str], cwd: Path, env: dict, out) -> int:
     """Run cmd in its own process group; pause it on battery, resume on AC; keep the Mac awake on AC meanwhile."""
     p = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
     # -s keeps it awake on AC only (a paused render lets it sleep); rendering on battery keeps it awake on both (-i)
-    awake = subprocess.Popen(["caffeinate", "-s" if battery_pauses() else "-is", "-w", str(p.pid)])
+    # -i: no idle sleep mid-render, on battery too (Dec 4-5 a render died when the Mac slept); -s: no sleep on AC
+    awake = subprocess.Popen(["caffeinate", "-is", "-w", str(p.pid)])
     paused = False
     while p.poll() is None:
         battery = on_battery() and battery_pauses()
@@ -879,6 +880,13 @@ def run() -> int:
 
 def render_next(state: dict) -> None:
     js = jobs()
+    # only one pass runs at a time (the launchd wrapper and the lock), so a job still marked "rendering" now was left
+    # by a pass that died (the Mac slept or was shut mid-render): put it back in line
+    for j in js:
+        if j["status"] == "rendering":
+            log(f"{j['id']}: its last render never finished; back to waiting")
+            j["status"] = "waiting"
+    save_jobs(js)
     waiting = [j for j in js if j["status"] == "waiting"]
     if not waiting:
         return

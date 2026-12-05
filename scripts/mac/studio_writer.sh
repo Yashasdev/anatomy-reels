@@ -20,21 +20,32 @@ TOKEN=$(security find-generic-password -s anatomy-studio-claude-token -w 2>/dev/
 if [ -n "$TOKEN" ]; then export CLAUDE_CODE_OAUTH_TOKEN="$TOKEN"; echo "sign-in: saved long-lasting token"; else echo "sign-in: normal login (no saved token)"; fi
 unset TOKEN
 [ -d $R ] || { echo "no runner checkout yet (the queue makes it)"; exit 0; }
+for try in 1 2 3; do  # the network can be slow to come back after the Mac wakes
 low=$(cd $R && $PY -c "
 from anatomy import stock, studio, series
 s = stock.count(stock.remote_history(), {n: stock.remote_index(n) for n in series.SERIES}, studio.jobs())
-print(' '.join(stock.to_write(s)))") || { echo "stock check failed"; exit 1; }
+print(' '.join(stock.to_write(s)))") && break
+[ $try = 3 ] && { echo "stock check failed"; exit 1; }; sleep 120
+done
 [ -z "$low" ] && { echo "stock is fine; nothing to write"; exit 0; }
 echo "low: $low"
 git -C $MAIN fetch -q origin
 [ -d $W ] || git -C $MAIN worktree add -q --detach $W origin/main
 cd $W
 prompt=$(awk 'f >= 2 {print} /^---$/ {f++}' $TASK)
-/opt/homebrew/bin/timeout 18000 claude -p "Low formats today: $low.
+export API_TIMEOUT_MS=1800000  # Dec 3: three API timeouts at the 10-minute default ended a run
+write() {  # caffeinate -i: the Mac doesn't idle-sleep mid-run (Dec 4: a run died when it slept)
+  caffeinate -i /opt/homebrew/bin/timeout 18000 claude -p "Low formats today: $low.
 
 $prompt" --model claude-opus-5-5 --dangerously-skip-permissions \
-  --add-dir $HOME/anatomy-motion-topics --add-dir $H --add-dir "$HOME/Anatomy Ace samples" --add-dir $MAIN
-code=$?
+    --add-dir $HOME/anatomy-motion-topics --add-dir $H --add-dir "$HOME/Anatomy Ace samples" --add-dir $MAIN
+}
+start=$(date +%s)
+write; code=$?
+if [ $code -ne 0 ] && [ $code -ne 124 ] && [ $(( $(date +%s) - start )) -lt 14400 ]; then
+  echo "=== writer stopped with $code; one retry in 5 minutes"; sleep 300
+  write; code=$?
+fi
 echo "=== writer finished with $code at $(date)"
 if [ $code -ne 0 ]; then
   echo "{\"at\": \"$(date -u +%Y-%m-%dT%H:%M:%S+00:00)\", \"event\": \"attention\", \"key\": \"writer\", \"text\": \"writer stopped with code $code\"}" >> $H/ledger.jsonl
