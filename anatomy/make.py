@@ -83,13 +83,12 @@ KOKORO = Path(os.environ.get("KOKORO_DIR", Path.home() / ".cache" / "kokoro"))
 MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 
 
-# Words Kokoro says wrong, as the Kokoro phonemes to say instead (its own reading in the comment). Every voice line
-# (quizzes, formats, Types videos) swaps them in; lines without them are voiced from plain text exactly as before.
-PRONOUNCE = {
-    "vertebrae": "vˈɜːtəbɹiː",  # VER-tuh-bree, /ˈvɜːrtəbriː/ (Kokoro: vˈɜːɾɪbɹˌiː, "VER-di-BREE")
-    "vertebra": "vˈɜːtəbɹə",    # VER-tuh-bruh (Kokoro: vˈɜːɾɪbɹə)
-    "vertebral": "vˈɜːtəbɹəl",  # VER-tuh-brul (Kokoro: vˈɜːɾɪbɹəl)
-}
+# Words Kokoro says wrong, as the Kokoro phonemes to say instead. The list lives in anatomy/pronounce.json (with the
+# dictionary each one was checked against and what Kokoro said on its own), so the One Take builders in
+# ~/anatomy-motion-topics read the same words. Every voice line (quizzes, formats, Types videos) swaps them in; lines
+# without them are voiced from plain text exactly as before.
+PRONOUNCE_FILE = Path(__file__).resolve().parent / "pronounce.json"
+PRONOUNCE = {w: v["phonemes"] for w, v in json.loads(PRONOUNCE_FILE.read_text())["words"].items()}
 
 
 def respell(tokenizer, text: str, full: str | None = None, strict: bool = True) -> str | None:

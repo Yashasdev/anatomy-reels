@@ -175,3 +175,26 @@ def test_vertebrae_is_said_ver_tuh_bree():
         ph = make.respell(tok, line.replace("%", " percent"))
         assert ph and "ɾɪb" not in ph and any(v in ph for v in make.PRONOUNCE.values()), line
     assert make.respell(tok, "How many bones are in the skull?") is None
+
+
+def test_heart_words_are_said_right():
+    """The heart words (Dec 5: Yashas heard the valves said wrong) get their dictionary phonemes in any line."""
+    from kokoro_onnx.tokenizer import Tokenizer
+    tok = Tokenizer()
+    ph = make.respell(tok, "The mitral and tricuspid valves snap shut, then the aortic and pulmonary valves.")
+    for w in ("mitral", "tricuspid", "aortic", "pulmonary"):
+        assert make.PRONOUNCE[w] in ph, w
+    assert "mˈɪtɹəl" not in ph and "tɹˈaɪkəsp" not in ph  # Kokoro's own MIT-rul and TRY-kuh-spid
+    ph = make.respell(tok, "Cords on papillary muscles, the chordae tendineae, hold the semilunar cusps? No: the AV leaflets.")
+    for w in ("papillary", "chordae", "tendineae", "semilunar"):
+        assert make.PRONOUNCE[w] in ph, w
+
+
+def test_pronounce_file_is_valid():
+    """Every entry has phonemes Kokoro can say (its own symbols), a checked dictionary source and its old reading."""
+    from kokoro_onnx.tokenizer import Tokenizer
+    vocab = Tokenizer().vocab
+    for w, v in json.loads(make.PRONOUNCE_FILE.read_text())["words"].items():
+        assert w == w.lower() and w.isalpha(), w
+        assert v["phonemes"] and all(c in vocab for c in v["phonemes"]), w
+        assert v["dictionary"] and "kokoro_default" in v, w
