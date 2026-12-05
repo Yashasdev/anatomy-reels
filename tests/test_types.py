@@ -102,8 +102,13 @@ def test_parts_items_name_real_parts(q):
             assert x["part"] in parts
         for x in s.get("tears", []):  # a drawn strap can tear too (fmt-types-10's ankle ligaments)
             assert x["part"] in known
+        organ = s.get("organ", {})
+        built = {lp["name"] for lp in organ.get("lumps", [])}  # objects the organ block builds (fmt-types-50 on)
         for p in points(s):
             if "xyz" in p:
+                continue
+            if "obj" in p:
+                assert p["obj"] in built, (t["name"], p)
                 continue
             assert p.get("part", p.get("fit")) in known and len(p["at"]) == 3 and all(0 <= f <= 1 for f in p["at"])
         assert t.get("sound", "thud") in ("pop", "thud", "snap", "none")
@@ -233,7 +238,7 @@ def test_hook_shows_are_pills_with_labels_that_fit():
 
 def test_new_scene_blocks_stay_out_of_older_videos_keys():
     text = (ROOT / "render" / "types_scene.py").read_text()
-    for block in ("pills", "calm"):
+    for block in ("pills", "calm", "organs"):
         assert re.search(rf"# --- {block} .*?# --- end {block}\n\n", text, re.S)
 
 
@@ -254,3 +259,77 @@ def test_ask_the_ace_episodes_share_the_series_look():
         ys, xs = np.nonzero(np.array(img).sum(2))
         assert xs.min() >= 120 and xs.max() <= 960 and ys.min() >= 300 and ys.max() <= 800
     assert 0.4 < len(types.ace_sting()) / types.SR < 0.7
+
+
+ORGAN_ITEMS = [q for q in PARTS_ITEMS if any(t["show"].get("organ") for t in q["types"])]
+TIME = re.compile(r"(L|E)\d+([+-]\d+(\.\d+)?)?|END([+-]\d+(\.\d+)?)?")
+
+
+@pytest.mark.parametrize("q", ORGAN_ITEMS, ids=[q["id"] for q in ORGAN_ITEMS])
+def test_organ_shows_use_real_parts_and_well_formed_times(q):
+    """fmt-types-50's organ shows: every part they colour, swell or starve is in the show; every time is a number or
+    a line reference ("L2", "E3-0.4", "END"); each type has a line for every line it refers to; the narration's line
+    times reach the scene (types.beats) and only organ shows get them."""
+    for t in q["types"]:
+        s = t["show"]
+        o = s.get("organ")
+        if not o:
+            continue
+        parts = set(s.get("parts") or PARTS[s["model"]])
+        assert set(o.get("tissue", {})) <= set(PARTS[s["model"]]) and set(o.get("alpha", {})) <= set(o.get("tissue", {}))
+        for sw in o.get("swell", []):
+            assert sw["part"] in parts
+        for r in o.get("regions", []):
+            assert set(r["parts"]) <= parts and r["seeds"]
+        for a in o.get("also", []):
+            assert set(a["parts"]) <= set(PARTS[a["model"]])
+        refs = []
+
+        def times(x):
+            if isinstance(x, dict):
+                for k, v in x.items():
+                    if k in ("at", "keys", "grow", "jolts", "glow_keys", "v", "osc", "show", "open", "glow") and isinstance(v, list):
+                        refs.extend(kv[0] for kv in v if isinstance(kv, list) and kv and not isinstance(kv[0], list))
+                    if k in ("block",):
+                        refs.append(v[1])
+                    if k in ("drain", "t", "on"):
+                        refs.append(v)
+                    times(v)
+            elif isinstance(x, list):
+                for v in x:
+                    times(v)
+        times(o)
+        for k in ("flash_window",):
+            refs.extend(s.get(k, []))
+        if "chart_t" in s:
+            refs.append(s["chart_t"])
+        if o.get("heart"):
+            refs.extend(x for r in o["heart"]["rhythm"] for x in r[:2])
+        for x in refs:
+            if isinstance(x, str):
+                assert TIME.fullmatch(x), (t["name"], x)
+                m = re.match(r"[LE](\d+)", x)
+                assert not m or int(m.group(1)) <= len(t["lines"]), (t["name"], x)
+            else:
+                assert isinstance(x, (int, float)), (t["name"], x)
+    lines = [(Path("x"), 1.0 + 0.1 * (i % 5)) for i in range(len(q["script"]))]
+    segs, cues, _ = types.plan(q, lines)
+    _, spec = types.scene_for(q, segs, 10, Path("/tmp/x"), 1080, 1920, 32, cues, lines)
+    for t in q["types"]:
+        got = spec["shows"][t["name"]]
+        if t["show"].get("organ"):
+            assert len(got["organ"]["beats"]) == len(t["lines"]) and got["organ"]["end"] > got["organ"]["beats"][-1][1]
+            assert got["organ"]["beats"][0][0] < 0.5, "the first line starts with the event"
+        else:
+            assert "organ" not in got
+
+
+def test_older_parts_items_get_no_line_times():
+    """Line times go only to organ shows, so every earlier video's spec (its 3D cache key) is unchanged."""
+    for q in PARTS_ITEMS:
+        if q in ORGAN_ITEMS:
+            continue
+        lines = [(Path("x"), 1.5)] * len(q["script"])
+        segs, cues, _ = types.plan(q, lines)
+        assert types.scene_for(q, segs, 10, Path("/tmp/x"), 1080, 1920, 32, cues, lines)[1] == \
+            types.scene_for(q, segs, 10, Path("/tmp/x"), 1080, 1920, 32)[1]

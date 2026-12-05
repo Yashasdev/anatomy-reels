@@ -31,6 +31,11 @@ big, different install, and 3D rendering is slow, so it lives in its own repo.
   From fmt-types-12: `"model": "skeleton"` (the head, spine, chest, pelvis, shoulder, forearm and leg bones joined,
   right side mirrored), glowing see-through panes (`"shape": "box"`, kind `slab`) for body planes, and label pins
   that ride a move's group, so a pin slides between two spots as a pair's second term is said.
+- From fmt-types-50 (Dec 5, 2026) a show can carry an `"organ"` block (render/types_scene.py, opt-in and out of older
+  videos' cache keys): wet soft-tissue materials, vessels rebuilt along the atlas centre lines, blood or air particles
+  that flow, pile up behind a clot or drain, food and clots moving along a path, swelling, starved tissue spreading out
+  from a blocked vessel, a beating heart (normal beat, ventricular fibrillation, CPR, an AED shock), timed to the
+  narration's lines ("L2", "E3"). Models `airway`, `brain_arteries` and `heart_vessels` come from scripts/extract_organ.py.
 - `banks/cinematic/` and `anatomy/cinematic.py` (+ `render/brain_scene.py`, `render/blood_scene.py`): cinematic 3D
   videos on dark backgrounds (Nov 2026): the deep dive dd-brain-anger ("This is why you hate your boyfriend") and the
   blood types rebuild fmt-types-09b. Each item lists `beats` (a voiced line; it can start a `shot`, pin a yellow

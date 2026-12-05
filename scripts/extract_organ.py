@@ -90,6 +90,29 @@ RENAME = {"Ascending part of trapezius muscle.r": "Upper trapezius muscle.r",
           "Medial head of gastrocnemius.r": "Medial head of gastrocnemius muscle.r",
           "Lateral head of gastrocnemius.r": "Lateral head of gastrocnemius muscle.r"}
 MODELS.update(DIAGNOSE)
+# fmt-types-50 (Top 5 emergencies, rebuilt Dec 5, 2026): real soft-tissue organs instead of drawn straps. The atlas
+# draws vessels and the oesophagus as curves; each is saved as its tube (a mesh, same name) and its centre line
+# ("<name> path": a mesh of edges only, in order along the curve, one per spline) so a scene can run blood along it.
+EMERGENCY = {
+    "airway": ["Trachea", "Thyroid cartilage", "Cricoid cartilage", "Epiglottis", "Hyoid bone", "Tongue",
+               "Arytenoid cartilage.l", "Arytenoid cartilage.r", "Corniculate cartilage.l", "Corniculate cartilage.r",
+               "Median thyrohyoid ligament", "Soft palate", "Uvula of palate", "Mandible", "Oesophagus",
+               "Atlas (C1)", "Axis (C2)", "Vertebra C3", "Vertebra C4", "Vertebra C5", "Vertebra C6", "Vertebra C7",
+               "Vertebra T1", "Vertebra T2"],
+    "heart_vessels": ["Right atrium", "Right ventricle", "Left atrium", "Left ventricle", "Pulmonary trunk",
+                      "Ascending aorta", "Aortic arch", "Superior vena cava", "Inferior vena cava (thoracic part)",
+                      "Left pulmonary artery", "Right pulmonary artery", "Left coronary artery",
+                      "Anterior interventricular artery", "Circumflex artery of heart", "Right coronary artery",
+                      "Right inferolateral branch of right coronary artery", "Coronary sinus"],
+    "brain_arteries": ["Internal carotid artery.l", "Middle cerebral artery (M1-segment).l",
+                       "Insular branches of middle cerebral artery (M2-segment).l", "Middle cerebral artery (M3 segment).l",
+                       "Prefrontal artery.l", "Artery of precentral sulcus.l", "Artery of central sulcus.l",
+                       "Parietal branches of middle cerebral artery.l", "Posterior parietal artery.l",
+                       "Temporal branches of middle cerebral artery.l", "Anterior cerebral artery.l",
+                       "Posterior cerebral artery.l", "Posterior communicating artery.l", "Basilar artery",
+                       "Vertebral artery.l"],
+}
+MODELS.update(EMERGENCY)
 
 import re
 for name, pat in PATTERNS.items():
@@ -101,6 +124,28 @@ FOOT = [n for n in MODELS["leg"] if n not in ("Femur.r", "Patella.r", "Tibia.r",
 MODELS["foot"] += FOOT
 MODELS["hamstring"] += FOOT
 MODELS["neck"] += MODELS["head"] + [n for n in MODELS["spine"] if re.match(r"^(Atlas|Axis|Vertebra C|Vertebra T[1-6]$)", n)]
+MODELS["brain_arteries"] += [n for n in MODELS["brain"] if n.endswith(".l")]  # the left hemisphere it feeds
+
+
+def tube_and_path(c):
+    """A curve (vessel, oesophagus) as its tube mesh and its centre line, both in world coordinates."""
+    name = c.name
+    c.name = name + " (curve)"
+    dg = bpy.context.evaluated_depsgraph_get()
+    tube = bpy.data.objects.new(name, bpy.data.meshes.new_from_object(c.evaluated_get(dg)))
+    tube.data.transform(c.matrix_world)
+    bare = c.copy()
+    bare.data = c.data.copy()
+    bare.data.bevel_depth, bare.data.extrude, bare.data.bevel_mode = 0.0, 0.0, "ROUND"
+    bare.data.bevel_object = None
+    bare.data.taper_object = None
+    bpy.context.scene.collection.objects.link(bare)
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    path = bpy.data.objects.new(name + " path", bpy.data.meshes.new_from_object(bare.evaluated_get(dg)))
+    path.data.transform(c.matrix_world)
+    bpy.data.objects.remove(bare)
+    return tube, path
 
 only = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 bpy.context.view_layer.update()
@@ -110,11 +155,17 @@ for name, wanted in MODELS.items():
     keep = []
     for n in wanted:
         o = bpy.data.objects.get(n)
+        if o is not None and o.type == "CURVE" and name in EMERGENCY:
+            tube, path = tube_and_path(o)
+            keep += [tube, path]
+            continue
         if o is None or o.type != "MESH":
             sys.stderr.write("MISSING %s/%s\n" % (name, n))
             continue
         keep.append(o)
     for o in keep:
+        if name in EMERGENCY and o.users_collection == ():  # a curve's tube or path: already in world coordinates
+            continue
         # bake the full world transform into the mesh: some atlas parts carry a hidden delta scale (x10) that a
         # plain copy of the object transform loses, shrinking them to a tenth of their size
         mw = o.matrix_world.copy()
