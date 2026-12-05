@@ -2951,17 +2951,20 @@
   {
     "slot": "2026-12-06T09:30:00-05:00",
     "day": 180,
-    "id": "thigh-09",
-    "organ": "thigh",
-    "title": "Leg Muscles",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-0930-thigh-09.mp4",
-    "video_seconds": 21.98,
+    "id": "fmt-types-23",
+    "organ": null,
+    "title": "How doctors fix a broken bone: 5 ways",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-0930-fmt-types-23.mp4",
+    "video_seconds": 53.7,
     "buffer": {
       "instagram": "6b1338eb6a4ff8487fbf2689",
       "tiktok": "6b1338ec6a4ff8487fbf26c5"
     },
-    "music": "lofi-1",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-2",
+    "promoted": "2026-12-05",
+    "replaced": "thigh-09"
   },
   {
     "slot": "2026-12-06T12:30:00-05:00",
