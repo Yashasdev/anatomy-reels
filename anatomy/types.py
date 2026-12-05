@@ -240,7 +240,7 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
         for _ in ty["lines"]:
             starts.append(at)
             at = say(at) + gap
-        seg_end = max(t + TYPE_MIN, at - gap + tail + WHIP)
+        seg_end = max(t + TYPE_MIN, at - gap + ty.get("tail", tail) + WHIP)  # a type can hold longer (fmt-types-50's #1)
         segs.append({"kind": "type", "name": ty["name"], "label": ty["label"], "start": t, "end": seg_end,
                      "whip_in": i > 0})
         if ty.get("label2"):  # a pair (fmt-types-08): the second term's line starts its own move and label
@@ -367,6 +367,47 @@ def callout(img: Image.Image, pin, text: str, age: float, fade: float, s: float,
     if place:  # a soft shadow, like the captions'
         shadow = layer.getchannel("A").filter(ImageFilter.GaussianBlur(6 * s))
         img.paste((0, 0, 0), mask=shadow.point(lambda a: a * 0.4))
+    img.paste(layer, mask=layer)
+
+
+def note(img: Image.Image, n: dict, s: float) -> None:
+    """A note (fmt-types-50's cardiac arrest: the breastbone, CPR, the AED pads, the shock): its words in a dark box
+    at n["place"] (1080 x 1920 units; "\n" breaks lines, the first line in the note's colour), a line from the box
+    to each pin with a ring on it, fading in and out over 0.2 s."""
+    a = max(0.0, min(1.0, n["age"] / 0.2, n["left"] / 0.2))
+    if a <= 0:
+        return
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    rows = n["text"].split("\n")
+    fonts = [BOLD(int((40 if i == 0 else 34) * s)) for i in range(len(rows))]
+    w = max(d.textlength(r, font=f) for r, f in zip(rows, fonts)) + 44 * s
+    lh = [int((52 if i == 0 else 44) * s) for i in range(len(rows))]
+    h = sum(lh) + 26 * s
+    cx, cy = n["place"][0] * s, n["place"][1] * s
+    x0, y0 = cx - w / 2, cy - h / 2
+    col = tuple(n.get("color", (255, 255, 255)))
+    dark = (12, 12, 14, int(215 * a))
+    grow = min(1.0, n["age"] / 0.25)
+    for px, py in n.get("xy", []):  # the leaders, from the box's nearest edge to each pin
+        ex, ey = min(max(px, x0), x0 + w), min(max(py, y0), y0 + h)
+        tip = (ex + (px - ex) * grow, ey + (py - ey) * grow)
+        d.line([(ex, ey), tip], fill=(10, 10, 12, int(170 * a)), width=max(2, int(7 * s)))
+        d.line([(ex, ey), tip], fill=col + (int(255 * a),), width=max(1, int(3 * s)))
+        if grow >= 1:
+            r = 10 * s
+            d.ellipse([px - r - 2 * s, py - r - 2 * s, px + r + 2 * s, py + r + 2 * s], outline=(10, 10, 12, int(170 * a)),
+                      width=max(2, int(3 * s)))
+            d.ellipse([px - r, py - r, px + r, py + r], outline=col + (int(255 * a),), width=max(2, int(3 * s)))
+            d.ellipse([px - 3 * s, py - 3 * s, px + 3 * s, py + 3 * s], fill=col + (int(255 * a),))
+    d.rounded_rectangle([x0, y0, x0 + w, y0 + h], radius=int(14 * s), fill=dark, outline=col + (int(255 * a),),
+                        width=max(2, int(3 * s)))
+    y = y0 + 13 * s
+    for i, (r, f) in enumerate(zip(rows, fonts)):
+        d.text((cx, y + lh[i] / 2), r, font=f, fill=(col if i == 0 else (255, 255, 255)) + (int(255 * a),), anchor="mm")
+        y += lh[i]
+    shadow = layer.getchannel("A").filter(ImageFilter.GaussianBlur(6 * s))
+    img.paste((0, 0, 0), mask=shadow.point(lambda v: v * 0.35))
     img.paste(layer, mask=layer)
 
 
@@ -792,6 +833,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- calm .*?# --- end calm\n\n", "", text, flags=re.S)
     if not any(sh.get("organ") for sh in shows):
         text = re.sub(r"# --- organs .*?# --- end organs\n\n", "", text, flags=re.S)
+    if not any(sh.get("organ", {}).get("notes") for sh in shows):
+        text = re.sub(r"# --- notes .*?# --- end notes\n\n", "", text, flags=re.S)
     if not any(sh.get("blobs") or sh.get("chart_hide") or sh.get("ghost_alpha") or sh.get("chart_frame") or sh.get("model") in ("cells", "skeleton") or sh.get("pin", {}).get("group") for sh in shows):
         text = re.sub(r"# --- extras .*?# --- end extras\n\n", "", text, flags=re.S)
     key = hashlib.sha256((json.dumps({**spec, "out": ""}, sort_keys=True) + text).encode()).hexdigest()
@@ -880,13 +923,19 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             if q.get("scene") == "parts":
                 if i not in places:
                     widest = max(labels[a["label"]], labels2.get(a["label"], ""), key=lambda x: ImageDraw.Draw(img).textlength(x, font=LABEL(74)))
-                    places[i] = place_label(coverage(work / "frames", int((crack + 0.1) * FPS), int(sg["end"] * FPS)),
-                                            a["xy"], ImageDraw.Draw(img).textlength(widest, font=LABEL(74)), scale)
+                    cover = coverage(work / "frames", int((crack + 0.1) * FPS), int(sg["end"] * FPS))
+                    for kk in range(int(sg["start"] * FPS), int(sg["end"] * FPS)):  # the notes' boxes (fmt-types-50)
+                        for n in anchors.get(kk, {}).get("notes", []):
+                            x, y = n["place"]
+                            cover[max(0, int((y - 75) / 8)): int((y + 75) / 8), max(0, int((x - 290) / 8)): int((x + 290) / 8)] = 1.0
+                    places[i] = place_label(cover, a["xy"], ImageDraw.Draw(img).textlength(widest, font=LABEL(74)), scale)
                 spot = places[i]
             text, age = labels[a["label"]], t - crack - 0.12
             if sg.get("switch") is not None and t - crack >= sg["switch"]:  # the pair's second term
                 text, age = labels2[a["label"]], t - crack - sg["switch"]
             callout(img, a["xy"], text, age, fade, scale, clamp=q.get("scene") == "parts", place=spot)
+            for n in a.get("notes", []):  # fmt-types-50: a label for everything else that appears
+                note(img, n, scale)
         if q.get("hook_title") and sg["kind"] in ("flash", "intro"):  # the title over the hook (fmt-types-14)
             banner(img, q["hook_title"], min(1.0, max(0.0, (segs[1]["end"] - t) / 0.3)), scale)
         if q.get("ask") and sg["kind"] == "flash":  # Ask the Ace's title card, until the opener has been said

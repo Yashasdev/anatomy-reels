@@ -184,35 +184,73 @@ attack = {"model": "heart_vessels", "parts": HEART + VESSELS, "orient": [0, 0, -
           "pin": {"obj": "Clot"}, "focus": {"xyz": [0.05, -0.06, 1.29]}, "zoom": 0.85,
           "flash_window": [0.6, 2.4], "chart_t": "L3"}
 
-# --- cardiac arrest: a normal beat, then ventricular fibrillation (the muscle quivers, the electric wave breaks into
-# flicker, blood stops), CPR (the sternum pushes the heart back against the spine, about twice a second), the AED's shock
+# --- cardiac arrest (redone Dec 5 after Yashas's review: "i cant tell what some of the things at the end on the heart
+# are and there are two boxes that just appear"; every visual element now gets a label or a reason in the narration):
+# a normal beat (its electric wave running top to bottom), then ventricular fibrillation (thin cyan squiggles flickering
+# over the ventricles, the heart trembling, the blood stopping: "CHAOTIC SIGNALS, NO PUMPING"); the breastbone fades
+# in, two hands press its lower half about twice a second (the heart squeezes front to back and blood spurts out); the
+# AED unit, its wires and the pads (upper right, lower left of the chest); hands off, a pulse runs pad to pad across
+# the heart ("SHOCK"); the pushes start again at once ("KEEP PUSHING AFTER THE SHOCK"), then a normal beat can return.
+# One label at a time, in one place under the heart.
 CHEST = ["Body of sternum", "Xiphoid process", "Manubrium of sternum"]
-CPR_AT, SHOCK_AT = "L3+0.8", "L3+2.9"
-FLOW_ARREST = [[-9, 0.03], [1.0, 0.03], [1.4, 0.0], [CPR_AT, 0.0], ["L3+1.0", 0.014], ["L3+2.7", 0.014],
-               ["L3+2.9", 0.0], ["L3+3.4", 0.03]]
+CPR_AT, SHOCK_AT = "L3+2.0", "L4+1.45"
+FLOW_ARREST = [[-9, 0.03], [1.0, 0.03], [1.4, 0.0], ["L4+3.25", 0.0], ["L4+3.6", 0.03]]
+CYAN, IVORY, ORANGE, LIME = [80, 215, 255], [240, 228, 205], [255, 170, 70], [140, 235, 120]
+NOTE_AT = [540, 1165]  # under the heart, above the captions, inside the safe area
+LV_PIN = {"part": "Left ventricle", "at": [0.6, 0.2, 0.35]}
 arrest = {"model": "heart_vessels", "parts": HEART + VESSELS, "orient": [0, 0, -38],
           "frame": [[-0.06, -0.13, 1.22], [0.10, 0.03, 1.40]], "smooth": HEART,
           "organ": {
               "tissue": HEART_TISSUE, "alpha": {"Ascending aorta": 0.55, "Aortic arch": 0.55},
-              "also": [{"model": "chest", "parts": CHEST, "kind": "bone", "alpha": 0.45}],
+              "also": [{"model": "chest", "parts": CHEST, "kind": "bone", "alpha": 1.0,
+                        "fade": [["L3-0.3", 0.0], ["L3+0.3", 1.0]]}],
               "tubes": CORONARY,
               "heart": {"parts": HEART, "pivot": {"xyz": [0.025, -0.03, 1.29]}, "axis": HEART_AXIS,
                         "ride": [f"{c['name']} {i}" for c in CORONARY for i in (c.get("chains") or range({"LCA": 1, "LAD": 6, "Cx": 6}[c["name"]]))],
-                        "rhythm": [[-9, 1.0, "beat"], [1.0, CPR_AT, "vf"], [CPR_AT, SHOCK_AT, "cpr"],
-                                   [SHOCK_AT, "L3+3.2", "still"], ["L3+3.2", 99, "beat"]],
-                        "push": {"parts": CHEST, "by": [0, 0.02, 0]}, "vf_by": 0.003},
-              "glow": [{"parts": HEART, "color": [0.6, 0.85, 1.0]}],  # the shock's flash (keyed by "shock")
+                        "rhythm": [[-9, 1.0, "beat"], [1.0, CPR_AT, "vf"], [CPR_AT, "L4+1.0", "cpr"],
+                                   ["L4+1.0", SHOCK_AT, "vf"], [SHOCK_AT, "L4+2.15", "still"],
+                                   ["L4+2.15", "L4+3.25", "cpr_after"], ["L4+3.25", 99, "beat"]],
+                        "push": {"parts": CHEST, "by": [0, 0.02, 0]}, "vf_by": 0.0008, "vf_shake": 0.0007,
+                        "vf_parts": ["Right ventricle", "Left ventricle"], "vf_rgb": [0.0, 0.6, 1.0],
+                        "wave_rgb": [0.0, 0.6, 1.0], "wave_glow": 1.4, "wave_width": 0.035, "vf_scale_tex": 30.0,
+                        "vf_width": 0.02, "vf_mask": [9.0, 0.44], "vf_glow": 4.0, "cpr_glow": 3.0},
               "flows": [{**HBLOOD, "name": "Aorta", "path": {"path": "Ascending aorta path"}, "n": 10, "v": FLOW_ARREST,
-                         "open_end": True, "ride": False},
+                         "cpr_v": 0.08, "open_end": True, "ride": False},
                         {**HBLOOD, "name": "Arch", "path": {"path": "Aortic arch path"}, "n": 16, "v": FLOW_ARREST,
-                         "open_end": True, "ride": False}] +
-                       [{**HBLOOD, "name": f"LAD{c}", "path": {"path": LAD, "chain": c}, "n": 14, "v": FLOW_ARREST}
-                        for c in (0, 2)] +
-                       [{**HBLOOD, "name": "Cx0", "path": {"path": CX, "chain": 0}, "n": 16, "v": FLOW_ARREST},
-                        {**HBLOOD, "name": "RCA0", "path": {"path": RCA, "chain": 0}, "n": 20, "v": FLOW_ARREST}],
-              "shock": {"on": "L3+2.2", "t": SHOCK_AT, "pads": [{"xyz": [-0.03, -0.105, 1.372]}, {"xyz": [0.088, -0.072, 1.245]}],
-                        "pad": [0.03, 0.003, 0.042], "rot": [[0, 0, -15], [0, 0, 45]]}},
-          "pin": {"part": "Left ventricle", "at": [0.7, 0.3, 0.4]}, "focus": {"xyz": [0.03, -0.05, 1.30]}, "zoom": 0.95,
+                         "cpr_v": 0.08, "open_end": True, "ride": False}] +
+                       [{**HBLOOD, "name": f"LAD{c}", "path": {"path": LAD, "chain": c}, "n": 14, "v": FLOW_ARREST,
+                         "cpr_v": 0.05} for c in (0, 2)] +
+                       [{**HBLOOD, "name": "Cx0", "path": {"path": CX, "chain": 0}, "n": 16, "v": FLOW_ARREST, "cpr_v": 0.05},
+                        {**HBLOOD, "name": "RCA0", "path": {"path": RCA, "chain": 0}, "n": 20, "v": FLOW_ARREST, "cpr_v": 0.05}],
+              "hands": {"at": {"part": "Body of sternum", "at": [0.5, 0.0, 0.3]}, "rot": [0, 180, 0], "size": 0.6,
+                        "lift": [0, -0.05, 0.02],
+                        "on": [["L3+1.4", 0.0], ["L3+1.9", 1.0], ["L4+0.85", 1.0], ["L4+1.1", 0.0], ["L4+1.9", 0.0],
+                               ["L4+2.12", 1.0], ["L4+3.2", 1.0], ["L4+3.45", 0.0]]},
+              "shock": {"on": "L4+0.0", "t": SHOCK_AT, "dur": 0.6, "head": 0.007, "bead": 0.003, "trail": 0.09,
+                        "strength": 12.0, "rgb": [0.2, 0.8, 1.0], "pad": [0.034, 0.046],
+                        "box": {"at": {"xyz": [-0.02, -0.137, 1.19]}, "size": [0.05, 0.016, 0.038], "tilt": [0, 0, 15]},
+                        "pads": [{"at": {"xyz": [-0.072, -0.105, 1.37]}, "on": "L4+0.1", "tilt": [0, 0, 20],
+                                  "sag": [-0.012, 0, 0]},
+                                 {"at": {"xyz": [0.118, -0.03, 1.225]}, "on": "L4+0.3", "tilt": [0, 0, -25],
+                                  "sag": [0, 0, -0.02]}],
+                        "path": [{"xyz": [-0.072, -0.11, 1.37]}, {"xyz": [-0.025, -0.145, 1.335]},
+                                 {"xyz": [0.035, -0.10, 1.29]}, {"xyz": [0.075, -0.075, 1.255]},
+                                 {"xyz": [0.118, -0.036, 1.225]}]},
+              "notes": [{"text": "CHAOTIC SIGNALS\nNO PUMPING", "when": [1.3, "L3+0.1"], "pins": [LV_PIN],
+                         "place": NOTE_AT, "color": CYAN},
+                        {"text": "BREASTBONE", "when": ["L3+0.1", "L3+1.9"],
+                         "pins": [{"part": "Body of sternum", "at": [0.5, 0.0, 0.75]}], "place": NOTE_AT, "color": IVORY},
+                        {"text": "CPR\nPUSH HARD AND FAST", "when": ["L3+1.9", "L4+0.2"], "pins": [{"obj": "Hands"}],
+                         "place": NOTE_AT, "color": ORANGE},
+                        {"text": "AED PADS", "when": ["L4+0.2", "L4+1.3"], "pins": [{"obj": "Pad 0"}, {"obj": "Pad 1"}],
+                         "place": NOTE_AT, "color": LIME},
+                        {"text": "SHOCK", "when": ["L4+1.3", "L4+2.1"], "pins": [{"obj": "Spark"}], "place": NOTE_AT,
+                         "color": CYAN},
+                        {"text": "KEEP PUSHING\nAFTER THE SHOCK", "when": ["L4+2.1", "L4+3.3"], "pins": [{"obj": "Hands"}],
+                         "place": NOTE_AT, "color": ORANGE},
+                        {"text": "A NORMAL BEAT\nCAN RETURN", "when": ["L4+3.3", "END"], "pins": [LV_PIN],
+                         "place": NOTE_AT, "color": LIME}]},
+          "pin": {"part": "Left ventricle", "at": [0.7, 0.3, 0.4]}, "focus": {"xyz": [0.02, -0.05, 1.295]}, "zoom": 1.25,
           "chart_t": "L2+0.5"}
 
 TYPES = [
@@ -232,10 +270,12 @@ TYPES = [
        [f"{N2}, heart attack. A blocked artery starves part of the heart.",
         f"Chest pain or pressure? Call {CALL}.",
         "Don't drive yourself to the hospital."], attack),
-    ty("arrest", "#1 CARDIAC ARREST", ["#1 Cardiac arrest", "CPR + AED"], "thud",
+    {**ty("arrest", "#1 CARDIAC ARREST", ["#1 Cardiac arrest", "CPR + AED"], "thud",
        [f"{N1}, cardiac arrest. The heart suddenly stops pumping blood.",
-        "Without CPR, the chance of survival drops with every minute.",
-        f"Call {CALL}, start CPR, and use an AED as soon as you can."], arrest),
+        "Without CPR, survival drops every minute.",
+        f"Unresponsive, not breathing normally? Call {CALL}, push hard and fast.",
+        "Use an AED fast: its shock can reset the rhythm."], arrest),
+     "tail": 1.3},  # holds after the last line: the pushes after the shock, then a normal beat can return
 ]
 
 WHY = (
@@ -256,8 +296,9 @@ WHY = (
     "warning signs (chest pain or pressure, pain spreading to an arm, the back, neck or jaw, shortness of breath, a cold "
     "sweat, nausea), and don't drive yourself (AHA). "
     "#1 Cardiac arrest: the heart suddenly stops pumping, often because of a chaotic quivering rhythm (ventricular "
-    "fibrillation); the chance of survival drops every minute without CPR; call 911, start CPR (push hard and fast in "
-    "the center of the chest) and use an AED as soon as one is available (AHA 2025 Guidelines; American Red Cross). "
+    "fibrillation); the chance of survival drops every minute without CPR; if someone is unresponsive and not breathing "
+    "normally, call 911, start CPR (push hard and fast in the center of the chest) and use an AED as soon as one is "
+    "available, then keep pushing right after its shock (AHA 2025 Guidelines; American Red Cross). "
     "Each one gets its own step-by-step video in this series.")
 
 ITEM = {

@@ -1173,7 +1173,17 @@ Show.__init__, Show.visible = _cinit, _cvisible
 #   "heart": {"parts", "pivot", "axis": [base, apex], "rhythm": [[t0, t1, mode]], "push": {"parts", "by"}}
 #                                   modes: beat (a squeeze with an electric wave from the top down), vf (chaotic
 #                                   quivering and flicker), cpr (squeezed front to back by the sternum), still
-#   "shock": {"t", "pads": [P, P], "on": t}   AED pads, and a bolt between them at t
+#   "hands": {"at": P, "rot", "size", "on": [[t, f]], "lift"}   two stacked hands on the breastbone (CPR), riding the
+#                                   heart's "push"; f 0 is lifted off and gone, 1 on the chest
+#   "shock": {"on", "box": {"at", "size", "tilt"}, "pads": [{"at", "on", "tilt", "sag"}], "pad": [w, h], "path": [P],
+#             "t", "dur"}           an AED unit, a wire to each pad (white foam, blue gel rim, a bolt on a red disc), and
+#                                   at t a bright pulse running along "path" from pad to pad (no flash over the heart)
+#   "notes": [{"text", "when": [t0, t1], "pins": [P or {"obj"}], "place": [x, y], "color"}]   a label (drawn by
+#                                   anatomy/types.py at "place", 1080 x 1920) with a leader to each pin
+#   heart extras (Dec 5): "vf_parts" (where the squiggles show), "vf_rgb", "wave_rgb", "vf_scale_tex", "vf_width",
+#                                   "vf_mask": [scale, level] (only some squiggles light), "vf_glow", "cpr_glow",
+#                                   "vf_shake" (metres); rhythm mode "cpr_after" (pushes with no VF, after a shock)
+#   "also" parts can "fade": [[t, f]] in and out
 #   "section": {"at", "r", "open": [[t, f]], "glow": [[t, g]]}   a slice of the airway facing the camera; its opening
 #                                   narrows as the lining swells
 # Times are seconds after the event, or "L2", "L2+0.5", "E3-0.4" (line 2's start, line 3's end), "END" (the shot's
@@ -1200,6 +1210,13 @@ TISSUE = {  # base colour (linear), roughness, subsurface, wet coat
     "clot": ((0.16, 0.012, 0.012), 0.42, 0.2, 0.4),
     "plaque": ((0.88, 0.72, 0.30), 0.45, 0.35, 0.3),
     "pad": ((0.85, 0.86, 0.88), 0.55, 0.0, 0.2),
+    "skin": ((0.78, 0.52, 0.40), 0.48, 0.35, 0.15),
+    "gel": ((0.32, 0.52, 0.72), 0.18, 0.0, 0.8),
+    "aed": ((0.02, 0.38, 0.14), 0.38, 0.0, 0.5),
+    "screen": ((0.02, 0.02, 0.025), 0.2, 0.0, 0.8),
+    "cable": ((0.035, 0.035, 0.04), 0.42, 0.0, 0.4),
+    "icon": ((0.75, 0.02, 0.02), 0.4, 0.0, 0.3),
+    "white": ((0.9, 0.9, 0.9), 0.4, 0.0, 0.3),
 }
 CARTILAGE_RGB = (0.86, 0.66, 0.62)
 PARTICLE = {"blood": ((1.0, 0.38, 0.22), 4.0), "air": ((0.55, 0.85, 1.0), 5.0), "epi": ((1.0, 0.78, 0.25), 8.0)}
@@ -1342,21 +1359,29 @@ def organ_mat(tag, kind, alpha=1.0, ridges=False, region=None, glow=None, heart=
         s = dot.outputs["Value"]  # 0 at the base, 1 at the apex
         fr = _value(nt, "F", -1.0).outputs[0]
         w = _value(nt, "W", 0.0).outputs[0]
-        d = _nodes_math(nt, "DIVIDE", _nodes_math(nt, "SUBTRACT", s, fr), 0.09)
+        d = _nodes_math(nt, "DIVIDE", _nodes_math(nt, "SUBTRACT", s, fr), heart.get("wave_width", 0.09))
         band = _nodes_math(nt, "EXPONENT", _nodes_math(nt, "MULTIPLY", _nodes_math(nt, "MULTIPLY", d, d), -1.0))
-        emit.append(((1.0, 0.85, 0.35), _nodes_math(nt, "MULTIPLY", band, w)))
+        emit.append((heart.get("wave_rgb", (1.0, 0.85, 0.35)), _nodes_math(nt, "MULTIPLY", band, w)))
         mp = nt.nodes.new("ShaderNodeMapping")
         mp.name = mp.label = "O"
         nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
         nz = nt.nodes.new("ShaderNodeTexNoise")
-        nz.inputs["Scale"].default_value = 45.0
+        nz.inputs["Scale"].default_value = heart.get("vf_scale_tex", 45.0)
         nz.inputs["Detail"].default_value = 2.0
         nt.links.new(mp.outputs[0], nz.inputs["Vector"])
         e = _value(nt, "E", 0.0).outputs[0]
         # thin, broken squiggles (the noise's mid-level contour): many small chaotic wavelets instead of one wave
         spark = _nodes_math(nt, "MAXIMUM", _nodes_math(nt, "SUBTRACT", 1.0, _nodes_math(
-            nt, "DIVIDE", _nodes_math(nt, "ABSOLUTE", _nodes_math(nt, "SUBTRACT", nz.outputs["Fac"], 0.5)), 0.018)), 0.0)
-        emit.append(((1.0, 0.9, 0.55), _nodes_math(nt, "MULTIPLY", spark, e)))
+            nt, "DIVIDE", _nodes_math(nt, "ABSOLUTE", _nodes_math(nt, "SUBTRACT", nz.outputs["Fac"], 0.5)),
+            heart.get("vf_width", 0.018))), 0.0)
+        if heart.get("vf_mask"):  # only some stretches of the contour light: separate short arcs, not a net (Dec 5)
+            mk = nt.nodes.new("ShaderNodeTexNoise")
+            mk.inputs["Scale"].default_value = heart["vf_mask"][0]
+            mk.inputs["Detail"].default_value = 0.0
+            nt.links.new(mp.outputs[0], mk.inputs["Vector"])
+            on = _nodes_math(nt, "DIVIDE", _nodes_math(nt, "SUBTRACT", mk.outputs["Fac"], heart["vf_mask"][1]), 0.04)
+            spark = _nodes_math(nt, "MULTIPLY", spark, _nodes_math(nt, "MINIMUM", _nodes_math(nt, "MAXIMUM", on, 0.0), 1.0))
+        emit.append((heart.get("vf_rgb", (1.0, 0.9, 0.55)), _nodes_math(nt, "MULTIPLY", spark, e)))
     if emit:  # add the emissions up into the Principled's emission (colour x strength)
         acc = None
         for rgb_, strength in emit:
@@ -1537,6 +1562,7 @@ class Organ:
                 self.paths[n] = [[p.copy() for p in ch] for ch in chains_of(src.data)]
         self.extra = []  # objects of ours that show with the parts (particles, lumps, pads...)
         self.keyed = []  # callables (t, k) run by pose
+        self.cpr_depth = lambda t: 0.0  # how far a CPR push has the chest in, 0-1 (build_heart sets it)
         alpha = o.get("alpha", {})
         for n, kind in o.get("tissue", {}).items():
             if n not in sh.parts:
@@ -1568,11 +1594,13 @@ class Organ:
             for n in a["parts"]:
                 ob = fresh(src[n], tag, a.get("smooth", False))
                 ob.data.materials.clear()
-                m = organ_mat(f"{tag}:{n}:also", a.get("kind", "bone"), a.get("alpha", 1.0))
+                m = organ_mat(f"{tag}:{n}:also", a.get("kind", "bone"), a.get("alpha", 1.0), window=bool(a.get("fade")))
                 ob.data.materials.append(m)
                 sh.parts[n], sh.mats[n], sh.group_of[n] = ob, m, 0
                 sh.attach(ob, 0)
                 sh.objs.append(ob)
+            if a.get("fade"):  # it fades in (and out) when the story needs it (the breastbone, for CPR)
+                self.keyed.append(self.fader(a["parts"], self.keys(a["fade"]), a.get("alpha", 1.0)))
         for tb in o.get("tubes", []):
             chains = self.paths[tb["path"]]
             which = tb.get("chains") or list(range(len(chains)))
@@ -1603,6 +1631,8 @@ class Organ:
             self.build_lump(lp)
         if o.get("section"):
             self.build_section(o["section"])
+        if o.get("hands"):
+            self.build_hands(o["hands"])
         if o.get("shock"):
             self.build_shock(o["shock"])
         if o.get("window"):
@@ -1691,6 +1721,13 @@ class Organ:
         nd.outputs[0].default_value = value
         if k is not None:
             kf(self.sh.mats[part].node_tree, f'nodes["{nd.name}"].outputs[0].default_value', 0, k, value)
+
+    def fader(self, parts, ks, alpha):
+        def run(t, k):
+            v = curve(ks, t, 1.0) * alpha
+            for n in parts:
+                self.key_node(n, "A", v, k)
+        return run
 
     def glow_keys(self, g):
         ks = self.keys(g["keys"])
@@ -1833,7 +1870,8 @@ class Organ:
         table = [0.0]
         for i in range(int(60 / dt)):
             t = t0 + i * dt
-            table.append(table[-1] + (curve(vks, t) + curve(oks, t) * math.sin(2 * math.pi * hz * t)) * dt)
+            table.append(table[-1] + (curve(vks, t) + curve(oks, t) * math.sin(2 * math.pi * hz * t)
+                                      + f.get("cpr_v", 0.0) * self.cpr_depth(t)) * dt)
 
         def D(t):
             i = (t - t0) / dt
@@ -1935,6 +1973,7 @@ class Organ:
         push = h.get("push")
         if push:
             pe = self.holder("push", Vector())
+            self.push_e = pe
             for n in push["parts"]:
                 ob = self.sh.parts[n]
                 ob.parent = pe
@@ -1943,7 +1982,9 @@ class Organ:
         rng = random.Random(11)
         jumps = [Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))) * 0.05 for _ in range(4000)]
         glow_parts = [n for n in h.get("glow_parts", h["parts"]) if n in self.sh.mats]
+        flick_parts = set(h.get("vf_parts", glow_parts))  # where VF's squiggles show (the ventricles, Dec 5)
         hz_beat, hz_cpr = h.get("hz", 1.2), h.get("cpr_hz", 1.85)
+        shake = h.get("vf_shake", 0.0)
 
         def mode_at(t):
             if t < rhythm[0][0]:
@@ -1952,6 +1993,14 @@ class Organ:
                 if a <= t < b:
                     return mode, t - a, b - t
             return rhythm[-1][2], t - rhythm[-1][0], 9.0
+
+        def cpr_depth(t):
+            mode, since, _ = mode_at(t)
+            if mode not in ("cpr", "cpr_after"):
+                return 0.0
+            ph = (since * hz_cpr) % 1.0
+            return math.sin(math.pi * min(1.0, ph / 0.5)) if ph < 0.5 else 0.0
+        self.cpr_depth = cpr_depth
 
         def run(t, k):
             mode, since, left = mode_at(t)
@@ -1962,23 +2011,25 @@ class Organ:
                 ph = (since * hz_beat) % 1.0
                 sq = math.exp(-((ph - 0.32) / 0.12) ** 2)  # the ventricles squeeze about a third into each beat
                 sx, sy, sz = 1 - 0.06 * sq, 1 - 0.06 * sq, 1 - 0.035 * sq
-                front, wave = ph * 1.6 - 0.15, 3.5
+                front, wave = ph * 1.6 - 0.15, h.get("wave_glow", 3.5)
             elif mode == "vf":
                 ramp = min(1.0, since / 0.35)
-                vf, flick = h.get("vf_by", 0.0016) * ramp, 7.0 * ramp
+                vf, flick = h.get("vf_by", 0.0016) * ramp, h.get("vf_glow", 7.0) * ramp
                 sx = 1 + 0.012 * math.sin(t * 47.0) * ramp
                 sy = 1 + 0.012 * math.sin(t * 53.0 + 1) * ramp
-            elif mode == "cpr":
-                ph = (since * hz_cpr) % 1.0
-                sq = math.sin(math.pi * min(1.0, ph / 0.5)) if ph < 0.5 else 0.0  # push half the cycle, full recoil
+            elif mode in ("cpr", "cpr_after"):  # cpr_after: the pushes that follow a shock, VF gone (Dec 5)
+                sq = cpr_depth(t)  # push half the cycle, full recoil
                 sy, sx, sz = 1 - 0.22 * sq, 1 + 0.06 * sq, 1 + 0.03 * sq
                 depth = sq
-                vf, flick = h.get("vf_by", 0.0016) * 0.7, 4.0
+                if mode == "cpr":
+                    vf, flick = h.get("vf_by", 0.0016) * 0.7, h.get("cpr_glow", 4.0)
             e.scale = (sx, sy, sz)
             if k is not None:
                 for i, x in enumerate(e.scale):
                     kf(e, "scale", i, k, x)
             fr = int(t * 30 * 0.5)  # the quiver pattern jumps every other frame
+            if shake:  # the whole heart trembles while it fibrillates
+                put(e, "location", piv + (jumps[(fr * 3 + 1) % len(jumps)] / 0.05 * shake if mode == "vf" else Vector()), k)
             put(jit, "location", piv + jumps[fr % len(jumps)] * (1 if vf else 0), k)
             for ob in mods:
                 md = ob.modifiers["vf"]
@@ -1988,7 +2039,7 @@ class Organ:
             for n in glow_parts:
                 self.key_node(n, "F", front, k)
                 self.key_node(n, "W", wave, k)
-                self.key_node(n, "E", flick, k)
+                self.key_node(n, "E", flick if n in flick_parts else 0.0, k)
                 nd = self.node(n, "O")
                 if nd is not None:
                     nd.inputs["Location"].default_value = jumps[(fr * 7) % len(jumps)] * 3
@@ -2000,60 +2051,251 @@ class Organ:
                 put(pe, "location", Vector(push["by"]) * depth, k)
         self.keyed.append(run)
 
-    def build_shock(self, sp):
-        a, b = self.sh.point(sp["pads"][0])[0], self.sh.point(sp["pads"][1])[0]
-        on, at = self.T(sp["on"]), self.T(sp["t"])
-        pads = []
-        for i, (p, rot) in enumerate(((a, sp.get("rot", [[0, 0, 0], [0, 0, 0]])[0]), (b, sp.get("rot", [[0, 0, 0], [0, 0, 0]])[1]))):
-            bm = bmesh.new()
-            bmesh.ops.create_cube(bm, size=1.0)
-            for v in bm.verts:
-                v.co = Vector((v.co.x * sp.get("pad", [0.05, 0.004, 0.07])[0], v.co.y * sp.get("pad", [0.05, 0.004, 0.07])[1],
-                               v.co.z * sp.get("pad", [0.05, 0.004, 0.07])[2]))
-            bmesh.ops.bevel(bm, geom=bm.edges[:], offset=0.0018, segments=4, affect="EDGES")
-            me = bpy.data.meshes.new(f"{self.tag}:pad{i}")
-            bm.to_mesh(me)
-            bm.free()
-            me.materials.append(organ_mat(f"{self.tag}:pad{i}", "pad", glow=(0.6, 0.85, 1.0)))
-            ob = link_obj(f"{self.tag}:pad{i}", me)
-            ob.parent = self.sh.root
-            ob.location = p
-            ob.rotation_euler = Euler([math.radians(x) for x in rot])
-            self.sh.parts[f"Pad {i}"], self.sh.mats[f"Pad {i}"] = ob, me.materials[0]
-            pads.append(ob)
-            self.extra.append(ob)
-        bolts = []
-        rng = random.Random(4)
-        for j in range(3):  # jagged bolts between the pads
-            pts = []
-            for i in range(25):
-                f = i / 24
-                q = a.lerp(b, f)
-                if 0 < i < 24:
-                    q = q + Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))) * 0.009 * math.sin(math.pi * f)
-                pts.append(q)
-            me = tube_mesh(f"{self.tag}:bolt{j}", pts, 0.0012, 0.0012, seg=6)
-            me.materials.append(glow_mat(f"{self.tag}:bolt{j}", (0.65, 0.85, 1.0), 40.0))
-            ob = link_obj(f"{self.tag}:bolt{j}", me)
-            ob.parent = self.sh.root
-            bolts.append(ob)
-            self.extra.append(ob)
-        heart_parts = [n for n in (self.o.get("heart") or {}).get("parts", []) if n in self.sh.mats]
+    # --- CPR and the AED (Dec 5: Yashas couldn't tell what the old white boxes and the white-out flash were)
+    def facing(self, tilt=(0, 0, 0)):
+        """A rotation (body coordinates) that turns a local frame (x right, z up, -y towards us) to face the camera,
+        then by `tilt` degrees, so flat things (pads, the AED's face) read on a phone."""
+        back = Euler([math.radians(x) for x in self.sh.s.get("orient", [0, 0, 0])]).to_matrix().inverted()
+        return back @ Euler([math.radians(x) for x in tilt]).to_matrix()
+
+    def place(self, ob, p, rot, parent=None):
+        ob.parent = parent or self.sh.root
+        ob.location = p
+        ob.rotation_euler = rot.to_euler()
+        self.extra.append(ob)
+        return ob
+
+    def build_hands(self, hs):
+        """Two hands, one on top of the other, the heel of the lower one on the lower half of the breastbone; they
+        ride the push (so they go in with every compression) and come and go with "on": [[t, 0-1]] (0: lifted)."""
+        at = self.sh.point(hs["at"])[0]
+        k_ = hs.get("size", 0.6)
+        skin = organ_mat(f"{self.tag}:hands", "skin")
+        rot = Euler([math.radians(x) for x in hs.get("rot", [0, 0, 0])]).to_matrix()  # local x: the fingers, y: into the chest
+        e = bpy.data.objects.new(f"{self.tag}:hands", None)
+        scene.collection.objects.link(e)
+        e.parent = getattr(self, "push_e", None) or self.sh.root
+        e.location = at
+        e.rotation_euler = rot.to_euler()
+        bm = bmesh.new()
+
+        def blob(c, r, seg=24):
+            g = bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=seg // 2, radius=1.0)
+            for v in g["verts"]:
+                v.co = Vector((c[0] + v.co.x * r[0], c[1] + v.co.y * r[1], c[2] + v.co.z * r[2]))
+
+        def finger(a, b, r):  # a capsule from a to b, made of overlapping spheres
+            a, b = Vector(a), Vector(b)
+            n = 6
+            for i in range(n + 1):
+                q = a.lerp(b, i / n)
+                blob(q, (r, r, r), 16)
+        for layer, dy, turn in ((0, 0.0, 0.0), (1, -0.024, 8.0)):  # the lower hand, then the upper one on its back
+            tw = Matrix.Rotation(math.radians(turn), 3, "Y")
+            def L(x, y, z):
+                return tw @ Vector((x, y, z)) * k_ + Vector((0, dy * k_, 0))
+            blob(L(0.045, -0.012, 0.0), (0.05 * k_, 0.014 * k_, 0.043 * k_), 28)  # the palm, its heel at the origin
+            for j, z in enumerate((-0.027, -0.009, 0.009, 0.027)):
+                ln = (0.07, 0.078, 0.074, 0.06)[j]
+                bend = 0.012 if layer == 0 else 0.03  # the upper hand's fingers curl down between the lower ones
+                finger(L(0.088, -0.014, z), L(0.088 + ln, -0.014 + bend, z * 1.15), 0.0085 * k_)
+            finger(L(0.03, -0.014, 0.045), L(0.075, -0.02, 0.07), 0.0095 * k_)  # the thumb
+        me = bpy.data.meshes.new(f"{self.tag}:hands")
+        bm.to_mesh(me)
+        bm.free()
+        for p_ in me.polygons:
+            p_.use_smooth = True
+        me.materials.append(skin)
+        ob = link_obj(f"{self.tag}:hands-mesh", me)
+        ob.parent = e
+        self.extra.append(ob)
+        self.sh.parts["Hands"], self.sh.mats["Hands"] = ob, skin
+        ons = self.keys(hs["on"])
+        lift = Vector(hs.get("lift", [0, -0.05, 0.02]))
 
         def run(t, k):
-            for ob in pads:
-                put(ob, "scale", (1.0 if t >= on else 1e-5,) * 3, k)
-            for j, ob in enumerate(bolts):
-                u = t - at - 0.04 * j
-                lit = 0 <= u < 0.22 and int(u * 60) % 3 != 2
-                put(ob, "scale", (1.0 if lit else 1e-5,) * 3, k)
-            fl = max(0.0, 1 - abs(t - at - 0.08) / 0.2)
-            for i in range(2):
-                self.key_node(f"Pad {i}", "G", 6.0 * fl, k)
-            for n in heart_parts:
-                if self.node(n, "G") is not None:
-                    self.key_node(n, "G", 4.0 * fl, k)
+            f = curve(ons, t, 0.0)
+            put(e, "location", at + lift * (1 - f), k)
+            sc = min(1.0, f / 0.35)
+            put(ob, "scale", (max(sc, 1e-5),) * 3, k)
         self.keyed.append(run)
+
+    def build_shock(self, sp):
+        """The AED: a small green unit, a wire to each pad, the pads (white foam, a blue gel rim, a heart-and-bolt
+        a bolt on a red disc) going on upper right and lower left of the chest, and the shock: a bright pulse running from one pad to
+        the other across the heart. No flash over the heart or the screen; only the pads glow for a moment."""
+        on, at, dur = self.T(sp["on"]), self.T(sp["t"]), sp.get("dur", 0.45)
+        W, H = sp.get("pad", [0.034, 0.046])
+
+        def outline(a, b, n=5.0, seg=48):
+            pts = []
+            for i in range(seg):
+                th = 2 * math.pi * i / seg
+                c, s_ = math.cos(th), math.sin(th)
+                pts.append((a * math.copysign(abs(c) ** (2 / n), c), b * math.copysign(abs(s_) ** (2 / n), s_)))
+            return pts
+
+        def slab(name, pts, y0, y1, mat, parent):
+            bm = bmesh.new()
+            f = bm.faces.new([bm.verts.new((x, y0, z)) for x, z in pts])
+            r = bmesh.ops.extrude_face_region(bm, geom=[f])
+            for v in (g for g in r["geom"] if isinstance(g, bmesh.types.BMVert)):
+                v.co.y = y1
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            me = bpy.data.meshes.new(name)
+            bm.to_mesh(me)
+            bm.free()
+            me.materials.append(mat)
+            ob = link_obj(name, me)
+            ob.parent = parent
+            self.extra.append(ob)
+            return ob
+
+        def bolt_pts(size, cx=0.0, cz=0.0):
+            b = [(0.12, 0.5), (-0.22, -0.04), (-0.02, -0.04), (-0.12, -0.5), (0.24, 0.08), (0.03, 0.08)]
+            return [(cx + x * size, cz + z * size) for x, z in b]
+        white = organ_mat(f"{self.tag}:white", "white")
+        red = organ_mat(f"{self.tag}:icon", "icon")
+        # the unit
+        bx = sp["box"]
+        bsize = bx.get("size", [0.05, 0.016, 0.038])
+        box_e = self.place(bpy.data.objects.new(f"{self.tag}:aed", None), self.sh.point(bx["at"])[0], self.facing(bx.get("tilt", [0, 0, 0])))
+        scene.collection.objects.link(box_e)
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=1.0)
+        for v in bm.verts:
+            v.co = Vector((v.co.x * bsize[0], v.co.y * bsize[1], v.co.z * bsize[2]))
+        bmesh.ops.bevel(bm, geom=bm.edges[:], offset=0.004, segments=4, affect="EDGES")
+        me = bpy.data.meshes.new(f"{self.tag}:aed-body")
+        bm.to_mesh(me)
+        bm.free()
+        for p_ in me.polygons:
+            p_.use_smooth = True
+        me.materials.append(organ_mat(f"{self.tag}:aed", "aed"))
+        body = link_obj(f"{self.tag}:aed-body", me)
+        body.parent = box_e
+        self.extra.append(body)
+        fy = -bsize[1] / 2
+        slab(f"{self.tag}:aed-screen", outline(bsize[0] * 0.22, bsize[2] * 0.17), fy - 0.0003, fy + 0.001,
+             organ_mat(f"{self.tag}:screen", "screen"), box_e).location = (-bsize[0] * 0.22, 0, bsize[2] * 0.2)
+        slab(f"{self.tag}:aed-disc", outline(bsize[2] * 0.19, bsize[2] * 0.19, 2.0), fy - 0.0004, fy + 0.001, red, box_e).location = (bsize[0] * 0.27, 0, bsize[2] * 0.2)
+        slab(f"{self.tag}:aed-bolt", bolt_pts(bsize[2] * 0.3), fy - 0.0008, fy, white, box_e).location = (bsize[0] * 0.27, 0, bsize[2] * 0.2)
+        cu = bpy.data.curves.new(f"{self.tag}:aed-word", "FONT")
+        cu.body, cu.size, cu.align_x, cu.align_y = "AED", 1.0, "CENTER", "CENTER"
+        cu.font = bpy.data.fonts.load(str(ROOT / "assets" / "fonts" / "Inter-Bold.otf"), check_existing=True)
+        cu.extrude = 0.05
+        tmp = bpy.data.objects.new(f"{self.tag}:aed-word-tmp", cu)
+        scene.collection.objects.link(tmp)
+        wme = bpy.data.meshes.new_from_object(tmp.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        bpy.data.objects.remove(tmp)
+        xs = [v.co.x for v in wme.vertices]
+        kk = bsize[0] * 0.62 / max(1e-6, max(xs) - min(xs))
+        for v in wme.vertices:
+            v.co = Vector((v.co.x * kk, fy - 0.0004 - v.co.z * kk, v.co.y * kk - bsize[2] * 0.24))
+        wme.materials.append(white)
+        word = link_obj(f"{self.tag}:aed-word", wme)
+        word.parent = box_e
+        self.extra.append(word)
+        self.sh.parts["AED"] = body
+        box_e.matrix_parent_inverse = Matrix()
+        bpy.context.view_layer.update()
+        port = box_e.matrix_basis @ Vector((0, 0, bsize[2] / 2))  # where the wires leave the unit (top), body coords
+        # the pads and their wires
+        pads, wires, pad_on = [], [], []
+        for i, pd in enumerate(sp["pads"]):
+            c = self.sh.point(pd["at"])[0]
+            rot = self.facing(pd.get("tilt", [0, 0, 0]))
+            e = self.place(bpy.data.objects.new(f"{self.tag}:pad{i}", None), c, rot)
+            scene.collection.objects.link(e)
+            pm = organ_mat(f"{self.tag}:pad{i}", "pad", glow=(0.6, 0.85, 1.0))
+            gel = organ_mat(f"{self.tag}:gel{i}", "gel", alpha=0.8)
+            slab(f"{self.tag}:pad{i}-gel", outline(W / 2 + 0.0026, H / 2 + 0.0026), 0.0003, 0.0011, gel, e)
+            foam = slab(f"{self.tag}:pad{i}-foam", outline(W / 2, H / 2), -0.0016, 0.0004, pm, e)
+            slab(f"{self.tag}:pad{i}-disc", outline(W * 0.3, W * 0.3, 2.0), -0.002, -0.0015, red, e)
+            slab(f"{self.tag}:pad{i}-bolt", bolt_pts(W * 0.42), -0.0024, -0.0019, white, e)
+            self.sh.parts[f"Pad {i}"], self.sh.mats[f"Pad {i}"] = foam, pm
+            bpy.context.view_layer.update()
+            tail = e.matrix_basis @ Vector((0, 0.0, -H / 2))  # the wire leaves the pad's lower edge
+            mid = Vector(pd.get("sag", [0, 0, 0]))
+            pts = [port, port.lerp(tail, 0.5) + mid, tail]
+            dense = resample(pts, 0.0015)
+            wme = tube_mesh(f"{self.tag}:wire{i}", [q - port for q in dense], 0.0011, 0.0011, seg=8)
+            wme.materials.append(organ_mat(f"{self.tag}:cable{i}", "cable"))
+            w = link_obj(f"{self.tag}:wire{i}", wme)
+            w.parent = self.sh.root
+            w.location = port
+            self.extra.append(w)
+            pads.append(e)
+            wires.append(w)
+            pad_on.append(self.T(pd.get("on", sp["on"])))
+        # the shock: a bright pulse with a short trail, from pad 0 across the front of the heart to pad 1
+        path = [self.sh.point(q)[0] for q in sp["path"]]
+        P = Path_(resample(path, 0.0008))
+        rng = random.Random(4)
+        glow = glow_mat(f"{self.tag}:shock", tuple(sp.get("rgb", (0.45, 0.9, 1.0))), sp.get("strength", 30.0))
+        bead_me = bpy.data.meshes.new(f"{self.tag}:bead")
+        bm = bmesh.new()
+        bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
+        bm.to_mesh(bead_me)
+        bm.free()
+        bead_me.materials.append(glow)
+        nb = sp.get("beads", 70)
+        beads = []
+        for j in range(nb):
+            s_ = P.length * j / (nb - 1)
+            q, tan = P.at(s_)
+            jit = tan.orthogonal().normalized() * rng.uniform(-1, 1) * 0.0012 * math.sin(math.pi * j / (nb - 1))
+            ob = link_obj(f"{self.tag}:bead{j}", bead_me)
+            ob.parent = self.sh.root
+            ob.location = q + jit
+            self.extra.append(ob)
+            beads.append((ob, s_))
+        head = link_obj(f"{self.tag}:spark", bead_me)
+        head.parent = self.sh.root
+        self.extra.append(head)
+        self.sh.parts["Spark"] = head
+        trail = sp.get("trail", 0.05)
+
+        def run(t, k):
+            put(box_e, "scale", (min(1.0, max(1e-5, (t - on) / 0.2)),) * 3, k)
+            for e, w, t_on in zip(pads, wires, pad_on):
+                g = (t - t_on) / 0.22  # the pad pressed on: a quick settle, the wire running out to it from the unit
+                sc = 0.0 if g < 0 else min(1.0, g) * (1 + 0.08 * math.sin(math.pi * min(1.0, g)))
+                put(e, "scale", (max(sc, 1e-5),) * 3, k)
+                put(w, "scale", (max(min(1.0, (t - t_on + 0.25) / 0.25), 1e-5),) * 3, k)
+            u = (t - at) / dur
+            hs = P.length * ease(min(max(u, 0.0), 1.0))
+            fade = 1.0 if u <= 1 else max(0.0, 1 - (t - at - dur) / 0.15)
+            put(head, "location", P.at(hs)[0], k)
+            put(head, "scale", ((sp.get("head", 0.0045) * fade if u >= 0 else 1e-5) or 1e-5,) * 3, k)
+            for ob, s_ in beads:
+                d = hs - s_
+                v = (1 - d / trail) * fade if u >= 0 and 0 <= d < trail else 0.0
+                if u > 1 and fade > 0 and d >= 0:  # the path stays lit for a moment as it fades
+                    v = max(v, 0.5 * fade)
+                put(ob, "scale", (max(sp.get("bead", 0.002) * v, 1e-5),) * 3, k)
+            for i in range(len(pads)):  # only the pads glow, briefly, as the pulse leaves and arrives
+                when = at if i == 0 else at + dur
+                self.key_node(f"Pad {i}", "G", 2.5 * max(0.0, 1 - abs(t - when) / 0.18), k)
+        self.keyed.append(run)
+
+    # --- the labels the story needs (Dec 5: "every visual element that appears gets a label")
+    def notes_at(self, te):
+        """The notes showing te seconds after the event: [{"text", "pins": [(obj, local point)], "place", "age",
+        "left", "color"}]; types_scene projects the pins, anatomy/types.py draws them."""
+        out = []
+        for n in self.o.get("notes", []):
+            t0, t1 = self.T(n["when"][0]), self.T(n["when"][1])
+            if t0 <= te < t1:
+                pins = []
+                for p in n["pins"]:
+                    if "obj" in p:
+                        pins.append((self.sh.parts[p["obj"]], Vector(p.get("local", [0, 0, 0]))))
+                    else:
+                        pins.append(self.sh.anchor(p))
+                out.append({"text": n["text"], "pins": pins, "place": n["place"], "age": te - t0, "left": t1 - te,
+                            "color": n.get("color", [255, 255, 255])})
+        return out
 
     def build_section(self, sc):
         """A slice of the airway turned to face the camera: a C of cartilage, the pink lining inside it and, in the
@@ -2546,6 +2788,22 @@ for k in sorted(pins):
     sh = SHOWN[item["show"]]
     p = world_to_camera_view(scene, cam, sh.pin_obj.matrix_world @ sh.pin_co)
     anchors[k] = {"label": item["show"], "xy": [p.x * W_, (1 - p.y) * H_], "small": item.get("small", False)}
+# --- notes (fmt-types-50 on): an organ show's "notes" (a label for everything that appears: the breastbone, the
+# hands, the pads, the shock), each pin's place on screen per frame, for anatomy/types.py to draw. anatomy/types.py
+# leaves this block out of the 3D cache key when no show has notes.
+for k in sorted(pins):
+    item = pins[k]
+    org = getattr(SHOWN.get(item.get("show")), "organ", None) if not item.get("small") else None
+    ns = org.notes_at(poses[item["show"]][k]) if org is not None and org.o.get("notes") else []
+    if not ns:
+        continue
+    scene.frame_set(k)
+    for n in ns:
+        n["xy"] = [[c.x * W_, (1 - c.y) * H_] for c in
+                   (world_to_camera_view(scene, cam, ob.matrix_world @ co) for ob, co in n.pop("pins"))]
+    anchors[k]["notes"] = ns
+# --- end notes
+
 (out / "anchors.json").write_text(json.dumps(anchors))
 
 frames = spec.get("only") or list(range(TOTAL))

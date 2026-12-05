@@ -2193,8 +2193,9 @@
     "sound": "thud",
     "lines": [
      "[#1](wˈʌn), cardiac arrest. The heart suddenly stops pumping blood.",
-     "Without CPR, the chance of survival drops with every minute.",
-     "Call [911](nˈaɪn wˈʌn wˈʌn), start CPR, and use an AED as soon as you can."
+     "Without CPR, survival drops every minute.",
+     "Unresponsive, not breathing normally? Call [911](nˈaɪn wˈʌn wˈʌn), push hard and fast.",
+     "Use an AED fast: its shock can reset the rhythm."
     ],
     "show": {
      "model": "heart_vessels",
@@ -2255,7 +2256,17 @@
          "Manubrium of sternum"
         ],
         "kind": "bone",
-        "alpha": 0.45
+        "alpha": 1.0,
+        "fade": [
+         [
+          "L3-0.3",
+          0.0
+         ],
+         [
+          "L3+0.3",
+          1.0
+         ]
+        ]
        }
       ],
       "tubes": [
@@ -2363,21 +2374,31 @@
         ],
         [
          1.0,
-         "L3+0.8",
+         "L3+2.0",
          "vf"
         ],
         [
-         "L3+0.8",
-         "L3+2.9",
+         "L3+2.0",
+         "L4+1.0",
          "cpr"
         ],
         [
-         "L3+2.9",
-         "L3+3.2",
+         "L4+1.0",
+         "L4+1.45",
+         "vf"
+        ],
+        [
+         "L4+1.45",
+         "L4+2.15",
          "still"
         ],
         [
-         "L3+3.2",
+         "L4+2.15",
+         "L4+3.25",
+         "cpr_after"
+        ],
+        [
+         "L4+3.25",
          99,
          "beat"
         ]
@@ -2394,23 +2415,33 @@
          0
         ]
        },
-       "vf_by": 0.003
+       "vf_by": 0.0008,
+       "vf_shake": 0.0007,
+       "vf_parts": [
+        "Right ventricle",
+        "Left ventricle"
+       ],
+       "vf_rgb": [
+        0.0,
+        0.6,
+        1.0
+       ],
+       "wave_rgb": [
+        0.0,
+        0.6,
+        1.0
+       ],
+       "wave_glow": 1.4,
+       "wave_width": 0.035,
+       "vf_scale_tex": 30.0,
+       "vf_width": 0.02,
+       "vf_mask": [
+        9.0,
+        0.44
+       ],
+       "vf_glow": 4.0,
+       "cpr_glow": 3.0
       },
-      "glow": [
-       {
-        "parts": [
-         "Right atrium",
-         "Right ventricle",
-         "Left atrium",
-         "Left ventricle"
-        ],
-        "color": [
-         0.6,
-         0.85,
-         1.0
-        ]
-       }
-      ],
       "flows": [
        {
         "kind": "blood",
@@ -2435,26 +2466,15 @@
           0.0
          ],
          [
-          "L3+0.8",
+          "L4+3.25",
           0.0
          ],
          [
-          "L3+1.0",
-          0.014
-         ],
-         [
-          "L3+2.7",
-          0.014
-         ],
-         [
-          "L3+2.9",
-          0.0
-         ],
-         [
-          "L3+3.4",
+          "L4+3.6",
           0.03
          ]
         ],
+        "cpr_v": 0.08,
         "open_end": true,
         "ride": false
        },
@@ -2481,26 +2501,15 @@
           0.0
          ],
          [
-          "L3+0.8",
+          "L4+3.25",
           0.0
          ],
          [
-          "L3+1.0",
-          0.014
-         ],
-         [
-          "L3+2.7",
-          0.014
-         ],
-         [
-          "L3+2.9",
-          0.0
-         ],
-         [
-          "L3+3.4",
+          "L4+3.6",
           0.03
          ]
         ],
+        "cpr_v": 0.08,
         "open_end": true,
         "ride": false
        },
@@ -2528,26 +2537,15 @@
           0.0
          ],
          [
-          "L3+0.8",
+          "L4+3.25",
           0.0
          ],
          [
-          "L3+1.0",
-          0.014
-         ],
-         [
-          "L3+2.7",
-          0.014
-         ],
-         [
-          "L3+2.9",
-          0.0
-         ],
-         [
-          "L3+3.4",
+          "L4+3.6",
           0.03
          ]
-        ]
+        ],
+        "cpr_v": 0.05
        },
        {
         "kind": "blood",
@@ -2573,26 +2571,15 @@
           0.0
          ],
          [
-          "L3+0.8",
+          "L4+3.25",
           0.0
          ],
          [
-          "L3+1.0",
-          0.014
-         ],
-         [
-          "L3+2.7",
-          0.014
-         ],
-         [
-          "L3+2.9",
-          0.0
-         ],
-         [
-          "L3+3.4",
+          "L4+3.6",
           0.03
          ]
-        ]
+        ],
+        "cpr_v": 0.05
        },
        {
         "kind": "blood",
@@ -2618,26 +2605,15 @@
           0.0
          ],
          [
-          "L3+0.8",
+          "L4+3.25",
           0.0
          ],
          [
-          "L3+1.0",
-          0.014
-         ],
-         [
-          "L3+2.7",
-          0.014
-         ],
-         [
-          "L3+2.9",
-          0.0
-         ],
-         [
-          "L3+3.4",
+          "L4+3.6",
           0.03
          ]
-        ]
+        ],
+        "cpr_v": 0.05
        },
        {
         "kind": "blood",
@@ -2663,65 +2639,355 @@
           0.0
          ],
          [
-          "L3+0.8",
+          "L4+3.25",
           0.0
          ],
          [
-          "L3+1.0",
-          0.014
-         ],
-         [
-          "L3+2.7",
-          0.014
-         ],
-         [
-          "L3+2.9",
-          0.0
-         ],
-         [
-          "L3+3.4",
+          "L4+3.6",
           0.03
          ]
-        ]
+        ],
+        "cpr_v": 0.05
        }
       ],
+      "hands": {
+       "at": {
+        "part": "Body of sternum",
+        "at": [
+         0.5,
+         0.0,
+         0.3
+        ]
+       },
+       "rot": [
+        0,
+        180,
+        0
+       ],
+       "size": 0.6,
+       "lift": [
+        0,
+        -0.05,
+        0.02
+       ],
+       "on": [
+        [
+         "L3+1.4",
+         0.0
+        ],
+        [
+         "L3+1.9",
+         1.0
+        ],
+        [
+         "L4+0.85",
+         1.0
+        ],
+        [
+         "L4+1.1",
+         0.0
+        ],
+        [
+         "L4+1.9",
+         0.0
+        ],
+        [
+         "L4+2.12",
+         1.0
+        ],
+        [
+         "L4+3.2",
+         1.0
+        ],
+        [
+         "L4+3.45",
+         0.0
+        ]
+       ]
+      },
       "shock": {
-       "on": "L3+2.2",
-       "t": "L3+2.9",
+       "on": "L4+0.0",
+       "t": "L4+1.45",
+       "dur": 0.6,
+       "head": 0.007,
+       "bead": 0.003,
+       "trail": 0.09,
+       "strength": 12.0,
+       "rgb": [
+        0.2,
+        0.8,
+        1.0
+       ],
+       "pad": [
+        0.034,
+        0.046
+       ],
+       "box": {
+        "at": {
+         "xyz": [
+          -0.02,
+          -0.137,
+          1.19
+         ]
+        },
+        "size": [
+         0.05,
+         0.016,
+         0.038
+        ],
+        "tilt": [
+         0,
+         0,
+         15
+        ]
+       },
        "pads": [
         {
+         "at": {
+          "xyz": [
+           -0.072,
+           -0.105,
+           1.37
+          ]
+         },
+         "on": "L4+0.1",
+         "tilt": [
+          0,
+          0,
+          20
+         ],
+         "sag": [
+          -0.012,
+          0,
+          0
+         ]
+        },
+        {
+         "at": {
+          "xyz": [
+           0.118,
+           -0.03,
+           1.225
+          ]
+         },
+         "on": "L4+0.3",
+         "tilt": [
+          0,
+          0,
+          -25
+         ],
+         "sag": [
+          0,
+          0,
+          -0.02
+         ]
+        }
+       ],
+       "path": [
+        {
          "xyz": [
-          -0.03,
-          -0.105,
-          1.372
+          -0.072,
+          -0.11,
+          1.37
          ]
         },
         {
          "xyz": [
-          0.088,
-          -0.072,
-          1.245
+          -0.025,
+          -0.145,
+          1.335
+         ]
+        },
+        {
+         "xyz": [
+          0.035,
+          -0.1,
+          1.29
+         ]
+        },
+        {
+         "xyz": [
+          0.075,
+          -0.075,
+          1.255
+         ]
+        },
+        {
+         "xyz": [
+          0.118,
+          -0.036,
+          1.225
          ]
         }
-       ],
-       "pad": [
-        0.03,
-        0.003,
-        0.042
-       ],
-       "rot": [
-        [
-         0,
-         0,
-         -15
-        ],
-        [
-         0,
-         0,
-         45
-        ]
        ]
-      }
+      },
+      "notes": [
+       {
+        "text": "CHAOTIC SIGNALS\nNO PUMPING",
+        "when": [
+         1.3,
+         "L3+0.1"
+        ],
+        "pins": [
+         {
+          "part": "Left ventricle",
+          "at": [
+           0.6,
+           0.2,
+           0.35
+          ]
+         }
+        ],
+        "place": [
+         540,
+         1165
+        ],
+        "color": [
+         80,
+         215,
+         255
+        ]
+       },
+       {
+        "text": "BREASTBONE",
+        "when": [
+         "L3+0.1",
+         "L3+1.9"
+        ],
+        "pins": [
+         {
+          "part": "Body of sternum",
+          "at": [
+           0.5,
+           0.0,
+           0.75
+          ]
+         }
+        ],
+        "place": [
+         540,
+         1165
+        ],
+        "color": [
+         240,
+         228,
+         205
+        ]
+       },
+       {
+        "text": "CPR\nPUSH HARD AND FAST",
+        "when": [
+         "L3+1.9",
+         "L4+0.2"
+        ],
+        "pins": [
+         {
+          "obj": "Hands"
+         }
+        ],
+        "place": [
+         540,
+         1165
+        ],
+        "color": [
+         255,
+         170,
+         70
+        ]
+       },
+       {
+        "text": "AED PADS",
+        "when": [
+         "L4+0.2",
+         "L4+1.3"
+        ],
+        "pins": [
+         {
+          "obj": "Pad 0"
+         },
+         {
+          "obj": "Pad 1"
+         }
+        ],
+        "place": [
+         540,
+         1165
+        ],
+        "color": [
+         140,
+         235,
+         120
+        ]
+       },
+       {
+        "text": "SHOCK",
+        "when": [
+         "L4+1.3",
+         "L4+2.1"
+        ],
+        "pins": [
+         {
+          "obj": "Spark"
+         }
+        ],
+        "place": [
+         540,
+         1165
+        ],
+        "color": [
+         80,
+         215,
+         255
+        ]
+       },
+       {
+        "text": "KEEP PUSHING\nAFTER THE SHOCK",
+        "when": [
+         "L4+2.1",
+         "L4+3.3"
+        ],
+        "pins": [
+         {
+          "obj": "Hands"
+         }
+        ],
+        "place": [
+         540,
+         1165
+        ],
+        "color": [
+         255,
+         170,
+         70
+        ]
+       },
+       {
+        "text": "A NORMAL BEAT\nCAN RETURN",
+        "when": [
+         "L4+3.3",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Left ventricle",
+          "at": [
+           0.6,
+           0.2,
+           0.35
+          ]
+         }
+        ],
+        "place": [
+         540,
+         1165
+        ],
+        "color": [
+         140,
+         235,
+         120
+        ]
+       }
+      ]
      },
      "pin": {
       "part": "Left ventricle",
@@ -2733,14 +2999,15 @@
      },
      "focus": {
       "xyz": [
-       0.03,
+       0.02,
        -0.05,
-       1.3
+       1.295
       ]
      },
-     "zoom": 0.95,
+     "zoom": 1.25,
      "chart_t": "L2+0.5"
-    }
+    },
+    "tail": 1.3
    }
   ],
   "outro": [
@@ -2748,7 +3015,7 @@
    "Send this to someone you'd want next to you in an emergency."
   ],
   "grid_title": "MINUTES TO ACT",
-  "why": "Our ranking (our judgment, not an official list). In all five, every minute counts: cardiac arrest, severe choking and anaphylaxis can kill within minutes; a stroke or heart attack does damage every minute, and a heart attack can suddenly become cardiac arrest. We put cardiac arrest at #1 because the heart has already stopped pumping blood, so every second counts. #5 Choking: if an adult can't cough, speak or breathe, call 911 (or have someone call) and give 5 back blows, then 5 abdominal thrusts, and repeat; use chest thrusts for a pregnant person or someone you can't reach around (American Red Cross; the AHA 2025 Guidelines use the same 5-and-5 cycle, and chest thrusts in late pregnancy). #4 Anaphylaxis, a severe allergic reaction: the throat and tongue can swell and make breathing hard; do both right away: call 911 and help them use their epinephrine auto-injector (have someone else call while you help; if you're alone, give the epinephrine first, then call) (American Red Cross; NHS; AHA and Red Cross 2024 First Aid Guidelines). #3 Stroke: most strokes are ischemic, a clot blocking a blood vessel in the brain, and brain cells begin to die within minutes; BE FAST: Balance loss, Eye (vision) changes, Face drooping, Arm weakness, Speech difficulty, Time to call 911, and note when symptoms started (American Stroke Association; CDC). #2 Heart attack: a blocked coronary artery cuts off blood flow to part of the heart muscle; call 911 at the first warning signs (chest pain or pressure, pain spreading to an arm, the back, neck or jaw, shortness of breath, a cold sweat, nausea), and don't drive yourself (AHA). #1 Cardiac arrest: the heart suddenly stops pumping, often because of a chaotic quivering rhythm (ventricular fibrillation); the chance of survival drops every minute without CPR; call 911, start CPR (push hard and fast in the center of the chest) and use an AED as soon as one is available (AHA 2025 Guidelines; American Red Cross). Each one gets its own step-by-step video in this series.",
+  "why": "Our ranking (our judgment, not an official list). In all five, every minute counts: cardiac arrest, severe choking and anaphylaxis can kill within minutes; a stroke or heart attack does damage every minute, and a heart attack can suddenly become cardiac arrest. We put cardiac arrest at #1 because the heart has already stopped pumping blood, so every second counts. #5 Choking: if an adult can't cough, speak or breathe, call 911 (or have someone call) and give 5 back blows, then 5 abdominal thrusts, and repeat; use chest thrusts for a pregnant person or someone you can't reach around (American Red Cross; the AHA 2025 Guidelines use the same 5-and-5 cycle, and chest thrusts in late pregnancy). #4 Anaphylaxis, a severe allergic reaction: the throat and tongue can swell and make breathing hard; do both right away: call 911 and help them use their epinephrine auto-injector (have someone else call while you help; if you're alone, give the epinephrine first, then call) (American Red Cross; NHS; AHA and Red Cross 2024 First Aid Guidelines). #3 Stroke: most strokes are ischemic, a clot blocking a blood vessel in the brain, and brain cells begin to die within minutes; BE FAST: Balance loss, Eye (vision) changes, Face drooping, Arm weakness, Speech difficulty, Time to call 911, and note when symptoms started (American Stroke Association; CDC). #2 Heart attack: a blocked coronary artery cuts off blood flow to part of the heart muscle; call 911 at the first warning signs (chest pain or pressure, pain spreading to an arm, the back, neck or jaw, shortness of breath, a cold sweat, nausea), and don't drive yourself (AHA). #1 Cardiac arrest: the heart suddenly stops pumping, often because of a chaotic quivering rhythm (ventricular fibrillation); the chance of survival drops every minute without CPR; if someone is unresponsive and not breathing normally, call 911, start CPR (push hard and fast in the center of the chest) and use an AED as soon as one is available, then keep pushing right after its shock (AHA 2025 Guidelines; American Red Cross). Each one gets its own step-by-step video in this series.",
   "hashtags": [
    "#cpr",
    "#firstaid",
