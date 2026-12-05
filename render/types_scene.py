@@ -1150,6 +1150,1026 @@ def _cvisible(self, t_event):
 Show.__init__, Show.visible = _cinit, _cvisible
 # --- end cracks
 
+# --- organs (fmt-types-50 on): real soft-tissue organs and what happens to them in an emergency. A show with an
+# "organ" block gets wet, living tissue instead of the bone-white kinds, and can animate:
+#   "tissue": {part: kind}          materials (TISSUE below); "alpha": {part: a} see-through; "smooth" works as before
+#   "also": [{"model", "parts", "kind", "alpha"}]   parts from a second model in the same body coordinates (a ghosted
+#                                   sternum and ribs around the heart)
+#   "tubes": [{"name", "path", "chains", "r": [r0, r1], "kind"}]   a vessel rebuilt along an atlas centre line
+#                                   ("<curve> path" in the model), thicker than the atlas draws it so it reads on a phone
+#   "flows": [{"name", "path", "n", "size", "kind", "v": [[t, v]], "osc": [[t, a]], "hz", "spread", "block": [s, t],
+#             "drain": t, "show": [[t, on]]}]   particles (blood cells, air) running along a path at v (m/s, plus a
+#                                   breathing swing a*sin), piling up behind a block at s (m along) from time t, or all
+#                                   draining out of the path from t (no new ones enter: the vessel past a clot)
+#   "lumps": [{"name", "kind", "size", "path", "at": [[t, s]], "grow": [[t, f]], "jolts": [[t, amp]], "spin"}]
+#                                   a food bolus, clot or plaque moved along a path (s in metres along it)
+#   "swell": [{"part", "by", "keys": [[t, f]], "near", "radius"}]   the part puffs up along its normals
+#   "regions": [{"parts", "tubes", "seeds": [{"path", "chains", "from"}], "keys": [[t, r]], "dead": rgb}]   tissue
+#                                   starved of blood: a colour spreading out from the blocked vessels (r: metres from
+#                                   them), over those parts and the named tubes (the emptied arteries grey out too)
+#   "window": {"parts", "keys": [[t, alpha]]}   parts that turn see-through for a while (the temporal lobe, so the
+#                                   clot shows on its way up the carotid)
+#   "glow": [{"parts", "color", "keys": [[t, g]]}]   an emission wash (epinephrine reaching the tissue)
+#   "heart": {"parts", "pivot", "axis": [base, apex], "rhythm": [[t0, t1, mode]], "push": {"parts", "by"}}
+#                                   modes: beat (a squeeze with an electric wave from the top down), vf (chaotic
+#                                   quivering and flicker), cpr (squeezed front to back by the sternum), still
+#   "shock": {"t", "pads": [P, P], "on": t}   AED pads, and a bolt between them at t
+#   "section": {"at", "r", "open": [[t, f]], "glow": [[t, g]]}   a slice of the airway facing the camera; its opening
+#                                   narrows as the lining swells
+# Times are seconds after the event, or "L2", "L2+0.5", "E3-0.4" (line 2's start, line 3's end), "END" (the shot's
+# whip out): anatomy/types.py passes each organ show its lines' times ("beats"). anatomy/types.py leaves this block
+# out of the 3D cache key when no show has an organ block.
+import random  # noqa: E402
+import re  # noqa: E402
+
+from mathutils import noise  # noqa: E402
+
+TISSUE = {  # base colour (linear), roughness, subsurface, wet coat
+    "mucosa": ((0.62, 0.20, 0.21), 0.30, 0.55, 0.6),
+    "trachea": ((0.66, 0.26, 0.27), 0.30, 0.5, 0.6),       # its ridges turn the paler cartilage colour
+    "cartilage": ((0.80, 0.58, 0.55), 0.32, 0.4, 0.5),
+    "tongue": ((0.58, 0.15, 0.17), 0.38, 0.55, 0.6),
+    "esophagus": ((0.52, 0.20, 0.18), 0.36, 0.45, 0.5),
+    "brain": ((0.66, 0.40, 0.38), 0.40, 0.35, 0.4),
+    "myocardium": ((0.42, 0.06, 0.05), 0.38, 0.45, 0.3),
+    "artery": ((0.62, 0.03, 0.025), 0.28, 0.3, 0.6),
+    "aorta": ((0.66, 0.12, 0.10), 0.28, 0.35, 0.6),
+    "vein": ((0.12, 0.16, 0.42), 0.30, 0.3, 0.6),
+    "bone": ((0.80, 0.76, 0.68), 0.5, 0.1, 0.0),
+    "food": ((0.62, 0.42, 0.18), 0.6, 0.25, 0.25),
+    "clot": ((0.16, 0.012, 0.012), 0.42, 0.2, 0.4),
+    "plaque": ((0.88, 0.72, 0.30), 0.45, 0.35, 0.3),
+    "pad": ((0.85, 0.86, 0.88), 0.55, 0.0, 0.2),
+}
+CARTILAGE_RGB = (0.86, 0.66, 0.62)
+PARTICLE = {"blood": ((1.0, 0.38, 0.22), 4.0), "air": ((0.55, 0.85, 1.0), 5.0), "epi": ((1.0, 0.78, 0.25), 8.0)}
+_organ_init, _organ_visible, _organ_pose = Show.__init__, Show.visible, Show.pose
+_FC = {}
+
+
+def kf(idb, path, index, frame, value):
+    """One linear keyframe, fast (no depsgraph update per key)."""
+    key = (idb.as_pointer(), path, index)  # not the name: every material's node tree is called "Shader Nodetree"
+    fc = _FC.get(key)
+    if fc is None:
+        ad = idb.animation_data or idb.animation_data_create()
+        if ad.action is None:
+            ad.action = bpy.data.actions.new(f"{idb.name}-act")
+        fc = ad.action.fcurves.find(path, index=index) or ad.action.fcurves.new(path, index=index)
+        _FC[key] = fc
+    fc.keyframe_points.insert(frame, value, options={"FAST"}).interpolation = "LINEAR"
+
+
+def put(obj, attr, value, k, idb=None, path=None):
+    """Set obj.attr (a float or a vector) and, at frame k, key it."""
+    setattr(obj, attr, value)
+    if k is None:
+        return
+    idb, path = idb or obj, path or attr
+    if hasattr(value, "__len__"):
+        for i, x in enumerate(value):
+            kf(idb, path, i, k, x)
+    else:
+        kf(idb, path, 0, k, value)
+
+
+def curve(keys, t, default=0.0):
+    """Piecewise-linear value of [[t, v], ...] at t (held before the first and after the last key)."""
+    if not keys:
+        return default
+    if t <= keys[0][0]:
+        return keys[0][1]
+    for (a, va), (b, vb) in zip(keys, keys[1:]):
+        if t <= b:
+            f = smooth((t - a) / max(1e-6, b - a))
+            return va + (vb - va) * f
+    return keys[-1][1]
+
+
+def _nodes_math(nt, op, a, b=None, clamp=False):
+    n = nt.nodes.new("ShaderNodeMath")
+    n.operation, n.use_clamp = op, clamp
+    for i, x in enumerate((a, b)):
+        if x is None:
+            continue
+        if isinstance(x, (int, float)):
+            n.inputs[i].default_value = x
+        else:
+            nt.links.new(x, n.inputs[i])
+    return n.outputs[0]
+
+
+def _value(nt, name, v=0.0):
+    n = nt.nodes.new("ShaderNodeValue")
+    n.name = n.label = name
+    n.outputs[0].default_value = v
+    return n
+
+
+def organ_mat(tag, kind, alpha=1.0, ridges=False, region=None, glow=None, heart=None, window=False):
+    """Living tissue: subsurface light, a wet clear coat, darker down in the folds. Optional inputs, each a Value node
+    the show keys: R (how far the starved region has spread; vertex attribute "rd" is the distance from the blocked
+    vessels), G (an emission wash), and for the heart W/F (the beat's electric wave and where it is along the heart)
+    and E (ventricular fibrillation's chaotic flicker, its pattern moved by the Mapping node "O")."""
+    rgb, rough, sss, coat = TISSUE[kind]
+    m = bpy.data.materials.new(tag)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Subsurface Weight"].default_value = sss
+    b.inputs["Subsurface Radius"].default_value = (1.0, 0.32, 0.22)
+    b.inputs["Subsurface Scale"].default_value = 0.004
+    b.inputs["Coat Weight"].default_value = coat
+    b.inputs["Coat Roughness"].default_value = 0.12
+    b.inputs["Specular IOR Level"].default_value = 0.55
+    col = nt.nodes.new("ShaderNodeRGB")
+    col.outputs[0].default_value = (*rgb, 1)
+    base = col.outputs[0]
+    if ridges:  # the trachea's cartilage rings: its outward ridges ("ridge" 0-1) paler than the grooves between
+        at = nt.nodes.new("ShaderNodeAttribute")
+        at.attribute_name = "ridge"
+        mx = nt.nodes.new("ShaderNodeMix")
+        mx.data_type = "RGBA"
+        nt.links.new(base, mx.inputs["A"])
+        mx.inputs["B"].default_value = (*CARTILAGE_RGB, 1)
+        nt.links.new(at.outputs["Fac"], mx.inputs["Factor"])
+        base = mx.outputs["Result"]
+    if region:  # starved tissue: the dead colour within R of the blocked vessels, with a soft edge
+        at = nt.nodes.new("ShaderNodeAttribute")
+        at.attribute_name = "rd"
+        r = _value(nt, "R", -1.0).outputs[0]
+        f = _nodes_math(nt, "DIVIDE", _nodes_math(nt, "SUBTRACT", r, at.outputs["Fac"]), region.get("soft", 0.004))
+        f = _nodes_math(nt, "MINIMUM", _nodes_math(nt, "MAXIMUM", f, 0.0), 1.0)
+        mx = nt.nodes.new("ShaderNodeMix")
+        mx.data_type = "RGBA"
+        nt.links.new(base, mx.inputs["A"])
+        mx.inputs["B"].default_value = (*region["dead"], 1)
+        nt.links.new(f, mx.inputs["Factor"])
+        base = mx.outputs["Result"]
+        nt.links.new(_nodes_math(nt, "MULTIPLY", _nodes_math(nt, "SUBTRACT", 1.0, f), sss), b.inputs["Subsurface Weight"])
+    ao = nt.nodes.new("ShaderNodeAmbientOcclusion")  # darker in the folds, so the shapes read
+    ao.inputs["Distance"].default_value = 0.006
+    nt.links.new(base, ao.inputs["Color"])
+    dark = nt.nodes.new("ShaderNodeMix")
+    dark.data_type = "RGBA"
+    sep = nt.nodes.new("ShaderNodeMix")
+    sep.data_type = "RGBA"
+    nt.links.new(base, sep.inputs["A"])
+    sep.inputs["B"].default_value = (0, 0, 0, 1)
+    sep.inputs["Factor"].default_value = 0.7
+    nt.links.new(sep.outputs["Result"], dark.inputs["A"])
+    nt.links.new(base, dark.inputs["B"])
+    nt.links.new(_nodes_math(nt, "POWER", ao.outputs["AO"], 2.0), dark.inputs["Factor"])
+    nt.links.new(dark.outputs["Result"], b.inputs["Base Color"])
+    emit = []
+    if glow:
+        g = _value(nt, "G", 0.0).outputs[0]
+        emit.append((glow, g))
+    if heart:  # the beat's electric wave (a band moving base to apex) and VF's flicker
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        base_p, apex = Vector(heart["axis"][0]), Vector(heart["axis"][1])
+        ax = (apex - base_p)
+        span = ax.length
+        rel = nt.nodes.new("ShaderNodeVectorMath")
+        rel.operation = "SUBTRACT"
+        nt.links.new(tc.outputs["Object"], rel.inputs[0])
+        rel.inputs[1].default_value = base_p
+        dot = nt.nodes.new("ShaderNodeVectorMath")
+        dot.operation = "DOT_PRODUCT"
+        nt.links.new(rel.outputs[0], dot.inputs[0])
+        dot.inputs[1].default_value = ax / (span * span)
+        s = dot.outputs["Value"]  # 0 at the base, 1 at the apex
+        fr = _value(nt, "F", -1.0).outputs[0]
+        w = _value(nt, "W", 0.0).outputs[0]
+        d = _nodes_math(nt, "DIVIDE", _nodes_math(nt, "SUBTRACT", s, fr), 0.09)
+        band = _nodes_math(nt, "EXPONENT", _nodes_math(nt, "MULTIPLY", _nodes_math(nt, "MULTIPLY", d, d), -1.0))
+        emit.append(((1.0, 0.85, 0.35), _nodes_math(nt, "MULTIPLY", band, w)))
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.name = mp.label = "O"
+        nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+        nz = nt.nodes.new("ShaderNodeTexNoise")
+        nz.inputs["Scale"].default_value = 45.0
+        nz.inputs["Detail"].default_value = 2.0
+        nt.links.new(mp.outputs[0], nz.inputs["Vector"])
+        e = _value(nt, "E", 0.0).outputs[0]
+        # thin, broken squiggles (the noise's mid-level contour): many small chaotic wavelets instead of one wave
+        spark = _nodes_math(nt, "MAXIMUM", _nodes_math(nt, "SUBTRACT", 1.0, _nodes_math(
+            nt, "DIVIDE", _nodes_math(nt, "ABSOLUTE", _nodes_math(nt, "SUBTRACT", nz.outputs["Fac"], 0.5)), 0.018)), 0.0)
+        emit.append(((1.0, 0.9, 0.55), _nodes_math(nt, "MULTIPLY", spark, e)))
+    if emit:  # add the emissions up into the Principled's emission (colour x strength)
+        acc = None
+        for rgb_, strength in emit:
+            c = nt.nodes.new("ShaderNodeMix")
+            c.data_type = "RGBA"
+            c.blend_type = "MULTIPLY"
+            c.inputs["Factor"].default_value = 1.0
+            c.inputs["A"].default_value = (*rgb_, 1)
+            val = nt.nodes.new("ShaderNodeCombineColor")
+            for ch in ("Red", "Green", "Blue"):
+                nt.links.new(strength, val.inputs[ch])
+            nt.links.new(val.outputs[0], c.inputs["B"])
+            if acc is None:
+                acc = c.outputs["Result"]
+            else:
+                add = nt.nodes.new("ShaderNodeMix")
+                add.data_type = "RGBA"
+                add.blend_type = "ADD"
+                add.inputs["Factor"].default_value = 1.0
+                nt.links.new(acc, add.inputs["A"])
+                nt.links.new(c.outputs["Result"], add.inputs["B"])
+                acc = add.outputs["Result"]
+        nt.links.new(acc, b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = 1.0
+    if alpha < 1 or window:  # blended, front faces only: a clean see-through skin (dithering looked like dust)
+        b.inputs["Alpha"].default_value = alpha
+        m.surface_render_method = "BLENDED"
+        m.use_transparency_overlap = False
+    if window:  # a see-through window the show opens and closes (Value "A": the alpha)
+        nt.links.new(_value(nt, "A", alpha).outputs[0], b.inputs["Alpha"])
+    return m
+
+
+def glow_mat(tag, rgb, strength):
+    m = bpy.data.materials.new(tag)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (*rgb, 1)
+    em.inputs["Strength"].default_value = strength
+    nt.links.new(em.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    return m
+
+
+def link_obj(name, me):
+    o = bpy.data.objects.new(name, me)
+    scene.collection.objects.link(o)
+    return o
+
+
+def resample(pts, step):
+    """A polyline resampled every `step` metres (Catmull-Rom between the points, so corners round off)."""
+    if len(pts) < 2:
+        return pts
+    dense = []
+    ext = [pts[0] + (pts[0] - pts[1])] + pts + [pts[-1] + (pts[-1] - pts[-2])]
+    for i in range(1, len(ext) - 2):
+        p0, p1, p2, p3 = ext[i - 1], ext[i], ext[i + 1], ext[i + 2]
+        n = max(2, int((p2 - p1).length / (step * 0.25)))
+        for j in range(n):
+            t = j / n
+            dense.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t +
+                                (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+    dense.append(pts[-1])
+    out, acc = [dense[0]], 0.0
+    for a, b in zip(dense, dense[1:]):
+        acc += (b - a).length
+        if acc >= step:
+            out.append(b)
+            acc = 0.0
+    if (out[-1] - dense[-1]).length > 1e-6:
+        out.append(dense[-1])
+    return out
+
+
+class Path_:
+    """A polyline with arc-length lookup: at(s) -> point, tangent."""
+
+    def __init__(self, pts):
+        self.pts = pts
+        self.cum = [0.0]
+        for a, b in zip(pts, pts[1:]):
+            self.cum.append(self.cum[-1] + (b - a).length)
+        self.length = self.cum[-1]
+
+    def at(self, s):
+        s = min(max(s, 0.0), self.length)
+        lo, hi = 0, len(self.cum) - 1
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            if self.cum[mid] <= s:
+                lo = mid
+            else:
+                hi = mid
+        a, b = self.pts[lo], self.pts[hi]
+        seg = max(1e-9, self.cum[hi] - self.cum[lo])
+        f = (s - self.cum[lo]) / seg
+        return a.lerp(b, f), (b - a).normalized()
+
+
+def chains_of(me):
+    """The edge-only centre-line mesh as polylines, each in its stored order (proximal to distal for the atlas)."""
+    adj = {}
+    for e in me.edges:
+        a, b = e.vertices
+        adj.setdefault(a, []).append(b)
+        adj.setdefault(b, []).append(a)
+    seen, out = set(), []
+    for v in sorted(adj):
+        if v in seen or len(adj[v]) != 1:
+            continue
+        ch, prev, cur = [v], None, v
+        seen.add(v)
+        while True:
+            nx = [n for n in adj[cur] if n != prev and n not in seen]
+            if not nx:
+                break
+            prev, cur = cur, nx[0]
+            ch.append(cur)
+            seen.add(cur)
+        out.append([me.vertices[i].co.copy() for i in ch])
+    return out
+
+
+def tube_mesh(name, pts, r0, r1, seg=12):
+    bm = bmesh.new()
+    rings = []
+    n = len(pts)
+    prev_side = None
+    for i, p in enumerate(pts):
+        tan = (pts[min(i + 1, n - 1)] - pts[max(i - 1, 0)]).normalized()
+        side = tan.orthogonal().normalized() if prev_side is None else (prev_side - tan * prev_side.dot(tan)).normalized()
+        prev_side = side
+        up = tan.cross(side)
+        r = r0 + (r1 - r0) * i / max(1, n - 1)
+        rings.append([bm.verts.new(p + (side * math.cos(2 * math.pi * j / seg) + up * math.sin(2 * math.pi * j / seg)) * r)
+                      for j in range(seg)])
+    for a, b in zip(rings, rings[1:]):
+        for j in range(seg):
+            bm.faces.new((a[j], a[(j + 1) % seg], b[(j + 1) % seg], b[j]))
+    bm.faces.new(rings[0][::-1])
+    bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    return me
+
+
+def lump_mesh(name, size, kind, seed):
+    """A food bolus (lumpy, a little flattened), a clot (a dark, knobbly plug) or a plaque (a smooth yellow mound)."""
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=4, radius=1.0)
+    rough = {"food": 0.22, "clot": 0.30, "plaque": 0.08}.get(kind, 0.15)
+    for v in bm.verts:
+        d = v.co.normalized()
+        bump = noise.noise(d * 2.2 + Vector((seed, seed * 0.7, 0))) * rough + noise.noise(d * 6 + Vector((0, seed, 3))) * rough * 0.35
+        v.co = Vector((d.x * size[0], d.y * size[1], d.z * size[2])) * (1 + bump)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    return me
+
+
+class Organ:
+    def __init__(self, sh, o, tag, name):
+        self.sh, self.o, self.tag = sh, o, tag
+        self.beats, self.end = o.get("beats", []), o.get("end", 9.0)
+        lib = library(sh.s["model"])
+        self.paths = {}
+        for n, src in lib.items():
+            if n.endswith(" path"):
+                self.paths[n] = [[p.copy() for p in ch] for ch in chains_of(src.data)]
+        self.extra = []  # objects of ours that show with the parts (particles, lumps, pads...)
+        self.keyed = []  # callables (t, k) run by pose
+        alpha = o.get("alpha", {})
+        for n, kind in o.get("tissue", {}).items():
+            if n not in sh.parts:
+                continue
+            ob = sh.parts[n]
+            win = o.get("window") and n in o["window"]["parts"]
+            m = organ_mat(f"{tag}:{n}:org", kind, alpha.get(n, 1.0), ridges=kind == "trachea",
+                          glow=self.glow_colour(n), region=self.region_of(n), heart=self.heart_of(n), window=win)
+            ob.data.materials.clear()
+            ob.data.materials.append(m)
+            sh.mats[n] = m
+            if kind == "trachea":
+                self.ridges(ob)
+        for n, z in o.get("clip", {}).items():  # cut a long part (the oesophagus) off below height z, capped
+            me = sh.parts[n].data
+            bm = bmesh.new()
+            bm.from_mesh(me)
+            res = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, z),
+                                         plane_no=(0, 0, 1), clear_inner=True)
+            cut = [e for e in res["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
+            if cut:
+                bmesh.ops.holes_fill(bm, edges=cut, sides=0)
+            bm.to_mesh(me)
+            bm.free()
+            for p_ in me.polygons:
+                p_.use_smooth = True
+        for a in o.get("also", []):
+            src = library(a["model"])
+            for n in a["parts"]:
+                ob = fresh(src[n], tag, a.get("smooth", False))
+                ob.data.materials.clear()
+                m = organ_mat(f"{tag}:{n}:also", a.get("kind", "bone"), a.get("alpha", 1.0))
+                ob.data.materials.append(m)
+                sh.parts[n], sh.mats[n], sh.group_of[n] = ob, m, 0
+                sh.attach(ob, 0)
+                sh.objs.append(ob)
+        for tb in o.get("tubes", []):
+            chains = self.paths[tb["path"]]
+            which = tb.get("chains") or list(range(len(chains)))
+            for ci in which:
+                pts = resample(chains[ci], 0.0012)
+                r = tb.get("r", [0.001, 0.0007])
+                if ci != which[0] and tb.get("branch_r"):
+                    r = tb["branch_r"]
+                nm = f"{tb['name']} {ci}"
+                ob = link_obj(f"{tag}:{nm}", tube_mesh(nm, pts, r[0], r[1]))
+                kind = tb.get("kind", "artery")
+                reg = next((r for r in o.get("regions", []) if tb["name"] in r.get("tubes", [])), None)
+                m = organ_mat(f"{tag}:{nm}", kind, tb.get("alpha", 1.0), glow=self.glow_colour(tb["name"]), region=reg)
+                if reg is not None:
+                    reg.setdefault("_tube_parts", []).append(nm)
+                ob.data.materials.append(m)
+                sh.parts[nm], sh.mats[nm], sh.group_of[nm] = ob, m, 0
+                sh.attach(ob, 0)
+                sh.objs.append(ob)
+        self.build_heart()
+        for r in o.get("regions", []):
+            self.build_region(r)
+        for s_ in o.get("swell", []):
+            self.build_swell(s_)
+        for f in o.get("flows", []):
+            self.build_flow(f)
+        for lp in o.get("lumps", []):
+            self.build_lump(lp)
+        if o.get("section"):
+            self.build_section(o["section"])
+        if o.get("shock"):
+            self.build_shock(o["shock"])
+        if o.get("window"):
+            wks = self.keys(o["window"]["keys"])
+
+            def win_run(t, k):
+                v = curve(wks, t, 1.0)
+                for n in o["window"]["parts"]:
+                    if n in sh.mats:
+                        self.key_node(n, "A", v, k)
+            self.keyed.append(win_run)
+        for g in o.get("glow", []):
+            if g.get("keys"):
+                self.keyed.append(self.glow_keys(g))
+
+    # --- times
+    def T(self, x):
+        """Seconds after the event for a time spec: a number, "L2" (line 2's start), "E2" (its end), "END" (the
+        shot's end), each with an optional "+0.5" / "-0.4"."""
+        if isinstance(x, (int, float)):
+            return float(x)
+        m = re.fullmatch(r"\s*(L|E)(\d+)|\s*(END)", x.split("+")[0].split("-")[0])
+        off = 0.0
+        rest = x[len(x.split("+")[0].split("-")[0]):]
+        if rest:
+            off = float(rest)
+        if m.group(3):
+            return self.end + off
+        i = int(m.group(2)) - 1
+        b = self.beats[min(i, len(self.beats) - 1)] if self.beats else [2.0 * i, 2.0 * i + 2.0]
+        return (b[0] if m.group(1) == "L" else b[1]) + off
+
+    def keys(self, ks):
+        return sorted([[self.T(t), v] for t, v in ks], key=lambda kv: kv[0])
+
+    def path(self, spec):
+        """A path spec: "<name> path" (chain 0 or "chain": i) or a list of points ({"xyz"} or {"centre": part,
+        "z": [z0, z1], "n"}: the centroid line of that part between two heights)."""
+        if isinstance(spec, dict) and "path" in spec:
+            return Path_(resample(self.paths[spec["path"]][spec.get("chain", 0)], spec.get("step", 0.0008)))
+        pts = []
+        for p in spec:
+            if "xyz" in p:
+                pts.append(Vector(p["xyz"]))
+            elif "centre" in p:
+                ob = self.sh.parts[p["centre"]]
+                vs = [v.co for v in ob.data.vertices]
+                z0, z1 = p["z"]
+                n = p.get("n", 8)
+                for i in range(n + 1):
+                    z = z0 + (z1 - z0) * i / n
+                    band = [v for v in vs if abs(v.z - z) < 0.004]
+                    if band:
+                        c = sum(band, Vector()) / len(band)
+                        c.z = z
+                        pts.append(c)
+            elif "part" in p:
+                pts.append(self.sh.point(p)[0])
+        return Path_(resample(pts, 0.0008))
+
+    # --- materials' extra inputs
+    def glow_colour(self, n):
+        for g in self.o.get("glow", []):
+            if n in g["parts"]:
+                return g["color"]
+        return None
+
+    def region_of(self, n):
+        for r in self.o.get("regions", []):
+            if n in r["parts"]:
+                return r
+        return None
+
+    def heart_of(self, n):
+        h = self.o.get("heart")
+        return h if h and n in h.get("glow_parts", h["parts"]) else None
+
+    def node(self, part, name):
+        m = self.sh.mats[part]
+        return m.node_tree.nodes.get(name)
+
+    def key_node(self, part, name, value, k):
+        nd = self.node(part, name)
+        if nd is None:
+            return
+        nd.outputs[0].default_value = value
+        if k is not None:
+            kf(self.sh.mats[part].node_tree, f'nodes["{nd.name}"].outputs[0].default_value', 0, k, value)
+
+    def glow_keys(self, g):
+        ks = self.keys(g["keys"])
+
+        def run(t, k):
+            v = curve(ks, t)
+            for n in g["parts"]:
+                if n in self.sh.mats:
+                    self.key_node(n, "G", v, k)
+        return run
+
+    # --- geometry helpers
+    def ridges(self, ob):
+        """Vertex attribute "ridge": 1 on the trachea's outward rings, 0 in the grooves (radius vs. its neighbours
+        up and down, around the local centre line)."""
+        vs = [v.co for v in ob.data.vertices]
+        zs = sorted(v.z for v in vs)
+        z0, z1 = zs[0], zs[-1]
+        bins = 60
+        cent = []
+        for i in range(bins + 1):
+            z = z0 + (z1 - z0) * i / bins
+            band = [v for v in vs if abs(v.z - z) < (z1 - z0) / bins]
+            cent.append(sum(band, Vector()) / len(band) if band else None)
+        def centre(z):
+            i = min(bins, max(0, int(round((z - z0) / max(1e-9, z1 - z0) * bins))))
+            j = i
+            while cent[j] is None:
+                j = j - 1 if j > 0 else j + 1
+            return cent[j]
+        rad = []
+        for v in vs:
+            c = centre(v.z)
+            rad.append(math.hypot(v.x - c.x, v.y - c.y))
+        tree = kdtree.KDTree(len(vs))
+        for i, v in enumerate(vs):
+            tree.insert(v, i)
+        tree.balance()
+        out = []
+        for i, v in enumerate(vs):
+            near = tree.find_range(v, 0.0035)
+            mean = sum(rad[j] for _, j, _ in near) / max(1, len(near))
+            out.append(min(1.0, max(0.0, (rad[i] - mean) / 0.0006 + 0.5)))
+        a = ob.data.attributes.new("ridge", "FLOAT", "POINT")
+        a.data.foreach_set("value", out)
+
+    def build_region(self, r):
+        seeds = []
+        for sd in r["seeds"]:
+            if "xyz" in sd:
+                seeds.append(Vector(sd["xyz"]))
+                continue
+            chains = self.paths[sd["path"]]
+            for ci in sd.get("chains", range(len(chains))):
+                pts = resample(chains[ci], 0.001)
+                seeds += pts[int(len(pts) * sd.get("from", 0.0)):]
+        tree = kdtree.KDTree(len(seeds))
+        for i, p in enumerate(seeds):
+            tree.insert(p, i)
+        tree.balance()
+        for n in r["parts"] + r.get("_tube_parts", []):
+            if n not in self.sh.parts:
+                continue
+            me = self.sh.parts[n].data
+            a = me.attributes.get("rd") or me.attributes.new("rd", "FLOAT", "POINT")
+            a.data.foreach_set("value", [tree.find(v.co)[2] for v in me.vertices])
+        ks = self.keys(r["keys"])
+
+        def run(t, k):
+            v = curve(ks, t, -1.0)
+            for n in r["parts"] + r.get("_tube_parts", []):
+                if n in self.sh.mats:
+                    self.key_node(n, "R", v, k)
+        self.keyed.append(run)
+
+    def build_swell(self, s_):
+        ob = self.sh.parts[s_["part"]]
+        if not ob.data.shape_keys:
+            ob.shape_key_add(name="Basis", from_mix=False)
+        sk = ob.shape_key_add(name="swell", from_mix=False)
+        near = Vector(s_["near"]) if s_.get("near") else None
+        for i, v in enumerate(ob.data.vertices):
+            w = 1.0
+            if near is not None:
+                w = max(0.0, 1 - (v.co - near).length / s_["radius"]) ** 1.5
+            sk.data[i].co = v.co + v.normal * s_["by"] * w
+        ks = self.keys(s_["keys"])
+        key = ob.data.shape_keys
+
+        def run(t, k):
+            v = curve(ks, t)
+            sk.value = v
+            if k is not None:
+                kf(key, 'key_blocks["swell"].value', 0, k, v)
+        self.keyed.append(run)
+
+    def holder(self, name, p):
+        """An empty at body point p under the show's root: objects parented to it move with the assembly."""
+        e = bpy.data.objects.new(f"{self.tag}:{name}", None)
+        scene.collection.objects.link(e)
+        e.parent = self.sh.root
+        e.location = p
+        return e
+
+    # --- particles
+    def ride(self, ob, spec):
+        """Parent to the beating heart (when there is one and the spec doesn't say "ride": false), else the root."""
+        if getattr(self, "heart_e", None) is not None and spec.get("ride", True):
+            ob.parent = self.heart_e
+            ob.matrix_parent_inverse = Matrix.Translation(-self.heart_piv)
+        else:
+            ob.parent = self.sh.root
+
+    def build_flow(self, f):
+        P = self.path(f["path"])
+        n, size = f.get("n", 30), f.get("size", 0.0008)
+        rgb, strength = PARTICLE[f.get("kind", "blood")]
+        mat = glow_mat(f"{self.tag}:{f['name']}", rgb, f.get("strength", strength))
+        bm = bmesh.new()
+        bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
+        me = bpy.data.meshes.new(f"{self.tag}:{f['name']}")
+        bm.to_mesh(me)
+        bm.free()
+        for p in me.polygons:
+            p.use_smooth = True
+        me.materials.append(mat)
+        rng = random.Random(f.get("seed", 5))
+        parts = []
+        for i in range(n):
+            ob = link_obj(f"{self.tag}:{f['name']}:{i}", me)
+            self.ride(ob, f)
+            off = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))) * f.get("spread", 0.0)
+            parts.append((ob, (i + rng.uniform(-0.3, 0.3)) / n * P.length, off, size * rng.uniform(0.75, 1.2)))
+            self.extra.append(ob)
+        vks, oks = self.keys(f.get("v", [[0, 0.02]])), self.keys(f.get("osc", [[0, 0.0]]))
+        hz = f.get("hz", 0.3)
+        shows = self.keys(f.get("show", [[0, 1.0]]))
+        # distance travelled since t = -8 s, integrated finely once
+        t0, dt = -8.0, 1 / 240
+        table = [0.0]
+        for i in range(int(60 / dt)):
+            t = t0 + i * dt
+            table.append(table[-1] + (curve(vks, t) + curve(oks, t) * math.sin(2 * math.pi * hz * t)) * dt)
+
+        def D(t):
+            i = (t - t0) / dt
+            i0 = int(min(max(i, 0), len(table) - 2))
+            return table[i0] + (table[i0 + 1] - table[i0]) * (i - i0)
+        block = [self.T(f["block"][1]), f["block"][0]] if f.get("block") else None
+        drain = self.T(f["drain"]) if f.get("drain") is not None else None
+        L = P.length
+
+        def place(t):
+            out = []
+            for ob, s0, off, r in parts:
+                s = (s0 + D(t)) % L
+                if block and t > block[0]:
+                    sb = (s0 + D(block[0])) % L
+                    s = sb + D(t) - D(block[0])
+                    if sb <= block[1]:  # upstream of the clot: they pile up behind it
+                        ahead = sum(1 for _, q0, _, _ in parts if sb < (q0 + D(block[0])) % L <= block[1])
+                        s = min(s, block[1] - (ahead + 0.6) * r * 1.7)
+                    elif s > L:
+                        s = None
+                if drain is not None and t > drain:
+                    sd = (s0 + D(drain)) % L
+                    s = sd + D(t) - D(drain)
+                    if s > L:
+                        s = None
+                out.append(s)
+            return out
+
+        def run(t, k):
+            vis = curve(shows, t, 1.0)
+            for (ob, s0, off, r), s in zip(parts, place(t)):
+                if s is None:
+                    sc = 0.0
+                    p = P.at(L)[0]
+                else:
+                    p = P.at(s)[0] + off
+                    edge = min(1.0, s / (0.06 * L + 1e-6), (L - s) / (0.06 * L + 1e-6)) if not f.get("open_end") else min(1.0, s / (0.06 * L + 1e-6))
+                    sc = r * vis * max(0.0, min(1.0, edge))
+                put(ob, "location", p, k)
+                put(ob, "scale", (max(sc, 1e-5),) * 3, k)
+        self.keyed.append(run)
+
+    def build_lump(self, lp):
+        P = self.path(lp["path"])
+        kind = lp.get("kind", "food")
+        me = lump_mesh(f"{self.tag}:{lp['name']}", lp["size"], kind, lp.get("seed", 3))
+        m = organ_mat(f"{self.tag}:{lp['name']}", kind, glow=lp.get("glow"))
+        me.materials.append(m)
+        ob = link_obj(f"{self.tag}:{lp['name']}", me)
+        self.ride(ob, lp)
+        self.sh.parts[lp["name"]], self.sh.mats[lp["name"]], self.sh.group_of[lp["name"]] = ob, m, 0
+        self.extra.append(ob)
+        at, grow = self.keys(lp["at"]), self.keys(lp.get("grow", [[0, 1.0]]))
+        jolts = [[self.T(t), a] for t, a in lp.get("jolts", [])]
+        glows = self.keys(lp.get("glow_keys", [[0, 0.0]]))
+        spin = lp.get("spin", 0.0)
+        L = P.length
+
+        def run(t, k):
+            s = curve(at, t) * (L if lp.get("frac") else 1.0)
+            p, tan = P.at(s)
+            for tj, a in jolts:  # a quick push back up the path, easing back
+                u = t - tj
+                if 0 <= u < 0.28:
+                    p = p - tan * a * math.sin(math.pi * u / 0.28)
+            g = curve(grow, t)
+            put(ob, "location", p, k)
+            put(ob, "scale", (max(g, 1e-5),) * 3, k)
+            rot = tan.to_track_quat("Z", "Y").to_euler()
+            rot.z += spin * t
+            put(ob, "rotation_euler", rot, k)
+            if lp.get("glow"):
+                self.key_node(lp["name"], "G", curve(glows, t), k)
+        self.keyed.append(run)
+
+    # --- heart
+    def build_heart(self):
+        h = self.o.get("heart")
+        if not h:
+            return
+        piv = self.sh.point(h["pivot"])[0]
+        e = self.holder("heartbeat", piv)
+        self.heart_e, self.heart_piv = e, piv
+        for n in h["parts"] + h.get("ride", []):
+            ob = self.sh.parts[n]
+            ob.parent = e
+            ob.matrix_parent_inverse = Matrix.Translation(-piv)
+        jit = self.holder("vf-noise", piv)
+        tex = bpy.data.textures.new(f"{self.tag}:vf", "CLOUDS")
+        tex.noise_scale = h.get("vf_scale", 0.012)
+        mods = []
+        for n in h["parts"]:
+            ob = self.sh.parts[n]
+            md = ob.modifiers.new("vf", "DISPLACE")
+            md.texture, md.texture_coords, md.texture_coords_object = tex, "OBJECT", jit
+            md.strength = 0.0
+            mods.append(ob)
+        push = h.get("push")
+        if push:
+            pe = self.holder("push", Vector())
+            for n in push["parts"]:
+                ob = self.sh.parts[n]
+                ob.parent = pe
+                ob.matrix_parent_inverse = Matrix()
+        rhythm = [[self.T(a), self.T(b), mode] for a, b, mode in h["rhythm"]]
+        rng = random.Random(11)
+        jumps = [Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))) * 0.05 for _ in range(4000)]
+        glow_parts = [n for n in h.get("glow_parts", h["parts"]) if n in self.sh.mats]
+        hz_beat, hz_cpr = h.get("hz", 1.2), h.get("cpr_hz", 1.85)
+
+        def mode_at(t):
+            if t < rhythm[0][0]:
+                return rhythm[0][2], t - rhythm[0][0] + 9.0, 9.0
+            for a, b, mode in rhythm:
+                if a <= t < b:
+                    return mode, t - a, b - t
+            return rhythm[-1][2], t - rhythm[-1][0], 9.0
+
+        def run(t, k):
+            mode, since, left = mode_at(t)
+            sx = sy = sz = 1.0
+            vf, flick, wave, front = 0.0, 0.0, 0.0, -1.0
+            depth = 0.0
+            if mode == "beat":
+                ph = (since * hz_beat) % 1.0
+                sq = math.exp(-((ph - 0.32) / 0.12) ** 2)  # the ventricles squeeze about a third into each beat
+                sx, sy, sz = 1 - 0.06 * sq, 1 - 0.06 * sq, 1 - 0.035 * sq
+                front, wave = ph * 1.6 - 0.15, 3.5
+            elif mode == "vf":
+                ramp = min(1.0, since / 0.35)
+                vf, flick = h.get("vf_by", 0.0016) * ramp, 7.0 * ramp
+                sx = 1 + 0.012 * math.sin(t * 47.0) * ramp
+                sy = 1 + 0.012 * math.sin(t * 53.0 + 1) * ramp
+            elif mode == "cpr":
+                ph = (since * hz_cpr) % 1.0
+                sq = math.sin(math.pi * min(1.0, ph / 0.5)) if ph < 0.5 else 0.0  # push half the cycle, full recoil
+                sy, sx, sz = 1 - 0.22 * sq, 1 + 0.06 * sq, 1 + 0.03 * sq
+                depth = sq
+                vf, flick = h.get("vf_by", 0.0016) * 0.7, 4.0
+            e.scale = (sx, sy, sz)
+            if k is not None:
+                for i, x in enumerate(e.scale):
+                    kf(e, "scale", i, k, x)
+            fr = int(t * 30 * 0.5)  # the quiver pattern jumps every other frame
+            put(jit, "location", piv + jumps[fr % len(jumps)] * (1 if vf else 0), k)
+            for ob in mods:
+                md = ob.modifiers["vf"]
+                md.strength = vf
+                if k is not None:
+                    kf(ob, 'modifiers["vf"].strength', 0, k, vf)
+            for n in glow_parts:
+                self.key_node(n, "F", front, k)
+                self.key_node(n, "W", wave, k)
+                self.key_node(n, "E", flick, k)
+                nd = self.node(n, "O")
+                if nd is not None:
+                    nd.inputs["Location"].default_value = jumps[(fr * 7) % len(jumps)] * 3
+                    if k is not None:
+                        for i in range(3):
+                            kf(self.sh.mats[n].node_tree, f'nodes["{nd.name}"].inputs[1].default_value', i, k,
+                               nd.inputs["Location"].default_value[i])
+            if push:
+                put(pe, "location", Vector(push["by"]) * depth, k)
+        self.keyed.append(run)
+
+    def build_shock(self, sp):
+        a, b = self.sh.point(sp["pads"][0])[0], self.sh.point(sp["pads"][1])[0]
+        on, at = self.T(sp["on"]), self.T(sp["t"])
+        pads = []
+        for i, (p, rot) in enumerate(((a, sp.get("rot", [[0, 0, 0], [0, 0, 0]])[0]), (b, sp.get("rot", [[0, 0, 0], [0, 0, 0]])[1]))):
+            bm = bmesh.new()
+            bmesh.ops.create_cube(bm, size=1.0)
+            for v in bm.verts:
+                v.co = Vector((v.co.x * sp.get("pad", [0.05, 0.004, 0.07])[0], v.co.y * sp.get("pad", [0.05, 0.004, 0.07])[1],
+                               v.co.z * sp.get("pad", [0.05, 0.004, 0.07])[2]))
+            bmesh.ops.bevel(bm, geom=bm.edges[:], offset=0.0018, segments=4, affect="EDGES")
+            me = bpy.data.meshes.new(f"{self.tag}:pad{i}")
+            bm.to_mesh(me)
+            bm.free()
+            me.materials.append(organ_mat(f"{self.tag}:pad{i}", "pad", glow=(0.6, 0.85, 1.0)))
+            ob = link_obj(f"{self.tag}:pad{i}", me)
+            ob.parent = self.sh.root
+            ob.location = p
+            ob.rotation_euler = Euler([math.radians(x) for x in rot])
+            self.sh.parts[f"Pad {i}"], self.sh.mats[f"Pad {i}"] = ob, me.materials[0]
+            pads.append(ob)
+            self.extra.append(ob)
+        bolts = []
+        rng = random.Random(4)
+        for j in range(3):  # jagged bolts between the pads
+            pts = []
+            for i in range(25):
+                f = i / 24
+                q = a.lerp(b, f)
+                if 0 < i < 24:
+                    q = q + Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))) * 0.009 * math.sin(math.pi * f)
+                pts.append(q)
+            me = tube_mesh(f"{self.tag}:bolt{j}", pts, 0.0012, 0.0012, seg=6)
+            me.materials.append(glow_mat(f"{self.tag}:bolt{j}", (0.65, 0.85, 1.0), 40.0))
+            ob = link_obj(f"{self.tag}:bolt{j}", me)
+            ob.parent = self.sh.root
+            bolts.append(ob)
+            self.extra.append(ob)
+        heart_parts = [n for n in (self.o.get("heart") or {}).get("parts", []) if n in self.sh.mats]
+
+        def run(t, k):
+            for ob in pads:
+                put(ob, "scale", (1.0 if t >= on else 1e-5,) * 3, k)
+            for j, ob in enumerate(bolts):
+                u = t - at - 0.04 * j
+                lit = 0 <= u < 0.22 and int(u * 60) % 3 != 2
+                put(ob, "scale", (1.0 if lit else 1e-5,) * 3, k)
+            fl = max(0.0, 1 - abs(t - at - 0.08) / 0.2)
+            for i in range(2):
+                self.key_node(f"Pad {i}", "G", 6.0 * fl, k)
+            for n in heart_parts:
+                if self.node(n, "G") is not None:
+                    self.key_node(n, "G", 4.0 * fl, k)
+        self.keyed.append(run)
+
+    def build_section(self, sc):
+        """A slice of the airway turned to face the camera: a C of cartilage, the pink lining inside it and, in the
+        middle, the opening air goes through (a pale blue disc) that shrinks as the lining swells."""
+        c = Vector(sc["at"])
+        rot = Euler([math.radians(a) for a in self.sh.s.get("orient", [0, 0, 0])]).to_matrix()
+        towards = rot.inverted() @ Vector((0, -1, 0))  # the camera's side, in body coordinates
+        up = rot.inverted() @ Vector((0, 0, 1))
+        side = up.cross(towards).normalized()
+        R = sc.get("r", 0.012)
+        e = self.holder("section", c)
+        e.rotation_euler = Matrix((side, up, towards)).transposed().to_euler()
+        def ring(name, r0, r1, a0, a1, depth, kind, seg=64):
+            bm = bmesh.new()
+            rows = []
+            for i in range(seg + 1):
+                a = math.radians(a0 + (a1 - a0) * i / seg)
+                rows.append([bm.verts.new(Vector((r * math.cos(a), r * math.sin(a), z))) for r, z in
+                             ((r0, -depth), (r1, -depth), (r1, depth), (r0, depth))])
+            for p, q in zip(rows, rows[1:]):
+                for j in range(4):
+                    bm.faces.new((p[j], p[(j + 1) % 4], q[(j + 1) % 4], q[j]))
+            if a1 - a0 < 360:
+                bm.faces.new(rows[0][::-1])
+                bm.faces.new(rows[-1])
+            bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-7)
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            me = bpy.data.meshes.new(name)
+            bm.to_mesh(me)
+            bm.free()
+            for p in me.polygons:
+                p.use_smooth = True
+            m = organ_mat(name, kind, glow=(1.0, 0.25, 0.15) if kind == "mucosa" else None)
+            me.materials.append(m)
+            ob = link_obj(name, me)
+            ob.parent = e
+            self.extra.append(ob)
+            return ob, m
+        # the C opens at the back (the trachealis muscle closes it); "up" on screen is the front of the neck here
+        cart, _ = ring(f"{self.tag}:sec-cart", R * 0.78, R, -60, 240, R * 0.22, "cartilage")
+        back, _ = ring(f"{self.tag}:sec-back", R * 0.80, R * 0.9, 240, 300, R * 0.2, "esophagus")
+        lining, lm = ring(f"{self.tag}:sec-lining", R * 0.58, R * 0.8, 0, 360, R * 0.2, "mucosa")
+        self.sh.parts["Section"], self.sh.mats["Section"] = lining, lm
+        # the lining's inner edge moves in as it swells (a shape key), the opening disc shrinks with it
+        lining.shape_key_add(name="Basis", from_mix=False)
+        sk = lining.shape_key_add(name="swell", from_mix=False)
+        for i, v in enumerate(lining.data.vertices):
+            r = math.hypot(v.co.x, v.co.y)
+            if r < R * 0.62:
+                k_ = (R * 0.16) / r
+                sk.data[i].co = Vector((v.co.x * k_, v.co.y * k_, v.co.z * 1.05))
+        bm = bmesh.new()
+        bmesh.ops.create_circle(bm, cap_ends=True, segments=48, radius=R * 0.58)
+        me = bpy.data.meshes.new(f"{self.tag}:sec-air")
+        bm.to_mesh(me)
+        bm.free()
+        am = glow_mat(f"{self.tag}:sec-air", (0.45, 0.78, 1.0), 2.2)
+        me.materials.append(am)
+        air = link_obj(f"{self.tag}:sec-air", me)
+        air.parent = e
+        self.extra.append(air)
+        opens = self.keys(sc["open"])
+        glows = self.keys(sc.get("glow", [[0, 0.0]]))
+        key = lining.data.shape_keys
+
+        def run(t, k):
+            f = curve(opens, t, 1.0)  # 1 open, 0 shut
+            sk.value = 1 - f
+            if k is not None:
+                kf(key, 'key_blocks["swell"].value', 0, k, 1 - f)
+            r = max(1e-4, (0.16 + 0.42 * f) / 0.58)
+            put(air, "scale", (r, r, 1.0), k)
+            self.key_node("Section", "G", curve(glows, t), k)
+        self.keyed.append(run)
+
+    def pose(self, t, k):
+        for run in self.keyed:
+            run(t, k)
+
+
+def _oinit(self, name, s, tag):
+    o = s.get("organ")
+    if not o:
+        return _organ_init(self, name, s, tag)
+    later = {key: s[key] for key in ("pin",) if "obj" in s.get(key, {})}
+    _organ_init(self, name, {**s, **{key: {"xyz": [0, 0, 0]} for key in later}}, tag)
+    self.organ = Organ(self, o, tag, name)
+    if s.get("flash_window"):
+        self.s["flash_window"] = [self.organ.T(x) for x in s["flash_window"]]
+    if "chart_t" in s and name in SHOWS:
+        SHOWS[name]["chart_t"] = self.organ.T(s["chart_t"])
+    if "pin" in later:
+        self.pin_obj, self.pin_co = self.parts[later["pin"]["obj"]], Vector(later["pin"].get("local", [0, 0, 0]))
+
+
+def _ovisible(self, t_event):
+    out = _organ_visible(self, t_event)
+    org = getattr(self, "organ", None)
+    return out + [o for o in org.extra if o not in out] if org else out
+
+
+def _opose(self, t_event, k=None):
+    _organ_pose(self, t_event, k)
+    org = getattr(self, "organ", None)
+    if org:
+        org.pose(t_event, k)
+
+
+def _oall(self):
+    org = getattr(self, "organ", None)
+    return self.objs + ([o for o in org.extra if o not in self.objs] if org else [])
+
+
+Show.__init__, Show.visible, Show.pose, Show.all_objects = _oinit, _ovisible, _opose, _oall
+# --- end organs
+
 SHOWN = {n: Show(n, s, n) for n, s in SHOWS.items()}
 
 

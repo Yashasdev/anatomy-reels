@@ -42,128 +42,433 @@
      "then give five back blows and five abdominal thrusts."
     ],
     "show": {
-     "model": "neck",
+     "model": "airway",
      "parts": [
-      "Atlas (C1)",
-      "Axis (C2)",
-      "Clavicle.r",
-      "Ethmoid bone",
-      "First rib.r",
-      "Frontal bone",
-      "Lacrimal bone.l",
-      "Lacrimal bone.r",
+      "Trachea",
+      "Thyroid cartilage",
+      "Cricoid cartilage",
+      "Epiglottis",
+      "Hyoid bone",
+      "Tongue",
+      "Arytenoid cartilage.l",
+      "Arytenoid cartilage.r",
+      "Median thyrohyoid ligament",
+      "Soft palate",
+      "Uvula of palate",
+      "Oesophagus",
       "Mandible",
-      "Manubrium of sternum",
-      "Maxilla.l",
-      "Maxilla.r",
-      "Nasal bone.l",
-      "Nasal bone.r",
-      "Occipital bone",
-      "Palatine bone.l",
-      "Palatine bone.r",
-      "Parietal bone.l",
-      "Parietal bone.r",
-      "Sphenoid bone",
-      "Temporal bone.l",
-      "Temporal bone.r",
+      "Axis (C2)",
       "Vertebra C3",
       "Vertebra C4",
       "Vertebra C5",
       "Vertebra C6",
-      "Vertebra C7",
-      "Vertebra T1",
-      "Vertebra T2",
-      "Vertebra T3",
-      "Vertebra T4",
-      "Vertebra T5",
-      "Vertebra T6",
-      "Vomer",
-      "Zygomatic bone.l",
-      "Zygomatic bone.r"
+      "Vertebra C7"
      ],
      "orient": [
       0,
       0,
-      70
+      62
      ],
      "frame": [
       [
-       -0.08,
-       -0.11,
-       1.33
+       -0.03,
+       -0.085,
+       1.355
       ],
       [
-       0.08,
-       0.09,
-       1.63
+       0.03,
+       0.02,
+       1.565
       ]
      ],
-     "bands": [
-      {
-       "name": "Windpipe",
-       "from": {
-        "xyz": [
-         0.0,
-         -0.036,
-         1.505
+     "smooth": [
+      "Tongue"
+     ],
+     "organ": {
+      "tissue": {
+       "Trachea": "trachea",
+       "Thyroid cartilage": "cartilage",
+       "Cricoid cartilage": "cartilage",
+       "Epiglottis": "mucosa",
+       "Hyoid bone": "bone",
+       "Tongue": "tongue",
+       "Arytenoid cartilage.l": "cartilage",
+       "Arytenoid cartilage.r": "cartilage",
+       "Median thyrohyoid ligament": "cartilage",
+       "Soft palate": "mucosa",
+       "Uvula of palate": "mucosa",
+       "Oesophagus": "esophagus",
+       "Mandible": "bone",
+       "Axis (C2)": "bone",
+       "Vertebra C3": "bone",
+       "Vertebra C4": "bone",
+       "Vertebra C5": "bone",
+       "Vertebra C6": "bone",
+       "Vertebra C7": "bone"
+      },
+      "alpha": {
+       "Trachea": 0.5,
+       "Thyroid cartilage": 0.45,
+       "Cricoid cartilage": 0.5,
+       "Median thyrohyoid ligament": 0.4,
+       "Mandible": 0.16,
+       "Axis (C2)": 0.14,
+       "Vertebra C3": 0.14,
+       "Vertebra C4": 0.14,
+       "Vertebra C5": 0.14,
+       "Vertebra C6": 0.14,
+       "Vertebra C7": 0.14,
+       "Hyoid bone": 0.5
+      },
+      "clip": {
+       "Oesophagus": 1.36
+      },
+      "flows": [
+       {
+        "hz": 0.6,
+        "spread": 0.0028,
+        "n": 46,
+        "size": 0.0011,
+        "kind": "air",
+        "path": [
+         {
+          "xyz": [
+           0,
+           -0.074,
+           1.549
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.05,
+           1.551
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.026,
+           1.546
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.012,
+           1.533
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.011,
+           1.514
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.013,
+           1.496
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.016,
+           1.479
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.012,
+           1.466
+          ]
+         },
+         {
+          "centre": "Trachea",
+          "z": [
+           1.455,
+           1.37
+          ],
+          "n": 8
+         }
+        ],
+        "open_end": true,
+        "name": "Air",
+        "osc": [
+         [
+          0.9,
+          0.11
+         ],
+         [
+          1.25,
+          0.0
+         ],
+         [
+          "E3-0.5",
+          0.0
+         ],
+         [
+          "E3",
+          0.11
+         ]
+        ],
+        "show": [
+         [
+          1.2,
+          1.0
+         ],
+         [
+          1.9,
+          0.35
+         ],
+         [
+          "E3-0.5",
+          0.35
+         ],
+         [
+          "E3",
+          1.0
+         ]
         ]
-       },
-       "to": {
-        "xyz": [
-         0.0,
-         -0.027,
-         1.37
+       }
+      ],
+      "lumps": [
+       {
+        "name": "Food",
+        "kind": "food",
+        "size": [
+         0.0072,
+         0.0068,
+         0.0088
+        ],
+        "path": [
+         {
+          "xyz": [
+           0,
+           -0.074,
+           1.549
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.05,
+           1.551
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.026,
+           1.546
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.012,
+           1.533
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.011,
+           1.514
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.013,
+           1.496
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.016,
+           1.479
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.012,
+           1.466
+          ]
+         },
+         {
+          "centre": "Trachea",
+          "z": [
+           1.455,
+           1.37
+          ],
+          "n": 8
+         }
+        ],
+        "at": [
+         [
+          -0.3,
+          0.0
+         ],
+         [
+          0.15,
+          0.03
+         ],
+         [
+          0.75,
+          0.1
+         ],
+         [
+          1.25,
+          0.147
+         ],
+         [
+          "L3+1.6",
+          0.147
+         ],
+         [
+          "L3+2.5",
+          0.13499999999999998
+         ],
+         [
+          "E3-0.55",
+          0.127
+         ],
+         [
+          "E3-0.25",
+          0.02
+         ]
+        ],
+        "grow": [
+         [
+          -0.3,
+          1.0
+         ],
+         [
+          "E3-0.35",
+          1.0
+         ],
+         [
+          "E3-0.1",
+          0.0
+         ]
+        ],
+        "jolts": [
+         [
+          "L3+0.3",
+          0.0016
+         ],
+         [
+          "L3+0.6",
+          0.0016
+         ],
+         [
+          "L3+0.9",
+          0.0016
+         ],
+         [
+          "L3+1.2",
+          0.0016
+         ],
+         [
+          "L3+1.5",
+          0.0016
+         ],
+         [
+          "L3+1.8",
+          0.003
+         ],
+         [
+          "L3+2.1",
+          0.003
+         ],
+         [
+          "L3+2.4",
+          0.003
+         ],
+         [
+          "L3+2.7",
+          0.003
+         ]
+        ],
+        "glow": [
+         1.0,
+         0.18,
+         0.1
+        ],
+        "glow_keys": [
+         [
+          1.2,
+          0.0
+         ],
+         [
+          1.5,
+          1.2
+         ],
+         [
+          "E3-0.6",
+          1.2
+         ],
+         [
+          "E3-0.4",
+          0.0
+         ]
         ]
-       },
-       "width": 0.018,
-       "thick": 0.016,
-       "kind": "cartilage"
-      }
-     ],
-     "blobs": [
-      {
-       "name": "Food",
-       "at": {
-        "xyz": [
-         0.0,
-         -0.036,
-         1.486
+       }
+      ],
+      "glow": [
+       {
+        "parts": [
+         "Trachea"
+        ],
+        "color": [
+         1.0,
+         0.12,
+         0.08
+        ],
+        "keys": [
+         [
+          1.2,
+          0.0
+         ],
+         [
+          1.6,
+          0.5
+         ],
+         [
+          "E3-0.5",
+          0.5
+         ],
+         [
+          "E3",
+          0.0
+         ]
         ]
-       },
-       "size": [
-        0.0075,
-        0.0075,
-        0.009
-       ],
-       "kind": "nucleus",
-       "grow": [
-        0.0,
-        0.3
-       ]
-      }
-     ],
-     "lit": [
-      "Food"
-     ],
-     "hurt": [
-      "Windpipe"
-     ],
+       }
+      ]
+     },
      "pin": {
-      "part": "Food",
-      "at": [
-       0.5,
-       0.5,
-       0.5
-      ]
+      "obj": "Food"
      },
      "focus": {
       "xyz": [
        0.0,
-       -0.036,
-       1.486
+       -0.016,
+       1.482
       ]
      },
-     "zoom": 0.6
+     "zoom": 0.62,
+     "flash_window": [
+      0.2,
+      1.4
+     ],
+     "chart_t": "L2+0.5"
     }
    },
    {
@@ -180,128 +485,409 @@
      "Call [911](nˈaɪn wˈʌn wˈʌn) now, and help them use their epinephrine auto-injector."
     ],
     "show": {
-     "model": "neck",
+     "model": "airway",
      "parts": [
-      "Atlas (C1)",
-      "Axis (C2)",
-      "Clavicle.r",
-      "Ethmoid bone",
-      "First rib.r",
-      "Frontal bone",
-      "Lacrimal bone.l",
-      "Lacrimal bone.r",
-      "Mandible",
-      "Manubrium of sternum",
-      "Maxilla.l",
-      "Maxilla.r",
-      "Nasal bone.l",
-      "Nasal bone.r",
-      "Occipital bone",
-      "Palatine bone.l",
-      "Palatine bone.r",
-      "Parietal bone.l",
-      "Parietal bone.r",
-      "Sphenoid bone",
-      "Temporal bone.l",
-      "Temporal bone.r",
-      "Vertebra C3",
-      "Vertebra C4",
-      "Vertebra C5",
-      "Vertebra C6",
-      "Vertebra C7",
-      "Vertebra T1",
-      "Vertebra T2",
-      "Vertebra T3",
-      "Vertebra T4",
-      "Vertebra T5",
-      "Vertebra T6",
-      "Vomer",
-      "Zygomatic bone.l",
-      "Zygomatic bone.r"
+      "Trachea",
+      "Thyroid cartilage",
+      "Cricoid cartilage",
+      "Epiglottis",
+      "Hyoid bone",
+      "Tongue",
+      "Arytenoid cartilage.l",
+      "Arytenoid cartilage.r",
+      "Median thyrohyoid ligament",
+      "Soft palate",
+      "Uvula of palate",
+      "Oesophagus",
+      "Mandible"
      ],
      "orient": [
       0,
       0,
-      55
+      48
      ],
      "frame": [
       [
-       -0.08,
-       -0.11,
-       1.33
+       -0.03,
+       -0.085,
+       1.355
       ],
       [
-       0.08,
-       0.09,
-       1.63
+       0.03,
+       0.02,
+       1.565
       ]
      ],
-     "bands": [
-      {
-       "name": "Windpipe",
-       "from": {
-        "xyz": [
-         0.0,
-         -0.036,
-         1.505
-        ]
-       },
-       "to": {
-        "xyz": [
-         0.0,
-         -0.027,
-         1.37
-        ]
-       },
-       "width": 0.018,
-       "thick": 0.016,
-       "kind": "cartilage"
-      }
+     "smooth": [
+      "Tongue"
      ],
-     "blobs": [
-      {
-       "name": "Swelling",
-       "at": {
-        "xyz": [
-         0.0,
-         -0.037,
-         1.49
+     "organ": {
+      "tissue": {
+       "Trachea": "trachea",
+       "Thyroid cartilage": "cartilage",
+       "Cricoid cartilage": "cartilage",
+       "Epiglottis": "mucosa",
+       "Hyoid bone": "bone",
+       "Tongue": "tongue",
+       "Arytenoid cartilage.l": "cartilage",
+       "Arytenoid cartilage.r": "cartilage",
+       "Median thyrohyoid ligament": "cartilage",
+       "Soft palate": "mucosa",
+       "Uvula of palate": "mucosa",
+       "Oesophagus": "esophagus",
+       "Mandible": "bone",
+       "Axis (C2)": "bone",
+       "Vertebra C3": "bone",
+       "Vertebra C4": "bone",
+       "Vertebra C5": "bone",
+       "Vertebra C6": "bone",
+       "Vertebra C7": "bone"
+      },
+      "alpha": {
+       "Trachea": 0.5,
+       "Thyroid cartilage": 0.45,
+       "Cricoid cartilage": 0.5,
+       "Median thyrohyoid ligament": 0.4,
+       "Mandible": 0.16,
+       "Axis (C2)": 0.14,
+       "Vertebra C3": 0.14,
+       "Vertebra C4": 0.14,
+       "Vertebra C5": 0.14,
+       "Vertebra C6": 0.14,
+       "Vertebra C7": 0.14,
+       "Hyoid bone": 0.5
+      },
+      "clip": {
+       "Oesophagus": 1.36
+      },
+      "swell": [
+       {
+        "part": "Tongue",
+        "by": 0.0042,
+        "keys": [
+         [
+          0.7,
+          0.0
+         ],
+         [
+          "E2",
+          1.0
+         ],
+         [
+          "L3+1.9",
+          1.0
+         ],
+         [
+          "E3",
+          0.25
+         ]
         ]
        },
-       "size": [
-        0.017,
-        0.014,
-        0.024
+       {
+        "part": "Epiglottis",
+        "by": 0.0024,
+        "keys": [
+         [
+          0.9,
+          0.0
+         ],
+         [
+          "E2",
+          1.0
+         ],
+         [
+          "L3+2.0",
+          1.0
+         ],
+         [
+          "E3",
+          0.3
+         ]
+        ]
+       },
+       {
+        "part": "Uvula of palate",
+        "by": 0.0018,
+        "keys": [
+         [
+          0.9,
+          0.0
+         ],
+         [
+          "E2",
+          1.0
+         ],
+         [
+          "L3+2.0",
+          1.0
+         ],
+         [
+          "E3",
+          0.3
+         ]
+        ]
+       },
+       {
+        "part": "Soft palate",
+        "by": 0.0012,
+        "keys": [
+         [
+          0.9,
+          0.0
+         ],
+         [
+          "E2",
+          1.0
+         ],
+         [
+          "L3+2.0",
+          1.0
+         ],
+         [
+          "E3",
+          0.3
+         ]
+        ]
+       }
+      ],
+      "glow": [
+       {
+        "parts": [
+         "Tongue",
+         "Epiglottis",
+         "Uvula of palate",
+         "Soft palate"
+        ],
+        "color": [
+         1.0,
+         0.16,
+         0.1
+        ],
+        "keys": [
+         [
+          0.7,
+          0.0
+         ],
+         [
+          "E2",
+          1.6
+         ],
+         [
+          "L3+1.8",
+          1.6
+         ],
+         [
+          "L3+2.4",
+          0.0
+         ]
+        ]
+       },
+       {
+        "parts": [
+         "Trachea",
+         "Thyroid cartilage",
+         "Cricoid cartilage"
+        ],
+        "color": [
+         1.0,
+         0.75,
+         0.2
+        ],
+        "keys": [
+         [
+          "L3+1.6",
+          0.0
+         ],
+         [
+          "L3+2.1",
+          1.2
+         ],
+         [
+          "E3",
+          0.0
+         ]
+        ]
+       }
+      ],
+      "flows": [
+       {
+        "hz": 0.6,
+        "spread": 0.0028,
+        "n": 46,
+        "size": 0.0011,
+        "kind": "air",
+        "path": [
+         {
+          "xyz": [
+           0,
+           -0.074,
+           1.549
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.05,
+           1.551
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.026,
+           1.546
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.012,
+           1.533
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.011,
+           1.514
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.013,
+           1.496
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.016,
+           1.479
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.012,
+           1.466
+          ]
+         },
+         {
+          "centre": "Trachea",
+          "z": [
+           1.455,
+           1.37
+          ],
+          "n": 8
+         }
+        ],
+        "open_end": true,
+        "name": "Air",
+        "osc": [
+         [
+          0.7,
+          0.11
+         ],
+         [
+          "E2",
+          0.025
+         ],
+         [
+          "L3+2.0",
+          0.025
+         ],
+         [
+          "E3",
+          0.1
+         ]
+        ],
+        "show": [
+         [
+          0.7,
+          1.0
+         ],
+         [
+          "E2",
+          0.45
+         ],
+         [
+          "L3+2.0",
+          0.45
+         ],
+         [
+          "E3",
+          1.0
+         ]
+        ]
+       }
+      ],
+      "section": {
+       "at": [
+        0.024,
+        -0.036,
+        1.452
        ],
-       "kind": "disc",
-       "grow": [
-        0.0,
-        1.2
+       "r": 0.014,
+       "open": [
+        [
+         0.7,
+         1.0
+        ],
+        [
+         "E2",
+         0.12
+        ],
+        [
+         "L3+2.0",
+         0.12
+        ],
+        [
+         "E3",
+         0.85
+        ]
+       ],
+       "glow": [
+        [
+         0.7,
+         0.0
+        ],
+        [
+         "E2",
+         0.8
+        ],
+        [
+         "L3+2.0",
+         0.8
+        ],
+        [
+         "E3",
+         0.0
+        ]
        ]
       }
-     ],
-     "lit": [
-      "Windpipe"
-     ],
-     "hurt": [
-      "Swelling"
-     ],
+     },
      "pin": {
-      "part": "Swelling",
+      "part": "Tongue",
       "at": [
        0.5,
-       0.5,
-       0.5
+       0.75,
+       0.9
       ]
      },
      "focus": {
       "xyz": [
        0.0,
-       -0.037,
+       -0.03,
        1.49
       ]
      },
-     "zoom": 0.6
+     "zoom": 0.7,
+     "flash_window": [
+      0.7,
+      "E2"
+     ],
+     "chart_t": "E2"
     }
    },
    {
@@ -319,7 +905,64 @@
      "Call [911](nˈaɪn wˈʌn wˈʌn) now, and note when symptoms started."
     ],
     "show": {
-     "model": "brain",
+     "model": "brain_arteries",
+     "parts": [
+      "Amygdaloid body.l",
+      "Angular gyrus.l",
+      "Anterior quadrangular lobule.l",
+      "Biventral lobule.l",
+      "Caudate nucleus.l",
+      "Cingulate gyrus (Posteroventral part*).l",
+      "Cingulate gyrus and sulcus (Middle anterior part).l",
+      "Cingulate gyrus and sulcus (Middle posterior part).l",
+      "Cingulate gyrus and sulcus (Posterior dorsal part).l",
+      "Cuneus.l",
+      "Flocculus.l",
+      "Fornix.l",
+      "Gracile lobule.l",
+      "Hippocampus.l",
+      "Inferior colliculus.l",
+      "Inferior occipital gyrus and sulcus*.l",
+      "Inferior semilunar lobule.l",
+      "Inferior temporal gyrus.l",
+      "Insula (Subcentral gyrus and ant. and post. sulci*).l",
+      "Lateral occipital gyrus (Middle occipital gyrus*).l",
+      "Lateral occipitotemporal gyrus.l",
+      "Lingual gyrus.l",
+      "Medial occipitotemporal gyrus (Parahippocampal*).l",
+      "Medulla oblongata.l",
+      "Midbrain.l",
+      "Middle frontal gyrus.l",
+      "Middle temporal gyrus.l",
+      "Occipital pole.l",
+      "Opercular part of inferior frontal gyrus.l",
+      "Optic chiasm.l",
+      "Orbital gyri (Frontomarginal gyrus and sulcus*).l",
+      "Orbital gyri.l",
+      "Orbital part of  inferior frontal gyrus.l",
+      "Paracentral gyrus and sulcus*.l",
+      "Pons.l",
+      "Postcentral gyrus.l",
+      "Posterior quadrangular lobule.l",
+      "Precentral gyrus.l",
+      "Precuneus.l",
+      "Putamen.l",
+      "Straight gyrus (Gyrus rectus).l",
+      "Superior colliculus.l",
+      "Superior frontal gyrus.l",
+      "Superior occipital gyri.l",
+      "Superior parietal lobule.l",
+      "Superior semilunar lobule.l",
+      "Superior temporal gyrus (Lateral part).l",
+      "Supramarginal gyrus.l",
+      "Temporal pole.l",
+      "Thalamus.l",
+      "Tonsil of cerebellum.l",
+      "Transverse frontopolar gyrus and sulcus*.l",
+      "Transverse temporal gyri.l",
+      "Triangular part of inferior frontal gyrus.l",
+      "Wing of central lobule.l"
+     ],
      "orient": [
       0,
       0,
@@ -337,75 +980,703 @@
        1.7
       ]
      ],
-     "bands": [
-      {
-       "name": "Blood vessel",
-       "from": {
-        "xyz": [
-         0.0705,
-         -0.034,
-         1.627
+     "organ": {
+      "tissue": {
+       "Amygdaloid body.l": "brain",
+       "Angular gyrus.l": "brain",
+       "Anterior quadrangular lobule.l": "brain",
+       "Biventral lobule.l": "brain",
+       "Caudate nucleus.l": "brain",
+       "Cingulate gyrus (Posteroventral part*).l": "brain",
+       "Cingulate gyrus and sulcus (Middle anterior part).l": "brain",
+       "Cingulate gyrus and sulcus (Middle posterior part).l": "brain",
+       "Cingulate gyrus and sulcus (Posterior dorsal part).l": "brain",
+       "Cuneus.l": "brain",
+       "Flocculus.l": "brain",
+       "Fornix.l": "brain",
+       "Gracile lobule.l": "brain",
+       "Hippocampus.l": "brain",
+       "Inferior colliculus.l": "brain",
+       "Inferior occipital gyrus and sulcus*.l": "brain",
+       "Inferior semilunar lobule.l": "brain",
+       "Inferior temporal gyrus.l": "brain",
+       "Insula (Subcentral gyrus and ant. and post. sulci*).l": "brain",
+       "Lateral occipital gyrus (Middle occipital gyrus*).l": "brain",
+       "Lateral occipitotemporal gyrus.l": "brain",
+       "Lingual gyrus.l": "brain",
+       "Medial occipitotemporal gyrus (Parahippocampal*).l": "brain",
+       "Medulla oblongata.l": "brain",
+       "Midbrain.l": "brain",
+       "Middle frontal gyrus.l": "brain",
+       "Middle temporal gyrus.l": "brain",
+       "Occipital pole.l": "brain",
+       "Opercular part of inferior frontal gyrus.l": "brain",
+       "Optic chiasm.l": "brain",
+       "Orbital gyri (Frontomarginal gyrus and sulcus*).l": "brain",
+       "Orbital gyri.l": "brain",
+       "Orbital part of  inferior frontal gyrus.l": "brain",
+       "Paracentral gyrus and sulcus*.l": "brain",
+       "Pons.l": "brain",
+       "Postcentral gyrus.l": "brain",
+       "Posterior quadrangular lobule.l": "brain",
+       "Precentral gyrus.l": "brain",
+       "Precuneus.l": "brain",
+       "Putamen.l": "brain",
+       "Straight gyrus (Gyrus rectus).l": "brain",
+       "Superior colliculus.l": "brain",
+       "Superior frontal gyrus.l": "brain",
+       "Superior occipital gyri.l": "brain",
+       "Superior parietal lobule.l": "brain",
+       "Superior semilunar lobule.l": "brain",
+       "Superior temporal gyrus (Lateral part).l": "brain",
+       "Supramarginal gyrus.l": "brain",
+       "Temporal pole.l": "brain",
+       "Thalamus.l": "brain",
+       "Tonsil of cerebellum.l": "brain",
+       "Transverse frontopolar gyrus and sulcus*.l": "brain",
+       "Transverse temporal gyri.l": "brain",
+       "Triangular part of inferior frontal gyrus.l": "brain",
+       "Wing of central lobule.l": "brain"
+      },
+      "tubes": [
+       {
+        "name": "ICA",
+        "path": "Internal carotid artery.l path",
+        "r": [
+         0.0021,
+         0.0019
         ]
        },
-       "to": {
-        "xyz": [
-         0.0725,
-         0.028,
-         1.648
+       {
+        "name": "M1",
+        "path": "Middle cerebral artery (M1-segment).l path",
+        "r": [
+         0.0017,
+         0.0015
         ]
        },
-       "width": 0.0034,
-       "thick": 0.003,
-       "kind": "muscle"
-      }
-     ],
-     "blobs": [
-      {
-       "name": "Clot",
-       "at": {
-        "xyz": [
-         0.0715,
-         -0.004,
-         1.637
+       {
+        "name": "M2",
+        "path": "Insular branches of middle cerebral artery (M2-segment).l path",
+        "r": [
+         0.0014,
+         0.0012
         ]
        },
-       "size": [
-        0.0045,
-        0.0045,
-        0.0045
+       {
+        "name": "Prefrontal artery",
+        "path": "Prefrontal artery.l path",
+        "r": [
+         0.0012,
+         0.0006
+        ],
+        "branch_r": [
+         0.0008,
+         0.0005
+        ]
+       },
+       {
+        "name": "Artery of precentral sulcus",
+        "path": "Artery of precentral sulcus.l path",
+        "r": [
+         0.0012,
+         0.0006
+        ],
+        "branch_r": [
+         0.0008,
+         0.0005
+        ]
+       },
+       {
+        "name": "Artery of central sulcus",
+        "path": "Artery of central sulcus.l path",
+        "r": [
+         0.0012,
+         0.0006
+        ],
+        "branch_r": [
+         0.0008,
+         0.0005
+        ]
+       },
+       {
+        "name": "Middle cerebral artery (M3 segment)",
+        "path": "Middle cerebral artery (M3 segment).l path",
+        "r": [
+         0.0012,
+         0.0006
+        ],
+        "branch_r": [
+         0.0008,
+         0.0005
+        ]
+       },
+       {
+        "name": "Parietal branches of middle cerebral artery",
+        "path": "Parietal branches of middle cerebral artery.l path",
+        "r": [
+         0.0012,
+         0.0006
+        ],
+        "branch_r": [
+         0.0008,
+         0.0005
+        ]
+       },
+       {
+        "name": "Posterior parietal artery",
+        "path": "Posterior parietal artery.l path",
+        "r": [
+         0.0012,
+         0.0006
+        ],
+        "branch_r": [
+         0.0008,
+         0.0005
+        ]
+       },
+       {
+        "name": "Temporal branches of middle cerebral artery",
+        "path": "Temporal branches of middle cerebral artery.l path",
+        "r": [
+         0.0012,
+         0.0006
+        ],
+        "branch_r": [
+         0.0008,
+         0.0005
+        ]
+       }
+      ],
+      "flows": [
+       {
+        "kind": "blood",
+        "size": 0.0011,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "hz": 1.2,
+        "osc": [
+         [
+          0,
+          0.01
+         ]
+        ],
+        "name": "Carotid",
+        "path": [
+         {
+          "xyz": [
+           0.0312,
+           0.0001,
+           1.4861
+          ]
+         },
+         {
+          "xyz": [
+           0.0249,
+           0.0011,
+           1.5604
+          ]
+         },
+         {
+          "xyz": [
+           0.0105,
+           -0.0218,
+           1.6032
+          ]
+         },
+         {
+          "xyz": [
+           0.0181,
+           -0.0243,
+           1.6083
+          ]
+         },
+         {
+          "xyz": [
+           0.0374,
+           -0.0183,
+           1.6162
+          ]
+         },
+         {
+          "xyz": [
+           0.0444,
+           -0.0162,
+           1.6196
+          ]
+         },
+         {
+          "xyz": [
+           0.0466,
+           -0.0178,
+           1.625
+          ]
+         }
+        ],
+        "n": 34,
+        "block": [
+         0.161,
+         2.8
+        ]
+       },
+       {
+        "kind": "blood",
+        "size": 0.0011,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "hz": 1.2,
+        "osc": [
+         [
+          0,
+          0.01
+         ]
+        ],
+        "name": "Up Prefrontal a 0",
+        "path": {
+         "path": "Prefrontal artery.l path",
+         "chain": 0
+        },
+        "n": 14,
+        "drain": 2.8
+       },
+       {
+        "kind": "blood",
+        "size": 0.0011,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "hz": 1.2,
+        "osc": [
+         [
+          0,
+          0.01
+         ]
+        ],
+        "name": "Up Prefrontal a 1",
+        "path": {
+         "path": "Prefrontal artery.l path",
+         "chain": 1
+        },
+        "n": 14,
+        "drain": 2.8
+       },
+       {
+        "kind": "blood",
+        "size": 0.0011,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "hz": 1.2,
+        "osc": [
+         [
+          0,
+          0.01
+         ]
+        ],
+        "name": "Up Artery of pr 0",
+        "path": {
+         "path": "Artery of precentral sulcus.l path",
+         "chain": 0
+        },
+        "n": 14,
+        "drain": 2.8
+       },
+       {
+        "kind": "blood",
+        "size": 0.0011,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "hz": 1.2,
+        "osc": [
+         [
+          0,
+          0.01
+         ]
+        ],
+        "name": "Up Artery of pr 1",
+        "path": {
+         "path": "Artery of precentral sulcus.l path",
+         "chain": 5
+        },
+        "n": 14,
+        "drain": 2.8
+       },
+       {
+        "kind": "blood",
+        "size": 0.0011,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "hz": 1.2,
+        "osc": [
+         [
+          0,
+          0.01
+         ]
+        ],
+        "name": "Up Artery of ce 0",
+        "path": {
+         "path": "Artery of central sulcus.l path",
+         "chain": 0
+        },
+        "n": 14,
+        "drain": 2.8
+       },
+       {
+        "kind": "blood",
+        "size": 0.0011,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "hz": 1.2,
+        "osc": [
+         [
+          0,
+          0.01
+         ]
+        ],
+        "name": "Low Middle cereb",
+        "path": {
+         "path": "Middle cerebral artery (M3 segment).l path",
+         "chain": 0
+        },
+        "n": 14
+       },
+       {
+        "kind": "blood",
+        "size": 0.0011,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "hz": 1.2,
+        "osc": [
+         [
+          0,
+          0.01
+         ]
+        ],
+        "name": "Low Parietal bra",
+        "path": {
+         "path": "Parietal branches of middle cerebral artery.l path",
+         "chain": 0
+        },
+        "n": 14
+       },
+       {
+        "kind": "blood",
+        "size": 0.0011,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "hz": 1.2,
+        "osc": [
+         [
+          0,
+          0.01
+         ]
+        ],
+        "name": "Low Posterior pa",
+        "path": {
+         "path": "Posterior parietal artery.l path",
+         "chain": 0
+        },
+        "n": 14
+       },
+       {
+        "kind": "blood",
+        "size": 0.0011,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "hz": 1.2,
+        "osc": [
+         [
+          0,
+          0.01
+         ]
+        ],
+        "name": "Low Temporal bra",
+        "path": {
+         "path": "Temporal branches of middle cerebral artery.l path",
+         "chain": 0
+        },
+        "n": 14
+       }
+      ],
+      "lumps": [
+       {
+        "name": "Clot",
+        "kind": "clot",
+        "size": [
+         0.0032,
+         0.0032,
+         0.0046
+        ],
+        "path": [
+         {
+          "xyz": [
+           0.0312,
+           0.0001,
+           1.4861
+          ]
+         },
+         {
+          "xyz": [
+           0.0249,
+           0.0011,
+           1.5604
+          ]
+         },
+         {
+          "xyz": [
+           0.0105,
+           -0.0218,
+           1.6032
+          ]
+         },
+         {
+          "xyz": [
+           0.0181,
+           -0.0243,
+           1.6083
+          ]
+         },
+         {
+          "xyz": [
+           0.0374,
+           -0.0183,
+           1.6162
+          ]
+         },
+         {
+          "xyz": [
+           0.0444,
+           -0.0162,
+           1.6196
+          ]
+         },
+         {
+          "xyz": [
+           0.0466,
+           -0.0178,
+           1.625
+          ]
+         }
+        ],
+        "at": [
+         [
+          0.2,
+          0.0
+         ],
+         [
+          2.8,
+          0.165
+         ]
+        ],
+        "grow": [
+         [
+          0.1,
+          0.0
+         ],
+         [
+          0.3,
+          1.0
+         ]
+        ],
+        "glow": [
+         0.7,
+         0.03,
+         0.02
+        ],
+        "glow_keys": [
+         [
+          0,
+          1.2
+         ]
+        ]
+       }
+      ],
+      "window": {
+       "parts": [
+        "Temporal pole.l",
+        "Superior temporal gyrus (Lateral part).l",
+        "Middle temporal gyrus.l",
+        "Inferior temporal gyrus.l",
+        "Transverse temporal gyri.l",
+        "Opercular part of inferior frontal gyrus.l",
+        "Triangular part of inferior frontal gyrus.l",
+        "Orbital part of  inferior frontal gyrus.l"
        ],
-       "kind": "cell",
-       "grow": [
-        0.0,
-        0.25
+       "keys": [
+        [
+         0.1,
+         1.0
+        ],
+        [
+         0.5,
+         0.28
+        ],
+        [
+         3.2,
+         0.28
+        ],
+        [
+         4.2,
+         0.5
+        ]
        ]
-      }
-     ],
-     "lit": [
-      "Blood vessel"
-     ],
-     "hurt": [
-      "Precentral gyrus.l",
-      "Postcentral gyrus.l",
-      "Supramarginal gyrus.l",
-      "Opercular part of inferior frontal gyrus.l"
-     ],
-     "pin": {
-      "part": "Clot",
-      "at": [
-       0.5,
-       0.5,
-       0.5
+      },
+      "regions": [
+       {
+        "parts": [
+         "Amygdaloid body.l",
+         "Angular gyrus.l",
+         "Anterior quadrangular lobule.l",
+         "Biventral lobule.l",
+         "Caudate nucleus.l",
+         "Cingulate gyrus (Posteroventral part*).l",
+         "Cingulate gyrus and sulcus (Middle anterior part).l",
+         "Cingulate gyrus and sulcus (Middle posterior part).l",
+         "Cingulate gyrus and sulcus (Posterior dorsal part).l",
+         "Cuneus.l",
+         "Flocculus.l",
+         "Fornix.l",
+         "Gracile lobule.l",
+         "Hippocampus.l",
+         "Inferior colliculus.l",
+         "Inferior occipital gyrus and sulcus*.l",
+         "Inferior semilunar lobule.l",
+         "Inferior temporal gyrus.l",
+         "Insula (Subcentral gyrus and ant. and post. sulci*).l",
+         "Lateral occipital gyrus (Middle occipital gyrus*).l",
+         "Lateral occipitotemporal gyrus.l",
+         "Lingual gyrus.l",
+         "Medial occipitotemporal gyrus (Parahippocampal*).l",
+         "Medulla oblongata.l",
+         "Midbrain.l",
+         "Middle frontal gyrus.l",
+         "Middle temporal gyrus.l",
+         "Occipital pole.l",
+         "Opercular part of inferior frontal gyrus.l",
+         "Optic chiasm.l",
+         "Orbital gyri (Frontomarginal gyrus and sulcus*).l",
+         "Orbital gyri.l",
+         "Orbital part of  inferior frontal gyrus.l",
+         "Paracentral gyrus and sulcus*.l",
+         "Pons.l",
+         "Postcentral gyrus.l",
+         "Posterior quadrangular lobule.l",
+         "Precentral gyrus.l",
+         "Precuneus.l",
+         "Putamen.l",
+         "Straight gyrus (Gyrus rectus).l",
+         "Superior colliculus.l",
+         "Superior frontal gyrus.l",
+         "Superior occipital gyri.l",
+         "Superior parietal lobule.l",
+         "Superior semilunar lobule.l",
+         "Superior temporal gyrus (Lateral part).l",
+         "Supramarginal gyrus.l",
+         "Temporal pole.l",
+         "Thalamus.l",
+         "Tonsil of cerebellum.l",
+         "Transverse frontopolar gyrus and sulcus*.l",
+         "Transverse temporal gyri.l",
+         "Triangular part of inferior frontal gyrus.l",
+         "Wing of central lobule.l"
+        ],
+        "tubes": [
+         "Prefrontal artery",
+         "Artery of precentral sulcus",
+         "Artery of central sulcus"
+        ],
+        "dead": [
+         0.12,
+         0.12,
+         0.13
+        ],
+        "soft": 0.005,
+        "seeds": [
+         {
+          "path": "Prefrontal artery.l path"
+         },
+         {
+          "path": "Artery of precentral sulcus.l path"
+         },
+         {
+          "path": "Artery of central sulcus.l path"
+         }
+        ],
+        "keys": [
+         [
+          2.9,
+          -0.004
+         ],
+         [
+          "E2",
+          0.004
+         ],
+         [
+          "E3",
+          0.008
+         ],
+         [
+          "END",
+          0.012
+         ]
+        ]
+       }
       ]
+     },
+     "pin": {
+      "obj": "Clot"
      },
      "focus": {
       "xyz": [
-       0.0715,
-       -0.004,
-       1.637
+       0.055,
+       -0.01,
+       1.64
       ]
      },
-     "zoom": 0.75
+     "zoom": 0.85,
+     "flash_window": [
+      2.0,
+      3.4
+     ],
+     "chart_t": "L4"
     }
    },
    {
@@ -422,168 +1693,494 @@
      "Don't drive yourself to the hospital."
     ],
     "show": {
-     "model": "heart",
+     "model": "heart_vessels",
      "parts": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle",
+      "Pulmonary trunk",
+      "Ascending aorta",
+      "Aortic arch",
+      "Superior vena cava"
+     ],
+     "orient": [
+      0,
+      0,
+      -32
+     ],
+     "frame": [
+      [
+       -0.04,
+       -0.085,
+       1.235
+      ],
+      [
+       0.085,
+       0.03,
+       1.4
+      ]
+     ],
+     "smooth": [
       "Right atrium",
       "Right ventricle",
       "Left atrium",
       "Left ventricle"
      ],
-     "orient": [
-      90,
-      0,
-      0
-     ],
-     "frame": [
-      [
-       -0.037,
-       1.237,
-       -0.032
+     "organ": {
+      "tissue": {
+       "Right atrium": "myocardium",
+       "Right ventricle": "myocardium",
+       "Left atrium": "myocardium",
+       "Left ventricle": "myocardium",
+       "Pulmonary trunk": "vein",
+       "Ascending aorta": "aorta",
+       "Aortic arch": "aorta",
+       "Superior vena cava": "vein"
+      },
+      "alpha": {
+       "Ascending aorta": 0.55,
+       "Aortic arch": 0.55
+      },
+      "tubes": [
+       {
+        "name": "LCA",
+        "path": "Left coronary artery path",
+        "r": [
+         0.0021,
+         0.002
+        ]
+       },
+       {
+        "name": "LAD",
+        "path": "Anterior interventricular artery path",
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       },
+       {
+        "name": "Cx",
+        "path": "Circumflex artery of heart path",
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       },
+       {
+        "name": "RCA",
+        "path": "Right coronary artery path",
+        "chains": [
+         0,
+         1,
+         4,
+         9
+        ],
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       }
       ],
-      [
-       0.082,
-       1.346,
-       0.081
-      ]
-     ],
-     "bands": [
-      {
-       "name": "Coronary artery 0",
-       "from": {
-        "part": "Left ventricle",
-        "at": [
-         0.3,
-         0.92,
-         1.0
-        ]
-       },
-       "to": {
-        "part": "Left ventricle",
-        "at": [
-         0.42,
-         0.7,
-         1.0
-        ]
-       },
-       "width": 0.0065,
-       "thick": 0.006,
-       "kind": "muscle"
-      },
-      {
-       "name": "Coronary artery 1",
-       "from": {
-        "part": "Left ventricle",
-        "at": [
-         0.42,
-         0.7,
-         1.0
-        ]
-       },
-       "to": {
-        "part": "Left ventricle",
-        "at": [
-         0.55,
-         0.45,
-         1.0
-        ]
-       },
-       "width": 0.0065,
-       "thick": 0.006,
-       "kind": "muscle"
-      },
-      {
-       "name": "Coronary artery 2",
-       "from": {
-        "part": "Left ventricle",
-        "at": [
-         0.55,
-         0.45,
-         1.0
-        ]
-       },
-       "to": {
-        "part": "Left ventricle",
-        "at": [
-         0.68,
-         0.2,
-         1.0
-        ]
-       },
-       "width": 0.0065,
-       "thick": 0.006,
-       "kind": "muscle"
-      },
-      {
-       "name": "Coronary artery 3",
-       "from": {
-        "part": "Left ventricle",
-        "at": [
-         0.68,
-         0.2,
-         1.0
-        ]
-       },
-       "to": {
-        "part": "Left ventricle",
-        "at": [
-         0.75,
-         0.05,
-         0.9
-        ]
-       },
-       "width": 0.0065,
-       "thick": 0.006,
-       "kind": "muscle"
-      }
-     ],
-     "blobs": [
-      {
-       "name": "Clot",
-       "at": {
-        "part": "Left ventricle",
-        "at": [
-         0.42,
-         0.7,
-         1.0
-        ]
-       },
-       "size": [
-        0.0065,
-        0.0065,
-        0.0065
+      "heart": {
+       "parts": [
+        "Right atrium",
+        "Right ventricle",
+        "Left atrium",
+        "Left ventricle"
        ],
-       "kind": "cell",
-       "grow": [
-        0.0,
-        0.25
-       ]
-      }
-     ],
-     "lit": [
-      "Coronary artery 0",
-      "Coronary artery 1",
-      "Coronary artery 2",
-      "Coronary artery 3"
-     ],
-     "hurt": [
-      "Left ventricle"
-     ],
-     "pin": {
-      "part": "Clot",
-      "at": [
-       0.5,
-       0.5,
-       0.5
+       "pivot": {
+        "xyz": [
+         0.025,
+         -0.03,
+         1.29
+        ]
+       },
+       "axis": [
+        [
+         0.012,
+         -0.02,
+         1.33
+        ],
+        [
+         0.06,
+         -0.065,
+         1.245
+        ]
+       ],
+       "ride": [
+        "LCA 0",
+        "LAD 0",
+        "LAD 1",
+        "LAD 2",
+        "LAD 3",
+        "LAD 4",
+        "LAD 5",
+        "Cx 0",
+        "Cx 1",
+        "Cx 2",
+        "Cx 3",
+        "Cx 4",
+        "Cx 5",
+        "RCA 0",
+        "RCA 1",
+        "RCA 4",
+        "RCA 9"
+       ],
+       "rhythm": [
+        [
+         -9,
+         99,
+         "beat"
+        ]
+       ],
+       "glow_parts": []
+      },
+      "flows": [
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LCA flow",
+        "path": {
+         "path": "Left coronary artery path"
+        },
+        "n": 5,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "osc": [
+         [
+          0,
+          0.015
+         ]
+        ],
+        "open_end": true
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD flow",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 0
+        },
+        "n": 26,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "osc": [
+         [
+          0,
+          0.015
+         ]
+        ],
+        "block": [
+         0.04,
+         1.75
+        ]
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD2",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 2
+        },
+        "n": 10,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "osc": [
+         [
+          0,
+          0.015
+         ]
+        ],
+        "drain": 1.75
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD4",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 4
+        },
+        "n": 10,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "osc": [
+         [
+          0,
+          0.015
+         ]
+        ],
+        "drain": 1.75
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD5",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 5
+        },
+        "n": 10,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "osc": [
+         [
+          0,
+          0.015
+         ]
+        ],
+        "drain": 1.75
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Cx0",
+        "path": {
+         "path": "Circumflex artery of heart path",
+         "chain": 0
+        },
+        "n": 14,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "osc": [
+         [
+          0,
+          0.015
+         ]
+        ]
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Cx3",
+        "path": {
+         "path": "Circumflex artery of heart path",
+         "chain": 3
+        },
+        "n": 14,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "osc": [
+         [
+          0,
+          0.015
+         ]
+        ]
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "RCA0",
+        "path": {
+         "path": "Right coronary artery path",
+         "chain": 0
+        },
+        "n": 20,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "osc": [
+         [
+          0,
+          0.015
+         ]
+        ]
+       }
+      ],
+      "lumps": [
+       {
+        "name": "Plaque",
+        "kind": "plaque",
+        "size": [
+         0.0036,
+         0.0036,
+         0.0052
+        ],
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 0
+        },
+        "at": [
+         [
+          0,
+          0.042
+         ]
+        ],
+        "grow": [
+         [
+          -0.2,
+          0.35
+         ],
+         [
+          1.1,
+          1.0
+         ]
+        ]
+       },
+       {
+        "name": "Clot",
+        "kind": "clot",
+        "size": [
+         0.0034,
+         0.0034,
+         0.0046
+        ],
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 0
+        },
+        "at": [
+         [
+          0,
+          0.043000000000000003
+         ]
+        ],
+        "grow": [
+         [
+          1.1,
+          0.0
+         ],
+         [
+          1.75,
+          1.0
+         ]
+        ],
+        "glow": [
+         0.7,
+         0.03,
+         0.02
+        ],
+        "glow_keys": [
+         [
+          0,
+          1.0
+         ]
+        ]
+       }
+      ],
+      "regions": [
+       {
+        "parts": [
+         "Right atrium",
+         "Right ventricle",
+         "Left atrium",
+         "Left ventricle"
+        ],
+        "tubes": [],
+        "dead": [
+         0.09,
+         0.05,
+         0.08
+        ],
+        "soft": 0.006,
+        "seeds": [
+         {
+          "path": "Anterior interventricular artery path",
+          "chains": [
+           0
+          ],
+          "from": 0.4
+         },
+         {
+          "path": "Anterior interventricular artery path",
+          "chains": [
+           1,
+           2,
+           3
+          ]
+         }
+        ],
+        "keys": [
+         [
+          1.8,
+          -0.004
+         ],
+         [
+          "E1",
+          0.006
+         ],
+         [
+          "E2",
+          0.012
+         ],
+         [
+          "END",
+          0.017
+         ]
+        ]
+       }
       ]
+     },
+     "pin": {
+      "obj": "Clot"
      },
      "focus": {
       "xyz": [
-       0.016,
-       1.29,
-       0.04
+       0.05,
+       -0.06,
+       1.29
       ]
      },
-     "zoom": 1.25
+     "zoom": 0.85,
+     "flash_window": [
+      0.6,
+      2.4
+     ],
+     "chart_t": "L3"
     }
    },
    {
@@ -600,32 +2197,120 @@
      "Call [911](nˈaɪn wˈʌn wˈʌn), start CPR, and use an AED as soon as you can."
     ],
     "show": {
-     "model": "heart",
+     "model": "heart_vessels",
      "parts": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle",
+      "Pulmonary trunk",
+      "Ascending aorta",
+      "Aortic arch",
+      "Superior vena cava"
+     ],
+     "orient": [
+      0,
+      0,
+      -38
+     ],
+     "frame": [
+      [
+       -0.06,
+       -0.13,
+       1.22
+      ],
+      [
+       0.1,
+       0.03,
+       1.4
+      ]
+     ],
+     "smooth": [
       "Right atrium",
       "Right ventricle",
       "Left atrium",
       "Left ventricle"
      ],
-     "orient": [
-      90,
-      0,
-      0
-     ],
-     "frame": [
-      [
-       -0.037,
-       1.237,
-       -0.032
+     "organ": {
+      "tissue": {
+       "Right atrium": "myocardium",
+       "Right ventricle": "myocardium",
+       "Left atrium": "myocardium",
+       "Left ventricle": "myocardium",
+       "Pulmonary trunk": "vein",
+       "Ascending aorta": "aorta",
+       "Aortic arch": "aorta",
+       "Superior vena cava": "vein"
+      },
+      "alpha": {
+       "Ascending aorta": 0.55,
+       "Aortic arch": 0.55
+      },
+      "also": [
+       {
+        "model": "chest",
+        "parts": [
+         "Body of sternum",
+         "Xiphoid process",
+         "Manubrium of sternum"
+        ],
+        "kind": "bone",
+        "alpha": 0.45
+       }
       ],
-      [
-       0.082,
-       1.346,
-       0.081
-      ]
-     ],
-     "moves": [
-      {
+      "tubes": [
+       {
+        "name": "LCA",
+        "path": "Left coronary artery path",
+        "r": [
+         0.0021,
+         0.002
+        ]
+       },
+       {
+        "name": "LAD",
+        "path": "Anterior interventricular artery path",
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       },
+       {
+        "name": "Cx",
+        "path": "Circumflex artery of heart path",
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       },
+       {
+        "name": "RCA",
+        "path": "Right coronary artery path",
+        "chains": [
+         0,
+         1,
+         4,
+         9
+        ],
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       }
+      ],
+      "heart": {
        "parts": [
         "Right atrium",
         "Right ventricle",
@@ -634,529 +2319,427 @@
        ],
        "pivot": {
         "xyz": [
-         0.022,
-         1.29,
-         0.025
+         0.025,
+         -0.03,
+         1.29
         ]
        },
-       "keys": [
+       "axis": [
         [
+         0.012,
+         -0.02,
+         1.33
+        ],
+        [
+         0.06,
+         -0.065,
+         1.245
+        ]
+       ],
+       "ride": [
+        "LCA 0",
+        "LAD 0",
+        "LAD 1",
+        "LAD 2",
+        "LAD 3",
+        "LAD 4",
+        "LAD 5",
+        "Cx 0",
+        "Cx 1",
+        "Cx 2",
+        "Cx 3",
+        "Cx 4",
+        "Cx 5",
+        "RCA 0",
+        "RCA 1",
+        "RCA 4",
+        "RCA 9"
+       ],
+       "rhythm": [
+        [
+         -9,
+         1.0,
+         "beat"
+        ],
+        [
+         1.0,
+         "L3+0.8",
+         "vf"
+        ],
+        [
+         "L3+0.8",
+         "L3+2.9",
+         "cpr"
+        ],
+        [
+         "L3+2.9",
+         "L3+3.2",
+         "still"
+        ],
+        [
+         "L3+3.2",
+         99,
+         "beat"
+        ]
+       ],
+       "push": {
+        "parts": [
+         "Body of sternum",
+         "Xiphoid process",
+         "Manubrium of sternum"
+        ],
+        "by": [
          0,
-         0,
-         0,
+         0.02,
          0
+        ]
+       },
+       "vf_by": 0.003
+      },
+      "glow": [
+       {
+        "parts": [
+         "Right atrium",
+         "Right ventricle",
+         "Left atrium",
+         "Left ventricle"
         ],
-        [
-         0.05,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         0.1,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         0.15,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         0.2,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         0.25,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         0.3,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         0.35,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         0.4,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         0.45,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         0.5,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         0.55,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
+        "color": [
          0.6,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         0.65,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         0.7,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         0.75,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         0.8,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
          0.85,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         0.9,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         0.95,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         1.0,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         1.05,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         1.1,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         1.15,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         1.2,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         1.25,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         1.3,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         1.35,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         1.4,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         1.45,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         1.5,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         1.55,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         1.6,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         1.65,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         1.7,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         1.75,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         1.8,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         1.85,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         1.9,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         1.95,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         2.0,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         2.05,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         2.1,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         2.15,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         2.2,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         2.25,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         2.3,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         2.35,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         2.4,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         2.45,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         2.5,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         2.55,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         2.6,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         2.65,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         2.7,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         2.75,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         2.8,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         2.85,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         2.9,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         2.95,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         3.0,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         3.05,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         3.1,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         3.15,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         3.2,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         3.25,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         3.3,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         3.35,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         3.4,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         3.45,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         3.5,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         3.55,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         3.6,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         3.65,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         3.7,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         3.75,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         3.8,
-         1.6,
-         -1.0,
-         1.2
-        ],
-        [
-         3.85,
-         -1.6,
-         1.0,
-         1.2
-        ],
-        [
-         3.9,
-         1.6,
-         -1.0,
-         -1.2
-        ],
-        [
-         3.95,
-         -1.6,
-         1.0,
-         -1.2
-        ],
-        [
-         4.0,
-         1.6,
-         -1.0,
-         1.2
-        ],
+         1.0
+        ]
+       }
+      ],
+      "flows": [
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Aorta",
+        "path": {
+         "path": "Ascending aorta path"
+        },
+        "n": 10,
+        "v": [
+         [
+          -9,
+          0.03
+         ],
+         [
+          1.0,
+          0.03
+         ],
+         [
+          1.4,
+          0.0
+         ],
+         [
+          "L3+0.8",
+          0.0
+         ],
+         [
+          "L3+1.0",
+          0.014
+         ],
+         [
+          "L3+2.7",
+          0.014
+         ],
+         [
+          "L3+2.9",
+          0.0
+         ],
+         [
+          "L3+3.4",
+          0.03
+         ]
+        ],
+        "open_end": true,
+        "ride": false
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Arch",
+        "path": {
+         "path": "Aortic arch path"
+        },
+        "n": 16,
+        "v": [
+         [
+          -9,
+          0.03
+         ],
+         [
+          1.0,
+          0.03
+         ],
+         [
+          1.4,
+          0.0
+         ],
+         [
+          "L3+0.8",
+          0.0
+         ],
+         [
+          "L3+1.0",
+          0.014
+         ],
+         [
+          "L3+2.7",
+          0.014
+         ],
+         [
+          "L3+2.9",
+          0.0
+         ],
+         [
+          "L3+3.4",
+          0.03
+         ]
+        ],
+        "open_end": true,
+        "ride": false
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD0",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 0
+        },
+        "n": 14,
+        "v": [
+         [
+          -9,
+          0.03
+         ],
+         [
+          1.0,
+          0.03
+         ],
+         [
+          1.4,
+          0.0
+         ],
+         [
+          "L3+0.8",
+          0.0
+         ],
+         [
+          "L3+1.0",
+          0.014
+         ],
+         [
+          "L3+2.7",
+          0.014
+         ],
+         [
+          "L3+2.9",
+          0.0
+         ],
+         [
+          "L3+3.4",
+          0.03
+         ]
+        ]
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD2",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 2
+        },
+        "n": 14,
+        "v": [
+         [
+          -9,
+          0.03
+         ],
+         [
+          1.0,
+          0.03
+         ],
+         [
+          1.4,
+          0.0
+         ],
+         [
+          "L3+0.8",
+          0.0
+         ],
+         [
+          "L3+1.0",
+          0.014
+         ],
+         [
+          "L3+2.7",
+          0.014
+         ],
+         [
+          "L3+2.9",
+          0.0
+         ],
+         [
+          "L3+3.4",
+          0.03
+         ]
+        ]
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Cx0",
+        "path": {
+         "path": "Circumflex artery of heart path",
+         "chain": 0
+        },
+        "n": 16,
+        "v": [
+         [
+          -9,
+          0.03
+         ],
+         [
+          1.0,
+          0.03
+         ],
+         [
+          1.4,
+          0.0
+         ],
+         [
+          "L3+0.8",
+          0.0
+         ],
+         [
+          "L3+1.0",
+          0.014
+         ],
+         [
+          "L3+2.7",
+          0.014
+         ],
+         [
+          "L3+2.9",
+          0.0
+         ],
+         [
+          "L3+3.4",
+          0.03
+         ]
+        ]
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "RCA0",
+        "path": {
+         "path": "Right coronary artery path",
+         "chain": 0
+        },
+        "n": 20,
+        "v": [
+         [
+          -9,
+          0.03
+         ],
+         [
+          1.0,
+          0.03
+         ],
+         [
+          1.4,
+          0.0
+         ],
+         [
+          "L3+0.8",
+          0.0
+         ],
+         [
+          "L3+1.0",
+          0.014
+         ],
+         [
+          "L3+2.7",
+          0.014
+         ],
+         [
+          "L3+2.9",
+          0.0
+         ],
+         [
+          "L3+3.4",
+          0.03
+         ]
+        ]
+       }
+      ],
+      "shock": {
+       "on": "L3+2.2",
+       "t": "L3+2.9",
+       "pads": [
+        {
+         "xyz": [
+          -0.03,
+          -0.105,
+          1.372
+         ]
+        },
+        {
+         "xyz": [
+          0.088,
+          -0.072,
+          1.245
+         ]
+        }
+       ],
+       "pad": [
+        0.03,
+        0.003,
+        0.042
+       ],
+       "rot": [
         [
-         4.1,
          0,
          0,
-         0
+         -15
+        ],
+        [
+         0,
+         0,
+         45
         ]
        ]
       }
-     ],
-     "hurt": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle"
-     ],
+     },
      "pin": {
       "part": "Left ventricle",
       "at": [
        0.7,
-       0.4,
-       0.9
+       0.3,
+       0.4
       ]
      },
      "focus": {
       "xyz": [
-       0.016,
-       1.29,
-       0.04
+       0.03,
+       -0.05,
+       1.3
       ]
      },
-     "zoom": 1.25
+     "zoom": 0.95,
+     "chart_t": "L2+0.5"
     }
    }
   ],

@@ -670,13 +670,35 @@ def paired(show: dict, switch: float | None) -> dict:
     return {**show, "moves": moves}
 
 
-def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int, samples: int) -> tuple[Path, dict]:
+def beats(q: dict, segs: list[dict], cues: list[dict] | None, lines: list | None) -> dict:
+    """Per type with an "organ" show (fmt-types-50 on): its lines' [start, end] in seconds after its event, and when
+    its shot ends, so the 3D can time what happens to each line ("L2", "E3" in render/types_scene.py)."""
+    out = {}
+    if not cues or not lines:
+        return out
+    first = len(q["script"]) - sum(len(t["lines"]) for t in q["types"]) - len(q["outro"])
+    for t in q["types"]:
+        n = len(t["lines"])
+        if t.get("show", {}).get("organ") is not None:
+            sg = next(s for s in segs if s.get("name") == t["name"] and s["kind"] == "type")
+            event = sg["start"] + 0.45
+            out[t["name"]] = {"beats": [[round(c["at"] - event, 3), round(c["at"] + lines[c["line"]][1] - event, 3)]
+                                        for c in cues if first <= c["line"] < first + n],
+                              "end": round(sg["end"] - event, 3)}
+        first += n
+    return out
+
+
+def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int, samples: int,
+              cues: list[dict] | None = None, lines: list | None = None) -> tuple[Path, dict]:
     """The Blender script and its spec. The fracture item (no "scene") gets exactly what it always got."""
     spec = {"root": str(ROOT), "out": str(out), "fps": FPS, "width": W, "height": H,
             "samples": samples, "frames": frames, "timeline": segs}
     if q.get("scene") == "parts":
         spec["shows"] = {t["name"]: paired(t["show"], next((s.get("switch") for s in segs if s.get("name") == t["name"]), None))
                          for t in q["types"]}
+        for n, b in beats(q, segs, cues, lines).items():  # an organ show's line times (only organ shows get them)
+            spec["shows"][n] = {**spec["shows"][n], "organ": {**spec["shows"][n]["organ"], **b}}
         for n, h in q.get("hook_shows", {}).items():  # shots only the hook uses (fmt-types-16's pills)
             spec["shows"][n] = h["show"]
         return ROOT / "render" / "types_scene.py", spec
@@ -689,7 +711,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
     lines = speak(q["script"], work / "voice")
     segs, cues, length = plan(q, lines)
     frames = int(round(length * FPS))
-    script, spec = scene_for(q, segs, frames, work / "frames", W, H, samples)
+    script, spec = scene_for(q, segs, frames, work / "frames", W, H, samples, cues, lines)
     cache = os.environ.get("TYPES_CACHE")  # keep the 3D frames (one set per video), so 2D-only fixes skip Blender
     text = script.read_text()  # opt-in blocks a video doesn't use stay out of its key, so older videos stay cached
     shows = spec.get("shows", {}).values()
@@ -705,6 +727,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- pills .*?# --- end pills\n\n", "", text, flags=re.S)
     if not any(sh.get("calm") for sh in shows):
         text = re.sub(r"# --- calm .*?# --- end calm\n\n", "", text, flags=re.S)
+    if not any(sh.get("organ") for sh in shows):
+        text = re.sub(r"# --- organs .*?# --- end organs\n\n", "", text, flags=re.S)
     if not any(sh.get("blobs") or sh.get("chart_hide") or sh.get("ghost_alpha") or sh.get("chart_frame") or sh.get("model") in ("cells", "skeleton") or sh.get("pin", {}).get("group") for sh in shows):
         text = re.sub(r"# --- extras .*?# --- end extras\n\n", "", text, flags=re.S)
     key = hashlib.sha256((json.dumps({**spec, "out": ""}, sort_keys=True) + text).encode()).hexdigest()
@@ -916,7 +940,7 @@ def stills(q: dict, folder: Path, scale: float = 0.5) -> Path:
     few frames (the hook, and each type just after its event, mid-shot and before its whip out) at half size, drawn
     over the studio with the hook title and a dot at the label's pin, in one contact sheet <id>-stills.jpg."""
     lines = [(Path("x"), 2.2)] * len(q["script"])
-    segs, _, length = plan(q, lines)
+    segs, cues, length = plan(q, lines)
     W, H = int(1080 * scale), int(1920 * scale)
     picks = {0: "hook 0.0 s", 10: "hook 0.3 s", 30: "hook 1.0 s"}
     for sg in segs:
@@ -924,7 +948,7 @@ def stills(q: dict, folder: Path, scale: float = 0.5) -> Path:
             for dt in (0.6, 1.6, sg["end"] - sg["start"] - 0.4):
                 picks[int((sg["start"] + dt) * FPS)] = f"{sg['name']} +{dt:.1f} s"
     work = Path(tempfile.mkdtemp(prefix="stills-"))
-    script, spec = scene_for(q, segs, int(round(length * FPS)), work / "frames", W, H, 8)
+    script, spec = scene_for(q, segs, int(round(length * FPS)), work / "frames", W, H, 8, cues, lines)
     spec["only"] = sorted(picks)
     r = subprocess.run([blender(), "-b", "--factory-startup", "-t", os.environ.get("BLENDER_THREADS", "4"),
                         "--python", str(script), "--", json.dumps(spec)], capture_output=True, text=True)
@@ -986,7 +1010,9 @@ def word_check(q: dict) -> list[tuple[str, str]]:
     bad = []
     for line, (wav, sec) in zip(q["script"], speak(q["script"], work)):
         got = heard(wav)
-        ok = norm(shown(line)) == norm(got)
+        # a countdown number voiced bare ("[#5](fˈaɪv)": "Five, choking") is heard as the number alone
+        bare = re.sub(r"\[#(\d+)\]\((\S+?)\)", lambda m: m.group(1) if NUMBER_PH.get(int(m.group(1))) == m.group(2) else m.group(0), line)
+        ok = norm(shown(bare)) == norm(got)
         print(f"{'ok ' if ok else 'XX '} {sec:4.1f}s  {shown(line)}\n          heard: {got}", flush=True)
         if not ok:
             bad.append((shown(line), got))
