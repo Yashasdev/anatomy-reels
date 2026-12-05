@@ -206,6 +206,7 @@ def _caption(q: dict) -> str:
     return (hook + f"{q['question']}\n{choices}\n"
             "Comment your answer 👇 (answer at the bottom)\n"
             + (f"{q['send']}\n" if q.get("send") else "") +
+            (f"{q['caption_extra']}\n" if q.get("caption_extra") else "") +
             f"{FOLLOW.get(q.get('series', 'deepdive'), FOLLOW['deepdive'])}\n\n"
             + " ".join(tags) + "\n\n.\n.\n.\n"
             f"✅ Answer: {answer_text(q)}\n"

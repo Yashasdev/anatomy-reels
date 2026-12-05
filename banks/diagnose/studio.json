@@ -4300,5 +4300,313 @@
   "send": "Send this to the uncle whose big toe flares up after a big dinner 🦶",
   "title": "Diagnose this",
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
+ },
+ {
+  "id": "fmt-diagnose-19",
+  "subtitle": "The runner's heel",
+  "for": "Runners and anyone who just started running more (and the curious who mix up heel pains); they send it to the running friend whose heel is stiff every morning (help: it names the pain and where it really is). A viewer request from Instagram, so the asker shares it too.",
+  "hook_title": "THE BACK OF YOUR HEEL HURTS AFTER YOU RUN MORE",
+  "lines": {
+   "case": [
+    "You started running more. Now the back of your heel hurts.",
+    "It's stiff and sore on your first steps in the morning."
+   ],
+   "ask": [
+    "Which structure is it?",
+    "Comment your answer."
+   ],
+   "reveal": [
+    "It's D, the Achilles tendon.",
+    "This thick cord joins your calf muscles to your heel bone.",
+    "Too much running, too soon, can irritate it. That's Achilles [tendinitis](tˌɛndənˈaɪɾɪs)."
+   ],
+   "trap": [
+    "The [plantar](plˈæntɑɹ) [fascia](fˈæʃiə) is the trap.",
+    "It hurts on the bottom of the heel, not the back."
+   ],
+   "send": [
+    "Send this to the runner whose heel is stiff every morning."
+   ]
+  },
+  "question": "Which structure is it?",
+  "choices": [
+   "Plantar fascia",
+   "Tibial nerve",
+   "Calcaneus (heel bone)",
+   "Achilles tendon"
+  ],
+  "answer": "D",
+  "trap": "A",
+  "symptom_label": "BACK OF HEEL",
+  "answer_label": "ACHILLES TENDON",
+  "trap_label": "TRAP: PLANTAR FASCIA",
+  "shows": {
+   "case": {
+    "model": "foot",
+    "orient": [
+     0,
+     0,
+     -140
+    ],
+    "frame": [
+     [
+      -0.13,
+      -0.13,
+      -0.02
+     ],
+     [
+      -0.03,
+      0.1,
+      0.12
+     ]
+    ],
+    "ghost": [
+     "Plantar aponeurosis ligament.r"
+    ],
+    "pin": {
+     "part": "pain",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "part": "Calcaneal tendon.r",
+     "at": [
+      0.5,
+      0.6,
+      0.25
+     ]
+    },
+    "zoom": 0.5,
+    "blobs": [
+     {
+      "name": "pain",
+      "at": {
+       "part": "Calcaneal tendon.r",
+       "at": [
+        0.5,
+        0.6,
+        0.25
+       ]
+      },
+      "size": [
+       0.009,
+       0.009,
+       0.009
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "hurt": [
+     "pain"
+    ],
+    "pulse": 1.4
+   },
+   "question": {
+    "model": "foot",
+    "orient": [
+     0,
+     0,
+     -125
+    ],
+    "frame": [
+     [
+      -0.13,
+      -0.13,
+      -0.02
+     ],
+     [
+      -0.03,
+      0.1,
+      0.12
+     ]
+    ],
+    "ghost": [
+     "Plantar aponeurosis ligament.r"
+    ],
+    "pin": {
+     "part": "Calcaneal tendon.r",
+     "at": [
+      0.5,
+      0.6,
+      0.25
+     ]
+    },
+    "zoom": 0.85
+   },
+   "answer": {
+    "model": "foot",
+    "orient": [
+     0,
+     0,
+     -140
+    ],
+    "frame": [
+     [
+      -0.13,
+      -0.13,
+      -0.02
+     ],
+     [
+      -0.03,
+      0.1,
+      0.12
+     ]
+    ],
+    "lit": [
+     "Calcaneal tendon.r"
+    ],
+    "ghost": [
+     "Plantar aponeurosis ligament.r"
+    ],
+    "pin": {
+     "part": "Calcaneal tendon.r",
+     "at": [
+      0.5,
+      0.6,
+      0.25
+     ]
+    },
+    "focus": {
+     "part": "Calcaneal tendon.r",
+     "at": [
+      0.5,
+      0.5,
+      0.4
+     ]
+    },
+    "zoom": 0.6
+   },
+   "trap": {
+    "model": "foot",
+    "parts": [
+     "Calcaneus.r",
+     "Cuboid bone.r",
+     "Distal phalanx of fifth finger of foot.r",
+     "Distal phalanx of first finger of foot.r",
+     "Distal phalanx of fourth finger of foot.r",
+     "Distal phalanx of second finger of foot.r",
+     "Distal phalanx of third finger of foot.r",
+     "Fibula.r",
+     "Fifth metatarsal bone.r",
+     "First metatarsal bone.r",
+     "Fourth metatarsal bone.r",
+     "Intermediate cuneiform bone.r",
+     "Lateral cuneiform bone.r",
+     "Medial cuneiform bone.r",
+     "Middle phalanx of fifth finger of foot.r",
+     "Middle phalanx of fourth finger of foot.r",
+     "Middle phalanx of second finger of foot.r",
+     "Middle phalanx of third finger of foot.r",
+     "Navicular bone.r",
+     "Proximal phalanx of fifth finger of foot.r",
+     "Proximal phalanx of first finger of foot.r",
+     "Proximal phalanx of fourth finger of foot.r",
+     "Proximal phalanx of second finger of foot.r",
+     "Proximal phalanx of third finger of foot.r",
+     "Second metatarsal bone.r",
+     "Talus.r",
+     "Third metatarsal bone.r",
+     "Tibia.r",
+     "Plantar aponeurosis ligament.r"
+    ],
+    "orient": [
+     -45,
+     0,
+     -75
+    ],
+    "frame": [
+     [
+      -0.13,
+      -0.13,
+      -0.02
+     ],
+     [
+      -0.03,
+      0.1,
+      0.12
+     ]
+    ],
+    "hurt": [
+     "Plantar aponeurosis ligament.r"
+    ],
+    "pin": {
+     "part": "Plantar aponeurosis ligament.r",
+     "at": [
+      0.6,
+      0.85,
+      0.2
+     ]
+    },
+    "focus": {
+     "part": "Plantar aponeurosis ligament.r",
+     "at": [
+      0.5,
+      0.6,
+      0.0
+     ]
+    },
+    "zoom": 0.55
+   },
+   "send": {
+    "model": "foot",
+    "orient": [
+     0,
+     0,
+     -130
+    ],
+    "frame": [
+     [
+      -0.13,
+      -0.13,
+      -0.02
+     ],
+     [
+      -0.03,
+      0.1,
+      0.12
+     ]
+    ],
+    "lit": [
+     "Calcaneal tendon.r"
+    ],
+    "ghost": [
+     "Plantar aponeurosis ligament.r"
+    ],
+    "pin": {
+     "part": "Calcaneal tendon.r",
+     "at": [
+      0.5,
+      0.6,
+      0.25
+     ]
+    },
+    "zoom": 0.9
+   }
+  },
+  "why": "Achilles tendinitis is irritation and inflammation of the Achilles tendon, the strong cord at the back of the lower leg that joins the calf muscles to the heel bone. It is common in runners who suddenly increase how much or how hard they run. The pain is at the back of the heel or along the tendon just above it, and the tendon is often stiff and sore in the morning. The plantar fascia (A) is the trap: plantar fasciitis also hurts most with the first steps of the morning, but under the heel, not at the back.",
+  "hashtags": [
+   "#achillestendinitis",
+   "#runner",
+   "#anatomy",
+   "#physicaltherapy",
+   "#nursingstudent"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/achilles-tendinitis/",
+   "https://www.nhs.uk/conditions/achilles-tendinopathy/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK538149/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK431073/"
+  ],
+  "send": "Send this to the runner whose heel is stiff every morning 🏃",
+  "caption_extra": "You asked for it: @edward_wilson_12 🙌",
+  "title": "Diagnose this",
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
  }
 ]
