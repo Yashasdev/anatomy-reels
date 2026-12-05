@@ -598,7 +598,56 @@ gout = {
     "send": "Send this to the uncle whose big toe flares up after a big dinner 🦶",
 }
 
-items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout]
+# --- 19: the runner's heel (Achilles tendinitis), the plantar fascia the trap. A viewer request (Dec 3) -------------
+ACH_LOW = pt(ACH, [0.5, 0.6, 0.25])  # the lower tendon, just above where it joins the back of the heel bone
+achilles = {
+    "id": "fmt-diagnose-19",
+    "subtitle": "The runner's heel",
+    "for": "Runners and anyone who just started running more (and the curious who mix up heel pains); they send it to "
+           "the running friend whose heel is stiff every morning (help: it names the pain and where it really is). "
+           "A viewer request from Instagram, so the asker shares it too.",
+    "hook_title": "THE BACK OF YOUR HEEL HURTS AFTER YOU RUN MORE",
+    "lines": {
+        "case": ["You started running more. Now the back of your heel hurts.",
+                 "It's stiff and sore on your first steps in the morning."],
+        "ask": ["Which structure is it?", "Comment your answer."],
+        "reveal": ["It's D, the Achilles tendon.",
+                   "This thick cord joins your calf muscles to your heel bone.",
+                   "Too much running, too soon, can irritate it. That's Achilles [tendinitis](tˌɛndənˈaɪɾɪs)."],
+        "trap": ["The [plantar](plˈæntɑɹ) [fascia](fˈæʃiə) is the trap.", "It hurts on the bottom of the heel, not the back."],
+        "send": ["Send this to the runner whose heel is stiff every morning."],
+    },
+    "question": "Which structure is it?",
+    "choices": ["Plantar fascia", "Tibial nerve", "Calcaneus (heel bone)", "Achilles tendon"],
+    "answer": "D", "trap": "A",
+    "symptom_label": "BACK OF HEEL",
+    "answer_label": "ACHILLES TENDON",
+    "trap_label": "TRAP: PLANTAR FASCIA",
+    "shows": {
+        "case": show("foot", orient=[0, 0, -140], frame=FOOT_FRAME, ghost=[PF],
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=ACH_LOW, zoom=0.5, **pain(ACH_LOW, 0.009)),
+        "question": show("foot", orient=[0, 0, -125], frame=FOOT_FRAME, ghost=[PF], pin=ACH_LOW, zoom=0.85),
+        "answer": show("foot", orient=[0, 0, -140], frame=FOOT_FRAME, lit=[ACH], ghost=[PF], pin=ACH_LOW,
+                       focus=pt(ACH, [0.5, 0.5, 0.4]), zoom=0.6),
+        "trap": show("foot", parts=FOOT_BONES + [PF], orient=[-45, 0, -75], frame=FOOT_FRAME, hurt=[PF], pin=PF_HEEL,
+                     focus=pt(PF, [0.5, 0.6, 0.0]), zoom=0.55),
+        "send": show("foot", orient=[0, 0, -130], frame=FOOT_FRAME, lit=[ACH], ghost=[PF], pin=ACH_LOW, zoom=0.9),
+    },
+    "why": "Achilles tendinitis is irritation and inflammation of the Achilles tendon, the strong cord at the back of the "
+           "lower leg that joins the calf muscles to the heel bone. It is common in runners who suddenly increase how "
+           "much or how hard they run. The pain is at the back of the heel or along the tendon just above it, and the "
+           "tendon is often stiff and sore in the morning. The plantar fascia (A) is the trap: plantar fasciitis also "
+           "hurts most with the first steps of the morning, but under the heel, not at the back.",
+    "hashtags": ["#achillestendinitis", "#runner", "#anatomy", "#physicaltherapy", "#nursingstudent"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/achilles-tendinitis/",
+                "https://www.nhs.uk/conditions/achilles-tendinopathy/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK538149/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK431073/"],
+    "send": "Send this to the runner whose heel is stiff every morning 🏃",
+    "caption_extra": "You asked for it: @edward_wilson_12 🙌",
+}
+
+items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)

@@ -599,7 +599,8 @@ def info(q: dict, seconds: float) -> dict:
     return {"id": q["id"], "format": "diagnose", "title": q["title"], "hook": T.shown(" ".join(q["lines"]["case"])),
             "question": q["question"], "choices": q["choices"], "answer": q["answer"], "why": q["why"],
             "seconds": round(seconds, 2), "music": q["music"], "hashtags": q["hashtags"][:5], "sources": q["sources"],
-            "send": q["send"], "credit": q["credit"], "hold": True}
+            "send": q["send"], "credit": q["credit"], "hold": True,
+            **({"caption_extra": q["caption_extra"]} if q.get("caption_extra") else {})}  # a viewer request's credit
 
 
 def with_music(q: dict) -> dict:
