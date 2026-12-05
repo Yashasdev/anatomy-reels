@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-05T22:06:11+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/47570305870",
+ "generated_at": "2026-12-05T22:06:41+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/47572893249",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 34,
- "total": 220,
+ "unused": 35,
+ "total": 221,
  "posted": 186,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 66
+   "posted": 67
   }
  },
  "banks": {
@@ -59,7 +59,7 @@
   },
   "chest": {
    "total": 12,
-   "unused": 3
+   "unused": 4
   },
   "thigh": {
    "total": 12,
@@ -94,7 +94,7 @@
    ],
    "date": "2026-12-04",
    "until": "2026-12-08",
-   "left": 6,
+   "left": 5,
    "make_more": false
   }
  ],
@@ -465,10 +465,10 @@
   {
    "slot": "2026-12-05T20:00:00-05:00",
    "day": 179,
-   "id": "chest-09",
-   "organ": "chest",
-   "title": "The Rib Cage",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-05-2000-chest-09.mp4",
+   "id": "fmt-types-41",
+   "organ": null,
+   "title": "Every way you can hurt your lower back: the 6 big ones",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-05-2000-fmt-types-41.mp4",
    "platforms": [
     "instagram",
     "tiktok",
