@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-04T22:04:43+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/47429005012",
+ "generated_at": "2026-12-05T16:17:29+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/47541108286",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 35,
- "total": 216,
+ "unused": 36,
+ "total": 217,
  "posted": 181,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 63
+   "posted": 64
   }
  },
  "banks": {
@@ -63,7 +63,7 @@
   },
   "thigh": {
    "total": 12,
-   "unused": 3
+   "unused": 4
   },
   "arm": {
    "total": 16,
@@ -94,7 +94,7 @@
    ],
    "date": "2026-12-04",
    "until": "2026-12-08",
-   "left": 6,
+   "left": 5,
    "make_more": false
   }
  ],
@@ -546,10 +546,10 @@
   {
    "slot": "2026-12-06T09:30:00-05:00",
    "day": 180,
-   "id": "thigh-09",
-   "organ": "thigh",
-   "title": "Leg Muscles",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-0930-thigh-09.mp4",
+   "id": "fmt-types-23",
+   "organ": null,
+   "title": "How doctors fix a broken bone: 5 ways",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-0930-fmt-types-23.mp4",
    "platforms": [
     "instagram",
     "tiktok"
