@@ -5209,5 +5209,863 @@
   "send": "Send this to the friend whose knees ache on every staircase 🦵",
   "title": "Diagnose this",
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
+ },
+ {
+  "id": "fmt-diagnose-21",
+  "subtitle": "The new runner's shins",
+  "for": "New runners (a first 5K, couch-to-5K, a new team season) and the curious who don't know which shin bone is which; they send it to the friend who just started running and won't stop complaining about their shins (help: it names the pain and the bone, and when to get a sore spot checked).",
+  "hook_title": "YOUR SHINS ACHE SINCE YOU STARTED RUNNING",
+  "lines": {
+   "case": [
+    "You just started running more. Now your shin aches.",
+    "It hurts along the inner edge, not just in one spot."
+   ],
+   "ask": [
+    "Which bone is it?",
+    "Comment your answer."
+   ],
+   "reveal": [
+    "It's D, the tibia, your shin bone.",
+    "Running more, too soon, overloads its inner edge.",
+    "That's shin splints."
+   ],
+   "trap": [
+    "The [fibula](fˈɪbjʊlə) is the trap.",
+    "It's the thin bone on the outer side of your leg.",
+    "Shin splints hurt along the inner edge of the tibia."
+   ],
+   "send": [
+    "Send this to the friend who just signed up for their first 5K."
+   ]
+  },
+  "question": "Which bone is it?",
+  "choices": [
+   "Fibula",
+   "Talus (ankle bone)",
+   "Femur (thigh bone)",
+   "Tibia (shin bone)"
+  ],
+  "answer": "D",
+  "trap": "A",
+  "symptom_label": "INNER EDGE OF THE SHIN",
+  "answer_label": "TIBIA (SHIN BONE)",
+  "trap_label": "TRAP: FIBULA",
+  "shows": {
+   "case": {
+    "model": "leg",
+    "parts": [
+     "Femur.r",
+     "Patella.r",
+     "Tibia.r",
+     "Fibula.r",
+     "Talus.r",
+     "Calcaneus.r"
+    ],
+    "orient": [
+     0,
+     0,
+     -40
+    ],
+    "pin": {
+     "part": "pain2",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "part": "Tibia.r",
+     "at": [
+      0.9,
+      0.4,
+      0.32
+     ]
+    },
+    "zoom": 0.42,
+    "blobs": [
+     {
+      "name": "pain0",
+      "at": {
+       "part": "Tibia.r",
+       "at": [
+        0.95,
+        0.35,
+        0.16
+       ]
+      },
+      "size": [
+       0.009,
+       0.009,
+       0.009
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     },
+     {
+      "name": "pain1",
+      "at": {
+       "part": "Tibia.r",
+       "at": [
+        0.95,
+        0.35,
+        0.22
+       ]
+      },
+      "size": [
+       0.009,
+       0.009,
+       0.009
+      ],
+      "kind": "disc",
+      "grow": [
+       0.08,
+       0.33
+      ]
+     },
+     {
+      "name": "pain2",
+      "at": {
+       "part": "Tibia.r",
+       "at": [
+        0.95,
+        0.35,
+        0.28
+       ]
+      },
+      "size": [
+       0.009,
+       0.009,
+       0.009
+      ],
+      "kind": "disc",
+      "grow": [
+       0.16,
+       0.41000000000000003
+      ]
+     },
+     {
+      "name": "pain3",
+      "at": {
+       "part": "Tibia.r",
+       "at": [
+        0.95,
+        0.35,
+        0.34
+       ]
+      },
+      "size": [
+       0.009,
+       0.009,
+       0.009
+      ],
+      "kind": "disc",
+      "grow": [
+       0.24,
+       0.49
+      ]
+     },
+     {
+      "name": "pain4",
+      "at": {
+       "part": "Tibia.r",
+       "at": [
+        0.95,
+        0.35,
+        0.4
+       ]
+      },
+      "size": [
+       0.009,
+       0.009,
+       0.009
+      ],
+      "kind": "disc",
+      "grow": [
+       0.32,
+       0.5700000000000001
+      ]
+     },
+     {
+      "name": "pain5",
+      "at": {
+       "part": "Tibia.r",
+       "at": [
+        0.95,
+        0.35,
+        0.46
+       ]
+      },
+      "size": [
+       0.009,
+       0.009,
+       0.009
+      ],
+      "kind": "disc",
+      "grow": [
+       0.4,
+       0.65
+      ]
+     }
+    ],
+    "hurt": [
+     "pain0",
+     "pain1",
+     "pain2",
+     "pain3",
+     "pain4",
+     "pain5"
+    ],
+    "pulse": 1.4
+   },
+   "question": {
+    "model": "leg",
+    "parts": [
+     "Femur.r",
+     "Patella.r",
+     "Tibia.r",
+     "Fibula.r",
+     "Talus.r",
+     "Calcaneus.r"
+    ],
+    "orient": [
+     0,
+     0,
+     -30
+    ],
+    "pin": {
+     "part": "Tibia.r",
+     "at": [
+      0.9,
+      0.4,
+      0.32
+     ]
+    },
+    "focus": {
+     "part": "Tibia.r",
+     "at": [
+      0.9,
+      0.4,
+      0.32
+     ]
+    },
+    "zoom": 0.5
+   },
+   "answer": {
+    "model": "leg",
+    "parts": [
+     "Femur.r",
+     "Patella.r",
+     "Tibia.r",
+     "Fibula.r",
+     "Talus.r",
+     "Calcaneus.r"
+    ],
+    "orient": [
+     0,
+     0,
+     -40
+    ],
+    "lit": [
+     "Tibia.r"
+    ],
+    "pin": {
+     "part": "Tibia.r",
+     "at": [
+      0.9,
+      0.4,
+      0.32
+     ]
+    },
+    "focus": {
+     "part": "Tibia.r",
+     "at": [
+      0.9,
+      0.4,
+      0.32
+     ]
+    },
+    "zoom": 0.45
+   },
+   "trap": {
+    "model": "leg",
+    "parts": [
+     "Femur.r",
+     "Patella.r",
+     "Tibia.r",
+     "Fibula.r",
+     "Talus.r",
+     "Calcaneus.r"
+    ],
+    "orient": [
+     0,
+     0,
+     60
+    ],
+    "lit": [
+     "Fibula.r"
+    ],
+    "hurt": [
+     "Fibula.r"
+    ],
+    "pin": {
+     "part": "Fibula.r",
+     "at": [
+      0.0,
+      0.5,
+      0.4
+     ]
+    },
+    "focus": {
+     "part": "Fibula.r",
+     "at": [
+      0.3,
+      0.5,
+      0.4
+     ]
+    },
+    "zoom": 0.45
+   },
+   "send": {
+    "model": "leg",
+    "parts": [
+     "Femur.r",
+     "Patella.r",
+     "Tibia.r",
+     "Fibula.r",
+     "Talus.r",
+     "Calcaneus.r"
+    ],
+    "orient": [
+     0,
+     0,
+     -35
+    ],
+    "lit": [
+     "Tibia.r"
+    ],
+    "pin": {
+     "part": "Tibia.r",
+     "at": [
+      0.9,
+      0.4,
+      0.32
+     ]
+    },
+    "focus": {
+     "part": "Tibia.r",
+     "at": [
+      0.9,
+      0.4,
+      0.32
+     ]
+    },
+    "zoom": 0.55
+   }
+  },
+  "why": "Shin splints (medial tibial stress syndrome) is pain along the inner edge of the tibia, the shin bone, usually in the lower part of the leg. It is common in runners, dancers and military recruits, and most often comes from running or training more, or harder, too quickly, which overloads the bone and the tissue attached to it. The pain runs along a stretch of the bone rather than one point. The fibula (A) is the trap: it's the thinner bone on the outer side of the lower leg. Pain in one small spot that is tender to touch can be a stress fracture instead, which is worth getting checked.",
+  "hashtags": [
+   "#shinsplints",
+   "#runner",
+   "#running",
+   "#anatomy",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/shin-splints/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK538479/",
+   "https://www.nhs.uk/conditions/shin-splints/",
+   "https://teachmeanatomy.info/lower-limb/bones/tibia/"
+  ],
+  "send": "Send this to the friend who just signed up for their first 5K 🏃",
+  "title": "Diagnose this",
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
+ },
+ {
+  "id": "fmt-diagnose-22",
+  "subtitle": "The overhead shoulder",
+  "for": "Gym-goers, swimmers, volleyball and tennis players, painters, and anyone over 40 who reaches overhead (shoulder pain is one of the most common joint complaints); they send it to the gym friend who groans on every overhead press (help and a light tease: it names the tendon and shows why lifting pinches it).",
+  "hook_title": "YOUR SHOULDER HURTS WHEN YOU LIFT YOUR ARM",
+  "lines": {
+   "case": [
+    "Your shoulder hurts when you lift your arm out to the side.",
+    "It hurts more reaching overhead, and lying on it at night."
+   ],
+   "ask": [
+    "Which structure is it?",
+    "Comment your answer."
+   ],
+   "reveal": [
+    "It's A, the [supraspinatus](sˌupɹəspaɪnˈeɪtəs) tendon.",
+    "It runs under the bony tip of your shoulder.",
+    "Lift your arm, and it can get pinched there. That's impingement."
+   ],
+   "trap": [
+    "The AC joint is the trap.",
+    "It hurts right on the top of your shoulder,",
+    "where your collarbone meets your shoulder blade."
+   ],
+   "send": [
+    "Send this to the gym friend who groans on every overhead press."
+   ]
+  },
+  "question": "Which structure is it?",
+  "choices": [
+   "Supraspinatus tendon",
+   "AC joint",
+   "Labrum",
+   "Biceps muscle"
+  ],
+  "answer": "A",
+  "trap": "B",
+  "symptom_label": "LIFTING THE ARM",
+  "answer_label": "SUPRASPINATUS TENDON",
+  "trap_label": "TRAP: AC JOINT",
+  "shows": {
+   "case": {
+    "model": "shoulder",
+    "parts": [
+     "Clavicle.r",
+     "Scapula.r",
+     "Humerus.r",
+     "Supraspinatus muscle.r",
+     "Infraspinatus muscle.r",
+     "Teres minor muscle.r",
+     "Subscapularis muscle.r"
+    ],
+    "ghost": [
+     "Infraspinatus muscle.r",
+     "Teres minor muscle.r",
+     "Subscapularis muscle.r"
+    ],
+    "orient": [
+     0,
+     0,
+     -20
+    ],
+    "frame": [
+     [
+      -0.26,
+      -0.06,
+      1.18
+     ],
+     [
+      -0.01,
+      0.12,
+      1.45
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Humerus.r"
+      ],
+      "pivot": {
+       "fit": "Humerus.r",
+       "at": [
+        0.9,
+        0.5,
+        0.92
+       ],
+       "r": 0.02
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.5,
+        0,
+        70,
+        0
+       ],
+       [
+        1.0,
+        0,
+        15,
+        0
+       ],
+       [
+        1.5,
+        0,
+        70,
+        0
+       ],
+       [
+        2.0,
+        0,
+        15,
+        0
+       ],
+       [
+        2.5,
+        0,
+        70,
+        0
+       ],
+       [
+        3.2,
+        0,
+        25,
+        0
+       ]
+      ]
+     }
+    ],
+    "pin": {
+     "part": "pain",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "part": "Humerus.r",
+     "at": [
+      0.0,
+      0.35,
+      0.86
+     ]
+    },
+    "zoom": 0.6,
+    "blobs": [
+     {
+      "name": "pain",
+      "at": {
+       "part": "Humerus.r",
+       "at": [
+        0.0,
+        0.35,
+        0.86
+       ]
+      },
+      "size": [
+       0.012,
+       0.012,
+       0.012
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "hurt": [
+     "pain"
+    ],
+    "pulse": 1.4
+   },
+   "question": {
+    "model": "shoulder",
+    "parts": [
+     "Clavicle.r",
+     "Scapula.r",
+     "Humerus.r",
+     "Supraspinatus muscle.r",
+     "Infraspinatus muscle.r",
+     "Teres minor muscle.r",
+     "Subscapularis muscle.r"
+    ],
+    "ghost": [
+     "Infraspinatus muscle.r",
+     "Teres minor muscle.r",
+     "Subscapularis muscle.r"
+    ],
+    "orient": [
+     10,
+     0,
+     -30
+    ],
+    "frame": [
+     [
+      -0.26,
+      -0.06,
+      1.18
+     ],
+     [
+      -0.01,
+      0.12,
+      1.45
+     ]
+    ],
+    "pin": {
+     "part": "Humerus.r",
+     "at": [
+      0.0,
+      0.35,
+      0.86
+     ]
+    },
+    "focus": {
+     "part": "Humerus.r",
+     "at": [
+      0.0,
+      0.35,
+      0.86
+     ]
+    },
+    "zoom": 0.6
+   },
+   "answer": {
+    "model": "shoulder",
+    "parts": [
+     "Clavicle.r",
+     "Scapula.r",
+     "Humerus.r",
+     "Supraspinatus muscle.r",
+     "Infraspinatus muscle.r",
+     "Teres minor muscle.r",
+     "Subscapularis muscle.r"
+    ],
+    "ghost": [
+     "Infraspinatus muscle.r",
+     "Teres minor muscle.r",
+     "Subscapularis muscle.r"
+    ],
+    "orient": [
+     60,
+     0,
+     180
+    ],
+    "frame": [
+     [
+      -0.21,
+      0.0,
+      1.3
+     ],
+     [
+      -0.06,
+      0.11,
+      1.43
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Humerus.r"
+      ],
+      "pivot": {
+       "fit": "Humerus.r",
+       "at": [
+        0.9,
+        0.5,
+        0.92
+       ],
+       "r": 0.02
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.5,
+        0,
+        70,
+        0
+       ],
+       [
+        1.0,
+        0,
+        15,
+        0
+       ],
+       [
+        1.5,
+        0,
+        70,
+        0
+       ],
+       [
+        2.0,
+        0,
+        15,
+        0
+       ],
+       [
+        2.5,
+        0,
+        70,
+        0
+       ],
+       [
+        3.2,
+        0,
+        25,
+        0
+       ]
+      ]
+     }
+    ],
+    "lit": [
+     "Supraspinatus muscle.r"
+    ],
+    "hurt": [
+     "Supraspinatus muscle.r"
+    ],
+    "pulse": 1.2,
+    "pin": {
+     "part": "Supraspinatus muscle.r",
+     "at": [
+      0.15,
+      0.5,
+      0.8
+     ]
+    },
+    "focus": {
+     "part": "Supraspinatus muscle.r",
+     "at": [
+      0.3,
+      0.5,
+      0.7
+     ]
+    },
+    "zoom": 0.6
+   },
+   "trap": {
+    "model": "shoulder",
+    "parts": [
+     "Clavicle.r",
+     "Scapula.r",
+     "Humerus.r"
+    ],
+    "orient": [
+     0,
+     0,
+     -20
+    ],
+    "frame": [
+     [
+      -0.26,
+      -0.06,
+      1.18
+     ],
+     [
+      -0.01,
+      0.12,
+      1.45
+     ]
+    ],
+    "bands": [
+     {
+      "name": "AC joint",
+      "from": {
+       "part": "Clavicle.r",
+       "at": [
+        0.02,
+        0.6,
+        0.8
+       ]
+      },
+      "to": {
+       "part": "Scapula.r",
+       "at": [
+        0.05,
+        0.4,
+        0.98
+       ]
+      },
+      "width": 0.014,
+      "thick": 0.004
+     }
+    ],
+    "lit": [
+     "AC joint"
+    ],
+    "hurt": [
+     "AC joint"
+    ],
+    "pin": {
+     "part": "AC joint",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "part": "AC joint",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "zoom": 0.35
+   },
+   "send": {
+    "model": "shoulder",
+    "parts": [
+     "Clavicle.r",
+     "Scapula.r",
+     "Humerus.r",
+     "Supraspinatus muscle.r",
+     "Infraspinatus muscle.r",
+     "Teres minor muscle.r",
+     "Subscapularis muscle.r"
+    ],
+    "ghost": [
+     "Infraspinatus muscle.r",
+     "Teres minor muscle.r",
+     "Subscapularis muscle.r"
+    ],
+    "orient": [
+     60,
+     0,
+     170
+    ],
+    "frame": [
+     [
+      -0.21,
+      0.0,
+      1.3
+     ],
+     [
+      -0.06,
+      0.11,
+      1.43
+     ]
+    ],
+    "lit": [
+     "Supraspinatus muscle.r"
+    ],
+    "pin": {
+     "part": "Supraspinatus muscle.r",
+     "at": [
+      0.15,
+      0.5,
+      0.8
+     ]
+    },
+    "zoom": 0.85
+   }
+  },
+  "why": "Shoulder impingement is a common cause of shoulder pain: the supraspinatus tendon, one of the four rotator cuff tendons, runs through the narrow space under the acromion (the bony tip of the shoulder), and lifting the arm out to the side or overhead can pinch and irritate it. It typically hurts at the front and outer side of the shoulder when raising the arm, reaching overhead or behind the back, and at night when lying on that side. It is common in people who repeatedly reach overhead: swimmers, tennis and volleyball players, painters and gym-goers. The AC joint (B) is the trap: it's where the collarbone meets the acromion, on the very top of the shoulder, and pain there sits right on that point.",
+  "hashtags": [
+   "#shoulderpain",
+   "#rotatorcuff",
+   "#gym",
+   "#anatomy",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/shoulder-impingementrotator-cuff-tendinitis/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK554518/",
+   "https://www.nhs.uk/conditions/shoulder-impingement-syndrome/",
+   "https://www.orthoinfo.org/en/diseases--conditions/arthritis-of-the-shoulder/"
+  ],
+  "send": "Send this to the gym friend who groans on every overhead press 🏋️",
+  "title": "Diagnose this",
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
  }
 ]

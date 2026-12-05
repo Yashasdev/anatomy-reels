@@ -718,7 +718,138 @@ runners_knee = {
     "send": "Send this to the friend whose knees ache on every staircase 🦵",
 }
 
-items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles, runners_knee]
+# --- 21: shin splints in a new runner, the fibula the trap. Dec 5 (evening) ----------------------------------------
+# Shots from the shin splints type in fmt-types-22 (top_common.json). On the right leg the medial side is +x.
+SHIN_PARTS = ["Femur.r", "Patella.r", "Tibia.r", "Fibula.r", "Talus.r", "Calcaneus.r"]
+SHIN_EDGE = [pt("Tibia.r", [0.95, 0.35, z]) for z in (0.16, 0.22, 0.28, 0.34, 0.40, 0.46)]  # a strip down the inner edge, lower half
+SHIN_MID = pt("Tibia.r", [0.9, 0.4, 0.32])
+
+
+def strip(points, size=0.009):
+    """The case shot's pain along a strip of bone, not one spot: discs that grow in one after another, then throb."""
+    names = [f"pain{i}" for i in range(len(points))]
+    return {"blobs": [{"name": n, "at": at, "size": [size] * 3, "kind": "disc", "grow": [0.08 * i, 0.25 + 0.08 * i]}
+                      for i, (n, at) in enumerate(zip(names, points))], "hurt": names, "pulse": 1.4}
+
+
+shin = {
+    "id": "fmt-diagnose-21",
+    "subtitle": "The new runner's shins",
+    "for": "New runners (a first 5K, couch-to-5K, a new team season) and the curious who don't know which shin bone "
+           "is which; they send it to the friend who just started running and won't stop complaining about their "
+           "shins (help: it names the pain and the bone, and when to get a sore spot checked).",
+    "hook_title": "YOUR SHINS ACHE SINCE YOU STARTED RUNNING",
+    "lines": {
+        "case": ["You just started running more. Now your shin aches.",
+                 "It hurts along the inner edge, not just in one spot."],
+        "ask": ["Which bone is it?", "Comment your answer."],
+        "reveal": ["It's D, the tibia, your shin bone.",
+                   "Running more, too soon, overloads its inner edge.",
+                   "That's shin splints."],
+        "trap": ["The [fibula](fˈɪbjʊlə) is the trap.", "It's the thin bone on the outer side of your leg.",
+                 "Shin splints hurt along the inner edge of the tibia."],
+        "send": ["Send this to the friend who just signed up for their first 5K."],
+    },
+    "question": "Which bone is it?",
+    "choices": ["Fibula", "Talus (ankle bone)", "Femur (thigh bone)", "Tibia (shin bone)"],
+    "answer": "D", "trap": "A",
+    "symptom_label": "INNER EDGE OF THE SHIN",
+    "answer_label": "TIBIA (SHIN BONE)",
+    "trap_label": "TRAP: FIBULA",
+    "shows": {
+        "case": show("leg", parts=SHIN_PARTS, orient=[0, 0, -40], pin={"part": "pain2", "at": [0.5, 0.5, 0.5]},
+                     focus=SHIN_MID, zoom=0.42, **strip(SHIN_EDGE)),
+        "question": show("leg", parts=SHIN_PARTS, orient=[0, 0, -30], pin=SHIN_MID, focus=SHIN_MID, zoom=0.5),
+        "answer": show("leg", parts=SHIN_PARTS, orient=[0, 0, -40], lit=["Tibia.r"], pin=SHIN_MID,
+                       focus=SHIN_MID, zoom=0.45),
+        "trap": show("leg", parts=SHIN_PARTS, orient=[0, 0, 60], lit=["Fibula.r"], hurt=["Fibula.r"],
+                     pin=pt("Fibula.r", [0.0, 0.5, 0.4]), focus=pt("Fibula.r", [0.3, 0.5, 0.4]), zoom=0.45),
+        "send": show("leg", parts=SHIN_PARTS, orient=[0, 0, -35], lit=["Tibia.r"], pin=SHIN_MID, focus=SHIN_MID,
+                     zoom=0.55),
+    },
+    "why": "Shin splints (medial tibial stress syndrome) is pain along the inner edge of the tibia, the shin bone, "
+           "usually in the lower part of the leg. It is common in runners, dancers and military recruits, and most "
+           "often comes from running or training more, or harder, too quickly, which overloads the bone and the "
+           "tissue attached to it. The pain runs along a stretch of the bone rather than one point. The fibula (A) "
+           "is the trap: it's the thinner bone on the outer side of the lower leg. Pain in one small spot that is "
+           "tender to touch can be a stress fracture instead, which is worth getting checked.",
+    "hashtags": ["#shinsplints", "#runner", "#running", "#anatomy", "#physicaltherapy"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/shin-splints/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK538479/",
+                "https://www.nhs.uk/conditions/shin-splints/",
+                "https://teachmeanatomy.info/lower-limb/bones/tibia/"],
+    "send": "Send this to the friend who just signed up for their first 5K 🏃",
+}
+
+# --- 22: shoulder impingement in a gym-goer, the AC joint the trap. Dec 5 (evening) --------------------------------
+# Shots from fmt-types-18 (hurt_shoulder.json): its impingement lift and its AC ligament band.
+SH_PARTS = ["Clavicle.r", "Scapula.r", "Humerus.r", "Supraspinatus muscle.r", "Infraspinatus muscle.r",
+            "Teres minor muscle.r", "Subscapularis muscle.r"]
+SH_CUFF_GHOST = ["Infraspinatus muscle.r", "Teres minor muscle.r", "Subscapularis muscle.r"]
+SH_FRAME = [[-0.21, 0.0, 1.3], [-0.06, 0.11, 1.43]]
+SH_WIDE = [[-0.26, -0.06, 1.18], [-0.01, 0.12, 1.45]]
+SUPRA = pt("Supraspinatus muscle.r", [0.15, 0.5, 0.8])
+SH_SORE = pt("Humerus.r", [0.0, 0.35, 0.86])  # the front and outer side of the top of the arm bone
+LIFTS = [{"parts": ["Humerus.r"], "pivot": {"fit": "Humerus.r", "at": [0.9, 0.5, 0.92], "r": 0.02},
+          "keys": [[0, 0, 0, 0], [0.5, 0, 70, 0], [1.0, 0, 15, 0], [1.5, 0, 70, 0], [2.0, 0, 15, 0],
+                   [2.5, 0, 70, 0], [3.2, 0, 25, 0]]}]
+AC_BAND = [{"name": "AC joint", "from": pt("Clavicle.r", [0.02, 0.6, 0.8]), "to": pt("Scapula.r", [0.05, 0.4, 0.98]),
+            "width": 0.014, "thick": 0.004}]
+impingement = {
+    "id": "fmt-diagnose-22",
+    "subtitle": "The overhead shoulder",
+    "for": "Gym-goers, swimmers, volleyball and tennis players, painters, and anyone over 40 who reaches overhead "
+           "(shoulder pain is one of the most common joint complaints); they send it to the gym friend who groans on "
+           "every overhead press (help and a light tease: it names the tendon and shows why lifting pinches it).",
+    "hook_title": "YOUR SHOULDER HURTS WHEN YOU LIFT YOUR ARM",
+    "lines": {
+        "case": ["Your shoulder hurts when you lift your arm out to the side.",
+                 "It hurts more reaching overhead, and lying on it at night."],
+        "ask": ["Which structure is it?", "Comment your answer."],
+        "reveal": ["It's A, the [supraspinatus](sˌupɹəspaɪnˈeɪtəs) tendon.",
+                   "It runs under the bony tip of your shoulder.",
+                   "Lift your arm, and it can get pinched there. That's impingement."],
+        "trap": ["The AC joint is the trap.", "It hurts right on the top of your shoulder,",
+                 "where your collarbone meets your shoulder blade."],
+        "send": ["Send this to the gym friend who groans on every overhead press."],
+    },
+    "question": "Which structure is it?",
+    "choices": ["Supraspinatus tendon", "AC joint", "Labrum", "Biceps muscle"],
+    "answer": "A", "trap": "B",
+    "symptom_label": "LIFTING THE ARM",
+    "answer_label": "SUPRASPINATUS TENDON",
+    "trap_label": "TRAP: AC JOINT",
+    "shows": {
+        "case": show("shoulder", parts=SH_PARTS, ghost=SH_CUFF_GHOST, orient=[0, 0, -20], frame=SH_WIDE, moves=LIFTS,
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=SH_SORE, zoom=0.6, **pain(SH_SORE, 0.012)),
+        "question": show("shoulder", parts=SH_PARTS, ghost=SH_CUFF_GHOST, orient=[10, 0, -30], frame=SH_WIDE,
+                         pin=SH_SORE, focus=SH_SORE, zoom=0.6),
+        "answer": show("shoulder", parts=SH_PARTS, ghost=SH_CUFF_GHOST, orient=[60, 0, 180], frame=SH_FRAME,
+                       moves=LIFTS, lit=["Supraspinatus muscle.r"], hurt=["Supraspinatus muscle.r"], pulse=1.2,
+                       pin=SUPRA, focus=pt("Supraspinatus muscle.r", [0.3, 0.5, 0.7]), zoom=0.6),
+        "trap": show("shoulder", parts=["Clavicle.r", "Scapula.r", "Humerus.r"], orient=[0, 0, -20], frame=SH_WIDE,
+                     bands=AC_BAND, lit=["AC joint"], hurt=["AC joint"], pin=pt("AC joint", [0.5, 0.5, 0.5]),
+                     focus=pt("AC joint", [0.5, 0.5, 0.5]), zoom=0.35),
+        "send": show("shoulder", parts=SH_PARTS, ghost=SH_CUFF_GHOST, orient=[60, 0, 170], frame=SH_FRAME,
+                     lit=["Supraspinatus muscle.r"], pin=SUPRA, zoom=0.85),
+    },
+    "why": "Shoulder impingement is a common cause of shoulder pain: the supraspinatus tendon, one of the four rotator "
+           "cuff tendons, runs through the narrow space under the acromion (the bony tip of the shoulder), and lifting "
+           "the arm out to the side or overhead can pinch and irritate it. It typically hurts at the front and outer "
+           "side of the shoulder when raising the arm, reaching overhead or behind the back, and at night when lying "
+           "on that side. It is common in people who repeatedly reach overhead: swimmers, tennis and volleyball "
+           "players, painters and gym-goers. The AC joint (B) is the trap: it's where the collarbone meets the "
+           "acromion, on the very top of the shoulder, and pain there sits right on that point.",
+    "hashtags": ["#shoulderpain", "#rotatorcuff", "#gym", "#anatomy", "#physicaltherapy"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/shoulder-impingementrotator-cuff-tendinitis/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK554518/",
+                "https://www.nhs.uk/conditions/shoulder-impingement-syndrome/",
+                "https://www.orthoinfo.org/en/diseases--conditions/arthritis-of-the-shoulder/"],
+    "send": "Send this to the gym friend who groans on every overhead press 🏋️",
+}
+
+items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles, runners_knee, shin,
+         impingement]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)

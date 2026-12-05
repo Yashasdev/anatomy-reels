@@ -65,7 +65,7 @@ def test_shows_name_real_parts(q):
             assert set(mv["parts"]) <= parts
         for p in points(s):
             if "xyz" not in p:
-                assert p["part"] in known and all(0 <= f <= 1 for f in p["at"]), (name, p)
+                assert p.get("part", p.get("fit")) in known and all(0 <= f <= 1 for f in p["at"]), (name, p)  # fit: types_scene's sphere-fit pivot
         if any(p.get("part") in {b["name"] for b in s.get("blobs", [])} for p in [s["pin"]]):
             assert "focus" in s, "a pin on a blob needs its own focus (else the camera aims at the origin)"
     assert q["shows"]["answer"].get("lit") and q["shows"]["trap"].get("hurt")
