@@ -264,7 +264,7 @@
   ],
   "grid_title": "9 WAYS A BONE BREAKS",
   "caption_first": "9 ways a bone breaks, and what causes each one 🦴",
-  "why": "Spiral: a twisting force, the break curls around the bone. Butterfly: a bending blow, a wedge-shaped piece breaks loose. Avulsion: a tendon pulls off a chip of bone. Stress: repeated loads cause tiny cracks. Pathologic: bone weakened by disease (like a tumor) breaks with little force. Greenstick: a child's flexible bone cracks on one side and bends on the other. Impacted: the broken ends are driven into each other. Oblique: an angled break. Comminuted: a high-energy injury shatters the bone into 3 or more pieces.",
+  "why": "Spiral: a twisting force, the break curls around the bone. Butterfly: a bending blow, a wedge-shaped piece breaks loose. Avulsion: a tendon or ligament pulls off a chip of bone. Stress: repeated loads cause tiny cracks. Pathologic: bone weakened by disease (like a tumor) breaks with little force. Greenstick: a child's flexible bone cracks on one side and bends on the other. Impacted: the broken ends are driven into each other. Oblique: an angled break. Comminuted: a high-energy injury shatters the bone into 3 or more pieces.",
   "music": "house-2",
   "hashtags": [
    "#anatomy",
@@ -275,11 +275,13 @@
   ],
   "sources": [
    "https://my.clevelandclinic.org/health/diseases/15241-bone-fractures",
-   "https://www.orthoinfo.org/en/diseases--conditions/fractures-broken-bones/",
-   "https://radiopaedia.org/articles/butterfly-fragment",
-   "https://www.ncbi.nlm.nih.gov/books/NBK559293/"
+   "https://www.ncbi.nlm.nih.gov/books/NBK554538/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK513279/",
+   "https://radiopaedia.org/articles/12606",
+   "https://www.orthoinfo.org/en/diseases--conditions/fractures-broken-bones/"
   ],
   "credit": "3D femur: CT scan from NIH 3D (3DPX-000168), public domain",
-  "send": "Send this to the friend who always tries to walk it off 🦴"
+  "send": "Send this to the friend who always tries to walk it off 🦴",
+  "caption_extra": "If you think a bone is broken, get it checked."
  }
 ]
