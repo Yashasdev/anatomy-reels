@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T21:17:33+00:00",
+ "generated_at": "2026-12-05T22:06:11+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/47570305870",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -9,9 +9,9 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 36,
- "total": 217,
- "posted": 181,
+ "unused": 34,
+ "total": 220,
+ "posted": 186,
  "ramp": [
   [
    0,
@@ -29,7 +29,7 @@
    ],
    "from": "2026-11-07",
    "cycle": null,
-   "posted": 26
+   "posted": 27
   },
   "formats": {
    "slots": [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 64
+   "posted": 66
   }
  },
  "banks": {
@@ -63,11 +63,11 @@
   },
   "thigh": {
    "total": 12,
-   "unused": 4
+   "unused": 3
   },
   "arm": {
    "total": 16,
-   "unused": 5
+   "unused": 4
   },
   "spine": {
    "total": 13,
@@ -99,90 +99,6 @@
   }
  ],
  "posts": [
-  {
-   "slot": "2026-11-30T16:00:00-05:00",
-   "day": 152,
-   "id": "fmt-types-17",
-   "organ": null,
-   "title": "Every way you can hurt your knee: the 6 big ones",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-30-1600-fmt-types-17.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-11-30T18:00:00-05:00",
-   "day": 153,
-   "id": "fmt-types-18",
-   "organ": null,
-   "title": "Every way you can hurt your shoulder: the 6 big ones",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-30-1800-fmt-types-18.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-11-30T20:00:00-05:00",
-   "day": 154,
-   "id": "arm-11",
-   "organ": "arm",
-   "title": "The Arm",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-11-30-2000-arm-11.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-12-01T09:30:00-05:00",
-   "day": 155,
-   "id": "fmt-types-19",
-   "organ": null,
-   "title": "Every way you can break your wrist: the 6 big ones",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-0930-fmt-types-19.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-01T12:30:00-05:00",
-   "day": 156,
-   "id": "fmt-types-31",
-   "organ": null,
-   "title": "Every way you can hurt your foot: the 6 big ones",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-01-1230-fmt-types-31.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
   {
    "slot": "2026-12-01T16:00:00-05:00",
    "day": 157,
@@ -580,6 +496,73 @@
    "organ": null,
    "title": "Diagnose this",
    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-1230-fmt-diagnose-15.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-06T16:00:00-05:00",
+   "day": 182,
+   "id": "fmt-diagnose-19",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-1600-fmt-diagnose-19.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-06T18:00:00-05:00",
+   "day": 183,
+   "id": "dd-onetake-mitosis",
+   "organ": null,
+   "title": "One cell becomes two. One take.",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-1800-dd-onetake-mitosis.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-06T20:00:00-05:00",
+   "day": 184,
+   "id": "thigh-09",
+   "organ": "thigh",
+   "title": "Leg Muscles",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-2000-thigh-09.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-07T09:30:00-05:00",
+   "day": 185,
+   "id": "arm-12",
+   "organ": "arm",
+   "title": "The Arm",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-07-0930-arm-12.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-07T12:30:00-05:00",
+   "day": 186,
+   "id": "fmt-types-51",
+   "organ": null,
+   "title": "Ask the Ace #2: 6 ways to tear your meniscus, and 7: which ones can heal",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-07-1230-fmt-types-51.mp4",
    "platforms": [
     "instagram",
     "tiktok"
