@@ -292,11 +292,13 @@ def test_organ_shows_use_real_parts_and_well_formed_times(q):
         def times(x):
             if isinstance(x, dict):
                 for k, v in x.items():
-                    if k in ("at", "keys", "grow", "jolts", "glow_keys", "v", "osc", "show", "open", "glow") and isinstance(v, list):
+                    if k in ("at", "keys", "grow", "jolts", "glow_keys", "v", "osc", "show", "open", "glow", "fade", "on") and isinstance(v, list):
                         refs.extend(kv[0] for kv in v if isinstance(kv, list) and kv and not isinstance(kv[0], list))
                     if k in ("block",):
                         refs.append(v[1])
-                    if k in ("drain", "t", "on"):
+                    if k in ("when",):
+                        refs.extend(v)
+                    if k in ("drain", "t", "on") and not isinstance(v, list):
                         refs.append(v)
                     times(v)
             elif isinstance(x, list):
@@ -326,6 +328,29 @@ def test_organ_shows_use_real_parts_and_well_formed_times(q):
             assert got["organ"]["beats"][0][0] < 0.5, "the first line starts with the event"
         else:
             assert "organ" not in got
+
+
+@pytest.mark.parametrize("q", ORGAN_ITEMS, ids=[q["id"] for q in ORGAN_ITEMS])
+def test_organ_notes_fit_the_phone_and_pin_real_things(q):
+    """fmt-types-50's #1 (Dec 5, "every visual element that appears gets a label"): each note's box stays inside the
+    phone's safe area (below the top bar, above the captions, clear of the right-hand buttons and the side crop) and
+    pins a part of the show or an object the organ block builds."""
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    for t in q["types"]:
+        o = t["show"].get("organ") or {}
+        built = {"Hands"} if o.get("hands") else set()
+        if o.get("shock"):
+            built |= {"AED", "Spark"} | {f"Pad {i}" for i in range(len(o["shock"]["pads"]))}
+        parts = set(t["show"].get("parts") or PARTS[t["show"]["model"]]) | {n for a in o.get("also", []) for n in a["parts"]}
+        for n in o.get("notes", []):
+            rows = n["text"].split("\n")
+            w = max(d.textlength(r, font=types.BOLD(40 if i == 0 else 34)) for i, r in enumerate(rows)) + 44
+            h = 52 + 44 * (len(rows) - 1) + 26
+            x, y = n["place"]
+            assert x - w / 2 >= types.LABEL_X[0] and x + w / 2 <= 900, n["text"]
+            assert 245 <= y - h / 2 and y + h / 2 <= types.CAPTION_Y - 3 * 62 / 2 - 8, n["text"]  # above three caption rows
+            for p in n["pins"]:
+                assert p["obj"] in built if "obj" in p else p["part"] in parts, (n["text"], p)
 
 
 def test_older_parts_items_get_no_line_times():
