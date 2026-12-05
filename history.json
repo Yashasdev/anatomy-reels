@@ -2981,5 +2981,85 @@
     "kind": "formats",
     "format": "diagnose",
     "music": "house-4"
+  },
+  {
+    "slot": "2026-12-06T16:00:00-05:00",
+    "day": 182,
+    "id": "fmt-diagnose-19",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-1600-fmt-diagnose-19.mp4",
+    "video_seconds": 31.47,
+    "buffer": {
+      "instagram": "6b148ab9917a597feb620a6e",
+      "tiktok": "6b148aba1c202fc1dc2ad7de",
+      "youtube": "6b148aba6f7991d6c5e8fdc3"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "lofi-1"
+  },
+  {
+    "slot": "2026-12-06T18:00:00-05:00",
+    "day": 183,
+    "id": "dd-onetake-mitosis",
+    "organ": null,
+    "title": "One cell becomes two. One take.",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-1800-dd-onetake-mitosis.mp4",
+    "video_seconds": 52.87,
+    "buffer": {
+      "instagram": "6b148abd1c202fc1dc2ad8b8",
+      "tiktok": "6b148abd8f3fff7d72931015"
+    },
+    "kind": "deepdive",
+    "music": "drone-A"
+  },
+  {
+    "slot": "2026-12-06T20:00:00-05:00",
+    "day": 184,
+    "id": "thigh-09",
+    "organ": "thigh",
+    "title": "Leg Muscles",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-2000-thigh-09.mp4",
+    "video_seconds": 21.98,
+    "buffer": {
+      "instagram": "6b148abf1c202fc1dc2ad93c",
+      "tiktok": "6b148abf6f7991d6c5e8feec",
+      "youtube": "6b148ac0917a597feb620ecb"
+    },
+    "music": "ambient-2",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-07T09:30:00-05:00",
+    "day": 185,
+    "id": "arm-12",
+    "organ": "arm",
+    "title": "The Arm",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-07-0930-arm-12.mp4",
+    "video_seconds": 22.53,
+    "buffer": {
+      "instagram": "6b148ac16f7991d6c5e8ffc2",
+      "tiktok": "6b148ac26f7991d6c5e8ffee"
+    },
+    "music": "pop-3",
+    "look": "studio"
+  },
+  {
+    "slot": "2026-12-07T12:30:00-05:00",
+    "day": 186,
+    "id": "fmt-types-51",
+    "organ": null,
+    "title": "Ask the Ace #2: 6 ways to tear your meniscus, and 7: which ones can heal",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-07-1230-fmt-types-51.mp4",
+    "video_seconds": 79.13,
+    "buffer": {
+      "instagram": "6b148ac4917a597feb620fd5",
+      "tiktok": "6b148ac51835e1e9e9ee94d0"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-4",
+    "hot": "types"
   }
 ]
