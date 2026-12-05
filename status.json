@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-05T22:06:41+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/47572893249",
+ "generated_at": "2026-12-05T22:07:50+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/47575055944",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 35,
- "total": 221,
+ "unused": 36,
+ "total": 222,
  "posted": 186,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 67
+   "posted": 68
   }
  },
  "banks": {
@@ -67,7 +67,7 @@
   },
   "arm": {
    "total": 16,
-   "unused": 4
+   "unused": 5
   },
   "spine": {
    "total": 13,
@@ -546,10 +546,10 @@
   {
    "slot": "2026-12-07T09:30:00-05:00",
    "day": 185,
-   "id": "arm-12",
-   "organ": "arm",
-   "title": "The Arm",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-07-0930-arm-12.mp4",
+   "id": "fmt-types-26",
+   "organ": null,
+   "title": "Every way you can crack a tooth: the 5 kinds",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-07-0930-fmt-types-26.mp4",
    "platforms": [
     "instagram",
     "tiktok"
