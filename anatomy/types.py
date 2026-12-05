@@ -981,7 +981,8 @@ def word_check(q: dict) -> list[tuple[str, str]]:
     work = Path(tempfile.mkdtemp(prefix="say-"))
     same = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight",
             "9": "nine", "10": "ten", "11": "eleven", "12": "twelve", "tendonitis": "tendinitis"}
-    norm = lambda t: [same.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", re.sub(r"[\s-]+", " ", t.lower())).split()]  # noqa: E731
+    # "#2" on screen is voiced "number two" (its [#2](nˈʌmbɚ tˈuː) mark), so that's what whisper should hear
+    norm = lambda t: [same.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", re.sub(r"[\s-]+", " ", re.sub(r"#(\d+)", r"number \1", t.lower()))).split()]  # noqa: E731,E501
     bad = []
     for line, (wav, sec) in zip(q["script"], speak(q["script"], work)):
         got = heard(wav)

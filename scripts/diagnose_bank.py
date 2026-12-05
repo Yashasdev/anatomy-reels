@@ -647,7 +647,78 @@ achilles = {
     "caption_extra": "You asked for it: @edward_wilson_12 🙌",
 }
 
-items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles]
+# --- 20: runner's knee (patellofemoral pain), the patellar tendon (jumper's knee) the trap. Dec 5 -------------------
+# Shots from the knee hit (fmt-types-17): its kneecap framing, and its jumper's knee band and bending knee.
+KNEE_FRAME = [[-0.14, -0.02, 0.32], [-0.03, 0.07, 0.57]]
+KNEE_PARTS = ["Femur.r", "Tibia.r", "Fibula.r", "Patella.r"]
+PT = "Patellar tendon"
+PT_BAND = [{"name": PT, "from": pt("Patella.r", [0.5, 0.2, 0.0]), "to": pt("Tibia.r", [0.42, 0.0, 0.86]),
+            "width": 0.022, "thick": 0.0045}]
+KNEE_AXIS = {"xyz": [-0.088, 0.028, 0.455]}
+
+
+def bends(deg, n=4, step=0.8):
+    """The knee bending and straightening n times (stairs, a squat): the shin and the kneecap, which rides along."""
+    shin = [[0, 0, 0, 0]] + [[step * (i + 1), deg if i % 2 == 0 else 0, 0, 0] for i in range(n)]
+    cap = [[t, a * 0.7, b, c] for t, a, b, c in shin]
+    return [{"parts": ["Tibia.r", "Fibula.r"], "pivot": KNEE_AXIS, "keys": shin},
+            {"parts": ["Patella.r"], "pivot": KNEE_AXIS, "keys": cap}]
+
+
+CAP_FRONT = pt("Patella.r", [0.5, 0.0, 0.5])
+runners_knee = {
+    "id": "fmt-diagnose-20",
+    "subtitle": "The stairs knee",
+    "for": "Runners, gym-goers and anyone whose knees ache on stairs or after a long movie (it's one of the most "
+           "common knee complaints, so almost everyone knows someone); they send it to the friend who groans on "
+           "every staircase (help and a light tease: it names the pain and shows it's around the kneecap, not "
+           "the tendon below it).",
+    "hook_title": "YOUR KNEE ACHES ON THE STAIRS AND AFTER A MOVIE",
+    "lines": {
+        "case": ["Your knee aches around the kneecap on stairs and squats.",
+                 "It even aches after sitting through a long movie."],
+        "ask": ["Which structure is it?", "Comment your answer."],
+        "reveal": ["It's C, the joint behind your kneecap.",
+                   "The kneecap glides on the thigh bone, and that joint gets irritated.",
+                   "That's runner's knee."],
+        "trap": ["The [patellar](pətˈɛlɚ) tendon is the trap.",
+                 "Jumper's knee hurts just below the kneecap, not around it."],
+        "send": ["Send this to the friend whose knees ache on every staircase."],
+    },
+    "question": "Which structure is it?",
+    "choices": ["Meniscus", "ACL", "Kneecap (patella)", "Patellar tendon"],
+    "answer": "C", "trap": "D",
+    "symptom_label": "AROUND THE KNEECAP",
+    "answer_label": "KNEECAP (PATELLA)",
+    "trap_label": "TRAP: PATELLAR TENDON",
+    "shows": {
+        "case": show("knee", parts=KNEE_PARTS, orient=[0, 0, 20], frame=KNEE_FRAME,
+                     moves=bends(40), pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=CAP_FRONT, zoom=0.5,
+                     **pain(CAP_FRONT, 0.014)),
+        "question": show("knee", parts=KNEE_PARTS, orient=[0, 0, 30], frame=KNEE_FRAME,
+                         pin=CAP_FRONT, zoom=0.75),
+        "answer": show("knee", parts=KNEE_PARTS, orient=[0, 0, 55], frame=KNEE_FRAME,
+                       moves=bends(55, n=6), lit=["Patella.r"], pin=pt("Patella.r", [0.5, 0.0, 0.8]), zoom=0.55),
+        "trap": show("knee", parts=KNEE_PARTS, orient=[0, 0, 55], frame=KNEE_FRAME, bands=PT_BAND,
+                     moves=bends(55), lit=[PT], hurt=[PT], pin=pt(PT, [0.5, 0.0, 0.8]), zoom=0.55),
+        "send": show("knee", parts=KNEE_PARTS, orient=[0, 0, 20], frame=KNEE_FRAME,
+                     lit=["Patella.r"], pin=CAP_FRONT, zoom=0.8),
+    },
+    "why": "Runner's knee (patellofemoral pain syndrome) is a dull ache around or behind the kneecap, where the back "
+           "of the kneecap glides in a groove at the end of the thigh bone. It is one of the most common causes of "
+           "knee pain in runners and active people. It typically hurts with running, squatting, kneeling, going up "
+           "or down stairs, and after sitting for a long time with the knees bent (as in a movie theater). The "
+           "patellar tendon (D) is the trap: patellar tendinitis, jumper's knee, hurts just below the kneecap, "
+           "where the tendon runs down to the shin bone.",
+    "hashtags": ["#runnersknee", "#kneepain", "#runner", "#anatomy", "#physicaltherapy"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/patellofemoral-pain-syndrome/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK557657/",
+                "https://www.nhs.uk/conditions/knee-pain/",
+                "https://www.orthoinfo.org/en/diseases--conditions/patellar-tendon-tear/"],
+    "send": "Send this to the friend whose knees ache on every staircase 🦵",
+}
+
+items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles, runners_knee]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)
