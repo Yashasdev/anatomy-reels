@@ -982,8 +982,199 @@ groin = {
     "send": "Send this to the teammate who pulled something on a quick cut ⚽",
 }
 
+# --- 25: the rolled ankle (ATFL sprain), the fibula the trap. Dec 6 ------------------------------------------------
+# Shots from the rolled and broken ankle types in fmt-types-10 (banks/types/ankle.json), which rendered well there.
+import copy  # noqa: E402
+
+
+def type_shot(bank, name, **extra):
+    """A type's show block from an earlier Types video, as it rendered there (minus its chart-only keys)."""
+    q = json.loads((ROOT / "banks" / "types" / f"{bank}.json").read_text())[0]
+    s = copy.deepcopy(next(t["show"] for t in q["types"] if t["name"] == name))
+    for k in ("chart_t", "chart_frame"):
+        s.pop(k, None)
+    return {**s, **extra}
+
+
+ROLLED = type_shot("ankle", "rolled")
+BROKEN = type_shot("ankle", "broken")
+ANKLE_PARTS = ROLLED["parts"]
+ANKLE_FRAME = ROLLED["frame"]
+ATFL = "ATFL"
+ATFL_BAND = copy.deepcopy(ROLLED["bands"])
+ROLL = copy.deepcopy(ROLLED["moves"])
+ATFL_SPOT = pt("Fibula.r", [0.2, 0.1, 0.03])  # the front of the outer ankle bump, where the ATFL starts
+rolled = {
+    "id": "fmt-diagnose-25",
+    "subtitle": "The curb",
+    "for": "Everyone: a rolled ankle is the injury nearly everyone has had (runners, basketball and soccer players, "
+           "anyone in heels or on a curb); they send it to the friend who rolled their ankle and swears it's broken "
+           "(help and a light tease: most rolled ankles are sprained ligaments, and it says when to get it checked).",
+    "hook_title": "YOU ROLLED YOUR ANKLE STEPPING OFF A CURB",
+    "lines": {
+        "case": ["You step off a curb, and your foot rolls in under you.",
+                 "Now the outside of your ankle swells and bruises."],
+        "ask": ["Which structure did you hurt?", "Comment your answer."],
+        "reveal": ["It's B, the [ATFL](ˈeɪ tˈi ˈɛf ˈɛl), a ligament on the outside of your ankle.",
+                   "When your foot rolls in, it stretches or [tears](tˈɛɹz) first.",
+                   "It's the ligament people sprain most."],
+        "trap": ["The fibula is the trap.", "Its bump is right there, and it can break,",
+                 "but most rolled ankles are sprains.",
+                 "Can't take four steps on it? Get it checked."],
+        "send": ["Send this to the friend who rolled their ankle and swears it's broken."],
+    },
+    "question": "Which structure did you hurt?",
+    "choices": ["Achilles tendon", "ATFL (outer ankle ligament)", "Deltoid ligament", "Fibula (outer ankle bone)"],
+    "answer": "B", "trap": "D",
+    "symptom_label": "OUTSIDE OF THE ANKLE",
+    "answer_label": "ATFL (ANTERIOR TALOFIBULAR LIGAMENT)",
+    "trap_label": "TRAP: FIBULA",
+    "shows": {
+        "case": show("leg", parts=ANKLE_PARTS, orient=[0, 0, 40], frame=ANKLE_FRAME, moves=ROLL,
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=ATFL_SPOT, zoom=0.5,
+                     **pain(ATFL_SPOT, 0.01)),
+        "question": show("leg", parts=ANKLE_PARTS, orient=[0, 0, 30], frame=ANKLE_FRAME, pin=ATFL_SPOT,
+                         focus=ATFL_SPOT, zoom=0.55),
+        "answer": ROLLED,
+        "trap": BROKEN,
+        "send": show("leg", parts=ANKLE_PARTS, orient=[0, 0, 40], frame=ANKLE_FRAME, bands=ATFL_BAND, lit=[ATFL],
+                     pin=pt(ATFL, [0.5, 0.5, 0.5]), zoom=0.5),
+    },
+    "why": "Most ankle sprains happen when the foot rolls inward (an inversion injury), as when stepping off a curb "
+           "or landing on someone's foot. That stretches or tears the ligaments on the outside of the ankle, and the "
+           "anterior talofibular ligament (ATFL), which runs from the front of the fibula's outer ankle bump to the "
+           "talus, is the one injured first and most often. The outside of the ankle swells and bruises. The fibula "
+           "(D) is the trap: its lower end, the lateral malleolus, is the bump right there and can break in the same "
+           "kind of twist, but most rolled ankles are sprains, not fractures. Under the Ottawa ankle rules, an X-ray "
+           "is advised if you can't take four steps on it, or the back edge or tip of an ankle bone is tender.",
+    "hashtags": ["#anklesprain", "#rolledankle", "#sportsinjury", "#anatomy", "#physicaltherapy"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/sprained-ankle/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK459212/",
+                "https://www.nhs.uk/conditions/sprains-and-strains/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK537058/"],
+    "send": "Send this to the friend who rolled their ankle and swears it's broken 🦶",
+}
+
+# --- 26: the funny bone (ulnar nerve), the humerus the trap. Dec 6 --------------------------------------------------
+# The nerve band from the funny bone type in fmt-types-32 (banks/types/hurt_elbow.json).
+FUNNY = type_shot("hurt_elbow", "funny")
+ARM_FRAME = FUNNY["frame"]
+NERVE_BAND = copy.deepcopy(FUNNY["bands"])
+for b in NERVE_BAND:
+    b["kind"] = "nerve"
+ELBOW_BUMP = pt("Humerus.r", [0.9, 0.9, 0.18])  # the inner bump (medial epicondyle), where the nerve passes behind
+funny = {
+    "id": "fmt-diagnose-26",
+    "subtitle": "The funny bone",
+    "for": "Everyone: everyone has hit their funny bone, and most people think it's a bone; anatomy students get the "
+           "ulnar nerve from it. They send it to the friend who just banged their elbow on a table (a light tease "
+           "with a real answer: it's not a bone at all).",
+    "hook_title": "YOU HIT YOUR ELBOW AND YOUR PINKY BUZZED",
+    "lines": {
+        "case": ["You bang the inside of your elbow on a table.",
+                 "A zing shoots down to your ring and little fingers."],
+        "ask": ["What did you actually hit?", "Comment your answer."],
+        "reveal": ["It's A, the ulnar nerve.",
+                   "It runs behind the bony bump on the inside of your elbow,",
+                   "with very little padding over it, so a knock presses it against the bone."],
+        "trap": ["The humerus is the trap.", "The bump you hit is the end of the humerus,",
+                 "but the zing comes from the nerve, not the bone."],
+        "send": ["Send this to the friend who just hit their funny bone."],
+    },
+    "question": "What did you actually hit?",
+    "choices": ["Ulnar nerve", "Humerus (upper arm bone)", "Radial nerve", "Ulna (forearm bone)"],
+    "answer": "A", "trap": "B",
+    "symptom_label": "A ZING TO THE LITTLE FINGER",
+    "answer_label": "ULNAR NERVE",
+    "trap_label": "TRAP: HUMERUS",
+    "shows": {
+        "case": show("forearm", orient=[0, 0, -130], frame=ARM_FRAME, moves=FUNNY["moves"], impacts=[0.1],
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=ELBOW_BUMP, zoom=0.5,
+                     **pain(ELBOW_BUMP, 0.008)),
+        "question": show("forearm", orient=[0, 0, -120], frame=ARM_FRAME, pin=ELBOW_BUMP, focus=ELBOW_BUMP,
+                         zoom=0.55),
+        "answer": FUNNY,
+        "trap": show("forearm", orient=[0, 0, -130], frame=ARM_FRAME, bands=NERVE_BAND, ghost=["Ulnar nerve"],
+                     lit=["Humerus.r"], hurt=["Humerus.r"], pin=pt("Humerus.r", [0.5, 0.5, 0.3]), zoom=0.5),
+        "send": show("forearm", orient=[0, 0, -130], frame=ARM_FRAME, bands=NERVE_BAND, lit=["Ulnar nerve"],
+                     pin=pt("Ulnar nerve", [0.5, 0.5, 0.5]), zoom=0.5),
+    },
+    "why": "The 'funny bone' isn't a bone: it's the ulnar nerve, where it passes behind the medial epicondyle (the "
+           "bony bump on the inside of the elbow) at the end of the humerus. There it has little padding over it "
+           "(mostly skin and fat), so a knock presses the nerve against the bone and sends a tingling, electric "
+           "feeling down to the ring and little fingers, the area the ulnar nerve supplies. The humerus (B) is the "
+           "trap: you do hit the end of the humerus, but the zing comes from the nerve.",
+    "hashtags": ["#funnybone", "#ulnarnerve", "#anatomy", "#nursingstudent", "#physicaltherapy"],
+    "sources": ["https://my.clevelandclinic.org/health/body/22432-funny-bone",
+                "https://www.ncbi.nlm.nih.gov/books/NBK482515/",
+                "https://www.orthoinfo.org/en/diseases--conditions/ulnar-nerve-entrapment-at-the-elbow-cubital-tunnel-syndrome/",
+                "https://teachmeanatomy.info/upper-limb/nerves/ulnar-nerve/"],
+    "send": "Send this to the friend who just hit their funny bone 💥",
+}
+
+# --- 27: the runner's outer knee (IT band syndrome), the LCL the trap. Dec 6 ---------------------------------------
+# The IT band bands from the IT band type in banks/types/hurt_knee_2.json.
+ITB = type_shot("hurt_knee_2", "itband")
+LCL = "Fibular collateral ligament.r"
+ITB_STILL = copy.deepcopy(ITB["bands"])  # the band on a knee that isn't bending: no moving-bone group to ride on
+for b in ITB_STILL:
+    for end in ("from", "to"):
+        b[end].pop("group", None)
+EPI_SPOT = {"xyz": [-0.1225, 0.033, 0.462]}  # just outside the lateral femoral epicondyle (the bump at the side)
+itband = {
+    "id": "fmt-diagnose-27",
+    "subtitle": "The runner's outer knee",
+    "for": "Runners and cyclists, especially anyone training for a first half marathon or marathon; they send it to "
+           "the running buddy whose knee hurts on every long run (help: it names the pain and shows it's a band "
+           "on the outside of the thigh, not a knee ligament).",
+    "hook_title": "THE OUTSIDE OF YOUR KNEE HURTS ON LONG RUNS",
+    "lines": {
+        "case": ["A few miles into every run, the outside of your knee starts to hurt.",
+                 "Running downhill makes it worse."],
+        "ask": ["Which structure is it?", "Comment your answer."],
+        "reveal": ["It's D, the IT band.",
+                   "This thick band of tissue runs down the outside of your thigh.",
+                   "On long runs, it gets irritated",
+                   "where it crosses the bony bump at the side of your knee."],
+        "trap": ["The [LCL](ˌɛlsˌiːˈɛl) is the trap.", "It's on the outside of the knee too,",
+                 "but it's usually hurt by a blow or a twist, not by miles of running."],
+        "send": ["Send this to the running buddy whose knee hurts on every long run."],
+    },
+    "question": "Which structure is it?",
+    "choices": ["Meniscus", "LCL (outer knee ligament)", "Patellar tendon", "IT band"],
+    "answer": "D", "trap": "B",
+    "symptom_label": "OUTSIDE OF THE KNEE",
+    "answer_label": "IT BAND (ILIOTIBIAL BAND)",
+    "trap_label": "TRAP: LCL",
+    "shows": {
+        "case": show("knee", parts=KNEE_PARTS, orient=[0, 0, 80], frame=KNEE_FRAME, moves=bends(40),
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=EPI_SPOT, zoom=0.5,
+                     **pain(EPI_SPOT, 0.011)),
+        "question": show("knee", parts=KNEE_PARTS, orient=[0, 0, 70], frame=KNEE_FRAME, pin=EPI_SPOT,
+                         focus=EPI_SPOT, zoom=0.6),
+        "answer": ITB,
+        "trap": show("knee", parts=KNEE_PARTS + [LCL], orient=[0, 0, 85], frame=KNEE_FRAME, lit=[LCL], hurt=[LCL],
+                     pin=pt(LCL, [0.5, 0.5, 0.5]), zoom=0.55),
+        "send": show("knee", parts=KNEE_PARTS, orient=[0, 0, 80], frame=KNEE_FRAME, bands=ITB_STILL,
+                     lit=["IT band", "IT band end"], pin=EPI_SPOT, focus=EPI_SPOT, zoom=0.6),
+    },
+    "why": "Iliotibial band syndrome is one of the most common causes of pain on the outside of the knee in "
+           "runners (and cyclists). The iliotibial (IT) band is a thick band of fibrous tissue running down the "
+           "outside of the thigh from the hip to just below the knee. Pain usually starts after a set distance "
+           "into a run, is felt over the outer side of the knee where the band crosses the lateral femoral "
+           "epicondyle (the bony bump at the side of the knee), and is often worse running downhill. The lateral "
+           "collateral ligament (LCL, B) is the trap: it's also on the outside of the knee, but it's usually "
+           "injured by a blow to the inside of the knee or a twist, not by repetitive running.",
+    "hashtags": ["#itband", "#runnerslife", "#kneepain", "#anatomy", "#physicaltherapy"],
+    "sources": ["https://www.ncbi.nlm.nih.gov/books/NBK542185/",
+                "https://www.orthoinfo.org/en/diseases--conditions/collateral-ligament-injuries/",
+                "https://my.clevelandclinic.org/health/diseases/17892-iliotibial-band-syndrome",
+                "https://teachmeanatomy.info/lower-limb/misc/iliotibial-tract/"],
+    "send": "Send this to the running buddy whose knee hurts on every long run 🏃",
+}
+
 items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles, runners_knee, shin,
-         impingement, pop, groin]
+         impingement, pop, groin, rolled, funny, itband]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)
