@@ -3020,18 +3020,21 @@
   {
     "slot": "2026-12-06T20:00:00-05:00",
     "day": 184,
-    "id": "thigh-09",
-    "organ": "thigh",
-    "title": "Leg Muscles",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-2000-thigh-09.mp4",
-    "video_seconds": 21.98,
+    "id": "fmt-types-55",
+    "organ": null,
+    "title": "Top 5 sports hardest on your knees (our ranking)",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-2000-fmt-types-55.mp4",
+    "video_seconds": 66.97,
     "buffer": {
       "instagram": "6b148abf1c202fc1dc2ad93c",
       "tiktok": "6b148abf6f7991d6c5e8feec",
       "youtube": "6b148ac0917a597feb620ecb"
     },
-    "music": "ambient-2",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-4",
+    "promoted": "2026-12-06",
+    "replaced": "thigh-09"
   },
   {
     "slot": "2026-12-07T09:30:00-05:00",
