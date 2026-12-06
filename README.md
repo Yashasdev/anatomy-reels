@@ -36,6 +36,9 @@ big, different install, and 3D rendering is slow, so it lives in its own repo.
   that flow, pile up behind a clot or drain, food and clots moving along a path, swelling, starved tissue spreading out
   from a blocked vessel, a beating heart (normal beat, ventricular fibrillation, CPR, an AED shock), timed to the
   narration's lines ("L2", "E3"). Models `airway`, `brain_arteries` and `heart_vessels` come from scripts/extract_organ.py.
+- From fmt-types-55 (Dec 5, 2026) a show can carry the opt-in "loads" keys (render/types_scene.py): `arrows` (glowing blue force arrows that strike a point at given times)
+  and `fill` (bones filling with gold from the ground up, a step per impact: bone building where it's loaded). Written by
+  `scripts/sports_top5_bank.py` (Top 5 sports hardest on your knees; Top 5 sports that build the strongest bones).
 - `banks/cinematic/` and `anatomy/cinematic.py` (+ `render/brain_scene.py`, `render/blood_scene.py`): cinematic 3D
   videos on dark backgrounds (Nov 2026): the deep dive dd-brain-anger ("This is why you hate your boyfriend") and the
   blood types rebuild fmt-types-09b. Each item lists `beats` (a voiced line; it can start a `shot`, pin a yellow

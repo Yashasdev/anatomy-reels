@@ -1,0 +1,944 @@
+[
+ {
+  "id": "fmt-types-55",
+  "scene": "parts",
+  "for": "Athletes and parents of athletes (soccer, basketball, volleyball, football and ski families), and anyone who has felt a knee pop. They comment their own sport ('volleyball should be #1') and send it to the teammate who never warms up, or the friend whose sport they think is easier (rivalry: 'my sport is harder on your knees'), and the parent sends it to protect their kid.",
+  "goal": "reach",
+  "title": "Top 5 sports hardest on your knees (our ranking)",
+  "question": "What's your sport?",
+  "hook": "Top 5 sports hardest on your knees. [#1](nˈʌmbɚ wˈʌn) might surprise you.",
+  "hook_title": "TOP 5 SPORTS HARDEST ON YOUR KNEES",
+  "intro": "Here's our ranking, from 5 to 1.",
+  "flash": [
+   "volleyball",
+   "football",
+   "basketball",
+   "soccer"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "volleyball",
+    "label": "#5 VOLLEYBALL",
+    "chart": [
+     "#5 Volleyball",
+     "jumper's knee"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#5](nˈʌmbɚ fˈaɪv), volleyball. Every landing strains the tendon below your kneecap.",
+     "In one study, over four in ten elite players had jumper's knee."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      55
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         55,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         55,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         55,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         55,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         38,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         38,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         38,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         38,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.2,
+         0.0
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.42,
+         0.0,
+         0.86
+        ]
+       },
+       "width": 0.022,
+       "thick": 0.0045
+      }
+     ],
+     "lit": [
+      "Patellar tendon"
+     ],
+     "hurt": [
+      "Patellar tendon"
+     ],
+     "pin": {
+      "part": "Patellar tendon",
+      "at": [
+       0.5,
+       0.0,
+       0.8
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.9,
+     "impacts": [
+      0.45,
+      1.35,
+      2.25,
+      3.15
+     ]
+    }
+   },
+   {
+    "name": "football",
+    "label": "#4 FOOTBALL",
+    "chart": [
+     "#4 Football",
+     "MCL sprain"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#4](nˈʌmbɚ fˈɔːɹ), football. A hit to the outside of your knee bends it inward,",
+     "and the MCL, the ligament on the inside, stretches or [tears](tˈɛɹz)."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -40
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.33
+      ],
+      [
+       -0.03,
+       0.07,
+       0.56
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.105,
+         0.03,
+         0.435
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.12,
+         0,
+         0,
+         0
+        ],
+        [
+         0.37,
+         0,
+         12,
+         0
+        ],
+        [
+         1.4,
+         0,
+         12,
+         0
+        ],
+        [
+         2.4,
+         0,
+         5,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "MCL",
+       "from": {
+        "part": "Femur.r",
+        "at": [
+         1.0,
+         0.45,
+         0.065
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         1.0,
+         0.4,
+         0.8
+        ]
+       },
+       "width": 0.016,
+       "thick": 0.0025
+      }
+     ],
+     "lit": [
+      "MCL"
+     ],
+     "hurt": [
+      "MCL"
+     ],
+     "pin": {
+      "part": "MCL",
+      "at": [
+       0.5,
+       0.5,
+       0.55
+      ]
+     },
+     "zoom": 0.55,
+     "arrows": [
+      {
+       "name": "hit",
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.0,
+         0.5,
+         0.97
+        ]
+       },
+       "dir": [
+        1,
+        0,
+        0
+       ],
+       "len": 0.075,
+       "r": 0.0055,
+       "at": [
+        0.12
+       ]
+      }
+     ],
+     "chart_t": 0.5,
+     "flash_window": [
+      -0.1,
+      0.6
+     ]
+    }
+   },
+   {
+    "name": "basketball",
+    "label": "#3 BASKETBALL",
+    "chart": [
+     "#3 Basketball",
+     "ACL, on a landing"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#3](nˈʌmbɚ θɹˈiː), basketball. Land with your knee caving in, and the ACL inside it can [tear](tˈɛɹ).",
+     "Per game or practice, high school girls [tear](tˈɛɹ) it nearly [4](fˈɔːɹ) times as often as boys."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Anterior cruciate ligament.r"
+     ],
+     "smooth": [],
+     "orient": [
+      0,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.35
+      ],
+      [
+       -0.03,
+       0.07,
+       0.53
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.08,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0.004
+        ],
+        [
+         0.3,
+         5,
+         14,
+         10,
+         0,
+         -0.006,
+         0
+        ],
+        [
+         1.5,
+         5,
+         14,
+         10,
+         0,
+         -0.006,
+         0
+        ],
+        [
+         2.5,
+         3,
+         7,
+         5,
+         0,
+         -0.003,
+         0
+        ]
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "from": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.2,
+         0.9,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.6,
+         0.1,
+         0.0
+        ],
+        "group": 1
+       }
+      }
+     ],
+     "tears": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "at": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        -0.6,
+        -0.8
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.003,
+       "delay": 0.25
+      }
+     ],
+     "lit": [
+      "Anterior cruciate ligament.r"
+     ],
+     "hurt": [
+      "Anterior cruciate ligament.r"
+     ],
+     "pin": {
+      "part": "Anterior cruciate ligament.r",
+      "at": [
+       0.5,
+       0.3,
+       0.6
+      ]
+     },
+     "zoom": 0.4,
+     "ghost": [
+      "Femur.r"
+     ],
+     "impacts": [
+      0.08
+     ],
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "soccer",
+    "label": "#2 SOCCER",
+    "chart": [
+     "#2 Soccer",
+     "ACL + meniscus"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#2](nˈʌmbɚ tˈuː), soccer. Cut hard off a planted foot, and the ACL can [tear](tˈɛɹ),",
+     "often with the [meniscus](mənˈɪskəs), the knee's cushion.",
+     "Of all high school sports, soccer for girls has the top ACL [tear](tˈɛɹ) rate."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r",
+      "Anterior cruciate ligament.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -25
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.35
+      ],
+      [
+       -0.03,
+       0.07,
+       0.53
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.22,
+         6,
+         6,
+         16,
+         0,
+         -0.008,
+         0
+        ],
+        [
+         1.4,
+         6,
+         6,
+         16,
+         0,
+         -0.008,
+         0
+        ],
+        [
+         2.4,
+         3,
+         3,
+         8,
+         0,
+         -0.004,
+         0
+        ]
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "from": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.2,
+         0.9,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.6,
+         0.1,
+         0.0
+        ],
+        "group": 1
+       }
+      }
+     ],
+     "tears": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "at": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        -0.6,
+        -0.8
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.003,
+       "delay": 0.1
+      },
+      {
+       "part": "Medial meniscus.r",
+       "at": {
+        "xyz": [
+         -0.05,
+         0.05,
+         0.43
+        ]
+       },
+       "normal": [
+        0.3,
+        1,
+        0
+       ],
+       "gap": 0.003,
+       "delay": 0.3
+      }
+     ],
+     "lit": [
+      "Anterior cruciate ligament.r",
+      "Medial meniscus.r"
+     ],
+     "hurt": [
+      "Anterior cruciate ligament.r",
+      "Medial meniscus.r"
+     ],
+     "pin": {
+      "part": "Anterior cruciate ligament.r",
+      "at": [
+       0.5,
+       0.3,
+       0.6
+      ]
+     },
+     "zoom": 0.4,
+     "ghost": [
+      "Femur.r"
+     ],
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "ski",
+    "label": "#1 SKI RACING",
+    "chart": [
+     "#1 Ski racing",
+     "ACL, edge catch"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#1](nˈʌmbɚ wˈʌn), ski racing. The ski catches an edge and twists your knee.",
+     "On France's national team, over one in four racers had torn an ACL."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Anterior cruciate ligament.r"
+     ],
+     "smooth": [],
+     "orient": [
+      0,
+      0,
+      30
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.35
+      ],
+      [
+       -0.03,
+       0.07,
+       0.53
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         -4,
+         0,
+         0
+        ],
+        [
+         0.28,
+         7,
+         13,
+         26,
+         0,
+         -0.01,
+         0
+        ],
+        [
+         1.6,
+         7,
+         13,
+         26,
+         0,
+         -0.01,
+         0
+        ],
+        [
+         2.6,
+         4,
+         7,
+         13,
+         0,
+         -0.005,
+         0
+        ]
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "from": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.2,
+         0.9,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.6,
+         0.1,
+         0.0
+        ],
+        "group": 1
+       }
+      }
+     ],
+     "tears": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "at": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        -0.6,
+        -0.8
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.003,
+       "delay": 0.26
+      }
+     ],
+     "lit": [
+      "Anterior cruciate ligament.r"
+     ],
+     "hurt": [
+      "Anterior cruciate ligament.r"
+     ],
+     "pin": {
+      "part": "Anterior cruciate ligament.r",
+      "at": [
+       0.5,
+       0.3,
+       0.6
+      ]
+     },
+     "zoom": 0.4,
+     "ghost": [
+      "Femur.r"
+     ],
+     "chart_t": 1.2
+    }
+   }
+  ],
+  "outro": [
+   "What's *your* sport? Comment below.",
+   "Send this to the teammate who never warms up"
+  ],
+  "grid_title": "HARDEST SPORTS ON YOUR KNEES",
+  "why": "The order is our ranking (our judgment); each fact is sourced. Volleyball: in a study of about 50 elite Norwegian athletes per sport, current jumper's knee (patellar tendinopathy) was most common in volleyball, 44.6%, then basketball, 31.9% (Lian 2005). Football: an MCL injury usually comes from a blow to the outside of the knee that pushes it inward (valgus), stretching or tearing the medial collateral ligament (AAOS OrthoInfo); the MCL is the most commonly injured ligament of the knee (StatPearls). Basketball: in a meta-analysis of high school athletes, the female-to-male relative risk of ACL tears per athletic exposure was highest in basketball, 3.80 (Gornitzky 2016); landing with the knee collapsing inward is a common non-contact mechanism (AAOS). Soccer: girls' soccer had the highest ACL tear rate of the high school sports in that meta-analysis, 0.148 per 1,000 exposures (Gornitzky 2016); ACL tears often come with a meniscus tear too (AAOS OrthoInfo). Ski racing: 28.2% of women and 27.2% of men on the French national alpine ski teams from 1980 to 2005 had at least one ACL injury (Pujol 2007); in World Cup video analysis the main mechanism was the 'slip-catch', the outer ski's inside edge catching and forcing the knee into internal rotation and valgus (Bere 2011). A pop with swelling after a knee injury should be checked. Not medical advice.",
+  "hashtags": [
+   "#kneeinjury",
+   "#acl",
+   "#sportsinjury",
+   "#athlete",
+   "#anatomy"
+  ],
+  "sources": [
+   "https://pubmed.ncbi.nlm.nih.gov/15722279/",
+   "https://www.orthoinfo.org/en/diseases--conditions/collateral-ligament-injuries/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK431095/",
+   "https://pubmed.ncbi.nlm.nih.gov/26657853/",
+   "https://www.orthoinfo.org/en/diseases--conditions/anterior-cruciate-ligament-acl-injuries/",
+   "https://pubmed.ncbi.nlm.nih.gov/17468379/",
+   "https://pubmed.ncbi.nlm.nih.gov/21515807/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the teammate who never warms up 🦵",
+  "music": "ambient-4",
+  "line_gap": 0.32,
+  "type_tail": 0.15
+ }
+]

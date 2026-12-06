@@ -1,0 +1,2931 @@
+[
+ {
+  "id": "fmt-types-56",
+  "scene": "parts",
+  "for": "Athletes, gym-goers and students (kinesiology, PT, A&P: Wolff's law in one picture). They comment their sport and send it to their swimmer or cyclist friend (a tease: the fittest athletes don't make the list) or to a teammate (rivalry: 'basketball over volleyball?').",
+  "goal": "reach",
+  "title": "Top 5 sports that build the strongest bones (our ranking)",
+  "question": "What's your sport?",
+  "hook": "Top 5 sports that build the strongest bones. Swimming isn't on it.",
+  "hook_title": "TOP 5 SPORTS THAT BUILD THE STRONGEST BONES",
+  "intro": "Blue is the force. Gold is bone getting stronger. Our top 5.",
+  "flash": [
+   "tennis",
+   "soccer",
+   "volleyball",
+   "basketball"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "tennis",
+    "label": "#5 TENNIS",
+    "chart": [
+     "#5 Tennis",
+     "the playing arm"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#5](nˈʌmbɚ fˈaɪv), tennis. Each hit jolts your playing arm.",
+     "In pros, that arm's bone wall was about [30%](θˈɜːɾi pɚsˈɛnt) thicker than the other's."
+    ],
+    "show": {
+     "model": "skeleton",
+     "orient": [
+      0,
+      0,
+      18
+     ],
+     "frame": [
+      [
+       -0.42,
+       -0.2,
+       -0.9
+      ],
+      [
+       0.42,
+       0.2,
+       1.72
+      ]
+     ],
+     "chart_frame": [
+      [
+       -0.45,
+       -0.2,
+       -0.4
+      ],
+      [
+       0.45,
+       0.2,
+       1.75
+      ]
+     ],
+     "arrows": [
+      {
+       "name": "ball",
+       "to": {
+        "part": "Second metacarpal bone.r",
+        "at": [
+         0.0,
+         0.3,
+         0.5
+        ]
+       },
+       "dir": [
+        1,
+        0.35,
+        0
+       ],
+       "len": 0.2,
+       "r": 0.012,
+       "at": [
+        0.0,
+        0.9,
+        1.8,
+        2.7,
+        3.6
+       ]
+      }
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Distal phalanx of fifth finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Fifth metacarpal bone.r",
+        "First metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Hamate bone.r",
+        "Humerus.r",
+        "Lunate bone.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Pisiform bone.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Radius.r",
+        "Scaphoid bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "Ulna.r"
+       ],
+       "pivot": {
+        "part": "Humerus.r",
+        "at": [
+         0.5,
+         0.5,
+         1.0
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.03,
+         -3,
+         0,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0,
+         0
+        ],
+        [
+         0.86,
+         0,
+         0,
+         0
+        ],
+        [
+         0.93,
+         -3,
+         0,
+         0
+        ],
+        [
+         1.1,
+         0,
+         0,
+         0
+        ],
+        [
+         1.76,
+         0,
+         0,
+         0
+        ],
+        [
+         1.83,
+         -3,
+         0,
+         0
+        ],
+        [
+         2.0,
+         0,
+         0,
+         0
+        ],
+        [
+         2.66,
+         0,
+         0,
+         0
+        ],
+        [
+         2.73,
+         -3,
+         0,
+         0
+        ],
+        [
+         2.9000000000000004,
+         0,
+         0,
+         0
+        ],
+        [
+         3.56,
+         0,
+         0,
+         0
+        ],
+        [
+         3.63,
+         -3,
+         0,
+         0
+        ],
+        [
+         3.8000000000000003,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "fill": {
+      "parts": [
+       "Capitate bone.r",
+       "Distal phalanx of fifth finger of hand.r",
+       "Distal phalanx of first finger of hand.r",
+       "Distal phalanx of fourth finger of hand.r",
+       "Distal phalanx of second finger of hand.r",
+       "Distal phalanx of third finger of hand.r",
+       "Fifth metacarpal bone.r",
+       "First metacarpal bone.r",
+       "Fourth metacarpal bone.r",
+       "Hamate bone.r",
+       "Humerus.r",
+       "Lunate bone.r",
+       "Middle phalanx of fifth finger of hand.r",
+       "Middle phalanx of fourth finger of hand.r",
+       "Middle phalanx of second finger of hand.r",
+       "Middle phalanx of third finger of hand.r",
+       "Pisiform bone.r",
+       "Proximal phalanx of fifth finger of hand.r",
+       "Proximal phalanx of first finger of hand.r",
+       "Proximal phalanx of fourth finger of hand.r",
+       "Proximal phalanx of second finger of hand.r",
+       "Proximal phalanx of third finger of hand.r",
+       "Radius.r",
+       "Scaphoid bone.r",
+       "Second metacarpal bone.r",
+       "Third metacarpal bone.r",
+       "Trapezium bone.r",
+       "Trapezoid bone.r",
+       "Triquetrum bone.r",
+       "Ulna.r"
+      ],
+      "levels": [
+       [
+        0.0,
+        0.62
+       ],
+       [
+        0.02,
+        0.62
+       ],
+       [
+        0.3,
+        0.79
+       ],
+       [
+        0.92,
+        0.79
+       ],
+       [
+        1.2,
+        0.96
+       ],
+       [
+        1.82,
+        0.96
+       ],
+       [
+        2.1,
+        1.13
+       ],
+       [
+        2.72,
+        1.13
+       ],
+       [
+        3.0,
+        1.2999999999999998
+       ],
+       [
+        3.62,
+        1.2999999999999998
+       ],
+       [
+        3.9,
+        1.47
+       ]
+      ],
+      "flash": [
+       0.0,
+       0.9,
+       1.8,
+       2.7,
+       3.6
+      ],
+      "soft": 0.03
+     },
+     "impacts": [
+      0.0,
+      0.9,
+      1.8,
+      2.7,
+      3.6
+     ],
+     "pin": {
+      "part": "Humerus.r",
+      "at": [
+       0.3,
+       0.5,
+       0.6
+      ]
+     },
+     "focus": {
+      "part": "Humerus.r",
+      "at": [
+       0.5,
+       0.5,
+       0.1
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 3.75,
+     "flash_window": [
+      -0.2,
+      0.45
+     ]
+    }
+   },
+   {
+    "name": "soccer",
+    "label": "#4 SOCCER",
+    "chart": [
+     "#4 Soccer",
+     "hips and legs"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#4](nˈʌmbɚ fˈɔːɹ), soccer. Sprints, cuts and kicks load your legs from all sides.",
+     "Players' hips were [21%](twˈɛnti wˈʌn pɚsˈɛnt) denser than non-athletes' in one study."
+    ],
+    "show": {
+     "model": "skeleton",
+     "orient": [
+      0,
+      0,
+      -15
+     ],
+     "frame": [
+      [
+       -0.42,
+       -0.2,
+       -0.9
+      ],
+      [
+       0.42,
+       0.2,
+       1.72
+      ]
+     ],
+     "chart_frame": [
+      [
+       -0.45,
+       -0.2,
+       -0.4
+      ],
+      [
+       0.45,
+       0.2,
+       1.75
+      ]
+     ],
+     "arrows": [
+      {
+       "name": "r-0.0",
+       "to": {
+        "part": "Fifth metatarsal bone.r",
+        "at": [
+         0.5,
+         0.5,
+         0.3
+        ]
+       },
+       "dir": [
+        1,
+        0,
+        0
+       ],
+       "len": 0.22,
+       "r": 0.016,
+       "at": [
+        0.0
+       ]
+      },
+      {
+       "name": "l-0.8",
+       "to": {
+        "part": "Calcaneus.l",
+        "at": [
+         0.5,
+         0.4,
+         0.0
+        ]
+       },
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "len": 0.28,
+       "r": 0.016,
+       "at": [
+        0.8
+       ]
+      },
+      {
+       "name": "r-1.6",
+       "to": {
+        "part": "Fifth metatarsal bone.r",
+        "at": [
+         0.5,
+         0.5,
+         0.3
+        ]
+       },
+       "dir": [
+        1,
+        0,
+        0.6
+       ],
+       "len": 0.22,
+       "r": 0.016,
+       "at": [
+        1.6
+       ]
+      },
+      {
+       "name": "l-2.4",
+       "to": {
+        "part": "First metatarsal bone.l",
+        "at": [
+         0.5,
+         0.5,
+         0.3
+        ]
+       },
+       "dir": [
+        -1,
+        0,
+        0
+       ],
+       "len": 0.22,
+       "r": 0.016,
+       "at": [
+        2.4
+       ]
+      },
+      {
+       "name": "r-3.2",
+       "to": {
+        "part": "Calcaneus.r",
+        "at": [
+         0.5,
+         0.4,
+         0.0
+        ]
+       },
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "len": 0.28,
+       "r": 0.016,
+       "at": [
+        3.2
+       ]
+      }
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Atlas (C1)",
+        "Axis (C2)",
+        "Body of sternum",
+        "Calcaneus.l",
+        "Calcaneus.r",
+        "Capitate bone.l",
+        "Capitate bone.r",
+        "Clavicle.l",
+        "Clavicle.r",
+        "Coccyx",
+        "Costal cartilage of eighth rib.l",
+        "Costal cartilage of eighth rib.r",
+        "Costal cartilage of fifth rib.l",
+        "Costal cartilage of fifth rib.r",
+        "Costal cartilage of first rib.l",
+        "Costal cartilage of first rib.r",
+        "Costal cartilage of fourth rib.l",
+        "Costal cartilage of fourth rib.r",
+        "Costal cartilage of ninth rib.l",
+        "Costal cartilage of ninth rib.r",
+        "Costal cartilage of second rib.l",
+        "Costal cartilage of second rib.r",
+        "Costal cartilage of seventh rib.l",
+        "Costal cartilage of seventh rib.r",
+        "Costal cartilage of sixth rib.l",
+        "Costal cartilage of sixth rib.r",
+        "Costal cartilage of tenth rib.l",
+        "Costal cartilage of tenth rib.r",
+        "Costal cartilage of third rib.l",
+        "Costal cartilage of third rib.r",
+        "Cuboid bone.l",
+        "Cuboid bone.r",
+        "Distal phalanx of fifth finger of foot.l",
+        "Distal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of hand.l",
+        "Distal phalanx of fifth finger of hand.r",
+        "Distal phalanx of first finger of foot.l",
+        "Distal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of hand.l",
+        "Distal phalanx of first finger of hand.r",
+        "Distal phalanx of fourth finger of foot.l",
+        "Distal phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of hand.l",
+        "Distal phalanx of fourth finger of hand.r",
+        "Distal phalanx of second finger of foot.l",
+        "Distal phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of hand.l",
+        "Distal phalanx of second finger of hand.r",
+        "Distal phalanx of third finger of foot.l",
+        "Distal phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of hand.l",
+        "Distal phalanx of third finger of hand.r",
+        "Eighth rib.l",
+        "Eighth rib.r",
+        "Eleventh rib.l",
+        "Eleventh rib.r",
+        "Ethmoid bone",
+        "Femur.l",
+        "Femur.r",
+        "Fibula.l",
+        "Fibula.r",
+        "Fifth metacarpal bone.l",
+        "Fifth metacarpal bone.r",
+        "Fifth metatarsal bone.l",
+        "Fifth metatarsal bone.r",
+        "Fifth rib.l",
+        "Fifth rib.r",
+        "First metacarpal bone.l",
+        "First metacarpal bone.r",
+        "First metatarsal bone.l",
+        "First metatarsal bone.r",
+        "First rib.l",
+        "First rib.r",
+        "Fourth metacarpal bone.l",
+        "Fourth metacarpal bone.r",
+        "Fourth metatarsal bone.l",
+        "Fourth metatarsal bone.r",
+        "Fourth rib.l",
+        "Fourth rib.r",
+        "Frontal bone",
+        "Hamate bone.l",
+        "Hamate bone.r",
+        "Hip bone.l",
+        "Hip bone.r",
+        "Humerus.l",
+        "Humerus.r",
+        "Intermediate cuneiform bone.l",
+        "Intermediate cuneiform bone.r",
+        "Lacrimal bone.l",
+        "Lacrimal bone.r",
+        "Lateral cuneiform bone.l",
+        "Lateral cuneiform bone.r",
+        "Lunate bone.l",
+        "Lunate bone.r",
+        "Mandible",
+        "Manubrium of sternum",
+        "Maxilla.l",
+        "Maxilla.r",
+        "Medial cuneiform bone.l",
+        "Medial cuneiform bone.r",
+        "Middle phalanx of fifth finger of hand.l",
+        "Middle phalanx of fifth finger of hand.r",
+        "Middle phalanx of fourth finger of foot.l",
+        "Middle phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of hand.l",
+        "Middle phalanx of fourth finger of hand.r",
+        "Middle phalanx of second finger of foot.l",
+        "Middle phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of hand.l",
+        "Middle phalanx of second finger of hand.r",
+        "Middle phalanx of third finger of foot.l",
+        "Middle phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of hand.l",
+        "Middle phalanx of third finger of hand.r",
+        "Nasal bone.l",
+        "Nasal bone.r",
+        "Navicular bone.l",
+        "Navicular bone.r",
+        "Ninth rib.l",
+        "Ninth rib.r",
+        "Occipital bone",
+        "Palatine bone.l",
+        "Palatine bone.r",
+        "Parietal bone.l",
+        "Parietal bone.r",
+        "Patella.l",
+        "Patella.r",
+        "Pisiform bone.l",
+        "Pisiform bone.r",
+        "Proximal phalanx of fifth finger of foot.l",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Proximal phalanx of fifth finger of hand.l",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Proximal phalanx of first finger of foot.l",
+        "Proximal phalanx of first finger of foot.r",
+        "Proximal phalanx of first finger of hand.l",
+        "Proximal phalanx of first finger of hand.r",
+        "Proximal phalanx of fourth finger of foot.l",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fourth finger of hand.l",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of second finger of foot.l",
+        "Proximal phalanx of second finger of foot.r",
+        "Proximal phalanx of second finger of hand.l",
+        "Proximal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of foot.l",
+        "Proximal phalanx of third finger of foot.r",
+        "Proximal phalanx of third finger of hand.l",
+        "Proximal phalanx of third finger of hand.r",
+        "Radius.l",
+        "Radius.r",
+        "Sacrum",
+        "Scaphoid bone.l",
+        "Scaphoid bone.r",
+        "Scapula.l",
+        "Scapula.r",
+        "Second metacarpal bone.l",
+        "Second metacarpal bone.r",
+        "Second metatarsal bone.l",
+        "Second metatarsal bone.r",
+        "Second rib.l",
+        "Second rib.r",
+        "Seventh rib.l",
+        "Seventh rib.r",
+        "Sixth rib.l",
+        "Sixth rib.r",
+        "Sphenoid bone",
+        "Talus.l",
+        "Talus.r",
+        "Temporal bone.l",
+        "Temporal bone.r",
+        "Tenth rib.l",
+        "Tenth rib.r",
+        "Third metacarpal bone.l",
+        "Third metacarpal bone.r",
+        "Third metatarsal bone.l",
+        "Third metatarsal bone.r",
+        "Third rib.l",
+        "Third rib.r",
+        "Tibia.l",
+        "Tibia.r",
+        "Trapezium bone.l",
+        "Trapezium bone.r",
+        "Trapezoid bone.l",
+        "Trapezoid bone.r",
+        "Triquetrum bone.l",
+        "Triquetrum bone.r",
+        "Twelfth rib.l",
+        "Twelfth rib.r",
+        "Ulna.l",
+        "Ulna.r",
+        "Vertebra C3",
+        "Vertebra C4",
+        "Vertebra C5",
+        "Vertebra C6",
+        "Vertebra C7",
+        "Vertebra L1",
+        "Vertebra L2",
+        "Vertebra L3",
+        "Vertebra L4",
+        "Vertebra L5",
+        "Vertebra T1",
+        "Vertebra T10",
+        "Vertebra T11",
+        "Vertebra T12",
+        "Vertebra T2",
+        "Vertebra T3",
+        "Vertebra T4",
+        "Vertebra T5",
+        "Vertebra T6",
+        "Vertebra T7",
+        "Vertebra T8",
+        "Vertebra T9",
+        "Vomer",
+        "Xiphoid process",
+        "Zygomatic bone.l",
+        "Zygomatic bone.r"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0.9
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.02,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.008
+        ],
+        [
+         0.18,
+         0,
+         0,
+         0
+        ],
+        [
+         0.75,
+         0,
+         0,
+         0
+        ],
+        [
+         0.8200000000000001,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.008
+        ],
+        [
+         0.98,
+         0,
+         0,
+         0
+        ],
+        [
+         1.55,
+         0,
+         0,
+         0
+        ],
+        [
+         1.62,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.008
+        ],
+        [
+         1.78,
+         0,
+         0,
+         0
+        ],
+        [
+         2.35,
+         0,
+         0,
+         0
+        ],
+        [
+         2.42,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.008
+        ],
+        [
+         2.58,
+         0,
+         0,
+         0
+        ],
+        [
+         3.1500000000000004,
+         0,
+         0,
+         0
+        ],
+        [
+         3.22,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.008
+        ],
+        [
+         3.3800000000000003,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "fill": {
+      "parts": [
+       "Calcaneus.r",
+       "Cuboid bone.r",
+       "Distal phalanx of fifth finger of foot.r",
+       "Distal phalanx of first finger of foot.r",
+       "Distal phalanx of fourth finger of foot.r",
+       "Distal phalanx of second finger of foot.r",
+       "Distal phalanx of third finger of foot.r",
+       "Femur.r",
+       "Fibula.r",
+       "Fifth metatarsal bone.r",
+       "First metatarsal bone.r",
+       "Fourth metatarsal bone.r",
+       "Intermediate cuneiform bone.r",
+       "Lateral cuneiform bone.r",
+       "Medial cuneiform bone.r",
+       "Middle phalanx of fourth finger of foot.r",
+       "Middle phalanx of second finger of foot.r",
+       "Middle phalanx of third finger of foot.r",
+       "Navicular bone.r",
+       "Patella.r",
+       "Proximal phalanx of fifth finger of foot.r",
+       "Proximal phalanx of first finger of foot.r",
+       "Proximal phalanx of fourth finger of foot.r",
+       "Proximal phalanx of second finger of foot.r",
+       "Proximal phalanx of third finger of foot.r",
+       "Second metatarsal bone.r",
+       "Talus.r",
+       "Third metatarsal bone.r",
+       "Tibia.r",
+       "Calcaneus.l",
+       "Cuboid bone.l",
+       "Distal phalanx of fifth finger of foot.l",
+       "Distal phalanx of first finger of foot.l",
+       "Distal phalanx of fourth finger of foot.l",
+       "Distal phalanx of second finger of foot.l",
+       "Distal phalanx of third finger of foot.l",
+       "Femur.l",
+       "Fibula.l",
+       "Fifth metatarsal bone.l",
+       "First metatarsal bone.l",
+       "Fourth metatarsal bone.l",
+       "Intermediate cuneiform bone.l",
+       "Lateral cuneiform bone.l",
+       "Medial cuneiform bone.l",
+       "Middle phalanx of fourth finger of foot.l",
+       "Middle phalanx of second finger of foot.l",
+       "Middle phalanx of third finger of foot.l",
+       "Navicular bone.l",
+       "Patella.l",
+       "Proximal phalanx of fifth finger of foot.l",
+       "Proximal phalanx of first finger of foot.l",
+       "Proximal phalanx of fourth finger of foot.l",
+       "Proximal phalanx of second finger of foot.l",
+       "Proximal phalanx of third finger of foot.l",
+       "Second metatarsal bone.l",
+       "Talus.l",
+       "Third metatarsal bone.l",
+       "Tibia.l",
+       "Hip bone.r",
+       "Hip bone.l"
+      ],
+      "levels": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.02,
+        0.0
+       ],
+       [
+        0.3,
+        0.2
+       ],
+       [
+        0.8200000000000001,
+        0.2
+       ],
+       [
+        1.1,
+        0.4
+       ],
+       [
+        1.62,
+        0.4
+       ],
+       [
+        1.9000000000000001,
+        0.6
+       ],
+       [
+        2.42,
+        0.6
+       ],
+       [
+        2.6999999999999997,
+        0.8
+       ],
+       [
+        3.22,
+        0.8
+       ],
+       [
+        3.5,
+        1.0
+       ]
+      ],
+      "flash": [
+       0.0,
+       0.8,
+       1.6,
+       2.4,
+       3.2
+      ],
+      "soft": 0.03
+     },
+     "impacts": [
+      0.0,
+      0.8,
+      1.6,
+      2.4,
+      3.2
+     ],
+     "pin": {
+      "part": "Femur.r",
+      "at": [
+       0.8,
+       0.5,
+       0.93
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0,
+       0,
+       0.5
+      ]
+     },
+     "zoom": 0.7,
+     "chart_t": 3.35,
+     "flash_window": [
+      -0.2,
+      0.45
+     ]
+    }
+   },
+   {
+    "name": "volleyball",
+    "label": "#3 VOLLEYBALL",
+    "chart": [
+     "#3 Volleyball",
+     "hips and spine"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#3](nˈʌmbɚ θɹˈiː), volleyball. Every jump ends in a hard landing.",
+     "Pros' hips were [24%](twˈɛnti fˈɔːɹ pɚsˈɛnt) denser, their lower spines [14%](fˈɔːɹtˈiːn pɚsˈɛnt)."
+    ],
+    "show": {
+     "model": "skeleton",
+     "orient": [
+      0,
+      0,
+      25
+     ],
+     "frame": [
+      [
+       -0.42,
+       -0.2,
+       -0.9
+      ],
+      [
+       0.42,
+       0.2,
+       1.72
+      ]
+     ],
+     "chart_frame": [
+      [
+       -0.45,
+       -0.2,
+       -0.4
+      ],
+      [
+       0.45,
+       0.2,
+       1.75
+      ]
+     ],
+     "arrows": [
+      {
+       "name": "r-0.0",
+       "to": {
+        "part": "Calcaneus.r",
+        "at": [
+         0.5,
+         0.4,
+         0.0
+        ]
+       },
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "len": 0.28,
+       "r": 0.016,
+       "at": [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+       ]
+      },
+      {
+       "name": "l-0.0",
+       "to": {
+        "part": "Calcaneus.l",
+        "at": [
+         0.5,
+         0.4,
+         0.0
+        ]
+       },
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "len": 0.28,
+       "r": 0.016,
+       "at": [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+       ]
+      }
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Atlas (C1)",
+        "Axis (C2)",
+        "Body of sternum",
+        "Calcaneus.l",
+        "Calcaneus.r",
+        "Capitate bone.l",
+        "Capitate bone.r",
+        "Clavicle.l",
+        "Clavicle.r",
+        "Coccyx",
+        "Costal cartilage of eighth rib.l",
+        "Costal cartilage of eighth rib.r",
+        "Costal cartilage of fifth rib.l",
+        "Costal cartilage of fifth rib.r",
+        "Costal cartilage of first rib.l",
+        "Costal cartilage of first rib.r",
+        "Costal cartilage of fourth rib.l",
+        "Costal cartilage of fourth rib.r",
+        "Costal cartilage of ninth rib.l",
+        "Costal cartilage of ninth rib.r",
+        "Costal cartilage of second rib.l",
+        "Costal cartilage of second rib.r",
+        "Costal cartilage of seventh rib.l",
+        "Costal cartilage of seventh rib.r",
+        "Costal cartilage of sixth rib.l",
+        "Costal cartilage of sixth rib.r",
+        "Costal cartilage of tenth rib.l",
+        "Costal cartilage of tenth rib.r",
+        "Costal cartilage of third rib.l",
+        "Costal cartilage of third rib.r",
+        "Cuboid bone.l",
+        "Cuboid bone.r",
+        "Distal phalanx of fifth finger of foot.l",
+        "Distal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of hand.l",
+        "Distal phalanx of fifth finger of hand.r",
+        "Distal phalanx of first finger of foot.l",
+        "Distal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of hand.l",
+        "Distal phalanx of first finger of hand.r",
+        "Distal phalanx of fourth finger of foot.l",
+        "Distal phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of hand.l",
+        "Distal phalanx of fourth finger of hand.r",
+        "Distal phalanx of second finger of foot.l",
+        "Distal phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of hand.l",
+        "Distal phalanx of second finger of hand.r",
+        "Distal phalanx of third finger of foot.l",
+        "Distal phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of hand.l",
+        "Distal phalanx of third finger of hand.r",
+        "Eighth rib.l",
+        "Eighth rib.r",
+        "Eleventh rib.l",
+        "Eleventh rib.r",
+        "Ethmoid bone",
+        "Femur.l",
+        "Femur.r",
+        "Fibula.l",
+        "Fibula.r",
+        "Fifth metacarpal bone.l",
+        "Fifth metacarpal bone.r",
+        "Fifth metatarsal bone.l",
+        "Fifth metatarsal bone.r",
+        "Fifth rib.l",
+        "Fifth rib.r",
+        "First metacarpal bone.l",
+        "First metacarpal bone.r",
+        "First metatarsal bone.l",
+        "First metatarsal bone.r",
+        "First rib.l",
+        "First rib.r",
+        "Fourth metacarpal bone.l",
+        "Fourth metacarpal bone.r",
+        "Fourth metatarsal bone.l",
+        "Fourth metatarsal bone.r",
+        "Fourth rib.l",
+        "Fourth rib.r",
+        "Frontal bone",
+        "Hamate bone.l",
+        "Hamate bone.r",
+        "Hip bone.l",
+        "Hip bone.r",
+        "Humerus.l",
+        "Humerus.r",
+        "Intermediate cuneiform bone.l",
+        "Intermediate cuneiform bone.r",
+        "Lacrimal bone.l",
+        "Lacrimal bone.r",
+        "Lateral cuneiform bone.l",
+        "Lateral cuneiform bone.r",
+        "Lunate bone.l",
+        "Lunate bone.r",
+        "Mandible",
+        "Manubrium of sternum",
+        "Maxilla.l",
+        "Maxilla.r",
+        "Medial cuneiform bone.l",
+        "Medial cuneiform bone.r",
+        "Middle phalanx of fifth finger of hand.l",
+        "Middle phalanx of fifth finger of hand.r",
+        "Middle phalanx of fourth finger of foot.l",
+        "Middle phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of hand.l",
+        "Middle phalanx of fourth finger of hand.r",
+        "Middle phalanx of second finger of foot.l",
+        "Middle phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of hand.l",
+        "Middle phalanx of second finger of hand.r",
+        "Middle phalanx of third finger of foot.l",
+        "Middle phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of hand.l",
+        "Middle phalanx of third finger of hand.r",
+        "Nasal bone.l",
+        "Nasal bone.r",
+        "Navicular bone.l",
+        "Navicular bone.r",
+        "Ninth rib.l",
+        "Ninth rib.r",
+        "Occipital bone",
+        "Palatine bone.l",
+        "Palatine bone.r",
+        "Parietal bone.l",
+        "Parietal bone.r",
+        "Patella.l",
+        "Patella.r",
+        "Pisiform bone.l",
+        "Pisiform bone.r",
+        "Proximal phalanx of fifth finger of foot.l",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Proximal phalanx of fifth finger of hand.l",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Proximal phalanx of first finger of foot.l",
+        "Proximal phalanx of first finger of foot.r",
+        "Proximal phalanx of first finger of hand.l",
+        "Proximal phalanx of first finger of hand.r",
+        "Proximal phalanx of fourth finger of foot.l",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fourth finger of hand.l",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of second finger of foot.l",
+        "Proximal phalanx of second finger of foot.r",
+        "Proximal phalanx of second finger of hand.l",
+        "Proximal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of foot.l",
+        "Proximal phalanx of third finger of foot.r",
+        "Proximal phalanx of third finger of hand.l",
+        "Proximal phalanx of third finger of hand.r",
+        "Radius.l",
+        "Radius.r",
+        "Sacrum",
+        "Scaphoid bone.l",
+        "Scaphoid bone.r",
+        "Scapula.l",
+        "Scapula.r",
+        "Second metacarpal bone.l",
+        "Second metacarpal bone.r",
+        "Second metatarsal bone.l",
+        "Second metatarsal bone.r",
+        "Second rib.l",
+        "Second rib.r",
+        "Seventh rib.l",
+        "Seventh rib.r",
+        "Sixth rib.l",
+        "Sixth rib.r",
+        "Sphenoid bone",
+        "Talus.l",
+        "Talus.r",
+        "Temporal bone.l",
+        "Temporal bone.r",
+        "Tenth rib.l",
+        "Tenth rib.r",
+        "Third metacarpal bone.l",
+        "Third metacarpal bone.r",
+        "Third metatarsal bone.l",
+        "Third metatarsal bone.r",
+        "Third rib.l",
+        "Third rib.r",
+        "Tibia.l",
+        "Tibia.r",
+        "Trapezium bone.l",
+        "Trapezium bone.r",
+        "Trapezoid bone.l",
+        "Trapezoid bone.r",
+        "Triquetrum bone.l",
+        "Triquetrum bone.r",
+        "Twelfth rib.l",
+        "Twelfth rib.r",
+        "Ulna.l",
+        "Ulna.r",
+        "Vertebra C3",
+        "Vertebra C4",
+        "Vertebra C5",
+        "Vertebra C6",
+        "Vertebra C7",
+        "Vertebra L1",
+        "Vertebra L2",
+        "Vertebra L3",
+        "Vertebra L4",
+        "Vertebra L5",
+        "Vertebra T1",
+        "Vertebra T10",
+        "Vertebra T11",
+        "Vertebra T12",
+        "Vertebra T2",
+        "Vertebra T3",
+        "Vertebra T4",
+        "Vertebra T5",
+        "Vertebra T6",
+        "Vertebra T7",
+        "Vertebra T8",
+        "Vertebra T9",
+        "Vomer",
+        "Xiphoid process",
+        "Zygomatic bone.l",
+        "Zygomatic bone.r"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0.9
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.02,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.012
+        ],
+        [
+         0.18,
+         0,
+         0,
+         0
+        ],
+        [
+         0.95,
+         0,
+         0,
+         0
+        ],
+        [
+         1.02,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.012
+        ],
+        [
+         1.18,
+         0,
+         0,
+         0
+        ],
+        [
+         1.95,
+         0,
+         0,
+         0
+        ],
+        [
+         2.02,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.012
+        ],
+        [
+         2.18,
+         0,
+         0,
+         0
+        ],
+        [
+         2.95,
+         0,
+         0,
+         0
+        ],
+        [
+         3.02,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.012
+        ],
+        [
+         3.18,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "fill": {
+      "parts": [
+       "Calcaneus.r",
+       "Cuboid bone.r",
+       "Distal phalanx of fifth finger of foot.r",
+       "Distal phalanx of first finger of foot.r",
+       "Distal phalanx of fourth finger of foot.r",
+       "Distal phalanx of second finger of foot.r",
+       "Distal phalanx of third finger of foot.r",
+       "Femur.r",
+       "Fibula.r",
+       "Fifth metatarsal bone.r",
+       "First metatarsal bone.r",
+       "Fourth metatarsal bone.r",
+       "Intermediate cuneiform bone.r",
+       "Lateral cuneiform bone.r",
+       "Medial cuneiform bone.r",
+       "Middle phalanx of fourth finger of foot.r",
+       "Middle phalanx of second finger of foot.r",
+       "Middle phalanx of third finger of foot.r",
+       "Navicular bone.r",
+       "Patella.r",
+       "Proximal phalanx of fifth finger of foot.r",
+       "Proximal phalanx of first finger of foot.r",
+       "Proximal phalanx of fourth finger of foot.r",
+       "Proximal phalanx of second finger of foot.r",
+       "Proximal phalanx of third finger of foot.r",
+       "Second metatarsal bone.r",
+       "Talus.r",
+       "Third metatarsal bone.r",
+       "Tibia.r",
+       "Calcaneus.l",
+       "Cuboid bone.l",
+       "Distal phalanx of fifth finger of foot.l",
+       "Distal phalanx of first finger of foot.l",
+       "Distal phalanx of fourth finger of foot.l",
+       "Distal phalanx of second finger of foot.l",
+       "Distal phalanx of third finger of foot.l",
+       "Femur.l",
+       "Fibula.l",
+       "Fifth metatarsal bone.l",
+       "First metatarsal bone.l",
+       "Fourth metatarsal bone.l",
+       "Intermediate cuneiform bone.l",
+       "Lateral cuneiform bone.l",
+       "Medial cuneiform bone.l",
+       "Middle phalanx of fourth finger of foot.l",
+       "Middle phalanx of second finger of foot.l",
+       "Middle phalanx of third finger of foot.l",
+       "Navicular bone.l",
+       "Patella.l",
+       "Proximal phalanx of fifth finger of foot.l",
+       "Proximal phalanx of first finger of foot.l",
+       "Proximal phalanx of fourth finger of foot.l",
+       "Proximal phalanx of second finger of foot.l",
+       "Proximal phalanx of third finger of foot.l",
+       "Second metatarsal bone.l",
+       "Talus.l",
+       "Third metatarsal bone.l",
+       "Tibia.l",
+       "Hip bone.r",
+       "Hip bone.l",
+       "Coccyx",
+       "Sacrum",
+       "Vertebra C3",
+       "Vertebra C4",
+       "Vertebra C5",
+       "Vertebra C6",
+       "Vertebra C7",
+       "Vertebra L1",
+       "Vertebra L2",
+       "Vertebra L3",
+       "Vertebra L4",
+       "Vertebra L5",
+       "Vertebra T1",
+       "Vertebra T10",
+       "Vertebra T11",
+       "Vertebra T12",
+       "Vertebra T2",
+       "Vertebra T3",
+       "Vertebra T4",
+       "Vertebra T5",
+       "Vertebra T6",
+       "Vertebra T7",
+       "Vertebra T8",
+       "Vertebra T9"
+      ],
+      "levels": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.02,
+        0.0
+       ],
+       [
+        0.3,
+        0.305
+       ],
+       [
+        1.02,
+        0.305
+       ],
+       [
+        1.3,
+        0.61
+       ],
+       [
+        2.02,
+        0.61
+       ],
+       [
+        2.3,
+        0.915
+       ],
+       [
+        3.02,
+        0.915
+       ],
+       [
+        3.3,
+        1.22
+       ]
+      ],
+      "flash": [
+       0.0,
+       1.0,
+       2.0,
+       3.0
+      ],
+      "soft": 0.03
+     },
+     "impacts": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+     ],
+     "pin": {
+      "part": "Vertebra L3",
+      "at": [
+       0.5,
+       1.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0,
+       0,
+       0.55
+      ]
+     },
+     "zoom": 0.8,
+     "chart_t": 3.15,
+     "flash_window": [
+      -0.2,
+      0.45
+     ]
+    }
+   },
+   {
+    "name": "basketball",
+    "label": "#2 BASKETBALL",
+    "chart": [
+     "#2 Basketball",
+     "legs to spine"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#2](nˈʌmbɚ tˈuː), basketball. Jump, land and cut, all game long.",
+     "A [2020](twˈɛnti twˈɛnti) review: denser bones than soccer and volleyball players."
+    ],
+    "show": {
+     "model": "skeleton",
+     "orient": [
+      0,
+      0,
+      -30
+     ],
+     "frame": [
+      [
+       -0.42,
+       -0.2,
+       -0.9
+      ],
+      [
+       0.42,
+       0.2,
+       1.72
+      ]
+     ],
+     "chart_frame": [
+      [
+       -0.45,
+       -0.2,
+       -0.4
+      ],
+      [
+       0.45,
+       0.2,
+       1.75
+      ]
+     ],
+     "arrows": [
+      {
+       "name": "r-0.0",
+       "to": {
+        "part": "Calcaneus.r",
+        "at": [
+         0.5,
+         0.4,
+         0.0
+        ]
+       },
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "len": 0.28,
+       "r": 0.016,
+       "at": [
+        0.0,
+        1.5,
+        3.0
+       ]
+      },
+      {
+       "name": "l-0.0",
+       "to": {
+        "part": "Calcaneus.l",
+        "at": [
+         0.5,
+         0.4,
+         0.0
+        ]
+       },
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "len": 0.28,
+       "r": 0.016,
+       "at": [
+        0.0,
+        1.5,
+        3.0
+       ]
+      },
+      {
+       "name": "r-0.75",
+       "to": {
+        "part": "Fifth metatarsal bone.r",
+        "at": [
+         0.5,
+         0.5,
+         0.3
+        ]
+       },
+       "dir": [
+        1,
+        0,
+        0
+       ],
+       "len": 0.22,
+       "r": 0.016,
+       "at": [
+        0.75
+       ]
+      },
+      {
+       "name": "l-2.25",
+       "to": {
+        "part": "First metatarsal bone.l",
+        "at": [
+         0.5,
+         0.5,
+         0.3
+        ]
+       },
+       "dir": [
+        -1,
+        0,
+        0
+       ],
+       "len": 0.22,
+       "r": 0.016,
+       "at": [
+        2.25
+       ]
+      },
+      {
+       "name": "r-3.75",
+       "to": {
+        "part": "Fifth metatarsal bone.r",
+        "at": [
+         0.5,
+         0.5,
+         0.3
+        ]
+       },
+       "dir": [
+        1,
+        0,
+        0
+       ],
+       "len": 0.22,
+       "r": 0.016,
+       "at": [
+        3.75
+       ]
+      }
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Atlas (C1)",
+        "Axis (C2)",
+        "Body of sternum",
+        "Calcaneus.l",
+        "Calcaneus.r",
+        "Capitate bone.l",
+        "Capitate bone.r",
+        "Clavicle.l",
+        "Clavicle.r",
+        "Coccyx",
+        "Costal cartilage of eighth rib.l",
+        "Costal cartilage of eighth rib.r",
+        "Costal cartilage of fifth rib.l",
+        "Costal cartilage of fifth rib.r",
+        "Costal cartilage of first rib.l",
+        "Costal cartilage of first rib.r",
+        "Costal cartilage of fourth rib.l",
+        "Costal cartilage of fourth rib.r",
+        "Costal cartilage of ninth rib.l",
+        "Costal cartilage of ninth rib.r",
+        "Costal cartilage of second rib.l",
+        "Costal cartilage of second rib.r",
+        "Costal cartilage of seventh rib.l",
+        "Costal cartilage of seventh rib.r",
+        "Costal cartilage of sixth rib.l",
+        "Costal cartilage of sixth rib.r",
+        "Costal cartilage of tenth rib.l",
+        "Costal cartilage of tenth rib.r",
+        "Costal cartilage of third rib.l",
+        "Costal cartilage of third rib.r",
+        "Cuboid bone.l",
+        "Cuboid bone.r",
+        "Distal phalanx of fifth finger of foot.l",
+        "Distal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of hand.l",
+        "Distal phalanx of fifth finger of hand.r",
+        "Distal phalanx of first finger of foot.l",
+        "Distal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of hand.l",
+        "Distal phalanx of first finger of hand.r",
+        "Distal phalanx of fourth finger of foot.l",
+        "Distal phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of hand.l",
+        "Distal phalanx of fourth finger of hand.r",
+        "Distal phalanx of second finger of foot.l",
+        "Distal phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of hand.l",
+        "Distal phalanx of second finger of hand.r",
+        "Distal phalanx of third finger of foot.l",
+        "Distal phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of hand.l",
+        "Distal phalanx of third finger of hand.r",
+        "Eighth rib.l",
+        "Eighth rib.r",
+        "Eleventh rib.l",
+        "Eleventh rib.r",
+        "Ethmoid bone",
+        "Femur.l",
+        "Femur.r",
+        "Fibula.l",
+        "Fibula.r",
+        "Fifth metacarpal bone.l",
+        "Fifth metacarpal bone.r",
+        "Fifth metatarsal bone.l",
+        "Fifth metatarsal bone.r",
+        "Fifth rib.l",
+        "Fifth rib.r",
+        "First metacarpal bone.l",
+        "First metacarpal bone.r",
+        "First metatarsal bone.l",
+        "First metatarsal bone.r",
+        "First rib.l",
+        "First rib.r",
+        "Fourth metacarpal bone.l",
+        "Fourth metacarpal bone.r",
+        "Fourth metatarsal bone.l",
+        "Fourth metatarsal bone.r",
+        "Fourth rib.l",
+        "Fourth rib.r",
+        "Frontal bone",
+        "Hamate bone.l",
+        "Hamate bone.r",
+        "Hip bone.l",
+        "Hip bone.r",
+        "Humerus.l",
+        "Humerus.r",
+        "Intermediate cuneiform bone.l",
+        "Intermediate cuneiform bone.r",
+        "Lacrimal bone.l",
+        "Lacrimal bone.r",
+        "Lateral cuneiform bone.l",
+        "Lateral cuneiform bone.r",
+        "Lunate bone.l",
+        "Lunate bone.r",
+        "Mandible",
+        "Manubrium of sternum",
+        "Maxilla.l",
+        "Maxilla.r",
+        "Medial cuneiform bone.l",
+        "Medial cuneiform bone.r",
+        "Middle phalanx of fifth finger of hand.l",
+        "Middle phalanx of fifth finger of hand.r",
+        "Middle phalanx of fourth finger of foot.l",
+        "Middle phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of hand.l",
+        "Middle phalanx of fourth finger of hand.r",
+        "Middle phalanx of second finger of foot.l",
+        "Middle phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of hand.l",
+        "Middle phalanx of second finger of hand.r",
+        "Middle phalanx of third finger of foot.l",
+        "Middle phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of hand.l",
+        "Middle phalanx of third finger of hand.r",
+        "Nasal bone.l",
+        "Nasal bone.r",
+        "Navicular bone.l",
+        "Navicular bone.r",
+        "Ninth rib.l",
+        "Ninth rib.r",
+        "Occipital bone",
+        "Palatine bone.l",
+        "Palatine bone.r",
+        "Parietal bone.l",
+        "Parietal bone.r",
+        "Patella.l",
+        "Patella.r",
+        "Pisiform bone.l",
+        "Pisiform bone.r",
+        "Proximal phalanx of fifth finger of foot.l",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Proximal phalanx of fifth finger of hand.l",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Proximal phalanx of first finger of foot.l",
+        "Proximal phalanx of first finger of foot.r",
+        "Proximal phalanx of first finger of hand.l",
+        "Proximal phalanx of first finger of hand.r",
+        "Proximal phalanx of fourth finger of foot.l",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fourth finger of hand.l",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of second finger of foot.l",
+        "Proximal phalanx of second finger of foot.r",
+        "Proximal phalanx of second finger of hand.l",
+        "Proximal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of foot.l",
+        "Proximal phalanx of third finger of foot.r",
+        "Proximal phalanx of third finger of hand.l",
+        "Proximal phalanx of third finger of hand.r",
+        "Radius.l",
+        "Radius.r",
+        "Sacrum",
+        "Scaphoid bone.l",
+        "Scaphoid bone.r",
+        "Scapula.l",
+        "Scapula.r",
+        "Second metacarpal bone.l",
+        "Second metacarpal bone.r",
+        "Second metatarsal bone.l",
+        "Second metatarsal bone.r",
+        "Second rib.l",
+        "Second rib.r",
+        "Seventh rib.l",
+        "Seventh rib.r",
+        "Sixth rib.l",
+        "Sixth rib.r",
+        "Sphenoid bone",
+        "Talus.l",
+        "Talus.r",
+        "Temporal bone.l",
+        "Temporal bone.r",
+        "Tenth rib.l",
+        "Tenth rib.r",
+        "Third metacarpal bone.l",
+        "Third metacarpal bone.r",
+        "Third metatarsal bone.l",
+        "Third metatarsal bone.r",
+        "Third rib.l",
+        "Third rib.r",
+        "Tibia.l",
+        "Tibia.r",
+        "Trapezium bone.l",
+        "Trapezium bone.r",
+        "Trapezoid bone.l",
+        "Trapezoid bone.r",
+        "Triquetrum bone.l",
+        "Triquetrum bone.r",
+        "Twelfth rib.l",
+        "Twelfth rib.r",
+        "Ulna.l",
+        "Ulna.r",
+        "Vertebra C3",
+        "Vertebra C4",
+        "Vertebra C5",
+        "Vertebra C6",
+        "Vertebra C7",
+        "Vertebra L1",
+        "Vertebra L2",
+        "Vertebra L3",
+        "Vertebra L4",
+        "Vertebra L5",
+        "Vertebra T1",
+        "Vertebra T10",
+        "Vertebra T11",
+        "Vertebra T12",
+        "Vertebra T2",
+        "Vertebra T3",
+        "Vertebra T4",
+        "Vertebra T5",
+        "Vertebra T6",
+        "Vertebra T7",
+        "Vertebra T8",
+        "Vertebra T9",
+        "Vomer",
+        "Xiphoid process",
+        "Zygomatic bone.l",
+        "Zygomatic bone.r"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0.9
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.02,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.012
+        ],
+        [
+         0.18,
+         0,
+         0,
+         0
+        ],
+        [
+         1.45,
+         0,
+         0,
+         0
+        ],
+        [
+         1.52,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.012
+        ],
+        [
+         1.68,
+         0,
+         0,
+         0
+        ],
+        [
+         2.95,
+         0,
+         0,
+         0
+        ],
+        [
+         3.02,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.012
+        ],
+        [
+         3.18,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "fill": {
+      "parts": [
+       "Calcaneus.r",
+       "Cuboid bone.r",
+       "Distal phalanx of fifth finger of foot.r",
+       "Distal phalanx of first finger of foot.r",
+       "Distal phalanx of fourth finger of foot.r",
+       "Distal phalanx of second finger of foot.r",
+       "Distal phalanx of third finger of foot.r",
+       "Femur.r",
+       "Fibula.r",
+       "Fifth metatarsal bone.r",
+       "First metatarsal bone.r",
+       "Fourth metatarsal bone.r",
+       "Intermediate cuneiform bone.r",
+       "Lateral cuneiform bone.r",
+       "Medial cuneiform bone.r",
+       "Middle phalanx of fourth finger of foot.r",
+       "Middle phalanx of second finger of foot.r",
+       "Middle phalanx of third finger of foot.r",
+       "Navicular bone.r",
+       "Patella.r",
+       "Proximal phalanx of fifth finger of foot.r",
+       "Proximal phalanx of first finger of foot.r",
+       "Proximal phalanx of fourth finger of foot.r",
+       "Proximal phalanx of second finger of foot.r",
+       "Proximal phalanx of third finger of foot.r",
+       "Second metatarsal bone.r",
+       "Talus.r",
+       "Third metatarsal bone.r",
+       "Tibia.r",
+       "Calcaneus.l",
+       "Cuboid bone.l",
+       "Distal phalanx of fifth finger of foot.l",
+       "Distal phalanx of first finger of foot.l",
+       "Distal phalanx of fourth finger of foot.l",
+       "Distal phalanx of second finger of foot.l",
+       "Distal phalanx of third finger of foot.l",
+       "Femur.l",
+       "Fibula.l",
+       "Fifth metatarsal bone.l",
+       "First metatarsal bone.l",
+       "Fourth metatarsal bone.l",
+       "Intermediate cuneiform bone.l",
+       "Lateral cuneiform bone.l",
+       "Medial cuneiform bone.l",
+       "Middle phalanx of fourth finger of foot.l",
+       "Middle phalanx of second finger of foot.l",
+       "Middle phalanx of third finger of foot.l",
+       "Navicular bone.l",
+       "Patella.l",
+       "Proximal phalanx of fifth finger of foot.l",
+       "Proximal phalanx of first finger of foot.l",
+       "Proximal phalanx of fourth finger of foot.l",
+       "Proximal phalanx of second finger of foot.l",
+       "Proximal phalanx of third finger of foot.l",
+       "Second metatarsal bone.l",
+       "Talus.l",
+       "Third metatarsal bone.l",
+       "Tibia.l",
+       "Hip bone.r",
+       "Hip bone.l",
+       "Coccyx",
+       "Sacrum",
+       "Vertebra C3",
+       "Vertebra C4",
+       "Vertebra C5",
+       "Vertebra C6",
+       "Vertebra C7",
+       "Vertebra L1",
+       "Vertebra L2",
+       "Vertebra L3",
+       "Vertebra L4",
+       "Vertebra L5",
+       "Vertebra T1",
+       "Vertebra T10",
+       "Vertebra T11",
+       "Vertebra T12",
+       "Vertebra T2",
+       "Vertebra T3",
+       "Vertebra T4",
+       "Vertebra T5",
+       "Vertebra T6",
+       "Vertebra T7",
+       "Vertebra T8",
+       "Vertebra T9"
+      ],
+      "levels": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.02,
+        0.0
+       ],
+       [
+        0.3,
+        0.2333333333333333
+       ],
+       [
+        0.77,
+        0.2333333333333333
+       ],
+       [
+        1.05,
+        0.4666666666666666
+       ],
+       [
+        1.52,
+        0.4666666666666666
+       ],
+       [
+        1.8,
+        0.6999999999999998
+       ],
+       [
+        2.27,
+        0.6999999999999998
+       ],
+       [
+        2.55,
+        0.9333333333333332
+       ],
+       [
+        3.02,
+        0.9333333333333332
+       ],
+       [
+        3.3,
+        1.1666666666666667
+       ],
+       [
+        3.77,
+        1.1666666666666667
+       ],
+       [
+        4.05,
+        1.3999999999999997
+       ]
+      ],
+      "flash": [
+       0.0,
+       0.75,
+       1.5,
+       2.25,
+       3.0,
+       3.75
+      ],
+      "soft": 0.03
+     },
+     "impacts": [
+      0.0,
+      0.75,
+      1.5,
+      2.25,
+      3.0,
+      3.75
+     ],
+     "pin": {
+      "part": "Femur.l",
+      "at": [
+       0.3,
+       0.5,
+       0.5
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0,
+       0,
+       0.6
+      ]
+     },
+     "zoom": 0.9,
+     "chart_t": 3.9,
+     "flash_window": [
+      -0.2,
+      0.45
+     ]
+    }
+   },
+   {
+    "name": "gym",
+    "label": "#1 GYMNASTICS",
+    "chart": [
+     "#1 Gymnastics",
+     "the whole body"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#1](nˈʌmbɚ wˈʌn), gymnastics. Over [200](tˈuː hˈʌndɹɪd) leg impacts each practice,",
+     "with peaks of ten times body weight.",
+     "In one study, gymnasts' hips gained [5%](fˈaɪv pɚsˈɛnt) in a year. Swimmers' didn't."
+    ],
+    "show": {
+     "model": "skeleton",
+     "orient": [
+      0,
+      0,
+      12
+     ],
+     "frame": [
+      [
+       -0.42,
+       -0.2,
+       -0.9
+      ],
+      [
+       0.42,
+       0.2,
+       1.72
+      ]
+     ],
+     "chart_frame": [
+      [
+       -0.45,
+       -0.2,
+       -0.4
+      ],
+      [
+       0.45,
+       0.2,
+       1.75
+      ]
+     ],
+     "arrows": [
+      {
+       "name": "r-0.0",
+       "to": {
+        "part": "Calcaneus.r",
+        "at": [
+         0.5,
+         0.4,
+         0.0
+        ]
+       },
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "len": 0.4,
+       "r": 0.016,
+       "at": [
+        0.0,
+        1.1,
+        2.2,
+        3.3
+       ]
+      },
+      {
+       "name": "l-0.0",
+       "to": {
+        "part": "Calcaneus.l",
+        "at": [
+         0.5,
+         0.4,
+         0.0
+        ]
+       },
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "len": 0.4,
+       "r": 0.016,
+       "at": [
+        0.0,
+        1.1,
+        2.2,
+        3.3
+       ]
+      }
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Atlas (C1)",
+        "Axis (C2)",
+        "Body of sternum",
+        "Calcaneus.l",
+        "Calcaneus.r",
+        "Capitate bone.l",
+        "Capitate bone.r",
+        "Clavicle.l",
+        "Clavicle.r",
+        "Coccyx",
+        "Costal cartilage of eighth rib.l",
+        "Costal cartilage of eighth rib.r",
+        "Costal cartilage of fifth rib.l",
+        "Costal cartilage of fifth rib.r",
+        "Costal cartilage of first rib.l",
+        "Costal cartilage of first rib.r",
+        "Costal cartilage of fourth rib.l",
+        "Costal cartilage of fourth rib.r",
+        "Costal cartilage of ninth rib.l",
+        "Costal cartilage of ninth rib.r",
+        "Costal cartilage of second rib.l",
+        "Costal cartilage of second rib.r",
+        "Costal cartilage of seventh rib.l",
+        "Costal cartilage of seventh rib.r",
+        "Costal cartilage of sixth rib.l",
+        "Costal cartilage of sixth rib.r",
+        "Costal cartilage of tenth rib.l",
+        "Costal cartilage of tenth rib.r",
+        "Costal cartilage of third rib.l",
+        "Costal cartilage of third rib.r",
+        "Cuboid bone.l",
+        "Cuboid bone.r",
+        "Distal phalanx of fifth finger of foot.l",
+        "Distal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of hand.l",
+        "Distal phalanx of fifth finger of hand.r",
+        "Distal phalanx of first finger of foot.l",
+        "Distal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of hand.l",
+        "Distal phalanx of first finger of hand.r",
+        "Distal phalanx of fourth finger of foot.l",
+        "Distal phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of hand.l",
+        "Distal phalanx of fourth finger of hand.r",
+        "Distal phalanx of second finger of foot.l",
+        "Distal phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of hand.l",
+        "Distal phalanx of second finger of hand.r",
+        "Distal phalanx of third finger of foot.l",
+        "Distal phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of hand.l",
+        "Distal phalanx of third finger of hand.r",
+        "Eighth rib.l",
+        "Eighth rib.r",
+        "Eleventh rib.l",
+        "Eleventh rib.r",
+        "Ethmoid bone",
+        "Femur.l",
+        "Femur.r",
+        "Fibula.l",
+        "Fibula.r",
+        "Fifth metacarpal bone.l",
+        "Fifth metacarpal bone.r",
+        "Fifth metatarsal bone.l",
+        "Fifth metatarsal bone.r",
+        "Fifth rib.l",
+        "Fifth rib.r",
+        "First metacarpal bone.l",
+        "First metacarpal bone.r",
+        "First metatarsal bone.l",
+        "First metatarsal bone.r",
+        "First rib.l",
+        "First rib.r",
+        "Fourth metacarpal bone.l",
+        "Fourth metacarpal bone.r",
+        "Fourth metatarsal bone.l",
+        "Fourth metatarsal bone.r",
+        "Fourth rib.l",
+        "Fourth rib.r",
+        "Frontal bone",
+        "Hamate bone.l",
+        "Hamate bone.r",
+        "Hip bone.l",
+        "Hip bone.r",
+        "Humerus.l",
+        "Humerus.r",
+        "Intermediate cuneiform bone.l",
+        "Intermediate cuneiform bone.r",
+        "Lacrimal bone.l",
+        "Lacrimal bone.r",
+        "Lateral cuneiform bone.l",
+        "Lateral cuneiform bone.r",
+        "Lunate bone.l",
+        "Lunate bone.r",
+        "Mandible",
+        "Manubrium of sternum",
+        "Maxilla.l",
+        "Maxilla.r",
+        "Medial cuneiform bone.l",
+        "Medial cuneiform bone.r",
+        "Middle phalanx of fifth finger of hand.l",
+        "Middle phalanx of fifth finger of hand.r",
+        "Middle phalanx of fourth finger of foot.l",
+        "Middle phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of hand.l",
+        "Middle phalanx of fourth finger of hand.r",
+        "Middle phalanx of second finger of foot.l",
+        "Middle phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of hand.l",
+        "Middle phalanx of second finger of hand.r",
+        "Middle phalanx of third finger of foot.l",
+        "Middle phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of hand.l",
+        "Middle phalanx of third finger of hand.r",
+        "Nasal bone.l",
+        "Nasal bone.r",
+        "Navicular bone.l",
+        "Navicular bone.r",
+        "Ninth rib.l",
+        "Ninth rib.r",
+        "Occipital bone",
+        "Palatine bone.l",
+        "Palatine bone.r",
+        "Parietal bone.l",
+        "Parietal bone.r",
+        "Patella.l",
+        "Patella.r",
+        "Pisiform bone.l",
+        "Pisiform bone.r",
+        "Proximal phalanx of fifth finger of foot.l",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Proximal phalanx of fifth finger of hand.l",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Proximal phalanx of first finger of foot.l",
+        "Proximal phalanx of first finger of foot.r",
+        "Proximal phalanx of first finger of hand.l",
+        "Proximal phalanx of first finger of hand.r",
+        "Proximal phalanx of fourth finger of foot.l",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fourth finger of hand.l",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of second finger of foot.l",
+        "Proximal phalanx of second finger of foot.r",
+        "Proximal phalanx of second finger of hand.l",
+        "Proximal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of foot.l",
+        "Proximal phalanx of third finger of foot.r",
+        "Proximal phalanx of third finger of hand.l",
+        "Proximal phalanx of third finger of hand.r",
+        "Radius.l",
+        "Radius.r",
+        "Sacrum",
+        "Scaphoid bone.l",
+        "Scaphoid bone.r",
+        "Scapula.l",
+        "Scapula.r",
+        "Second metacarpal bone.l",
+        "Second metacarpal bone.r",
+        "Second metatarsal bone.l",
+        "Second metatarsal bone.r",
+        "Second rib.l",
+        "Second rib.r",
+        "Seventh rib.l",
+        "Seventh rib.r",
+        "Sixth rib.l",
+        "Sixth rib.r",
+        "Sphenoid bone",
+        "Talus.l",
+        "Talus.r",
+        "Temporal bone.l",
+        "Temporal bone.r",
+        "Tenth rib.l",
+        "Tenth rib.r",
+        "Third metacarpal bone.l",
+        "Third metacarpal bone.r",
+        "Third metatarsal bone.l",
+        "Third metatarsal bone.r",
+        "Third rib.l",
+        "Third rib.r",
+        "Tibia.l",
+        "Tibia.r",
+        "Trapezium bone.l",
+        "Trapezium bone.r",
+        "Trapezoid bone.l",
+        "Trapezoid bone.r",
+        "Triquetrum bone.l",
+        "Triquetrum bone.r",
+        "Twelfth rib.l",
+        "Twelfth rib.r",
+        "Ulna.l",
+        "Ulna.r",
+        "Vertebra C3",
+        "Vertebra C4",
+        "Vertebra C5",
+        "Vertebra C6",
+        "Vertebra C7",
+        "Vertebra L1",
+        "Vertebra L2",
+        "Vertebra L3",
+        "Vertebra L4",
+        "Vertebra L5",
+        "Vertebra T1",
+        "Vertebra T10",
+        "Vertebra T11",
+        "Vertebra T12",
+        "Vertebra T2",
+        "Vertebra T3",
+        "Vertebra T4",
+        "Vertebra T5",
+        "Vertebra T6",
+        "Vertebra T7",
+        "Vertebra T8",
+        "Vertebra T9",
+        "Vomer",
+        "Xiphoid process",
+        "Zygomatic bone.l",
+        "Zygomatic bone.r"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0.9
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.02,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.02
+        ],
+        [
+         0.18,
+         0,
+         0,
+         0
+        ],
+        [
+         1.05,
+         0,
+         0,
+         0
+        ],
+        [
+         1.12,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.02
+        ],
+        [
+         1.28,
+         0,
+         0,
+         0
+        ],
+        [
+         2.1500000000000004,
+         0,
+         0,
+         0
+        ],
+        [
+         2.22,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.02
+        ],
+        [
+         2.3800000000000003,
+         0,
+         0,
+         0
+        ],
+        [
+         3.25,
+         0,
+         0,
+         0
+        ],
+        [
+         3.32,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.02
+        ],
+        [
+         3.48,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "fill": {
+      "parts": [
+       "Atlas (C1)",
+       "Axis (C2)",
+       "Body of sternum",
+       "Calcaneus.l",
+       "Calcaneus.r",
+       "Capitate bone.l",
+       "Capitate bone.r",
+       "Clavicle.l",
+       "Clavicle.r",
+       "Coccyx",
+       "Costal cartilage of eighth rib.l",
+       "Costal cartilage of eighth rib.r",
+       "Costal cartilage of fifth rib.l",
+       "Costal cartilage of fifth rib.r",
+       "Costal cartilage of first rib.l",
+       "Costal cartilage of first rib.r",
+       "Costal cartilage of fourth rib.l",
+       "Costal cartilage of fourth rib.r",
+       "Costal cartilage of ninth rib.l",
+       "Costal cartilage of ninth rib.r",
+       "Costal cartilage of second rib.l",
+       "Costal cartilage of second rib.r",
+       "Costal cartilage of seventh rib.l",
+       "Costal cartilage of seventh rib.r",
+       "Costal cartilage of sixth rib.l",
+       "Costal cartilage of sixth rib.r",
+       "Costal cartilage of tenth rib.l",
+       "Costal cartilage of tenth rib.r",
+       "Costal cartilage of third rib.l",
+       "Costal cartilage of third rib.r",
+       "Cuboid bone.l",
+       "Cuboid bone.r",
+       "Distal phalanx of fifth finger of foot.l",
+       "Distal phalanx of fifth finger of foot.r",
+       "Distal phalanx of fifth finger of hand.l",
+       "Distal phalanx of fifth finger of hand.r",
+       "Distal phalanx of first finger of foot.l",
+       "Distal phalanx of first finger of foot.r",
+       "Distal phalanx of first finger of hand.l",
+       "Distal phalanx of first finger of hand.r",
+       "Distal phalanx of fourth finger of foot.l",
+       "Distal phalanx of fourth finger of foot.r",
+       "Distal phalanx of fourth finger of hand.l",
+       "Distal phalanx of fourth finger of hand.r",
+       "Distal phalanx of second finger of foot.l",
+       "Distal phalanx of second finger of foot.r",
+       "Distal phalanx of second finger of hand.l",
+       "Distal phalanx of second finger of hand.r",
+       "Distal phalanx of third finger of foot.l",
+       "Distal phalanx of third finger of foot.r",
+       "Distal phalanx of third finger of hand.l",
+       "Distal phalanx of third finger of hand.r",
+       "Eighth rib.l",
+       "Eighth rib.r",
+       "Eleventh rib.l",
+       "Eleventh rib.r",
+       "Femur.l",
+       "Femur.r",
+       "Fibula.l",
+       "Fibula.r",
+       "Fifth metacarpal bone.l",
+       "Fifth metacarpal bone.r",
+       "Fifth metatarsal bone.l",
+       "Fifth metatarsal bone.r",
+       "Fifth rib.l",
+       "Fifth rib.r",
+       "First metacarpal bone.l",
+       "First metacarpal bone.r",
+       "First metatarsal bone.l",
+       "First metatarsal bone.r",
+       "First rib.l",
+       "First rib.r",
+       "Fourth metacarpal bone.l",
+       "Fourth metacarpal bone.r",
+       "Fourth metatarsal bone.l",
+       "Fourth metatarsal bone.r",
+       "Fourth rib.l",
+       "Fourth rib.r",
+       "Hamate bone.l",
+       "Hamate bone.r",
+       "Hip bone.l",
+       "Hip bone.r",
+       "Humerus.l",
+       "Humerus.r",
+       "Intermediate cuneiform bone.l",
+       "Intermediate cuneiform bone.r",
+       "Lateral cuneiform bone.l",
+       "Lateral cuneiform bone.r",
+       "Lunate bone.l",
+       "Lunate bone.r",
+       "Manubrium of sternum",
+       "Medial cuneiform bone.l",
+       "Medial cuneiform bone.r",
+       "Middle phalanx of fifth finger of hand.l",
+       "Middle phalanx of fifth finger of hand.r",
+       "Middle phalanx of fourth finger of foot.l",
+       "Middle phalanx of fourth finger of foot.r",
+       "Middle phalanx of fourth finger of hand.l",
+       "Middle phalanx of fourth finger of hand.r",
+       "Middle phalanx of second finger of foot.l",
+       "Middle phalanx of second finger of foot.r",
+       "Middle phalanx of second finger of hand.l",
+       "Middle phalanx of second finger of hand.r",
+       "Middle phalanx of third finger of foot.l",
+       "Middle phalanx of third finger of foot.r",
+       "Middle phalanx of third finger of hand.l",
+       "Middle phalanx of third finger of hand.r",
+       "Navicular bone.l",
+       "Navicular bone.r",
+       "Ninth rib.l",
+       "Ninth rib.r",
+       "Patella.l",
+       "Patella.r",
+       "Pisiform bone.l",
+       "Pisiform bone.r",
+       "Proximal phalanx of fifth finger of foot.l",
+       "Proximal phalanx of fifth finger of foot.r",
+       "Proximal phalanx of fifth finger of hand.l",
+       "Proximal phalanx of fifth finger of hand.r",
+       "Proximal phalanx of first finger of foot.l",
+       "Proximal phalanx of first finger of foot.r",
+       "Proximal phalanx of first finger of hand.l",
+       "Proximal phalanx of first finger of hand.r",
+       "Proximal phalanx of fourth finger of foot.l",
+       "Proximal phalanx of fourth finger of foot.r",
+       "Proximal phalanx of fourth finger of hand.l",
+       "Proximal phalanx of fourth finger of hand.r",
+       "Proximal phalanx of second finger of foot.l",
+       "Proximal phalanx of second finger of foot.r",
+       "Proximal phalanx of second finger of hand.l",
+       "Proximal phalanx of second finger of hand.r",
+       "Proximal phalanx of third finger of foot.l",
+       "Proximal phalanx of third finger of foot.r",
+       "Proximal phalanx of third finger of hand.l",
+       "Proximal phalanx of third finger of hand.r",
+       "Radius.l",
+       "Radius.r",
+       "Sacrum",
+       "Scaphoid bone.l",
+       "Scaphoid bone.r",
+       "Scapula.l",
+       "Scapula.r",
+       "Second metacarpal bone.l",
+       "Second metacarpal bone.r",
+       "Second metatarsal bone.l",
+       "Second metatarsal bone.r",
+       "Second rib.l",
+       "Second rib.r",
+       "Seventh rib.l",
+       "Seventh rib.r",
+       "Sixth rib.l",
+       "Sixth rib.r",
+       "Talus.l",
+       "Talus.r",
+       "Tenth rib.l",
+       "Tenth rib.r",
+       "Third metacarpal bone.l",
+       "Third metacarpal bone.r",
+       "Third metatarsal bone.l",
+       "Third metatarsal bone.r",
+       "Third rib.l",
+       "Third rib.r",
+       "Tibia.l",
+       "Tibia.r",
+       "Trapezium bone.l",
+       "Trapezium bone.r",
+       "Trapezoid bone.l",
+       "Trapezoid bone.r",
+       "Triquetrum bone.l",
+       "Triquetrum bone.r",
+       "Twelfth rib.l",
+       "Twelfth rib.r",
+       "Ulna.l",
+       "Ulna.r",
+       "Vertebra C3",
+       "Vertebra C4",
+       "Vertebra C5",
+       "Vertebra C6",
+       "Vertebra C7",
+       "Vertebra L1",
+       "Vertebra L2",
+       "Vertebra L3",
+       "Vertebra L4",
+       "Vertebra L5",
+       "Vertebra T1",
+       "Vertebra T10",
+       "Vertebra T11",
+       "Vertebra T12",
+       "Vertebra T2",
+       "Vertebra T3",
+       "Vertebra T4",
+       "Vertebra T5",
+       "Vertebra T6",
+       "Vertebra T7",
+       "Vertebra T8",
+       "Vertebra T9",
+       "Xiphoid process"
+      ],
+      "levels": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.02,
+        0.0
+       ],
+       [
+        0.3,
+        0.39
+       ],
+       [
+        1.12,
+        0.39
+       ],
+       [
+        1.4000000000000001,
+        0.78
+       ],
+       [
+        2.22,
+        0.78
+       ],
+       [
+        2.5,
+        1.17
+       ],
+       [
+        3.32,
+        1.17
+       ],
+       [
+        3.5999999999999996,
+        1.56
+       ]
+      ],
+      "flash": [
+       0.0,
+       1.1,
+       2.2,
+       3.3
+      ],
+      "soft": 0.03
+     },
+     "impacts": [
+      0.0,
+      1.1,
+      2.2,
+      3.3
+     ],
+     "pin": {
+      "part": "Femur.r",
+      "at": [
+       0.8,
+       0.5,
+       0.93
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0,
+       0,
+       0.62
+      ]
+     },
+     "zoom": 1.0,
+     "chart_t": 3.45,
+     "flash_window": [
+      -0.2,
+      0.45
+     ]
+    }
+   }
+  ],
+  "outro": [
+   "Swimmers and cyclists? In most studies, no denser than non-athletes'.",
+   "Which sport are *you* in? Comment below.",
+   "Send this to your swimmer friend"
+  ],
+  "grid_title": "SPORTS THAT BUILD THE STRONGEST BONES",
+  "why": "The order is our ranking, based on bone-density studies; each fact is sourced. Bone adapts to the loads placed on it: more loading strengthens it, less weakens it (Wolff's law; StatPearls, Physiology, Bone Remodeling). Tennis: in professional players, the cortical thickness of the playing arm's humerus was 34.9% greater in men and 28.4% in women than the other arm (Jones 1977). Soccer: men who had played recreational soccer since childhood had 21% higher femoral neck bone mineral density than non-active men (Calbet 2001). Volleyball: professional male volleyball players had 24% higher femoral neck and 14% higher lumbar spine bone mineral density, adjusted, than controls (Calbet 1999). Basketball: a 2020 meta-analysis found basketball players had higher bone mineral density than non-athletes and than swimming, soccer and volleyball athletes (Stojanovic 2020). Gymnastics: in young elite male gymnasts, 217 lower-limb impacts a session, with peaks of 10.4 times body weight (Daly 1999); over 12 months, gymnasts' femoral neck density rose 5.0% while swimmers' changed by -0.6% (Taaffe 1997). Swimming: most studies found bone density in swimmers similar to sedentary controls (Gomez-Bruton 2013 systematic review); road cycling does not appear to confer any significant bone benefit, likely because of long hours in a weight-supported position (Olmedillas 2012 systematic review). Swimming and cycling are still great exercise. Not medical advice.",
+  "hashtags": [
+   "#bonedensity",
+   "#sportsscience",
+   "#athlete",
+   "#anatomy",
+   "#gymnastics"
+  ],
+  "sources": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK499863/",
+   "https://pubmed.ncbi.nlm.nih.gov/845205/",
+   "https://pubmed.ncbi.nlm.nih.gov/11581552/",
+   "https://pubmed.ncbi.nlm.nih.gov/10663347/",
+   "https://pubmed.ncbi.nlm.nih.gov/32761271/",
+   "https://pubmed.ncbi.nlm.nih.gov/10404025/",
+   "https://pubmed.ncbi.nlm.nih.gov/9041058/",
+   "https://pubmed.ncbi.nlm.nih.gov/23950908/",
+   "https://pubmed.ncbi.nlm.nih.gov/23256921/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your swimmer friend 🏊",
+  "music": "ambient-2",
+  "line_gap": 0.32,
+  "type_tail": 0.15
+ }
+]
