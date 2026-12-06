@@ -570,7 +570,53 @@
    "series": "types",
    "date": "2026-12-04",
    "until": "2026-12-08"
+  },
+  {
+   "post": "fmt-types-43",
+   "buffer_id": "6b1198c90d0c71d80672c5d6",
+   "day": 171,
+   "title": "Abduction vs adduction: 5 moves you'll never mix up again",
+   "kind": "formats",
+   "format": "types",
+   "age_hours": 50.0,
+   "views": 2340,
+   "baseline": 2710,
+   "shares": 40,
+   "reach": 1985,
+   "share_rate": 0.0202,
+   "share_baseline": 0.0059,
+   "compared_with": "types (30 posts)",
+   "factor": 3,
+   "by": [
+    "shares"
+   ],
+   "series": "types",
+   "date": "2026-12-06",
+   "until": "2026-12-10"
+  },
+  {
+   "post": "fmt-types-41",
+   "buffer_id": "6b1338e9eeb274c85c131e3e",
+   "day": 179,
+   "title": "Every way you can hurt your lower back: the 6 big ones",
+   "kind": "formats",
+   "format": "types",
+   "age_hours": 18.5,
+   "views": 1579,
+   "baseline": 2710,
+   "shares": 25,
+   "reach": 1328,
+   "share_rate": 0.0188,
+   "share_baseline": 0.0059,
+   "compared_with": "types (30 posts)",
+   "factor": 3,
+   "by": [
+    "shares"
+   ],
+   "series": "types",
+   "date": "2026-12-06",
+   "until": "2026-12-10"
   }
  ],
- "updated_at": "2026-12-05T19:33:11Z"
+ "updated_at": "2026-12-06T19:31:20Z"
 }
