@@ -3106,32 +3106,38 @@
   {
     "slot": "2026-12-07T20:00:00-05:00",
     "day": 189,
-    "id": "chest-09",
-    "organ": "chest",
-    "title": "The Rib Cage",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-07-2000-chest-09.mp4",
-    "video_seconds": 21.81,
+    "id": "fmt-types-50",
+    "organ": null,
+    "title": "Top 5 emergencies where you have minutes to act (our ranking)",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-07-2000-fmt-types-50.mp4",
+    "video_seconds": 79.23,
     "buffer": {
       "instagram": "6b15da8437b636f583018707",
       "tiktok": "6b15da8547f487939524185f",
       "youtube": "6b15da8516ab0e50cab43be0"
     },
-    "music": "ambient-2",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-3",
+    "promoted": "2026-12-06",
+    "replaced": "chest-09"
   },
   {
     "slot": "2026-12-08T09:30:00-05:00",
     "day": 190,
-    "id": "thigh-09",
-    "organ": "thigh",
-    "title": "Leg Muscles",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-08-0930-thigh-09.mp4",
-    "video_seconds": 21.98,
+    "id": "fmt-types-28",
+    "organ": null,
+    "title": "Every muscle and tendon you can tear: the 5 big ones",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-08-0930-fmt-types-28.mp4",
+    "video_seconds": 47.67,
     "buffer": {
       "instagram": "6b15da865a62e4e01af3bc3a",
       "tiktok": "6b15da87e86a979a5a64906f"
     },
+    "kind": "formats",
+    "format": "types",
     "music": "ambient-5",
-    "look": "classic"
+    "promoted": "2026-12-06",
+    "replaced": "thigh-09"
   }
 ]
