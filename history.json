@@ -3070,5 +3070,68 @@
     "format": "types",
     "music": "ambient-4",
     "hot": "types"
+  },
+  {
+    "slot": "2026-12-07T16:00:00-05:00",
+    "day": 187,
+    "id": "fmt-diagnose-20",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-07-1600-fmt-diagnose-20.mp4",
+    "video_seconds": 29.57,
+    "buffer": {
+      "instagram": "6b15da8047f4879395241657",
+      "tiktok": "6b15da805a62e4e01af3b962",
+      "youtube": "6b15da8137b636f583018580"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "science-4"
+  },
+  {
+    "slot": "2026-12-07T18:00:00-05:00",
+    "day": 188,
+    "id": "dd-onetake-muscle",
+    "organ": null,
+    "title": "One muscle contraction. One take.",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-07-1800-dd-onetake-muscle.mp4",
+    "video_seconds": 54.99,
+    "buffer": {
+      "instagram": "6b15da83e86a979a5a648f2e",
+      "tiktok": "6b15da8316ab0e50cab43b14"
+    },
+    "kind": "deepdive",
+    "music": "drone-A"
+  },
+  {
+    "slot": "2026-12-07T20:00:00-05:00",
+    "day": 189,
+    "id": "chest-09",
+    "organ": "chest",
+    "title": "The Rib Cage",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-07-2000-chest-09.mp4",
+    "video_seconds": 21.81,
+    "buffer": {
+      "instagram": "6b15da8437b636f583018707",
+      "tiktok": "6b15da8547f487939524185f",
+      "youtube": "6b15da8516ab0e50cab43be0"
+    },
+    "music": "ambient-2",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-08T09:30:00-05:00",
+    "day": 190,
+    "id": "thigh-09",
+    "organ": "thigh",
+    "title": "Leg Muscles",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-08-0930-thigh-09.mp4",
+    "video_seconds": 21.98,
+    "buffer": {
+      "instagram": "6b15da865a62e4e01af3bc3a",
+      "tiktok": "6b15da87e86a979a5a64906f"
+    },
+    "music": "ambient-5",
+    "look": "classic"
   }
 ]
