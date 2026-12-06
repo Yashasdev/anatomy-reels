@@ -174,6 +174,32 @@ STERNUM_BODY = chest(["Body of sternum"], "Body of sternum", orient=(0, 0, 10), 
 XIPHOID = chest(["Xiphoid process"], "Xiphoid process", orient=(0, 0, 10), zoom=0.35)
 
 
+# --- fmt-types-57: dorsiflexion vs plantar flexion, the ankle vs subtalar joint, inversion vs eversion, the rolled
+# ankle, and pronation's two meanings (forearm vs foot). Dec 5 (late run). Shots from fmt-types-08 (movements.json):
+# its dorsiflexion turns the foot with the talus (the ankle joint), its inversion keeps the talus still and turns the
+# bones below it (the subtalar joint), so each joint's shot is that move with the joint's bones lit.
+DORSI = old("movements", "dorsiflexion")
+ANKLE_J = copy.deepcopy(DORSI)
+ANKLE_J["moves"][0].pop("keys2")
+ANKLE_J["moves"][0]["keys"] = [[0, 0, 0, 0], [0.6, -20, 0, 0], [1.4, 30, 0, 0], [2.2, -20, 0, 0], [3.0, 0, 0, 0]]
+ANKLE_J.update({"lit": ["Talus.r", "Tibia.r", "Fibula.r"], "pin": pt("Talus.r", [0.5, 0.5, 0.9]),
+                "focus": pt("Talus.r", [0.5, 0.5, 0.7]), "zoom": 0.45, "chart_t": 0.6})
+INV = old("movements", "inversion")
+SUBTALAR = copy.deepcopy(INV)
+SUBTALAR["moves"][0].pop("keys2")
+SUBTALAR["moves"][0]["keys"] = [[0, 0, 0, 0], [0.6, 0, -22, 0], [1.4, 0, 12, 0], [2.2, 0, -22, 0], [3.0, 0, 0, 0]]
+SUBTALAR.update({"lit": ["Talus.r", "Calcaneus.r"], "pin": pt("Calcaneus.r", [0.5, 0.5, 1.0]),
+                 "focus": pt("Talus.r", [0.5, 0.5, 0.2]), "zoom": 0.45, "chart_t": 0.6})
+ROLLED = old("ankle", "rolled")  # the ATFL tearing as the foot rolls in (fmt-types-10)
+FOREARM_PRON = copy.deepcopy(PRON)
+FOREARM_PRON["moves"][0].pop("keys2")
+FOREARM_PRON["moves"][0]["keys"] = [[0, 0, 0, 0], [0.9, 85, 0, 0]]
+FOOT_PRON = copy.deepcopy(INV)  # the sole turning out (the arch rolling in), then in (foot supination)
+FOOT_PRON["moves"][0]["keys"] = [[0, 0, 0, 0], [0.7, 0, 15, 0]]
+FOOT_PRON["moves"][0]["keys2"] = [[0, 0, 15, 0], [0.9, 0, -22, 0]]
+FOOT_PRON.update({"pin": pt("Navicular bone.r", [1.0, 0.5, 0.3])})
+
+
 ITEMS = [
     study("fmt-types-43", "abduction", "Abduction", "Adduction", AB, ADS,
           "Abduction vs adduction: 5 moves you'll never mix up again", "5 moves, all from anatomical position.", [
@@ -541,6 +567,59 @@ ITEMS = [
           "to their lab partner before the bone practical (help: a count trick, a sword trick and the exam traps), "
           "and the closing chart is a study sheet worth saving.",
           8),
+    study("fmt-types-57", "foot_moves", "Dorsiflexion", "Plantarflexion", "[Dorsiflexion](dˌɔːɹsᵻflˈɛkʃən)",
+          "[plantarflexion](plˈæntɑːɹ flˈɛkʃən)",
+          "Foot and ankle moves: 7 ideas you'll never mix up again", "7 key ideas, and one big trap.", [
+              two(ty("dorsi", "DORSIFLEXION", ["Dorsiflexion", "top of foot up"], "none",
+                 ["[Dorsiflexion](dˌɔːɹsᵻflˈɛkʃən) lifts the top of your foot toward your shin.",
+                  "[Plantarflexion](plˈæntɑːɹ flˈɛkʃən) points your toes down, like pressing a gas pedal.",
+                  "[Plantar](plˈæntɑːɹ) means the bottom of your foot, and dorsal means the top."], DORSI), "PLANTARFLEXION"),
+              ty("ankle", "ANKLE JOINT", ["Ankle joint", "up and down"], "none",
+                 ["Ankle joint. Both happen here, where the talus sits under your shin bones.",
+                  "Exam trap: no muscle attaches to the talus at all."], ANKLE_J),
+              two(ty("inversion", "INVERSION", ["Inversion", "sole turns in"], "none",
+                 ["Inversion tilts the bottom of your foot in, to face your other foot.",
+                  "Eversion turns it out, away from your other foot."], INV), "EVERSION"),
+              ty("subtalar", "UNDER THE TALUS", ["Subtalar joint", "sole tilts in or out"], "none",
+                 ["Under the talus is where most side to side tilting happens.",
+                  "That joint sits between the talus and your heel bone."], SUBTALAR),
+              ty("sprain", "ROLLED ANKLE", ["Rolled ankle", "usually inversion"], "pop",
+                 ["Rolled ankle. Why it matters: most are inversion sprains.",
+                  "Your foot tips in, and a ligament on the outside can stretch or [tear](tˈɛɹ)."], ROLLED),
+              ty("forearm", "PRONATION", ["Pronation", "forearm: palm down"], "none",
+                 ["[Pronation](pɹoʊnˈeɪʃən), in your forearm, turns your palm down.",
+                  "Prone means face down. But here's the trap."], FOREARM_PRON),
+              two(ty("foot", "PRONATION (FOOT)", ["Pronation", "foot: rolls in"], "none",
+                 ["[Pronation](pɹoʊnˈeɪʃən), in your foot, means it rolls in and the arch lowers as you land.",
+                  "Foot supination is the reverse: the arch rises and the foot rolls out.",
+                  "Exam trap: the sole tilts out, and it's usually taught as three moves in one."], FOOT_PRON),
+                  "FOOT SUPINATION"),
+          ], ["dorsi", "inversion", "sprain", "foot"], "Which one did you get wrong?",
+          "Send this to your lab partner before the practical 📚",
+          "Dorsiflexion lifts the top (dorsum) of the foot toward the shin; plantar flexion points the toes down, "
+          "toward the sole (plantar surface), as when pressing a gas pedal. Both happen mainly at the ankle joint, "
+          "the talocrural joint, where the talus sits in the mortise formed by the tibia and fibula. Inversion turns "
+          "the sole inward, toward the midline (the other foot); eversion turns it outward. These happen mainly at "
+          "the subtalar joint, between the talus and the calcaneus (heel bone), below the ankle joint ('sub' means "
+          "under). About 90% of ankle sprains are inversion injuries (OrthoInfo): the sole rolls in and the lateral ligaments, most "
+          "often the anterior talofibular ligament (ATFL), stretch or tear. Pronation means two different things: "
+          "in the forearm, it turns the palm to face down (or back, in anatomical position), the radius crossing "
+          "over the ulna ('prone' means lying face down). In the foot, pronation is usually taught as a combined (triplanar) "
+          "movement, eversion with abduction and dorsiflexion, in which the foot normally rolls in and the arch lowers "
+          "as the foot takes weight; foot supination is the reverse (inversion, adduction and plantar flexion): "
+          "the arch rises and the foot rolls out. Sources differ on whether inversion and eversion are themselves "
+          "single-plane or triplanar terms.",
+          ["https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements",
+           "https://teachmeanatomy.info/lower-limb/joints/ankle-joint/",
+           "https://teachmeanatomy.info/lower-limb/joints/subtalar/",
+           "https://www.ncbi.nlm.nih.gov/books/NBK459212/",
+           "https://www.orthoinfo.org/en/diseases--conditions/sprained-ankle/"],
+          TAGS, "lofi-3",
+          "A&P, nursing, pre-med, PT and kinesiology students before a practical (dorsiflexion vs plantar flexion, "
+          "inversion vs eversion and the two meanings of pronation are classic exam mix-ups), plus runners who hear "
+          "'overpronation' at the shoe store. They send it to their lab partner before the practical (help: a trick "
+          "for each term and the exam traps), and the closing chart is a study sheet worth saving.",
+          9),
 ]
 
 if __name__ == "__main__":
