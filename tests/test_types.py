@@ -31,6 +31,7 @@ SKELETON = {n for m in SKELETON_MODELS for n in PARTS[m]
             if not any(w in n.lower() for w in ("muscle", "ligament", "tendon", "menisc", "labrum", "tensor"))}
 SKELETON |= {n[:-2] + ".l" for n in SKELETON if n.endswith(".r")}
 d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+Vector3 = lambda v: len(v) == 3 and any(v)  # noqa: E731  a direction: three numbers, not all zero
 
 
 @pytest.mark.parametrize("q", ITEMS, ids=[q["id"] for q in ITEMS])
@@ -84,6 +85,8 @@ def points(show: dict):
         yield t["at"]
     for b in show.get("blobs", []):
         yield b["at"]
+    for a in show.get("arrows", []):  # force arrows (fmt-types-55 on)
+        yield a["to"]
 
 
 @pytest.mark.parametrize("q", PARTS_ITEMS, ids=[q["id"] for q in PARTS_ITEMS])
@@ -104,6 +107,11 @@ def test_parts_items_name_real_parts(q):
             assert [k[0] for k in mv["keys"]] == sorted(k[0] for k in mv["keys"]), "keys in time order"
         for x in s.get("spans", []):
             assert x["part"] in parts
+        assert set(s.get("fill", {}).get("parts", [])) <= parts, t["name"]
+        assert not set(s.get("fill", {}).get("parts", [])) & (set(s.get("lit", [])) | set(s.get("hurt", []))), \
+            "a filling bone has its own gold; it isn't lit or hurt too"
+        for a in s.get("arrows", []):
+            assert sorted(a["at"]) == a["at"] and Vector3(a["dir"]), t["name"]
         for x in s.get("tears", []):  # a drawn strap can tear too (fmt-types-10's ankle ligaments)
             assert x["part"] in known
         organ = s.get("organ", {})
@@ -242,7 +250,7 @@ def test_hook_shows_are_pills_with_labels_that_fit():
 
 def test_new_scene_blocks_stay_out_of_older_videos_keys():
     text = (ROOT / "render" / "types_scene.py").read_text()
-    for block in ("pills", "calm", "organs"):
+    for block in ("pills", "calm", "organs", "loads"):
         assert re.search(rf"# --- {block} .*?# --- end {block}\n\n", text, re.S)
 
 

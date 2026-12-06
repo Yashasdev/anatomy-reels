@@ -2412,6 +2412,172 @@ def _oall(self):
 Show.__init__, Show.visible, Show.pose, Show.all_objects = _oinit, _ovisible, _opose, _oall
 # --- end organs
 
+# --- loads (fmt-types-55 on): forces and what they do, for the sports rankings. All opt-in:
+#   "arrows": [{"name", "to": P, "dir": [x, y, z], "len", "r", "at": [t, ...]}]   a glowing blue force arrow that
+#                                   shoots in along dir (body axes) and strikes P at each time, then pulls away; it
+#                                   rides P's group. Times are seconds after the event
+#   "fill": {"parts", "levels": [[t, z], ...], "flash": [t, ...], "soft"}   bone building up where it's loaded: the
+#                                   parts fill with gold from below up to height z (body metres), a bright line at the
+#                                   front, and the gold flares at each impact in "flash"
+# anatomy/types.py leaves this block out of the 3D cache key when no show uses it.
+FORCE = (0.0, 0.22, 1.0)
+GOLD = (1.0, 0.56, 0.03)
+
+
+def arrow_mesh(name, length, r, seg=20):
+    """An arrow along +z with its tip at the origin: a shaft and a cone head."""
+    bm = bmesh.new()
+    head, shaft = length * 0.32, length * 0.68
+    rings = [(-length, r), (-head, r), (-head, r * 2.4), (0.0, 0.0)]
+    vs = []
+    for z, rad in rings:
+        ring = [bm.verts.new((rad * math.cos(2 * math.pi * j / seg), rad * math.sin(2 * math.pi * j / seg), z))
+                for j in range(seg)] if rad else [bm.verts.new((0, 0, z))]
+        vs.append(ring)
+    bm.faces.new(vs[0][::-1])
+    for a, b in zip(vs[:2], vs[1:3]):
+        for j in range(seg):
+            bm.faces.new((a[j], a[(j + 1) % seg], b[(j + 1) % seg], b[j]))
+    for j in range(seg):
+        bm.faces.new((vs[2][j], vs[2][(j + 1) % seg], vs[3][0]))
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    scene.collection.objects.link(o)
+    o.visible_shadow = False
+    for p in o.data.polygons:
+        p.use_smooth = True
+    return o
+
+
+def force_mat(tag):
+    m = material(tag, FORCE, 0.3)
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Emission Color"].default_value = (*FORCE, 1)
+    b.inputs["Emission Strength"].default_value = 0.9
+    return m
+
+
+def fill_mat(tag, sss_rgb):
+    """Bone that fills with gold from below a keyed level (the Value node "level"), with a bright line at the front and
+    a flare (the Value node "flare") over the filled part."""
+    rgb, rough, sss = KINDS["bone"]
+    m = material(tag, rgb, rough, sss)
+    bumped(m, 260, 0.06)
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    xyz = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Object"], xyz.inputs[0])
+    level = nt.nodes.new("ShaderNodeValue")
+    level.name = "level"
+    soft = nt.nodes.new("ShaderNodeValue")
+    soft.name = "soft"
+    flare = nt.nodes.new("ShaderNodeValue")
+    flare.name = "flare"
+
+    def op(kind, a, b_=None, clamp=False):
+        n = nt.nodes.new("ShaderNodeMath")
+        n.operation = kind
+        n.use_clamp = clamp
+        for i, x in enumerate((a, b_)):
+            if x is None:
+                continue
+            if isinstance(x, (int, float)):
+                n.inputs[i].default_value = x
+            else:
+                nt.links.new(x, n.inputs[i])
+        return n.outputs[0]
+
+    below = op("SUBTRACT", level.outputs[0], xyz.outputs["Z"])          # > 0 under the level
+    f = op("ADD", op("DIVIDE", below, soft.outputs[0]), 0.5, clamp=True)  # 0 above, 1 below, soft in between
+    front = op("SUBTRACT", 1.0, op("DIVIDE", op("ABSOLUTE", below), op("MULTIPLY", soft.outputs[0], 0.6)), clamp=True)
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.inputs["A"].default_value = (*rgb, 1)
+    mix.inputs["B"].default_value = (*sss_rgb, 1)
+    nt.links.new(f, mix.inputs["Factor"])
+    nt.links.new(mix.outputs["Result"], b.inputs["Base Color"])
+    b.inputs["Emission Color"].default_value = (*sss_rgb, 1)
+    glow = op("ADD", op("MULTIPLY", f, op("ADD", 0.45, op("MULTIPLY", flare.outputs[0], 1.2))), op("MULTIPLY", front, 1.4))
+    nt.links.new(glow, b.inputs["Emission Strength"])
+    return m
+
+
+_load_init, _load_visible, _load_pose, _load_all = Show.__init__, Show.visible, Show.pose, Show.all_objects
+
+
+def _linit(self, name, s, tag):
+    _load_init(self, name, s, tag)
+    self.arrows, self.fill = [], None
+    for i, a in enumerate(s.get("arrows", [])):
+        p, g = self.point(a["to"])
+        d = Vector(a["dir"]).normalized()
+        o = arrow_mesh(f"{tag}:arrow{i}", a.get("len", 0.12), a.get("r", 0.008))
+        o.data.materials.append(force_mat(f"{tag}:arrow{i}"))
+        o.parent = self.groups[g]
+        o.matrix_parent_inverse = self.inverse(g)
+        o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+        self.arrows.append({"obj": o, "p": p, "d": d, "len": a.get("len", 0.12), "at": sorted(a["at"])})
+        self.objs.append(o)
+    fl = s.get("fill")
+    if fl:
+        self.fill = fl
+        for n in fl["parts"]:
+            m = fill_mat(f"{tag}:{n}:fill", GOLD)
+            m.node_tree.nodes["soft"].outputs[0].default_value = fl.get("soft", 0.03)
+            self.parts[n].data.materials.clear()
+            self.parts[n].data.materials.append(m)
+            self.mats[n] = m
+
+
+def _arrow_at(a, t):
+    """(on screen, how far back from the point it is) for arrow a at time t: it flies in over 0.22 s, holds 0.12 s at
+    the strike, then pulls back and goes."""
+    for ti in a["at"]:
+        if ti - 0.22 <= t < ti:
+            return True, a["len"] * 1.3 * (1 - smooth((t - (ti - 0.22)) / 0.22))
+        if ti <= t < ti + 0.34:
+            return True, a["len"] * 0.25 * smooth((t - ti - 0.12) / 0.22) if t > ti + 0.12 else 0.0
+    return False, 0.0
+
+
+def _lvisible(self, t_event):
+    out = _load_visible(self, t_event)
+    return out + [a["obj"] for a in getattr(self, "arrows", []) if _arrow_at(a, t_event)[0]]
+
+
+def _lpose(self, t_event, k=None):
+    _load_pose(self, t_event, k)
+    for a in getattr(self, "arrows", []):
+        _, back = _arrow_at(a, t_event)
+        a["obj"].location = a["p"] - a["d"] * back
+        if k is not None:
+            a["obj"].keyframe_insert("location", frame=k)
+    fl = getattr(self, "fill", None)
+    if fl:
+        lv = fl["levels"]
+        if t_event <= lv[0][0]:
+            z = lv[0][1]
+        elif t_event >= lv[-1][0]:
+            z = lv[-1][1]
+        else:
+            i = next(i for i in range(len(lv) - 1) if lv[i][0] <= t_event < lv[i + 1][0])
+            z = lv[i][1] + (lv[i + 1][1] - lv[i][1]) * ease((t_event - lv[i][0]) / (lv[i + 1][0] - lv[i][0]))
+        fx = max([math.exp(-(t_event - ti) / 0.18) for ti in fl.get("flash", []) if t_event >= ti] or [0.0])
+        for n in fl["parts"]:
+            nodes = self.mats[n].node_tree.nodes
+            nodes["level"].outputs[0].default_value = z
+            nodes["flare"].outputs[0].default_value = fx
+            if k is not None:
+                nodes["level"].outputs[0].keyframe_insert("default_value", frame=k)
+                nodes["flare"].outputs[0].keyframe_insert("default_value", frame=k)
+
+
+Show.__init__, Show.visible, Show.pose = _linit, _lvisible, _lpose
+# --- end loads
+
 SHOWN = {n: Show(n, s, n) for n, s in SHOWS.items()}
 
 
