@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-05T22:07:50+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/47575055944",
+ "generated_at": "2026-12-06T02:13:17+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/47597048354",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 36,
- "total": 222,
+ "unused": 37,
+ "total": 223,
  "posted": 186,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 68
+   "posted": 69
   }
  },
  "banks": {
@@ -63,7 +63,7 @@
   },
   "thigh": {
    "total": 12,
-   "unused": 3
+   "unused": 4
   },
   "arm": {
    "total": 16,
@@ -532,10 +532,10 @@
   {
    "slot": "2026-12-06T20:00:00-05:00",
    "day": 184,
-   "id": "thigh-09",
-   "organ": "thigh",
-   "title": "Leg Muscles",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-2000-thigh-09.mp4",
+   "id": "fmt-types-55",
+   "organ": null,
+   "title": "Top 5 sports hardest on your knees (our ranking)",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-2000-fmt-types-55.mp4",
    "platforms": [
     "instagram",
     "tiktok",
