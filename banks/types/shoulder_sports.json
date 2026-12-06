@@ -1,0 +1,592 @@
+[
+ {
+  "id": "fmt-types-54",
+  "scene": "parts",
+  "for": "Athletes and ex-athletes in five big shoulder sports (cyclists, hockey players, swimmers, baseball players, rugby players) plus anyone who's hurt a shoulder: each sees their own sport and argues the order in the comments. They send it to the teammate who's always icing a shoulder, or to the friend who says their sport is easy.",
+  "title": "Top 5 sports hardest on your shoulders (our ranking)",
+  "question": "What's your sport?",
+  "hook": "Top 5 sports hardest on your shoulders. [#1](nˈʌmbɚ wˈʌn) isn't even close.",
+  "hook_title": "TOP 5 SPORTS HARDEST ON YOUR SHOULDERS",
+  "intro": "Here's our ranking, from 5 to 1.",
+  "flash": [
+   "cycling",
+   "hockey",
+   "swimming",
+   "baseball"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "cycling",
+    "label": "#5 CYCLING",
+    "chart": [
+     "#5 Cycling",
+     "the collarbone"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[#5](nˈʌmbɚ fˈaɪv), cycling. Crash onto your shoulder,",
+     "and you can snap your collarbone.",
+     "In road racing, it's the bone riders break most."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r",
+      "Manubrium of sternum",
+      "First rib.r"
+     ],
+     "orient": [
+      0,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.26,
+       -0.06,
+       1.18
+      ],
+      [
+       0.0,
+       0.12,
+       1.45
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Scapula.r",
+        "Humerus.r"
+       ],
+       "pivot": {
+        "part": "Clavicle.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.18,
+         0,
+         0,
+         0,
+         0,
+         -0.004,
+         -0.012
+        ],
+        [
+         1.6,
+         0,
+         0,
+         0,
+         0,
+         -0.004,
+         -0.012
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Clavicle.r",
+       "at": {
+        "part": "Clavicle.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        -0.83,
+        0.56,
+        0.11
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.002,
+       "chips": 24
+      }
+     ],
+     "lit": [
+      "Clavicle.r"
+     ],
+     "hurt": [
+      "Clavicle.r"
+     ],
+     "pin": {
+      "part": "Clavicle.r",
+      "at": [
+       0.5,
+       0.2,
+       0.7
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "hockey",
+    "label": "#4 ICE HOCKEY",
+    "chart": [
+     "#4 Ice hockey",
+     "the AC joint"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#4](nˈʌmbɚ fˈɔːɹ), ice hockey. Hit the boards shoulder first,",
+     "and the ligaments holding your collarbone can stretch or [tear](tˈɛɹ)."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -20
+     ],
+     "frame": [
+      [
+       -0.26,
+       -0.06,
+       1.18
+      ],
+      [
+       -0.01,
+       0.12,
+       1.45
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Scapula.r",
+        "Humerus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.15,
+         0.04,
+         1.42
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.022
+        ],
+        [
+         1.6,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.022
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "AC ligament",
+       "from": {
+        "part": "Clavicle.r",
+        "at": [
+         0.02,
+         0.6,
+         0.8
+        ]
+       },
+       "to": {
+        "part": "Scapula.r",
+        "at": [
+         0.05,
+         0.4,
+         0.98
+        ]
+       },
+       "width": 0.014,
+       "thick": 0.004
+      }
+     ],
+     "lit": [
+      "AC ligament"
+     ],
+     "hurt": [
+      "AC ligament"
+     ],
+     "pin": {
+      "part": "AC ligament",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.5
+    }
+   },
+   {
+    "name": "swimming",
+    "label": "#3 SWIMMING",
+    "chart": [
+     "#3 Swimming",
+     "the rotator cuff"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#3](nˈʌmbɚ θɹˈiː), swimming. Thousands of strokes a week,",
+     "and the tendon on top can get pinched against the bone above it."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r",
+      "Supraspinatus muscle.r",
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "orient": [
+      60,
+      0,
+      180
+     ],
+     "frame": [
+      [
+       -0.21,
+       0.0,
+       1.3
+      ],
+      [
+       -0.06,
+       0.11,
+       1.43
+      ]
+     ],
+     "lit": [
+      "Supraspinatus muscle.r"
+     ],
+     "hurt": [
+      "Supraspinatus muscle.r"
+     ],
+     "pin": {
+      "part": "Supraspinatus muscle.r",
+      "at": [
+       0.15,
+       0.5,
+       0.8
+      ]
+     },
+     "zoom": 0.6,
+     "ghost": [
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "focus": {
+      "part": "Supraspinatus muscle.r",
+      "at": [
+       0.3,
+       0.5,
+       0.7
+      ]
+     },
+     "chart_t": 0.5,
+     "moves": [
+      {
+       "parts": [
+        "Humerus.r"
+       ],
+       "pivot": {
+        "fit": "Humerus.r",
+        "at": [
+         0.9,
+         0.5,
+         0.92
+        ],
+        "r": 0.02
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.5,
+         0,
+         70,
+         0
+        ],
+        [
+         1.0,
+         0,
+         15,
+         0
+        ],
+        [
+         1.5,
+         0,
+         70,
+         0
+        ],
+        [
+         2.0,
+         0,
+         15,
+         0
+        ],
+        [
+         2.5,
+         0,
+         70,
+         0
+        ],
+        [
+         3.2,
+         0,
+         25,
+         0
+        ]
+       ]
+      }
+     ],
+     "pulse": 1.2
+    }
+   },
+   {
+    "name": "baseball",
+    "label": "#2 BASEBALL",
+    "chart": [
+     "#2 Baseball",
+     "the labrum"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#2](nˈʌmbɚ tˈuː), baseball. Throw hard again and again,",
+     "and the rim of cartilage around your socket can [tear](tˈɛɹ)."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Scapula.r",
+      "Humerus.r",
+      "Glenoid labrum.r"
+     ],
+     "smooth": [
+      "Glenoid labrum.r"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.17,
+       -0.0,
+       1.31
+      ],
+      [
+       -0.12,
+       0.075,
+       1.44
+      ]
+     ],
+     "ghost": [
+      "Humerus.r"
+     ],
+     "tears": [
+      {
+       "part": "Glenoid labrum.r",
+       "at": {
+        "part": "Glenoid labrum.r",
+        "at": [
+         0.5,
+         0.15,
+         0.25
+        ]
+       },
+       "normal": [
+        0,
+        -0.5,
+        0.85
+       ],
+       "gap": 0.0035,
+       "delay": 0.05
+      }
+     ],
+     "lit": [
+      "Glenoid labrum.r"
+     ],
+     "hurt": [
+      "Glenoid labrum.r"
+     ],
+     "pin": {
+      "part": "Glenoid labrum.r",
+      "at": [
+       0.3,
+       0.1,
+       0.25
+      ]
+     },
+     "zoom": 0.6
+    }
+   },
+   {
+    "name": "rugby",
+    "label": "#1 RUGBY",
+    "chart": [
+     "#1 Rugby",
+     "dislocation"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#1](nˈʌmbɚ wˈʌn), rugby. Tackle with your arm out,",
+     "and the ball of your arm bone can pop out of its socket,",
+     "almost always out the *front*."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      15
+     ],
+     "frame": [
+      [
+       -0.26,
+       -0.06,
+       1.18
+      ],
+      [
+       -0.04,
+       0.12,
+       1.45
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Humerus.r"
+       ],
+       "pivot": {
+        "fit": "Humerus.r",
+        "at": [
+         0.9,
+         0.5,
+         0.92
+        ],
+        "r": 0.02
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.18,
+         0,
+         -12,
+         -8,
+         0.022,
+         -0.024,
+         -0.024
+        ],
+        [
+         1.6,
+         0,
+         -12,
+         -8,
+         0.022,
+         -0.024,
+         -0.024
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Humerus.r"
+     ],
+     "pin": {
+      "part": "Humerus.r",
+      "at": [
+       0.9,
+       0.3,
+       0.95
+      ]
+     },
+     "zoom": 0.55
+    }
+   }
+  ],
+  "outro": [
+   "What's *your* sport? Comment below.",
+   "Send this to the teammate who's always icing their shoulder."
+  ],
+  "grid_title": "SPORTS HARDEST ON YOUR SHOULDERS",
+  "why": "The order is our opinion; the facts are sourced. Cycling: the clavicle (collarbone) is the most commonly fractured bone in road and racing cyclists, usually from a fall onto the shoulder. Ice hockey: an acromioclavicular (AC) joint separation, a sprain or tear of the ligaments that hold the collarbone to the shoulder blade, usually comes from a direct blow to the point of the shoulder, such as hitting the boards, and is among the most common shoulder injuries in hockey. Swimming: in shoulder impingement the rotator cuff tendon on top (the supraspinatus) gets pinched against the acromion above it; swimmers are at risk because of the huge number of strokes they take. Baseball: repeated hard throwing can tear the labrum, the rim of cartilage around the shoulder socket (a SLAP tear in throwers). Rugby: tackling with the arm out to the side can force the ball of the arm bone out of its socket; almost all shoulder dislocations (about 95%) are anterior, out the front, and shoulder dislocation and instability are among the costliest injuries in rugby by time lost.",
+  "hashtags": [
+   "#sportsinjury",
+   "#shoulderinjury",
+   "#rugby",
+   "#athlete",
+   "#anatomy"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/clavicle-fracture-broken-collarbone/",
+   "https://www.orthoinfo.org/en/diseases--conditions/shoulder-separation/",
+   "https://www.orthoinfo.org/en/diseases--conditions/shoulder-impingementrotator-cuff-tendinitis/",
+   "https://www.orthoinfo.org/en/diseases--conditions/shoulder-joint-tear-glenoid-labrum-tear/",
+   "https://www.orthoinfo.org/en/diseases--conditions/dislocated-shoulder/",
+   "https://pubmed.ncbi.nlm.nih.gov/17673574/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the teammate who's always icing their shoulder 🧊",
+  "music": "ambient-2",
+  "goal": "reach"
+ }
+]
