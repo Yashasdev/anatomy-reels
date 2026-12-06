@@ -206,3 +206,9 @@ def test_labelout_only_fails_when_a_label_cannot_fit():
     ok = '[Tab 0] LABELOUT 637 "binding site" 87-259 (limit 90-990)'
     bad = '[Tab 0] LABELOUT 12 "a very long label" 80-1000 (limit 90-900)'
     assert not studio.label_out(ok) and studio.label_out(ok + "\n" + bad)
+
+
+def test_a_shell_loop_that_mentions_blender_is_not_a_render():
+    loop = "  17351 /bin/zsh /bin/zsh -c until grep -q 'Blender failed' log; do sleep 30; done"
+    assert studio.busy(loop) is None
+    assert studio.busy("  105 /bin/bash /bin/bash scripts/render_experiments.sh")

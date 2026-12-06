@@ -177,6 +177,7 @@ def blender_threads() -> str:
 
 HEAVY = re.compile(r"blender|remotion|manim|render_experiments\.sh|anatomy\.(types|diagnose|cinematic) (release|preview|stills)",
                    re.I)
+SHELLS = {"zsh", "bash", "sh", "-zsh", "-bash", "dash", "fish"}
 NOT_RENDERS = {"claude", "timeout", "grep", "pgrep", "ps", "less", "tail", "vim", "nano", "code", "Electron"}
 
 
@@ -194,6 +195,11 @@ def busy(ps_output: str | None = None) -> str | None:
             continue
         prog = os.path.basename(parts[1])
         if prog in NOT_RENDERS or "anatomy.studio" in parts[2]:
+            continue
+        if prog in SHELLS:  # a shell is busy only when it IS a render script, not when its text mentions Blender
+            words = parts[2].split()  # (Dec 5: a wait loop saying "Blender failed" froze the lock for everyone)
+            if len(words) > 1 and re.search(r"render_experiments\.sh$", words[1]):
+                return f"{parts[0]} {parts[2]}"[:120]
             continue
         if HEAVY.search(parts[2]):
             return f"{parts[0]} {parts[2]}"[:120]
