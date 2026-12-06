@@ -93,7 +93,7 @@ def kind_of(name):
         return "cartilage"
     if "ligament" in n or "tendon" in n:
         return "ligament"
-    if "muscle" in n:
+    if "muscle" in n or n.startswith(("adductor longus", "tensor fasciae latae")):  # atlas muscles named without "muscle"
         return "muscle"
     return "bone"
 

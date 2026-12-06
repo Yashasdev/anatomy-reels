@@ -848,8 +848,142 @@ impingement = {
     "send": "Send this to the gym friend who groans on every overhead press 🏋️",
 }
 
+# --- 23: the knee pop (ACL tear), the meniscus the trap. Dec 6 ------------------------------------------------------
+# Shots from the knee hit (fmt-types-17): its ACL tear (the twist) and meniscus tear blocks, both rendered well there.
+ACL, MM, LM, PCL = ("Anterior cruciate ligament.r", "Medial meniscus.r", "Lateral meniscus.r",
+                    "Posterior cruciate ligament.r")
+ACL_PARTS = ["Femur.r", "Tibia.r", "Fibula.r", MM, LM, ACL, PCL]
+ACL_FRAME = [[-0.14, -0.02, 0.35], [-0.03, 0.07, 0.53]]
+TWIST = [{"parts": ["Tibia.r", "Fibula.r", MM, LM], "pivot": KNEE_AXIS,
+          "keys": [[0, 0, 0, 0], [0.22, 6, 6, 16, 0, -0.008, 0], [1.4, 6, 6, 16, 0, -0.008, 0],
+                   [2.4, 3, 3, 8, 0, -0.004, 0]]}]
+ACL_SPANS = [{"part": ACL, "from": pt(ACL, [0.2, 0.9, 1.0]), "to": pt(ACL, [0.6, 0.1, 0.0], group=1)},
+             {"part": PCL, "from": pt(PCL, [0.7, 0.2, 1.0]), "to": pt(PCL, [0.4, 0.9, 0.0], group=1)}]
+ACL_TEAR = [{"part": ACL, "at": pt(ACL, [0.5, 0.5, 0.5]), "normal": [0, -0.6, -0.8], "groups": [1, 0], "gap": 0.003,
+             "delay": 0.1}]
+ACL_PIN = pt(ACL, [0.5, 0.3, 0.6])
+KNEE_CORE = {"xyz": [-0.088, 0.028, 0.455]}  # the middle of the joint, where the ACL sits
+pop = {
+    "id": "fmt-diagnose-23",
+    "subtitle": "The pop",
+    "for": "Soccer, basketball, football and netball players, skiers, and parents of teen athletes (the knee is the "
+           "injury nearly everyone fears); they send it to the teammate who heard a pop in their knee and wants to "
+           "keep playing (protect: a pop with fast swelling needs a doctor, and the trap shows it isn't always the "
+           "meniscus).",
+    "hook_title": "YOU TWISTED YOUR KNEE AND HEARD A POP",
+    "lines": {
+        "case": ["You plant your foot, twist, and feel a pop inside your knee.",
+                 "Within a few hours, the knee swells and feels like it could give way."],
+        "ask": ["Which structure is it?", "Comment your answer."],
+        "reveal": ["It's B, the [ACL](ˌeɪsˌiːˈɛl), a ligament in the middle of your knee.",
+                   "A pop, fast swelling and a wobbly knee are the classic signs.",
+                   "Get a knee like that checked by a doctor."],
+        "trap": ["The [meniscus](mənˈɪskəs) is the trap.", "A twist can tear it too,",
+                 "but its swelling usually builds slowly, over two or three days."],
+        "send": ["Send this to the teammate who heard a pop and kept playing."],
+    },
+    "question": "Which structure is it?",
+    "choices": ["MCL", "ACL", "Meniscus", "Kneecap (patella)"],
+    "answer": "B", "trap": "C",
+    "symptom_label": "A POP, THEN FAST SWELLING",
+    "answer_label": "ACL (ANTERIOR CRUCIATE LIGAMENT)",
+    "trap_label": "TRAP: MENISCUS",
+    "shows": {
+        "case": show("knee", parts=["Femur.r", "Tibia.r", "Fibula.r"], ghost=["Femur.r"], orient=[0, 0, -25], frame=ACL_FRAME,
+                     moves=[{**TWIST[0], "parts": ["Tibia.r", "Fibula.r"]}], pin={"part": "pain", "at": [0.5, 0.5, 0.5]},
+                     focus=KNEE_CORE, zoom=0.5, **pain(KNEE_CORE, 0.009)),
+        "question": show("knee", parts=["Femur.r", "Tibia.r", "Fibula.r"], ghost=["Femur.r"], orient=[0, 0, -10],
+                         frame=ACL_FRAME,
+                         pin=pt("Tibia.r", [0.5, 0.5, 1.0]), focus=KNEE_CORE, zoom=0.55),
+        "answer": show("knee", parts=ACL_PARTS, smooth=[MM, LM], ghost=["Femur.r"], orient=[0, 0, -25],
+                       frame=ACL_FRAME, moves=TWIST, spans=ACL_SPANS, tears=ACL_TEAR, lit=[ACL], hurt=[ACL],
+                       pin=ACL_PIN, zoom=0.4),
+        "trap": show("knee", parts=["Tibia.r", "Fibula.r", MM, LM], smooth=[MM, LM], orient=[62, 0, 0],
+                     frame=[[-0.125, 0.0, 0.4], [-0.03, 0.07, 0.445]],
+                     moves=[{"parts": ["Tibia.r", "Fibula.r", MM, LM], "pivot": {"xyz": [-0.078, 0.035, 0.43]},
+                             "keys": [[0, 0, 0, 0], [0.12, 0, 0, -10], [0.5, 0, 0, 0]]}],
+                     tears=[{"part": MM, "at": {"xyz": [-0.05, 0.05, 0.43]}, "normal": [0.3, 1, 0], "gap": 0.003,
+                             "delay": 0.08}],
+                     lit=[MM], hurt=[MM], pin=pt(MM, [1.0, 0.5, 0.8]), zoom=0.7),
+        "send": show("knee", parts=ACL_PARTS, smooth=[MM, LM], ghost=["Femur.r"], orient=[0, 0, -20],
+                     frame=ACL_FRAME, lit=[ACL], pin=ACL_PIN, zoom=0.5),
+    },
+    "why": "A non-contact twist (planting the foot and pivoting, landing or stopping suddenly) is the classic way the "
+           "anterior cruciate ligament (ACL), in the middle of the knee, tears. People often feel or hear a pop, the "
+           "knee swells within a few hours (bleeding into the joint), and it feels unstable or gives way. A knee "
+           "that pops and swells quickly should be checked by a doctor. The meniscus (C) is the trap: a twisting "
+           "injury can tear it too, and the two often happen together, but with a meniscus tear alone the swelling "
+           "and stiffness usually build gradually over two to three days.",
+    "hashtags": ["#acl", "#acltear", "#kneeinjury", "#anatomy", "#physicaltherapy"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/anterior-cruciate-ligament-acl-injuries/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+                "https://www.orthoinfo.org/en/diseases--conditions/meniscus-tears/",
+                "https://www.nhs.uk/conditions/knee-ligament-injuries/"],
+    "send": "Send this to the teammate who heard a pop and kept playing ⚽",
+}
+
+# --- 24: the groin pull (adductor longus strain), the gracilis the trap. Dec 6 ---------------------------------------
+# Shots from the groin pull type in scripts/experiments_bank.py (GROIN), which rendered well there.
+ADL, GRA, SAR, RF = "Adductor longus.r", "Gracilis muscle.r", "Sartorius muscle.r", "Rectus femoris muscle.r"
+GROIN_PARTS = ["Hip bone.r", "Femur.r", ADL, GRA, SAR, RF]
+GROIN_FRAME = [[-0.15, -0.06, 0.55], [0.0, 0.09, 1.02]]
+GROIN_SPOT = pt(ADL, [0.6, 0.3, 0.75])  # high on the inner thigh, near where it starts on the pubic bone
+GROIN_PIN = pt(ADL, [0.6, 0.2, 0.75])
+groin = {
+    "id": "fmt-diagnose-24",
+    "subtitle": "The groin pull",
+    "for": "Soccer and hockey players, runners who do sprints and cuts, and anyone who tried the splits at a party; "
+           "they send it to the teammate who pulled something on a quick cut "
+           "(a tease and help: it names the exact muscle).",
+    "hook_title": "SHARP GROIN PAIN AS YOU CHANGE DIRECTION",
+    "lines": {
+        "case": ["You cut hard to change direction, and something pulls.",
+                 "Now it hurts high on your inner thigh, near the groin."],
+        "ask": ["Which muscle is it?", "Comment your answer."],
+        "reveal": ["It's C, the [adductor](ædˈʌktɚ) longus.",
+                   "It pulls your leg in toward the other one.",
+                   "It's the inner thigh muscle people strain most often."],
+        "trap": ["The [gracilis](ɡɹəsˈɪlɪs) muscle is the trap.", "It's a thin muscle on the inner thigh too,",
+                 "but people strain it much less often."],
+        "send": ["Send this to the teammate who pulled something on a quick cut."],
+    },
+    "question": "Which muscle is it?",
+    "choices": ["Rectus femoris", "Sartorius", "Adductor longus", "Gracilis"],
+    "answer": "C", "trap": "D",
+    "symptom_label": "HIGH ON THE INNER THIGH",
+    "answer_label": "ADDUCTOR LONGUS",
+    "trap_label": "TRAP: GRACILIS",
+    "shows": {
+        "case": show("thigh", parts=GROIN_PARTS, ghost=[SAR, RF], orient=[0, 0, -35], frame=GROIN_FRAME,
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=GROIN_SPOT, zoom=0.55,
+                     **pain(GROIN_PIN, 0.009)),
+        "question": show("thigh", parts=GROIN_PARTS, ghost=[SAR, RF], orient=[0, 0, -30], frame=GROIN_FRAME,
+                         pin=GROIN_PIN, focus=GROIN_SPOT, zoom=0.6),
+        "answer": show("thigh", parts=["Hip bone.r", "Femur.r", ADL, GRA], ghost=[GRA], orient=[0, 0, -35],
+                       frame=GROIN_FRAME, tears=[{"part": ADL, "at": GROIN_SPOT, "normal": [0.26, 0, 0.97],
+                                                  "gap": 0.005, "delay": 0.1}],
+                       lit=[ADL], hurt=[ADL], pin=GROIN_PIN, zoom=0.5),
+        "trap": show("thigh", parts=["Hip bone.r", "Femur.r", ADL, GRA], ghost=[ADL], orient=[0, 0, -35],
+                     frame=GROIN_FRAME, lit=[GRA], hurt=[GRA], pin=pt(GRA, [0.5, 0.5, 0.5]),
+                     focus=pt(GRA, [0.5, 0.5, 0.5]), zoom=0.6),
+        "send": show("thigh", parts=["Hip bone.r", "Femur.r", ADL, GRA], ghost=[GRA], orient=[0, 0, -30],
+                     frame=GROIN_FRAME, lit=[ADL], pin=GROIN_PIN, zoom=0.6),
+    },
+    "why": "A groin pull is a strain of the adductor muscles of the inner thigh, which pull the leg in toward the "
+           "other one. It usually happens with a quick change of direction, a sprint or a kick, and is common in "
+           "soccer, ice hockey and other sports with cutting and skating. It hurts high on the inner thigh, near the "
+           "groin. The adductor longus is the adductor injured most often. The gracilis (D) is the trap: it's a thin "
+           "muscle that also runs down the inner thigh and also adducts the hip, but it is strained much less often.",
+    "hashtags": ["#groinstrain", "#soccer", "#hockey", "#anatomy", "#physicaltherapy"],
+    "sources": ["https://www.ncbi.nlm.nih.gov/books/NBK557707/",
+                "https://www.orthoinfo.org/en/diseases--conditions/groin-strain/",
+                "https://teachmeanatomy.info/lower-limb/muscles/thigh/medial-compartment/",
+                "https://www.nhs.uk/conditions/sprains-and-strains/"],
+    "send": "Send this to the teammate who pulled something on a quick cut ⚽",
+}
+
 items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles, runners_knee, shin,
-         impingement]
+         impingement, pop, groin]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)
