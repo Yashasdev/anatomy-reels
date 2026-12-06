@@ -1059,16 +1059,10 @@ rolled = {
 # The nerve band from the funny bone type in fmt-types-32 (banks/types/hurt_elbow.json).
 FUNNY = type_shot("hurt_elbow", "funny")
 ARM_FRAME = FUNNY["frame"]
-ARM_WIDE = [[-0.34, -0.08, 0.74], [-0.16, 0.07, 1.24]]  # the elbow and the hand: the hit and where it tingles
 NERVE_BAND = copy.deepcopy(FUNNY["bands"])
 for b in NERVE_BAND:
     b["kind"] = "nerve"
 ELBOW_BUMP = pt("Humerus.r", [0.9, 0.9, 0.18])  # the inner bump (medial epicondyle), where the nerve passes behind
-LITTLE = ["Middle phalanx of fourth finger of hand.r", "Middle phalanx of fifth finger of hand.r"]
-ZING = {"blobs": [{"name": "pain", "at": ELBOW_BUMP, "size": [0.009] * 3, "kind": "disc", "grow": [0.0, 0.2]}]
-        + [{"name": f"zing{i}", "at": pt(f, [0.5, 0.0, 0.5]), "size": [0.006] * 3, "kind": "disc",
-            "grow": [0.35 + 0.1 * i, 0.6 + 0.1 * i]} for i, f in enumerate(LITTLE)],
-        "hurt": ["pain", "zing0", "zing1"], "pulse": 1.4}
 funny = {
     "id": "fmt-diagnose-26",
     "subtitle": "The funny bone",
@@ -1094,8 +1088,9 @@ funny = {
     "answer_label": "ULNAR NERVE",
     "trap_label": "TRAP: HUMERUS",
     "shows": {
-        "case": show("forearm", orient=[0, 0, -130], frame=ARM_WIDE, moves=FUNNY["moves"], impacts=[0.1],
-                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=ELBOW_BUMP, zoom=0.75, **ZING),
+        "case": show("forearm", orient=[0, 0, -130], frame=ARM_FRAME, moves=FUNNY["moves"], impacts=[0.1],
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=ELBOW_BUMP, zoom=0.5,
+                     **pain(ELBOW_BUMP, 0.008)),
         "question": show("forearm", orient=[0, 0, -120], frame=ARM_FRAME, pin=ELBOW_BUMP, focus=ELBOW_BUMP,
                          zoom=0.55),
         "answer": FUNNY,
@@ -1121,6 +1116,10 @@ funny = {
 # The IT band bands from the IT band type in banks/types/hurt_knee_2.json.
 ITB = type_shot("hurt_knee_2", "itband")
 LCL = "Fibular collateral ligament.r"
+ITB_STILL = copy.deepcopy(ITB["bands"])  # the band on a knee that isn't bending: no moving-bone group to ride on
+for b in ITB_STILL:
+    for end in ("from", "to"):
+        b[end].pop("group", None)
 EPI_SPOT = {"xyz": [-0.1225, 0.033, 0.462]}  # just outside the lateral femoral epicondyle (the bump at the side)
 itband = {
     "id": "fmt-diagnose-27",
@@ -1156,7 +1155,7 @@ itband = {
         "answer": ITB,
         "trap": show("knee", parts=KNEE_PARTS + [LCL], orient=[0, 0, 85], frame=KNEE_FRAME, lit=[LCL], hurt=[LCL],
                      pin=pt(LCL, [0.5, 0.5, 0.5]), zoom=0.55),
-        "send": show("knee", parts=KNEE_PARTS, orient=[0, 0, 80], frame=KNEE_FRAME, bands=ITB["bands"],
+        "send": show("knee", parts=KNEE_PARTS, orient=[0, 0, 80], frame=KNEE_FRAME, bands=ITB_STILL,
                      lit=["IT band", "IT band end"], pin=EPI_SPOT, focus=EPI_SPOT, zoom=0.6),
     },
     "why": "Iliotibial band syndrome is one of the most common causes of pain on the outside of the knee in "
