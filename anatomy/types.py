@@ -1128,10 +1128,12 @@ def word_check(q: dict) -> list[tuple[str, str]]:
     """Voice every line and list the ones whisper hears differently (words only, ignoring case and punctuation)."""
     work = Path(tempfile.mkdtemp(prefix="say-"))
     same = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight",
-            "9": "nine", "10": "ten", "11": "eleven", "12": "twelve", "tendonitis": "tendinitis",
-            "humorous": "humerus"}  # exact homophones: whisper writes the common word (fmt-diagnose-26)
+            "9": "nine", "10": "ten", "11": "eleven", "12": "twelve", "13": "thirteen", "tendonitis": "tendinitis",
+            "humorous": "humerus", "osgoode": "osgood"}  # exact homophones: whisper writes the common word
+    # (fmt-diagnose-26; the surname Osgood, fmt-diagnose-31)
     # "#2" on screen is voiced "number two" (its [#2](nˈʌmbɚ tˈuː) mark), so that's what whisper should hear
-    joined = {"green stick": "greenstick", "plantar flexion": "plantarflexion"}  # one-word terms whisper writes as two (fmt-types-52, 57)
+    joined = {"green stick": "greenstick", "plantar flexion": "plantarflexion",  # one-word terms whisper writes as two
+              "snuff box": "snuffbox"}  # (fmt-types-52, 57; fmt-diagnose-28)
     norm = lambda t: [same.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", re.sub(r"[\s-]+", " ", re.sub(r"#(\d+)", r"number \1", t.lower()))).split()]  # noqa: E731,E501
     _norm = norm
     norm = lambda t: _norm(re.sub("|".join(joined), lambda m: joined[m.group(0).lower()], t, flags=re.I))  # noqa: E731

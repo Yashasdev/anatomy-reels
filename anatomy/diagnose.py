@@ -8,8 +8,8 @@ labels as the Types videos (anatomy/types.py); earlier Diagnose videos were Remo
     python -m anatomy.diagnose release DIR [ids]   # full size: DIR/<id>.mp4 + <id>.json (published with "hold")
 
 An item (banks/diagnose/*.json, written by scripts/diagnose_bank.py) has the narration in "lines" (case, ask,
-reveal, trap, send: said sentence by sentence by Kokoro af_heart), the choices, the answer and trap letters, the
-labels, and five "shows" in types_scene.py's format: "case" (where it hurts: a pulsing red spot), "question" (the
+reveal, trap, send and an optional close: said sentence by sentence by Kokoro af_heart), the choices, the answer and
+trap letters, the labels, and five "shows" in types_scene.py's format: "case" (where it hurts: a pulsing red spot), "question" (the
 region, neutral), "answer" (the answer lit yellow), "trap" (the trap part red) and "send" (the answer again, wide).
 
 The timeline, shot by shot:
@@ -18,7 +18,8 @@ The timeline, shot by shot:
             then a 3-2-1 countdown with ticks
   answer    the right row turns yellow, the part lights up with its yellow label; the why is read
   trap      the trap's row turns red with a TRAP tag, its part turns red; the trap is explained
-  send      the card leaves, the answer part turns wide, the send line holds alone ~2 s
+  send      the card leaves, the answer part turns wide, the send line holds alone ~2 s; an item's "close" lines
+            (save this, follow for the next case) are said after it, each in a yellow pill under the send line
   cover     the last 0.5 s repeats the question frame (choices, nothing revealed), so the cover never shows the answer
 """
 
@@ -57,6 +58,7 @@ RED = (236, 64, 52)
 YELLOW = T.YELLOW
 CARD = (92, 1010, 888, 1400)   # the choices card: under the 3D, above the captions, clear of the right-hand column
 CAPTION_LOW = 1530              # captions while the card is up (two rows end by y 1592)
+CLOSE_Y, CLOSE_SIZE = 1462, 40  # the save / follow pill under the send line (ends by y 1522, inside x 60-900)
 ZONE = (330, 990)              # where the 3D sits while the card is up (y)
 SMALL = 0.62                   # its size then
 EMOJI = Path("/System/Library/Fonts/Apple Color Emoji.ttc")
@@ -67,7 +69,7 @@ def items() -> list[dict]:
     for p in sorted((ROOT / "banks" / "diagnose").glob("*.json")):
         for q in json.loads(p.read_text()):
             L = q["lines"]
-            out.append({**q, "script": L["case"] + L["ask"] + L["reveal"] + L["trap"] + L["send"]})
+            out.append({**q, "script": L["case"] + L["ask"] + L["reveal"] + L["trap"] + L["send"] + L.get("close", [])})
     return out
 
 
@@ -92,6 +94,8 @@ def plan(q: dict, lines: list[tuple[Path, float]]) -> tuple[list[dict], list[dic
         start = t
         at = 0.12 if shot == "case" else start + LEAD
         said = q["lines"]["send" if shot == "send" else {"question": "ask", "answer": "reveal"}.get(shot, shot)]
+        if shot == "send":  # the closing save and follow lines (fmt-diagnose-28 on) are said after the send line
+            said = said + q["lines"].get("close", [])
         for i, _ in enumerate(said):
             if i:
                 at += GAP
@@ -512,10 +516,13 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 32, step: int =
                 img = Image.blend(sub, img, out_f)
         countdown(img, t - marks["count"], s, hand)
         cue = next((c for c in reversed(cues) if c["at"] - 0.05 <= t < c["at"] + lines[c["line"]][1] + 0.3), None)
-        if name == "send":  # the send line holds alone to the end
-            cue = next(c for c in cues if c["shot"] == "send")
-            if t >= cue["at"] - 0.05:
-                caption_at(img, cue["text"], s, 1335, big=True)
+        if name == "send":  # the send line holds to the end; the close lines take turns in a pill under it
+            sent = [c for c in cues if c["shot"] == "send"]
+            if t >= sent[0]["at"] - 0.05:
+                caption_at(img, sent[0]["text"], s, 1335, big=True)
+            said = [c for c in sent[1:] if t >= c["at"] - 0.05]
+            if said:
+                pill(img, said[-1]["text"], CLOSE_Y, s, size=CLOSE_SIZE, fade=min(1.0, (t - said[-1]["at"] + 0.05) / 0.15))
         elif cue and not (marks["count"] <= t < marks["count"] + COUNT):
             caption_at(img, cue["text"], s, T.CAPTION_Y if name == "case" else CAPTION_LOW)
         pill(img, "DIAGNOSE THIS", 250, s)
@@ -599,7 +606,7 @@ def info(q: dict, seconds: float) -> dict:
     return {"id": q["id"], "format": "diagnose", "title": q["title"], "hook": T.shown(" ".join(q["lines"]["case"])),
             "question": q["question"], "choices": q["choices"], "answer": q["answer"], "why": q["why"],
             "seconds": round(seconds, 2), "music": q["music"], "hashtags": q["hashtags"][:5], "sources": q["sources"],
-            "send": q["send"], "credit": q["credit"], "hold": True,
+            "send": q["send"], "credit": q["credit"], "hold": True, **({"goal": q["goal"]} if q.get("goal") else {}),
             **({"caption_extra": q["caption_extra"]} if q.get("caption_extra") else {})}  # a viewer request's credit
 
 
