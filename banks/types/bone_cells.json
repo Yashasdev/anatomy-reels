@@ -1,0 +1,913 @@
+[
+ {
+  "id": "fmt-types-67",
+  "scene": "parts",
+  "for": "A&P, nursing, pre-med and PT students (osteoblast vs osteoclast vs osteocyte is a classic bone-tissue exam question). They send it to their lab partner before the bone exam (help: B for build, C for carve, and the osteoporosis trap), and the closing chart is a study sheet worth saving.",
+  "title": "Osteoblast vs osteoclast: 5 bone ideas you'll never mix up again",
+  "question": "Osteoblast vs Osteoclast. Which one did you get wrong?",
+  "hook": "[Osteoblast](ˈɑːstiəblˌæst) versus [osteoclast](ˈɑːstiəklˌæst). Never mix them up again.",
+  "hook_title": "OSTEOBLAST VS OSTEOCLAST",
+  "intro": "5 ideas about the cells in your bones.",
+  "flash": [
+   "blast",
+   "clast",
+   "cyte",
+   "remodel",
+   "poro"
+  ],
+  "types": [
+   {
+    "name": "blast",
+    "label": "OSTEOBLASTS",
+    "chart": [
+     "Osteoblasts",
+     "B for build"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Osteoblasts](ˈɑːstiəblˌæsts) build bone. B for build.",
+     "They line the surface and lay down fresh bone matrix."
+    ],
+    "show": {
+     "model": "pelvis",
+     "parts": [
+      "Coccyx"
+     ],
+     "orient": [
+      22,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       0.535,
+       -0.04,
+       0.955
+      ],
+      [
+       0.665,
+       0.04,
+       1.03
+      ]
+     ],
+     "organ": {
+      "bone_cells": {
+       "at": [
+        0.6,
+        0.0,
+        1.0
+       ],
+       "size": [
+        0.12,
+        0.05,
+        0.03
+       ],
+       "blasts": {
+        "n": 6,
+        "x": [
+         -0.055,
+         -0.005
+        ],
+        "grow": [
+         [
+          0,
+          0.0
+         ],
+         [
+          0.5,
+          1.0
+         ]
+        ],
+        "glow": [
+         [
+          0,
+          0.8
+         ],
+         [
+          "L2",
+          0.8
+         ]
+        ]
+       },
+       "osteoid": {
+        "grow": [
+         [
+          0,
+          0.05
+         ],
+         [
+          "L2",
+          0.05
+         ],
+         [
+          "E2",
+          1.0
+         ]
+        ]
+       }
+      },
+      "notes": [
+       {
+        "text": "OSTEOBLASTS",
+        "when": [
+         0.4,
+         "L2"
+        ],
+        "pins": [
+         {
+          "obj": "Osteoblast 2"
+         }
+        ],
+        "place": [
+         540,
+         1120
+        ],
+        "color": [
+         190,
+         160,
+         255
+        ]
+       },
+       {
+        "text": "FRESH BONE MATRIX",
+        "when": [
+         "L2+0.3",
+         "END"
+        ],
+        "pins": [
+         {
+          "obj": "Osteoid"
+         }
+        ],
+        "place": [
+         540,
+         1120
+        ],
+        "color": [
+         240,
+         210,
+         200
+        ]
+       }
+      ]
+     },
+     "pin": {
+      "xyz": [
+       0.57,
+       -0.006,
+       1.008
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.575,
+       0.0,
+       0.995
+      ]
+     },
+     "zoom": 0.65,
+     "chart_t": "E2"
+    }
+   },
+   {
+    "name": "clast",
+    "label": "OSTEOCLASTS",
+    "chart": [
+     "Osteoclasts",
+     "C for carve"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Osteoclasts](ˈɑːstiəklˌæsts) break bone down. C for carve.",
+     "Each one is a giant cell with many nuclei, dissolving a pit.",
+     "That frees calcium into your blood."
+    ],
+    "show": {
+     "model": "pelvis",
+     "parts": [
+      "Coccyx"
+     ],
+     "orient": [
+      22,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       0.535,
+       -0.04,
+       0.955
+      ],
+      [
+       0.665,
+       0.04,
+       1.03
+      ]
+     ],
+     "organ": {
+      "bone_cells": {
+       "at": [
+        0.6,
+        0.0,
+        1.0
+       ],
+       "size": [
+        0.12,
+        0.05,
+        0.03
+       ],
+       "blasts": {
+        "n": 6,
+        "x": [
+         -0.055,
+         -0.005
+        ]
+       },
+       "osteoid": {
+        "grow": [
+         [
+          0,
+          1.0
+         ]
+        ]
+       },
+       "pits": [
+        {
+         "x": 0.025,
+         "r": 0.022,
+         "depth": 0.008,
+         "keys": [
+          [
+           0,
+           0.0
+          ],
+          [
+           0.3,
+           0.1
+          ],
+          [
+           "E2",
+           1.0
+          ]
+         ]
+        }
+       ],
+       "clast": {
+        "x": 0.025,
+        "grow": [
+         [
+          0,
+          0.0
+         ],
+         [
+          0.5,
+          1.0
+         ]
+        ],
+        "glow": [
+         [
+          0,
+          0.6
+         ]
+        ]
+       }
+      },
+      "flows": [
+       {
+        "kind": "calcium",
+        "size": 0.0011,
+        "name": "Calcium",
+        "n": 18,
+        "ride": false,
+        "path": [
+         {
+          "xyz": [
+           0.625,
+           -0.004,
+           0.996
+          ]
+         },
+         {
+          "xyz": [
+           0.627,
+           -0.006,
+           1.012
+          ]
+         },
+         {
+          "xyz": [
+           0.63,
+           -0.008,
+           1.03
+          ]
+         }
+        ],
+        "v": [
+         [
+          0,
+          0.0
+         ],
+         [
+          "L3",
+          0.0
+         ],
+         [
+          "L3+0.3",
+          0.012
+         ]
+        ],
+        "show": [
+         [
+          0,
+          0.0
+         ],
+         [
+          "L3",
+          0.0
+         ],
+         [
+          "L3+0.3",
+          1.0
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "OSTEOCLAST",
+        "when": [
+         0.4,
+         "L3"
+        ],
+        "pins": [
+         {
+          "obj": "Osteoclast"
+         }
+        ],
+        "place": [
+         540,
+         1120
+        ],
+        "color": [
+         255,
+         150,
+         190
+        ]
+       },
+       {
+        "text": "CALCIUM, TO YOUR BLOOD",
+        "when": [
+         "L3+0.3",
+         "END"
+        ],
+        "pins": [
+         {
+          "obj": "Osteoclast"
+         }
+        ],
+        "place": [
+         540,
+         1120
+        ],
+        "color": [
+         210,
+         235,
+         255
+        ]
+       }
+      ]
+     },
+     "pin": {
+      "xyz": [
+       0.625,
+       -0.008,
+       1.006
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.61,
+       0.0,
+       0.995
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": "E2"
+    }
+   },
+   {
+    "name": "cyte",
+    "label": "OSTEOCYTES",
+    "chart": [
+     "Osteocytes",
+     "trapped, they sense"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Osteocytes](ˈɑːstiəsˌaɪts) are osteoblasts trapped in the bone they built.",
+     "Linked by tiny branches, they sense strain and signal the others."
+    ],
+    "show": {
+     "model": "pelvis",
+     "parts": [
+      "Coccyx"
+     ],
+     "orient": [
+      22,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       0.535,
+       -0.04,
+       0.955
+      ],
+      [
+       0.665,
+       0.04,
+       1.03
+      ]
+     ],
+     "organ": {
+      "bone_cells": {
+       "at": [
+        0.6,
+        0.0,
+        1.0
+       ],
+       "size": [
+        0.12,
+        0.05,
+        0.03
+       ],
+       "blasts": {
+        "n": 6,
+        "x": [
+         -0.055,
+         -0.005
+        ]
+       },
+       "osteoid": {
+        "grow": [
+         [
+          0,
+          1.0
+         ]
+        ]
+       },
+       "pits": [
+        {
+         "x": 0.025,
+         "r": 0.022,
+         "depth": 0.008,
+         "keys": [
+          [
+           0,
+           1.0
+          ]
+         ]
+        }
+       ],
+       "alpha": [
+        [
+         0,
+         1.0
+        ],
+        [
+         0.3,
+         1.0
+        ],
+        [
+         1.0,
+         0.3
+        ]
+       ],
+       "cytes": {
+        "n": 4,
+        "glow": [
+         [
+          0,
+          0.0
+         ],
+         [
+          0.6,
+          0.9
+         ]
+        ]
+       }
+      },
+      "notes": [
+       {
+        "text": "OSTEOCYTE, INSIDE THE BONE",
+        "when": [
+         0.8,
+         "END"
+        ],
+        "pins": [
+         {
+          "obj": "Osteocyte 1"
+         }
+        ],
+        "place": [
+         540,
+         1120
+        ],
+        "color": [
+         190,
+         160,
+         255
+        ]
+       }
+      ]
+     },
+     "pin": {
+      "xyz": [
+       0.573,
+       -0.01,
+       0.985
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.6,
+       0.0,
+       0.985
+      ]
+     },
+     "zoom": 0.65,
+     "chart_t": "L2"
+    }
+   },
+   {
+    "name": "remodel",
+    "label": "REMODELING",
+    "chart": [
+     "Remodeling",
+     "carve, then refill"
+    ],
+    "sound": "none",
+    "lines": [
+     "Remodeling. Clasts carve out old bone.",
+     "Then blasts fill the pit with new bone, all your life."
+    ],
+    "show": {
+     "model": "pelvis",
+     "parts": [
+      "Coccyx"
+     ],
+     "orient": [
+      22,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       0.535,
+       -0.04,
+       0.955
+      ],
+      [
+       0.665,
+       0.04,
+       1.03
+      ]
+     ],
+     "organ": {
+      "bone_cells": {
+       "at": [
+        0.6,
+        0.0,
+        1.0
+       ],
+       "size": [
+        0.12,
+        0.05,
+        0.03
+       ],
+       "blasts": {
+        "n": 4,
+        "x": [
+         0.003,
+         0.047
+        ],
+        "grow": [
+         [
+          "L2",
+          0.0
+         ],
+         [
+          "L2+0.5",
+          1.0
+         ]
+        ],
+        "glow": [
+         [
+          0,
+          0.6
+         ]
+        ]
+       },
+       "pits": [
+        {
+         "x": 0.025,
+         "r": 0.022,
+         "depth": 0.008,
+         "keys": [
+          [
+           0,
+           0.2
+          ],
+          [
+           1.2,
+           1.0
+          ]
+         ]
+        }
+       ],
+       "clast": {
+        "x": 0.025,
+        "grow": [
+         [
+          0,
+          1.0
+         ],
+         [
+          "L2-0.3",
+          1.0
+         ],
+         [
+          "L2+0.2",
+          0.0
+         ]
+        ]
+       },
+       "fill": {
+        "pit": 0,
+        "grow": [
+         [
+          0,
+          0.0
+         ],
+         [
+          "L2+0.4",
+          0.0
+         ],
+         [
+          "E2",
+          1.0
+         ]
+        ]
+       }
+      },
+      "notes": [
+       {
+        "text": "CLAST CARVES",
+        "when": [
+         0.3,
+         "L2"
+        ],
+        "pins": [
+         {
+          "obj": "Osteoclast"
+         }
+        ],
+        "place": [
+         540,
+         1120
+        ],
+        "color": [
+         255,
+         150,
+         190
+        ]
+       },
+       {
+        "text": "BLASTS REFILL",
+        "when": [
+         "L2+0.4",
+         "END"
+        ],
+        "pins": [
+         {
+          "obj": "New bone"
+         }
+        ],
+        "place": [
+         540,
+         1120
+        ],
+        "color": [
+         190,
+         160,
+         255
+        ]
+       }
+      ]
+     },
+     "pin": {
+      "xyz": [
+       0.625,
+       -0.008,
+       1.0
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.62,
+       0.0,
+       0.995
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": "E2"
+    }
+   },
+   {
+    "name": "poro",
+    "label": "OSTEOPOROSIS",
+    "chart": [
+     "Osteoporosis",
+     "carved > rebuilt"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Osteoporosis](ˌɑːstioʊpɚɹˈoʊsɪs). Exam trap: carving outpaces building.",
+     "Bone is lost faster than it's rebuilt, so it gets thin and fragile."
+    ],
+    "show": {
+     "model": "pelvis",
+     "parts": [
+      "Coccyx"
+     ],
+     "orient": [
+      22,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       0.535,
+       -0.04,
+       0.955
+      ],
+      [
+       0.665,
+       0.04,
+       1.03
+      ]
+     ],
+     "organ": {
+      "bone_cells": {
+       "at": [
+        0.6,
+        0.0,
+        1.0
+       ],
+       "size": [
+        0.12,
+        0.05,
+        0.03
+       ],
+       "pits": [
+        {
+         "x": 0.025,
+         "r": 0.022,
+         "depth": 0.008,
+         "keys": [
+          [
+           0,
+           0.3
+          ],
+          [
+           1.0,
+           1.0
+          ]
+         ]
+        },
+        {
+         "x": -0.03,
+         "r": 0.02,
+         "depth": 0.009,
+         "keys": [
+          [
+           0,
+           0.0
+          ],
+          [
+           0.6,
+           0.0
+          ],
+          [
+           1.8,
+           1.0
+          ]
+         ]
+        },
+        {
+         "x": -0.002,
+         "r": 0.012,
+         "depth": 0.007,
+         "keys": [
+          [
+           0,
+           0.0
+          ],
+          [
+           1.2,
+           0.0
+          ],
+          [
+           2.4,
+           1.0
+          ]
+         ]
+        }
+       ],
+       "clast": {
+        "x": 0.025,
+        "grow": [
+         [
+          0,
+          1.0
+         ]
+        ],
+        "glow": [
+         [
+          0,
+          0.6
+         ]
+        ]
+       }
+      },
+      "notes": [
+       {
+        "text": "MORE CARVED THAN REBUILT",
+        "when": [
+         0.6,
+         "END"
+        ],
+        "pins": [
+         {
+          "obj": "Bone"
+         }
+        ],
+        "place": [
+         540,
+         1120
+        ],
+        "color": [
+         255,
+         150,
+         190
+        ]
+       }
+      ]
+     },
+     "pin": {
+      "xyz": [
+       0.57,
+       -0.01,
+       0.998
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.6,
+       0.0,
+       0.99
+      ]
+     },
+     "zoom": 0.7,
+     "chart_t": "E2"
+    }
+   }
+  ],
+  "outro": [
+   "Which one did *you* get wrong?",
+   "Save this for your practical, and follow for [#20](nˈʌmbɚ twˈɛnti).",
+   "Send this to your lab partner before the bone exam."
+  ],
+  "grid_title": "OSTEOBLAST VS OSTEOCLAST",
+  "why": "Osteoblasts are bone-forming cells: they line bone surfaces and secrete osteoid, the unmineralized organic matrix (mostly collagen) that then mineralizes into bone (memory aid: B for build). Osteoclasts are large, multinucleated cells that resorb (break down) bone, dissolving the mineral and matrix in a shallow pit (Howship's lacuna) and releasing calcium into the blood (memory aid: C for carve/chew). Osteocytes are mature bone cells, former osteoblasts that became trapped in the matrix they made; they sit in small spaces (lacunae) connected by tiny canals (canaliculi) through which their processes link, and they sense mechanical strain and signal osteoblasts and osteoclasts. Bone remodeling is the continuous cycle of resorption by osteoclasts and formation by osteoblasts that goes on throughout life. In osteoporosis, resorption outpaces formation, so bone mass and density fall and bones become thin, porous and fragile.",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-4-bone-formation-and-development",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-7-calcium-homeostasis-interactions-of-the-skeletal-system-and-other-organ-systems",
+   "https://www.ncbi.nlm.nih.gov/books/NBK441968/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK499878/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your lab partner before the bone exam 📚",
+  "music": "lofi-1",
+  "caption_extra": "Never Mix Them Up Again #19. Follow for #20 👀",
+  "goal": "study"
+ }
+]
