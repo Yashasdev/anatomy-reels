@@ -1,0 +1,1203 @@
+[
+ {
+  "id": "fmt-types-72",
+  "scene": "parts",
+  "for": "Runners, volleyball and basketball players (and parents of kids in growth spurts), and A&P, PT, nursing and athletic-training students (front-of-knee pain by location is a classic exam and clinic question). They send it to their running buddy (help: which knee pain they actually have), and students save the closing chart as a study sheet.",
+  "goal": "reach",
+  "sports": false,
+  "series_name": "never-mix-sports",
+  "title": "Runner's knee vs jumper's knee: 6 knee facts you'll never mix up again",
+  "question": "Runner or jumper? Comment your sport.",
+  "opener": "One jumps. One runs.",
+  "hook": "Runner's knee versus jumper's knee. Never mix them up again.",
+  "hook_title": "RUNNER'S KNEE VS JUMPER'S KNEE",
+  "intro": "6 facts: 5 knee pains, 1 exam trap.",
+  "flash": [
+   "jumpers",
+   "runners",
+   "itband",
+   "osgood"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "thud",
+  "types": [
+   {
+    "name": "runners",
+    "label": "RUNNER'S KNEE",
+    "chart": [
+     "Runner's knee",
+     "around the kneecap"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Runner's knee. A dull ache around or behind your kneecap, worse on stairs.",
+     "Textbook name: [patellofemoral](pətˌɛloʊfˈɛmɚɹəl) pain syndrome."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      55
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         55,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         55,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         55,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         55,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         38,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         38,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         38,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         38,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Patella.r"
+     ],
+     "hurt": [
+      "Patella.r"
+     ],
+     "pin": {
+      "part": "Patella.r",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.0,
+     "pulse": 1.2
+    }
+   },
+   {
+    "name": "jumpers",
+    "label": "JUMPER'S KNEE",
+    "chart": [
+     "Jumper's knee",
+     "the tendon below it"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Jumper's knee. Pain just below your kneecap, in the [patellar](pətˈɛlɚ) tendon.",
+     "It's common in volleyball and basketball.",
+     "Textbook name: [patellar](pətˈɛlɚ) [tendinopathy](tˌɛndənˈɑːpəθi)."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      55
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         55,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         55,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         55,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         55,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         38,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         38,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         38,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         38,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.2,
+         0.0
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.42,
+         0.0,
+         0.86
+        ]
+       },
+       "width": 0.022,
+       "thick": 0.0045
+      }
+     ],
+     "lit": [
+      "Patellar tendon"
+     ],
+     "hurt": [
+      "Patellar tendon"
+     ],
+     "pin": {
+      "part": "Patellar tendon",
+      "at": [
+       0.5,
+       0.0,
+       0.8
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.9,
+     "impacts": [
+      0.45,
+      1.35,
+      2.25,
+      3.15
+     ],
+     "flash_window": [
+      -0.1,
+      0.6
+     ]
+    }
+   },
+   {
+    "name": "trap",
+    "label": "EXAM TRAP",
+    "chart": [
+     "Exam trap",
+     "point to the spot"
+    ],
+    "sound": "none",
+    "lines": [
+     "Exam trap: both cause pain at the front. Around the kneecap is runner's,",
+     "just below it is jumper's."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      55
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "moves": [],
+     "bands": [
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.2,
+         0.0
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.42,
+         0.0,
+         0.86
+        ]
+       },
+       "width": 0.022,
+       "thick": 0.0045
+      }
+     ],
+     "lit": [
+      "Patella.r",
+      "Patellar tendon"
+     ],
+     "pin": {
+      "part": "Patellar tendon",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "itband",
+    "label": "IT BAND",
+    "chart": [
+     "IT band",
+     "outer knee, runners"
+    ],
+    "sound": "thud",
+    "lines": [
+     "IT band syndrome. Runners get this one too, on the outside of the knee,",
+     "where a long band of tissue crosses it."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      85
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         40,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         40,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         40,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         40,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         28,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         28,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         28,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         28,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "IT band",
+       "from": {
+        "xyz": [
+         -0.1215,
+         0.03,
+         0.6
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.1205,
+         0.033,
+         0.462
+        ]
+       },
+       "width": 0.02,
+       "thick": 0.0025
+      },
+      {
+       "name": "IT band end",
+       "from": {
+        "xyz": [
+         -0.1205,
+         0.033,
+         0.462
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.1095,
+         0.01,
+         0.414
+        ],
+        "group": 1
+       },
+       "width": 0.016,
+       "thick": 0.0025
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Sore spot",
+       "at": {
+        "xyz": [
+         -0.1225,
+         0.033,
+         0.462
+        ]
+       },
+       "size": [
+        0.003,
+        0.009,
+        0.009
+       ],
+       "kind": "disc",
+       "grow": [
+        0.1,
+        0.5
+       ]
+      }
+     ],
+     "lit": [
+      "IT band",
+      "IT band end"
+     ],
+     "hurt": [
+      "Sore spot"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "xyz": [
+       -0.1205,
+       0.033,
+       0.462
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "osgood",
+    "label": "OSGOOD-SCHLATTER",
+    "chart": [
+     "Teen knee bump",
+     "Osgood-Schlatter"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Osgood-Schlatter](ˈɑzɡʊd ʃlˈætɚ). Growing kids who run and jump get it:",
+     "the tendon tugs on the shin, and a sore bump forms below the knee."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      70
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         50,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         50,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         50,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         35,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         35,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         35,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.2,
+         0.0
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.42,
+         0.0,
+         0.86
+        ]
+       },
+       "width": 0.022,
+       "thick": 0.0045
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Bump",
+       "at": {
+        "xyz": [
+         -0.0855,
+         -0.0068,
+         0.392
+        ],
+        "group": 1
+       },
+       "size": [
+        0.0065,
+        0.0045,
+        0.009
+       ],
+       "kind": "spur",
+       "grow": [
+        0.1,
+        1.4
+       ]
+      }
+     ],
+     "lit": [
+      "Patellar tendon"
+     ],
+     "hurt": [
+      "Bump"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "xyz": [
+       -0.0855,
+       -0.011,
+       0.392
+      ],
+      "group": 1
+     },
+     "zoom": 0.5,
+     "chart_t": 2.0
+    }
+   },
+   {
+    "name": "bursa",
+    "label": "KNEECAP BURSITIS",
+    "chart": [
+     "Kneecap bursitis",
+     "kneeling: it swells"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Kneecap [bursitis](bɚsˈaɪɾɪs). Kneel a lot, and a fluid cushion in front swells."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      60
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Femur.r",
+        "Tibia.r",
+        "Fibula.r",
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.05,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.003
+        ],
+        [
+         0.24000000000000002,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.75,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.8,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.003
+        ],
+        [
+         0.9400000000000001,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Bursa",
+       "at": {
+        "xyz": [
+         -0.086,
+         -0.0215,
+         0.447
+        ],
+        "group": 1
+       },
+       "size": [
+        0.016,
+        0.006,
+        0.019
+       ],
+       "kind": "disc",
+       "grow": [
+        0.2,
+        1.6
+       ]
+      }
+     ],
+     "impacts": [
+      0.1,
+      0.8
+     ],
+     "hurt": [
+      "Bursa"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "xyz": [
+       -0.086,
+       -0.027,
+       0.447
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.8
+    }
+   }
+  ],
+  "outro": [
+   "Runner or jumper? Comment *your* sport.",
+   "Save this for your practical, and follow for part two.",
+   "Send this to your running buddy."
+  ],
+  "grid_title": "RUNNER'S KNEE VS JUMPER'S KNEE",
+  "why": "Runner's knee is the common name for patellofemoral pain syndrome: a dull pain around or behind the kneecap (patella), where it glides over the femur; it often gets worse on stairs, squatting, kneeling or sitting a long time with the knees bent (AAOS OrthoInfo; NHS). Jumper's knee is patellar tendinopathy (often called patellar tendinitis): pain in the patellar tendon just below the kneecap, from repeated jumping and landing; it is common in volleyball and basketball players (AAOS OrthoInfo; StatPearls). Exam trap: both cause pain at the front of the knee; the location tells them apart (around or behind the kneecap vs the tendon just below it). IT band syndrome: the iliotibial band runs down the outside of the thigh to just below the knee; in runners and cyclists it gets irritated where it crosses the outside of the knee, causing pain there (StatPearls). Osgood-Schlatter disease: in children in a growth spurt who run and jump, the patellar tendon pulls on the growth plate at the top of the shinbone (the tibial tuberosity), causing a sore bump below the knee; it usually goes away when growth stops (AAOS OrthoInfo; NHS). Prepatellar (kneecap) bursitis: the bursa, a small fluid-filled sac in front of the kneecap, swells, often from kneeling a lot (AAOS OrthoInfo; NHS). A knee that locks, gives way or swells fast: get it checked.",
+  "hashtags": [
+   "#runnersknee",
+   "#running",
+   "#volleyball",
+   "#anatomy",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/patellofemoral-pain-syndrome/",
+   "https://www.orthoinfo.org/en/diseases--conditions/patellar-tendon-tear/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK532969/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK557470/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK441858/",
+   "https://www.orthoinfo.org/en/diseases--conditions/osgood-schlatter-disease-knee-pain/",
+   "https://www.orthoinfo.org/en/diseases--conditions/knee-bursitis/",
+   "https://www.nhs.uk/conditions/knee-pain/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your running buddy 🏃",
+  "music": "ambient-3",
+  "caption_extra": "Never Mix Them Up: sports edition. Save it for your practical, and follow for part 2 👀",
+  "line_gap": 0.32,
+  "type_tail": 0.15,
+  "experiment": {
+   "variable": "Hybrid: a sports hook (an athlete's injury on frame 1, a sport in the title) with a 'never mix them up' study payoff (definition, trick, exam trap, study chart)",
+   "compare_with": [
+    "fmt-types-55 and fmt-types-22 (sports reach: 57-138K views, about 0.44 follows per 1K)",
+    "fmt-types-45 and fmt-types-46 (study: sprain vs strain, ligament vs tendon)"
+   ],
+   "hypothesis": "The sports opening carries the reach of the rankings, and the study payoff converts it: views well above the study median and follows per 1K well above the rankings' 0.44 (aim: 2+).",
+   "judge": "Instagram at 1 and 3 days: follows per 1,000 views (Edits Insights) first, then views, % watched, saves as % of views and shares per person reached."
+  },
+  "caption_first": "Runners and jumpers: runner's knee vs jumper's knee. You'll never mix them up again.",
+  "youtube_title": "Runner's knee vs jumper's knee: you'll never mix them up again"
+ }
+]
