@@ -1129,9 +1129,14 @@ def word_check(q: dict) -> list[tuple[str, str]]:
     work = Path(tempfile.mkdtemp(prefix="say-"))
     same = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight",
             "9": "nine", "10": "ten", "11": "eleven", "12": "twelve", "tendonitis": "tendinitis",
-            "humorous": "humerus"}  # exact homophones: whisper writes the common word (fmt-diagnose-26)
+            "humorous": "humerus", "palmer": "palmar", "planter": "plantar",
+            "parasagital": "parasagittal",  # exact homophones: whisper writes the common word (fmt-diagnose-26)
+            # whisper small spells rare carpal names phonetically, as they sound (fmt-types-62)
+            "skafoid": "scaphoid", "scaffoid": "scaphoid", "triquitrum": "triquetrum", "pysoform": "pisiform"}
     # "#2" on screen is voiced "number two" (its [#2](nˈʌmbɚ tˈuː) mark), so that's what whisper should hear
-    joined = {"green stick": "greenstick", "plantar flexion": "plantarflexion"}  # one-word terms whisper writes as two (fmt-types-52, 57)
+    joined = {"green stick": "greenstick", "plantar flexion": "plantarflexion",
+              "hyper extension": "hyperextension",
+              "mid sagittal": "midsagittal", "mid-sagittal": "midsagittal"}  # one-word terms whisper writes as two (fmt-types-52, 57, 59)
     norm = lambda t: [same.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", re.sub(r"[\s-]+", " ", re.sub(r"#(\d+)", r"number \1", t.lower()))).split()]  # noqa: E731,E501
     _norm = norm
     norm = lambda t: _norm(re.sub("|".join(joined), lambda m: joined[m.group(0).lower()], t, flags=re.I))  # noqa: E731

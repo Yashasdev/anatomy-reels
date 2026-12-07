@@ -1,0 +1,784 @@
+[
+ {
+  "id": "fmt-types-58",
+  "scene": "parts",
+  "for": "A&P, nursing, PT, kinesiology and athletic-training students before a knee practical, and anyone who has heard 'torn ACL' and 'torn meniscus' and wondered which is which (a viewer asked 'What about meniscus?'). They send it to the friend who thinks the meniscus is a ligament (tease and help: a trick for each part, the cruciate vs collateral trap and the unhappy triad), and the closing chart is a study sheet worth saving.",
+  "title": "Meniscus vs ACL: 6 knee terms you'll never mix up again",
+  "question": "Meniscus vs ACL. Which part of the knee trips you up?",
+  "hook": "[Meniscus](mənˈɪskəs) versus the ACL. You'll never mix them up again.",
+  "hook_title": "MENISCUS VS ACL",
+  "intro": "6 knee terms.",
+  "flash": [
+   "acl",
+   "meniscus",
+   "pcl",
+   "triad"
+  ],
+  "types": [
+   {
+    "name": "meniscus",
+    "label": "MENISCUS",
+    "chart": [
+     "Meniscus",
+     "cushion pad"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Meniscus](mənˈɪskəs). Two rubbery pads of cartilage that cushion each knee.",
+     "The medial one [tears](tˈɛɹz) more often: it's anchored to a ligament and slides less."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      62,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.125,
+       0.0,
+       0.4
+      ],
+      [
+       -0.03,
+       0.07,
+       0.445
+      ]
+     ],
+     "moves": [],
+     "lit": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "pin": {
+      "part": "Medial meniscus.r",
+      "at": [
+       1.0,
+       0.5,
+       0.8
+      ]
+     },
+     "zoom": 0.7,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "acl",
+    "label": "ACL",
+    "chart": [
+     "ACL",
+     "blocks shin forward"
+    ],
+    "sound": "none",
+    "lines": [
+     "[ACL](ˌeɪsˌiːˈɛl), the anterior [cruciate](kɹˈuːʃiːˌeɪt) ligament, keeps your shin bone from sliding forward.",
+     "So the [meniscus](mənˈɪskəs) is a cushion. The ACL is a ligament: bone to bone."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r",
+      "Anterior cruciate ligament.r",
+      "Posterior cruciate ligament.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -25
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.35
+      ],
+      [
+       -0.03,
+       0.07,
+       0.53
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.6,
+         0,
+         0,
+         0
+        ],
+        [
+         1.3,
+         0,
+         0,
+         0,
+         0,
+         -0.006,
+         0
+        ],
+        [
+         2.3,
+         0,
+         0,
+         0,
+         0,
+         -0.006,
+         0
+        ],
+        [
+         3.0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "from": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.2,
+         0.9,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.6,
+         0.1,
+         0.0
+        ],
+        "group": 1
+       }
+      },
+      {
+       "part": "Posterior cruciate ligament.r",
+       "from": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.7,
+         0.2,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.4,
+         0.9,
+         0.0
+        ],
+        "group": 1
+       }
+      }
+     ],
+     "lit": [
+      "Anterior cruciate ligament.r"
+     ],
+     "pin": {
+      "part": "Anterior cruciate ligament.r",
+      "at": [
+       0.5,
+       0.3,
+       0.6
+      ]
+     },
+     "zoom": 0.4,
+     "ghost": [
+      "Femur.r"
+     ],
+     "chart_t": 0.6
+    }
+   },
+   {
+    "name": "pcl",
+    "label": "PCL",
+    "chart": [
+     "PCL",
+     "blocks shin backward"
+    ],
+    "sound": "none",
+    "lines": [
+     "[PCL](pˈiː sˈiː ˈɛl), the posterior [cruciate](kɹˈuːʃiːˌeɪt) ligament, stops your shin sliding backward.",
+     "[Cruciate](kɹˈuːʃiːˌeɪt) means cross: together they make an X.",
+     "The trick: the [A](ˈeɪ) and [P](pˈiː) tell you where each one attaches on your shin."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r",
+      "Anterior cruciate ligament.r",
+      "Posterior cruciate ligament.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -75
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.35
+      ],
+      [
+       -0.03,
+       0.07,
+       0.53
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.6,
+         0,
+         0,
+         0
+        ],
+        [
+         1.3,
+         0,
+         0,
+         0,
+         0,
+         0.006,
+         0
+        ],
+        [
+         2.3,
+         0,
+         0,
+         0,
+         0,
+         0.006,
+         0
+        ],
+        [
+         3.0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "from": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.2,
+         0.9,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.6,
+         0.1,
+         0.0
+        ],
+        "group": 1
+       }
+      },
+      {
+       "part": "Posterior cruciate ligament.r",
+       "from": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.7,
+         0.2,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.4,
+         0.9,
+         0.0
+        ],
+        "group": 1
+       }
+      }
+     ],
+     "lit": [
+      "Posterior cruciate ligament.r"
+     ],
+     "pin": {
+      "part": "Posterior cruciate ligament.r",
+      "at": [
+       0.5,
+       0.7,
+       0.5
+      ]
+     },
+     "zoom": 0.4,
+     "ghost": [
+      "Femur.r"
+     ],
+     "chart_t": 0.6
+    }
+   },
+   {
+    "name": "mcl",
+    "label": "MCL",
+    "chart": [
+     "MCL",
+     "inside: stops caving in"
+    ],
+    "sound": "none",
+    "lines": [
+     "MCL, the medial collateral ligament, runs down the inside of your knee.",
+     "Collateral means at the side. It stops your knee from caving inward."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -40
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.33
+      ],
+      [
+       -0.03,
+       0.07,
+       0.56
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.105,
+         0.03,
+         0.435
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.6,
+         0,
+         0,
+         0
+        ],
+        [
+         1.2,
+         0,
+         8,
+         0
+        ],
+        [
+         2.2,
+         0,
+         8,
+         0
+        ],
+        [
+         2.9,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "MCL",
+       "from": {
+        "part": "Femur.r",
+        "at": [
+         1.0,
+         0.45,
+         0.065
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         1.0,
+         0.4,
+         0.8
+        ]
+       },
+       "width": 0.016,
+       "thick": 0.0025
+      }
+     ],
+     "lit": [
+      "MCL"
+     ],
+     "pin": {
+      "part": "MCL",
+      "at": [
+       0.5,
+       0.5,
+       0.55
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.6
+    }
+   },
+   {
+    "name": "lcl",
+    "label": "LCL",
+    "chart": [
+     "LCL",
+     "outside, to the fibula"
+    ],
+    "sound": "none",
+    "lines": [
+     "LCL, the lateral collateral ligament, runs down the outside to your fibula.",
+     "Exam trap: [cruciates](kɹˈuːʃiːˌeɪts) cross inside the joint. Collaterals run along its sides."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Fibular collateral ligament.r"
+     ],
+     "orient": [
+      0,
+      0,
+      85
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.32
+      ],
+      [
+       -0.03,
+       0.07,
+       0.57
+      ]
+     ],
+     "lit": [
+      "Fibular collateral ligament.r"
+     ],
+     "pin": {
+      "part": "Fibular collateral ligament.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "triad",
+    "label": "UNHAPPY TRIAD",
+    "chart": [
+     "Unhappy triad",
+     "ACL+MCL+meniscus"
+    ],
+    "sound": "none",
+    "lines": [
+     "Unhappy triad. A hard hit to the outside of a planted knee",
+     "can hurt three at once: the ACL, the MCL and the medial [meniscus](mənˈɪskəs)."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r",
+      "Anterior cruciate ligament.r",
+      "Posterior cruciate ligament.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      10
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.35
+      ],
+      [
+       -0.03,
+       0.07,
+       0.53
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.6,
+         0,
+         0,
+         0
+        ],
+        [
+         1.2,
+         0,
+         8,
+         0
+        ],
+        [
+         2.4,
+         0,
+         8,
+         0
+        ],
+        [
+         3.1,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "from": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.2,
+         0.9,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.6,
+         0.1,
+         0.0
+        ],
+        "group": 1
+       }
+      },
+      {
+       "part": "Posterior cruciate ligament.r",
+       "from": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.7,
+         0.2,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.4,
+         0.9,
+         0.0
+        ],
+        "group": 1
+       }
+      }
+     ],
+     "lit": [
+      "Anterior cruciate ligament.r",
+      "MCL",
+      "Medial meniscus.r"
+     ],
+     "pin": {
+      "part": "Anterior cruciate ligament.r",
+      "at": [
+       0.5,
+       0.3,
+       0.6
+      ]
+     },
+     "zoom": 0.4,
+     "ghost": [
+      "Femur.r"
+     ],
+     "bands": [
+      {
+       "name": "MCL",
+       "from": {
+        "part": "Femur.r",
+        "at": [
+         1.0,
+         0.45,
+         0.065
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         1.0,
+         0.4,
+         0.8
+        ]
+       },
+       "width": 0.016,
+       "thick": 0.0025
+      }
+     ],
+     "chart_t": 0.6
+    }
+   }
+  ],
+  "outro": [
+   "Which part of the knee trips *you* up?",
+   "Send this to the friend who thinks the [meniscus](mənˈɪskəs) is a ligament."
+  ],
+  "grid_title": "MENISCUS VS ACL",
+  "why": "The menisci (singular meniscus; from the Greek for crescent) are two crescent-shaped pads of fibrocartilage on top of the tibia, one medial and one lateral, that cushion the knee and spread load between the femur and tibia. The medial meniscus is injured more often than the lateral: it is firmly attached to the joint capsule and the tibial (medial) collateral ligament, so it is less mobile. Ligaments join bone to bone. The anterior cruciate ligament (ACL) prevents the tibia sliding forward (anterior translation) on the femur; the posterior cruciate ligament (PCL) prevents it sliding backward. Cruciate means cross-shaped: the two cross inside the joint, and each is named for where it attaches on the tibia (anterior or posterior intercondylar area). The medial collateral ligament (MCL) on the inner side resists valgus stress (the knee caving in); the lateral collateral ligament (LCL), from the femur to the head of the fibula, resists varus stress (bowing out). The 'unhappy triad' (O'Donoghue's triad) is the classic teaching for a blow to the outside of the knee with the foot planted: ACL, MCL and medial meniscus injured together.",
+  "hashtags": [
+   "#anatomy",
+   "#acl",
+   "#meniscus",
+   "#physicaltherapy",
+   "#nursingstudent"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints",
+   "https://teachmeanatomy.info/lower-limb/joints/knee-joint/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+   "https://www.orthoinfo.org/en/diseases--conditions/meniscus-tears/",
+   "https://www.orthoinfo.org/en/diseases--conditions/collateral-ligament-injuries/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who thinks the meniscus is a ligament 🦵",
+  "music": "lofi-1",
+  "caption_extra": "Never Mix Them Up Again #10. Follow for #11 👀\nSave this for your practical. 📌",
+  "goal": "study",
+  "line_gap": 0.32
+ }
+]
