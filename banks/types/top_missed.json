@@ -1,0 +1,1438 @@
+[
+ {
+  "id": "fmt-types-78",
+  "scene": "parts",
+  "goal": "reach",
+  "sports": true,
+  "for": "Athletes in the sports the knees hit left out (wrestlers, handball players, gymnasts, dancers, triple jumpers, figure skaters) and their parents and coaches: the commenters themselves. They comment the next sport we missed ('BMX', 'rugby', 'cricket'), defend their spot in the order, and send it to the teammate or friend whose sport finally made the list.",
+  "title": "You asked: 6 sports you said we missed, hardest on your knees (our ranking)",
+  "question": "Which sport did we miss this time?",
+  "hook": "You said we missed these. 6 more sports, hard on your knees.",
+  "hook_title": "THE SPORTS YOU SAID WE MISSED",
+  "intro": "Here's our ranking, from 6 to 1.",
+  "flash": [
+   "handball",
+   "gymnastics",
+   "skating",
+   "dance"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "dance",
+    "label": "#6 DANCE",
+    "chart": [
+     "#6 Dance",
+     "pain around kneecap"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#6](nˈʌmbɚ sˈɪks), dance. Aching around the kneecap:",
+     "about [3](θɹˈiː) in [10](tˈɛn) ballet students in one small study."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      55
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         55,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         55,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         55,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         55,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         38,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         38,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         38,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         38,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Patella.r"
+     ],
+     "hurt": [
+      "Patella.r"
+     ],
+     "pin": {
+      "part": "Patella.r",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.0,
+     "pulse": 1.2,
+     "flash_window": [
+      -0.1,
+      0.6
+     ]
+    }
+   },
+   {
+    "name": "triplejump",
+    "label": "#5 TRIPLE JUMP",
+    "chart": [
+     "#5 Triple jump",
+     "~15x body weight"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#5](nˈʌmbɚ fˈaɪv), triple jump. Each blue arrow is a landing.",
+     "In one study, the biggest hit the foot with about [15](fˈɪftˈiːn) times body weight."
+    ],
+    "show": {
+     "model": "skeleton",
+     "orient": [
+      0,
+      0,
+      25
+     ],
+     "frame": [
+      [
+       -0.42,
+       -0.2,
+       -0.9
+      ],
+      [
+       0.42,
+       0.2,
+       1.72
+      ]
+     ],
+     "arrows": [
+      {
+       "name": "r-0.0",
+       "to": {
+        "part": "Calcaneus.r",
+        "at": [
+         0.5,
+         0.4,
+         0.0
+        ]
+       },
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "len": 0.28,
+       "r": 0.016,
+       "at": [
+        0.0
+       ]
+      },
+      {
+       "name": "l-0.9",
+       "to": {
+        "part": "Calcaneus.l",
+        "at": [
+         0.5,
+         0.4,
+         0.0
+        ]
+       },
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "len": 0.28,
+       "r": 0.016,
+       "at": [
+        0.9
+       ]
+      },
+      {
+       "name": "r-1.8",
+       "to": {
+        "part": "Calcaneus.r",
+        "at": [
+         0.5,
+         0.4,
+         0.0
+        ]
+       },
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "len": 0.28,
+       "r": 0.016,
+       "at": [
+        1.8
+       ]
+      },
+      {
+       "name": "l-1.8",
+       "to": {
+        "part": "Calcaneus.l",
+        "at": [
+         0.5,
+         0.4,
+         0.0
+        ]
+       },
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "len": 0.28,
+       "r": 0.016,
+       "at": [
+        1.8
+       ]
+      }
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Atlas (C1)",
+        "Axis (C2)",
+        "Body of sternum",
+        "Calcaneus.l",
+        "Calcaneus.r",
+        "Capitate bone.l",
+        "Capitate bone.r",
+        "Clavicle.l",
+        "Clavicle.r",
+        "Coccyx",
+        "Costal cartilage of eighth rib.l",
+        "Costal cartilage of eighth rib.r",
+        "Costal cartilage of fifth rib.l",
+        "Costal cartilage of fifth rib.r",
+        "Costal cartilage of first rib.l",
+        "Costal cartilage of first rib.r",
+        "Costal cartilage of fourth rib.l",
+        "Costal cartilage of fourth rib.r",
+        "Costal cartilage of ninth rib.l",
+        "Costal cartilage of ninth rib.r",
+        "Costal cartilage of second rib.l",
+        "Costal cartilage of second rib.r",
+        "Costal cartilage of seventh rib.l",
+        "Costal cartilage of seventh rib.r",
+        "Costal cartilage of sixth rib.l",
+        "Costal cartilage of sixth rib.r",
+        "Costal cartilage of tenth rib.l",
+        "Costal cartilage of tenth rib.r",
+        "Costal cartilage of third rib.l",
+        "Costal cartilage of third rib.r",
+        "Cuboid bone.l",
+        "Cuboid bone.r",
+        "Distal phalanx of fifth finger of foot.l",
+        "Distal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of hand.l",
+        "Distal phalanx of fifth finger of hand.r",
+        "Distal phalanx of first finger of foot.l",
+        "Distal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of hand.l",
+        "Distal phalanx of first finger of hand.r",
+        "Distal phalanx of fourth finger of foot.l",
+        "Distal phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of hand.l",
+        "Distal phalanx of fourth finger of hand.r",
+        "Distal phalanx of second finger of foot.l",
+        "Distal phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of hand.l",
+        "Distal phalanx of second finger of hand.r",
+        "Distal phalanx of third finger of foot.l",
+        "Distal phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of hand.l",
+        "Distal phalanx of third finger of hand.r",
+        "Eighth rib.l",
+        "Eighth rib.r",
+        "Eleventh rib.l",
+        "Eleventh rib.r",
+        "Ethmoid bone",
+        "Femur.l",
+        "Femur.r",
+        "Fibula.l",
+        "Fibula.r",
+        "Fifth metacarpal bone.l",
+        "Fifth metacarpal bone.r",
+        "Fifth metatarsal bone.l",
+        "Fifth metatarsal bone.r",
+        "Fifth rib.l",
+        "Fifth rib.r",
+        "First metacarpal bone.l",
+        "First metacarpal bone.r",
+        "First metatarsal bone.l",
+        "First metatarsal bone.r",
+        "First rib.l",
+        "First rib.r",
+        "Fourth metacarpal bone.l",
+        "Fourth metacarpal bone.r",
+        "Fourth metatarsal bone.l",
+        "Fourth metatarsal bone.r",
+        "Fourth rib.l",
+        "Fourth rib.r",
+        "Frontal bone",
+        "Hamate bone.l",
+        "Hamate bone.r",
+        "Hip bone.l",
+        "Hip bone.r",
+        "Humerus.l",
+        "Humerus.r",
+        "Intermediate cuneiform bone.l",
+        "Intermediate cuneiform bone.r",
+        "Lacrimal bone.l",
+        "Lacrimal bone.r",
+        "Lateral cuneiform bone.l",
+        "Lateral cuneiform bone.r",
+        "Lunate bone.l",
+        "Lunate bone.r",
+        "Mandible",
+        "Manubrium of sternum",
+        "Maxilla.l",
+        "Maxilla.r",
+        "Medial cuneiform bone.l",
+        "Medial cuneiform bone.r",
+        "Middle phalanx of fifth finger of hand.l",
+        "Middle phalanx of fifth finger of hand.r",
+        "Middle phalanx of fourth finger of foot.l",
+        "Middle phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of hand.l",
+        "Middle phalanx of fourth finger of hand.r",
+        "Middle phalanx of second finger of foot.l",
+        "Middle phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of hand.l",
+        "Middle phalanx of second finger of hand.r",
+        "Middle phalanx of third finger of foot.l",
+        "Middle phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of hand.l",
+        "Middle phalanx of third finger of hand.r",
+        "Nasal bone.l",
+        "Nasal bone.r",
+        "Navicular bone.l",
+        "Navicular bone.r",
+        "Ninth rib.l",
+        "Ninth rib.r",
+        "Occipital bone",
+        "Palatine bone.l",
+        "Palatine bone.r",
+        "Parietal bone.l",
+        "Parietal bone.r",
+        "Patella.l",
+        "Patella.r",
+        "Pisiform bone.l",
+        "Pisiform bone.r",
+        "Proximal phalanx of fifth finger of foot.l",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Proximal phalanx of fifth finger of hand.l",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Proximal phalanx of first finger of foot.l",
+        "Proximal phalanx of first finger of foot.r",
+        "Proximal phalanx of first finger of hand.l",
+        "Proximal phalanx of first finger of hand.r",
+        "Proximal phalanx of fourth finger of foot.l",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fourth finger of hand.l",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of second finger of foot.l",
+        "Proximal phalanx of second finger of foot.r",
+        "Proximal phalanx of second finger of hand.l",
+        "Proximal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of foot.l",
+        "Proximal phalanx of third finger of foot.r",
+        "Proximal phalanx of third finger of hand.l",
+        "Proximal phalanx of third finger of hand.r",
+        "Radius.l",
+        "Radius.r",
+        "Sacrum",
+        "Scaphoid bone.l",
+        "Scaphoid bone.r",
+        "Scapula.l",
+        "Scapula.r",
+        "Second metacarpal bone.l",
+        "Second metacarpal bone.r",
+        "Second metatarsal bone.l",
+        "Second metatarsal bone.r",
+        "Second rib.l",
+        "Second rib.r",
+        "Seventh rib.l",
+        "Seventh rib.r",
+        "Sixth rib.l",
+        "Sixth rib.r",
+        "Sphenoid bone",
+        "Talus.l",
+        "Talus.r",
+        "Temporal bone.l",
+        "Temporal bone.r",
+        "Tenth rib.l",
+        "Tenth rib.r",
+        "Third metacarpal bone.l",
+        "Third metacarpal bone.r",
+        "Third metatarsal bone.l",
+        "Third metatarsal bone.r",
+        "Third rib.l",
+        "Third rib.r",
+        "Tibia.l",
+        "Tibia.r",
+        "Trapezium bone.l",
+        "Trapezium bone.r",
+        "Trapezoid bone.l",
+        "Trapezoid bone.r",
+        "Triquetrum bone.l",
+        "Triquetrum bone.r",
+        "Twelfth rib.l",
+        "Twelfth rib.r",
+        "Ulna.l",
+        "Ulna.r",
+        "Vertebra C3",
+        "Vertebra C4",
+        "Vertebra C5",
+        "Vertebra C6",
+        "Vertebra C7",
+        "Vertebra L1",
+        "Vertebra L2",
+        "Vertebra L3",
+        "Vertebra L4",
+        "Vertebra L5",
+        "Vertebra T1",
+        "Vertebra T10",
+        "Vertebra T11",
+        "Vertebra T12",
+        "Vertebra T2",
+        "Vertebra T3",
+        "Vertebra T4",
+        "Vertebra T5",
+        "Vertebra T6",
+        "Vertebra T7",
+        "Vertebra T8",
+        "Vertebra T9",
+        "Vomer",
+        "Xiphoid process",
+        "Zygomatic bone.l",
+        "Zygomatic bone.r"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0.9
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.02,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.016
+        ],
+        [
+         0.18,
+         0,
+         0,
+         0
+        ],
+        [
+         0.85,
+         0,
+         0,
+         0
+        ],
+        [
+         0.92,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.016
+        ],
+        [
+         1.08,
+         0,
+         0,
+         0
+        ],
+        [
+         1.75,
+         0,
+         0,
+         0
+        ],
+        [
+         1.82,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.016
+        ],
+        [
+         1.98,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "impacts": [
+      0.0,
+      0.9,
+      1.8
+     ],
+     "lit": [
+      "Tibia.r",
+      "Femur.r",
+      "Tibia.l",
+      "Femur.l"
+     ],
+     "pin": {
+      "part": "Tibia.l",
+      "at": [
+       0.5,
+       0.5,
+       0.9
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0,
+       0,
+       0.5
+      ]
+     },
+     "zoom": 0.8,
+     "chart_t": 1.95,
+     "flash_window": [
+      -0.2,
+      0.45
+     ]
+    }
+   },
+   {
+    "name": "skating",
+    "label": "#4 FIGURE SKATING",
+    "chart": [
+     "#4 Skating",
+     "jumper's knee"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#4](nˈʌmbɚ fˈɔːɹ), figure skating. Every landing loads",
+     "the tendon below your kneecap.",
+     "At junior worlds, jumper's knee was the top injury in men's singles."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      55
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         55,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         55,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         55,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         55,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         38,
+         0,
+         0
+        ],
+        [
+         0.9,
+         0,
+         0,
+         0
+        ],
+        [
+         1.35,
+         38,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         38,
+         0,
+         0
+        ],
+        [
+         2.7,
+         0,
+         0,
+         0
+        ],
+        [
+         3.15,
+         38,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.2,
+         0.0
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.42,
+         0.0,
+         0.86
+        ]
+       },
+       "width": 0.022,
+       "thick": 0.0045
+      }
+     ],
+     "lit": [
+      "Patellar tendon"
+     ],
+     "hurt": [
+      "Patellar tendon"
+     ],
+     "pin": {
+      "part": "Patellar tendon",
+      "at": [
+       0.5,
+       0.0,
+       0.8
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.9,
+     "impacts": [
+      0.45,
+      1.35,
+      2.25,
+      3.15
+     ],
+     "flash_window": [
+      -0.1,
+      0.6
+     ]
+    }
+   },
+   {
+    "name": "gymnastics",
+    "label": "#3 GYMNASTICS",
+    "chart": [
+     "#3 Gymnastics",
+     "ACL, landings"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#3](nˈʌmbɚ θɹˈiː), gymnastics. Land with your knee caving in, and the ACL can [tear](tˈɛɹ).",
+     "Of [15](fˈɪftˈiːn) college sports, women's gymnastics tied for the top ACL rate."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Anterior cruciate ligament.r"
+     ],
+     "smooth": [],
+     "orient": [
+      0,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.35
+      ],
+      [
+       -0.03,
+       0.07,
+       0.53
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.08,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0.004
+        ],
+        [
+         0.3,
+         5,
+         14,
+         10,
+         0,
+         -0.006,
+         0
+        ],
+        [
+         1.5,
+         5,
+         14,
+         10,
+         0,
+         -0.006,
+         0
+        ],
+        [
+         2.5,
+         3,
+         7,
+         5,
+         0,
+         -0.003,
+         0
+        ]
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "from": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.2,
+         0.9,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.6,
+         0.1,
+         0.0
+        ],
+        "group": 1
+       }
+      }
+     ],
+     "tears": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "at": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        -0.6,
+        -0.8
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.003,
+       "delay": 0.25
+      }
+     ],
+     "lit": [
+      "Anterior cruciate ligament.r"
+     ],
+     "hurt": [
+      "Anterior cruciate ligament.r"
+     ],
+     "pin": {
+      "part": "Anterior cruciate ligament.r",
+      "at": [
+       0.5,
+       0.3,
+       0.6
+      ]
+     },
+     "zoom": 0.4,
+     "ghost": [
+      "Femur.r"
+     ],
+     "impacts": [
+      0.08
+     ],
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "handball",
+    "label": "#2 HANDBALL",
+    "chart": [
+     "#2 Handball",
+     "ACL, plant and cut"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#2](nˈʌmbɚ tˈuː), handball. Plant and cut at full speed, and the ACL can [tear](tˈɛɹ).",
+     "In elite Norwegian handball, women had [5](fˈaɪv) times the men's ACL rate."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r",
+      "Anterior cruciate ligament.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -25
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.35
+      ],
+      [
+       -0.03,
+       0.07,
+       0.53
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.22,
+         6,
+         6,
+         16,
+         0,
+         -0.008,
+         0
+        ],
+        [
+         1.4,
+         6,
+         6,
+         16,
+         0,
+         -0.008,
+         0
+        ],
+        [
+         2.4,
+         3,
+         3,
+         8,
+         0,
+         -0.004,
+         0
+        ]
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "from": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.2,
+         0.9,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.6,
+         0.1,
+         0.0
+        ],
+        "group": 1
+       }
+      }
+     ],
+     "tears": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "at": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        -0.6,
+        -0.8
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.003,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "Anterior cruciate ligament.r"
+     ],
+     "hurt": [
+      "Anterior cruciate ligament.r"
+     ],
+     "pin": {
+      "part": "Anterior cruciate ligament.r",
+      "at": [
+       0.5,
+       0.3,
+       0.6
+      ]
+     },
+     "zoom": 0.4,
+     "ghost": [
+      "Femur.r"
+     ],
+     "chart_t": 1.0,
+     "flash_window": [
+      -0.1,
+      0.6
+     ]
+    }
+   },
+   {
+    "name": "wrestling",
+    "label": "#1 WRESTLING",
+    "chart": [
+     "#1 Wrestling",
+     "~1 in 4 match injuries"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#1](nˈʌmbɚ wˈʌn), wrestling. [149](wˈʌn hˈʌndɹɪd fˈɔːɹɾi nˈaɪn) of you asked for it.",
+     "In college matches, nearly [1](wˈʌn) in [4](fˈɔːɹ) injuries hurt knee ligaments or a [meniscus](mənˈɪskəs)."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -40
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.33
+      ],
+      [
+       -0.03,
+       0.07,
+       0.56
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.105,
+         0.03,
+         0.435
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.12,
+         0,
+         0,
+         0
+        ],
+        [
+         0.37,
+         0,
+         12,
+         0
+        ],
+        [
+         1.4,
+         0,
+         12,
+         0
+        ],
+        [
+         2.4,
+         0,
+         5,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "MCL",
+       "from": {
+        "part": "Femur.r",
+        "at": [
+         1.0,
+         0.45,
+         0.065
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         1.0,
+         0.4,
+         0.8
+        ]
+       },
+       "width": 0.016,
+       "thick": 0.0025
+      }
+     ],
+     "lit": [
+      "MCL"
+     ],
+     "hurt": [
+      "MCL"
+     ],
+     "pin": {
+      "part": "MCL",
+      "at": [
+       0.5,
+       0.5,
+       0.55
+      ]
+     },
+     "zoom": 0.55,
+     "arrows": [
+      {
+       "name": "hit",
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.0,
+         0.5,
+         0.97
+        ]
+       },
+       "dir": [
+        1,
+        0,
+        0
+       ],
+       "len": 0.075,
+       "r": 0.0055,
+       "at": [
+        0.12
+       ]
+      }
+     ],
+     "chart_t": 0.5,
+     "flash_window": [
+      -0.1,
+      0.6
+     ]
+    }
+   }
+  ],
+  "outro": [
+   "Which sport did *we* miss this time? Comment below.",
+   "Send this to the friend whose sport finally made the list."
+  ],
+  "grid_title": "THE SPORTS YOU SAID WE MISSED",
+  "credit_card": {
+   "label": "149 OF YOU SAID WRESTLING",
+   "handle": "@zspic_e3",
+   "note": "Comment the sport we missed this time",
+   "from_line": 0,
+   "color": [
+    0,
+    132,
+    255
+   ]
+  },
+  "why": "The order is our ranking (our judgment); each fact is sourced. Dance: in one small study of 41 female ballet students, 29% had patellofemoral pain, pain around and behind the kneecap (Winslow and Yoder, cited in Smith 2015 systematic review). Triple jump: in 7 national-level triple jumpers, the largest ground reaction forces, in the step, reached 15.2 times body weight, measured at the foot (Perttunen 2000). Figure skating: at four Junior World Championships and the Croatia Cup, among 469 elite junior skaters, jumper's knee (patellar tendinopathy, the tendon below the kneecap) was the most frequent injury in men's singles, 16.1% (Dubravcic-Simunjak 2003). Gymnastics: of 15 NCAA sports, 1988-2004, women's gymnastics had the highest ACL injury rate, 0.33 per 1,000 athlete-exposures, equal to spring football (Hootman 2007); most competition injuries came from floor landings or dismounts (Marshall 2007). Handball: in elite Norwegian team handball, women's ACL injury rate was 5 times men's (0.31 vs 0.06 per 1,000 player hours), and nearly all were non-contact plant-and-cut movements (Myklebust 1998). Wrestling: in NCAA men's wrestling matches, 1988-2004, knee internal derangements (ligament or meniscus damage) were 22.9% of injuries, the largest category, and takedowns were the most common injury situation, 42.3% (Agel 2007). 149 is the like count on the top comment asking for wrestling when this was written. A pop with swelling after a knee injury should be checked. Not medical advice.",
+  "hashtags": [
+   "#wrestling",
+   "#handball",
+   "#gymnastics",
+   "#kneeinjury",
+   "#anatomy"
+  ],
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4622328/",
+   "https://pubmed.ncbi.nlm.nih.gov/10855682/",
+   "https://pubmed.ncbi.nlm.nih.gov/12860537/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC1941297/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC1941288/",
+   "https://pubmed.ncbi.nlm.nih.gov/9659675/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC1941299/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend whose sport finally made the list 🦵",
+  "music": "ambient-4",
+  "caption_first": "You asked: the sports you said we missed on the knees list 🦵",
+  "caption_second": "149 of you said wrestling. Handball, gymnastics, dance, triple jump and figure skating made it too. Our ranking; every fact is sourced below.",
+  "youtube_title": "You asked: 6 sports you said we missed, hardest on your knees",
+  "line_gap": 0.32,
+  "type_tail": 0.15
+ }
+]

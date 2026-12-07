@@ -1036,7 +1036,8 @@ def info(q: dict, seconds: float) -> dict:
             "choices": [], "answer": "", "why": q["why"], "seconds": round(seconds, 2), "music": q["music"],
             "hashtags": q["hashtags"][:5], "sources": q["sources"], "credit": q["credit"], "send": q["send"],
             **{k: q[k] for k in ("caption_first", "caption_second", "caption_extra", "youtube_title", "first_comment", "hold",
-                                 "experiment", "goal", "series_name", "trial_reel") if q.get(k)}}  # "hold": waits for Yashas's OK (series.next_video)
+                                 "experiment", "goal", "series_name", "trial_reel") if q.get(k)},
+            **({"sports": q["sports"]} if "sports" in q else {})}  # "hold": waits for Yashas's OK (series.next_video)
 
 
 def release(folder: Path, ids: list[str], scale: float = 1.0) -> None:
@@ -1146,7 +1147,8 @@ def word_check(q: dict) -> list[tuple[str, str]]:
               "semi membranosus": "semimembranosus", "semi-tendinosus": "semitendinosus",
               "semi tendinosus": "semitendinosus", "semi-tendinosis": "semitendinosus",
               "semi tendinosis": "semitendinosus", "semi-membranosis": "semimembranosus",
-              "semi membranosis": "semimembranosus"}  # (fmt-types-52, 57; fmt-diagnose-28; fmt-types-59, 61, 73)
+              "semi membranosis": "semimembranosus",
+              "knee cap": "kneecap", "knee-cap": "kneecap", "take downs": "takedowns", "take-downs": "takedowns"}  # (fmt-types-52, 57; fmt-diagnose-28; fmt-types-59, 61, 73, 77)
     norm = lambda t: [same.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", re.sub(r"[\s-]+", " ", re.sub(r"#(\d+)", r"number \1", t.lower()))).split()]  # noqa: E731,E501
     _norm = norm
     norm = lambda t: _norm(re.sub("|".join(joined), lambda m: joined[m.group(0).lower()], t, flags=re.I))  # noqa: E731

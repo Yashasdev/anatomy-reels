@@ -1,0 +1,913 @@
+[
+ {
+  "id": "fmt-types-77",
+  "scene": "parts",
+  "for": "Wrestlers (high school and college) and their parents and coaches, the commenters who asked why wrestling wasn't on the knees list, and A&P, PT, nursing and athletic-training students (prepatellar vs infrapatellar bursitis, the meniscus and the valgus/varus collateral ligaments are classic exam questions). Wrestlers send it to their wrestling partner (the knee they both kneel on every practice), and students save the closing chart as a study sheet.",
+  "goal": "reach",
+  "sports": false,
+  "series_name": "never-mix-sports",
+  "title": "Kneecap bursitis vs a torn meniscus: 6 wrestling knee facts you'll never mix up again",
+  "question": "Takedowns or the mat: which wrecks your knees? Comment below.",
+  "opener": "You asked why wrestling wasn't on the list.",
+  "hook": "Wrestlers: knee bursitis versus a torn [meniscus](mənˈɪskəs). Never mix them up again.",
+  "hook_title": "WRESTLING KNEES: BURSITIS VS TORN MENISCUS",
+  "intro": "6 facts, and the exam trap.",
+  "flash": [
+   "mcl",
+   "mat",
+   "meniscus",
+   "lcl"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "thud",
+  "types": [
+   {
+    "name": "mat",
+    "label": "KNEECAP BURSITIS",
+    "chart": [
+     "Kneecap bursitis",
+     "prepatellar bursa"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Kneecap bursitis: a college team's most common wrestling knee injury.",
+     "Kneeling and takedowns press on the [bursa](bˈɜːsə), a fluid cushion, and it swells.",
+     "Its name: [prepatellar](pɹˌiː pætˈɛlɚ) bursitis. Pre means in front."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      60
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Femur.r",
+        "Tibia.r",
+        "Fibula.r",
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.05,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0,
+         0,
+         0,
+         0.003,
+         0
+        ],
+        [
+         0.24000000000000002,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.75,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.8,
+         0,
+         0,
+         0,
+         0,
+         0.003,
+         0
+        ],
+        [
+         0.9400000000000001,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.45,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.5,
+         0,
+         0,
+         0,
+         0,
+         0.003,
+         0
+        ],
+        [
+         1.6400000000000001,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Bursa",
+       "at": {
+        "xyz": [
+         -0.086,
+         -0.0215,
+         0.447
+        ],
+        "group": 1
+       },
+       "size": [
+        0.016,
+        0.006,
+        0.019
+       ],
+       "kind": "disc",
+       "grow": [
+        0.2,
+        1.9
+       ]
+      }
+     ],
+     "impacts": [
+      0.1,
+      0.8,
+      1.5
+     ],
+     "hurt": [
+      "Bursa"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "xyz": [
+       -0.086,
+       -0.027,
+       0.447
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 2.2,
+     "arrows": [
+      {
+       "name": "mat",
+       "to": {
+        "xyz": [
+         -0.086,
+         -0.0275,
+         0.447
+        ]
+       },
+       "dir": [
+        0,
+        1,
+        0
+       ],
+       "len": 0.045,
+       "r": 0.0045,
+       "at": [
+        0.1,
+        0.8,
+        1.5
+       ]
+      }
+     ],
+     "flash_window": [
+      -0.1,
+      0.6
+     ]
+    }
+   },
+   {
+    "name": "meniscus",
+    "label": "TORN MENISCUS",
+    "chart": [
+     "Torn meniscus",
+     "inside: catches, locks"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Torn [meniscus](mənˈɪskəs). Twist on a planted, loaded knee,",
+     "and the rubbery cushion inside the joint can [tear](tˈɛɹ)."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      62,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.125,
+       0.0,
+       0.4
+      ],
+      [
+       -0.03,
+       0.07,
+       0.445
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.078,
+         0.035,
+         0.43
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.12,
+         0,
+         0,
+         -10
+        ],
+        [
+         0.5,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Medial meniscus.r",
+       "at": {
+        "xyz": [
+         -0.05,
+         0.05,
+         0.43
+        ]
+       },
+       "normal": [
+        0.3,
+        1,
+        0
+       ],
+       "gap": 0.003,
+       "delay": 0.08
+      }
+     ],
+     "lit": [
+      "Medial meniscus.r"
+     ],
+     "hurt": [
+      "Medial meniscus.r"
+     ],
+     "pin": {
+      "part": "Medial meniscus.r",
+      "at": [
+       1.0,
+       0.5,
+       0.8
+      ]
+     },
+     "zoom": 0.7,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "trap",
+    "label": "EXAM TRAP",
+    "chart": [
+     "Exam trap",
+     "bump outside joint"
+    ],
+    "sound": "none",
+    "lines": [
+     "Exam trap: kneecap bursitis is outside the joint.",
+     "Catching or locking? That's inside the joint, most often the [meniscus](mənˈɪskəs)."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      60
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "blobs": [
+      {
+       "name": "Bursa",
+       "at": {
+        "xyz": [
+         -0.086,
+         -0.0215,
+         0.447
+        ]
+       },
+       "size": [
+        0.016,
+        0.006,
+        0.019
+       ],
+       "kind": "disc",
+       "grow": [
+        0.0,
+        0.4
+       ]
+      }
+     ],
+     "lit": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "hurt": [
+      "Bursa"
+     ],
+     "ghost": [
+      "Femur.r"
+     ],
+     "pin": {
+      "xyz": [
+       -0.086,
+       -0.027,
+       0.447
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.6
+    }
+   },
+   {
+    "name": "mcl",
+    "label": "MCL",
+    "chart": [
+     "MCL",
+     "hit outside, caves in"
+    ],
+    "sound": "thud",
+    "lines": [
+     "MCL. Hit from the outside, the ligament on the inner side can [tear](tˈɛɹ)."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -40
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.33
+      ],
+      [
+       -0.03,
+       0.07,
+       0.56
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.105,
+         0.03,
+         0.435
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.12,
+         0,
+         0,
+         0
+        ],
+        [
+         0.37,
+         0,
+         12,
+         0
+        ],
+        [
+         1.4,
+         0,
+         12,
+         0
+        ],
+        [
+         2.4,
+         0,
+         5,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "MCL",
+       "from": {
+        "part": "Femur.r",
+        "at": [
+         1.0,
+         0.45,
+         0.065
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         1.0,
+         0.4,
+         0.8
+        ]
+       },
+       "width": 0.016,
+       "thick": 0.0025
+      }
+     ],
+     "lit": [
+      "MCL"
+     ],
+     "hurt": [
+      "MCL"
+     ],
+     "pin": {
+      "part": "MCL",
+      "at": [
+       0.5,
+       0.5,
+       0.55
+      ]
+     },
+     "zoom": 0.55,
+     "arrows": [
+      {
+       "name": "hit",
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.0,
+         0.5,
+         0.97
+        ]
+       },
+       "dir": [
+        1,
+        0,
+        0
+       ],
+       "len": 0.075,
+       "r": 0.0055,
+       "at": [
+        0.12
+       ]
+      }
+     ],
+     "chart_t": 0.5,
+     "flash_window": [
+      -0.1,
+      0.6
+     ]
+    }
+   },
+   {
+    "name": "lcl",
+    "label": "LCL",
+    "chart": [
+     "LCL",
+     "hit inside, bows out"
+    ],
+    "sound": "thud",
+    "lines": [
+     "LCL. Hit from the inside, the outer ligament can [tear](tˈɛɹ).",
+     "Medial means inner, lateral means outer."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r",
+      "Fibular collateral ligament.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      40
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.33
+      ],
+      [
+       -0.03,
+       0.07,
+       0.56
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.071,
+         0.03,
+         0.435
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.12,
+         0,
+         0,
+         0
+        ],
+        [
+         0.37,
+         0,
+         -12,
+         0
+        ],
+        [
+         1.4,
+         0,
+         -12,
+         0
+        ],
+        [
+         2.4,
+         0,
+         -5,
+         0
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Fibular collateral ligament.r"
+     ],
+     "hurt": [
+      "Fibular collateral ligament.r"
+     ],
+     "pin": {
+      "part": "Fibular collateral ligament.r",
+      "at": [
+       0.5,
+       0.5,
+       0.6
+      ]
+     },
+     "zoom": 0.55,
+     "arrows": [
+      {
+       "name": "hit",
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         1.0,
+         0.5,
+         0.97
+        ]
+       },
+       "dir": [
+        -1,
+        0,
+        0
+       ],
+       "len": 0.075,
+       "r": 0.0055,
+       "at": [
+        0.12
+       ]
+      }
+     ],
+     "chart_t": 0.5,
+     "tears": [
+      {
+       "part": "Fibular collateral ligament.r",
+       "at": {
+        "part": "Fibular collateral ligament.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.003,
+       "delay": 0.25
+      }
+     ]
+    }
+   },
+   {
+    "name": "clergy",
+    "label": "CLERGYMAN'S KNEE",
+    "chart": [
+     "Infrapatellar",
+     "clergyman's knee"
+    ],
+    "sound": "none",
+    "lines": [
+     "Clergyman's knee: a [bursa](bˈɜːsə) below your kneecap swells.",
+     "Textbook name: [infrapatellar](ˌɪnfɹəpətˈɛlɚ) bursitis. [Infra](ˈɪnfɹə) means below."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      60
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "bands": [
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.2,
+         0.0
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.42,
+         0.0,
+         0.86
+        ]
+       },
+       "width": 0.022,
+       "thick": 0.0045
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Lower bursa",
+       "at": {
+        "xyz": [
+         -0.0855,
+         -0.0135,
+         0.402
+        ],
+        "group": 0
+       },
+       "size": [
+        0.011,
+        0.005,
+        0.012
+       ],
+       "kind": "disc",
+       "grow": [
+        0.2,
+        1.4
+       ]
+      }
+     ],
+     "hurt": [
+      "Lower bursa"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "xyz": [
+       -0.0855,
+       -0.019,
+       0.402
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.6
+    }
+   }
+  ],
+  "outro": [
+   "Takedowns or the mat: which wrecks *your* knees? Comment below.",
+   "Save this for your practical, and follow for part two.",
+   "Send this to your wrestling partner."
+  ],
+  "grid_title": "BURSITIS VS TORN MENISCUS",
+  "why": "In a six-year study of the University of Iowa wrestling team (1986), the most frequent knee injuries were prepatellar bursitis, lateral and medial (collateral ligament) sprains, and lateral and medial meniscal tears; prepatellar bursitis was the most frequent, 21% of initial knee injuries, and direct impact during a takedown was suspected as its most frequent cause (Wroble 1986; Mysnyk 1986). Prepatellar (kneecap) bursitis: the prepatellar bursa, a small fluid-filled sac between the kneecap (patella) and the skin, becomes inflamed and swells, from pressure of constant kneeling or a direct blow to the front of the knee; wrestlers are at greater risk; it is also called housemaid's knee or carpet layer's knee; 'pre' means in front of (AAOS OrthoInfo; StatPearls). A torn meniscus: each knee has two menisci, C-shaped rubbery cartilage cushions between the thighbone and shinbone inside the joint; they can tear when the knee twists on a planted, weight-bearing foot; symptoms include catching or locking and the knee giving way (AAOS OrthoInfo; StatPearls). Exam trap: the prepatellar bursa does not connect with the knee joint, so kneecap bursitis is outside the joint; catching or locking points to a problem inside the joint, most often a torn meniscus. MCL: a hit to the outside of the knee pushes it inward and can strain or tear the medial collateral ligament on the inner side; LCL: a hit to the inside of the knee forces it outward and stresses the lateral collateral ligament on the outer side (AAOS OrthoInfo). Medial means the inner side, lateral the outer side; LCL tears are much less common than MCL tears. Clergyman's knee: infrapatellar bursitis, swelling of the superficial infrapatellar bursa below the kneecap, in front of the lower patellar tendon (between the skin and the bump at the top of the shinbone); 'infra' means below. Not medical advice: a knee that locks, gives way or swells badly, or a red, hot bursa, should be checked by a doctor.",
+  "hashtags": [
+   "#wrestling",
+   "#kneeinjury",
+   "#bursitis",
+   "#anatomy",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://pubmed.ncbi.nlm.nih.gov/3752347/",
+   "https://pubmed.ncbi.nlm.nih.gov/3752346/",
+   "https://www.orthoinfo.org/en/diseases--conditions/prepatellar-kneecap-bursitis/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK557508/",
+   "https://www.orthoinfo.org/en/diseases--conditions/meniscus-tears/",
+   "https://www.orthoinfo.org/en/diseases--conditions/collateral-ligament-injuries/",
+   "https://radiopaedia.org/articles/32225"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your wrestling partner 🤼",
+  "music": "ambient-2",
+  "caption_extra": "Never Mix Them Up: sports edition. Save it for your practical, and follow for part 2 👀",
+  "line_gap": 0.32,
+  "type_tail": 0.15,
+  "experiment": {
+   "variable": "Hybrid: a sports hook (an athlete's injury on frame 1, a sport in the title) with a 'never mix them up' study payoff (definition, trick, exam trap, study chart)",
+   "compare_with": [
+    "fmt-types-55 and fmt-types-22 (sports reach: 57-138K views, about 0.44 follows per 1K)",
+    "fmt-types-45 and fmt-types-46 (study: sprain vs strain, ligament vs tendon)"
+   ],
+   "hypothesis": "The sports opening carries the reach of the rankings, and the study payoff converts it: views well above the study median and follows per 1K well above the rankings' 0.44 (aim: 2+).",
+   "judge": "Instagram at 1 and 3 days: follows per 1,000 views (Edits Insights) first, then views, % watched, saves as % of views and shares per person reached."
+  },
+  "credit_card": {
+   "label": "YOU ASKED FOR IT",
+   "handle": "@zspic_e3 + @bettercallchoper",
+   "note": "Comment the next sport you want",
+   "from_line": 0,
+   "color": [
+    0,
+    132,
+    255
+   ]
+  },
+  "caption_first": "You asked for it: @zspic_e3 and @bettercallchoper 🤼",
+  "caption_second": "From the knees video that blew up: kneecap bursitis vs a torn meniscus, the wrestling knee injuries you'll never mix up again.",
+  "youtube_title": "Wrestling knees: kneecap bursitis vs a torn meniscus"
+ }
+]
