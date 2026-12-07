@@ -125,6 +125,16 @@
    "phonemes": "pətˌɛloʊfˈɛmɚɹəl",
    "dictionary": "MW \\pə-ˌte-lō-ˈfe-mə-rəl\\: puh-tel-oh-FEM-uh-rul",
    "kokoro_default": "pˈeɪɾəlˌoʊfmɚɹəl"
+  },
+  "prepatellar": {
+   "phonemes": "pɹˌiːpætˈɛlɚ",
+   "dictionary": "MW pre-pa-tel-lar \\ˌprē-pə-ˈte-lər\\: pree-puh-TEL-er",
+   "kokoro_default": "pɹˌiːpətˈɛlɚ (whisper heard 'prepotellur'; the pæ variant is heard right, fmt-types-77)"
+  },
+  "infrapatellar": {
+   "phonemes": "ˌɪnfɹəpətˈɛlɚ",
+   "dictionary": "MW in-fra-pa-tel-lar \\ˌin-frə-pə-ˈte-lər\\: in-fruh-puh-TEL-er",
+   "kokoro_default": "heard as 'in for patellar' (fmt-types-77)"
   }
  }
 }
