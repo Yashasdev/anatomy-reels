@@ -363,5 +363,34 @@
   ],
   "ask_line": 2,
   "answer_line": 5
+ },
+ {
+  "id": "pelvis-13",
+  "model": "pelvis",
+  "title": "The Pelvis",
+  "highlight": [
+   "Hip bone.l"
+  ],
+  "start_degrees": 0,
+  "distance": 3.2,
+  "question": "Which side of the patient is it?",
+  "choices": [
+   "Left",
+   "Right",
+   "Both sides",
+   "Center"
+  ],
+  "answer_index": 0,
+  "trap_index": 1,
+  "lines": [
+   "The pelvis has two matching halves. Can you tell which is which?",
+   "Watch the glowing hip bone on one side.",
+   "Which side of the patient is it?",
+   "Seen from the front, the patient's left is on our right.",
+   "It's A. The patient's left.",
+   "Why it matters: anatomy uses the patient's left and right."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
  }
 ]

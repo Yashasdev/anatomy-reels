@@ -25,7 +25,9 @@
     "arm",
     "spine",
     "hand",
-    "shoulder"
+    "shoulder",
+    "foot",
+    "neck"
   ],
   "r2": {
     "bucket": "anatomy-ace-reels",

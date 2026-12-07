@@ -366,5 +366,95 @@
   ],
   "ask_line": 2,
   "answer_line": 5
+ },
+ {
+  "id": "thigh-13",
+  "model": "thigh",
+  "title": "Leg Muscles",
+  "highlight": [
+   "Tensor fasciae latae.r"
+  ],
+  "start_degrees": 40,
+  "distance": 1.5,
+  "focus": true,
+  "question": "Which hip muscle tightens the IT band?",
+  "choices": [
+   "Tensor fasciae latae",
+   "Sartorius",
+   "Gluteus medius",
+   "Gracilis"
+  ],
+  "answer_index": 0,
+  "trap_index": 2,
+  "lines": [
+   "A small muscle at the side of your hip tugs a long band down the thigh.",
+   "Watch the glowing muscle on the outer front of the hip.",
+   "Which hip muscle tightens the IT band?",
+   "The gluteus medius sits behind it. This one is smaller and more forward.",
+   "It's A. The tensor fasciae latae.",
+   "Why it matters: it helps steady your hip and knee as you walk."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "thigh-14",
+  "model": "thigh",
+  "title": "Leg Muscles",
+  "highlight": [
+   "Semimembranosus muscle.r"
+  ],
+  "start_degrees": 180,
+  "distance": 1.6,
+  "focus": true,
+  "question": "Which muscle lies under semitendinosus?",
+  "choices": [
+   "Biceps femoris",
+   "Semimembranosus",
+   "Gracilis",
+   "Sartorius"
+  ],
+  "answer_index": 1,
+  "trap_index": 0,
+  "lines": [
+   "Hamstrings sit in layers on the back of your thigh.",
+   "Watch the glowing muscle at the back of the thigh, on the inner side.",
+   "Which muscle lies under semitendinosus?",
+   "The biceps femoris sits on the outer side. This one is on the inner side.",
+   "It's B. The semimembranosus.",
+   "Why it matters: it's one of the hamstrings that bends your knee."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "thigh-15",
+  "model": "thigh",
+  "title": "Leg Muscles",
+  "highlight": [
+   "Gluteus maximus muscle.r"
+  ],
+  "start_degrees": 150,
+  "question": "What does the glowing muscle do?",
+  "choices": [
+   "Bends the knee",
+   "Points the toes",
+   "Pushes the thigh back",
+   "Straightens the knee"
+  ],
+  "answer_index": 2,
+  "trap_index": 0,
+  "lines": [
+   "The biggest muscle in your body is one you sit on.",
+   "Watch the glowing muscle on the back of the hip.",
+   "What does the glowing muscle do?",
+   "Bending the knee is the hamstrings' job. This one works at the hip.",
+   "It's C. It pushes the thigh back.",
+   "Why it matters: it powers you up stairs, hills and out of a chair."
+  ],
+  "ask_line": 2,
+  "answer_line": 4,
+  "distance": 1.8,
+  "focus": true
  }
 ]

@@ -90,5 +90,123 @@
   ],
   "ask_line": 2,
   "answer_line": 5
+ },
+ {
+  "id": "shoulder-04",
+  "model": "shoulder",
+  "title": "The Shoulder",
+  "highlight": [
+   "Subscapularis muscle.r"
+  ],
+  "start_degrees": 0,
+  "distance": 1.6,
+  "focus": true,
+  "question": "Which muscle lies on the blade's front?",
+  "choices": [
+   "Supraspinatus",
+   "Infraspinatus",
+   "Subscapularis",
+   "Teres minor"
+  ],
+  "answer_index": 2,
+  "trap_index": 1,
+  "lines": [
+   "One rotator cuff muscle hides on the front of your shoulder blade.",
+   "Watch the glowing muscle between the shoulder blade and the ribs.",
+   "Which muscle lies on the blade's front?",
+   "The infraspinatus is on the back of the blade. This one is on the front.",
+   "It's C. The subscapularis.",
+   "Why it matters: it's the only cuff muscle that turns your arm inward."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "shoulder-05",
+  "model": "shoulder",
+  "title": "The Shoulder",
+  "highlight": [
+   "Teres minor muscle.r"
+  ],
+  "start_degrees": 180,
+  "distance": 1.6,
+  "focus": true,
+  "question": "Which muscle lies just below infraspinatus?",
+  "choices": [
+   "Supraspinatus",
+   "Subscapularis",
+   "Teres minor",
+   "Deltoid"
+  ],
+  "answer_index": 2,
+  "trap_index": 1,
+  "lines": [
+   "Four muscles steady your shoulder. One hugs the lower edge of the blade.",
+   "Watch the glowing muscle on the back of the shoulder blade.",
+   "Which muscle lies just below infraspinatus?",
+   "The subscapularis is on the front of the blade, not the back.",
+   "It's C. The teres minor.",
+   "Why it matters: like the infraspinatus, it turns your arm outward."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "shoulder-06",
+  "model": "shoulder",
+  "title": "The Shoulder",
+  "highlight": [
+   "Humerus.r"
+  ],
+  "start_degrees": 0,
+  "question": "Which bone holds the shoulder's ball?",
+  "choices": [
+   "Scapula",
+   "Humerus",
+   "Clavicle",
+   "Ulna"
+  ],
+  "answer_index": 1,
+  "trap_index": 0,
+  "lines": [
+   "Your shoulder is a ball-and-socket joint. Which bone is the ball?",
+   "Watch the glowing bone of the upper arm.",
+   "Which bone holds the shoulder's ball?",
+   "The shoulder blade holds the socket. The ball is on the other bone.",
+   "It's B. The humerus.",
+   "Why it matters: ball and socket let your arm swing in many directions."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "shoulder-07",
+  "model": "shoulder",
+  "title": "The Shoulder",
+  "highlight": [
+   "Supraspinatus muscle.r"
+  ],
+  "start_degrees": 180,
+  "distance": 1.6,
+  "focus": true,
+  "question": "What does the glowing muscle do?",
+  "choices": [
+   "Lifts the arm sideways",
+   "Turns the arm inward",
+   "Bends the elbow",
+   "Shrugs the shoulder"
+  ],
+  "answer_index": 0,
+  "trap_index": 1,
+  "lines": [
+   "A muscle at the top of the shoulder blade helps you start a movement.",
+   "Watch the glowing muscle at the top of the shoulder blade.",
+   "What does the glowing muscle do?",
+   "Turning the arm inward is the subscapularis' job, on the front.",
+   "It's A. It lifts the arm sideways.",
+   "Why it matters: it works with the deltoid whenever you raise your arm."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
  }
 ]

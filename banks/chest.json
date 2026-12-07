@@ -435,5 +435,75 @@
   ],
   "ask_line": 2,
   "answer_line": 5
+ },
+ {
+  "id": "chest-13",
+  "model": "chest",
+  "title": "The Rib Cage",
+  "highlight": [
+   "First rib.l",
+   "First rib.r",
+   "Second rib.l",
+   "Second rib.r",
+   "Third rib.l",
+   "Third rib.r",
+   "Fourth rib.l",
+   "Fourth rib.r",
+   "Fifth rib.l",
+   "Fifth rib.r",
+   "Sixth rib.l",
+   "Sixth rib.r",
+   "Seventh rib.l",
+   "Seventh rib.r"
+  ],
+  "start_degrees": 0,
+  "question": "How many pairs of true ribs are there?",
+  "choices": [
+   "7",
+   "5",
+   "9",
+   "12"
+  ],
+  "answer_index": 0,
+  "trap_index": 3,
+  "lines": [
+   "Some of your ribs reach the breastbone on their own. Count the pairs.",
+   "Watch the glowing ribs that reach the breastbone through cartilage.",
+   "How many pairs of true ribs are there?",
+   "You have 12 pairs of ribs. Only the upper ones reach the sternum.",
+   "It's A. Seven pairs.",
+   "Why it matters: they anchor the rib cage to the breastbone at the front."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "chest-14",
+  "model": "chest",
+  "title": "The Rib Cage",
+  "highlight": [
+   "Seventh rib.l",
+   "Seventh rib.r"
+  ],
+  "start_degrees": 0,
+  "question": "Which rib pair is the last true rib?",
+  "choices": [
+   "Fifth",
+   "Sixth",
+   "Seventh",
+   "Eighth"
+  ],
+  "answer_index": 2,
+  "trap_index": 3,
+  "lines": [
+   "True ribs reach the breastbone. One pair is the last of them.",
+   "Watch the glowing pair of ribs low on the breastbone.",
+   "Which rib pair is the last true rib?",
+   "The eighth rib joins the cartilage above it instead of the sternum.",
+   "It's C. The seventh.",
+   "Why it matters: it marks where the true ribs end and the false ribs begin."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
  }
 ]

@@ -453,5 +453,37 @@
   ],
   "ask_line": 2,
   "answer_line": 5
+ },
+ {
+  "id": "spine-14",
+  "model": "spine",
+  "title": "The Spine",
+  "highlight": [
+   "Vertebra L1",
+   "Vertebra L2",
+   "Vertebra L3",
+   "Vertebra L4",
+   "Vertebra L5"
+  ],
+  "start_degrees": 90,
+  "question": "Which section has the biggest vertebrae?",
+  "choices": [
+   "Cervical",
+   "Thoracic",
+   "Coccygeal",
+   "Lumbar"
+  ],
+  "answer_index": 3,
+  "trap_index": 1,
+  "lines": [
+   "Your lower back carries the most weight of any part of your spine.",
+   "Watch the glowing section of the spine, just above the pelvis.",
+   "Which section has the biggest vertebrae?",
+   "Thoracic vertebrae are smaller and join the ribs. These are larger.",
+   "It's D. The lumbar vertebrae.",
+   "Why it matters: they carry a lot of body weight, so they're the thickest."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
  }
 ]

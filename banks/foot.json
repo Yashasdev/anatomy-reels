@@ -1,0 +1,126 @@
+[
+ {
+  "id": "foot-01",
+  "model": "foot",
+  "title": "The Foot",
+  "highlight": [
+   "Calcaneal tendon.r"
+  ],
+  "start_degrees": 150,
+  "distance": 1.6,
+  "focus": true,
+  "question": "Which tendon is glowing?",
+  "choices": [
+   "Patellar tendon",
+   "Achilles tendon",
+   "Quadriceps tendon",
+   "Hamstring tendon"
+  ],
+  "answer_index": 1,
+  "trap_index": 0,
+  "lines": [
+   "The strongest tendon in your body runs down the back of your ankle.",
+   "Watch the glowing cord above the heel.",
+   "Which tendon is glowing?",
+   "The patellar tendon is at the knee. This one ends at the heel bone.",
+   "It's B. The Achilles tendon, also called the calcaneal tendon.",
+   "Why it matters: it links your calf muscles to your heel bone."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "foot-02",
+  "model": "foot",
+  "title": "The Foot",
+  "highlight": [
+   "Talus.r"
+  ],
+  "start_degrees": 90,
+  "distance": 1.6,
+  "focus": true,
+  "question": "Which bone sits on top of the heel bone?",
+  "choices": [
+   "Cuboid",
+   "Navicular",
+   "Talus",
+   "Medial cuneiform"
+  ],
+  "answer_index": 2,
+  "trap_index": 1,
+  "lines": [
+   "Your shin bones rest on one small bone in the ankle. Name it.",
+   "Watch the glowing bone just below the shin bones.",
+   "Which bone sits on top of the heel bone?",
+   "The navicular is in front of it, on the inner side of the foot.",
+   "It's C. The talus.",
+   "Why it matters: it links the shin bones to the foot at the ankle joint."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "foot-03",
+  "model": "foot",
+  "title": "The Foot",
+  "highlight": [
+   "Calcaneus.r"
+  ],
+  "start_degrees": 90,
+  "distance": 1.6,
+  "focus": true,
+  "question": "What's its everyday name?",
+  "choices": [
+   "Heel bone",
+   "Ankle bone",
+   "Arch bone",
+   "Sole bone"
+  ],
+  "answer_index": 0,
+  "trap_index": 1,
+  "lines": [
+   "You feel this bone every time you step down on your heel.",
+   "Watch the glowing bone at the back of the foot.",
+   "What's its everyday name?",
+   "The ankle bone sits above it. This one forms the base of the heel.",
+   "It's A. The heel bone, or calcaneus.",
+   "Why it matters: it's the largest bone of the foot."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "foot-04",
+  "model": "foot",
+  "title": "The Foot",
+  "highlight": [
+   "First metatarsal bone.r",
+   "Second metatarsal bone.r",
+   "Third metatarsal bone.r",
+   "Fourth metatarsal bone.r",
+   "Fifth metatarsal bone.r"
+  ],
+  "start_degrees": 90,
+  "distance": 2.0,
+  "focus": true,
+  "question": "How many metatarsals are glowing?",
+  "choices": [
+   "3",
+   "4",
+   "7",
+   "5"
+  ],
+  "answer_index": 3,
+  "trap_index": 2,
+  "lines": [
+   "The long bones in the middle of your foot come in a set. How many?",
+   "Watch the glowing bones between the ankle and the toes.",
+   "How many metatarsals are glowing?",
+   "The seven tarsal bones are the ankle-side bones behind these.",
+   "It's D. Five.",
+   "Why it matters: one metatarsal sits behind each toe."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ }
+]

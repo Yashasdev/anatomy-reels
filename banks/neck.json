@@ -1,0 +1,121 @@
+[
+ {
+  "id": "neck-01",
+  "model": "neck",
+  "title": "The Neck",
+  "highlight": [
+   "Upper trapezius muscle.r",
+   "Middle trapezius muscle.r",
+   "Lower trapezius muscle.r"
+  ],
+  "start_degrees": 180,
+  "question": "Which big muscle is glowing?",
+  "choices": [
+   "Deltoid",
+   "Trapezius",
+   "Latissimus dorsi",
+   "Pectoralis major"
+  ],
+  "answer_index": 1,
+  "trap_index": 0,
+  "lines": [
+   "This kite-shaped muscle runs from your neck to mid-back.",
+   "Watch the glowing muscle across the back of the neck and shoulder.",
+   "Which big muscle is glowing?",
+   "The deltoid caps the shoulder. This muscle spans the neck and upper back.",
+   "It's B. The trapezius.",
+   "Why it matters: it moves the shoulder blade and tilts the head back."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "neck-02",
+  "model": "neck",
+  "title": "The Neck",
+  "highlight": [
+   "Occipital bone"
+  ],
+  "start_degrees": 160,
+  "distance": 2.5,
+  "question": "Which skull bone rests on the atlas?",
+  "choices": [
+   "Frontal",
+   "Parietal",
+   "Occipital",
+   "Temporal"
+  ],
+  "answer_index": 2,
+  "trap_index": 1,
+  "lines": [
+   "Your skull sits on your spine. Which skull bone makes the contact?",
+   "Watch the glowing bone at the back and base of the skull.",
+   "Which skull bone rests on the atlas?",
+   "The parietal bones form the top and sides. This one is lower.",
+   "It's C. The occipital bone.",
+   "Why it matters: its base joins the atlas at the nodding joint."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "neck-03",
+  "model": "neck",
+  "title": "The Neck",
+  "highlight": [
+   "Mandible"
+  ],
+  "start_degrees": 0,
+  "question": "Which skull bone moves when you chew?",
+  "choices": [
+   "Mandible",
+   "Maxilla",
+   "Zygomatic",
+   "Frontal"
+  ],
+  "answer_index": 0,
+  "trap_index": 1,
+  "lines": [
+   "Almost every bone in your skull is locked in place. One is not.",
+   "Watch the glowing bone of the lower face.",
+   "Which skull bone moves when you chew?",
+   "The maxilla holds the upper teeth and stays fixed to the skull.",
+   "It's A. The mandible.",
+   "Why it matters: it hinges at the joint beside your ear."
+  ],
+  "ask_line": 2,
+  "answer_line": 4,
+  "distance": 1.8,
+  "focus": true
+ },
+ {
+  "id": "neck-04",
+  "model": "neck",
+  "title": "The Neck",
+  "highlight": [
+   "Atlas (C1)"
+  ],
+  "start_degrees": 90,
+  "distance": 1.5,
+  "focus": true,
+  "question": "Which vertebra lets you nod yes?",
+  "choices": [
+   "Axis",
+   "Atlas",
+   "Vertebra C7",
+   "Vertebra T1"
+  ],
+  "answer_index": 1,
+  "trap_index": 0,
+  "lines": [
+   "Nod your head yes. The motion happens at the top of your neck.",
+   "Watch the glowing ring of bone at the very top of the spine.",
+   "Which vertebra lets you nod yes?",
+   "The axis below it lets you turn your head to say no.",
+   "It's B. The atlas.",
+   "Why it matters: it holds up the skull and joins it at the nodding joint."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ }
+]
