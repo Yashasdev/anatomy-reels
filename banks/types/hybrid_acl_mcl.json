@@ -32,7 +32,8 @@
     "sound": "pop",
     "lines": [
      "[ACL](ˌeɪsˌiːˈɛl), the anterior cruciate ligament, deep inside your knee.",
-     "It keeps your shin from sliding forward. Most are torn in a no-contact twist."
+     "It keeps your shin from sliding forward.",
+     "Most are torn in a no-contact twist."
     ],
     "show": {
      "model": "knee",
@@ -218,7 +219,7 @@
     ],
     "sound": "thud",
     "lines": [
-     "MCL, the medial collateral ligament, on the inner side of your knee.",
+     "MCL, the medial collateral ligament, on the inner side.",
      "It stops your knee caving in. A tackle to the outside can [tear](tˈɛɹ) it."
     ],
     "show": {
@@ -596,7 +597,7 @@
     ],
     "sound": "none",
     "lines": [
-     "LCL runs down the outer side. Collateral means alongside: M in, L out."
+     "LCL, on the outer side. Collateral means alongside: M in, L out."
     ],
     "show": {
      "model": "knee",

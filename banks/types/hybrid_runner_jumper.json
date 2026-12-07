@@ -31,7 +31,8 @@
     ],
     "sound": "thud",
     "lines": [
-     "Runner's knee. A dull ache around or behind your kneecap, worse on stairs.",
+     "Runner's knee. A dull ache around or behind your kneecap.",
+     "It gets worse on stairs.",
      "Textbook name: [patellofemoral](pətˌɛloʊfˈɛmɚɹəl) pain syndrome."
     ],
     "show": {
@@ -454,8 +455,8 @@
     ],
     "sound": "none",
     "lines": [
-     "Exam trap: both cause pain at the front. Around the kneecap is runner's,",
-     "just below it is jumper's."
+     "Exam trap: both cause pain at the front.",
+     "Around the kneecap is runner's, just below it is jumper's."
     ],
     "show": {
      "model": "knee",
@@ -531,7 +532,7 @@
     ],
     "sound": "thud",
     "lines": [
-     "IT band syndrome. Runners get this one too, on the outside of the knee,",
+     "IT band syndrome. Runners get this one too, outside the knee,",
      "where a long band of tissue crosses it."
     ],
     "show": {
