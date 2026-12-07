@@ -228,8 +228,8 @@
     ],
     "sound": "thud",
     "lines": [
-     "[#5](nˈʌmbɚ fˈaɪv), triple jump. Each blue arrow is a landing:",
-     "in one study, about [15](fˈɪftˈiːn) times body weight hit the foot."
+     "[#5](nˈʌmbɚ fˈaɪv), triple jump. Each blue arrow is a landing.",
+     "In one study, the biggest hit the foot with about [15](fˈɪftˈiːn) times body weight."
     ],
     "show": {
      "model": "skeleton",
@@ -1076,7 +1076,7 @@
     "sound": "pop",
     "lines": [
      "[#2](nˈʌmbɚ tˈuː), handball. Plant and cut at full speed, and the ACL can [tear](tˈɛɹ).",
-     "In one elite league, women had [5](fˈaɪv) times the men's ACL injury rate."
+     "In elite Norwegian handball, women had [5](fˈaɪv) times the men's ACL rate."
     ],
     "show": {
      "model": "knee",
@@ -1237,7 +1237,7 @@
     "label": "#1 WRESTLING",
     "chart": [
      "#1 Wrestling",
-     "1 in 4 match injuries"
+     "~1 in 4 match injuries"
     ],
     "sound": "thud",
     "lines": [
