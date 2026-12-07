@@ -36,9 +36,10 @@ INDEXES = {
 def test_stock_counts_ready_videos_in_days():
     s = stock.count(HIST, INDEXES, [{"id": "fmt-types-25", "kind": "types", "status": "waiting"}], NOW)
     assert s["types"]["ready"] == ["fmt-types-23"] and s["types"]["held"] == ["fmt-types-24"]
-    assert s["types"]["days"] == 0.5 and s["types"]["days_with_renders"] == 1.0  # Types need 2 a day
+    need = stock.per_day()["types"]  # Types need 3.5 a day from Dec 7, 2026
+    assert s["types"]["days"] == round(1 / need, 1) and s["types"]["days_with_renders"] == round(2 / need, 1)
     assert s["types"]["queued_posts"] == ["fmt-types-17"]
-    assert s["deepdive"]["ready"] == ["dd-knuckle-crack"] and s["deepdive"]["days"] == 1.0
+    assert s["deepdive"]["ready"] == ["dd-knuckle-crack"] and s["deepdive"]["days"] == round(1 / stock.per_day()["deepdive"], 1)
     assert "myth" not in s  # dropped formats aren't stock
     assert stock.low(s, 3) == ["types", "diagnose", "deepdive"]
     # a held video Yashas's rule approved counts
@@ -198,8 +199,8 @@ def test_deep_dives_jump_the_queue_and_refill_early():
     waiting = [{"id": "fmt-types-50", "kind": "types"}, {"id": "dd-onetake-osmosis", "kind": "deepdive"}]
     assert studio.next_job(waiting, 2.0, {"deepdive": 1.0, "types": 4.5})["id"] == "dd-onetake-osmosis"
     assert studio.next_job(waiting, 2.0, {"deepdive": 4.0, "types": 4.5})["id"] == "fmt-types-50"
-    s = {"types": {"days_with_renders": 8.0}, "deepdive": {"days_with_renders": 8.0}, "diagnose": {"days_with_renders": 6.0}}
-    assert stock.to_write(s) == ["deepdive", "diagnose"]
+    s = {"types": {"days_with_renders": 12.0}, "deepdive": {"days_with_renders": 8.0}, "diagnose": {"days_with_renders": 6.0}}
+    assert stock.to_write(s) == ["deepdive", "diagnose"]  # every format refills under 10 days from Dec 7
 
 
 def test_labelout_only_fails_when_a_label_cannot_fit():
@@ -212,3 +213,22 @@ def test_a_shell_loop_that_mentions_blender_is_not_a_render():
     loop = "  17351 /bin/zsh /bin/zsh -c until grep -q 'Blender failed' log; do sleep 30; done"
     assert studio.busy(loop) is None
     assert studio.busy("  105 /bin/bash /bin/bash scripts/render_experiments.sh")
+
+
+def test_at_most_one_sports_ranking_a_day():
+    hist = [quiz(f"2026-12-08T{t}:00-05:00", f"q{i}") for i, t in enumerate(["09:30", "12:30", "16:00", "18:00", "20:00"])]
+    vids = [{"id": "fmt-types-55", "title": "Top 5 sports hardest on your knees", "_fmt": "types", "_goal": "reach"},
+            {"id": "fmt-types-56", "title": "Top 5 sports that build the strongest bones", "_fmt": "types", "_goal": "reach"},
+            {"id": "fmt-types-17", "title": "Every way you can hurt your knee", "_fmt": "types", "_goal": "reach"}]
+    pairs = studio.pick_slots(vids, hist, NOW, {}, False, mix={"from": "2026-12-08", "study": 3, "reach": 2, "sports": 1})
+    picked = [i for _, i in pairs]
+    assert "fmt-types-17" in picked and sum(i in ("fmt-types-55", "fmt-types-56") for i in picked) == 1
+
+
+def test_deep_dives_every_other_day_from_dec_8(monkeypatch):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from anatomy import series
+    tz = ZoneInfo("America/New_York")
+    got = [series.series_for(datetime(2026, 12, d, 18, 0, tzinfo=tz)) for d in (7, 8, 9, 10)]
+    assert got == ["deepdive", "deepdive", None, "deepdive"]

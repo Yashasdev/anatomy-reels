@@ -1,0 +1,546 @@
+[
+ {
+  "id": "fmt-types-64",
+  "scene": "parts",
+  "for": "A&P, nursing, pre-med, dental and PT students before a skull practical, where sphenoid vs ethmoid and maxilla vs mandible are the classic mix-ups. They send it to their lab partner before the practical (help: PEST OF 6, a trick for each bone and the exam traps), and the closing chart is a study sheet worth saving.",
+  "title": "Sphenoid vs ethmoid: 8 skull bone names you'll never mix up again",
+  "question": "Sphenoid vs Ethmoid. Which one did you get wrong?",
+  "hook": "[Sphenoid](sfˈiːnɔɪd) versus [ethmoid](ˈɛθmɔɪd). You'll never mix them up again.",
+  "hook_title": "SPHENOID VS ETHMOID",
+  "intro": "8 skull bone names. The cranium's six spell PEST OF.",
+  "flash": [
+   "ethmoid",
+   "sphenoid",
+   "parietal",
+   "occipital",
+   "mandible"
+  ],
+  "types": [
+   {
+    "name": "parietal",
+    "label": "PARIETAL",
+    "chart": [
+     "Parietal",
+     "a pair: the walls"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Parietal](pəɹˈaɪɪɾəl). A pair of bones, the top and sides of your skull.",
+     "Parietal comes from the Latin for wall."
+    ],
+    "show": {
+     "model": "head",
+     "orient": [
+      35,
+      0,
+      60
+     ],
+     "frame": [
+      [
+       -0.075,
+       -0.101,
+       1.496
+      ],
+      [
+       0.075,
+       0.104,
+       1.706
+      ]
+     ],
+     "lit": [
+      "Parietal bone.l",
+      "Parietal bone.r"
+     ],
+     "ghost": [],
+     "pin": {
+      "part": "Parietal bone.r",
+      "at": [
+       0.3,
+       0.5,
+       0.9
+      ]
+     },
+     "focus": {
+      "part": "Parietal bone.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "ethmoid",
+    "label": "ETHMOID",
+    "chart": [
+     "Ethmoid",
+     "a sieve, by the eyes"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Ethmoid](ˈɛθmɔɪd). A small, light bone between your eye sockets.",
+     "Ethmoid means sieve: your smell nerves pass through its tiny holes."
+    ],
+    "show": {
+     "model": "head",
+     "orient": [
+      62,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.075,
+       -0.101,
+       1.496
+      ],
+      [
+       0.075,
+       0.104,
+       1.706
+      ]
+     ],
+     "lit": [
+      "Ethmoid bone"
+     ],
+     "ghost": [
+      "Frontal bone",
+      "Parietal bone.l",
+      "Parietal bone.r"
+     ],
+     "pin": {
+      "part": "Ethmoid bone",
+      "at": [
+       0.5,
+       0.3,
+       1.0
+      ]
+     },
+     "focus": {
+      "part": "Ethmoid bone",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 0.0,
+     "ghost_alpha": 0.12
+    }
+   },
+   {
+    "name": "sphenoid",
+    "label": "SPHENOID",
+    "chart": [
+     "Sphenoid",
+     "butterfly; keystone"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Sphenoid](sfˈiːnɔɪd). A butterfly-shaped bone behind your eyes.",
+     "Exam trap: it touches every other cranial bone. It's the keystone."
+    ],
+    "show": {
+     "model": "head",
+     "orient": [
+      62,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.075,
+       -0.101,
+       1.496
+      ],
+      [
+       0.075,
+       0.104,
+       1.706
+      ]
+     ],
+     "lit": [
+      "Sphenoid bone"
+     ],
+     "ghost": [
+      "Frontal bone",
+      "Parietal bone.l",
+      "Parietal bone.r"
+     ],
+     "pin": {
+      "part": "Sphenoid bone",
+      "at": [
+       0.2,
+       0.5,
+       1.0
+      ]
+     },
+     "focus": {
+      "part": "Sphenoid bone",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.0,
+     "ghost_alpha": 0.12
+    }
+   },
+   {
+    "name": "temporal",
+    "label": "TEMPORAL",
+    "chart": [
+     "Temporal",
+     "a pair, by the ears"
+    ],
+    "sound": "none",
+    "lines": [
+     "Temporal. A pair at your temples, around your ears.",
+     "Each holds an ear canal, and the bump behind your ear."
+    ],
+    "show": {
+     "model": "head",
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.075,
+       -0.101,
+       1.496
+      ],
+      [
+       0.075,
+       0.104,
+       1.706
+      ]
+     ],
+     "lit": [
+      "Temporal bone.l",
+      "Temporal bone.r"
+     ],
+     "ghost": [],
+     "pin": {
+      "part": "Temporal bone.r",
+      "at": [
+       0.0,
+       0.5,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Temporal bone.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "occipital",
+    "label": "OCCIPITAL",
+    "chart": [
+     "Occipital",
+     "back, the big hole"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Occipital](ɑːksˈɪpɪɾəl). The back and base of your skull.",
+     "Its big hole is where your brainstem meets your spinal cord."
+    ],
+    "show": {
+     "model": "head",
+     "orient": [
+      -25,
+      0,
+      160
+     ],
+     "frame": [
+      [
+       -0.075,
+       -0.101,
+       1.496
+      ],
+      [
+       0.075,
+       0.104,
+       1.706
+      ]
+     ],
+     "lit": [
+      "Occipital bone"
+     ],
+     "ghost": [],
+     "pin": {
+      "part": "Occipital bone",
+      "at": [
+       0.5,
+       1.0,
+       0.6
+      ]
+     },
+     "focus": {
+      "part": "Occipital bone",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "frontal",
+    "label": "FRONTAL",
+    "chart": [
+     "Frontal",
+     "forehead, eye roofs"
+    ],
+    "sound": "none",
+    "lines": [
+     "Frontal. Your forehead, and the roofs of your eye sockets.",
+     "That's PEST OF 6: six names, eight bones."
+    ],
+    "show": {
+     "model": "head",
+     "orient": [
+      0,
+      0,
+      20
+     ],
+     "frame": [
+      [
+       -0.075,
+       -0.101,
+       1.496
+      ],
+      [
+       0.075,
+       0.104,
+       1.706
+      ]
+     ],
+     "lit": [
+      "Frontal bone"
+     ],
+     "ghost": [],
+     "pin": {
+      "part": "Frontal bone",
+      "at": [
+       0.5,
+       0.0,
+       0.7
+      ]
+     },
+     "focus": {
+      "part": "Frontal bone",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "maxilla",
+    "label": "MAXILLA",
+    "chart": [
+     "Maxilla",
+     "upper jaw, stays put"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Maxilla](mæksˈɪlə). Your upper jaw. It holds your upper teeth and never moves."
+    ],
+    "show": {
+     "model": "head",
+     "orient": [
+      0,
+      0,
+      25
+     ],
+     "frame": [
+      [
+       -0.075,
+       -0.101,
+       1.496
+      ],
+      [
+       0.075,
+       0.104,
+       1.706
+      ]
+     ],
+     "lit": [
+      "Maxilla.l",
+      "Maxilla.r"
+     ],
+     "ghost": [],
+     "pin": {
+      "part": "Maxilla.r",
+      "at": [
+       0.4,
+       0.0,
+       0.3
+      ]
+     },
+     "focus": {
+      "part": "Maxilla.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "mandible",
+    "label": "MANDIBLE",
+    "chart": [
+     "Mandible",
+     "lower jaw: it moves"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Mandible](mˈændɪbəl). Your lower jaw, the only skull bone that moves to chew.",
+     "Upper is [maxilla](mæksˈɪlə). Lower is [mandible](mˈændɪbəl)."
+    ],
+    "show": {
+     "model": "head",
+     "orient": [
+      0,
+      0,
+      65
+     ],
+     "frame": [
+      [
+       -0.075,
+       -0.101,
+       1.496
+      ],
+      [
+       0.075,
+       0.104,
+       1.706
+      ]
+     ],
+     "lit": [
+      "Mandible"
+     ],
+     "ghost": [],
+     "pin": {
+      "part": "Mandible",
+      "at": [
+       0.5,
+       0.0,
+       0.15
+      ]
+     },
+     "focus": {
+      "part": "Mandible",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.0,
+     "moves": [
+      {
+       "parts": [
+        "Mandible"
+       ],
+       "pivot": {
+        "xyz": [
+         0.0,
+         -0.004,
+         1.565
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.6,
+         10,
+         0,
+         0
+        ],
+        [
+         1.2,
+         0,
+         0,
+         0
+        ],
+        [
+         1.8,
+         10,
+         0,
+         0
+        ],
+        [
+         2.4,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "outro": [
+   "Which one did *you* get wrong?",
+   "Save this for your practical, and follow for [#17](nˈʌmbɚ sˌɛvəntˈiːn).",
+   "Send this to your lab partner before the practical."
+  ],
+  "grid_title": "SPHENOID VS ETHMOID",
+  "why": "The cranium has 8 bones: frontal (1), parietal (2), temporal (2), occipital (1), sphenoid (1) and ethmoid (1). A common mnemonic for the six names is PEST OF 6: Parietal, Ethmoid, Sphenoid, Temporal, Occipital, Frontal (six names, eight bones because the parietal and temporal bones are pairs). Sphenoid: Greek sphenoeides, wedge-shaped; often described as butterfly- or bat-shaped; it lies in the middle of the skull base behind the eyes (forming part of the orbits) and articulates with all the other cranial bones, so it is called the keystone of the cranial floor. Ethmoid: Greek ethmos, sieve; a light, delicate bone between the orbits forming part of the nasal cavity; its cribriform plate is perforated by small holes through which the olfactory nerve fibres pass. Parietal bones: a pair forming most of the roof and sides of the cranium; Latin paries, wall. Temporal bones: a pair forming the lower sides of the skull around the ears (the temples); each contains the external acoustic meatus (ear canal) and has the mastoid process, the bump behind the ear. Occipital bone: the back and base of the skull; its foramen magnum is the large opening where the brainstem (medulla oblongata) is continuous with the spinal cord. Frontal bone: the forehead and the roofs of the orbits (eye sockets). Maxilla (a pair fused in the midline): the upper jaw, holding the upper teeth; it does not move independently of the skull. Mandible: the lower jaw, the only skull bone that moves freely (at the temporomandibular joints), as in chewing.",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull",
+   "https://teachmeanatomy.info/head/osteology/skull/",
+   "https://teachmeanatomy.info/head/osteology/sphenoid/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK499834/",
+   "https://www.etymonline.com/word/ethmoid",
+   "https://www.etymonline.com/word/parietal"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your lab partner before the practical 📚",
+  "music": "ambient-5",
+  "caption_extra": "Never Mix Them Up Again #16. Follow for #17 👀",
+  "goal": "study"
+ }
+]
