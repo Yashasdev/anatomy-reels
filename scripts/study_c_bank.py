@@ -69,6 +69,11 @@ SARN, GRAN = "[sartorius](sɑːɹtˈɔːɹiəs)", "[gracilis](ɡɹˈæsɪlɪs)"
 STL = "[semitendinosus](sˌɛmitˌɛndɪnˈoʊsʌs)"
 
 
+def glow(lit):
+    """Organ tissue ignores "lit", so the named part glows warm yellow instead (as the adrenal glands do in #18)."""
+    return [{"parts": list(lit), "color": [1.0, 0.78, 0.22], "keys": [[0, 0.0], [0.5, 1.4]]}]
+
+
 # --- fmt-types-74: cerebrum vs cerebellum (model "brain", in brain-tissue colour; the right side faces the camera) ---
 BRAIN = PARTS["brain"]
 CEREBELLUM = [p for p in BRAIN if any(k in p for k in (
@@ -91,20 +96,21 @@ BRAIN_FRAME = [[-0.07, -0.085, 1.52], [0.07, 0.1, 1.7]]  # fmt-types-16's brain 
 LEFT_HALF = [p for p in BRAIN if not p.endswith(".r")]  # the right half taken away: the cut face shows the middle
 
 
-def brain(lit, pin_part, at, orient=(0, 0, 90), zoom=0.8, parts=None, **extra):
+def brain(lit, pin_part, at, orient=(0, 0, 90), zoom=0.6, parts=None, **extra):
     shown = parts or BRAIN
     return {"model": "brain", "parts": shown, "orient": list(orient), "frame": BRAIN_FRAME, "lit": list(lit),
-            "organ": {"tissue": {p: "brain" for p in shown}}, "pin": pt(pin_part, list(at)), "zoom": zoom,
+            "organ": {"tissue": {p: "brain" for p in shown}, "glow": glow(lit)}, "pin": pt(pin_part, list(at)),
+            "zoom": zoom,
             "chart_t": 0.0, **extra}
 
 
-CEREBRUM_SHOW = brain(CEREBRUM, "Superior parietal lobule.r", (0.5, 0.5, 1.0), zoom=0.95)
-CEREBELLUM_SHOW = brain(CEREBELLUM, "Posterior quadrangular lobule.r", (0.5, 1.0, 0.5), (0, 0, 125), zoom=0.7)
+CEREBRUM_SHOW = brain(CEREBRUM, "Superior parietal lobule.r", (0.5, 0.5, 1.0), zoom=0.75)
+CEREBELLUM_SHOW = brain(CEREBELLUM, "Posterior quadrangular lobule.r", (0.5, 1.0, 0.5), (0, 0, 125), zoom=0.55)
 FRONTAL_SHOW = brain(FRONTAL, "Middle frontal gyrus.r", (0.5, 0.2, 0.7), (0, 0, 70))
 PARIETAL_SHOW = brain(PARIETAL, "Superior parietal lobule.r", (0.5, 0.5, 0.9), (0, 0, 100))
 TEMPORAL_SHOW = brain(TEMPORAL, "Middle temporal gyrus.r", (0.2, 0.5, 0.5), (0, 0, 90))
-OCCIPITAL_SHOW = brain(OCCIPITAL, "Occipital pole.r", (0.3, 1.0, 0.5), (0, 0, 140), zoom=0.75)
-STEM_SHOW = brain([p for p in STEM if p.endswith(".l")], "Pons.l", (1.0, 0.3, 0.5), (0, 0, -90), zoom=0.7, parts=LEFT_HALF)
+OCCIPITAL_SHOW = brain(OCCIPITAL, "Occipital pole.r", (0.3, 1.0, 0.5), (0, 0, 140), zoom=0.6)
+STEM_SHOW = brain([p for p in STEM if p.endswith(".l")], "Pons.l", (1.0, 0.3, 0.5), (0, 0, -90), zoom=0.55, parts=LEFT_HALF)
 CB = "[Cerebellum](sɛɹɪbˈɛləm)"
 CR = "[Cerebrum](səɹˈiːbɹəm)"
 CRL = "[cerebrum](səɹˈiːbɹəm)"
@@ -124,7 +130,7 @@ def heart(lit, pin, orient=(0, 0, -25), zoom=0.85, **extra):
     return {"model": "heart_vessels", "parts": HEART_PARTS, "orient": list(orient), "frame": HEART_FRAME,
             "smooth": CHAMBERS, "lit": list(lit),
             "organ": {"tissue": {**{c: "myocardium" for c in CHAMBERS}, **VESSEL_TISSUE},
-                      "alpha": {v: 0.5 for v in VESSEL_TISSUE}, "heart": HEART},
+                      "alpha": {v: 0.5 for v in VESSEL_TISSUE}, "heart": HEART, "glow": glow(lit)},
             "pin": pin, "focus": {"xyz": [0.02, -0.03, 1.29]}, "zoom": zoom, "chart_t": 0.0, **extra}
 
 

@@ -1,0 +1,656 @@
+[
+ {
+  "id": "fmt-types-76",
+  "scene": "parts",
+  "for": "A&P, nursing, pre-med, PT, podiatry and athletic-training students before a bone practical, where the 7 tarsals and talus vs calcaneus are the classic foot questions (the sequel to the 8 wrist bones, #15). They send it to their lab partner before the practical (help: the Tiger Cubs Need MILC mnemonic, a trick for each bone and the 7 tarsals vs 8 carpals trap), and the closing chart is a study sheet worth saving.",
+  "title": "Talus vs calcaneus: all 7 tarsal bones you'll never mix up again",
+  "question": "Talus vs Calcaneus. Which one did you have backwards?",
+  "hook": "[Talus](tˈeɪləs) versus [calcaneus](kˌælkˈeɪniəs). You'll never mix them up again.",
+  "hook_title": "TALUS VS CALCANEUS",
+  "intro": "All 7 tarsal bones, from your heel forward.",
+  "flash": [
+   "talus",
+   "calcaneus",
+   "navicular",
+   "cuboid",
+   "tarsals"
+  ],
+  "types": [
+   {
+    "name": "talus",
+    "label": "TALUS",
+    "chart": [
+     "Talus",
+     "on top: shin sits on it"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Talus](tˈeɪləs). On top, at the back of your foot. Your shin bone sits on it.",
+     "It's part of your ankle joint. Not one muscle attaches to it."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.2
+      ]
+     ],
+     "lit": [
+      "Talus.r"
+     ],
+     "ghost": [
+      "Fibula.r"
+     ],
+     "pin": {
+      "part": "Talus.r",
+      "at": [
+       0.5,
+       0.5,
+       1.0
+      ]
+     },
+     "focus": {
+      "part": "Talus.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.4,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "calcaneus",
+    "label": "CALCANEUS",
+    "chart": [
+     "Calcaneus",
+     "the heel, the biggest"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Calcaneus](kælkˈeɪniəs). Right under it: your heel bone, the biggest in your foot.",
+     "Your Achilles tendon pulls on its back.",
+     "Exam trap: the talus is on top. The calcaneus is the heel."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      0,
+      0,
+      110
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.2
+      ]
+     ],
+     "lit": [
+      "Calcaneus.r"
+     ],
+     "ghost": [
+      "Fibula.r"
+     ],
+     "pin": {
+      "part": "Calcaneus.r",
+      "at": [
+       0.5,
+       1.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Calcaneus.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "navicular",
+    "label": "NAVICULAR",
+    "chart": [
+     "Navicular",
+     "a boat, inner side"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Navicular](nəvˈɪkjʊlɚ). In front of the talus, on the inner side. Its name means little boat.",
+     "The [scaphoid](skˈæːfɔɪd) in your wrist is named for a boat, too."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -80
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.2
+      ]
+     ],
+     "lit": [
+      "Navicular bone.r"
+     ],
+     "ghost": [],
+     "pin": {
+      "part": "Navicular bone.r",
+      "at": [
+       1.0,
+       0.5,
+       0.6
+      ]
+     },
+     "focus": {
+      "part": "Navicular bone.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.4,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "cuneiforms",
+    "label": "CUNEIFORMS",
+    "chart": [
+     "3 cuneiforms",
+     "wedges: M, I, L"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Cuneiforms](kjˈuːnɪəfɔːɹmz). Three of them: medial, intermediate and lateral.",
+     "[Cuneiform](kjˈuːnɪəfɔːɹm) means wedge. They sit in a row in front of the navicular."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      55,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.09,
+       0.0
+      ],
+      [
+       -0.05,
+       0.02,
+       0.08
+      ]
+     ],
+     "lit": [
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r"
+     ],
+     "ghost": [],
+     "pin": {
+      "part": "Intermediate cuneiform bone.r",
+      "at": [
+       0.5,
+       0.5,
+       1.0
+      ]
+     },
+     "focus": {
+      "part": "Intermediate cuneiform bone.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "cuboid",
+    "label": "CUBOID",
+    "chart": [
+     "Cuboid",
+     "a cube, outer side"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Cuboid](kjˈuːbɔɪd). A cube on the outer side, in front of your heel bone.",
+     "It meets the long bones of your fourth and fifth toes."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      0,
+      0,
+      75
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.2
+      ]
+     ],
+     "lit": [
+      "Cuboid bone.r"
+     ],
+     "ghost": [
+      "Fibula.r"
+     ],
+     "pin": {
+      "part": "Cuboid bone.r",
+      "at": [
+       0.0,
+       0.5,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Cuboid bone.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.42,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "tarsals",
+    "label": "ALL TARSALS",
+    "chart": [
+     "7 tarsals",
+     "Tiger Cubs Need MILC"
+    ],
+    "sound": "none",
+    "lines": [
+     "All seven tarsals: Tiger Cubs Need MILC.",
+     "Exam trap: seven tarsals in your foot, but eight carpals in your wrist."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      25,
+      0,
+      70
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.14,
+       0.0
+      ],
+      [
+       -0.03,
+       0.1,
+       0.25
+      ]
+     ],
+     "lit": [
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r"
+     ],
+     "ghost": [
+      "Fibula.r"
+     ],
+     "pin": {
+      "part": "Navicular bone.r",
+      "at": [
+       0.5,
+       0.5,
+       1.0
+      ]
+     },
+     "focus": {
+      "part": "Navicular bone.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "metatarsals",
+    "label": "METATARSALS",
+    "chart": [
+     "Metatarsals",
+     "5, from the big toe"
+    ],
+    "sound": "none",
+    "lines": [
+     "Metatarsals. The five long bones in front of them.",
+     "They're numbered one to five, starting at your big toe."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      55,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.14,
+       0.0
+      ],
+      [
+       -0.03,
+       0.1,
+       0.25
+      ]
+     ],
+     "lit": [
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r"
+     ],
+     "ghost": [],
+     "pin": {
+      "part": "Second metatarsal bone.r",
+      "at": [
+       0.5,
+       0.5,
+       1.0
+      ]
+     },
+     "focus": {
+      "part": "Second metatarsal bone.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.0
+    }
+   }
+  ],
+  "outro": [
+   "Which one did *you* have backwards?",
+   "Save this for your practical, and follow for [#24](nˈʌmbɚ twˈɛnti fˈɔːɹ).",
+   "Send this to your lab partner before the practical."
+  ],
+  "grid_title": "TALUS VS CALCANEUS",
+  "why": "The tarsus has 7 tarsal bones: talus, calcaneus, navicular, cuboid and three cuneiforms (medial, intermediate, lateral). Talus: the most superior tarsal bone, at the back of the foot; the tibia (and fibula) articulate with it at the ankle (talocrural) joint, so the body's weight passes from the tibia to the talus; no muscles attach to the talus. Calcaneus: the heel bone, below the talus, the largest tarsal bone (the largest bone of the foot); the calcaneal (Achilles) tendon inserts on its posterior surface. Exam trap: talus on top, calcaneus the heel. Navicular: on the medial side of the foot, between the head of the talus and the three cuneiforms; from Latin navicula, little ship or boat (boat-shaped). The scaphoid of the wrist is also named for a boat (Greek skaphe) and was once called the carpal navicular. Cuneiforms: three wedge-shaped bones (Latin cuneus, wedge) in a row between the navicular and the first three metatarsals. Cuboid: cube-shaped, on the lateral side, in front of the calcaneus, articulating with the 4th and 5th metatarsals. Mnemonic for the 7 tarsals: 'Tiger Cubs Need MILC' (talus, calcaneus, navicular, medial, intermediate and lateral cuneiforms, cuboid). There are 7 tarsals and 8 carpals. Metatarsals: 5 long bones of the forefoot, numbered 1 to 5 from medial (big toe) to lateral.",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb",
+   "https://teachmeanatomy.info/lower-limb/bones/bones-of-the-foot-tarsals-metatarsals-and-phalanges/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK557447/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK536965/",
+   "https://www.etymonline.com/word/navicular"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your lab partner before the practical 📚",
+  "music": "lofi-3",
+  "caption_extra": "Never Mix Them Up Again #23. Follow for #24 👀",
+  "goal": "study"
+ }
+]
