@@ -1,0 +1,701 @@
+[
+ {
+  "id": "fmt-types-62",
+  "scene": "parts",
+  "for": "A&P, nursing, pre-med, PT and OT students learning the humerus for a bone practical (surgical vs anatomical neck, greater vs lesser tubercle and capitulum vs trochlea are classic mix-ups). They send it to their study group before the practical (help: a trick and the trap for each pair), and the closing chart is a study sheet worth saving.",
+  "title": "Surgical vs anatomical neck: 10 arm bone landmarks in 6 steps you'll never mix up",
+  "question": "Surgical neck vs Anatomical neck. Which one did you always mix up?",
+  "hook": "Surgical neck versus anatomical neck. You'll never mix them up again.",
+  "hook_title": "SURGICAL VS ANATOMICAL NECK",
+  "intro": "10 landmarks on your arm bone, the humerus, in 6 steps.",
+  "flash": [
+   "necks",
+   "tubercles",
+   "epicondyles",
+   "condyles"
+  ],
+  "types": [
+   {
+    "name": "head",
+    "label": "HEAD",
+    "chart": [
+     "Head",
+     "ball in the socket"
+    ],
+    "sound": "none",
+    "lines": [
+     "Head of the humerus. The smooth ball at the top of your arm bone.",
+     "It fits into the shallow socket of your shoulder blade."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -20
+     ],
+     "frame": [
+      [
+       -0.23,
+       -0.02,
+       1.28
+      ],
+      [
+       -0.11,
+       0.08,
+       1.43
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.1576,
+         0.0076,
+         1.3858
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Landmark",
+       "at": {
+        "xyz": [
+         -0.1576,
+         0.0076,
+         1.3858
+        ],
+        "group": 1
+       },
+       "size": [
+        0.0035,
+        0.0035,
+        0.0035
+       ],
+       "kind": "disc"
+      }
+     ],
+     "lit": [
+      "Landmark"
+     ],
+     "pin": {
+      "xyz": [
+       -0.1576,
+       0.0076,
+       1.3858
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       -0.1576,
+       0.0076,
+       1.3858
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "necks",
+    "label": "ANATOMICAL NECK",
+    "chart": [
+     "Surgical neck",
+     "below bumps; breaks"
+    ],
+    "sound": "none",
+    "lines": [
+     "Anatomical neck. The narrow groove right around the head.",
+     "Surgical neck. Lower down, where the bone narrows below the bumps.",
+     "Why surgical? It's a common fracture spot, so surgeons see it a lot."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.23,
+       -0.02,
+       1.28
+      ],
+      [
+       -0.11,
+       0.08,
+       1.43
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.1648,
+         0.016,
+         1.3659
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ],
+       "keys2": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         0,
+         0,
+         0,
+         -0.0274,
+         -0.0007,
+         -0.0282
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Landmark",
+       "at": {
+        "xyz": [
+         -0.1648,
+         0.016,
+         1.3659
+        ],
+        "group": 1
+       },
+       "size": [
+        0.0035,
+        0.0035,
+        0.0035
+       ],
+       "kind": "disc"
+      }
+     ],
+     "lit": [
+      "Landmark"
+     ],
+     "pin": {
+      "xyz": [
+       -0.1648,
+       0.016,
+       1.3659
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       -0.1785,
+       0.0157,
+       1.3518
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.0
+    },
+    "label2": "SURGICAL NECK"
+   },
+   {
+    "name": "tubercles",
+    "label": "GREATER TUBERCLE",
+    "chart": [
+     "Greater tubercle",
+     "big bump, outer side"
+    ],
+    "sound": "none",
+    "lines": [
+     "Greater tubercle. The big bump on the outer side, beside the head.",
+     "Lesser tubercle. The smaller bump on the front."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      20
+     ],
+     "frame": [
+      [
+       -0.23,
+       -0.02,
+       1.28
+      ],
+      [
+       -0.11,
+       0.08,
+       1.43
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.1952,
+         0.022,
+         1.3795
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ],
+       "keys2": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         0,
+         0,
+         0,
+         0.0247,
+         -0.0207,
+         0.0021
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Landmark",
+       "at": {
+        "xyz": [
+         -0.1952,
+         0.022,
+         1.3795
+        ],
+        "group": 1
+       },
+       "size": [
+        0.0035,
+        0.0035,
+        0.0035
+       ],
+       "kind": "disc"
+      }
+     ],
+     "lit": [
+      "Landmark"
+     ],
+     "pin": {
+      "xyz": [
+       -0.1952,
+       0.022,
+       1.3795
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       -0.1829,
+       0.0116,
+       1.3805
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.0
+    },
+    "label2": "LESSER TUBERCLE"
+   },
+   {
+    "name": "deltoid",
+    "label": "TUBEROSITY",
+    "chart": [
+     "Deltoid",
+     "tuberosity, mid-shaft"
+    ],
+    "sound": "none",
+    "lines": [
+     "Tuberosity means a rough patch of bone.",
+     "The deltoid tuberosity, halfway down the outer side, anchors your deltoid."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      70
+     ],
+     "frame": [
+      [
+       -0.26,
+       -0.02,
+       1.08
+      ],
+      [
+       -0.12,
+       0.08,
+       1.42
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.2143,
+         0.0312,
+         1.2358
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Landmark",
+       "at": {
+        "xyz": [
+         -0.2143,
+         0.0312,
+         1.2358
+        ],
+        "group": 1
+       },
+       "size": [
+        0.0035,
+        0.0035,
+        0.0035
+       ],
+       "kind": "disc"
+      }
+     ],
+     "lit": [
+      "Landmark"
+     ],
+     "pin": {
+      "xyz": [
+       -0.2143,
+       0.0312,
+       1.2358
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       -0.2143,
+       0.0312,
+       1.2358
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "epicondyles",
+    "label": "MEDIAL EPICONDYLE",
+    "chart": [
+     "Epicondyles",
+     "medial = funny bone"
+    ],
+    "sound": "none",
+    "lines": [
+     "Medial epicondyle. The bump on the inside of your elbow.",
+     "Lateral: the bump on the outside, the lateral epicondyle.",
+     "Your funny bone is a nerve running behind the medial one."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Humerus.r",
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "orient": [
+      0,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.27,
+       -0.02,
+       0.98
+      ],
+      [
+       -0.16,
+       0.08,
+       1.2
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.1835,
+         0.0355,
+         1.107
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ],
+       "keys2": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         0,
+         0,
+         0,
+         -0.0653,
+         0.0078,
+         0.0058
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Landmark",
+       "at": {
+        "xyz": [
+         -0.1835,
+         0.0355,
+         1.107
+        ],
+        "group": 1
+       },
+       "size": [
+        0.0035,
+        0.0035,
+        0.0035
+       ],
+       "kind": "disc"
+      }
+     ],
+     "lit": [
+      "Landmark"
+     ],
+     "pin": {
+      "xyz": [
+       -0.1835,
+       0.0355,
+       1.107
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       -0.2162,
+       0.0394,
+       1.1099
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.0
+    },
+    "label2": "LATERAL"
+   },
+   {
+    "name": "condyles",
+    "label": "CAPITULUM",
+    "chart": [
+     "Capitulum",
+     "for the radius"
+    ],
+    "sound": "none",
+    "lines": [
+     "Capitulum, meaning little head: the round knob for your radius.",
+     "Trochlea, meaning pulley: the spool your ulna hooks onto.",
+     "Trick: capitulum and radius are both on the thumb side."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Humerus.r",
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "orient": [
+      0,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.27,
+       -0.02,
+       0.98
+      ],
+      [
+       -0.16,
+       0.08,
+       1.2
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.2249,
+         0.0252,
+         1.1044
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ],
+       "keys2": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         0,
+         0,
+         0,
+         0.02,
+         -0.0053,
+         -0.0033
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Landmark",
+       "at": {
+        "xyz": [
+         -0.2249,
+         0.0252,
+         1.1044
+        ],
+        "group": 1
+       },
+       "size": [
+        0.0035,
+        0.0035,
+        0.0035
+       ],
+       "kind": "disc"
+      }
+     ],
+     "lit": [
+      "Landmark"
+     ],
+     "pin": {
+      "xyz": [
+       -0.2249,
+       0.0252,
+       1.1044
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       -0.2149,
+       0.0226,
+       1.1027
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.0
+    },
+    "label2": "TROCHLEA"
+   }
+  ],
+  "outro": [
+   "Which one did *you* always mix up?",
+   "Send this to your study group before the bone practical."
+  ],
+  "grid_title": "HUMERUS LANDMARKS",
+  "why": "The humerus is the bone of the upper arm. Its head is the smooth, rounded upper end that articulates with the shallow glenoid cavity of the scapula at the shoulder joint. The anatomical neck is the narrow groove just around the margin of the head; the surgical neck is the narrowing of the shaft just below the greater and lesser tubercles, and is a common site of fracture (hence its name). The greater tubercle is the large projection on the lateral side of the upper end; the lesser tubercle is smaller and on the anterior side. Supraspinatus, infraspinatus and teres minor attach to the greater tubercle; subscapularis attaches to the lesser tubercle. The deltoid tuberosity is a roughened area on the lateral side of the shaft, about halfway down, where the deltoid muscle attaches. At the elbow, the medial epicondyle is the bony projection on the medial side (the ulnar nerve, the 'funny bone', passes behind it) and the lateral epicondyle the one on the lateral side. The capitulum (Latin, little head) is the rounded knob on the lateral side of the distal end that articulates with the head of the radius; the trochlea (Latin, pulley) is the spool-shaped medial part that articulates with the ulna. In anatomical position the radius is on the thumb (lateral) side.",
+  "hashtags": [
+   "#anatomy",
+   "#humerus",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
+   "https://teachmeanatomy.info/upper-limb/bones/humerus/",
+   "https://www.kenhub.com/en/library/anatomy/humerus"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your study group before the bone practical 📚",
+  "music": "lofi-4",
+  "caption_extra": "Never Mix Them Up Again #14. Follow for #15 👀\nSave this for your practical. 📌",
+  "goal": "study",
+  "line_gap": 0.32
+ }
+]
