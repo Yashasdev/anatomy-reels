@@ -41,6 +41,12 @@ def test_item(q):
     assert trap.split(" (")[0].lower() in L["trap"][0].lower() and "trap" in L["trap"][0].lower()
     assert L["ask"] == [q["question"], "Comment your answer."]
     assert len(L["send"]) == 1 and L["send"][0].startswith("Send this to") and q["send"].startswith("Send this to")
+    if "close" in L:  # fmt-diagnose-28 on: a save line, then the follow reason, each in a pill under the send line
+        assert len(L["close"]) == 2 and L["close"][0].startswith("Save this") and L["close"][1].startswith("Follow for")
+        for line in L["close"]:
+            w = d.textlength(line, font=types.BOLD(diagnose.CLOSE_SIZE)) + 48
+            assert 480 - w / 2 >= 60 and 480 + w / 2 <= 900, line  # centred under the send line
+        assert q.get("goal") == "study"
     for line in q["script"]:
         assert not set("*[]()") & set(types.shown(line)), "markup must be well formed"
         assert len(types.wrap(d, types.shown(line), types.CAPTION(52), types.CAPTION_W)) <= 3, line
@@ -82,6 +88,17 @@ def test_the_timeline_follows_the_narration():
     assert comment["at"] == marks["count"], "the countdown starts with the spoken call to comment"
     assert marks["count"] + diagnose.COUNT < marks["answer"] + 0.2
     assert all(segs[i]["start"] <= c["at"] < segs[i]["end"] for c in cues for i in [diagnose.SHOTS.index(c["shot"])])
+
+
+def test_the_close_lines_are_said_after_the_send_line():
+    q = next((q for q in ITEMS if "close" in q["lines"]), None)
+    if q is None:
+        pytest.skip("no item has close lines yet")
+    lines = [(Path("x"), 2.0)] * len(q["script"])
+    segs, cues, marks = diagnose.plan(q, lines)
+    sent = [c["text"] for c in cues if c["shot"] == "send"]
+    assert sent == [types.shown(x) for x in q["lines"]["send"] + q["lines"]["close"]]
+    assert q["script"][-2:] == q["lines"]["close"]
 
 
 def test_the_card_stays_in_the_phone_safe_area():
