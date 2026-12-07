@@ -442,5 +442,97 @@
   ],
   "ask_line": 2,
   "answer_line": 5
+ },
+ {
+  "id": "hand-14",
+  "model": "hand",
+  "title": "The Hand",
+  "highlight": [
+   "Lunate bone.r"
+  ],
+  "start_degrees": 0,
+  "distance": 1.4,
+  "focus": true,
+  "question": "Which wrist bone is it?",
+  "choices": [
+   "Lunate",
+   "Scaphoid",
+   "Pisiform",
+   "Hamate"
+  ],
+  "answer_index": 0,
+  "trap_index": 1,
+  "lines": [
+   "One wrist bone has a name that comes from a Latin word for moon.",
+   "Watch the glowing bone in the middle of the wrist.",
+   "Which wrist bone is it?",
+   "The scaphoid is next to it, on the thumb side. This one is crescent-shaped.",
+   "It's A. The lunate.",
+   "Why it matters: it sits in the row of wrist bones that meets the forearm."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "hand-15",
+  "model": "hand",
+  "title": "The Hand",
+  "highlight": [
+   "Trapezium bone.r"
+  ],
+  "start_degrees": 0,
+  "distance": 1.5,
+  "focus": true,
+  "question": "Which wrist bone sits at the thumb's base?",
+  "choices": [
+   "Trapezoid",
+   "Trapezium",
+   "Capitate",
+   "Scaphoid"
+  ],
+  "answer_index": 1,
+  "trap_index": 0,
+  "lines": [
+   "Your thumb swings across your palm thanks to one wrist bone.",
+   "Watch the glowing wrist bone at the base of the thumb.",
+   "Which wrist bone is it?",
+   "The trapezoid sounds alike, but it sits nearer the index finger.",
+   "It's B. The trapezium.",
+   "Why it matters: it forms the saddle joint that lets the thumb swing wide."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
+ },
+ {
+  "id": "hand-16",
+  "model": "hand",
+  "title": "The Hand",
+  "highlight": [
+   "Middle phalanx of second finger of hand.r",
+   "Middle phalanx of third finger of hand.r",
+   "Middle phalanx of fourth finger of hand.r",
+   "Middle phalanx of fifth finger of hand.r"
+  ],
+  "start_degrees": 0,
+  "distance": 2.5,
+  "question": "Which digit has no middle phalanx?",
+  "choices": [
+   "Index finger",
+   "Ring finger",
+   "Thumb",
+   "Pinky"
+  ],
+  "answer_index": 2,
+  "trap_index": 0,
+  "lines": [
+   "Your fingers have three bones each. One digit has only two.",
+   "Watch the glowing middle bones of the fingers.",
+   "Which digit has no middle phalanx?",
+   "The index, ring and pinky all have a middle bone like these.",
+   "It's C. The thumb.",
+   "Why it matters: the thumb has just two phalanges, a proximal and a distal."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
  }
 ]

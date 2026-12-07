@@ -531,5 +531,33 @@
   ],
   "ask_line": 2,
   "answer_line": 4
+ },
+ {
+  "id": "skull-18",
+  "model": "skull",
+  "title": "The Skull",
+  "highlight": [
+   "Zygomatic bone.l"
+  ],
+  "start_degrees": 45,
+  "question": "What's its everyday name?",
+  "choices": [
+   "Jawbone",
+   "Collarbone",
+   "Cheekbone",
+   "Eye socket"
+  ],
+  "answer_index": 2,
+  "trap_index": 0,
+  "lines": [
+   "You can feel this bone right now, just under your eye. Name it.",
+   "Watch the glowing bone under the corner of the eye.",
+   "What's its everyday name?",
+   "The jawbone is lower and moves when you chew.",
+   "It's C. The cheekbone, or zygomatic bone.",
+   "Why it matters: it shapes the cheek and forms part of the eye socket."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
  }
 ]
