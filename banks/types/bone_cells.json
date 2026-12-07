@@ -5,7 +5,7 @@
   "for": "A&P, nursing, pre-med and PT students (osteoblast vs osteoclast vs osteocyte is a classic bone-tissue exam question). They send it to their lab partner before the bone exam (help: B for build, C for carve, and the osteoporosis trap), and the closing chart is a study sheet worth saving.",
   "title": "Osteoblast vs osteoclast: 5 bone ideas you'll never mix up again",
   "question": "Osteoblast vs Osteoclast. Which one did you get wrong?",
-  "hook": "[Osteoblast](ˈɑːstiəblˌæst) versus [osteoclast](ˈɑːstiəklˌæst). Never mix them up again.",
+  "hook": "Osteoblast versus osteoclast. Never mix them up again.",
   "hook_title": "OSTEOBLAST VS OSTEOCLAST",
   "intro": "5 ideas about the cells in your bones.",
   "flash": [
@@ -25,7 +25,7 @@
     ],
     "sound": "none",
     "lines": [
-     "[Osteoblasts](ˈɑːstiəblˌæsts) build bone. B for build.",
+     "Osteoblasts build bone. B, for build.",
      "They line the surface and lay down fresh bone matrix."
     ],
     "show": {
@@ -178,7 +178,7 @@
     ],
     "sound": "none",
     "lines": [
-     "[Osteoclasts](ˈɑːstiəklˌæsts) break bone down. C for carve.",
+     "Osteoclasts break bone down. C, for carve.",
      "Each one is a giant cell with many nuclei, dissolving a pit.",
      "That frees calcium into your blood."
     ],
@@ -404,7 +404,7 @@
     ],
     "sound": "none",
     "lines": [
-     "[Osteocytes](ˈɑːstiəsˌaɪts) are osteoblasts trapped in the bone they built.",
+     "Osteocytes are osteoblasts trapped in the bone they built.",
      "Linked by tiny branches, they sense strain and signal the others."
     ],
     "show": {
@@ -548,8 +548,8 @@
     ],
     "sound": "none",
     "lines": [
-     "Remodeling. Clasts carve out old bone.",
-     "Then blasts fill the pit with new bone, all your life."
+     "Remodeling. Osteoclasts carve out old bone.",
+     "Then osteoblasts fill the pit with new bone, all your life."
     ],
     "show": {
      "model": "pelvis",
@@ -732,7 +732,7 @@
     ],
     "sound": "none",
     "lines": [
-     "[Osteoporosis](ˌɑːstioʊpɚɹˈoʊsɪs). Exam trap: carving outpaces building.",
+     "[Osteoporosis](ˌɑːstioʊpɚɹˈoʊsɪs). Exam trap: carving outruns building.",
      "Bone is lost faster than it's rebuilt, so it gets thin and fragile."
     ],
     "show": {

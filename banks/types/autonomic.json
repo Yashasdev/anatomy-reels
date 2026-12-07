@@ -7,7 +7,7 @@
   "question": "Sympathetic vs Parasympathetic. Which one did you get wrong?",
   "hook": "[Sympathetic](sˌɪmpəθˈɛɾɪk) versus [parasympathetic](pˌæɹəsˌɪmpəθˈɛɾɪk). Never mix them up again.",
   "hook_title": "SYMPATHETIC VS PARASYMPATHETIC",
-  "intro": "5 organs, two modes.",
+  "intro": "5 body parts, two modes.",
   "flash": [
    "modes",
    "pupils",
@@ -25,7 +25,7 @@
     ],
     "sound": "none",
     "lines": [
-     "[Sympathetic](sˌɪmpəθˈɛɾɪk) is fight or flight. S for stress.",
+     "[Sympathetic](sˌɪmpəθˈɛɾɪk) is fight or flight. S, for stress.",
      "In a scare, it tells your adrenal glands to release adrenaline.",
      "[Parasympathetic](pˌæɹəsˌɪmpəθˈɛɾɪk) is rest and digest. It calms you back down."
     ],
@@ -201,7 +201,7 @@
     "lines": [
      "Pupils. [Sympathetic](sˌɪmpəθˈɛɾɪk) makes them wider, to let in more light.",
      "[Parasympathetic](pˌæɹəsˌɪmpəθˈɛɾɪk) makes them smaller.",
-     "Exam trap: fear dilates them. Think wide-eyed."
+     "Exam trap: fear dilates them. Think of eyes wide with fear."
     ],
     "show": {
      "model": "eye",

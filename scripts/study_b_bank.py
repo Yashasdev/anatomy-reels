@@ -378,7 +378,7 @@ PORO_SHOW = cells(bone_cells={"pits": [{**PIT, "keys": [[0, 0.3], [1.0, 1.0]]},
                   organ={"notes": [{"text": "MORE CARVED THAN REBUILT", "when": [0.6, "END"], "pins": [{"obj": "Bone"}],
                                     "place": [540, 1120], "color": [255, 150, 190]}]},
                   pin={"xyz": [0.57, -0.01, 0.998]}, focus={"xyz": [0.6, 0.0, 0.99]}, zoom=0.7, chart_t="E2")
-OB, OCL, OCY = "[Osteoblasts](ˈɑːstiəblˌæsts)", "[Osteoclasts](ˈɑːstiəklˌæsts)", "[Osteocytes](ˈɑːstiəsˌaɪts)"
+OB, OCL, OCY = "Osteoblasts", "Osteoclasts", "Osteocytes"  # Kokoro says them right unmarked
 
 
 ITEMS = [
@@ -491,7 +491,7 @@ ITEMS = [
           f"Artery versus vein. You'll never mix them up again.",
           "Artery vs vein: 6 facts you'll never mix up again", "6 facts, and one big exception.", [
               two(ty("artery", "ARTERIES", ["Arteries", "Away from the heart"], "none",
-                 ["Arteries carry blood away from your heart. A for away.",
+                 ["Arteries carry blood away from your heart. A, for away.",
                   "Veins carry blood back to your heart.",
                   "Diagrams paint veins blue, but your blood is always red."], ART_VEIN), "VEINS"),
               two(ty("pulmonary", "EXCEPTION", ["Pulmonary", "artery: oxygen-poor"], "none",
@@ -541,15 +541,15 @@ ITEMS = [
           send="Send this to your lab partner before the cardio exam 📚"),
     study("fmt-types-66", "autonomic", 18, "Sympathetic", "Parasympathetic",
           f"{SY} versus {PSS}. Never mix them up again.",
-          "Sympathetic vs parasympathetic: 5 effects you'll never mix up again", "5 organs, two modes.", [
+          "Sympathetic vs parasympathetic: 5 effects you'll never mix up again", "5 body parts, two modes.", [
               two(ty("modes", "SYMPATHETIC", ["Sympathetic", "fight or flight"], "none",
-                 [f"{SY} is fight or flight. S for stress.",
+                 [f"{SY} is fight or flight. S, for stress.",
                   "In a scare, it tells your adrenal glands to release adrenaline.",
                   f"{PS} is rest and digest. It calms you back down."], ADRENAL), "PARASYMPATHETIC", 2),
               ty("pupils", "PUPILS", ["Pupils", "S: wide; P: small"], "none",
                  [f"Pupils. {SY} makes them wider, to let in more light.",
                   f"{PS} makes them smaller.",
-                  "Exam trap: fear dilates them. Think wide-eyed."], PUPIL),
+                  "Exam trap: fear dilates them. Think of eyes wide with fear."], PUPIL),
               ty("heart", "HEART RATE", ["Heart rate", "S: faster; P: slower"], "none",
                  [f"Heart rate. {SY} speeds it up.",
                   f"{PS} slows it down, through your vagus nerve."], RATE),
@@ -582,23 +582,23 @@ ITEMS = [
           "study sheet worth saving.",
           send="Send this to your study group before the nervous system exam 📚"),
     study("fmt-types-67", "bone_cells", 19, "Osteoblast", "Osteoclast",
-          "[Osteoblast](ˈɑːstiəblˌæst) versus [osteoclast](ˈɑːstiəklˌæst). Never mix them up again.",
+          "Osteoblast versus osteoclast. Never mix them up again.",
           "Osteoblast vs osteoclast: 5 bone ideas you'll never mix up again", "5 ideas about the cells in your bones.", [
               ty("blast", "OSTEOBLASTS", ["Osteoblasts", "B for build"], "none",
-                 [f"{OB} build bone. B for build.",
+                 [f"{OB} build bone. B, for build.",
                   "They line the surface and lay down fresh bone matrix."], BLAST_SHOW),
               ty("clast", "OSTEOCLASTS", ["Osteoclasts", "C for carve"], "none",
-                 [f"{OCL} break bone down. C for carve.",
+                 [f"{OCL} break bone down. C, for carve.",
                   "Each one is a giant cell with many nuclei, dissolving a pit.",
                   "That frees calcium into your blood."], CLAST_SHOW),
               ty("cyte", "OSTEOCYTES", ["Osteocytes", "trapped, they sense"], "none",
                  [f"{OCY} are osteoblasts trapped in the bone they built.",
                   "Linked by tiny branches, they sense strain and signal the others."], CYTE_SHOW),
               ty("remodel", "REMODELING", ["Remodeling", "carve, then refill"], "none",
-                 ["Remodeling. Clasts carve out old bone.",
-                  "Then blasts fill the pit with new bone, all your life."], REMODEL_SHOW),
+                 ["Remodeling. Osteoclasts carve out old bone.",
+                  "Then osteoblasts fill the pit with new bone, all your life."], REMODEL_SHOW),
               ty("poro", "OSTEOPOROSIS", ["Osteoporosis", "carved > rebuilt"], "none",
-                 ["[Osteoporosis](ˌɑːstioʊpɚɹˈoʊsɪs). Exam trap: carving outpaces building.",
+                 ["[Osteoporosis](ˌɑːstioʊpɚɹˈoʊsɪs). Exam trap: carving outruns building.",
                   "Bone is lost faster than it's rebuilt, so it gets thin and fragile."], PORO_SHOW),
           ], ["blast", "clast", "cyte", "remodel", "poro"], "Which one did you get wrong?",
           "Osteoblasts are bone-forming cells: they line bone surfaces and secrete osteoid, the unmineralized organic "
