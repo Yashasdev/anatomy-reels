@@ -1173,8 +1173,300 @@ itband = {
     "send": "Send this to the running buddy whose knee hurts on every long run 🏃",
 }
 
+# --- Dec 7: the study cases (fmt-diagnose-28 to 32) -------------------------------------------------------------------
+# Textbook vignettes students meet in A&P, nursing, PT and pre-med (the mold of the arm abduction case, fmt-diagnose-04:
+# 4.7 follows per 1K views): one classic sign, one classic mix-up as the trap. Each ends with a save line and a follow
+# reason ("close"), said after the send line, and is a study video ("goal").
+CLOSE = ["Save this for your clinicals.", "Follow for tomorrow's case."]
+STUDY = {"goal": "study", "caption_extra": "Save this for your clinicals 📌 Follow for tomorrow's case 👀"}
+
+# --- 28: the fall on an outstretched hand with a normal X-ray (scaphoid fracture), the radius the trap ---------------
+# Shots from fmt-types-19 (break_wrist.json): its scaphoid and Colles' fracture blocks, which rendered well there.
+SCAPHOID, RADIUS = "Scaphoid bone.r", "Radius.r"
+SC_BREAK = type_shot("break_wrist", "scaphoid")
+COLLES = type_shot("break_wrist", "colles")
+SC_PARTS = SC_BREAK["parts"]
+SNUFF = pt(SCAPHOID, [0.3, 0.2, 0.5])  # the scaphoid under the hollow at the base of the thumb (the snuffbox)
+scaphoid = {
+    "id": "fmt-diagnose-28",
+    "subtitle": "The normal X-ray",
+    "for": "Nursing, PT, pre-med and A&P students (the anatomical snuffbox and the scaphoid are on every upper-limb "
+           "exam); they send it to the classmate who calls every fall on the hand a sprain (help and a light tease: "
+           "the classic sign, and why a normal first X-ray doesn't rule it out).",
+    "hook_title": "A FALL ON THE HAND, AND A NORMAL X-RAY",
+    "lines": {
+        "case": ["A patient falls on an outstretched hand. The wrist X-ray looks normal.",
+                 "But pressing the hollow at the base of the thumb really hurts."],
+        "ask": ["Which bone is most likely broken?", "Comment your answer."],
+        "reveal": ["It's B, the [scaphoid](skˈæːfɔɪd), a small bone in the wrist.",
+                   "Pain in that hollow, the anatomical snuffbox, is the classic sign.",
+                   "This break can hide on the first X-ray, so it needs a follow-up check."],
+        "trap": ["The radius is the trap.", "It's the bone people break most when they fall on a hand,",
+                 "but that break is usually easy to see on an X-ray."],
+        "send": ["Send this to the classmate who calls every fall a sprain."],
+        "close": CLOSE,
+    },
+    "question": "Which bone is most likely broken?",
+    "choices": ["Radius (forearm bone)", "Scaphoid", "Lunate", "Hamate"],
+    "answer": "B", "trap": "A",
+    "symptom_label": "HOLLOW AT THE BASE OF THE THUMB",
+    "answer_label": "SCAPHOID (WRIST BONE)",
+    "trap_label": "TRAP: RADIUS",
+    "shows": {
+        "case": show("forearm", parts=SC_PARTS, orient=[0, 0, 80], frame=WRIST_FRAME,
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=SNUFF, zoom=0.45, **pain(SNUFF, 0.01)),
+        "question": show("forearm", parts=SC_PARTS, orient=[0, 0, 60], frame=WRIST_FRAME, pin=SNUFF, focus=SNUFF,
+                         zoom=0.55),
+        "answer": {**SC_BREAK, "hurt": []},  # the answer stays yellow (lit and hurt turns red at the break)
+        "trap": COLLES,
+        "send": show("forearm", parts=SC_PARTS, orient=[15, 0, 20], frame=SC_BREAK["frame"], lit=[SCAPHOID],
+                     pin=SC_BREAK["pin"], zoom=0.6),
+    },
+    "why": "A fall on an outstretched hand followed by tenderness in the anatomical snuffbox (the hollow on the thumb "
+           "side of the wrist, seen when the thumb is stretched out) is the classic sign of a scaphoid fracture. The "
+           "scaphoid is the carpal bone broken most often. Its fracture may not show on the first X-ray (up to about 1 "
+           "in 4 don't), so a suspected one is usually splinted and checked again with repeat X-rays or an MRI; missed, it can heal "
+           "poorly because of the bone's blood supply. The radius (A) is the trap: a distal radius fracture is the "
+           "most common fracture after a fall on an outstretched hand, but it is usually seen on the first X-ray.",
+    "hashtags": ["#scaphoid", "#wristfracture", "#anatomy", "#nursingstudent", "#physicaltherapy"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/scaphoid-fracture-of-the-wrist/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK536907/",
+                "https://www.nhs.uk/conditions/broken-wrist/",
+                "https://www.orthoinfo.org/en/diseases--conditions/distal-radius-fractures-broken-wrist/"],
+    "send": "Send this to the classmate who calls every fall a sprain 🖐️",
+    **STUDY,
+}
+
+# --- 29: the knee that swells slowly and locks (meniscus tear), the ACL the trap; the reverse of 23 ------------------
+# Shots from the knee hit (fmt-types-17): its meniscus tear and ACL tear blocks (as in fmt-diagnose-23).
+MEN_TEAR = type_shot("hurt_knee", "meniscus")
+ACL_TORN = type_shot("hurt_knee", "acl")
+JOINT_LINE = pt(MM, [1.0, 0.5, 0.5])  # the inner edge of the knee joint, over the medial meniscus (+x is medial)
+STUCK = [{"parts": ["Tibia.r", "Fibula.r", MM, LM], "pivot": KNEE_AXIS,  # bends, then stops short of straight
+          "keys": [[0, 0, 0, 0], [0.8, 50, 0, 0], [1.6, 18, 0, 0], [1.9, 20, 0, 0], [2.2, 18, 0, 0],
+                   [2.5, 20, 0, 0], [2.8, 18, 0, 0]]}]
+locking = {
+    "id": "fmt-diagnose-29",
+    "subtitle": "The knee that locks",
+    "for": "Nursing, PT and pre-med students and athletes (ACL vs meniscus is the classic knee mix-up on exams and "
+           "sidelines); they send it to the teammate whose knee keeps catching after a twist (help: slow swelling "
+           "and locking point to the meniscus, and a locked knee needs a doctor).",
+    "hook_title": "THE KNEE SWELLED SLOWLY, AND NOW IT LOCKS",
+    "lines": {
+        "case": ["A soccer player twists a knee. It swells slowly over the next day or two.",
+                 "Now it catches, and sometimes locks so it won't straighten."],
+        "ask": ["Which structure is it?", "Comment your answer."],
+        "reveal": ["It's D, the [meniscus](mənˈɪskəs), a rubbery cushion inside your knee.",
+                   "A torn flap can catch between the bones and lock the knee.",
+                   "A knee that locks should be checked by a doctor."],
+        "trap": ["The [ACL](ˌeɪsˌiːˈɛl) is the trap.", "It usually tears with a pop, and swells within hours.",
+                 "Slow swelling and locking point to the [meniscus](mənˈɪskəs)."],
+        "send": ["Send this to the teammate whose knee keeps catching."],
+        "close": CLOSE,
+    },
+    "question": "Which structure is it?",
+    "choices": ["ACL", "MCL", "Kneecap (patella)", "Meniscus"],
+    "answer": "D", "trap": "A",
+    "symptom_label": "SLOW SWELLING, THEN LOCKING",
+    "answer_label": "MENISCUS (KNEE CUSHION)",
+    "trap_label": "TRAP: ACL",
+    "shows": {
+        "case": show("knee", parts=ACL_PARTS, smooth=[MM, LM], ghost=["Femur.r", ACL, PCL], orient=[0, 0, 40],
+                     frame=ACL_FRAME, moves=STUCK, pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=JOINT_LINE,
+                     zoom=0.5, **pain(JOINT_LINE, 0.009)),
+        "question": show("knee", parts=ACL_PARTS, smooth=[MM, LM], ghost=["Femur.r", ACL, PCL], orient=[0, 0, 30],
+                         frame=ACL_FRAME, pin=JOINT_LINE, focus=JOINT_LINE, zoom=0.55),
+        "answer": {**MEN_TEAR, "hurt": []},
+        "trap": ACL_TORN,
+        "send": show("knee", parts=["Tibia.r", "Fibula.r", MM, LM], smooth=[MM, LM], orient=[62, 0, 0],
+                     frame=MEN_TEAR["frame"], lit=[MM], pin=MEN_TEAR["pin"], zoom=0.8),
+    },
+    "why": "A meniscus tear often follows a twist on a bent knee. The pain may be mild at first, and the swelling and "
+           "stiffness usually build gradually over two to three days. A torn piece can catch in the joint, so the "
+           "knee clicks, catches or locks and may not straighten fully; a knee that locks should be checked by a "
+           "doctor. The ACL (A) is the trap: an ACL tear typically comes with a pop, quick swelling within a few "
+           "hours (bleeding into the joint) and a knee that gives way.",
+    "hashtags": ["#meniscus", "#kneeinjury", "#anatomy", "#physicaltherapy", "#nursingstudent"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/meniscus-tears/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK430695/",
+                "https://www.orthoinfo.org/en/diseases--conditions/anterior-cruciate-ligament-acl-injuries/",
+                "https://www.nhs.uk/conditions/knee-pain/"],
+    "send": "Send this to the teammate whose knee keeps catching ⚽",
+    **STUDY,
+}
+
+# --- 30: inner elbow pain in someone who doesn't golf (golfer's elbow: the wrist flexors), the extensors the trap --
+# The mirror of 09 (tennis elbow); the golfer's elbow block from fmt-types-32 (hurt_elbow.json).
+GOLFER = type_shot("hurt_elbow", "golfer")
+golfer = {
+    "id": "fmt-diagnose-30",
+    "subtitle": "Golfer's elbow, no golf",
+    "for": "Nursing, PT, pre-med and A&P students (medial vs lateral epicondyle, flexors vs extensors, is a classic "
+           "exam pair), plus lifters and climbers; they send it to their lab partner before the upper-limb practical "
+           "(help: one picture settles which bump is which).",
+    "hook_title": "INNER ELBOW PAIN, AND THEY'VE NEVER GOLFED",
+    "lines": {
+        "case": ["A patient's inner elbow hurts every time they grip something.",
+                 "They've never played golf."],
+        "ask": ["Which tendons are irritated?", "Comment your answer."],
+        "reveal": ["It's A, the wrist flexor tendons.",
+                   "The muscles that bend your wrist start on the inner elbow bump.",
+                   "That's golfer's elbow, and anyone who grips a lot can get it."],
+        "trap": ["The wrist extensor tendons are the trap.",
+                 "They start on the outer bump. That's tennis elbow."],
+        "send": ["Send this to your lab partner before the elbow practical."],
+        "close": CLOSE,
+    },
+    "question": "Which tendons are irritated?",
+    "choices": ["Wrist flexor tendons", "Wrist extensor tendons", "Biceps tendon", "Triceps tendon"],
+    "answer": "A", "trap": "B",
+    "symptom_label": "INSIDE OF THE ELBOW",
+    "answer_label": "WRIST FLEXORS (INNER BUMP)",
+    "trap_label": "TRAP: WRIST EXTENSORS",
+    "shows": {
+        "case": show("elbow", orient=[0, 0, -75], frame=ELBOW_WIDE, pin={"part": "pain", "at": [0.5, 0.5, 0.5]},
+                     focus=MEDIAL, zoom=0.75, **pain(MEDIAL, 0.01)),
+        "question": show("elbow", orient=[0, 0, -40], frame=ELBOW_WIDE, pin=MEDIAL, focus=MEDIAL, zoom=0.8),
+        "answer": {**GOLFER, "hurt": []},
+        "trap": show("elbow", orient=[0, 0, 90], frame=ELBOW_FRAME, lit=[ECRB, ECRL], hurt=[ECRB, ECRL],
+                     ghost=[BR, FCR], pin=LATERAL, zoom=0.62),
+        "send": show("elbow", orient=[0, 0, -70], frame=ELBOW_FRAME, lit=[FCR], ghost=[ECRB, ECRL, BR], pin=MEDIAL,
+                     zoom=0.95),
+    },
+    "why": "Pain on the inner side of the elbow, worse with gripping, is medial epicondylitis (\"golfer's elbow\"): "
+           "the tendons of the forearm muscles that bend the wrist (the wrist flexors, with pronator teres) start "
+           "together on the medial epicondyle, the bony bump on the inside of the elbow, and overuse irritates them "
+           "there. Despite the name, it isn't limited to golfers; repeated gripping, throwing and "
+           "lifting can cause it. The wrist extensor tendons (B) are the trap: they start on the lateral "
+           "epicondyle, the outer bump, and that is lateral epicondylitis (\"tennis elbow\").",
+    "hashtags": ["#golferselbow", "#elbowpain", "#anatomy", "#physicaltherapy", "#nursingstudent"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/golfers-elbow-medial-epicondylitis/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK557471/",
+                "https://www.orthoinfo.org/en/diseases--conditions/tennis-elbow-lateral-epicondylitis/",
+                "https://teachmeanatomy.info/upper-limb/muscles/anterior-forearm/"],
+    "send": "Send this to your lab partner before the elbow practical 💪",
+    **STUDY,
+}
+
+# --- 31: the teen's sore bump below the knee (Osgood-Schlatter), the patellar tendon (jumper's knee) the trap -------
+# The teen knee bump block from fmt-types-39 (hurt_knee_2.json), its bump lit as the answer.
+OSG = type_shot("hurt_knee_2", "osgood")
+BUMP = {"xyz": [-0.0855, -0.011, 0.392]}  # the tibial tuberosity, the bump on the front of the shin under the kneecap
+OSG_STILL = copy.deepcopy(OSG)
+OSG_STILL.pop("moves")
+for b in OSG_STILL["blobs"]:
+    b["at"].pop("group", None)
+OSG_STILL["pin"] = BUMP
+OSG_BAND = OSG["bands"]
+PT_TOP = pt(PT, [0.5, 0.0, 0.85])  # the top of the tendon, at the bottom of the kneecap: where jumper's knee hurts
+osgood = {
+    "id": "fmt-diagnose-31",
+    "subtitle": "The teen knee bump",
+    "for": "Nursing, PT, pre-med and A&P students (Osgood-Schlatter vs jumper's knee is a classic pediatric "
+           "exam pair), and parents of teen athletes; they send it to their study group, or to the parent of a "
+           "kid in a growth spurt who rubs a bump below the knee (help: it names it, and shows why the bump forms).",
+    "hook_title": "A 13-YEAR-OLD WITH A SORE BUMP BELOW THE KNEE",
+    "lines": {
+        "case": ["A thirteen-year-old in a growth spurt plays basketball every day.",
+                 "Now a bump at the top of the shin, just below the knee, hurts after jumping."],
+        "ask": ["Where is the problem?", "Comment your answer."],
+        "reveal": ["It's C, the shin bone growth plate, at the bump below the knee.",
+                   "The kneecap tendon pulls on it with every jump, and it gets sore.",
+                   "That's [Osgood-Schlatter](ˈɑzɡʊd ʃlˈæɾɚ) disease."],
+        "trap": ["The [patellar](pətˈɛlɚ) tendon is the trap.",
+                 "Jumper's knee hurts higher up, at the bottom of the kneecap."],
+        "send": ["Send this to your study group before the peds exam."],
+        "close": CLOSE,
+    },
+    "question": "Where is the problem?",
+    "choices": ["Kneecap (patella)", "Meniscus", "Shin bone growth plate", "Patellar tendon"],
+    "answer": "C", "trap": "D",
+    "symptom_label": "SORE BUMP AT THE TOP OF THE SHIN",
+    "answer_label": "TIBIAL TUBEROSITY (GROWTH PLATE)",
+    "trap_label": "TRAP: PATELLAR TENDON",
+    "shows": {
+        "case": show("knee", parts=KNEE_PARTS, orient=[0, 0, 70], frame=OSG["frame"], moves=bends(50, n=3),
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=BUMP, zoom=0.5, **pain(BUMP, 0.009)),
+        "question": show("knee", parts=KNEE_PARTS, orient=[0, 0, 60], frame=OSG["frame"], pin=BUMP, focus=BUMP,
+                         zoom=0.55),
+        "answer": {**OSG_STILL, "orient": [0, 0, 55], "lit": ["Bump"], "hurt": []},  # the tendon (unlit) and its bump
+        "trap": show("knee", parts=KNEE_PARTS, orient=[0, 0, 60], frame=OSG["frame"], bands=OSG_BAND,
+                     lit=[PT], hurt=[PT], pin=PT_TOP, zoom=0.5),
+        "send": {**OSG_STILL, "orient": [0, 0, 60], "lit": ["Bump"], "hurt": [], "zoom": 0.6},
+    },
+    "why": "A painful, tender bump at the top of the shin, just below the knee, in a growing child or teen who runs "
+           "and jumps is the classic picture of Osgood-Schlatter disease: during growth spurts the patellar tendon pulls on the "
+           "growth plate at the tibial tuberosity (the bump at the top of the shin bone), which gets irritated, "
+           "sore and sometimes swollen; it hurts with running, jumping and kneeling, and usually settles once "
+           "growth ends. The patellar tendon (D) is the trap: patellar tendinitis (jumper's knee) hurts higher up, "
+           "where the tendon attaches to the bottom of the kneecap.",
+    "hashtags": ["#osgoodschlatter", "#kneepain", "#anatomy", "#physicaltherapy", "#nursingstudent"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/osgood-schlatter-disease-knee-pain/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK441941/",
+                "https://www.nhs.uk/conditions/osgood-schlatter-disease/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK532969/"],
+    "send": "Send this to your study group before the peds exam 🏀",
+    **STUDY,
+}
+
+# --- 32: one sore spot on a runner's shin, even at rest (tibial stress fracture), shin splints the trap; after 21 ---
+# The stress fracture block from fmt-types-33 (break_leg.json), without its final break; 21's shin-splints strip.
+STRESS = type_shot("break_leg", "stress")
+STRESS.pop("tears")
+SPOT = {"xyz": [-0.079, 0.015, 0.1945]}  # the crack, on the lower shin bone
+STRESS_PARTS = SHIN_PARTS
+spot = {
+    "id": "fmt-diagnose-32",
+    "subtitle": "One spot on the shin",
+    "for": "Runners, new military recruits, dancers, and nursing, PT and pre-med students (shin splints vs stress "
+           "fracture is the classic overuse mix-up); they send it to the running friend who keeps running on a sore "
+           "shin (protect: one sore spot, even at rest, needs a doctor).",
+    "hook_title": "A RUNNER'S SHIN HURTS IN ONE TINY SPOT",
+    "lines": {
+        "case": ["A runner's shin hurts in one spot you can cover with a fingertip.",
+                 "Now it aches even at rest, and at night."],
+        "ask": ["What's the most likely cause?", "Comment your answer."],
+        "reveal": ["It's B, the stress fracture: a tiny crack in the shin bone.",
+                   "Pain in one spot you can press, even at rest, is the warning sign.",
+                   "Get a spot like that checked by a doctor."],
+        "trap": ["Shin splints are the trap.", "They hurt along a longer stretch of the inner shin,",
+                 "and the pain usually eases with rest."],
+        "send": ["Send this to the friend who keeps running through shin pain."],
+        "close": CLOSE,
+    },
+    "question": "What's the most likely cause?",
+    "choices": ["Calf strain", "Stress fracture", "Shin splints", "Compartment syndrome"],
+    "answer": "B", "trap": "C",
+    "symptom_label": "ONE SPOT ON THE SHIN",
+    "answer_label": "STRESS FRACTURE (TIBIA)",
+    "trap_label": "TRAP: SHIN SPLINTS",
+    "shows": {
+        "case": show("leg", parts=SHIN_PARTS, orient=[0, 0, -40], pin={"part": "pain", "at": [0.5, 0.5, 0.5]},
+                     focus=SPOT, zoom=0.42, **pain(SPOT, 0.007)),
+        "question": show("leg", parts=SHIN_PARTS, orient=[0, 0, -30], pin=SPOT, focus=SPOT, zoom=0.5),
+        "answer": STRESS,
+        "trap": show("leg", parts=SHIN_PARTS, orient=[0, 0, -40], pin={"part": "pain2", "at": [0.5, 0.5, 0.5]},
+                     focus=SHIN_MID, zoom=0.42, **strip(SHIN_EDGE)),
+        "send": show("leg", parts=["Tibia.r", "Fibula.r", "Talus.r"], orient=[0, 0, 30], cracks=STRESS["cracks"],
+                     lit=["Tibia.r"], pin=SPOT, focus=SPOT, zoom=0.4),
+    },
+    "why": "A stress fracture is a tiny crack in a bone from repeated force, common in the shin bone (tibia) of "
+           "runners who increase their training too quickly. The pain is in one spot that is tender to press, gets "
+           "worse with activity, and can come to ache even at rest or at night; a spot like that should be checked "
+           "by a doctor. Shin splints (C) are the trap: medial tibial stress syndrome hurts along a longer stretch "
+           "of the inner edge of the tibia, and usually eases with rest.",
+    "hashtags": ["#stressfracture", "#shinsplints", "#runner", "#anatomy", "#physicaltherapy"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/stress-fractures/",
+                "https://www.orthoinfo.org/en/diseases--conditions/shin-splints/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK554538/",
+                "https://www.nhs.uk/conditions/stress-fracture/"],
+    "send": "Send this to the friend who keeps running through shin pain 🏃",
+    **STUDY,
+}
+
 items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles, runners_knee, shin,
-         impingement, pop, groin, rolled, funny, itband]
+         impingement, pop, groin, rolled, funny, itband,
+         scaphoid, locking, golfer, osgood, spot]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)
