@@ -434,7 +434,7 @@
   "highlight": [
    "Gluteus maximus muscle.r"
   ],
-  "start_degrees": 180,
+  "start_degrees": 150,
   "question": "What does the glowing muscle do?",
   "choices": [
    "Bends the knee",
@@ -453,6 +453,8 @@
    "Why it matters: it powers you up stairs, hills and out of a chair."
   ],
   "ask_line": 2,
-  "answer_line": 4
+  "answer_line": 4,
+  "distance": 1.8,
+  "focus": true
  }
 ]

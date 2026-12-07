@@ -186,8 +186,8 @@
   "highlight": [
    "Glenoid labrum.r"
   ],
-  "start_degrees": 60,
-  "distance": 1.4,
+  "start_degrees": 90,
+  "distance": 1.1,
   "focus": true,
   "question": "What is the glowing rim called?",
   "choices": [

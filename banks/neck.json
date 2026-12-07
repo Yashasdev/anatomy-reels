@@ -65,7 +65,7 @@
   "highlight": [
    "Mandible"
   ],
-  "start_degrees": 20,
+  "start_degrees": 0,
   "question": "Which skull bone moves when you chew?",
   "choices": [
    "Mandible",
@@ -84,7 +84,9 @@
    "Why it matters: it hinges at the joint beside your ear."
   ],
   "ask_line": 2,
-  "answer_line": 4
+  "answer_line": 4,
+  "distance": 1.8,
+  "focus": true
  },
  {
   "id": "neck-04",
