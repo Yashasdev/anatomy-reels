@@ -68,6 +68,9 @@ def series_for(at: datetime) -> str | None:
     for name in SERIES:
         s = settings(name)
         if s and at.date().isoformat() >= s["from"] and f"{at:%H:%M}" in s["slots"]:
+            alt = s.get("every_other_day_from")  # Dec 7, 2026 (Yashas): deep dives every other day from Dec 8; the
+            if alt and at.date().isoformat() >= alt and (at.date() - date.fromisoformat(alt)).days % 2:  # other day
+                continue  # the slot is a quiz, which the Mac's queue replaces with a study video or Diagnose
             return name
     return None
 
