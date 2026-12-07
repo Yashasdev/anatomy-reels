@@ -8,7 +8,7 @@ a memory trick and the exam trap, the closing chart as a study sheet), series nu
 fmt-types-58 (#10) meniscus vs ACL and the knee's ligaments (a viewer asked "What about meniscus?"), 59 (#11) flexion
 vs extension at each joint, 60 (#12) medial vs lateral and the direction traps (a sharper, trap-first sequel of
 fmt-types-13), 61 (#13) sagittal vs coronal: the planes with the skull sutures they're named after and the axis trap
-(a sequel of fmt-types-12). Shots reuse blocks that already rendered well (writer_bank.old()); the new ones are the knee ligaments
+(a sequel of fmt-types-12), 62 (#14) surgical vs anatomical neck: six humerus landmarks (dots on the atlas humerus). Shots reuse blocks that already rendered well (writer_bank.old()); the new ones are the knee ligaments
 at rest, the skeleton's shoulder, hip and neck moving in the sagittal plane, and the skull sutures.
 """
 import copy
@@ -128,6 +128,43 @@ AXIS.update({"orient": [0, 0, 35], "blobs": [{"name": "Axis", "at": {"xyz": [0, 
                                                "size": [0.1, 0.008, 0.008], "kind": "disc", "shape": "box"}],
              "lit": ["Axis"],
              "pin": {"xyz": [-0.1, 0.02, 1.55], "group": 1}, "focus": {"xyz": [0, 0, 1.5]}, "zoom": 0.35})
+
+# --- fmt-types-62: surgical vs anatomical neck and the humerus landmarks (models "shoulder" and "forearm") -------
+# The atlas humerus is one piece, so each landmark is a glowing dot on a surface vertex picked from the mesh (body
+# coordinates: x is more negative laterally on the right arm, y more negative anteriorly): the ball's front, the
+# anterior head margin (anatomical neck) and the narrow shaft below the tubercles (surgical neck), the most lateral
+# (greater) and most anterior (lesser) points of the upper end, the lateral shaft at mid-length (deltoid tuberosity),
+# the most medial and lateral points above the elbow (epicondyles), and the front of the lateral and medial halves of
+# the articular surface (capitulum, trochlea). On a pair the dot and the label slide from the first spot to the second.
+ARM_UP = ["Clavicle.r", "Scapula.r", "Humerus.r"]
+ARM_DOWN = ["Humerus.r", "Radius.r", "Ulna.r"]
+UP_BOX = [[-0.23, -0.02, 1.28], [-0.11, 0.08, 1.43]]
+DOWN_BOX = [[-0.27, -0.02, 0.98], [-0.16, 0.08, 1.2]]
+
+
+def spot(model, parts, box, at, to=None, orient=(0, 0, 0), zoom=0.55):
+    """A dot on the humerus at `at` (and the label's pin), sliding to `to` at the pair's second line; the camera
+    closes in between the two, so both stay in the shot."""
+    mv = {"parts": [], "pivot": {"xyz": at}, "keys": [[0, 0, 0, 0]]}
+    if to:
+        mv["keys2"] = [[0, 0, 0, 0], [0.45, 0, 0, 0] + [round(b - a, 4) for a, b in zip(at, to)]]
+    return {"model": model, "parts": parts, "orient": list(orient), "frame": box, "moves": [mv],
+            "blobs": [{"name": "Landmark", "at": {"xyz": at, "group": 1}, "size": [0.0035] * 3, "kind": "disc"}],
+            "lit": ["Landmark"], "pin": {"xyz": at, "group": 1},
+            "focus": {"xyz": [round((a + b) / 2, 4) for a, b in zip(at, to or at)]}, "zoom": zoom, "chart_t": 0.0}
+
+
+HEAD_BALL, ANAT_NECK, SURG_NECK = [-0.1576, 0.0076, 1.3858], [-0.1648, 0.016, 1.3659], [-0.1922, 0.0153, 1.3377]
+GREATER, LESSER, DELTOID = [-0.1952, 0.022, 1.3795], [-0.1705, 0.0013, 1.3816], [-0.2143, 0.0312, 1.2358]
+MED_EPI, LAT_EPI = [-0.1835, 0.0355, 1.107], [-0.2488, 0.0433, 1.1128]
+CAPITULUM, TROCHLEA = [-0.2249, 0.0252, 1.1044], [-0.2049, 0.0199, 1.1011]
+H_HEAD = spot("shoulder", ARM_UP, UP_BOX, HEAD_BALL, orient=(0, 0, -20))
+H_NECKS = spot("shoulder", ARM_UP, UP_BOX, ANAT_NECK, SURG_NECK)
+H_TUBERCLES = spot("shoulder", ARM_UP, UP_BOX, GREATER, LESSER, orient=(0, 0, 20))
+H_DELTOID = spot("shoulder", ARM_UP, [[-0.26, -0.02, 1.08], [-0.12, 0.08, 1.42]], DELTOID, orient=(0, 0, 70), zoom=0.5)
+H_EPICONDYLES = spot("forearm", ARM_DOWN, DOWN_BOX, MED_EPI, LAT_EPI)
+H_CONDYLES = spot("forearm", ARM_DOWN, DOWN_BOX, CAPITULUM, TROCHLEA)
+
 
 ITEMS = [
     study("fmt-types-58", "meniscus_acl", "Meniscus", "ACL", MEN, "the ACL",
@@ -321,6 +358,56 @@ ITEMS = [
           "first sequel of fmt-types-12. They send it to their study partner before the practical (help: a trick for "
           "each plane), and the closing chart is a study sheet worth saving.",
           13),
+    study("fmt-types-62", "humerus", "Surgical neck", "Anatomical neck", "Surgical neck", "anatomical neck",
+          "Surgical vs anatomical neck: 10 arm bone landmarks in 6 steps you'll never mix up",
+          "10 landmarks on your arm bone, the humerus, in 6 steps.", [
+              ty("head", "HEAD", ["Head", "ball in the socket"], "none",
+                 ["Head of the humerus. The smooth ball at the top of your arm bone.",
+                  "It fits into the shallow socket of your shoulder blade."], H_HEAD),
+              two(ty("necks", "ANATOMICAL NECK", ["Surgical neck", "below bumps; breaks"], "none",
+                     ["Anatomical neck. The narrow groove right around the head.",
+                      "Surgical neck. Lower down, where the bone narrows below the bumps.",
+                      "Why surgical? It's a common fracture spot, so surgeons see it a lot."],
+                     H_NECKS), "SURGICAL NECK"),
+              two(ty("tubercles", "GREATER TUBERCLE", ["Greater tubercle", "big bump, outer side"], "none",
+                     ["Greater tubercle. The big bump on the outer side, beside the head.",
+                      "Lesser tubercle. The smaller bump on the front."],
+                     H_TUBERCLES), "LESSER TUBERCLE"),
+              ty("deltoid", "TUBEROSITY", ["Deltoid", "tuberosity, mid-shaft"], "none",
+                 ["Tuberosity means a rough patch of bone.",
+                  "The deltoid tuberosity, halfway down the outer side, anchors your deltoid."], H_DELTOID),
+              two(ty("epicondyles", "MEDIAL EPICONDYLE", ["Epicondyles", "medial = funny bone"], "none",
+                     ["Medial epicondyle. The bump on the inside of your elbow.",
+                      "Lateral: the bump on the outside, the lateral epicondyle.",
+                      "Your funny bone is a nerve running behind the medial one."], H_EPICONDYLES),
+                  "LATERAL"),
+              two(ty("condyles", "CAPITULUM", ["Capitulum", "for the radius"], "none",
+                     ["Capitulum, meaning little head: the round knob for your radius.",
+                      "Trochlea, meaning pulley: the spool your ulna hooks onto.",
+                      "Trick: capitulum and radius are both on the thumb side."], H_CONDYLES), "TROCHLEA"),
+          ], ["necks", "tubercles", "epicondyles", "condyles"], "Which one did you always mix up?",
+          "Send this to your study group before the bone practical 📚",
+          "The humerus is the bone of the upper arm. Its head is the smooth, rounded upper end that articulates with "
+          "the shallow glenoid cavity of the scapula at the shoulder joint. The anatomical neck is the narrow groove "
+          "just around the margin of the head; the surgical neck is the narrowing of the shaft just below the greater "
+          "and lesser tubercles, and is a common site of fracture (hence its name). The greater tubercle is the large "
+          "projection on the lateral side of the upper end; the lesser tubercle is smaller and on the anterior side. "
+          "Supraspinatus, infraspinatus and teres minor attach to the greater tubercle; subscapularis attaches to the "
+          "lesser tubercle. The deltoid tuberosity is a roughened area on the lateral side of the shaft, about halfway "
+          "down, where the deltoid muscle attaches. At the elbow, the medial epicondyle is the bony projection on the "
+          "medial side (the ulnar nerve, the 'funny bone', passes behind it) and the lateral epicondyle the one on the "
+          "lateral side. The capitulum (Latin, little head) is the rounded knob on the lateral side of the distal end "
+          "that articulates with the head of the radius; the trochlea (Latin, pulley) is the spool-shaped medial part "
+          "that articulates with the ulna. In anatomical position the radius is on the thumb (lateral) side.",
+          ["https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
+           "https://teachmeanatomy.info/upper-limb/bones/humerus/",
+           "https://www.kenhub.com/en/library/anatomy/humerus"],
+          ["#anatomy", "#humerus", "#anatomyandphysiology", "#nursingstudent", "#physicaltherapy"], "lofi-4",
+          "A&P, nursing, pre-med, PT and OT students learning the humerus for a bone practical (surgical vs anatomical "
+          "neck, greater vs lesser tubercle and capitulum vs trochlea are classic mix-ups). They send it to their "
+          "study group before the practical (help: a trick and the trap for each pair), and the closing chart is a "
+          "study sheet worth saving.",
+          14, hook_title="SURGICAL VS ANATOMICAL NECK", grid_title="HUMERUS LANDMARKS"),
 ]
 
 if __name__ == "__main__":
