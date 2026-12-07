@@ -835,6 +835,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- organs .*?# --- end organs\n\n", "", text, flags=re.S)
     if not any(sh.get("organ", {}).get("notes") for sh in shows):
         text = re.sub(r"# --- notes .*?# --- end notes\n\n", "", text, flags=re.S)
+    if not any(sh.get("organ", {}).get(k) for sh in shows for k in ("vessels", "rings", "valves", "bone_cells")):
+        text = re.sub(r"# --- vessels .*?# --- end vessels\n\n", "", text, flags=re.S)
     if not any(sh.get("arrows") or sh.get("fill") for sh in shows):
         text = re.sub(r"# --- loads .*?# --- end loads\n\n", "", text, flags=re.S)
     if not any(sh.get("blobs") or sh.get("chart_hide") or sh.get("ghost_alpha") or sh.get("chart_frame") or sh.get("model") in ("cells", "skeleton") or sh.get("pin", {}).get("group") for sh in shows):

@@ -1171,7 +1171,8 @@ Show.__init__, Show.visible = _cinit, _cvisible
 #                                   clot shows on its way up the carotid)
 #   "glow": [{"parts", "color", "keys": [[t, g]]}]   an emission wash (epinephrine reaching the tissue)
 #   "heart": {"parts", "pivot", "axis": [base, apex], "rhythm": [[t0, t1, mode]], "push": {"parts", "by"}}
-#                                   modes: beat (a squeeze with an electric wave from the top down), vf (chaotic
+#                                   modes: beat (a squeeze with an electric wave from the top down; "beat:2.2" at
+#                                   2.2 beats a second), vf (chaotic
 #                                   quivering and flicker), cpr (squeezed front to back by the sternum), still
 #   "hands": {"at": P, "rot", "size", "on": [[t, f]], "lift"}   two stacked hands on the breastbone (CPR), riding the
 #                                   heart's "push"; f 0 is lifted off and gone, 1 on the chest
@@ -2007,8 +2008,8 @@ class Organ:
             sx = sy = sz = 1.0
             vf, flick, wave, front = 0.0, 0.0, 0.0, -1.0
             depth = 0.0
-            if mode == "beat":
-                ph = (since * hz_beat) % 1.0
+            if mode == "beat" or mode.startswith("beat:"):  # "beat:2.2": a beat at its own rate (fmt-types-66)
+                ph = (since * (float(mode[5:]) if ":" in mode else hz_beat)) % 1.0
                 sq = math.exp(-((ph - 0.32) / 0.12) ** 2)  # the ventricles squeeze about a third into each beat
                 sx, sy, sz = 1 - 0.06 * sq, 1 - 0.06 * sq, 1 - 0.035 * sq
                 front, wave = ph * 1.6 - 0.15, h.get("wave_glow", 3.5)
@@ -2577,6 +2578,389 @@ def _lpose(self, t_event, k=None):
 
 Show.__init__, Show.visible, Show.pose = _linit, _lvisible, _lpose
 # --- end loads
+
+# --- vessels (fmt-types-65 on): blood vessels the atlas lacks, for the "Never Mix Them Up Again" study videos. All
+# opt-in keys of an "organ" block:
+#   "vessels": [{"name", "pts": [[x, y, z], ...], "r": [r0, r1], "kind", "alpha", "grow": [[t, f]]}]   a vessel drawn
+#                                   along body points (the pulmonary veins, the radial artery), wet tissue like the
+#                                   atlas vessels; "grow" draws it in from its first point (f: how much shows)
+#   "rings": [{"name", "at": [x, y, z], "r", "wall", "kind", "squash", "grow": [[t, f]]}]   a vessel cut across and
+#                                   turned to face the camera: a wall of thickness wall * r around a dark blood-filled
+#                                   lumen, squashed to an oval by "squash" (a vein's thin wall sags); "lumen_r" (a fraction of r), "lumen_kind"
+#                                   and "lumen": [[t, scale]] make it an iris with a pupil that widens and narrows
+#   "valves": [{"name", "at": [x, y, z], "axis": [x, y, z], "r", "open": [[t, f]]}]   a one-way valve inside a vein:
+#                                   two pale cusps hinged on the wall, lying along it when open (f 1) and meeting in
+#                                   the middle, pointing along "axis" (toward the heart), when shut (f 0)
+# Each one is a part of the show (sh.parts[name]), so a note can pin it ({"obj": name}). anatomy/types.py leaves this
+# block out of the 3D cache key when no show uses it.
+_vessel_organ_init = Organ.__init__
+
+
+def _ring_mesh(name, r0, r1, depth, squash=1.0, seg=72):
+    """A flat ring in the local x-y plane (z toward the camera), from radius r0 to r1, squashed in y."""
+    bm = bmesh.new()
+    rows = []
+    for i in range(seg):
+        a = 2 * math.pi * i / seg
+        c, s_ = math.cos(a), math.sin(a) * squash
+        rows.append([bm.verts.new(Vector((r * c, r * s_, z))) for r, z in ((r0, -depth), (r1, -depth), (r1, depth),
+                                                                           (r0, depth))])
+    for p, q in zip(rows, rows[1:] + rows[:1]):
+        for j in range(4):
+            bm.faces.new((p[j], p[(j + 1) % 4], q[(j + 1) % 4], q[j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    return me
+
+
+def _disc_mesh(name, r, depth, squash=1.0, seg=72):
+    bm = bmesh.new()
+    top = [bm.verts.new(Vector((r * math.cos(2 * math.pi * i / seg), r * math.sin(2 * math.pi * i / seg) * squash,
+                                depth))) for i in range(seg)]
+    bot = [bm.verts.new(Vector((v.co.x, v.co.y, -depth))) for v in top]
+    bm.faces.new(top)
+    bm.faces.new(bot[::-1])
+    for i in range(seg):
+        j = (i + 1) % seg
+        bm.faces.new((bot[i], bot[j], top[j], top[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    return me
+
+
+def _cusp_mesh(name, r, length, seg=16, rows=8):
+    """One valve cusp: a curved sheet hinged along the local x axis at the origin, reaching `length` along +z, cupped
+    like the wall it hangs from (the sheet bows out in -y at its sides)."""
+    bm = bmesh.new()
+    grid = []
+    for i in range(rows + 1):
+        z = length * i / rows
+        w = r * 0.95 * math.sin(math.pi * (0.5 + 0.5 * i / rows)) ** 0.35  # narrower toward the free edge
+        row = []
+        for j in range(seg + 1):
+            u = -1 + 2 * j / seg
+            x = u * w
+            y = -0.35 * r * (u * u)  # follows the wall's curve
+            row.append(bm.verts.new(Vector((x, y, z))))
+        grid.append(row)
+    for a, b in zip(grid, grid[1:]):
+        for j in range(seg):
+            bm.faces.new((a[j], a[j + 1], b[j + 1], b[j]))
+    bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=r * 0.06)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    return me
+
+
+def _vessel_organ_init_ext(self, sh, o, tag, name):
+    _vessel_organ_init(self, sh, o, tag, name)
+    rot = Euler([math.radians(a) for a in sh.s.get("orient", [0, 0, 0])]).to_matrix()
+    towards = rot.inverted() @ Vector((0, -1, 0))  # the camera's side, in body coordinates
+    up = rot.inverted() @ Vector((0, 0, 1))
+    side = up.cross(towards).normalized()
+    facing = Matrix((side, up, towards)).transposed().to_euler()
+
+    def own(nm, ob, m):
+        sh.parts[nm], sh.mats[nm], sh.group_of[nm] = ob, m, 0
+        self.extra.append(ob)
+
+    def grower(e, ks, axis=None):
+        def run(t, k):
+            f = max(1e-4, curve(ks, t, 1.0))
+            put(e, "scale", (f, f, f) if axis is None else tuple(f if i == axis else 1.0 for i in range(3)), k)
+        return run
+
+    for v in o.get("vessels", []):
+        pts = resample([Vector(p) for p in v["pts"]], 0.0008)
+        r = v.get("r", [0.002, 0.002])
+        me = tube_mesh(f"{tag}:{v['name']}", [p - pts[0] for p in pts], r[0], r[1], seg=20)
+        m = organ_mat(f"{tag}:{v['name']}", v.get("kind", "artery"), v.get("alpha", 1.0))
+        me.materials.append(m)
+        e = self.holder(f"vessel {v['name']}", pts[0])
+        ob = link_obj(f"{tag}:{v['name']}", me)
+        ob.parent = e
+        own(v["name"], ob, m)
+        if v.get("grow"):  # drawn in from the first point: scaled along the whole tube, so it reads as growing
+            self.keyed.append(grower(e, self.keys(v["grow"])))
+    for rg in o.get("rings", []):
+        R, wall, sq = rg.get("r", 0.01), rg.get("wall", 0.3), rg.get("squash", 1.0)
+        e = self.holder(f"ring {rg['name']}", Vector(rg["at"]))
+        e.rotation_euler = facing
+        me = _ring_mesh(f"{tag}:{rg['name']}", R * (1 - wall), R, R * 0.25, sq)
+        m = organ_mat(f"{tag}:{rg['name']}", rg.get("kind", "artery"))
+        me.materials.append(m)
+        ob = link_obj(f"{tag}:{rg['name']}", me)
+        ob.parent = e
+        own(rg["name"], ob, m)
+        lr = rg.get("lumen_r", (1 - wall) * 1.01)  # a pupil sits on the iris's face: a disc of its own size
+        lme = _disc_mesh(f"{tag}:{rg['name']} lumen", R * lr, R * (0.3 if "lumen_r" in rg else 0.18), sq)
+        lm = organ_mat(f"{tag}:{rg['name']} lumen", rg.get("lumen_kind", "clot"))
+        lme.materials.append(lm)
+        lob = link_obj(f"{tag}:{rg['name']} lumen", lme)
+        lob.parent = e
+        self.extra.append(lob)
+        if rg.get("grow"):
+            self.keyed.append(grower(e, self.keys(rg["grow"])))
+        if rg.get("lumen"):  # the lumen (a pupil) widens and narrows: [[t, scale]]
+            self.keyed.append(grower(lob, self.keys(rg["lumen"]), None))
+    for va in o.get("valves", []):
+        c, ax, R = Vector(va["at"]), Vector(va.get("axis", [0, 0, 1])).normalized(), va.get("r", 0.004)
+        across = ax.orthogonal().normalized()
+        across = (towards - ax * towards.dot(ax)).normalized() if abs(towards.dot(ax)) < 0.95 else across
+        hinge_dir = ax.cross(across).normalized()  # the hinge lines run along this, on the wall either side
+        opens = self.keys(va["open"])
+        cusps = []
+        for i, sgn in enumerate((1, -1)):
+            nm = f"{va['name']} {i}"
+            e = self.holder(f"cusp {nm}", c - hinge_dir * sgn * R * 0.97)
+            # local x: along the hinge (across the screen), local y: from the hinge toward the vein's middle, z: ax
+            loc_x = across
+            loc_y = hinge_dir * sgn
+            base = Matrix((loc_x, loc_y, ax)).transposed()
+            if base.determinant() < 0:
+                loc_x = -loc_x
+                base = Matrix((loc_x, loc_y, ax)).transposed()
+            e.rotation_euler = base.to_euler()
+            me = _cusp_mesh(f"{tag}:{nm}", R, R * 1.35)
+            m = organ_mat(f"{tag}:{nm}", va.get("kind", "cartilage"))
+            me.materials.append(m)
+            ob = link_obj(f"{tag}:{nm}", me)
+            ob.parent = e
+            own(nm, ob, m)
+            cusps.append((ob, base))
+        shut = math.asin(min(0.99, 0.97 / 1.35))  # the free edges meet in the middle
+
+        def run(t, k, cusps=cusps, opens=opens, shut=shut):
+            f = curve(opens, t, 1.0)
+            ang = math.radians(6) * f + shut * (1 - f)
+            for ob, _ in cusps:
+                put(ob, "rotation_euler", Euler((-ang, 0, 0)), k)  # tips in toward the middle as it shuts
+        self.keyed.append(run)
+
+
+Organ.__init__ = _vessel_organ_init_ext
+
+
+# bone cells (fmt-types-67): "bone_cells" in an organ block draws a slab of bone seen up close and the cells that
+# build and carve it, each a part of the show so notes can pin it:
+#   {"at": [x, y, z] (the middle of the slab's top), "size": [w, d, t], "alpha": [[t, a]] (the bone turns see-through
+#    so the cells inside show), "pits": [{"x", "r", "depth", "keys": [[t, f]]}] (dents dissolved into the top),
+#    "blasts": {"n", "x": [x0, x1], "grow", "glow"} ("Osteoblast 0".. a row of cube-ish cells on the top),
+#    "osteoid": {"grow"} ("Osteoid": the fresh layer the blasts lay down under themselves),
+#    "clast": {"x", "grow", "glow"} ("Osteoclast": one big flat cell with several nuclei, over the first pit),
+#    "cytes": {"n", "glow"} ("Osteocyte 0".. cells inside the bone with thin branches joining them),
+#    "fill": {"pit", "grow"} ("New bone": the pit filling back in)}
+TISSUE.update({
+    "osteoblast": ((0.34, 0.20, 0.62), 0.42, 0.4, 0.35),
+    "osteoclast": ((0.80, 0.36, 0.50), 0.42, 0.4, 0.35),
+    "osteocyte": ((0.42, 0.22, 0.66), 0.42, 0.3, 0.3),
+    "osteoid": ((0.88, 0.72, 0.66), 0.5, 0.3, 0.25),
+    "cellnucleus": ((0.10, 0.04, 0.22), 0.4, 0.2, 0.2),
+})
+PARTICLE["calcium"] = ((0.85, 0.93, 1.0), 5.0)
+
+
+def _slab_mesh(name, w, d, t, nx=96, ny=48):
+    bm = bmesh.new()
+    top = [[bm.verts.new(Vector((-w / 2 + w * i / nx, -d / 2 + d * j / ny, 0.0))) for j in range(ny + 1)]
+           for i in range(nx + 1)]
+    bot = [[bm.verts.new(Vector((v.co.x, v.co.y, -t))) for v in row] for row in top]
+    for i in range(nx):
+        for j in range(ny):
+            bm.faces.new((top[i][j], top[i + 1][j], top[i + 1][j + 1], top[i][j + 1]))
+            bm.faces.new((bot[i][j], bot[i][j + 1], bot[i + 1][j + 1], bot[i + 1][j]))
+    for i in range(nx):  # the sides, front and back
+        for row, nb in ((0, 0), (ny, ny)):
+            bm.faces.new((top[i][row], bot[i][row], bot[i + 1][row], top[i + 1][row]))
+    for j in range(ny):
+        for col in (0, nx):
+            bm.faces.new((top[col][j], top[col][j + 1], bot[col][j + 1], bot[col][j]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    return me
+
+
+def _bone_cells(self, bc):
+    sh, tag = self.sh, self.tag
+    c = Vector(bc["at"])
+    W, D, T = bc.get("size", [0.12, 0.06, 0.03])
+    rng = random.Random(7)
+
+    def own(nm, ob, m):
+        sh.parts[nm], sh.mats[nm], sh.group_of[nm] = ob, m, 0
+        self.extra.append(ob)
+
+    def holder(nm, p):
+        e = self.holder(nm, p)
+        return e
+
+    def mat(nm, kind, alpha=1.0, glow=None, window=False):
+        return organ_mat(f"{tag}:{nm}", kind, alpha, glow=glow, window=window)
+
+    def scaler(e, ks, axes=(0, 1, 2)):
+        def run(t, k):
+            f = max(1e-4, curve(ks, t, 1.0))
+            put(e, "scale", tuple(f if i in axes else 1.0 for i in range(3)), k)
+        return run
+
+    def glower(nm, ks):
+        def run(t, k):
+            self.key_node(nm, "G", curve(ks, t), k)
+        return run
+
+    # the bone slab, its pits as shape keys
+    me = _slab_mesh(f"{tag}:Bone", W, D, T)
+    bmat = mat("Bone", "bone", 1.0, window=True)
+    me.materials.append(bmat)
+    e = holder("bone", c)
+    slab = link_obj(f"{tag}:Bone", me)
+    slab.parent = e
+    own("Bone", slab, bmat)
+    if bc.get("alpha"):
+        ks = self.keys(bc["alpha"])
+        self.keyed.append(lambda t, k, ks=ks: self.key_node("Bone", "A", curve(ks, t, 1.0), k))
+    pits = bc.get("pits", [])
+    if pits:
+        slab.shape_key_add(name="Basis", from_mix=False)
+        for i, pt_ in enumerate(pits):
+            sk = slab.shape_key_add(name=f"pit{i}", from_mix=False)
+            for vi, v in enumerate(slab.data.vertices):
+                if v.co.z > -1e-6:
+                    dx = (v.co.x - pt_["x"]) / pt_["r"]
+                    dy = v.co.y / (pt_["r"] * 1.1)
+                    q = dx * dx + dy * dy
+                    if q < 1.0:
+                        sk.data[vi].co = Vector((v.co.x, v.co.y, -pt_["depth"] * (1 - q) ** 1.5))
+            ks = self.keys(pt_["keys"])
+            key = slab.data.shape_keys
+
+            def run(t, k, sk=sk, ks=ks, key=key, i=i):
+                sk.value = curve(ks, t)
+                if k is not None:
+                    kf(key, f'key_blocks["pit{i}"].value', 0, k, sk.value)
+            self.keyed.append(run)
+    # osteoblasts in a row on the top, and the osteoid they lay down under themselves
+    bl = bc.get("blasts")
+    if bl:
+        n, (x0, x1) = bl.get("n", 6), bl["x"]
+        cw = (x1 - x0) / n
+        if "osteoid" in bc:
+            oe = holder("osteoid", c + Vector(((x0 + x1) / 2, 0, 0)))
+            om = mat("Osteoid", "osteoid")
+            ome = blob_mesh(f"{tag}:Osteoid", Vector((0, 0, 0.0018)), [(x1 - x0) / 2, D * 0.42, 0.0018], 0.9)
+            ome.data.materials.append(om)
+            ome.parent = oe
+            own("Osteoid", ome, om)
+            self.keyed.append(scaler(oe, self.keys(bc["osteoid"]["grow"]), (2,)))
+            lift = 0.0036
+        else:
+            lift = 0.0
+        be = holder("blasts", c + Vector((0, 0, lift)))
+        bmat_ = mat("Osteoblast", "osteoblast", glow=(0.75, 0.55, 1.0))
+        nmat = mat("Osteoblast nucleus", "cellnucleus")
+        for i in range(n):
+            x = x0 + cw * (i + 0.5)
+            ob = blob_mesh(f"{tag}:Osteoblast {i}", Vector((x, rng.uniform(-0.002, 0.002), cw * 0.48)),
+                           [cw * 0.46, D * 0.16, cw * 0.48], 0.7)
+            ob.data.materials.append(bmat_)
+            ob.parent = be
+            nu = blob_mesh(f"{tag}:Osteoblast {i} nucleus", Vector((x, -D * 0.1, cw * 0.62)), [cw * 0.2] * 3)
+            nu.data.materials.append(nmat)
+            nu.parent = be
+            sh.parts[f"Osteoblast {i}"], sh.mats[f"Osteoblast {i}"] = ob, bmat_
+            sh.group_of[f"Osteoblast {i}"] = 0
+            self.extra += [ob, nu]
+        sh.mats["Osteoblast"] = bmat_
+        if bl.get("grow"):
+            self.keyed.append(scaler(be, self.keys(bl["grow"])))
+        if bl.get("glow"):
+            self.keyed.append(glower("Osteoblast", self.keys(bl["glow"])))
+    # the osteoclast: one big, flat cell over the first pit, several nuclei inside
+    cl = bc.get("clast")
+    if cl:
+        ce = holder("clast", c + Vector((cl["x"], 0, 0)))
+        cm = mat("Osteoclast", "osteoclast", 0.55, glow=(1.0, 0.5, 0.65))
+        ob = blob_mesh(f"{tag}:Osteoclast", Vector((0, 0, 0.004)), [cl.get("w", 0.026), D * 0.3, 0.009], 0.35)
+        ob.data.materials.append(cm)
+        ob.parent = ce
+        own("Osteoclast", ob, cm)
+        nmat = mat("Osteoclast nucleus", "cellnucleus")
+        for i in range(5):
+            nu = blob_mesh(f"{tag}:Osteoclast nucleus {i}",
+                           Vector((-0.016 + 0.008 * i, rng.uniform(-0.004, 0.004) - D * 0.08, 0.007)), [0.003] * 3)
+            nu.data.materials.append(nmat)
+            nu.parent = ce
+            self.extra.append(nu)
+        if cl.get("grow"):
+            self.keyed.append(scaler(ce, self.keys(cl["grow"])))
+        if cl.get("glow"):
+            self.keyed.append(glower("Osteoclast", self.keys(cl["glow"])))
+    # osteocytes inside the bone, joined by thin branches (and up to the surface)
+    cy = bc.get("cytes")
+    if cy:
+        n = cy.get("n", 4)
+        cm = mat("Osteocyte", "osteocyte", glow=(0.75, 0.55, 1.0))
+        spots = [Vector((-W * 0.35 + W * 0.7 * (i + 0.5) / n, -D * 0.2 + rng.uniform(-0.004, 0.004),
+                         -T * (0.35 + 0.25 * (i % 2)))) for i in range(n)]
+        for i, p_ in enumerate(spots):
+            ob = blob_mesh(f"{tag}:Osteocyte {i}", c + p_, [0.0055, 0.003, 0.0028])
+            ob.data.materials.append(cm)
+            ob.parent = sh.root
+            sh.parts[f"Osteocyte {i}"], sh.mats[f"Osteocyte {i}"], sh.group_of[f"Osteocyte {i}"] = ob, cm, 0
+            self.extra.append(ob)
+        sh.mats["Osteocyte"] = cm
+        links = [(spots[i], spots[i + 1]) for i in range(n - 1)] + [(p_, Vector((p_.x + 0.004, p_.y, -0.0005)))
+                                                                    for p_ in spots]
+        for i, (a, b) in enumerate(links):
+            mid = (a + b) / 2 + Vector((0, 0, 0.003 * (1 if i % 2 else -1)))
+            tme = tube_mesh(f"{tag}:branch {i}", [c + a, c + mid, c + b], 0.0007, 0.0005, seg=8)
+            tme.materials.append(cm)
+            ob = link_obj(f"{tag}:branch {i}", tme)
+            ob.parent = sh.root
+            self.extra.append(ob)
+        if cy.get("glow"):
+            self.keyed.append(glower("Osteocyte", self.keys(cy["glow"])))
+    # the first pit filling back in with new bone
+    fl = bc.get("fill")
+    if fl and pits:
+        pt_ = pits[fl.get("pit", 0)]
+        fe = holder("fill", c + Vector((pt_["x"], 0, -pt_["depth"])))
+        fm = mat("New bone", "osteoid")
+        ob = blob_mesh(f"{tag}:New bone", Vector((0, 0, pt_["depth"] * 0.5)), [pt_["r"] * 0.85, pt_["r"] * 0.9,
+                                                                                pt_["depth"] * 0.55], 0.5)
+        ob.data.materials.append(fm)
+        ob.parent = fe
+        own("New bone", ob, fm)
+        self.keyed.append(scaler(fe, self.keys(fl["grow"])))
+
+
+_vessel_organ_init_ext0 = Organ.__init__
+
+
+def _bone_cells_init(self, sh, o, tag, name):
+    _vessel_organ_init_ext0(self, sh, o, tag, name)
+    if o.get("bone_cells"):
+        _bone_cells(self, o["bone_cells"])
+
+
+Organ.__init__ = _bone_cells_init
+# --- end vessels
 
 SHOWN = {n: Show(n, s, n) for n, s in SHOWS.items()}
 

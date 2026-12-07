@@ -1,0 +1,1021 @@
+[
+ {
+  "id": "fmt-types-66",
+  "scene": "parts",
+  "for": "A&P, nursing, pre-med and pharmacology students (sympathetic vs parasympathetic effects are classic exam questions, and the pupil and airway directions are the usual traps). They send it to their study group before the nervous system exam (help: one picture per organ and the trap), and the closing chart is a study sheet worth saving.",
+  "title": "Sympathetic vs parasympathetic: 5 effects you'll never mix up again",
+  "question": "Sympathetic vs Parasympathetic. Which one did you get wrong?",
+  "hook": "[Sympathetic](sˌɪmpəθˈɛɾɪk) versus [parasympathetic](pˌæɹəsˌɪmpəθˈɛɾɪk). Never mix them up again.",
+  "hook_title": "SYMPATHETIC VS PARASYMPATHETIC",
+  "intro": "5 body parts, two modes.",
+  "flash": [
+   "modes",
+   "pupils",
+   "heart",
+   "airways",
+   "digestion"
+  ],
+  "types": [
+   {
+    "name": "modes",
+    "label": "SYMPATHETIC",
+    "chart": [
+     "Sympathetic",
+     "fight or flight"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Sympathetic](sˌɪmpəθˈɛɾɪk) is fight or flight. S, for stress.",
+     "In a scare, it tells your adrenal glands to release adrenaline.",
+     "[Parasympathetic](pˌæɹəsˌɪmpəθˈɛɾɪk) is rest and digest. It calms you back down."
+    ],
+    "show": {
+     "model": "adrenal",
+     "orient": [
+      0,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.09,
+       -0.03,
+       1.08
+      ],
+      [
+       0.09,
+       0.06,
+       1.22
+      ]
+     ],
+     "organ": {
+      "tissue": {
+       "Suprarenal gland.l": "plaque",
+       "Suprarenal gland.r": "plaque"
+      },
+      "also": [
+       {
+        "model": "spine",
+        "parts": [
+         "Vertebra T11",
+         "Vertebra T12",
+         "Vertebra L1"
+        ],
+        "kind": "bone"
+       }
+      ],
+      "glow": [
+       {
+        "parts": [
+         "Suprarenal gland.l",
+         "Suprarenal gland.r"
+        ],
+        "color": [
+         1.0,
+         0.75,
+         0.2
+        ],
+        "keys": [
+         [
+          "L2",
+          0.0
+         ],
+         [
+          "L2+0.6",
+          1.8
+         ],
+         [
+          "E2",
+          1.8
+         ],
+         [
+          "L3+0.5",
+          0.0
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "ADRENAL GLANDS",
+        "when": [
+         "L2",
+         "E2"
+        ],
+        "pins": [
+         {
+          "part": "Suprarenal gland.l",
+          "at": [
+           0.5,
+           0.0,
+           0.6
+          ]
+         },
+         {
+          "part": "Suprarenal gland.r",
+          "at": [
+           0.5,
+           0.0,
+           0.6
+          ]
+         }
+        ],
+        "place": [
+         540,
+         1120
+        ],
+        "color": [
+         255,
+         200,
+         90
+        ]
+       }
+      ]
+     },
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.046,
+         0.0,
+         1.15
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ],
+       "keys2": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         0,
+         0,
+         0,
+         0.0,
+         0.0,
+         0.0
+        ]
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       -0.046,
+       0.0,
+       1.15
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       0.0,
+       0.0,
+       1.15
+      ]
+     },
+     "zoom": 0.8,
+     "chart_t": "L2+0.8"
+    },
+    "label2": "PARASYMPATHETIC",
+    "switch_line": 2
+   },
+   {
+    "name": "pupils",
+    "label": "PUPILS",
+    "chart": [
+     "Pupils",
+     "S: wide; P: small"
+    ],
+    "sound": "none",
+    "lines": [
+     "Pupils. [Sympathetic](sˌɪmpəθˈɛɾɪk) makes them wider, to let in more light.",
+     "[Parasympathetic](pˌæɹəsˌɪmpəθˈɛɾɪk) makes them smaller.",
+     "Exam trap: fear dilates them. Think of eyes wide with fear."
+    ],
+    "show": {
+     "model": "eye",
+     "parts": [
+      "Sclera.r",
+      "Cornea.r"
+     ],
+     "ghost": [
+      "Cornea.r"
+     ],
+     "orient": [
+      0,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.046,
+       -0.08,
+       1.575
+      ],
+      [
+       -0.016,
+       -0.05,
+       1.607
+      ]
+     ],
+     "organ": {
+      "rings": [
+       {
+        "name": "Iris",
+        "at": [
+         -0.0311,
+         -0.0756,
+         1.5911
+        ],
+        "r": 0.0062,
+        "wall": 0.95,
+        "kind": "food",
+        "lumen_r": 0.3,
+        "lumen_kind": "screen",
+        "lumen": [
+         [
+          0,
+          1.0
+         ],
+         [
+          0.4,
+          1.0
+         ],
+         [
+          1.4,
+          1.8
+         ],
+         [
+          "L2",
+          1.8
+         ],
+         [
+          "L2+0.9",
+          0.55
+         ],
+         [
+          "L3",
+          0.55
+         ],
+         [
+          "L3+0.6",
+          1.8
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "PUPIL",
+        "when": [
+         0.3,
+         "END"
+        ],
+        "pins": [
+         {
+          "obj": "Iris"
+         }
+        ],
+        "place": [
+         540,
+         1130
+        ],
+        "color": [
+         240,
+         228,
+         205
+        ]
+       }
+      ]
+     },
+     "pin": {
+      "xyz": [
+       -0.0311,
+       -0.0762,
+       1.5925
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.0311,
+       -0.0756,
+       1.5911
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": "L2+1.2"
+    }
+   },
+   {
+    "name": "heart",
+    "label": "HEART RATE",
+    "chart": [
+     "Heart rate",
+     "S: faster; P: slower"
+    ],
+    "sound": "none",
+    "lines": [
+     "Heart rate. [Sympathetic](sˌɪmpəθˈɛɾɪk) speeds it up.",
+     "[Parasympathetic](pˌæɹəsˌɪmpəθˈɛɾɪk) slows it down, through your vagus nerve."
+    ],
+    "show": {
+     "model": "heart_vessels",
+     "parts": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle",
+      "Ascending aorta",
+      "Aortic arch",
+      "Superior vena cava",
+      "Inferior vena cava (thoracic part)"
+     ],
+     "orient": [
+      0,
+      0,
+      -25
+     ],
+     "frame": [
+      [
+       -0.05,
+       -0.085,
+       1.17
+      ],
+      [
+       0.085,
+       0.04,
+       1.4
+      ]
+     ],
+     "smooth": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle"
+     ],
+     "organ": {
+      "tissue": {
+       "Right atrium": "myocardium",
+       "Right ventricle": "myocardium",
+       "Left atrium": "myocardium",
+       "Left ventricle": "myocardium",
+       "Ascending aorta": "aorta",
+       "Aortic arch": "aorta",
+       "Superior vena cava": "vein",
+       "Inferior vena cava (thoracic part)": "vein"
+      },
+      "alpha": {
+       "Ascending aorta": 0.5,
+       "Aortic arch": 0.5,
+       "Superior vena cava": 0.5,
+       "Inferior vena cava (thoracic part)": 0.5
+      },
+      "heart": {
+       "parts": [
+        "Right atrium",
+        "Right ventricle",
+        "Left atrium",
+        "Left ventricle"
+       ],
+       "pivot": {
+        "xyz": [
+         0.025,
+         -0.03,
+         1.29
+        ]
+       },
+       "axis": [
+        [
+         0.012,
+         -0.02,
+         1.33
+        ],
+        [
+         0.06,
+         -0.065,
+         1.245
+        ]
+       ],
+       "rhythm": [
+        [
+         -9,
+         "L2",
+         "beat:2.3"
+        ],
+        [
+         "L2",
+         99,
+         "beat:0.9"
+        ]
+       ],
+       "glow_parts": []
+      },
+      "flows": [
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "name": "Aorta flow",
+        "path": [
+         {
+          "xyz": [
+           0.0195,
+           -0.0193,
+           1.3164
+          ]
+         },
+         {
+          "xyz": [
+           0.012,
+           -0.025,
+           1.338
+          ]
+         },
+         {
+          "xyz": [
+           0.0058,
+           -0.0286,
+           1.3602
+          ]
+         },
+         {
+          "xyz": [
+           0.009,
+           -0.012,
+           1.382
+          ]
+         },
+         {
+          "xyz": [
+           0.014,
+           0.012,
+           1.384
+          ]
+         },
+         {
+          "xyz": [
+           0.0193,
+           0.0333,
+           1.3604
+          ]
+         }
+        ],
+        "n": 30,
+        "v": [
+         [
+          0,
+          0.03
+         ]
+        ],
+        "ride": false
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "name": "SVC flow",
+        "path": [
+         {
+          "xyz": [
+           -0.0144,
+           -0.023,
+           1.3742
+          ]
+         },
+         {
+          "xyz": [
+           -0.0166,
+           -0.0178,
+           1.3408
+          ]
+         },
+         {
+          "xyz": [
+           -0.017,
+           -0.02,
+           1.312
+          ]
+         }
+        ],
+        "n": 14,
+        "v": [
+         [
+          0,
+          0.02
+         ]
+        ],
+        "ride": false
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "name": "IVC flow",
+        "path": [
+         {
+          "xyz": [
+           -0.0095,
+           -0.0145,
+           1.1721
+          ]
+         },
+         {
+          "xyz": [
+           -0.0146,
+           -0.0218,
+           1.2627
+          ]
+         },
+         {
+          "xyz": [
+           -0.016,
+           -0.024,
+           1.282
+          ]
+         }
+        ],
+        "n": 22,
+        "v": [
+         [
+          0,
+          0.02
+         ]
+        ],
+        "ride": false
+       }
+      ],
+      "notes": [
+       {
+        "text": "FAST",
+        "when": [
+         0.3,
+         "L2"
+        ],
+        "pins": [
+         {
+          "part": "Left ventricle",
+          "at": [
+           0.6,
+           0.0,
+           0.4
+          ]
+         }
+        ],
+        "place": [
+         540,
+         1130
+        ],
+        "color": [
+         255,
+         120,
+         110
+        ]
+       },
+       {
+        "text": "SLOW",
+        "when": [
+         "L2",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Left ventricle",
+          "at": [
+           0.6,
+           0.0,
+           0.4
+          ]
+         }
+        ],
+        "place": [
+         540,
+         1130
+        ],
+        "color": [
+         120,
+         170,
+         255
+        ]
+       }
+      ]
+     },
+     "pin": {
+      "part": "Left ventricle",
+      "at": [
+       0.6,
+       0.0,
+       0.4
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.005,
+       -0.03,
+       1.31
+      ]
+     },
+     "zoom": 0.85,
+     "chart_t": 0.3
+    }
+   },
+   {
+    "name": "airways",
+    "label": "AIRWAYS",
+    "chart": [
+     "Airways",
+     "S: wider; P: narrower"
+    ],
+    "sound": "none",
+    "lines": [
+     "Airways. [Sympathetic](sˌɪmpəθˈɛɾɪk) widens them, so more air gets in.",
+     "[Parasympathetic](pˌæɹəsˌɪmpəθˈɛɾɪk) narrows them again."
+    ],
+    "show": {
+     "model": "airway",
+     "parts": [
+      "Trachea",
+      "Thyroid cartilage",
+      "Cricoid cartilage",
+      "Epiglottis",
+      "Hyoid bone",
+      "Tongue",
+      "Arytenoid cartilage.l",
+      "Arytenoid cartilage.r",
+      "Median thyrohyoid ligament",
+      "Soft palate",
+      "Uvula of palate",
+      "Oesophagus",
+      "Mandible"
+     ],
+     "orient": [
+      0,
+      0,
+      48
+     ],
+     "frame": [
+      [
+       -0.03,
+       -0.085,
+       1.355
+      ],
+      [
+       0.03,
+       0.02,
+       1.565
+      ]
+     ],
+     "smooth": [
+      "Tongue"
+     ],
+     "organ": {
+      "tissue": {
+       "Trachea": "trachea",
+       "Thyroid cartilage": "cartilage",
+       "Cricoid cartilage": "cartilage",
+       "Epiglottis": "mucosa",
+       "Hyoid bone": "bone",
+       "Tongue": "tongue",
+       "Arytenoid cartilage.l": "cartilage",
+       "Arytenoid cartilage.r": "cartilage",
+       "Median thyrohyoid ligament": "cartilage",
+       "Soft palate": "mucosa",
+       "Uvula of palate": "mucosa",
+       "Oesophagus": "esophagus",
+       "Mandible": "bone",
+       "Axis (C2)": "bone",
+       "Vertebra C3": "bone",
+       "Vertebra C4": "bone",
+       "Vertebra C5": "bone",
+       "Vertebra C6": "bone",
+       "Vertebra C7": "bone"
+      },
+      "alpha": {
+       "Trachea": 0.5,
+       "Thyroid cartilage": 0.45,
+       "Cricoid cartilage": 0.5,
+       "Median thyrohyoid ligament": 0.4,
+       "Mandible": 0.16,
+       "Axis (C2)": 0.14,
+       "Vertebra C3": 0.14,
+       "Vertebra C4": 0.14,
+       "Vertebra C5": 0.14,
+       "Vertebra C6": 0.14,
+       "Vertebra C7": 0.14,
+       "Hyoid bone": 0.5
+      },
+      "clip": {
+       "Oesophagus": 1.36
+      },
+      "flows": [
+       {
+        "hz": 0.6,
+        "spread": 0.0028,
+        "n": 46,
+        "size": 0.0011,
+        "kind": "air",
+        "path": [
+         {
+          "xyz": [
+           0,
+           -0.074,
+           1.549
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.05,
+           1.551
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.026,
+           1.546
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.012,
+           1.533
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.011,
+           1.514
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.013,
+           1.496
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.016,
+           1.479
+          ]
+         },
+         {
+          "xyz": [
+           0,
+           -0.012,
+           1.466
+          ]
+         },
+         {
+          "centre": "Trachea",
+          "z": [
+           1.455,
+           1.37
+          ],
+          "n": 8
+         }
+        ],
+        "open_end": true,
+        "name": "Air",
+        "osc": [
+         [
+          0,
+          0.06
+         ],
+         [
+          0.6,
+          0.13
+         ],
+         [
+          "L2",
+          0.13
+         ],
+         [
+          "L2+0.8",
+          0.04
+         ]
+        ],
+        "show": [
+         [
+          0,
+          1.0
+         ]
+        ]
+       }
+      ],
+      "section": {
+       "at": [
+        0.024,
+        -0.036,
+        1.452
+       ],
+       "r": 0.014,
+       "open": [
+        [
+         0,
+         0.55
+        ],
+        [
+         0.5,
+         1.0
+        ],
+        [
+         "L2",
+         1.0
+        ],
+        [
+         "L2+0.8",
+         0.3
+        ]
+       ],
+       "glow": [
+        [
+         0,
+         0.0
+        ]
+       ]
+      },
+      "notes": [
+       {
+        "text": "AN AIRWAY, CUT ACROSS",
+        "when": [
+         0.3,
+         "END"
+        ],
+        "pins": [
+         {
+          "obj": "Section"
+         }
+        ],
+        "place": [
+         540,
+         1130
+        ],
+        "color": [
+         150,
+         205,
+         255
+        ]
+       }
+      ]
+     },
+     "pin": {
+      "xyz": [
+       0.024,
+       -0.036,
+       1.452
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.012,
+       -0.03,
+       1.47
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": "L2+0.2"
+    }
+   },
+   {
+    "name": "digestion",
+    "label": "DIGESTION",
+    "chart": [
+     "Digestion",
+     "S: slower; P: faster"
+    ],
+    "sound": "none",
+    "lines": [
+     "Digestion. [Sympathetic](sˌɪmpəθˈɛɾɪk) slows it down.",
+     "[Parasympathetic](pˌæɹəsˌɪmpəθˈɛɾɪk) speeds it back up. That's rest and digest."
+    ],
+    "show": {
+     "model": "abdomen",
+     "parts": [
+      "Stomach"
+     ],
+     "orient": [
+      0,
+      0,
+      180
+     ],
+     "organ": {
+      "tissue": {
+       "Stomach": "esophagus"
+      },
+      "swell": [
+       {
+        "part": "Stomach",
+        "by": 0.004,
+        "keys": [
+         [
+          0,
+          0.0
+         ],
+         [
+          "L2+0.2",
+          1.0
+         ],
+         [
+          "L2+0.9",
+          0.0
+         ],
+         [
+          "L2+1.6",
+          1.0
+         ],
+         [
+          "L2+2.3",
+          0.0
+         ],
+         [
+          "L2+3.0",
+          1.0
+         ],
+         [
+          "L2+3.7",
+          0.0
+         ],
+         [
+          "L2+4.4",
+          1.0
+         ]
+        ]
+       }
+      ],
+      "glow": [
+       {
+        "parts": [
+         "Stomach"
+        ],
+        "color": [
+         1.0,
+         0.45,
+         0.25
+        ],
+        "keys": [
+         [
+          "L2",
+          0.0
+         ],
+         [
+          "L2+0.5",
+          0.6
+         ]
+        ]
+       }
+      ]
+     },
+     "pin": {
+      "part": "Stomach",
+      "at": [
+       0.5,
+       1.0,
+       0.6
+      ]
+     },
+     "zoom": 0.7,
+     "chart_t": "L2+0.2"
+    }
+   }
+  ],
+  "outro": [
+   "Which one did *you* get wrong?",
+   "Save this for your practical, and follow for [#19](nˈʌmbɚ nˌaɪntˈiːn).",
+   "Send this to your study group before the nervous system exam."
+  ],
+  "grid_title": "SYMPATHETIC VS PARASYMPATHETIC",
+  "why": "The autonomic nervous system has two main divisions. The sympathetic division drives the 'fight or flight' response (memory aid: S for stress); its signals also stimulate the adrenal medulla to release epinephrine (adrenaline) into the blood. The parasympathetic division drives 'rest and digest' and returns the body to its resting state. Sympathetic stimulation dilates the pupils (mydriasis, via the dilator pupillae), letting in more light; parasympathetic stimulation constricts them (miosis, via the sphincter pupillae). Sympathetic stimulation raises heart rate; parasympathetic stimulation, through the vagus nerve, lowers it. Sympathetic stimulation dilates the bronchioles (bronchodilation); parasympathetic stimulation constricts them. Sympathetic activity slows digestion (motility and secretion); parasympathetic activity increases it. A common exam trap: sympathetic 'speeds up' some things but dilates pupils and airways and slows digestion.",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/15-3-central-control",
+   "https://www.ncbi.nlm.nih.gov/books/NBK542195/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK553141/",
+   "https://my.clevelandclinic.org/health/body/23262-sympathetic-nervous-system-sns-fight-or-flight"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your study group before the nervous system exam 📚",
+  "music": "ambient-2",
+  "caption_extra": "Never Mix Them Up Again #18. Follow for #19 👀",
+  "goal": "study"
+ }
+]
