@@ -1,0 +1,701 @@
+[
+ {
+  "id": "fmt-types-60",
+  "scene": "parts",
+  "for": "A&P, nursing, pre-med and PT students before a practical (the thumb being lateral, dorsal meaning the top of the foot and left-right on a facing diagram are classic exam traps). A sharper, trap-first sequel of fmt-types-13 (3.3K views). They send it to their lab partner before the practical (help: one trap per pair), and the closing chart is a study sheet worth saving.",
+  "title": "Medial vs lateral: 6 direction traps you'll never fall for again",
+  "question": "Medial vs Lateral. Which trap got you?",
+  "hook": "Medial versus lateral. You'll never mix them up again.",
+  "hook_title": "MEDIAL VS LATERAL",
+  "intro": "6 pairs, all from anatomical position.",
+  "flash": [
+   "medial",
+   "proximal",
+   "dorsal",
+   "right"
+  ],
+  "types": [
+   {
+    "name": "medial",
+    "label": "MEDIAL",
+    "chart": [
+     "Medial",
+     "toward the midline"
+    ],
+    "sound": "none",
+    "lines": [
+     "Medial means toward the midline of your body.",
+     "Lateral means away from it, out to the side.",
+     "Trap: palms forward, your thumb is lateral and your pinky is medial."
+    ],
+    "show": {
+     "model": "skeleton",
+     "orient": [
+      0,
+      0,
+      10
+     ],
+     "frame": [
+      [
+       -0.42,
+       -0.2,
+       0.0
+      ],
+      [
+       0.42,
+       0.2,
+       1.72
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         0.0,
+         -0.13,
+         1.3
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ],
+       "keys2": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         0,
+         0,
+         0,
+         -0.327,
+         0.064,
+         -0.52
+        ]
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       0.0,
+       -0.13,
+       1.3
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       -0.12,
+       -0.05,
+       1.05
+      ]
+     },
+     "zoom": 0.75,
+     "chart_t": 0.2,
+     "lit": [
+      "Body of sternum",
+      "Manubrium of sternum",
+      "First metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r"
+     ],
+     "chart_frame": [
+      [
+       -0.38,
+       -0.2,
+       0.62
+      ],
+      [
+       0.38,
+       0.15,
+       1.5
+      ]
+     ]
+    },
+    "label2": "LATERAL"
+   },
+   {
+    "name": "proximal",
+    "label": "PROXIMAL",
+    "chart": [
+     "Proximal",
+     "closer to the trunk"
+    ],
+    "sound": "none",
+    "lines": [
+     "Proximal means closer to where a limb attaches to your trunk.",
+     "[Distal](dˈɪstəl) means farther away, toward your fingers or toes.",
+     "Trap: it's relative. Your elbow is [distal](dˈɪstəl) to your shoulder,",
+     "but proximal to your wrist."
+    ],
+    "show": {
+     "model": "skeleton",
+     "orient": [
+      0,
+      0,
+      20
+     ],
+     "frame": [
+      [
+       -0.42,
+       -0.2,
+       0.0
+      ],
+      [
+       0.42,
+       0.2,
+       1.72
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.205,
+         0.0,
+         1.09
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ],
+       "keys2": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         0,
+         0,
+         0,
+         -0.08,
+         -0.088,
+         -0.385
+        ]
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       -0.205,
+       0.0,
+       1.09
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       -0.2,
+       -0.03,
+       0.95
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.2,
+     "lit": [
+      "Capitate bone.r",
+      "Distal phalanx of fifth finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Fifth metacarpal bone.r",
+      "First metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Hamate bone.r",
+      "Humerus.r",
+      "Lunate bone.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Pisiform bone.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Radius.r",
+      "Scaphoid bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "Ulna.r"
+     ],
+     "chart_frame": [
+      [
+       -0.38,
+       -0.2,
+       0.6
+      ],
+      [
+       -0.02,
+       0.15,
+       1.46
+      ]
+     ]
+    },
+    "label2": "DISTAL"
+   },
+   {
+    "name": "superior",
+    "label": "SUPERIOR",
+    "chart": [
+     "Superior",
+     "toward the head"
+    ],
+    "sound": "none",
+    "lines": [
+     "Superior, or cranial, means toward your head.",
+     "Inferior, or caudal, means toward your feet.",
+     "Trap: that stays true even when someone is lying down."
+    ],
+    "show": {
+     "model": "skeleton",
+     "orient": [
+      0,
+      0,
+      15
+     ],
+     "frame": [
+      [
+       -0.42,
+       -0.2,
+       0.0
+      ],
+      [
+       0.42,
+       0.2,
+       1.72
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         0.0,
+         0.0,
+         1.68
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ],
+       "keys2": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         0,
+         0,
+         0,
+         -0.11,
+         0.0,
+         -0.69
+        ]
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       0.0,
+       0.0,
+       1.68
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       0,
+       0,
+       1.2
+      ]
+     },
+     "zoom": 0.95,
+     "chart_t": 0.2,
+     "lit": [
+      "Ethmoid bone",
+      "Frontal bone",
+      "Lacrimal bone.l",
+      "Lacrimal bone.r",
+      "Mandible",
+      "Maxilla.l",
+      "Maxilla.r",
+      "Nasal bone.l",
+      "Nasal bone.r",
+      "Occipital bone",
+      "Palatine bone.l",
+      "Palatine bone.r",
+      "Parietal bone.l",
+      "Parietal bone.r",
+      "Sphenoid bone",
+      "Temporal bone.l",
+      "Temporal bone.r",
+      "Vomer",
+      "Zygomatic bone.l",
+      "Zygomatic bone.r",
+      "Hip bone.r",
+      "Hip bone.l",
+      "Sacrum"
+     ]
+    },
+    "label2": "INFERIOR"
+   },
+   {
+    "name": "dorsal",
+    "label": "DORSAL",
+    "chart": [
+     "Dorsal",
+     "back, or top of foot"
+    ],
+    "sound": "none",
+    "lines": [
+     "Dorsal usually means the back, like the back of your hand.",
+     "Trap: on your foot, dorsal is the top, where you tie your laces.",
+     "The other side is the palm of your hand, palmar,",
+     "and the sole of your foot, plantar."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      25,
+      0,
+      70
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.14,
+       0.0
+      ],
+      [
+       -0.03,
+       0.1,
+       0.25
+      ]
+     ],
+     "moves": [],
+     "lit": [
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "pin": {
+      "part": "Second metatarsal bone.r",
+      "at": [
+       0.5,
+       0.5,
+       1.0
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "ipsilateral",
+    "label": "IPSILATERAL",
+    "chart": [
+     "Ipsilateral",
+     "same side"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Ipsilateral](ˌɪpsᵻlˈæɾɚɹəl) means on the same side: your right hand and right foot.",
+     "[Contralateral](kˌɑːntɹəlˈæɾɚɹəl) means the opposite side: your right hand and left foot."
+    ],
+    "show": {
+     "model": "skeleton",
+     "orient": [
+      0,
+      0,
+      10
+     ],
+     "frame": [
+      [
+       -0.42,
+       -0.2,
+       0.0
+      ],
+      [
+       0.42,
+       0.2,
+       1.72
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.09,
+         -0.07,
+         0.05
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ],
+       "keys2": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         0,
+         0,
+         0,
+         0.18,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Capitate bone.r",
+      "Distal phalanx of fifth finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Fifth metacarpal bone.r",
+      "First metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Pisiform bone.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Scaphoid bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r"
+     ],
+     "pin": {
+      "xyz": [
+       -0.09,
+       -0.07,
+       0.05
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       0,
+       -0.05,
+       0.6
+      ]
+     },
+     "zoom": 0.95,
+     "chart_t": 0.0
+    },
+    "label2": "CONTRALATERAL"
+   },
+   {
+    "name": "right",
+    "label": "RIGHT & LEFT",
+    "chart": [
+     "Right & left",
+     "the body's own"
+    ],
+    "sound": "none",
+    "lines": [
+     "Right and left always mean the body's own sides.",
+     "So facing a skeleton, its right arm is on your left."
+    ],
+    "show": {
+     "model": "skeleton",
+     "orient": [
+      0,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.42,
+       -0.2,
+       0.0
+      ],
+      [
+       0.42,
+       0.2,
+       1.72
+      ]
+     ],
+     "lit": [
+      "Capitate bone.r",
+      "Distal phalanx of fifth finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Fifth metacarpal bone.r",
+      "First metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Pisiform bone.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Radius.r",
+      "Scaphoid bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "Ulna.r",
+      "Humerus.r"
+     ],
+     "pin": {
+      "part": "Humerus.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0,
+       -0.05,
+       1.1
+      ]
+     },
+     "zoom": 0.9,
+     "chart_t": 0.0
+    }
+   }
+  ],
+  "outro": [
+   "Which trap got *you*?",
+   "Send this to your lab partner before the practical."
+  ],
+  "grid_title": "MEDIAL VS LATERAL",
+  "why": "All directional terms are used from anatomical position (standing, facing forward, palms forward). Medial: toward the midline; lateral: away from it, to the side (in anatomical position the thumb is lateral and the little finger medial). Proximal: in a limb, nearer the trunk or the point of attachment; distal: farther from it. They are relative: the elbow is distal to the shoulder but proximal to the wrist. Superior (cranial): toward the head; inferior (caudal): toward the feet or tail end; the terms keep these meanings whatever the body's actual position, because they refer to anatomical position. Dorsal usually means the back (posterior) in humans, but the dorsum of the foot is its top (superior) surface and the dorsum of the hand is its back; the opposite surfaces are plantar (the sole) and palmar. Ipsilateral: on the same side; contralateral: on the opposite side. Right and left always refer to the body's (the patient's) own right and left, not the observer's, so facing someone, their right is on your left.",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology",
+   "https://teachmeanatomy.info/the-basics/anatomical-terminology/terms-of-location/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK538286/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your lab partner before the practical 📚",
+  "music": "lofi-5",
+  "caption_extra": "Never Mix Them Up Again #12. Follow for #13 👀\nSave this for your practical. 📌",
+  "goal": "study",
+  "line_gap": 0.32
+ }
+]
