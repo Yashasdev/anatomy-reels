@@ -123,7 +123,7 @@
     ],
     "sound": "none",
     "lines": [
-     "[Lunate](lˈuːneɪt). Next to it, shaped like a crescent moon. Luna means moon.",
+     "[Lunate](lˈuːneɪt). Next to it, a crescent moon. Luna means moon.",
      "It's the wrist bone that dislocates most often."
     ],
     "show": {
@@ -606,7 +606,7 @@
     ],
     "sound": "none",
     "lines": [
-     "[Capitate](kˈæpɪteɪt). The biggest wrist bone, right in the middle, with a rounded head."
+     "[Capitate](kˈæpɪteɪt). The biggest one, in the middle, with a round head."
     ],
     "show": {
      "model": "forearm",
