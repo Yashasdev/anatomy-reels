@@ -106,7 +106,8 @@
       "dd-transcription",
       "dd-translation"
     ],
-    "note": "One Anatomy Deep Dive a day at 18:00 from Nov 7, 2026 (Yashas approved Nov 6). The 18:00 slot posts a quiz when no new deep dive is ready. Nov 10, 2026 (share plan, approved by Yashas): share-first videos go first (One Take, future parents, everyday warnings, then the most sendable of the rest); textbook processes (membrane transport, transcription, translation) last. Nov 14, 2026 (Yashas): a second deep dive at 20:00 replaces that quiz (deep dives: 1,258 median views and 0.91% shares per reach vs quizzes' 361 and 0.21%); with none ready it posts a quiz. Nov 15, 2026 (Yashas): 20:00 goes back to an automatic quiz from Nov 17 (Monday's queued One Take stays)."
+    "note": "One Anatomy Deep Dive a day at 18:00 from Nov 7, 2026 (Yashas approved Nov 6). The 18:00 slot posts a quiz when no new deep dive is ready. Nov 10, 2026 (share plan, approved by Yashas): share-first videos go first (One Take, future parents, everyday warnings, then the most sendable of the rest); textbook processes (membrane transport, transcription, translation) last. Nov 14, 2026 (Yashas): a second deep dive at 20:00 replaces that quiz (deep dives: 1,258 median views and 0.91% shares per reach vs quizzes' 361 and 0.21%); with none ready it posts a quiz. Nov 15, 2026 (Yashas): 20:00 goes back to an automatic quiz from Nov 17 (Monday's queued One Take stays). Dec 7, 2026 (Yashas): followers per view is the goal; deep dives bring 0.5 follows per 1K views vs study videos' 7.9, so from Dec 8 the 18:00 deep dive posts every other day and the other days' slot goes to a study video or Diagnose.",
+    "every_other_day_from": "2026-12-08"
   },
   "formats": {
     "release": "formats",
@@ -191,9 +192,9 @@
   },
   "studio": {
     "per_day": {
-      "types": 2,
+      "types": 3.5,
       "diagnose": 1,
-      "deepdive": 1
+      "deepdive": 0.5
     },
     "write_below_days": 7,
     "alert_below_days": 3,
@@ -203,11 +204,14 @@
     "blender_threads": 8,
     "render_note": "Dec 3, 2026 (Yashas, new M5 MacBook Air, 10 cores): keep rendering on battery, and use more cores. 8 Blender threads leaves 2 cores for the rest of the Mac. The old Mac used 4 threads and paused on battery because it overheated.",
     "write_below_days_by_format": {
-      "deepdive": 10
+      "deepdive": 10,
+      "types": 10,
+      "diagnose": 10
     },
     "front_until_days": {
       "deepdive": 4
     },
-    "thresholds_note": "Dec 3, 2026 (Yashas): deep dives refill early (under 10 days counting renders), because each one takes hours to build, and their renders go to the front of the queue until 4 days are ready."
+    "thresholds_note": "Dec 3, 2026 (Yashas): deep dives refill early (under 10 days counting renders), because each one takes hours to build, and their renders go to the front of the queue until 4 days are ready.",
+    "per_day_note": "Dec 7, 2026: 5 slots a day = 3 study + 2 reach (settings.json mix). Deep dives every other day (0.5), Diagnose about 1, Types the rest (3.5). Every format refills under 10 days."
   }
 }
