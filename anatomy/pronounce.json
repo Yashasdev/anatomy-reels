@@ -120,6 +120,11 @@
    "phonemes": "ˌeɪtɹioʊvɛntɹˈɪkjəlɚ",
    "dictionary": "MW \\ˌā-trē-ō-ven-ˈtri-kyə-lər\\, Cambridge /ˌeɪ.tri.oʊ.venˈtrɪk.jə.lɚ/",
    "kokoro_default": "ˌeɪtɹɪˌoʊvəntɹˈɪkjʊlɚ"
+  },
+  "patellofemoral": {
+   "phonemes": "pətˌɛloʊfˈɛmɚɹəl",
+   "dictionary": "MW \\pə-ˌte-lō-ˈfe-mə-rəl\\: puh-tel-oh-FEM-uh-rul",
+   "kokoro_default": "pˈeɪɾəlˌoʊfmɚɹəl"
   }
  }
 }

@@ -1,0 +1,890 @@
+[
+ {
+  "id": "fmt-types-70",
+  "scene": "parts",
+  "for": "Football players and fans, other athletes who've heard 'ACL' and 'MCL' on a broadcast, and A&P, PT, nursing and athletic-training students (the four knee ligaments and the valgus trap are classic exam questions). They send it to the teammate who still mixes them up (a tease that teaches, and the knowledge protects them), and students save the closing chart as a study sheet.",
+  "goal": "reach",
+  "sports": false,
+  "series_name": "never-mix-sports",
+  "title": "ACL vs MCL: 6 football knee facts you'll never mix up again",
+  "question": "Which one did you have backwards?",
+  "opener": "One knee twists. One takes a hit.",
+  "hook": "ACL versus MCL. Never mix them up again.",
+  "hook_title": "FOOTBALL KNEES: ACL VS MCL",
+  "intro": "6 facts, and the exam trap.",
+  "flash": [
+   "acl",
+   "mcl",
+   "trap",
+   "healing"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "pop",
+  "types": [
+   {
+    "name": "acl",
+    "label": "ACL",
+    "chart": [
+     "ACL",
+     "middle; no shin slide"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[ACL](ˌeɪsˌiːˈɛl), the anterior cruciate ligament, deep inside your knee.",
+     "It keeps your shin from sliding forward.",
+     "Most are torn in a no-contact twist."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r",
+      "Anterior cruciate ligament.r",
+      "Posterior cruciate ligament.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -25
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.35
+      ],
+      [
+       -0.03,
+       0.07,
+       0.53
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.22,
+         6,
+         6,
+         16,
+         0,
+         -0.008,
+         0
+        ],
+        [
+         1.4,
+         6,
+         6,
+         16,
+         0,
+         -0.008,
+         0
+        ],
+        [
+         2.4,
+         3,
+         3,
+         8,
+         0,
+         -0.004,
+         0
+        ]
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "from": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.2,
+         0.9,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.6,
+         0.1,
+         0.0
+        ],
+        "group": 1
+       }
+      },
+      {
+       "part": "Posterior cruciate ligament.r",
+       "from": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.7,
+         0.2,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.4,
+         0.9,
+         0.0
+        ],
+        "group": 1
+       }
+      }
+     ],
+     "tears": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "at": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        -0.6,
+        -0.8
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.003,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "Anterior cruciate ligament.r"
+     ],
+     "hurt": [
+      "Anterior cruciate ligament.r"
+     ],
+     "pin": {
+      "part": "Anterior cruciate ligament.r",
+      "at": [
+       0.5,
+       0.3,
+       0.6
+      ]
+     },
+     "zoom": 0.4,
+     "ghost": [
+      "Femur.r"
+     ],
+     "chart_t": 1.0,
+     "flash_window": [
+      -0.1,
+      0.6
+     ]
+    }
+   },
+   {
+    "name": "mcl",
+    "label": "MCL",
+    "chart": [
+     "MCL",
+     "inner side; no cave-in"
+    ],
+    "sound": "thud",
+    "lines": [
+     "MCL, the medial collateral ligament, on the inner side.",
+     "It stops your knee caving in. A tackle to the outside can [tear](tˈɛɹ) it."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -40
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.33
+      ],
+      [
+       -0.03,
+       0.07,
+       0.56
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.105,
+         0.03,
+         0.435
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.12,
+         0,
+         0,
+         0
+        ],
+        [
+         0.37,
+         0,
+         12,
+         0
+        ],
+        [
+         1.4,
+         0,
+         12,
+         0
+        ],
+        [
+         2.4,
+         0,
+         5,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "MCL",
+       "from": {
+        "part": "Femur.r",
+        "at": [
+         1.0,
+         0.45,
+         0.065
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         1.0,
+         0.4,
+         0.8
+        ]
+       },
+       "width": 0.016,
+       "thick": 0.0025
+      }
+     ],
+     "lit": [
+      "MCL"
+     ],
+     "hurt": [
+      "MCL"
+     ],
+     "pin": {
+      "part": "MCL",
+      "at": [
+       0.5,
+       0.5,
+       0.55
+      ]
+     },
+     "zoom": 0.55,
+     "arrows": [
+      {
+       "name": "hit",
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.0,
+         0.5,
+         0.97
+        ]
+       },
+       "dir": [
+        1,
+        0,
+        0
+       ],
+       "len": 0.075,
+       "r": 0.0055,
+       "at": [
+        0.12
+       ]
+      }
+     ],
+     "chart_t": 0.5,
+     "flash_window": [
+      -0.1,
+      0.6
+     ]
+    }
+   },
+   {
+    "name": "trap",
+    "label": "EXAM TRAP",
+    "chart": [
+     "Exam trap",
+     "hit outside = MCL"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Exam trap: the hit lands outside, but the MCL, inside, is what stretches."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.33
+      ],
+      [
+       -0.03,
+       0.07,
+       0.56
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.105,
+         0.03,
+         0.435
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.12,
+         0,
+         0,
+         0
+        ],
+        [
+         0.37,
+         0,
+         12,
+         0
+        ],
+        [
+         1.4,
+         0,
+         12,
+         0
+        ],
+        [
+         2.4,
+         0,
+         5,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "MCL",
+       "from": {
+        "part": "Femur.r",
+        "at": [
+         1.0,
+         0.45,
+         0.065
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         1.0,
+         0.4,
+         0.8
+        ]
+       },
+       "width": 0.016,
+       "thick": 0.0025
+      }
+     ],
+     "lit": [
+      "MCL"
+     ],
+     "hurt": [
+      "MCL"
+     ],
+     "pin": {
+      "part": "MCL",
+      "at": [
+       0.5,
+       0.5,
+       0.55
+      ]
+     },
+     "zoom": 0.55,
+     "arrows": [
+      {
+       "name": "hit",
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.0,
+         0.5,
+         0.97
+        ]
+       },
+       "dir": [
+        1,
+        0,
+        0
+       ],
+       "len": 0.075,
+       "r": 0.0055,
+       "at": [
+        0.12
+       ]
+      }
+     ],
+     "chart_t": 0.6
+    }
+   },
+   {
+    "name": "pcl",
+    "label": "PCL",
+    "chart": [
+     "PCL",
+     "behind ACL; an X"
+    ],
+    "sound": "none",
+    "lines": [
+     "PCL sits behind the ACL. Cruciate means cross: the two make an X."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r",
+      "Anterior cruciate ligament.r",
+      "Posterior cruciate ligament.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -80
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.35
+      ],
+      [
+       -0.03,
+       0.07,
+       0.53
+      ]
+     ],
+     "moves": [],
+     "lit": [
+      "Anterior cruciate ligament.r",
+      "Posterior cruciate ligament.r"
+     ],
+     "pin": {
+      "part": "Posterior cruciate ligament.r",
+      "at": [
+       0.5,
+       0.7,
+       0.5
+      ]
+     },
+     "zoom": 0.4,
+     "ghost": [
+      "Femur.r"
+     ],
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "lcl",
+    "label": "LCL",
+    "chart": [
+     "LCL",
+     "outer side, to fibula"
+    ],
+    "sound": "none",
+    "lines": [
+     "LCL, on the outer side. Collateral means alongside: M in, L out."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Fibular collateral ligament.r"
+     ],
+     "orient": [
+      0,
+      0,
+      85
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.32
+      ],
+      [
+       -0.03,
+       0.07,
+       0.57
+      ]
+     ],
+     "lit": [
+      "Fibular collateral ligament.r"
+     ],
+     "pin": {
+      "part": "Fibular collateral ligament.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "healing",
+    "label": "HEALING",
+    "chart": [
+     "Healing",
+     "MCL heals; ACL rarely"
+    ],
+    "sound": "none",
+    "lines": [
+     "Healing. Most MCL [tears](tˈɛɹz) heal without surgery: good blood supply.",
+     "A fully torn ACL rarely heals. Athletes often get a new one from a graft."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r",
+      "Anterior cruciate ligament.r",
+      "Posterior cruciate ligament.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -40
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.35
+      ],
+      [
+       -0.03,
+       0.07,
+       0.53
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.22,
+         6,
+         6,
+         16,
+         0,
+         -0.008,
+         0
+        ],
+        [
+         1.4,
+         6,
+         6,
+         16,
+         0,
+         -0.008,
+         0
+        ],
+        [
+         2.4,
+         3,
+         3,
+         8,
+         0,
+         -0.004,
+         0
+        ]
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "from": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.2,
+         0.9,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.6,
+         0.1,
+         0.0
+        ],
+        "group": 1
+       }
+      },
+      {
+       "part": "Posterior cruciate ligament.r",
+       "from": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.7,
+         0.2,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.4,
+         0.9,
+         0.0
+        ],
+        "group": 1
+       }
+      }
+     ],
+     "tears": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "at": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        -0.6,
+        -0.8
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.003,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "MCL"
+     ],
+     "hurt": [
+      "Anterior cruciate ligament.r"
+     ],
+     "pin": {
+      "part": "Anterior cruciate ligament.r",
+      "at": [
+       0.5,
+       0.3,
+       0.6
+      ]
+     },
+     "zoom": 0.4,
+     "ghost": [
+      "Femur.r"
+     ],
+     "bands": [
+      {
+       "name": "MCL",
+       "from": {
+        "part": "Femur.r",
+        "at": [
+         1.0,
+         0.45,
+         0.065
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         1.0,
+         0.4,
+         0.8
+        ]
+       },
+       "width": 0.016,
+       "thick": 0.0025
+      }
+     ],
+     "chart_t": 1.4
+    }
+   }
+  ],
+  "outro": [
+   "Which one did *you* have backwards?",
+   "Save this for your practical, and follow for part two.",
+   "Send this to the teammate who still mixes them up."
+  ],
+  "grid_title": "ACL VS MCL",
+  "why": "The knee has four main ligaments. ACL (anterior cruciate ligament): inside the knee joint, in the middle, it runs diagonally from the femur (thigh bone) to the front of the tibia (shin bone) and keeps the tibia from sliding forward under the femur and from rotating too far. Most ACL injuries are non-contact: changing direction or cutting, stopping suddenly, pivoting or landing from a jump (AAOS OrthoInfo). MCL (medial collateral ligament): on the inner side of the knee, from the femur to the tibia; it resists the knee bending inward (valgus). The classic MCL injury is a blow to the outside of the knee, as in a football tackle, which pushes the knee inward and stretches or tears the ligament on the inner side; this is a classic exam trap (the force is on the outside, the injury on the inside). PCL (posterior cruciate ligament): inside the joint, behind the ACL; it keeps the tibia from sliding backward. The ACL and PCL cross each other, forming an X; 'cruciate' means shaped like a cross. LCL (lateral collateral ligament): on the outer side, from the femur to the fibula (the thin outer leg bone). 'Collateral' means at the side. Healing: most MCL injuries heal without surgery (bracing and rehab); the MCL has a good blood supply. A completely torn ACL rarely heals on its own; athletes who return to cutting and pivoting sports usually have it reconstructed with a tissue graft. A pop with swelling after a knee injury should be checked by a doctor.",
+  "hashtags": [
+   "#acl",
+   "#kneeinjury",
+   "#football",
+   "#anatomy",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/anterior-cruciate-ligament-acl-injuries/",
+   "https://www.orthoinfo.org/en/diseases--conditions/collateral-ligament-injuries/",
+   "https://www.orthoinfo.org/en/diseases--conditions/posterior-cruciate-ligament-injuries/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK431095/",
+   "https://www.nhs.uk/conditions/knee-ligament-surgery/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the teammate who still mixes them up 🏈",
+  "music": "ambient-5",
+  "caption_extra": "Never Mix Them Up: sports edition. Save it for your practical, and follow for part 2 👀",
+  "line_gap": 0.32,
+  "type_tail": 0.15,
+  "experiment": {
+   "variable": "Hybrid: a sports hook (an athlete's injury on frame 1, a sport in the title) with a 'never mix them up' study payoff (definition, trick, exam trap, study chart)",
+   "compare_with": [
+    "fmt-types-55 and fmt-types-22 (sports reach: 57-138K views, about 0.44 follows per 1K)",
+    "fmt-types-45 and fmt-types-46 (study: sprain vs strain, ligament vs tendon)"
+   ],
+   "hypothesis": "The sports opening carries the reach of the rankings, and the study payoff converts it: views well above the study median and follows per 1K well above the rankings' 0.44 (aim: 2+).",
+   "judge": "Instagram at 1 and 3 days: follows per 1,000 views (Edits Insights) first, then views, % watched, saves as % of views and shares per person reached."
+  },
+  "caption_first": "Football players and fans: ACL vs MCL. One knee twists, one takes a hit. You'll never mix them up again.",
+  "youtube_title": "ACL vs MCL: the football knee injuries you'll never mix up again"
+ }
+]

@@ -1,0 +1,647 @@
+[
+ {
+  "id": "fmt-types-71",
+  "scene": "parts",
+  "for": "Baseball and softball players (and their parents), tennis, golf and gym people, and A&P, PT, nursing and athletic-training students (medial vs lateral epicondylitis and the UCL are classic exam questions). They send it to the pitcher on their team (protect and tease: the ligament every pitcher worries about), and students save the closing chart as a study sheet.",
+  "goal": "reach",
+  "sports": false,
+  "series_name": "never-mix-sports",
+  "title": "Pitcher's elbow vs tennis elbow: 6 elbow facts you'll never mix up again",
+  "question": "Which elbow have you had?",
+  "opener": "One arm throws. One arm grips.",
+  "hook": "Pitcher's elbow versus tennis elbow. Never mix them up again.",
+  "hook_title": "PITCHER'S ELBOW VS TENNIS ELBOW",
+  "intro": "6 facts, and the exam trap.",
+  "flash": [
+   "pitcher",
+   "tennis",
+   "golfer",
+   "funny"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "pop",
+  "types": [
+   {
+    "name": "pitcher",
+    "label": "PITCHER'S ELBOW",
+    "chart": [
+     "Pitcher's elbow",
+     "UCL: inner ligament"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Pitcher's elbow. Hard throws can [tear](tˈɛɹ) the UCL, the inner ligament.",
+     "Torn through, a [pitcher's](pˈɪʧəɹz) usual fix is [Tommy John surgery](tˈɑːmi dʒˈɑːn, sˈɜːdʒɚɹi)."
+    ],
+    "show": {
+     "model": "forearm",
+     "orient": [
+      0,
+      0,
+      -90
+     ],
+     "frame": [
+      [
+       -0.31,
+       -0.08,
+       0.98
+      ],
+      [
+       -0.16,
+       0.07,
+       1.22
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Distal phalanx of fifth finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Fifth metacarpal bone.r",
+        "First metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Pisiform bone.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Radius.r",
+        "Scaphoid bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "Ulna.r"
+       ],
+       "pivot": {
+        "part": "Humerus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.04
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         -70,
+         0,
+         0
+        ],
+        [
+         0.45,
+         -105,
+         0,
+         -30
+        ],
+        [
+         0.8,
+         -40,
+         0,
+         -5
+        ],
+        [
+         1.3,
+         -108,
+         0,
+         -38
+        ],
+        [
+         2.8,
+         -108,
+         0,
+         -38
+        ],
+        [
+         3.8,
+         -80,
+         0,
+         -20
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "UCL",
+       "from": {
+        "part": "Humerus.r",
+        "at": [
+         1.0,
+         0.5,
+         0.04
+        ]
+       },
+       "to": {
+        "part": "Ulna.r",
+        "at": [
+         1.0,
+         0.3,
+         0.93
+        ]
+       },
+       "width": 0.012,
+       "thick": 0.003
+      }
+     ],
+     "tears": [
+      {
+       "part": "UCL",
+       "at": {
+        "part": "UCL",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "groups": [
+        0,
+        1
+       ],
+       "gap": 0.006,
+       "delay": 1.3
+      }
+     ],
+     "lit": [
+      "UCL"
+     ],
+     "hurt": [
+      "UCL"
+     ],
+     "pin": {
+      "part": "UCL",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 2.0,
+     "flash_window": [
+      1.15,
+      1.75
+     ]
+    }
+   },
+   {
+    "name": "tennis",
+    "label": "TENNIS ELBOW",
+    "chart": [
+     "Tennis elbow",
+     "outer bump: tendon"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Tennis elbow. Gripping strains a tendon on the outer bump.",
+     "Tendons join muscle to bone. Most people with it don't play tennis."
+    ],
+    "show": {
+     "model": "elbow",
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.04,
+       0.96
+      ],
+      [
+       -0.14,
+       0.07,
+       1.26
+      ]
+     ],
+     "lit": [
+      "Extensor carpi radialis brevis muscle.r"
+     ],
+     "ghost": [
+      "Extensor carpi radialis longus muscle.r",
+      "Brachioradialis muscle.r",
+      "Flexor carpi radialis muscle.r"
+     ],
+     "pin": {
+      "part": "Extensor carpi radialis brevis muscle.r",
+      "at": [
+       0.2,
+       0.6,
+       1.0
+      ]
+     },
+     "zoom": 0.62,
+     "chart_t": 1.0,
+     "hurt": [
+      "Extensor carpi radialis brevis muscle.r"
+     ],
+     "pulse": 1.2
+    }
+   },
+   {
+    "name": "golfer",
+    "label": "GOLFER'S ELBOW",
+    "chart": [
+     "Golfer's elbow",
+     "inner bump: tendon"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Golfer's elbow. The same strain, on the inner bump,",
+     "where the muscles that bend your wrist start."
+    ],
+    "show": {
+     "model": "elbow",
+     "orient": [
+      0,
+      0,
+      -90
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.04,
+       0.96
+      ],
+      [
+       -0.14,
+       0.07,
+       1.26
+      ]
+     ],
+     "hurt": [
+      "Flexor carpi radialis muscle.r"
+     ],
+     "ghost": [
+      "Extensor carpi radialis brevis muscle.r",
+      "Extensor carpi radialis longus muscle.r",
+      "Brachioradialis muscle.r"
+     ],
+     "pin": {
+      "part": "Flexor carpi radialis muscle.r",
+      "at": [
+       0.9,
+       0.5,
+       1.0
+      ]
+     },
+     "zoom": 0.62,
+     "chart_t": 1.0,
+     "lit": [
+      "Flexor carpi radialis muscle.r"
+     ],
+     "pulse": 1.2
+    }
+   },
+   {
+    "name": "trap",
+    "label": "EXAM TRAP",
+    "chart": [
+     "Exam trap",
+     "golf ball goes in: inner"
+    ],
+    "sound": "none",
+    "lines": [
+     "Exam trap: golfer's elbow is inside, the same side as the UCL.",
+     "Remember: a golf ball goes in the hole."
+    ],
+    "show": {
+     "model": "elbow",
+     "orient": [
+      0,
+      0,
+      -90
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.04,
+       0.96
+      ],
+      [
+       -0.14,
+       0.07,
+       1.26
+      ]
+     ],
+     "ghost": [
+      "Extensor carpi radialis brevis muscle.r",
+      "Extensor carpi radialis longus muscle.r",
+      "Brachioradialis muscle.r"
+     ],
+     "pin": {
+      "part": "Flexor carpi radialis muscle.r",
+      "at": [
+       0.9,
+       0.5,
+       1.0
+      ]
+     },
+     "zoom": 0.62,
+     "chart_t": 0.0,
+     "lit": [
+      "Flexor carpi radialis muscle.r",
+      "UCL"
+     ],
+     "bands": [
+      {
+       "name": "UCL",
+       "from": {
+        "part": "Humerus.r",
+        "at": [
+         1.0,
+         0.5,
+         0.04
+        ]
+       },
+       "to": {
+        "part": "Ulna.r",
+        "at": [
+         1.0,
+         0.3,
+         0.93
+        ]
+       },
+       "width": 0.012,
+       "thick": 0.003
+      }
+     ]
+    }
+   },
+   {
+    "name": "itis",
+    "label": "EPICONDYLITIS",
+    "chart": [
+     "Epicondylitis",
+     "mostly wear, not -itis"
+    ],
+    "sound": "none",
+    "lines": [
+     "Epicondylitis: itis means inflammation,",
+     "but in tennis elbow the tendon is mostly worn, not inflamed."
+    ],
+    "show": {
+     "model": "elbow",
+     "orient": [
+      0,
+      0,
+      110
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.04,
+       0.96
+      ],
+      [
+       -0.14,
+       0.07,
+       1.26
+      ]
+     ],
+     "lit": [
+      "Extensor carpi radialis brevis muscle.r"
+     ],
+     "ghost": [
+      "Extensor carpi radialis longus muscle.r",
+      "Brachioradialis muscle.r",
+      "Flexor carpi radialis muscle.r"
+     ],
+     "pin": {
+      "part": "Extensor carpi radialis brevis muscle.r",
+      "at": [
+       0.2,
+       0.6,
+       1.0
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 0.0,
+     "hurt": [
+      "Extensor carpi radialis brevis muscle.r"
+     ],
+     "pulse": 1.2
+    }
+   },
+   {
+    "name": "funny",
+    "label": "FUNNY BONE",
+    "chart": [
+     "Funny bone",
+     "ulnar nerve, inner side"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Funny bone. Not a bone: the ulnar nerve, behind the inner bump.",
+     "Hit it, and your ring and little fingers tingle."
+    ],
+    "show": {
+     "model": "forearm",
+     "orient": [
+      0,
+      0,
+      -130
+     ],
+     "frame": [
+      [
+       -0.31,
+       -0.08,
+       0.98
+      ],
+      [
+       -0.16,
+       0.07,
+       1.22
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Radius.r",
+        "Ulna.r",
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r",
+        "Humerus.r"
+       ],
+       "pivot": {
+        "part": "Ulna.r",
+        "at": [
+         0.5,
+         0.5,
+         0.9
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.05,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.003
+        ],
+        [
+         0.24000000000000002,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Ulnar nerve",
+       "from": {
+        "part": "Humerus.r",
+        "at": [
+         0.9,
+         0.9,
+         0.18
+        ]
+       },
+       "to": {
+        "part": "Ulna.r",
+        "at": [
+         0.95,
+         0.85,
+         0.72
+        ]
+       },
+       "width": 0.006,
+       "thick": 0.004
+      }
+     ],
+     "impacts": [
+      0.1
+     ],
+     "lit": [
+      "Ulnar nerve"
+     ],
+     "hurt": [
+      "Ulnar nerve"
+     ],
+     "pulse": 1.0,
+     "pin": {
+      "part": "Ulnar nerve",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.0
+    }
+   }
+  ],
+  "outro": [
+   "Which elbow have *you* had?",
+   "Save this for your practical, and follow for part two.",
+   "Send this to the pitcher on your team."
+  ],
+  "grid_title": "PITCHER'S ELBOW VS TENNIS ELBOW",
+  "why": "'Pitcher's elbow' is an informal name for throwing injuries on the inner side of the elbow; the best known is an injury to the ulnar collateral ligament (UCL), a ligament (bone to bone, humerus to ulna) on the inner (medial) side of the elbow, which repeated hard throwing stretches and can tear; for a pitcher with a full tear who wants to keep pitching, the usual fix is UCL reconstruction, known as Tommy John surgery (AAOS OrthoInfo). Tennis elbow (lateral epicondylitis): overuse of the forearm muscles that straighten (extend) the wrist, especially the extensor carpi radialis brevis, strains their tendon (muscle to bone) where it starts on the lateral epicondyle, the bony bump on the outer side of the elbow; gripping and lifting hurt; most people who get it don't play tennis (AAOS OrthoInfo; NHS). Golfer's elbow (medial epicondylitis): the same kind of overuse on the inner bump, the medial epicondyle, where the muscles that bend (flex) the wrist start. Exam trap: golfer's elbow is medial, the same side as the UCL; tennis elbow is lateral. Memory trick (a mnemonic, not anatomy): a golf ball goes in the hole, so golfer's is on the inside. Despite the -itis (inflammation), tennis elbow is mainly a degenerative tendinopathy (tendinosis), with few inflammatory cells (StatPearls). The 'funny bone' is the ulnar nerve, where it passes behind the medial epicondyle; a knock makes the ring and little fingers tingle (OrthoInfo).",
+  "hashtags": [
+   "#baseball",
+   "#tenniselbow",
+   "#sportsinjury",
+   "#anatomy",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/elbow-injuries-in-the-throwing-athlete/",
+   "https://www.orthoinfo.org/en/diseases--conditions/tennis-elbow-lateral-epicondylitis/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK431092/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK557402/",
+   "https://www.nhs.uk/conditions/tennis-elbow/",
+   "https://www.orthoinfo.org/en/diseases--conditions/ulnar-nerve-entrapment-at-the-elbow-cubital-tunnel-syndrome/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the pitcher on your team ⚾",
+  "music": "ambient-1",
+  "caption_extra": "Never Mix Them Up: sports edition. Save it for your practical, and follow for part 2 👀",
+  "line_gap": 0.32,
+  "type_tail": 0.15,
+  "experiment": {
+   "variable": "Hybrid: a sports hook (an athlete's injury on frame 1, a sport in the title) with a 'never mix them up' study payoff (definition, trick, exam trap, study chart)",
+   "compare_with": [
+    "fmt-types-55 and fmt-types-22 (sports reach: 57-138K views, about 0.44 follows per 1K)",
+    "fmt-types-45 and fmt-types-46 (study: sprain vs strain, ligament vs tendon)"
+   ],
+   "hypothesis": "The sports opening carries the reach of the rankings, and the study payoff converts it: views well above the study median and follows per 1K well above the rankings' 0.44 (aim: 2+).",
+   "judge": "Instagram at 1 and 3 days: follows per 1,000 views (Edits Insights) first, then views, % watched, saves as % of views and shares per person reached."
+  },
+  "caption_first": "Pitchers, tennis players and golfers: pitcher's elbow vs tennis elbow. You'll never mix them up again.",
+  "youtube_title": "Pitcher's elbow vs tennis elbow: you'll never mix them up again"
+ }
+]
