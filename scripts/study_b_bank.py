@@ -309,11 +309,11 @@ AIRWAY.update({"pin": {"xyz": [0.024, -0.036, 1.452]}, "focus": {"xyz": [0.012, 
 
 CHURN = [[0, 0.0]] + [[f"L2+{0.2 + 0.7 * i:.1f}", 1.0 if i % 2 == 0 else 0.0] for i in range(7)]
 STOMACH = {
-    "model": "abdomen", "parts": ["Stomach"], "orient": [0, 0, 0],
+    "model": "abdomen", "parts": ["Stomach"], "orient": [0, 0, 180],  # the atlas stomach is open in front: show its back
     "organ": {"tissue": {"Stomach": "esophagus"},
               "swell": [{"part": "Stomach", "by": 0.004, "keys": CHURN}],
               "glow": [{"parts": ["Stomach"], "color": [1.0, 0.45, 0.25], "keys": [["L2", 0.0], ["L2+0.5", 0.6]]}]},
-    "pin": {"part": "Stomach", "at": [0.5, 0.0, 0.6]}, "zoom": 0.7, "chart_t": "L2+0.2"}
+    "pin": {"part": "Stomach", "at": [0.5, 1.0, 0.6]}, "zoom": 0.7, "chart_t": "L2+0.2"}
 
 SY, PS = "[Sympathetic](sˌɪmpəθˈɛɾɪk)", "[Parasympathetic](pˌæɹəsˌɪmpəθˈɛɾɪk)"
 SYS, PSS = "[sympathetic](sˌɪmpəθˈɛɾɪk)", "[parasympathetic](pˌæɹəsˌɪmpəθˈɛɾɪk)"
@@ -323,7 +323,7 @@ SYS, PSS = "[sympathetic](sˌɪmpəθˈɛɾɪk)", "[parasympathetic](pˌæɹəs�
 # render/types_scene.py's vessels block). Drawn far from the pelvis model's coccyx (the show needs one atlas part),
 # so only the slab is in frame.
 CELLS_AT = [0.6, 0.0, 1.0]
-CELLS_FRAME = [[0.535, -0.04, 0.955], [0.665, 0.04, 1.03]]
+CELLS_FRAME = [[0.54, -0.03, 0.962], [0.66, 0.03, 1.02]]
 
 
 def cells(**bc):
@@ -340,7 +340,7 @@ BLAST_SHOW = cells(bone_cells={"blasts": {**BLASTS, "grow": [[0, 0.0], [0.5, 1.0
                                      "place": [540, 1120], "color": [190, 160, 255]},
                                     {"text": "FRESH BONE MATRIX", "when": ["L2+0.3", "END"], "pins": [{"obj": "Osteoid"}],
                                      "place": [540, 1120], "color": [240, 210, 200]}]},
-                   pin={"xyz": [0.57, -0.006, 1.008]}, focus={"xyz": [0.575, 0.0, 0.995]}, zoom=0.65, chart_t="E2")
+                   pin={"xyz": [0.57, -0.006, 1.008]}, focus={"xyz": [0.575, 0.0, 0.997]}, zoom=0.45, chart_t="E2")
 CLAST_SHOW = cells(bone_cells={"blasts": BLASTS, "osteoid": {"grow": [[0, 1.0]]},
                                "pits": [{**PIT, "keys": [[0, 0.0], [0.3, 0.1], ["E2", 1.0]]}],
                                "clast": {"x": 0.025, "grow": [[0, 0.0], [0.5, 1.0]], "glow": [[0, 0.6]]}},
@@ -353,13 +353,13 @@ CLAST_SHOW = cells(bone_cells={"blasts": BLASTS, "osteoid": {"grow": [[0, 1.0]]}
                                      "place": [540, 1120], "color": [255, 150, 190]},
                                     {"text": "CALCIUM, TO YOUR BLOOD", "when": ["L3+0.3", "END"],
                                      "pins": [{"obj": "Osteoclast"}], "place": [540, 1120], "color": [210, 235, 255]}]},
-                   pin={"xyz": [0.625, -0.008, 1.006]}, focus={"xyz": [0.61, 0.0, 0.995]}, zoom=0.6, chart_t="E2")
+                   pin={"xyz": [0.625, -0.008, 1.006]}, focus={"xyz": [0.615, 0.0, 0.997]}, zoom=0.45, chart_t="E2")
 CYTE_SHOW = cells(bone_cells={"blasts": BLASTS, "osteoid": {"grow": [[0, 1.0]]}, "pits": [{**PIT, "keys": [[0, 1.0]]}],
                               "alpha": [[0, 1.0], [0.3, 1.0], [1.0, 0.3]],
                               "cytes": {"n": 4, "glow": [[0, 0.0], [0.6, 0.9]]}},
                   organ={"notes": [{"text": "OSTEOCYTE, INSIDE THE BONE", "when": [0.8, "END"],
                                     "pins": [{"obj": "Osteocyte 1"}], "place": [540, 1120], "color": [190, 160, 255]}]},
-                  pin={"xyz": [0.573, -0.01, 0.985]}, focus={"xyz": [0.6, 0.0, 0.985]}, zoom=0.65, chart_t="L2")
+                  pin={"xyz": [0.573, -0.01, 0.985]}, focus={"xyz": [0.6, 0.0, 0.988]}, zoom=0.5, chart_t="L2")
 REMODEL_SHOW = cells(bone_cells={"blasts": {"n": 4, "x": [0.003, 0.047], "grow": [["L2", 0.0], ["L2+0.5", 1.0]],
                                             "glow": [[0, 0.6]]},
                                  "pits": [{**PIT, "keys": [[0, 0.2], [1.2, 1.0]]}],
@@ -369,7 +369,7 @@ REMODEL_SHOW = cells(bone_cells={"blasts": {"n": 4, "x": [0.003, 0.047], "grow":
                                        "place": [540, 1120], "color": [255, 150, 190]},
                                       {"text": "BLASTS REFILL", "when": ["L2+0.4", "END"], "pins": [{"obj": "New bone"}],
                                        "place": [540, 1120], "color": [190, 160, 255]}]},
-                     pin={"xyz": [0.625, -0.008, 1.0]}, focus={"xyz": [0.62, 0.0, 0.995]}, zoom=0.6, chart_t="E2")
+                     pin={"xyz": [0.625, -0.008, 1.0]}, focus={"xyz": [0.62, 0.0, 0.997]}, zoom=0.45, chart_t="E2")
 PORO_SHOW = cells(bone_cells={"pits": [{**PIT, "keys": [[0, 0.3], [1.0, 1.0]]},
                                        {"x": -0.03, "r": 0.02, "depth": 0.009, "keys": [[0, 0.0], [0.6, 0.0], [1.8, 1.0]]},
                                        {"x": -0.002, "r": 0.012, "depth": 0.007,
@@ -377,7 +377,7 @@ PORO_SHOW = cells(bone_cells={"pits": [{**PIT, "keys": [[0, 0.3], [1.0, 1.0]]},
                               "clast": {"x": 0.025, "grow": [[0, 1.0]], "glow": [[0, 0.6]]}},
                   organ={"notes": [{"text": "MORE CARVED THAN REBUILT", "when": [0.6, "END"], "pins": [{"obj": "Bone"}],
                                     "place": [540, 1120], "color": [255, 150, 190]}]},
-                  pin={"xyz": [0.57, -0.01, 0.998]}, focus={"xyz": [0.6, 0.0, 0.99]}, zoom=0.7, chart_t="E2")
+                  pin={"xyz": [0.57, -0.01, 0.998]}, focus={"xyz": [0.6, 0.0, 0.993]}, zoom=0.55, chart_t="E2")
 OB, OCL, OCY = "Osteoblasts", "Osteoclasts", "Osteocytes"  # Kokoro says them right unmarked
 
 
@@ -600,7 +600,7 @@ ITEMS = [
               ty("poro", "OSTEOPOROSIS", ["Osteoporosis", "carved > rebuilt"], "none",
                  ["[Osteoporosis](ˌɑːstioʊpɚɹˈoʊsɪs). Exam trap: carving outruns building.",
                   "Bone is lost faster than it's rebuilt, so it gets thin and fragile."], PORO_SHOW),
-          ], ["blast", "clast", "cyte", "remodel", "poro"], "Which one did you get wrong?",
+          ], ["remodel", "clast", "cyte", "blast", "poro"], "Which one did you get wrong?",
           "Osteoblasts are bone-forming cells: they line bone surfaces and secrete osteoid, the unmineralized organic "
           "matrix (mostly collagen) that then mineralizes into bone (memory aid: B for build). Osteoclasts are large, "
           "multinucleated cells that resorb (break down) bone, dissolving the mineral and matrix in a shallow pit "
