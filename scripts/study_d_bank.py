@@ -28,7 +28,7 @@ TOES = [f"{p} phalanx of {f} finger of foot.r" for f in ("first", "second", "thi
 FOOT = ["Tibia.r", "Fibula.r"] + TARSALS + METATARSALS + TOES
 SIDE = [[-0.15, -0.135, 0.0], [-0.03, 0.095, 0.2]]   # the ankle and whole foot from the side (fmt-types-42)
 TOP = [[-0.14, -0.09, 0.0], [-0.05, 0.02, 0.08]]     # the midfoot from above (fmt-types-38's Lisfranc shot)
-WHOLE = [[-0.15, -0.14, 0.0], [-0.03, 0.1, 0.25]]    # the whole foot, turned (fmt-types-57 / 60)
+WHOLE = [[-0.15, -0.14, 0.0], [-0.03, 0.1, 0.12]]    # the whole foot, turned (fmt-types-57 / 60, less shin)
 
 
 def foot(lit, pin_part, at, orient, frame=SIDE, zoom=0.45, ghost=("Fibula.r",)):
@@ -73,7 +73,7 @@ ITEMS = [
                   f"{CF} means wedge. They sit in a row in front of the navicular."], CUNEI),
               ty("cuboid", "CUBOID", ["Cuboid", "a cube, outer side"], "none",
                  [f"{CU}. A cube on the outer side, in front of your heel bone.",
-                  "It meets the long bones of your fourth and fifth toes."], CUBOID),
+                  "It meets the long foot bones leading to your fourth and fifth toes."], CUBOID),
               ty("tarsals", "ALL TARSALS", ["7 tarsals", "Tiger Cubs Need MILC"], "none",
                  ["All seven tarsals: Tiger Cubs Need MILC.",
                   "Exam trap: seven tarsals in your foot, but eight carpals in your wrist."], ALL7),
