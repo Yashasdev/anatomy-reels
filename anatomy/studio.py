@@ -526,6 +526,14 @@ def goal_of(v: dict, study: set[str] = frozenset()) -> str:
     return "reach"
 
 
+def is_sports(v: dict) -> bool:
+    """A sports ranking (Top 5 ... sports/athletes): huge reach, few follows. A video can say so with "sports": true."""
+    if "sports" in v:
+        return bool(v["sports"])
+    t = (v.get("title") or "").lower()
+    return t.startswith("top 5") and bool(re.search(r"\bsports?\b|athlete", t))
+
+
 def pick_slots(videos: list[dict], hist: list[dict], now: datetime, pending: dict[str, str],
                deepdive_coming: bool, avoid: set[str] = frozenset(), experiments: set[str] = frozenset(),
                mix: dict | None = None, goals: dict[str, str] | None = None) -> list[tuple[str, str]]:
@@ -542,6 +550,8 @@ def pick_slots(videos: list[dict], hist: list[dict], now: datetime, pending: dic
         if h.get("kind") in series.SERIES:
             k = (datetime.fromisoformat(h["slot"]).astimezone(TZ).date().isoformat(), goals.get(h["id"], "reach"))
             per_goal[k] = per_goal.get(k, 0) + 1
+            if is_sports(h):
+                per_goal[(k[0], "sports")] = per_goal.get((k[0], "sports"), 0) + 1
     for slot, vid in pending.items():
         k = (datetime.fromisoformat(slot).astimezone(TZ).date().isoformat(), goals.get(vid, "reach"))
         per_goal[k] = per_goal.get(k, 0) + 1
@@ -551,6 +561,8 @@ def pick_slots(videos: list[dict], hist: list[dict], now: datetime, pending: dic
         if not mix or day < mix.get("from", ""):
             return True
         g = v.get("_goal", "reach")
+        if g == "reach" and "sports" in mix and is_sports(v) and per_goal.get((day, "sports"), 0) >= mix["sports"]:
+            return False  # Dec 7, 2026: at most one sports ranking a day (0.44 follows per 1K views)
         return per_goal.get((day, g), 0) < mix.get(g, 5)
     free = [h for h in hist if h.get("kind") not in series.SERIES and h["slot"] not in pending and h["slot"] not in avoid
             and not h.get("notify") and datetime.fromisoformat(h["slot"]) > now + PROMOTE_LEAD]
@@ -581,6 +593,8 @@ def pick_slots(videos: list[dict], hist: list[dict], now: datetime, pending: dic
             exp_days.add(h["slot"][:10])
         gk = (datetime.fromisoformat(h["slot"]).astimezone(TZ).date().isoformat(), v.get("_goal", "reach"))
         per_goal[gk] = per_goal.get(gk, 0) + 1
+        if is_sports(v):
+            per_goal[(gk[0], "sports")] = per_goal.get((gk[0], "sports"), 0) + 1
         out.append((h["slot"], v["id"]))
     return out
 

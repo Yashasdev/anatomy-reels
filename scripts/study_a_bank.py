@@ -8,11 +8,8 @@ a memory trick and the exam trap, the closing chart as a study sheet), series nu
 fmt-types-58 (#10) meniscus vs ACL and the knee's ligaments (a viewer asked "What about meniscus?"), 59 (#11) flexion
 vs extension at each joint, 60 (#12) medial vs lateral and the direction traps (a sharper, trap-first sequel of
 fmt-types-13), 61 (#13) sagittal vs coronal: the planes with the skull sutures they're named after and the axis trap
-(a sequel of fmt-types-12), 62 (#14) trapezium vs trapezoid: the eight carpal bones (the humerus landmarks were
-dropped: the atlas humerus is one low-poly piece with no landmark parts, so its tubercles and necks could only be
-guessed at). Shots reuse blocks that already rendered well (writer_bank.old()); the new ones are the knee ligaments
-at rest, the skeleton's shoulder, hip and neck moving in the sagittal plane, the skull sutures and the carpals one
-by one.
+(a sequel of fmt-types-12). Shots reuse blocks that already rendered well (writer_bank.old()); the new ones are the knee ligaments
+at rest, the skeleton's shoulder, hip and neck moving in the sagittal plane, and the skull sutures.
 """
 import copy
 import json
@@ -131,17 +128,6 @@ AXIS.update({"orient": [0, 0, 35], "blobs": [{"name": "Axis", "at": {"xyz": [0, 
                                                "size": [0.1, 0.008, 0.008], "kind": "disc", "shape": "box"}],
              "lit": ["Axis"],
              "pin": {"xyz": [-0.1, 0.02, 1.55], "group": 1}, "focus": {"xyz": [0, 0, 1.5]}, "zoom": 0.35})
-
-# --- fmt-types-62: trapezium vs trapezoid and the eight carpal bones (model "hand", fmt-types-03's framing) -------
-CARPALS = ["Scaphoid bone.r", "Lunate bone.r", "Triquetrum bone.r", "Pisiform bone.r", "Trapezium bone.r",
-           "Trapezoid bone.r", "Capitate bone.r", "Hamate bone.r"]
-WRIST = bare(old("joints", "plane"), moves=[])  # the carpals close up, the hand around them
-
-
-def carpal(lit, at=(0.5, 0.0, 0.5), zoom=0.3):
-    return {**copy.deepcopy(WRIST), "lit": lit, "pin": pt(lit[0], list(at)),
-            "focus": pt(lit[0], [0.5, 0.5, 0.5]), "zoom": zoom, "chart_t": 0.0}
-
 
 ITEMS = [
     study("fmt-types-58", "meniscus_acl", "Meniscus", "ACL", MEN, "the ACL",
@@ -335,56 +321,6 @@ ITEMS = [
           "first sequel of fmt-types-12. They send it to their study partner before the practical (help: a trick for "
           "each plane), and the closing chart is a study sheet worth saving.",
           13),
-    study("fmt-types-62", "carpals", "Trapezium", "Trapezoid", "Trapezium", "trapezoid",
-          "Trapezium vs trapezoid: all 8 wrist bones you'll never mix up again", "8 wrist bones, one trick each.", [
-              ty("scaphoid", "SCAPHOID", ["Scaphoid", "boat, thumb side"], "none",
-                 ["Scaphoid, the boat-shaped bone on the thumb side of your wrist.",
-                  "It's the carpal bone people break most often."], carpal(["Scaphoid bone.r"])),
-              ty("lunate", "LUNATE", ["Lunate", "moon, row 1 middle"], "none",
-                 ["[Lunate](lˈuːneɪt). Moon-shaped, right next to it, in the middle.",
-                  "It's the wrist bone that dislocates most often."], carpal(["Lunate bone.r"])),
-              two(ty("triquetrum", "TRIQUETRUM", ["Triquetrum", "+ pisiform, pinky side"], "none",
-                     ["[Triquetrum](tɹaɪkwˈiːtɹəm). Three-cornered, on the pinky side.",
-                      "[Pisiform](pˈaɪsɪfˌɔːɹm), the bone shaped like a pea, on the triquetrum's palm side."],
-                     carpal(["Triquetrum bone.r", "Pisiform bone.r"])), "PISIFORM"),
-              ty("trapezium", "TRAPEZIUM", ["Trapezium", "by the thumb"], "none",
-                 ["Trapezium. It sits at the base of your thumb.",
-                  "Trick: trapezium and thumb both have UM."], carpal(["Trapezium bone.r"], (0.2, 0.3, 0.5))),
-              ty("trapezoid", "TRAPEZOID", ["Trapezoid", "by the index finger"], "none",
-                 ["Trapezoid. The smaller one right beside it, at the base of your index finger."],
-                 carpal(["Trapezoid bone.r"])),
-              ty("capitate", "CAPITATE", ["Capitate", "biggest, the center"], "none",
-                 ["[Capitate](kˈæpɪteɪt). The biggest wrist bone, right in the center.",
-                  "Capitate means having a head: its end toward your forearm is rounded."], carpal(["Capitate bone.r"])),
-              ty("hamate", "HAMATE", ["Hamate", "the hook"], "none",
-                 ["[Hamate](hˈæmeɪt). On the pinky side, with a hook toward your palm.",
-                  "Hamate means hooked."], carpal(["Hamate bone.r"])),
-              ty("mnemonic", "MEMORY TRICK", ["Memory trick", "S L T P, T T C H"], "none",
-                 ["Memory trick: Sally Left The Party To Take Carl Home.",
-                  "Each row starts on the thumb side, the forearm row first."],
-                 {**carpal(CARPALS, zoom=0.34), "pin": pt("Capitate bone.r", [0.5, 0.0, 0.5])}),
-          ], ["scaphoid", "trapezium", "hamate", "mnemonic"], "Which one did you always mix up?",
-          "Send this to your lab partner before the practical 📚",
-          "The wrist has eight carpal bones in two rows. In anatomical position, from lateral (thumb side) to medial: "
-          "the proximal row is the scaphoid, lunate, triquetrum and pisiform; the distal row is the trapezium, "
-          "trapezoid, capitate and hamate (mnemonic: Sally Left The Party To Take Carl Home). Scaphoid means "
-          "boat-shaped; it is the most commonly fractured carpal bone. Lunate means moon- (crescent-) shaped; it is "
-          "the most commonly dislocated carpal bone. Triquetrum: three-cornered (triangular), on the medial side. "
-          "Pisiform: pea-shaped, a sesamoid bone sitting on the palmar surface of the triquetrum. The trapezium sits "
-          "at the base of the thumb (it articulates with the first metacarpal: 'trapezium by the thumb'); the trapezoid, "
-          "smaller, lies beside it at the base of the index finger (second metacarpal). Capitate: the largest carpal "
-          "bone, in the center, named for its rounded head (Latin caput). Hamate: on the medial side, with a hook-like "
-          "process (the hook of the hamate) projecting toward the palm (hamatus means hooked).",
-          ["https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
-           "https://teachmeanatomy.info/upper-limb/bones/carpal-bones/",
-           "https://www.ncbi.nlm.nih.gov/books/NBK534803/",
-           "https://www.ncbi.nlm.nih.gov/books/NBK536907/"],
-          ["#anatomy", "#anatomyandphysiology", "#wristbones", "#nursingstudent", "#premed"], "lofi-4",
-          "A&P, nursing, pre-med, PT and OT students memorising the carpal bones for a practical (trapezium vs "
-          "trapezoid and the row order are the classic mix-ups). They send it to their lab partner before the "
-          "practical (help: a mnemonic plus a one-line trick per bone), and the closing chart is a study sheet "
-          "worth saving.",
-          14),
 ]
 
 if __name__ == "__main__":

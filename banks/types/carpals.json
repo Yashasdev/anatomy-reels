@@ -1,18 +1,19 @@
 [
  {
-  "id": "fmt-types-62",
+  "id": "fmt-types-63",
   "scene": "parts",
-  "for": "A&P, nursing, pre-med, PT and OT students memorising the carpal bones for a practical (trapezium vs trapezoid and the row order are the classic mix-ups). They send it to their lab partner before the practical (help: a mnemonic plus a one-line trick per bone), and the closing chart is a study sheet worth saving.",
+  "for": "A&P, nursing, pre-med, PT and OT students before a bone practical, where the 8 carpals and trapezium vs trapezoid are the classic wrist questions. They send it to their lab partner before the practical (help: the order mnemonic, a trick for each bone and the scaphoid trap), and the closing chart is a study sheet worth saving.",
   "title": "Trapezium vs trapezoid: all 8 wrist bones you'll never mix up again",
-  "question": "Trapezium vs Trapezoid. Which one did you always mix up?",
-  "hook": "Trapezium versus trapezoid. You'll never mix them up again.",
+  "question": "Trapezium vs Trapezoid. Which one do you always swap?",
+  "hook": "[Trapezium](tɹəpˈiːziəm) versus [trapezoid](tɹˈæpəzɔɪd). You'll never mix them up again.",
   "hook_title": "TRAPEZIUM VS TRAPEZOID",
-  "intro": "8 wrist bones, one trick each.",
+  "intro": "All 8 wrist bones, in two rows of 4.",
   "flash": [
    "scaphoid",
+   "lunate",
    "trapezium",
-   "hamate",
-   "mnemonic"
+   "trapezoid",
+   "hamate"
   ],
   "types": [
    {
@@ -20,21 +21,64 @@
     "label": "SCAPHOID",
     "chart": [
      "Scaphoid",
-     "boat, thumb side"
+     "boat; breaks most"
     ],
     "sound": "none",
     "lines": [
-     "Scaphoid, the boat-shaped bone on the thumb side of your wrist.",
-     "It's the carpal bone people break most often."
+     "[Scaphoid](skˈæfɔɪd). Thumb side of the first row. It's shaped like a boat.",
+     "Exam trap: it's the wrist bone broken most, often in a fall on an open hand.",
+     "The clue: pain in the snuffbox, the hollow on the back of your wrist."
     ],
     "show": {
-     "model": "hand",
-     "orient": [
-      30,
-      -25,
-      -10
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Scaphoid bone.r",
+      "Lunate bone.r",
+      "Triquetrum bone.r",
+      "Pisiform bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
      ],
-     "moves": [],
+     "orient": [
+      0,
+      180,
+      0
+     ],
+     "frame": [
+      [
+       -0.305,
+       -0.05,
+       0.8
+      ],
+      [
+       -0.225,
+       0.0,
+       0.905
+      ]
+     ],
      "lit": [
       "Scaphoid bone.r"
      ],
@@ -54,8 +98,20 @@
        0.5
       ]
      },
-     "zoom": 0.3,
-     "chart_t": 0.0
+     "zoom": 0.5,
+     "chart_t": 0.0,
+     "chart_frame": [
+      [
+       -0.3,
+       -0.04,
+       0.815
+      ],
+      [
+       -0.235,
+       0.0,
+       0.875
+      ]
+     ]
     }
    },
    {
@@ -63,21 +119,63 @@
     "label": "LUNATE",
     "chart": [
      "Lunate",
-     "moon, row 1 middle"
+     "moon; dislocates most"
     ],
     "sound": "none",
     "lines": [
-     "[Lunate](lˈuːneɪt). Moon-shaped, right next to it, in the middle.",
+     "[Lunate](lˈuːneɪt). Next to it, a crescent moon. Luna means moon.",
      "It's the wrist bone that dislocates most often."
     ],
     "show": {
-     "model": "hand",
-     "orient": [
-      30,
-      -25,
-      -10
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Scaphoid bone.r",
+      "Lunate bone.r",
+      "Triquetrum bone.r",
+      "Pisiform bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
      ],
-     "moves": [],
+     "orient": [
+      0,
+      180,
+      0
+     ],
+     "frame": [
+      [
+       -0.305,
+       -0.05,
+       0.8
+      ],
+      [
+       -0.225,
+       0.0,
+       0.905
+      ]
+     ],
      "lit": [
       "Lunate bone.r"
      ],
@@ -97,8 +195,20 @@
        0.5
       ]
      },
-     "zoom": 0.3,
-     "chart_t": 0.0
+     "zoom": 0.5,
+     "chart_t": 0.0,
+     "chart_frame": [
+      [
+       -0.3,
+       -0.04,
+       0.815
+      ],
+      [
+       -0.235,
+       0.0,
+       0.875
+      ]
+     ]
     }
    },
    {
@@ -106,27 +216,164 @@
     "label": "TRIQUETRUM",
     "chart": [
      "Triquetrum",
-     "+ pisiform, pinky side"
+     "3 corners, pinky side"
     ],
     "sound": "none",
     "lines": [
-     "[Triquetrum](tɹaɪkwˈiːtɹəm). Three-cornered, on the pinky side.",
-     "[Pisiform](pˈaɪsɪfˌɔːɹm), the bone shaped like a pea, on the triquetrum's palm side."
+     "[Triquetrum](tɹaɪkwˈiːtɹəm). Three-cornered, on your pinky side."
     ],
     "show": {
-     "model": "hand",
-     "orient": [
-      30,
-      -25,
-      -10
-     ],
-     "moves": [],
-     "lit": [
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Scaphoid bone.r",
+      "Lunate bone.r",
       "Triquetrum bone.r",
-      "Pisiform bone.r"
+      "Pisiform bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      0,
+      180,
+      -60
+     ],
+     "frame": [
+      [
+       -0.305,
+       -0.05,
+       0.8
+      ],
+      [
+       -0.225,
+       0.0,
+       0.905
+      ]
+     ],
+     "lit": [
+      "Triquetrum bone.r"
      ],
      "pin": {
       "part": "Triquetrum bone.r",
+      "at": [
+       0.0,
+       0.3,
+       0.8
+      ]
+     },
+     "focus": {
+      "part": "Triquetrum bone.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 0.0,
+     "chart_frame": [
+      [
+       -0.3,
+       -0.04,
+       0.815
+      ],
+      [
+       -0.235,
+       0.0,
+       0.875
+      ]
+     ]
+    }
+   },
+   {
+    "name": "pisiform",
+    "label": "PISIFORM",
+    "chart": [
+     "Pisiform",
+     "a pea in a tendon"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Pisiform](pˈɪsɪfɔːɹm). A pea-shaped bone sitting on it, inside a tendon.",
+     "That's the row nearest your forearm: She Looks Too Pretty."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Scaphoid bone.r",
+      "Lunate bone.r",
+      "Triquetrum bone.r",
+      "Pisiform bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      0,
+      180,
+      -35
+     ],
+     "frame": [
+      [
+       -0.305,
+       -0.05,
+       0.8
+      ],
+      [
+       -0.225,
+       0.0,
+       0.905
+      ]
+     ],
+     "lit": [
+      "Pisiform bone.r"
+     ],
+     "pin": {
+      "part": "Pisiform bone.r",
       "at": [
        0.5,
        0.0,
@@ -134,38 +381,91 @@
       ]
      },
      "focus": {
-      "part": "Triquetrum bone.r",
+      "part": "Pisiform bone.r",
       "at": [
        0.5,
        0.5,
        0.5
       ]
      },
-     "zoom": 0.3,
-     "chart_t": 0.0
-    },
-    "label2": "PISIFORM"
+     "zoom": 0.5,
+     "chart_t": 0.0,
+     "chart_frame": [
+      [
+       -0.3,
+       -0.04,
+       0.815
+      ],
+      [
+       -0.235,
+       0.0,
+       0.875
+      ]
+     ]
+    }
    },
    {
     "name": "trapezium",
     "label": "TRAPEZIUM",
     "chart": [
      "Trapezium",
-     "by the thumb"
+     "under the thUMb"
     ],
     "sound": "none",
     "lines": [
-     "Trapezium. It sits at the base of your thumb.",
-     "Trick: trapezium and thumb both have UM."
+     "[Trapezium](tɹəpˈiːziəm). Second row, right under your thumb.",
+     "Trapezium, thumb. Both are spelled with a U and an M."
     ],
     "show": {
-     "model": "hand",
-     "orient": [
-      30,
-      -25,
-      -10
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Scaphoid bone.r",
+      "Lunate bone.r",
+      "Triquetrum bone.r",
+      "Pisiform bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
      ],
-     "moves": [],
+     "orient": [
+      0,
+      180,
+      25
+     ],
+     "frame": [
+      [
+       -0.305,
+       -0.05,
+       0.8
+      ],
+      [
+       -0.225,
+       0.0,
+       0.905
+      ]
+     ],
      "lit": [
       "Trapezium bone.r"
      ],
@@ -173,7 +473,7 @@
       "part": "Trapezium bone.r",
       "at": [
        0.2,
-       0.3,
+       0.0,
        0.5
       ]
      },
@@ -185,8 +485,20 @@
        0.5
       ]
      },
-     "zoom": 0.3,
-     "chart_t": 0.0
+     "zoom": 0.5,
+     "chart_t": 0.0,
+     "chart_frame": [
+      [
+       -0.3,
+       -0.04,
+       0.815
+      ],
+      [
+       -0.235,
+       0.0,
+       0.875
+      ]
+     ]
     }
    },
    {
@@ -198,16 +510,58 @@
     ],
     "sound": "none",
     "lines": [
-     "Trapezoid. The smaller one right beside it, at the base of your index finger."
+     "[Trapezoid](tɹˈæpəzɔɪd). Its smaller neighbor, under your index finger."
     ],
     "show": {
-     "model": "hand",
-     "orient": [
-      30,
-      -25,
-      -10
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Scaphoid bone.r",
+      "Lunate bone.r",
+      "Triquetrum bone.r",
+      "Pisiform bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
      ],
-     "moves": [],
+     "orient": [
+      0,
+      180,
+      0
+     ],
+     "frame": [
+      [
+       -0.305,
+       -0.05,
+       0.8
+      ],
+      [
+       -0.225,
+       0.0,
+       0.905
+      ]
+     ],
      "lit": [
       "Trapezoid bone.r"
      ],
@@ -227,8 +581,20 @@
        0.5
       ]
      },
-     "zoom": 0.3,
-     "chart_t": 0.0
+     "zoom": 0.5,
+     "chart_t": 0.0,
+     "chart_frame": [
+      [
+       -0.3,
+       -0.04,
+       0.815
+      ],
+      [
+       -0.235,
+       0.0,
+       0.875
+      ]
+     ]
     }
    },
    {
@@ -236,21 +602,62 @@
     "label": "CAPITATE",
     "chart": [
      "Capitate",
-     "biggest, the center"
+     "biggest, in the middle"
     ],
     "sound": "none",
     "lines": [
-     "[Capitate](kˈæpɪteɪt). The biggest wrist bone, right in the center.",
-     "Capitate means having a head: its end toward your forearm is rounded."
+     "[Capitate](kˈæpɪteɪt). The biggest one, in the middle, with a round head."
     ],
     "show": {
-     "model": "hand",
-     "orient": [
-      30,
-      -25,
-      -10
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Scaphoid bone.r",
+      "Lunate bone.r",
+      "Triquetrum bone.r",
+      "Pisiform bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
      ],
-     "moves": [],
+     "orient": [
+      0,
+      180,
+      0
+     ],
+     "frame": [
+      [
+       -0.305,
+       -0.05,
+       0.8
+      ],
+      [
+       -0.225,
+       0.0,
+       0.905
+      ]
+     ],
      "lit": [
       "Capitate bone.r"
      ],
@@ -270,8 +677,20 @@
        0.5
       ]
      },
-     "zoom": 0.3,
-     "chart_t": 0.0
+     "zoom": 0.5,
+     "chart_t": 0.0,
+     "chart_frame": [
+      [
+       -0.3,
+       -0.04,
+       0.815
+      ],
+      [
+       -0.235,
+       0.0,
+       0.875
+      ]
+     ]
     }
    },
    {
@@ -283,61 +702,14 @@
     ],
     "sound": "none",
     "lines": [
-     "[Hamate](hˈæmeɪt). On the pinky side, with a hook toward your palm.",
-     "Hamate means hooked."
+     "Hamate. It has a hook on the palm side, near your pinky.",
+     "That's the second row: Try To Catch Her."
     ],
     "show": {
-     "model": "hand",
-     "orient": [
-      30,
-      -25,
-      -10
-     ],
-     "moves": [],
-     "lit": [
-      "Hamate bone.r"
-     ],
-     "pin": {
-      "part": "Hamate bone.r",
-      "at": [
-       0.5,
-       0.0,
-       0.5
-      ]
-     },
-     "focus": {
-      "part": "Hamate bone.r",
-      "at": [
-       0.5,
-       0.5,
-       0.5
-      ]
-     },
-     "zoom": 0.3,
-     "chart_t": 0.0
-    }
-   },
-   {
-    "name": "mnemonic",
-    "label": "MEMORY TRICK",
-    "chart": [
-     "Memory trick",
-     "S L T P, T T C H"
-    ],
-    "sound": "none",
-    "lines": [
-     "Memory trick: Sally Left The Party To Take Carl Home.",
-     "Each row starts on the thumb side, the forearm row first."
-    ],
-    "show": {
-     "model": "hand",
-     "orient": [
-      30,
-      -25,
-      -10
-     ],
-     "moves": [],
-     "lit": [
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
       "Scaphoid bone.r",
       "Lunate bone.r",
       "Triquetrum bone.r",
@@ -345,53 +717,105 @@
       "Trapezium bone.r",
       "Trapezoid bone.r",
       "Capitate bone.r",
+      "Hamate bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      0,
+      180,
+      -20
+     ],
+     "frame": [
+      [
+       -0.305,
+       -0.05,
+       0.8
+      ],
+      [
+       -0.225,
+       0.0,
+       0.905
+      ]
+     ],
+     "lit": [
       "Hamate bone.r"
      ],
      "pin": {
-      "part": "Capitate bone.r",
+      "part": "Hamate bone.r",
       "at": [
        0.5,
        0.0,
-       0.5
+       0.6
       ]
      },
      "focus": {
-      "part": "Scaphoid bone.r",
+      "part": "Hamate bone.r",
       "at": [
        0.5,
        0.5,
        0.5
       ]
      },
-     "zoom": 0.34,
-     "chart_t": 0.0
+     "zoom": 0.5,
+     "chart_t": 0.0,
+     "chart_frame": [
+      [
+       -0.3,
+       -0.04,
+       0.815
+      ],
+      [
+       -0.235,
+       0.0,
+       0.875
+      ]
+     ]
     }
    }
   ],
   "outro": [
-   "Which one did *you* always mix up?",
+   "Which one do *you* always swap?",
+   "Save this for your practical, and follow for [#16](nˈʌmbɚ sˌɪkstˈiːn).",
    "Send this to your lab partner before the practical."
   ],
   "grid_title": "TRAPEZIUM VS TRAPEZOID",
-  "why": "The wrist has eight carpal bones in two rows. In anatomical position, from lateral (thumb side) to medial: the proximal row is the scaphoid, lunate, triquetrum and pisiform; the distal row is the trapezium, trapezoid, capitate and hamate (mnemonic: Sally Left The Party To Take Carl Home). Scaphoid means boat-shaped; it is the most commonly fractured carpal bone. Lunate means moon- (crescent-) shaped; it is the most commonly dislocated carpal bone. Triquetrum: three-cornered (triangular), on the medial side. Pisiform: pea-shaped, a sesamoid bone sitting on the palmar surface of the triquetrum. The trapezium sits at the base of the thumb (it articulates with the first metacarpal: 'trapezium by the thumb'); the trapezoid, smaller, lies beside it at the base of the index finger (second metacarpal). Capitate: the largest carpal bone, in the center, named for its rounded head (Latin caput). Hamate: on the medial side, with a hook-like process (the hook of the hamate) projecting toward the palm (hamatus means hooked).",
+  "why": "There are 8 carpal (wrist) bones in two rows of four. Proximal row (nearest the forearm), from lateral (thumb side) to medial (little-finger side) in anatomical position: scaphoid, lunate, triquetrum, pisiform. Distal row, lateral to medial: trapezium, trapezoid, capitate, hamate. A common mnemonic for that order is 'She Looks Too Pretty, Try To Catch Her'. Scaphoid: from Greek skaphe/skaphos, boat (boat-shaped); the most commonly fractured carpal bone, usually from a fall on an outstretched hand; tenderness in the anatomical snuffbox (the hollow on the back of the wrist at the base of the thumb) is the classic sign. Lunate: from Latin luna, moon (crescent-shaped); the most commonly dislocated carpal bone. Triquetrum: Latin for three-cornered, on the medial (ulnar) side of the proximal row. Pisiform: pea-shaped (Latin pisum, pea), a sesamoid bone within the tendon of flexor carpi ulnaris, sitting on the palmar surface of the triquetrum. Trapezium: at the base of the thumb, articulating with the first metacarpal (the thumb's saddle joint); the memory aid 'trapezium, thumb: both end in -um' (trapeziUM under the thUMb). Trapezoid: smaller, between the trapezium and capitate, articulating with the second (index) metacarpal. Capitate: the largest carpal bone, in the centre of the distal row; from Latin caput, head, for its rounded head (proximal end). Hamate: from Latin hamatus, hooked; its hook (hamulus) projects on the palmar side near the little finger and can fracture in golf, baseball and racquet sports.",
   "hashtags": [
    "#anatomy",
    "#anatomyandphysiology",
-   "#wristbones",
    "#nursingstudent",
-   "#premed"
+   "#premed",
+   "#physicaltherapy"
   ],
   "sources": [
    "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
    "https://teachmeanatomy.info/upper-limb/bones/carpal-bones/",
-   "https://www.ncbi.nlm.nih.gov/books/NBK534803/",
-   "https://www.ncbi.nlm.nih.gov/books/NBK536907/"
+   "https://www.ncbi.nlm.nih.gov/books/NBK536965/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK536907/",
+   "https://www.etymonline.com/word/scaphoid"
   ],
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
   "send": "Send this to your lab partner before the practical 📚",
-  "music": "lofi-4",
-  "caption_extra": "Never Mix Them Up Again #14. Follow for #15 👀\nSave this for your practical. 📌",
-  "goal": "study",
-  "line_gap": 0.32
+  "music": "lofi-5",
+  "caption_extra": "Never Mix Them Up Again #15. Follow for #16 👀",
+  "goal": "study"
  }
 ]
