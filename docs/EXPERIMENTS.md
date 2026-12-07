@@ -138,3 +138,22 @@ one text and they stay on hold.
 | Hybrid 2 | fmt-types-71 | | | | |
 | Hybrid 3 | fmt-types-72 | | | | |
 | Deep dive A | (next) | | | | |
+
+## Dec 7, 2026: the knees hit and its sequels
+
+**The hit:** fmt-types-55 "Top 5 sports hardest on your knees" (our ranking), posted Dec 6 at 8 PM: about 132K Instagram
+views in its first 16 hours. Sports rankings bring reach but few followers (about 0.4 follows per 1K views), so its
+sequels are mostly study videos meant to turn that audience into followers. Each caption opens by tying it to the hit
+("Part 2 of the knee video that blew up: ..."). The question: do study sequels posted right after a sports hit convert
+its viewers better than the hit itself?
+
+| Sequel | id | Slot | Type | Views (1 day) | Follows per 1K | vs the hit |
+| --- | --- | --- | --- | --- | --- | --- |
+| The hit | fmt-types-55 | Dec 6 20:00 | sports ranking | ~132K at 16 h | | baseline |
+| ACL vs MCL | fmt-types-70 | Dec 8 09:30 | hybrid (sports hook, study payoff) | | | |
+| Meniscus vs ACL (viewer request) | fmt-types-58 | Dec 8 12:30 | Never Mix Them Up #10 | | | |
+| Runner's knee vs jumper's knee | fmt-types-72 | Dec 8 16:00 | hybrid | | | |
+| Top 5 sports hardest on your shoulders | fmt-types-54 | Dec 8 20:00 | sports ranking (the day's one) | | | |
+
+Fill in from Business Suite (follows per post) at 1 day. If the study sequels convert at 3x+ the hit's rate, every
+future sports hit gets 2-3 study sequels within 24 hours.

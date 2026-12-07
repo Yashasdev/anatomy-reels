@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-06T21:58:35+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/47702804412",
+ "generated_at": "2026-12-07T17:19:14+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/47877199200",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 35,
- "total": 225,
+ "unused": 60,
+ "total": 250,
  "posted": 190,
  "ramp": [
   [
@@ -41,45 +41,53 @@
     "types",
     "diagnose"
    ],
-   "posted": 70
+   "posted": 72
   }
  },
  "banks": {
   "skull": {
-   "total": 17,
-   "unused": 6
+   "total": 18,
+   "unused": 7
   },
   "leg": {
    "total": 13,
    "unused": 4
   },
   "pelvis": {
-   "total": 12,
-   "unused": 3
+   "total": 13,
+   "unused": 4
   },
   "chest": {
-   "total": 12,
-   "unused": 3
+   "total": 14,
+   "unused": 6
   },
   "thigh": {
-   "total": 12,
-   "unused": 3
+   "total": 15,
+   "unused": 7
   },
   "arm": {
    "total": 16,
    "unused": 5
   },
   "spine": {
-   "total": 13,
-   "unused": 4
+   "total": 14,
+   "unused": 5
   },
   "hand": {
-   "total": 13,
-   "unused": 4
+   "total": 16,
+   "unused": 7
   },
   "shoulder": {
-   "total": 3,
-   "unused": 3
+   "total": 7,
+   "unused": 7
+  },
+  "foot": {
+   "total": 4,
+   "unused": 4
+  },
+  "neck": {
+   "total": 4,
+   "unused": 4
   }
  },
  "hot": [
@@ -94,7 +102,7 @@
    ],
    "date": "2026-12-06",
    "until": "2026-12-10",
-   "left": 15,
+   "left": 24,
    "make_more": false
   }
  ],
@@ -548,10 +556,10 @@
   {
    "slot": "2026-12-07T20:00:00-05:00",
    "day": 189,
-   "id": "chest-09",
-   "organ": "chest",
-   "title": "The Rib Cage",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-07-2000-chest-09.mp4",
+   "id": "fmt-types-50",
+   "organ": null,
+   "title": "Top 5 emergencies where you have minutes to act (our ranking)",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-07-2000-fmt-types-50.mp4",
    "platforms": [
     "instagram",
     "tiktok",
@@ -562,10 +570,10 @@
   {
    "slot": "2026-12-08T09:30:00-05:00",
    "day": 190,
-   "id": "thigh-09",
-   "organ": "thigh",
-   "title": "Leg Muscles",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-08-0930-thigh-09.mp4",
+   "id": "fmt-types-70",
+   "organ": null,
+   "title": "ACL vs MCL: 6 football knee facts you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-08-0930-fmt-types-70.mp4",
    "platforms": [
     "instagram",
     "tiktok"

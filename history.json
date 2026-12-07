@@ -3125,11 +3125,11 @@
   {
     "slot": "2026-12-08T09:30:00-05:00",
     "day": 190,
-    "id": "fmt-types-28",
+    "id": "fmt-types-70",
     "organ": null,
-    "title": "Every muscle and tendon you can tear: the 5 big ones",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-08-0930-fmt-types-28.mp4",
-    "video_seconds": 47.67,
+    "title": "ACL vs MCL: 6 football knee facts you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-08-0930-fmt-types-70.mp4",
+    "video_seconds": 64.93,
     "buffer": {
       "instagram": "6b15da865a62e4e01af3bc3a",
       "tiktok": "6b15da87e86a979a5a64906f"
@@ -3137,7 +3137,7 @@
     "kind": "formats",
     "format": "types",
     "music": "ambient-5",
-    "promoted": "2026-12-06",
-    "replaced": "thigh-09"
+    "promoted": "2026-12-07",
+    "replaced": "fmt-types-28"
   }
 ]
