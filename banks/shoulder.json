@@ -184,27 +184,27 @@
   "model": "shoulder",
   "title": "The Shoulder",
   "highlight": [
-   "Glenoid labrum.r"
+   "Supraspinatus muscle.r"
   ],
-  "start_degrees": 90,
-  "distance": 1.1,
+  "start_degrees": 180,
+  "distance": 1.6,
   "focus": true,
-  "question": "What is the glowing rim called?",
+  "question": "What does the glowing muscle do?",
   "choices": [
-   "Glenoid labrum",
-   "Rotator cuff",
-   "Acromion",
-   "Joint capsule"
+   "Lifts the arm sideways",
+   "Turns the arm inward",
+   "Bends the elbow",
+   "Shrugs the shoulder"
   ],
   "answer_index": 0,
-  "trap_index": 3,
+  "trap_index": 1,
   "lines": [
-   "The shoulder socket is shallow. A soft rim helps it hold the ball.",
-   "Watch the glowing rim around the shoulder blade's socket.",
-   "What is the glowing rim called?",
-   "The rotator cuff wraps around the joint. This rim sits on the socket.",
-   "It's A. The glenoid labrum.",
-   "Why it matters: it deepens the socket so the arm bone sits in it better."
+   "A muscle at the top of the shoulder blade helps you start a movement.",
+   "Watch the glowing muscle at the top of the shoulder blade.",
+   "What does the glowing muscle do?",
+   "Turning the arm inward is the subscapularis' job, on the front.",
+   "It's A. It lifts the arm sideways.",
+   "Why it matters: it works with the deltoid whenever you raise your arm."
   ],
   "ask_line": 2,
   "answer_line": 4
