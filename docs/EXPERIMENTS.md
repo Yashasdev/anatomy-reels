@@ -109,3 +109,32 @@ comes from) are published on hold with `"release_on_hit": "healing"`. If fmt-typ
 3x the Types median in views, or in shares per reach), the series "healing" is hot for 5 days, the studio queue
 promotes the sequels into the next open slots and texts Yashas. If it isn't a hit 80 hours after it posts, he gets
 one text and they stay on hold.
+
+## Dec 7, 2026: optimizing for followers per view (Yashas's decisions)
+
+**Data** (Business Suite follows, every reel Nov 8-Dec 6, fracture excluded), follows per 1,000 views:
+- "Never mix them up" / X vs Y / kinds of: **7.9**. Supination vs pronation 52K views, 495 follows; joints 5.3; radius
+  and ulna 4.4.
+- Diagnose This: 3.5 (the abduction case 4.7).
+- Injury "every way": 0.87 (ankle 1.4).
+- Sports rankings: 0.44 (about 16 follows a post, even at 30-110K views).
+- Deep dives: 0.5, median 438 views.
+
+**Decisions:**
+1. **Never Mix Them Up is the channel's core.** Viewer requests go first: meniscus vs ACL (fmt-types-58), then tendon vs
+   ligament (fmt-types-46), then the rest of the batch (#10-#19, written Dec 7).
+2. **Daily mix from Dec 8:** 3 study (Never Mix Them Up, Diagnose, a deep dive on its days) and 2 reach. At most 1 sports
+   ranking a day; the other reach slot is an injury breakdown or a hybrid.
+3. **Hybrids are an ongoing test** ("testing can never go wrong"): a sports hook with a never-mix-them-up payoff (ACL vs
+   MCL for football players, pitcher's vs tennis elbow, runner's vs jumper's knee). Judge them on views AND follows per
+   1K against the sports rankings (0.44) and the study videos (7.9).
+4. **Deep dives shrink temporarily, not permanently:** about every other day, as an ongoing test. Change one thing at a
+   time (the hook, the framing toward an injury or "inside you, right now", the length), and track follows per 1K and
+   views. **Back to daily** once one beats about 1,500 views and 2 follows per 1K.
+
+| Test | id | Variable changed | Views (1 day) | Follows per 1K | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| Hybrid 1 | fmt-types-70 | sports hook + study payoff | | | |
+| Hybrid 2 | fmt-types-71 | | | | |
+| Hybrid 3 | fmt-types-72 | | | | |
+| Deep dive A | (next) | | | | |
