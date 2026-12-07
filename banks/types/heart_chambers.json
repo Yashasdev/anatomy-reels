@@ -1,0 +1,927 @@
+[
+ {
+  "id": "fmt-types-75",
+  "scene": "parts",
+  "for": "A&P, nursing, EMT, pre-med and high school biology students (atria vs ventricles, the two sides and the valves are on every heart exam, and the patient's-left trap catches everyone on a diagram). They send it to their study partner before the heart exam (help: the flow in order, the thickest wall, LAB RAT), and the closing chart is a study sheet worth saving.",
+  "title": "Atrium vs ventricle: 7 heart ideas you'll never mix up again",
+  "question": "Atrium vs Ventricle. Which one did you have backwards?",
+  "hook": "[Atrium](ˈeɪtɹiəm) versus [ventricle](vˈɛntɹɪkəl). You'll never mix them up again.",
+  "hook_title": "ATRIUM VS VENTRICLE",
+  "intro": "7 ideas about your heart's 4 chambers.",
+  "flash": [
+   "atria",
+   "ventricles",
+   "thick",
+   "facing",
+   "valves"
+  ],
+  "types": [
+   {
+    "name": "atria",
+    "label": "ATRIA",
+    "chart": [
+     "Atria",
+     "top: blood comes in"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Atria](ˈeɪtɹiə). The two top chambers. Atrium means entrance hall.",
+     "Blood comes into your heart here."
+    ],
+    "show": {
+     "model": "heart_vessels",
+     "parts": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle",
+      "Ascending aorta",
+      "Aortic arch",
+      "Pulmonary trunk",
+      "Superior vena cava",
+      "Inferior vena cava (thoracic part)"
+     ],
+     "orient": [
+      0,
+      0,
+      40
+     ],
+     "frame": [
+      [
+       -0.05,
+       -0.085,
+       1.17
+      ],
+      [
+       0.085,
+       0.04,
+       1.4
+      ]
+     ],
+     "smooth": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle"
+     ],
+     "lit": [
+      "Right atrium",
+      "Left atrium"
+     ],
+     "organ": {
+      "tissue": {
+       "Right atrium": "myocardium",
+       "Right ventricle": "myocardium",
+       "Left atrium": "myocardium",
+       "Left ventricle": "myocardium",
+       "Ascending aorta": "aorta",
+       "Aortic arch": "aorta",
+       "Pulmonary trunk": "vein",
+       "Superior vena cava": "vein",
+       "Inferior vena cava (thoracic part)": "vein"
+      },
+      "alpha": {
+       "Ascending aorta": 0.5,
+       "Aortic arch": 0.5,
+       "Pulmonary trunk": 0.5,
+       "Superior vena cava": 0.5,
+       "Inferior vena cava (thoracic part)": 0.5
+      },
+      "heart": {
+       "parts": [
+        "Right atrium",
+        "Right ventricle",
+        "Left atrium",
+        "Left ventricle"
+       ],
+       "pivot": {
+        "xyz": [
+         0.025,
+         -0.03,
+         1.29
+        ]
+       },
+       "axis": [
+        [
+         0.012,
+         -0.02,
+         1.33
+        ],
+        [
+         0.06,
+         -0.065,
+         1.245
+        ]
+       ],
+       "rhythm": [
+        [
+         -9,
+         99,
+         "beat"
+        ]
+       ],
+       "glow_parts": []
+      }
+     },
+     "pin": {
+      "part": "Right atrium",
+      "at": [
+       0.3,
+       0.0,
+       0.6
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.02,
+       -0.03,
+       1.29
+      ]
+     },
+     "zoom": 0.85,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "ventricles",
+    "label": "VENTRICLES",
+    "chart": [
+     "Ventricles",
+     "bottom: pump out"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Ventricles](vˈɛntɹɪkəlz). The two bottom chambers, with much thicker walls.",
+     "They pump the blood out of your heart."
+    ],
+    "show": {
+     "model": "heart_vessels",
+     "parts": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle",
+      "Ascending aorta",
+      "Aortic arch",
+      "Pulmonary trunk",
+      "Superior vena cava",
+      "Inferior vena cava (thoracic part)"
+     ],
+     "orient": [
+      0,
+      0,
+      -25
+     ],
+     "frame": [
+      [
+       -0.05,
+       -0.085,
+       1.17
+      ],
+      [
+       0.085,
+       0.04,
+       1.4
+      ]
+     ],
+     "smooth": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle"
+     ],
+     "lit": [
+      "Right ventricle",
+      "Left ventricle"
+     ],
+     "organ": {
+      "tissue": {
+       "Right atrium": "myocardium",
+       "Right ventricle": "myocardium",
+       "Left atrium": "myocardium",
+       "Left ventricle": "myocardium",
+       "Ascending aorta": "aorta",
+       "Aortic arch": "aorta",
+       "Pulmonary trunk": "vein",
+       "Superior vena cava": "vein",
+       "Inferior vena cava (thoracic part)": "vein"
+      },
+      "alpha": {
+       "Ascending aorta": 0.5,
+       "Aortic arch": 0.5,
+       "Pulmonary trunk": 0.5,
+       "Superior vena cava": 0.5,
+       "Inferior vena cava (thoracic part)": 0.5
+      },
+      "heart": {
+       "parts": [
+        "Right atrium",
+        "Right ventricle",
+        "Left atrium",
+        "Left ventricle"
+       ],
+       "pivot": {
+        "xyz": [
+         0.025,
+         -0.03,
+         1.29
+        ]
+       },
+       "axis": [
+        [
+         0.012,
+         -0.02,
+         1.33
+        ],
+        [
+         0.06,
+         -0.065,
+         1.245
+        ]
+       ],
+       "rhythm": [
+        [
+         -9,
+         99,
+         "beat"
+        ]
+       ],
+       "glow_parts": []
+      }
+     },
+     "pin": {
+      "part": "Right ventricle",
+      "at": [
+       0.5,
+       0.0,
+       0.4
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.02,
+       -0.03,
+       1.29
+      ]
+     },
+     "zoom": 0.85,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "right",
+    "label": "RIGHT SIDE",
+    "chart": [
+     "Right side",
+     "to the lungs"
+    ],
+    "sound": "none",
+    "lines": [
+     "Right side. Blood that's low in oxygen comes in from your body,",
+     "and the right ventricle pumps it to your lungs."
+    ],
+    "show": {
+     "model": "heart_vessels",
+     "parts": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle",
+      "Ascending aorta",
+      "Aortic arch",
+      "Pulmonary trunk",
+      "Superior vena cava",
+      "Inferior vena cava (thoracic part)"
+     ],
+     "orient": [
+      0,
+      0,
+      20
+     ],
+     "frame": [
+      [
+       -0.05,
+       -0.085,
+       1.17
+      ],
+      [
+       0.085,
+       0.04,
+       1.4
+      ]
+     ],
+     "smooth": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle"
+     ],
+     "lit": [
+      "Right atrium",
+      "Right ventricle"
+     ],
+     "organ": {
+      "tissue": {
+       "Right atrium": "myocardium",
+       "Right ventricle": "myocardium",
+       "Left atrium": "myocardium",
+       "Left ventricle": "myocardium",
+       "Ascending aorta": "aorta",
+       "Aortic arch": "aorta",
+       "Pulmonary trunk": "vein",
+       "Superior vena cava": "vein",
+       "Inferior vena cava (thoracic part)": "vein"
+      },
+      "alpha": {
+       "Ascending aorta": 0.5,
+       "Aortic arch": 0.5,
+       "Pulmonary trunk": 0.5,
+       "Superior vena cava": 0.5,
+       "Inferior vena cava (thoracic part)": 0.5
+      },
+      "heart": {
+       "parts": [
+        "Right atrium",
+        "Right ventricle",
+        "Left atrium",
+        "Left ventricle"
+       ],
+       "pivot": {
+        "xyz": [
+         0.025,
+         -0.03,
+         1.29
+        ]
+       },
+       "axis": [
+        [
+         0.012,
+         -0.02,
+         1.33
+        ],
+        [
+         0.06,
+         -0.065,
+         1.245
+        ]
+       ],
+       "rhythm": [
+        [
+         -9,
+         99,
+         "beat"
+        ]
+       ],
+       "glow_parts": []
+      }
+     },
+     "pin": {
+      "part": "Right ventricle",
+      "at": [
+       0.4,
+       0.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.02,
+       -0.03,
+       1.29
+      ]
+     },
+     "zoom": 0.85,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "left",
+    "label": "LEFT SIDE",
+    "chart": [
+     "Left side",
+     "to the body"
+    ],
+    "sound": "none",
+    "lines": [
+     "Left side. Blood that's rich in oxygen comes in from your lungs,",
+     "and the left ventricle pumps it out to your whole body."
+    ],
+    "show": {
+     "model": "heart_vessels",
+     "parts": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle",
+      "Ascending aorta",
+      "Aortic arch",
+      "Pulmonary trunk",
+      "Superior vena cava",
+      "Inferior vena cava (thoracic part)"
+     ],
+     "orient": [
+      0,
+      0,
+      -70
+     ],
+     "frame": [
+      [
+       -0.05,
+       -0.085,
+       1.17
+      ],
+      [
+       0.085,
+       0.04,
+       1.4
+      ]
+     ],
+     "smooth": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle"
+     ],
+     "lit": [
+      "Left atrium",
+      "Left ventricle"
+     ],
+     "organ": {
+      "tissue": {
+       "Right atrium": "myocardium",
+       "Right ventricle": "myocardium",
+       "Left atrium": "myocardium",
+       "Left ventricle": "myocardium",
+       "Ascending aorta": "aorta",
+       "Aortic arch": "aorta",
+       "Pulmonary trunk": "vein",
+       "Superior vena cava": "vein",
+       "Inferior vena cava (thoracic part)": "vein"
+      },
+      "alpha": {
+       "Ascending aorta": 0.5,
+       "Aortic arch": 0.5,
+       "Pulmonary trunk": 0.5,
+       "Superior vena cava": 0.5,
+       "Inferior vena cava (thoracic part)": 0.5
+      },
+      "heart": {
+       "parts": [
+        "Right atrium",
+        "Right ventricle",
+        "Left atrium",
+        "Left ventricle"
+       ],
+       "pivot": {
+        "xyz": [
+         0.025,
+         -0.03,
+         1.29
+        ]
+       },
+       "axis": [
+        [
+         0.012,
+         -0.02,
+         1.33
+        ],
+        [
+         0.06,
+         -0.065,
+         1.245
+        ]
+       ],
+       "rhythm": [
+        [
+         -9,
+         99,
+         "beat"
+        ]
+       ],
+       "glow_parts": []
+      }
+     },
+     "pin": {
+      "part": "Left ventricle",
+      "at": [
+       0.7,
+       0.3,
+       0.4
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.02,
+       -0.03,
+       1.29
+      ]
+     },
+     "zoom": 0.85,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "thick",
+    "label": "LEFT VENTRICLE",
+    "chart": [
+     "Left ventricle",
+     "the thickest wall"
+    ],
+    "sound": "none",
+    "lines": [
+     "Left ventricle. It has the thickest wall of all four.",
+     "Pumping to your whole body takes the most force."
+    ],
+    "show": {
+     "model": "heart_vessels",
+     "parts": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle",
+      "Ascending aorta",
+      "Aortic arch",
+      "Pulmonary trunk",
+      "Superior vena cava",
+      "Inferior vena cava (thoracic part)"
+     ],
+     "orient": [
+      0,
+      0,
+      -45
+     ],
+     "frame": [
+      [
+       -0.05,
+       -0.085,
+       1.17
+      ],
+      [
+       0.085,
+       0.04,
+       1.4
+      ]
+     ],
+     "smooth": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle"
+     ],
+     "lit": [
+      "Left ventricle"
+     ],
+     "organ": {
+      "tissue": {
+       "Right atrium": "myocardium",
+       "Right ventricle": "myocardium",
+       "Left atrium": "myocardium",
+       "Left ventricle": "myocardium",
+       "Ascending aorta": "aorta",
+       "Aortic arch": "aorta",
+       "Pulmonary trunk": "vein",
+       "Superior vena cava": "vein",
+       "Inferior vena cava (thoracic part)": "vein"
+      },
+      "alpha": {
+       "Ascending aorta": 0.5,
+       "Aortic arch": 0.5,
+       "Pulmonary trunk": 0.5,
+       "Superior vena cava": 0.5,
+       "Inferior vena cava (thoracic part)": 0.5
+      },
+      "heart": {
+       "parts": [
+        "Right atrium",
+        "Right ventricle",
+        "Left atrium",
+        "Left ventricle"
+       ],
+       "pivot": {
+        "xyz": [
+         0.025,
+         -0.03,
+         1.29
+        ]
+       },
+       "axis": [
+        [
+         0.012,
+         -0.02,
+         1.33
+        ],
+        [
+         0.06,
+         -0.065,
+         1.245
+        ]
+       ],
+       "rhythm": [
+        [
+         -9,
+         99,
+         "beat"
+        ]
+       ],
+       "glow_parts": []
+      }
+     },
+     "pin": {
+      "part": "Left ventricle",
+      "at": [
+       0.6,
+       0.0,
+       0.4
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.02,
+       -0.03,
+       1.29
+      ]
+     },
+     "zoom": 0.7,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "facing",
+    "label": "PATIENT'S LEFT",
+    "chart": [
+     "Patient's left",
+     "on YOUR right"
+    ],
+    "sound": "none",
+    "lines": [
+     "Patient's left. Exam trap: left and right are the patient's.",
+     "Facing a heart, its left ventricle is on your right."
+    ],
+    "show": {
+     "model": "heart_vessels",
+     "parts": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle",
+      "Ascending aorta",
+      "Aortic arch",
+      "Pulmonary trunk",
+      "Superior vena cava",
+      "Inferior vena cava (thoracic part)"
+     ],
+     "orient": [
+      0,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.05,
+       -0.085,
+       1.17
+      ],
+      [
+       0.085,
+       0.04,
+       1.4
+      ]
+     ],
+     "smooth": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle"
+     ],
+     "lit": [
+      "Left ventricle"
+     ],
+     "organ": {
+      "tissue": {
+       "Right atrium": "myocardium",
+       "Right ventricle": "myocardium",
+       "Left atrium": "myocardium",
+       "Left ventricle": "myocardium",
+       "Ascending aorta": "aorta",
+       "Aortic arch": "aorta",
+       "Pulmonary trunk": "vein",
+       "Superior vena cava": "vein",
+       "Inferior vena cava (thoracic part)": "vein"
+      },
+      "alpha": {
+       "Ascending aorta": 0.5,
+       "Aortic arch": 0.5,
+       "Pulmonary trunk": 0.5,
+       "Superior vena cava": 0.5,
+       "Inferior vena cava (thoracic part)": 0.5
+      },
+      "heart": {
+       "parts": [
+        "Right atrium",
+        "Right ventricle",
+        "Left atrium",
+        "Left ventricle"
+       ],
+       "pivot": {
+        "xyz": [
+         0.025,
+         -0.03,
+         1.29
+        ]
+       },
+       "axis": [
+        [
+         0.012,
+         -0.02,
+         1.33
+        ],
+        [
+         0.06,
+         -0.065,
+         1.245
+        ]
+       ],
+       "rhythm": [
+        [
+         -9,
+         99,
+         "beat"
+        ]
+       ],
+       "glow_parts": []
+      }
+     },
+     "pin": {
+      "part": "Left ventricle",
+      "at": [
+       0.7,
+       0.0,
+       0.4
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.02,
+       -0.03,
+       1.29
+      ]
+     },
+     "zoom": 0.85,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "valves",
+    "label": "VALVES",
+    "chart": [
+     "Valves",
+     "LAB RAT"
+    ],
+    "sound": "none",
+    "lines": [
+     "Valves. A one-way valve sits between each atrium and its ventricle.",
+     "LAB RAT: left atrium, [bicuspid](baɪkˈʌspɪd), also called [mitral](mˈaɪtɹəl).",
+     "And the right atrium, [tricuspid](tɹaɪkˈʌspɪd)."
+    ],
+    "show": {
+     "model": "heart_vessels",
+     "parts": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle",
+      "Ascending aorta",
+      "Aortic arch",
+      "Pulmonary trunk",
+      "Superior vena cava",
+      "Inferior vena cava (thoracic part)"
+     ],
+     "orient": [
+      0,
+      0,
+      20
+     ],
+     "frame": [
+      [
+       -0.05,
+       -0.085,
+       1.17
+      ],
+      [
+       0.085,
+       0.04,
+       1.4
+      ]
+     ],
+     "smooth": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle"
+     ],
+     "lit": [
+      "Right atrium",
+      "Right ventricle"
+     ],
+     "organ": {
+      "tissue": {
+       "Right atrium": "myocardium",
+       "Right ventricle": "myocardium",
+       "Left atrium": "myocardium",
+       "Left ventricle": "myocardium",
+       "Ascending aorta": "aorta",
+       "Aortic arch": "aorta",
+       "Pulmonary trunk": "vein",
+       "Superior vena cava": "vein",
+       "Inferior vena cava (thoracic part)": "vein"
+      },
+      "alpha": {
+       "Ascending aorta": 0.5,
+       "Aortic arch": 0.5,
+       "Pulmonary trunk": 0.5,
+       "Superior vena cava": 0.5,
+       "Inferior vena cava (thoracic part)": 0.5
+      },
+      "heart": {
+       "parts": [
+        "Right atrium",
+        "Right ventricle",
+        "Left atrium",
+        "Left ventricle"
+       ],
+       "pivot": {
+        "xyz": [
+         0.025,
+         -0.03,
+         1.29
+        ]
+       },
+       "axis": [
+        [
+         0.012,
+         -0.02,
+         1.33
+        ],
+        [
+         0.06,
+         -0.065,
+         1.245
+        ]
+       ],
+       "rhythm": [
+        [
+         -9,
+         99,
+         "beat"
+        ]
+       ],
+       "glow_parts": []
+      }
+     },
+     "pin": {
+      "part": "Right ventricle",
+      "at": [
+       0.3,
+       0.3,
+       0.9
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.02,
+       -0.03,
+       1.29
+      ]
+     },
+     "zoom": 0.7,
+     "chart_t": 0.0
+    }
+   }
+  ],
+  "outro": [
+   "Which one did *you* have backwards?",
+   "Save this for your exam, and follow for [#23](nˈʌmbɚ twˈɛnti θɹˈiː).",
+   "Send this to your study partner before the heart exam."
+  ],
+  "grid_title": "ATRIUM VS VENTRICLE",
+  "why": "The heart has four chambers: two atria (singular atrium, Latin for entrance hall/court) on top and two ventricles below. The atria receive blood returning to the heart; the ventricles pump blood out of the heart, and their walls are much thicker than the thin-walled atria. Right side: the right atrium receives oxygen-poor (deoxygenated) blood from the body via the superior and inferior venae cavae (and coronary sinus); the right ventricle pumps it through the pulmonary trunk to the lungs. Left side: the left atrium receives oxygen-rich blood from the lungs via the pulmonary veins; the left ventricle pumps it through the aorta to the whole body. The left ventricle has the thickest myocardium of the four chambers because it pumps against the higher pressure of the systemic circulation. In anatomy, left and right always mean the patient's (the body's own) left and right, so in a front view of the heart (or an anterior diagram) the left ventricle appears on the viewer's right. Atrioventricular valves: the tricuspid valve between the right atrium and right ventricle; the mitral (bicuspid) valve between the left atrium and left ventricle; the mnemonic LAB RAT: Left Atrium Bicuspid, Right Atrium Tricuspid.",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+   "https://www.ncbi.nlm.nih.gov/books/NBK470256/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK545260/",
+   "https://teachmeanatomy.info/thorax/organs/heart/heart-valves/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your study partner before the heart exam 📚",
+  "music": "lofi-4",
+  "caption_extra": "Never Mix Them Up Again #22. Follow for #23 👀",
+  "goal": "study"
+ }
+]

@@ -1,0 +1,650 @@
+[
+ {
+  "id": "fmt-types-73",
+  "scene": "parts",
+  "for": "A&P, PT, kinesiology, athletic-training and nursing students before a muscle practical (semitendinosus vs semimembranosus is the classic thigh swap, and rectus femoris crossing the hip is the usual trap), plus gym-goers who train quads and hamstrings. They send it to their lab partner before the muscle practical (help: a trick for each muscle and the trap), and the closing chart is a study sheet worth saving.",
+  "title": "Semitendinosus vs semimembranosus: 9 thigh muscle terms you'll never mix up again",
+  "question": "Semitendinosus vs Semimembranosus. Which one did you have backwards?",
+  "hook": "[Semitendinosus](sˌɛmitˌɛndɪnˈoʊsʌs) versus [semimembranosus](sˌɛmimˌɛmbɹənˈoʊsəs).",
+  "hook_title": "SEMITENDINOSUS VS SEMIMEMBRANOSUS",
+  "intro": "9 thigh muscle terms you'll never mix up again, back then front.",
+  "flash": [
+   "semit",
+   "semim",
+   "biceps",
+   "rectus",
+   "goose"
+  ],
+  "types": [
+   {
+    "name": "semit",
+    "label": "SEMITENDINOSUS",
+    "chart": [
+     "Semitendinosus",
+     "TENdon: on top"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Semitendinosus](sˌɛmitˌɛndɪnˈoʊsʌs). An inner hamstring, on the back of your thigh.",
+     "Its name means half tendon: a long, cord-like tendon, on top."
+    ],
+    "show": {
+     "model": "hamstring",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Long head of biceps femoris muscle.r",
+      "Short head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r",
+      "Lateral head of gastrocnemius muscle.r",
+      "Medial head of gastrocnemius muscle.r"
+     ],
+     "orient": [
+      0,
+      0,
+      160
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.4
+      ],
+      [
+       0.0,
+       0.1,
+       0.92
+      ]
+     ],
+     "lit": [
+      "Semitendinosus muscle.r"
+     ],
+     "ghost": [
+      "Long head of biceps femoris muscle.r",
+      "Short head of biceps femoris muscle.r",
+      "Semimembranosus muscle.r",
+      "Lateral head of gastrocnemius muscle.r",
+      "Medial head of gastrocnemius muscle.r"
+     ],
+     "pin": {
+      "part": "Semitendinosus muscle.r",
+      "at": [
+       0.5,
+       1.0,
+       0.45
+      ]
+     },
+     "zoom": 0.62,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "semim",
+    "label": "SEMIMEMBRANOSUS",
+    "chart": [
+     "Semimembr.",
+     "MEMbrane: under"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Semimembranosus](sˌɛmimˌɛmbɹənˈoʊsəs). Half membrane: it starts as a flat sheet of tendon.",
+     "Exam trap: both are inner hamstrings. Tendon on top, membrane under it."
+    ],
+    "show": {
+     "model": "hamstring",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Long head of biceps femoris muscle.r",
+      "Short head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r",
+      "Lateral head of gastrocnemius muscle.r",
+      "Medial head of gastrocnemius muscle.r"
+     ],
+     "orient": [
+      0,
+      0,
+      160
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.4
+      ],
+      [
+       0.0,
+       0.1,
+       0.92
+      ]
+     ],
+     "lit": [
+      "Semimembranosus muscle.r"
+     ],
+     "ghost": [
+      "Long head of biceps femoris muscle.r",
+      "Short head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Lateral head of gastrocnemius muscle.r",
+      "Medial head of gastrocnemius muscle.r"
+     ],
+     "pin": {
+      "part": "Semimembranosus muscle.r",
+      "at": [
+       0.5,
+       1.0,
+       0.55
+      ]
+     },
+     "zoom": 0.62,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "biceps",
+    "label": "BICEPS FEMORIS",
+    "chart": [
+     "Biceps femoris",
+     "outer; 2 heads"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Biceps femoris](bˈaɪsɛps fˈɛmɚɹɪs). The outer hamstring. Two heads, like a biceps.",
+     "It's the hamstring that's strained most often."
+    ],
+    "show": {
+     "model": "hamstring",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Long head of biceps femoris muscle.r",
+      "Short head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r",
+      "Lateral head of gastrocnemius muscle.r",
+      "Medial head of gastrocnemius muscle.r"
+     ],
+     "orient": [
+      0,
+      0,
+      200
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.4
+      ],
+      [
+       0.0,
+       0.1,
+       0.92
+      ]
+     ],
+     "lit": [
+      "Long head of biceps femoris muscle.r",
+      "Short head of biceps femoris muscle.r"
+     ],
+     "ghost": [
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r",
+      "Lateral head of gastrocnemius muscle.r",
+      "Medial head of gastrocnemius muscle.r"
+     ],
+     "pin": {
+      "part": "Long head of biceps femoris muscle.r",
+      "at": [
+       0.5,
+       1.0,
+       0.6
+      ]
+     },
+     "zoom": 0.62,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "hams",
+    "label": "HAMSTRINGS",
+    "chart": [
+     "Hamstrings",
+     "back: bend the knee"
+    ],
+    "sound": "none",
+    "lines": [
+     "Hamstrings. Those three, on the back of your thigh.",
+     "They bend your knee and pull your thigh back."
+    ],
+    "show": {
+     "model": "hamstring",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Long head of biceps femoris muscle.r",
+      "Short head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r",
+      "Lateral head of gastrocnemius muscle.r",
+      "Medial head of gastrocnemius muscle.r"
+     ],
+     "orient": [
+      0,
+      0,
+      180
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.4
+      ],
+      [
+       0.0,
+       0.1,
+       0.92
+      ]
+     ],
+     "lit": [
+      "Long head of biceps femoris muscle.r",
+      "Short head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r"
+     ],
+     "ghost": [
+      "Lateral head of gastrocnemius muscle.r",
+      "Medial head of gastrocnemius muscle.r"
+     ],
+     "pin": {
+      "part": "Long head of biceps femoris muscle.r",
+      "at": [
+       0.5,
+       1.0,
+       0.6
+      ]
+     },
+     "zoom": 0.85,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "quads",
+    "label": "QUADRICEPS",
+    "chart": [
+     "Quadriceps",
+     "front: 4, straighten"
+    ],
+    "sound": "none",
+    "lines": [
+     "Quadriceps. Quad means four, on the front of your thigh.",
+     "They straighten your knee. The fourth one hides underneath."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Patella.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Rectus femoris muscle.r",
+      "Vastus lateralis muscle.r",
+      "Vastus medialis muscle.r",
+      "Sartorius muscle.r",
+      "Gracilis muscle.r",
+      "Semitendinosus muscle.r",
+      "Adductor longus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      20
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.06,
+       0.55
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "lit": [
+      "Rectus femoris muscle.r",
+      "Vastus lateralis muscle.r",
+      "Vastus medialis muscle.r"
+     ],
+     "ghost": [
+      "Sartorius muscle.r",
+      "Gracilis muscle.r",
+      "Semitendinosus muscle.r",
+      "Adductor longus.r"
+     ],
+     "pin": {
+      "part": "Rectus femoris muscle.r",
+      "at": [
+       0.5,
+       0.0,
+       0.6
+      ]
+     },
+     "zoom": 0.85,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "rectus",
+    "label": "RECTUS FEMORIS",
+    "chart": [
+     "Rectus femoris",
+     "the only one: hip too"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Rectus femoris](ɹˈɛktəs fˈɛmɚɹɪs). Straight down the middle. Rectus means straight.",
+     "Exam trap: it's the only quad that crosses your hip.",
+     "So it lifts your thigh, too."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Patella.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Rectus femoris muscle.r",
+      "Vastus lateralis muscle.r",
+      "Vastus medialis muscle.r",
+      "Sartorius muscle.r",
+      "Gracilis muscle.r",
+      "Semitendinosus muscle.r",
+      "Adductor longus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      20
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.06,
+       0.55
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "lit": [
+      "Rectus femoris muscle.r"
+     ],
+     "ghost": [
+      "Vastus lateralis muscle.r",
+      "Vastus medialis muscle.r",
+      "Sartorius muscle.r",
+      "Gracilis muscle.r",
+      "Semitendinosus muscle.r",
+      "Adductor longus.r"
+     ],
+     "pin": {
+      "part": "Rectus femoris muscle.r",
+      "at": [
+       0.5,
+       0.0,
+       0.75
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "lateralis",
+    "label": "VASTUS LATERALIS",
+    "chart": [
+     "Vastus lateralis",
+     "outer, the biggest"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Vastus lateralis](vˈæstəs lˌætɚɹˈeɪlɪs). On the outside: the biggest quad."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Patella.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Rectus femoris muscle.r",
+      "Vastus lateralis muscle.r",
+      "Vastus medialis muscle.r",
+      "Sartorius muscle.r",
+      "Gracilis muscle.r",
+      "Semitendinosus muscle.r",
+      "Adductor longus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      60
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.06,
+       0.55
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "lit": [
+      "Vastus lateralis muscle.r"
+     ],
+     "ghost": [
+      "Rectus femoris muscle.r",
+      "Vastus medialis muscle.r",
+      "Sartorius muscle.r",
+      "Gracilis muscle.r",
+      "Semitendinosus muscle.r",
+      "Adductor longus.r"
+     ],
+     "pin": {
+      "part": "Vastus lateralis muscle.r",
+      "at": [
+       0.3,
+       0.0,
+       0.5
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "medialis",
+    "label": "VASTUS MEDIALIS",
+    "chart": [
+     "Vastus medialis",
+     "the inner teardrop"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Vastus medialis](vˈæstəs mˌiːdiˈælɪs). On the inside: the teardrop just above your knee."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Patella.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Rectus femoris muscle.r",
+      "Vastus lateralis muscle.r",
+      "Vastus medialis muscle.r",
+      "Sartorius muscle.r",
+      "Gracilis muscle.r",
+      "Semitendinosus muscle.r",
+      "Adductor longus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -30
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.06,
+       0.55
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "lit": [
+      "Vastus medialis muscle.r"
+     ],
+     "ghost": [
+      "Rectus femoris muscle.r",
+      "Vastus lateralis muscle.r",
+      "Sartorius muscle.r",
+      "Gracilis muscle.r",
+      "Semitendinosus muscle.r",
+      "Adductor longus.r"
+     ],
+     "pin": {
+      "part": "Vastus medialis muscle.r",
+      "at": [
+       0.6,
+       0.0,
+       0.25
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "goose",
+    "label": "GOOSE'S FOOT",
+    "chart": [
+     "Goose's foot",
+     "Say Grace before Tea"
+    ],
+    "sound": "none",
+    "lines": [
+     "Goose's foot. Three tendons meet below the inside of your knee.",
+     "Say Grace before Tea: [sartorius](sɑːɹtˈɔːɹiəs), [gracilis](ɡɹˈæsɪlɪs), [semitendinosus](sˌɛmitˌɛndɪnˈoʊsʌs)."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Patella.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Rectus femoris muscle.r",
+      "Vastus lateralis muscle.r",
+      "Vastus medialis muscle.r",
+      "Sartorius muscle.r",
+      "Gracilis muscle.r",
+      "Semitendinosus muscle.r",
+      "Adductor longus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -80
+     ],
+     "frame": [
+      [
+       -0.12,
+       -0.05,
+       0.42
+      ],
+      [
+       0.0,
+       0.08,
+       0.62
+      ]
+     ],
+     "lit": [
+      "Sartorius muscle.r",
+      "Gracilis muscle.r",
+      "Semitendinosus muscle.r"
+     ],
+     "ghost": [
+      "Rectus femoris muscle.r",
+      "Vastus lateralis muscle.r",
+      "Vastus medialis muscle.r",
+      "Adductor longus.r"
+     ],
+     "pin": {
+      "part": "Gracilis muscle.r",
+      "at": [
+       0.5,
+       0.5,
+       0.05
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 0.0
+    }
+   }
+  ],
+  "outro": [
+   "Which one did *you* have backwards?",
+   "Save this for your practical, and follow for [#21](nˈʌmbɚ twˈɛnti wˈʌn).",
+   "Send this to your lab partner before the muscle practical."
+  ],
+  "grid_title": "SEMITENDINOSUS VS SEMIMEMBRANOSUS",
+  "why": "Hamstrings (posterior thigh): semitendinosus, semimembranosus and biceps femoris (long and short heads). Semitendinosus and semimembranosus are the medial hamstrings; biceps femoris is the lateral hamstring. Semitendinosus lies superficial (posterior) to semimembranosus; it is named for its long, cord-like distal tendon (semi = half, tendinosus = tendinous). Semimembranosus is named for its flattened, membrane-like proximal tendon of origin, and lies deep to semitendinosus. Biceps femoris has two heads (long head from the ischial tuberosity, short head from the femur's linea aspera), like the biceps brachii; the biceps femoris (especially its long head) is the most commonly strained hamstring. The hamstrings flex the knee and extend the hip (the short head of biceps femoris crosses only the knee). Quadriceps femoris: four heads (quad = four): rectus femoris, vastus lateralis, vastus medialis and vastus intermedius (deep to rectus femoris); together they extend the knee. Rectus femoris (rectus = straight) runs down the middle of the thigh and is the only quadriceps muscle that crosses the hip, so it also flexes the hip. Vastus lateralis is the largest of the quadriceps. Vastus medialis forms the teardrop-shaped bulge above the medial side of the knee. Pes anserinus ('goose's foot'): the conjoined tendons of sartorius, gracilis and semitendinosus inserting on the anteromedial proximal tibia, just below the knee; mnemonic, from front to back, 'Say Grace before Tea' (sartorius, gracilis, semitendinosus).",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+   "https://teachmeanatomy.info/lower-limb/muscles/thigh/posterior-compartment-thigh/",
+   "https://teachmeanatomy.info/lower-limb/muscles/thigh/anterior-compartment-thigh/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK534836/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK513273/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your lab partner before the muscle practical 📚",
+  "music": "lofi-2",
+  "caption_extra": "Never Mix Them Up Again #20. Follow for #21 👀",
+  "goal": "study"
+ }
+]
