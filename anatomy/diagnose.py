@@ -58,7 +58,7 @@ RED = (236, 64, 52)
 YELLOW = T.YELLOW
 CARD = (92, 1010, 888, 1400)   # the choices card: under the 3D, above the captions, clear of the right-hand column
 CAPTION_LOW = 1530              # captions while the card is up (two rows end by y 1592)
-CLOSE_Y, CLOSE_SIZE = 1462, 40  # the save / follow pill under the send line (ends by y 1522, inside x 60-900)
+CLOSE_Y, CLOSE_SIZE = 1462, 40  # the save / follow pill under the send line (ends by y 1522), centred like it at x 480
 ZONE = (330, 990)              # where the 3D sits while the card is up (y)
 SMALL = 0.62                   # its size then
 EMOJI = Path("/System/Library/Fonts/Apple Color Emoji.ttc")
@@ -132,7 +132,7 @@ def emoji(ch: str, size: int) -> Image.Image | None:
 
 
 def pill(img: Image.Image, text: str, y: float, s: float, fill=YELLOW, ink=(16, 16, 18), size: int = 36,
-         fade: float = 1.0) -> None:
+         fade: float = 1.0, cx: float | None = None) -> None:
     if fade <= 0:
         return
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -140,10 +140,11 @@ def pill(img: Image.Image, text: str, y: float, s: float, fill=YELLOW, ink=(16, 
     f = T.BOLD(int(size * s))
     w = d.textlength(text, font=f)
     a = int(255 * fade)
+    c = img.width / 2 if cx is None else cx * s
     h = size * 1.5
-    d.rounded_rectangle([img.width / 2 - w / 2 - 24 * s, y * s, img.width / 2 + w / 2 + 24 * s, (y + h) * s],
+    d.rounded_rectangle([c - w / 2 - 24 * s, y * s, c + w / 2 + 24 * s, (y + h) * s],
                         radius=int(h / 2 * s), fill=(*fill, a))
-    d.text((img.width / 2, (y + h / 2) * s), text, font=f, fill=(*ink, a), anchor="mm")
+    d.text((c, (y + h / 2) * s), text, font=f, fill=(*ink, a), anchor="mm")
     img.paste(layer, (0, 0), layer)
 
 
@@ -522,7 +523,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 32, step: int =
                 caption_at(img, sent[0]["text"], s, 1335, big=True)
             said = [c for c in sent[1:] if t >= c["at"] - 0.05]
             if said:
-                pill(img, said[-1]["text"], CLOSE_Y, s, size=CLOSE_SIZE, fade=min(1.0, (t - said[-1]["at"] + 0.05) / 0.15))
+                pill(img, said[-1]["text"], CLOSE_Y, s, size=CLOSE_SIZE, cx=480,
+                     fade=min(1.0, (t - said[-1]["at"] + 0.05) / 0.15))
         elif cue and not (marks["count"] <= t < marks["count"] + COUNT):
             caption_at(img, cue["text"], s, T.CAPTION_Y if name == "case" else CAPTION_LOW)
         pill(img, "DIAGNOSE THIS", 250, s)

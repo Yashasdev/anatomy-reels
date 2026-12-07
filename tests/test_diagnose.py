@@ -45,7 +45,7 @@ def test_item(q):
         assert len(L["close"]) == 2 and L["close"][0].startswith("Save this") and L["close"][1].startswith("Follow for")
         for line in L["close"]:
             w = d.textlength(line, font=types.BOLD(diagnose.CLOSE_SIZE)) + 48
-            assert 540 - w / 2 >= 60 and 540 + w / 2 <= 900, line
+            assert 480 - w / 2 >= 60 and 480 + w / 2 <= 900, line  # centred under the send line
         assert q.get("goal") == "study"
     for line in q["script"]:
         assert not set("*[]()") & set(types.shown(line)), "markup must be well formed"

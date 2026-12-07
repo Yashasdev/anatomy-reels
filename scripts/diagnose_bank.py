@@ -1214,10 +1214,10 @@ scaphoid = {
     "trap_label": "TRAP: RADIUS",
     "shows": {
         "case": show("forearm", parts=SC_PARTS, orient=[0, 0, 80], frame=WRIST_FRAME,
-                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=SNUFF, zoom=0.7, **pain(SNUFF, 0.008)),
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=SNUFF, zoom=0.45, **pain(SNUFF, 0.01)),
         "question": show("forearm", parts=SC_PARTS, orient=[0, 0, 60], frame=WRIST_FRAME, pin=SNUFF, focus=SNUFF,
-                         zoom=0.8),
-        "answer": SC_BREAK,
+                         zoom=0.55),
+        "answer": {**SC_BREAK, "hurt": []},  # the answer stays yellow (lit and hurt turns red at the break)
         "trap": COLLES,
         "send": show("forearm", parts=SC_PARTS, orient=[15, 0, 20], frame=SC_BREAK["frame"], lit=[SCAPHOID],
                      pin=SC_BREAK["pin"], zoom=0.6),
@@ -1276,7 +1276,7 @@ locking = {
                      zoom=0.5, **pain(JOINT_LINE, 0.009)),
         "question": show("knee", parts=ACL_PARTS, smooth=[MM, LM], ghost=["Femur.r", ACL, PCL], orient=[0, 0, 30],
                          frame=ACL_FRAME, pin=JOINT_LINE, focus=JOINT_LINE, zoom=0.55),
-        "answer": MEN_TEAR,
+        "answer": {**MEN_TEAR, "hurt": []},
         "trap": ACL_TORN,
         "send": show("knee", parts=["Tibia.r", "Fibula.r", MM, LM], smooth=[MM, LM], orient=[62, 0, 0],
                      frame=MEN_TEAR["frame"], lit=[MM], pin=MEN_TEAR["pin"], zoom=0.8),
@@ -1325,9 +1325,9 @@ golfer = {
     "trap_label": "TRAP: WRIST EXTENSORS",
     "shows": {
         "case": show("elbow", orient=[0, 0, -75], frame=ELBOW_WIDE, pin={"part": "pain", "at": [0.5, 0.5, 0.5]},
-                     focus=MEDIAL, zoom=0.95, **pain(MEDIAL, 0.008)),
-        "question": show("elbow", orient=[0, 0, -40], frame=ELBOW_WIDE, pin=MEDIAL, zoom=0.9),
-        "answer": GOLFER,
+                     focus=MEDIAL, zoom=0.75, **pain(MEDIAL, 0.01)),
+        "question": show("elbow", orient=[0, 0, -40], frame=ELBOW_WIDE, pin=MEDIAL, focus=MEDIAL, zoom=0.8),
+        "answer": {**GOLFER, "hurt": []},
         "trap": show("elbow", orient=[0, 0, 90], frame=ELBOW_FRAME, lit=[ECRB, ECRL], hurt=[ECRB, ECRL],
                      ghost=[BR, FCR], pin=LATERAL, zoom=0.62),
         "send": show("elbow", orient=[0, 0, -70], frame=ELBOW_FRAME, lit=[FCR], ghost=[ECRB, ECRL, BR], pin=MEDIAL,
@@ -1389,10 +1389,10 @@ osgood = {
                      pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=BUMP, zoom=0.5, **pain(BUMP, 0.009)),
         "question": show("knee", parts=KNEE_PARTS, orient=[0, 0, 60], frame=OSG["frame"], pin=BUMP, focus=BUMP,
                          zoom=0.55),
-        "answer": {**OSG, "lit": ["Bump"], "hurt": []},
+        "answer": {**OSG_STILL, "orient": [0, 0, 55], "lit": ["Bump"], "hurt": []},  # the tendon (unlit) and its bump
         "trap": show("knee", parts=KNEE_PARTS, orient=[0, 0, 60], frame=OSG["frame"], bands=OSG_BAND,
                      lit=[PT], hurt=[PT], pin=PT_TOP, zoom=0.5),
-        "send": {**OSG_STILL, "lit": ["Bump"], "hurt": [], "zoom": 0.6},
+        "send": {**OSG_STILL, "orient": [0, 0, 60], "lit": ["Bump"], "hurt": [], "zoom": 0.6},
     },
     "why": "A painful, tender bump at the top of the shin, just below the knee, in a growing child or teen who runs "
            "and jumps is the classic picture of Osgood-Schlatter disease: during growth spurts the patellar tendon pulls on the "
