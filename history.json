@@ -3139,5 +3139,133 @@
     "music": "ambient-5",
     "promoted": "2026-12-07",
     "replaced": "fmt-types-28"
+  },
+  {
+    "slot": "2026-12-08T12:30:00-05:00",
+    "day": 191,
+    "id": "fmt-types-45",
+    "organ": null,
+    "title": "Sprain vs strain: 7 injury words you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-08-1230-fmt-types-45.mp4",
+    "video_seconds": 66.97,
+    "buffer": {
+      "instagram": "6b177dd1b0e92e6cb1bd1cf6",
+      "tiktok": "6b177dd18f7a00e624ef02da"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-1"
+  },
+  {
+    "slot": "2026-12-08T16:00:00-05:00",
+    "day": 192,
+    "id": "fmt-diagnose-13",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-08-1600-fmt-diagnose-13.mp4",
+    "video_seconds": 31.93,
+    "buffer": {
+      "instagram": "6b177dd3ca111b1e8728815d",
+      "tiktok": "6b177dd4b0e92e6cb1bd1d73",
+      "youtube": "6b177dd48f7a00e624ef0353"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "science-4"
+  },
+  {
+    "slot": "2026-12-08T18:00:00-05:00",
+    "day": 193,
+    "id": "dd-onetake-heartbeat",
+    "organ": null,
+    "title": "One heartbeat. One take.",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-08-1800-dd-onetake-heartbeat.mp4",
+    "video_seconds": 54.89,
+    "buffer": {
+      "instagram": "6b177dd72b7208a761421f51",
+      "tiktok": "6b177dd8b0e92e6cb1bd1e52"
+    },
+    "kind": "deepdive",
+    "music": "drone-A"
+  },
+  {
+    "slot": "2026-12-08T20:00:00-05:00",
+    "day": 194,
+    "id": "chest-09",
+    "organ": "chest",
+    "title": "The Rib Cage",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-08-2000-chest-09.mp4",
+    "video_seconds": 21.81,
+    "buffer": {
+      "instagram": "6b177dd9ca111b1e8728824b",
+      "tiktok": "6b177dda633bd0885bac0772",
+      "youtube": "6b177ddab0e92e6cb1bd1ef7"
+    },
+    "music": "ambient-2",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-09T09:30:00-05:00",
+    "day": 195,
+    "id": "thigh-09",
+    "organ": "thigh",
+    "title": "Leg Muscles",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-0930-thigh-09.mp4",
+    "video_seconds": 21.98,
+    "buffer": {
+      "instagram": "6b177ddcb0e92e6cb1bd202d",
+      "tiktok": "6b177ddcca111b1e87288911"
+    },
+    "music": "house-2",
+    "look": "studio"
+  },
+  {
+    "slot": "2026-12-09T12:30:00-05:00",
+    "day": 196,
+    "id": "fmt-types-56",
+    "organ": null,
+    "title": "Top 5 sports that build the strongest bones (our ranking)",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-1230-fmt-types-56.mp4",
+    "video_seconds": 69.73,
+    "buffer": {
+      "instagram": "6b177ddf8f7a00e624ef054c",
+      "tiktok": "6b177ddf633bd0885bac08c9"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-2",
+    "hot": "types"
+  },
+  {
+    "slot": "2026-12-09T16:00:00-05:00",
+    "day": 197,
+    "id": "fmt-diagnose-21",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-1600-fmt-diagnose-21.mp4",
+    "video_seconds": 30.47,
+    "buffer": {
+      "instagram": "6b177de1b0e92e6cb1bd2178",
+      "tiktok": "6b177de1633bd0885bac093b",
+      "youtube": "6b177de28f7a00e624ef05fe"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "science-4"
+  },
+  {
+    "slot": "2026-12-09T18:00:00-05:00",
+    "day": 198,
+    "id": "arm-12",
+    "organ": "arm",
+    "title": "The Arm",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-1800-arm-12.mp4",
+    "video_seconds": 22.53,
+    "buffer": {
+      "instagram": "6b177de3fefd84487b3c16f0",
+      "tiktok": "6b177de48f7a00e624ef0674"
+    },
+    "music": "lofi-4",
+    "look": "classic"
   }
 ]
