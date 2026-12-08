@@ -51,7 +51,6 @@ TA, CC = "[Talus](tˈeɪləs)", "[Calcaneus](kælkˈeɪniəs)"
 NV = "[Navicular](nəvˈɪkjʊlɚ)"
 CU, CF = "[Cuboid](kjˈuːbɔɪd)", "[Cuneiform](kjˈuːnɪəfɔːɹm)"
 CNU = "[Cuneiforms](kjˈuːnɪəfɔːɹmz)"
-SCU = "The [scaphoid](skˈæːfɔɪd)"
 
 ITEMS = [
     study("fmt-types-76", "tarsals", 23, "Talus", "Calcaneus",
@@ -66,8 +65,7 @@ ITEMS = [
                   "Your Achilles tendon pulls on its back.",
                   "Exam trap: the talus is on top. The calcaneus is the heel."], CALCANEUS),
               ty("navicular", "NAVICULAR", ["Navicular", "a boat, inner side"], "none",
-                 [f"{NV}. In front of the talus, on the inner side. Its name means little boat.",
-                  f"{SCU} in your wrist is named for a boat, too."], NAVICULAR),
+                 [f"{NV}. In front of the talus, on the inner side. Its name means little boat."], NAVICULAR),
               ty("cuneiforms", "CUNEIFORMS", ["3 cuneiforms", "wedges: M, I, L"], "none",
                  [f"{CNU}. Three of them: medial, intermediate and lateral.",
                   f"{CF} means wedge. They sit in a row in front of the navicular."], CUNEI),

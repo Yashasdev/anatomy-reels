@@ -5,7 +5,7 @@ the closing chart as a study sheet, a save line and the series follow reason bef
 
     python scripts/study_c_bank.py
 
-fmt-types-73 (#20): semitendinosus vs semimembranosus, 9 thigh muscle terms (hamstrings, quads, the goose's foot).
+fmt-types-73 (#20): semitendinosus vs semimembranosus, 8 thigh muscle terms (hamstrings, quads, the goose's foot).
 fmt-types-74 (#21): cerebrum vs cerebellum, the brain's big parts and the four lobes.
 fmt-types-75 (#22): atrium vs ventricle, the heart's chambers, sides and valves.
 """
@@ -53,7 +53,6 @@ def front(lit, pin_part, at, orient=(0, 0, 20), zoom=0.55, frame=THIGH_FRAME):
 SEMI_T = back([ST], ST, (0.5, 1.0, 0.45), (0, 0, 160))
 SEMI_M = back([SM], SM, (0.5, 1.0, 0.55), (0, 0, 160))
 BICEPS = back([LBF, SBF], LBF, (0.5, 1.0, 0.6), (0, 0, 200))
-ALL_HAMS = back(HAMS, LBF, (0.5, 1.0, 0.6), (0, 0, 180), zoom=0.85)
 QUADS = front([RF, VL, VM], RF, (0.5, 0.0, 0.6), zoom=0.85)
 RECTUS = front([RF], RF, (0.5, 0.0, 0.75))
 LATERALIS = front([VL], VL, (0.3, 0.0, 0.5), (0, 0, 60))
@@ -151,8 +150,8 @@ BIC = "[bicuspid](baɪkˈʌspɪd)"
 ITEMS = [
     study("fmt-types-73", "thigh_muscles", 20, "Semitendinosus", "Semimembranosus",
           f"{STN} versus {SMN.replace('[S', '[s', 1)}.",
-          "Semitendinosus vs semimembranosus: 9 thigh muscle terms you'll never mix up again",
-          "9 thigh muscle terms you'll never mix up again, back then front.", [
+          "Semitendinosus vs semimembranosus: 8 thigh muscle terms you'll never mix up again",
+          "8 thigh muscle terms you'll never mix up again, back then front.", [
               ty("semit", "SEMITENDINOSUS", ["Semitendinosus", "TENdon: on top"], "none",
                  [f"{STN}. An inner hamstring, on the back of your thigh.",
                   "Its name means half tendon: a long, cord-like tendon, on top."], SEMI_T),
@@ -160,18 +159,13 @@ ITEMS = [
                  [f"{SMN}. Half membrane: it starts as a flat sheet of tendon.",
                   "Exam trap: both are inner hamstrings. Tendon on top, membrane under it."], SEMI_M),
               ty("biceps", "BICEPS FEMORIS", ["Biceps femoris", "outer; 2 heads"], "none",
-                 [f"{BFN}. The outer hamstring. Two heads, like a biceps.",
-                  "It's the hamstring that's strained most often."], BICEPS),
-              ty("hams", "HAMSTRINGS", ["Hamstrings", "back: bend the knee"], "none",
-                 ["Hamstrings. Those three, on the back of your thigh.",
-                  "They bend your knee and pull your thigh back."], ALL_HAMS),
+                 [f"{BFN}. The outer hamstring. Two heads, like a biceps."], BICEPS),
               ty("quads", "QUADRICEPS", ["Quadriceps", "front: 4, straighten"], "none",
                  ["Quadriceps. Quad means four, on the front of your thigh.",
-                  "They straighten your knee. The fourth one hides underneath."], QUADS),
+                  "They [straighten](stɹˈeɪtn̩) your knee."], QUADS),
               ty("rectus", "RECTUS FEMORIS", ["Rectus femoris", "the only one: hip too"], "none",
                  [f"{RFN}. Straight down the middle. Rectus means straight.",
-                  "Exam trap: it's the only quad that crosses your hip.",
-                  "So it lifts your thigh, too."], RECTUS),
+                  "Exam trap: it's the only quad that crosses your hip."], RECTUS),
               ty("lateralis", "VASTUS LATERALIS", ["Vastus lateralis", "outer, the biggest"], "none",
                  [f"{VLN}. On the outside: the biggest quad."], LATERALIS),
               ty("medialis", "VASTUS MEDIALIS", ["Vastus medialis", "the inner teardrop"], "none",

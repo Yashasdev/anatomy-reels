@@ -3,11 +3,11 @@
   "id": "fmt-types-73",
   "scene": "parts",
   "for": "A&P, PT, kinesiology, athletic-training and nursing students before a muscle practical (semitendinosus vs semimembranosus is the classic thigh swap, and rectus femoris crossing the hip is the usual trap), plus gym-goers who train quads and hamstrings. They send it to their lab partner before the muscle practical (help: a trick for each muscle and the trap), and the closing chart is a study sheet worth saving.",
-  "title": "Semitendinosus vs semimembranosus: 9 thigh muscle terms you'll never mix up again",
+  "title": "Semitendinosus vs semimembranosus: 8 thigh muscle terms you'll never mix up again",
   "question": "Semitendinosus vs Semimembranosus. Which one did you have backwards?",
   "hook": "[Semitendinosus](sˌɛmitˌɛndɪnˈoʊsʌs) versus [semimembranosus](sˌɛmimˌɛmbɹənˈoʊsəs).",
   "hook_title": "SEMITENDINOSUS VS SEMIMEMBRANOSUS",
-  "intro": "9 thigh muscle terms you'll never mix up again, back then front.",
+  "intro": "8 thigh muscle terms you'll never mix up again, back then front.",
   "flash": [
    "semit",
    "semim",
@@ -157,8 +157,7 @@
     ],
     "sound": "none",
     "lines": [
-     "[Biceps femoris](bˈaɪsɛps fˈɛmɚɹɪs). The outer hamstring. Two heads, like a biceps.",
-     "It's the hamstring that's strained most often."
+     "[Biceps femoris](bˈaɪsɛps fˈɛmɚɹɪs). The outer hamstring. Two heads, like a biceps."
     ],
     "show": {
      "model": "hamstring",
@@ -215,72 +214,6 @@
     }
    },
    {
-    "name": "hams",
-    "label": "HAMSTRINGS",
-    "chart": [
-     "Hamstrings",
-     "back: bend the knee"
-    ],
-    "sound": "none",
-    "lines": [
-     "Hamstrings. Those three, on the back of your thigh.",
-     "They bend your knee and pull your thigh back."
-    ],
-    "show": {
-     "model": "hamstring",
-     "parts": [
-      "Hip bone.r",
-      "Femur.r",
-      "Tibia.r",
-      "Fibula.r",
-      "Patella.r",
-      "Long head of biceps femoris muscle.r",
-      "Short head of biceps femoris muscle.r",
-      "Semitendinosus muscle.r",
-      "Semimembranosus muscle.r",
-      "Lateral head of gastrocnemius muscle.r",
-      "Medial head of gastrocnemius muscle.r"
-     ],
-     "orient": [
-      0,
-      0,
-      180
-     ],
-     "frame": [
-      [
-       -0.16,
-       -0.06,
-       0.4
-      ],
-      [
-       0.0,
-       0.1,
-       0.92
-      ]
-     ],
-     "lit": [
-      "Long head of biceps femoris muscle.r",
-      "Short head of biceps femoris muscle.r",
-      "Semitendinosus muscle.r",
-      "Semimembranosus muscle.r"
-     ],
-     "ghost": [
-      "Lateral head of gastrocnemius muscle.r",
-      "Medial head of gastrocnemius muscle.r"
-     ],
-     "pin": {
-      "part": "Long head of biceps femoris muscle.r",
-      "at": [
-       0.5,
-       1.0,
-       0.6
-      ]
-     },
-     "zoom": 0.85,
-     "chart_t": 0.0
-    }
-   },
-   {
     "name": "quads",
     "label": "QUADRICEPS",
     "chart": [
@@ -290,7 +223,7 @@
     "sound": "none",
     "lines": [
      "Quadriceps. Quad means four, on the front of your thigh.",
-     "They straighten your knee. The fourth one hides underneath."
+     "They [straighten](stɹˈeɪtn̩) your knee."
     ],
     "show": {
      "model": "thigh",
@@ -358,8 +291,7 @@
     "sound": "none",
     "lines": [
      "[Rectus femoris](ɹˈɛktəs fˈɛmɚɹɪs). Straight down the middle. Rectus means straight.",
-     "Exam trap: it's the only quad that crosses your hip.",
-     "So it lifts your thigh, too."
+     "Exam trap: it's the only quad that crosses your hip."
     ],
     "show": {
      "model": "thigh",
