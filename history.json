@@ -3191,33 +3191,39 @@
   {
     "slot": "2026-12-08T20:00:00-05:00",
     "day": 194,
-    "id": "chest-09",
-    "organ": "chest",
-    "title": "The Rib Cage",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-08-2000-chest-09.mp4",
-    "video_seconds": 21.81,
+    "id": "fmt-types-54",
+    "organ": null,
+    "title": "Top 5 sports hardest on your shoulders (our ranking)",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-08-2000-fmt-types-54.mp4",
+    "video_seconds": 54.67,
     "buffer": {
       "instagram": "6b177dd9ca111b1e8728824b",
       "tiktok": "6b177dda633bd0885bac0772",
       "youtube": "6b177ddab0e92e6cb1bd1ef7"
     },
+    "kind": "formats",
+    "format": "types",
     "music": "ambient-2",
-    "look": "classic"
+    "promoted": "2026-12-08",
+    "replaced": "chest-09"
   },
   {
     "slot": "2026-12-09T09:30:00-05:00",
     "day": 195,
-    "id": "thigh-09",
-    "organ": "thigh",
-    "title": "Leg Muscles",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-0930-thigh-09.mp4",
-    "video_seconds": 21.98,
+    "id": "fmt-types-46",
+    "organ": null,
+    "title": "Ligament vs tendon: 7 body parts you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-0930-fmt-types-46.mp4",
+    "video_seconds": 70.77,
     "buffer": {
       "instagram": "6b177ddcb0e92e6cb1bd202d",
       "tiktok": "6b177ddcca111b1e87288911"
     },
-    "music": "house-2",
-    "look": "studio"
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-3",
+    "promoted": "2026-12-08",
+    "replaced": "thigh-09"
   },
   {
     "slot": "2026-12-09T12:30:00-05:00",
@@ -3256,16 +3262,19 @@
   {
     "slot": "2026-12-09T18:00:00-05:00",
     "day": 198,
-    "id": "arm-12",
-    "organ": "arm",
-    "title": "The Arm",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-1800-arm-12.mp4",
-    "video_seconds": 22.53,
+    "id": "fmt-types-28",
+    "organ": null,
+    "title": "Every muscle and tendon you can tear: the 5 big ones",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-1800-fmt-types-28.mp4",
+    "video_seconds": 47.67,
     "buffer": {
       "instagram": "6b177de3fefd84487b3c16f0",
       "tiktok": "6b177de48f7a00e624ef0674"
     },
-    "music": "lofi-4",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-5",
+    "promoted": "2026-12-08",
+    "replaced": "arm-12"
   }
 ]
