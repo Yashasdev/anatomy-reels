@@ -1135,13 +1135,15 @@ def word_check(q: dict) -> list[tuple[str, str]]:
             "humorous": "humerus", "osgoode": "osgood",  # exact homophones: whisper writes the common word
             "palmer": "palmar", "planter": "plantar", "parasagital": "parasagittal", "vs": "versus",
             "semitendinosis": "semitendinosus", "semimembranosis": "semimembranosus",
-            "milk": "milc", "maleoli": "malleoli", "bancart": "bankart"}
+            "milk": "milc", "maleoli": "malleoli", "bancart": "bankart",
+            "spondylolisis": "spondylolysis", "disk": "disc"}
     # (fmt-diagnose-26; the surname Osgood, fmt-diagnose-31; palmar, plantar and parasagittal, fmt-types-60 and 61;
     # whisper writes "versus" as "vs.", fmt-types-74; it spells the hamstrings' -osus as the commoner -osis whatever
     # the vowel Kokoro is given (-səs, -sʌs, -sʊs, -sɐs all came back "tendinosis"), fmt-types-73)
     # the tarsal mnemonic "Tiger Cubs Need MILC" is said "milk" by design, fmt-types-76
     # whisper spells malleoli (məlˈiːoʊlaɪ, said right) with one l, fmt-types-79
     # and the surname Bankart (said right) as "Bancart", fmt-types-80
+    # spondylolysis (said right) as "spondylolisis", and disc as "disk" (the same word), fmt-types-81
     # "#2" on screen is voiced "number two" (its [#2](nˈʌmbɚ tˈuː) mark), so that's what whisper should hear
     joined = {"green stick": "greenstick", "plantar flexion": "plantarflexion",  # one-word terms whisper writes as two
               "snuff box": "snuffbox", "hyper extension": "hyperextension", "mid sagittal": "midsagittal",
