@@ -1,0 +1,543 @@
+[
+ {
+  "id": "fmt-types-80",
+  "scene": "parts",
+  "for": "A&P, PT, athletic-training, nursing and pre-med students (dislocation vs separation and Bankart vs SLAP are classic exam and practical swaps), plus athletes who've hurt a shoulder. They send it to their lab partner before the practical (help: a trick for each term and the traps), and the closing chart is a study sheet worth saving. A shoulder study sequel kept in stock per the Dec 7 knees-hit rule.",
+  "title": "Dislocated vs separated shoulder: 6 shoulder terms you'll never mix up again",
+  "question": "Dislocated vs Separated. Which one did you have backwards?",
+  "hook": "[Dislocated](dˈɪsloʊkˌeɪɾᵻd) versus separated shoulder. You'll never mix them up again.",
+  "hook_title": "DISLOCATED VS SEPARATED",
+  "intro": "6 shoulder terms, the two most mixed up first.",
+  "flash": [
+   "dislocated",
+   "separated",
+   "glenoid",
+   "bankart",
+   "slap"
+  ],
+  "types": [
+   {
+    "name": "dislocated",
+    "label": "DISLOCATED",
+    "chart": [
+     "Dislocated",
+     "ball out of socket"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Dislocated](dˈɪsloʊkˌeɪɾᵻd). The ball of your arm bone pops out of its socket,",
+     "almost always out the *front*."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      15
+     ],
+     "frame": [
+      [
+       -0.26,
+       -0.06,
+       1.18
+      ],
+      [
+       -0.04,
+       0.12,
+       1.45
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Humerus.r"
+       ],
+       "pivot": {
+        "fit": "Humerus.r",
+        "at": [
+         0.9,
+         0.5,
+         0.92
+        ],
+        "r": 0.02
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.18,
+         0,
+         -12,
+         -8,
+         0.022,
+         -0.024,
+         -0.024
+        ],
+        [
+         1.6,
+         0,
+         -12,
+         -8,
+         0.022,
+         -0.024,
+         -0.024
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Humerus.r"
+     ],
+     "pin": {
+      "part": "Humerus.r",
+      "at": [
+       0.9,
+       0.3,
+       0.95
+      ]
+     },
+     "zoom": 0.55
+    }
+   },
+   {
+    "name": "separated",
+    "label": "SEPARATED",
+    "chart": [
+     "Separated",
+     "AC joint, collarbone"
+    ],
+    "sound": "none",
+    "lines": [
+     "Separated. The ball stays in. Land on the point of your shoulder,",
+     "and the ligaments joining collarbone to shoulder blade stretch or [tear](tˈɛɹ).",
+     "Exam trap: a separation isn't the ball and socket at all."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -20
+     ],
+     "frame": [
+      [
+       -0.26,
+       -0.06,
+       1.18
+      ],
+      [
+       -0.01,
+       0.12,
+       1.45
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Scapula.r",
+        "Humerus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.15,
+         0.04,
+         1.42
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.022
+        ],
+        [
+         1.6,
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.022
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "AC ligament",
+       "from": {
+        "part": "Clavicle.r",
+        "at": [
+         0.02,
+         0.6,
+         0.8
+        ]
+       },
+       "to": {
+        "part": "Scapula.r",
+        "at": [
+         0.05,
+         0.4,
+         0.98
+        ]
+       },
+       "width": 0.014,
+       "thick": 0.004
+      }
+     ],
+     "lit": [
+      "AC ligament"
+     ],
+     "hurt": [
+      "AC ligament"
+     ],
+     "pin": {
+      "part": "AC ligament",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.5
+    }
+   },
+   {
+    "name": "glenoid",
+    "label": "GLENOID",
+    "chart": [
+     "Glenoid",
+     "a shallow golf tee"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Glenoid](ɡlˈɛnɔɪd). The socket on your shoulder blade: shallow, like a golf tee.",
+     "That's a big reason your shoulder is the major joint that dislocates most."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Scapula.r",
+      "Humerus.r",
+      "Glenoid labrum.r"
+     ],
+     "smooth": [
+      "Glenoid labrum.r"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.17,
+       -0.0,
+       1.31
+      ],
+      [
+       -0.12,
+       0.075,
+       1.44
+      ]
+     ],
+     "ghost": [
+      "Humerus.r"
+     ],
+     "lit": [
+      "Glenoid labrum.r"
+     ],
+     "pin": {
+      "part": "Glenoid labrum.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.75,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "cuff",
+    "label": "ROTATOR CUFF",
+    "chart": [
+     "Rotator cuff",
+     "muscles: top tears"
+    ],
+    "sound": "none",
+    "lines": [
+     "Rotator cuff [tear](tˈɛɹ). Four muscles hold the ball on that tee.",
+     "The tendon on top, the [supraspinatus](sˌupɹəspaɪnˈeɪtəs), [tears](tˈɛɹz) most."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r",
+      "Supraspinatus muscle.r",
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "orient": [
+      60,
+      0,
+      180
+     ],
+     "frame": [
+      [
+       -0.21,
+       0.0,
+       1.3
+      ],
+      [
+       -0.06,
+       0.11,
+       1.43
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Supraspinatus muscle.r",
+       "at": {
+        "xyz": [
+         -0.172,
+         0.045,
+         1.4
+        ]
+       },
+       "normal": [
+        -1,
+        0,
+        0
+       ],
+       "gap": 0.005,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "Supraspinatus muscle.r"
+     ],
+     "hurt": [
+      "Supraspinatus muscle.r"
+     ],
+     "pin": {
+      "part": "Supraspinatus muscle.r",
+      "at": [
+       0.15,
+       0.5,
+       0.8
+      ]
+     },
+     "zoom": 0.6,
+     "ghost": [
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "focus": {
+      "part": "Supraspinatus muscle.r",
+      "at": [
+       0.3,
+       0.5,
+       0.7
+      ]
+     }
+    }
+   },
+   {
+    "name": "bankart",
+    "label": "BANKART",
+    "chart": [
+     "Bankart",
+     "rim: front-bottom"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Bankart](bˈæŋkɑːɹt) [tear](tˈɛɹ). The cartilage rim around the socket is the labrum.",
+     "When the ball pops out the front, it can [tear](tˈɛɹ) the rim's front-bottom."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Scapula.r",
+      "Humerus.r",
+      "Glenoid labrum.r"
+     ],
+     "smooth": [
+      "Glenoid labrum.r"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.17,
+       -0.0,
+       1.31
+      ],
+      [
+       -0.12,
+       0.075,
+       1.44
+      ]
+     ],
+     "ghost": [
+      "Humerus.r"
+     ],
+     "tears": [
+      {
+       "part": "Glenoid labrum.r",
+       "at": {
+        "part": "Glenoid labrum.r",
+        "at": [
+         0.5,
+         0.15,
+         0.25
+        ]
+       },
+       "normal": [
+        0,
+        -0.5,
+        0.85
+       ],
+       "gap": 0.0035,
+       "delay": 0.05
+      }
+     ],
+     "lit": [
+      "Glenoid labrum.r"
+     ],
+     "hurt": [
+      "Glenoid labrum.r"
+     ],
+     "pin": {
+      "part": "Glenoid labrum.r",
+      "at": [
+       0.3,
+       0.1,
+       0.25
+      ]
+     },
+     "zoom": 0.6
+    }
+   },
+   {
+    "name": "slap",
+    "label": "SLAP",
+    "chart": [
+     "SLAP",
+     "rim: the top"
+    ],
+    "sound": "none",
+    "lines": [
+     "[SLAP](slˈæp) [tear](tˈɛɹ). The top of the rim, where a biceps tendon anchors.",
+     "Exam trap: SLAP is the top. Bankart is the front-bottom."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Scapula.r",
+      "Humerus.r",
+      "Glenoid labrum.r"
+     ],
+     "smooth": [
+      "Glenoid labrum.r"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.17,
+       -0.0,
+       1.31
+      ],
+      [
+       -0.12,
+       0.075,
+       1.44
+      ]
+     ],
+     "ghost": [
+      "Humerus.r"
+     ],
+     "lit": [
+      "Glenoid labrum.r"
+     ],
+     "pin": {
+      "part": "Glenoid labrum.r",
+      "at": [
+       0.5,
+       0.5,
+       1.0
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 1.0,
+     "hurt": [
+      "Glenoid labrum.r"
+     ],
+     "pulse": 1.2
+    }
+   }
+  ],
+  "outro": [
+   "Which one did *you* have backwards?",
+   "Save this for your practical, and follow for [#26](nˈʌmbɚ twˈɛnti sˈɪks).",
+   "Send this to your lab partner before the practical."
+  ],
+  "grid_title": "DISLOCATED VS SEPARATED",
+  "why": "Shoulder dislocation: the head (ball) of the humerus comes out of the glenoid (socket) at the glenohumeral joint; about 95% of shoulder dislocations are anterior (out the front). Shoulder separation: an injury to the acromioclavicular (AC) joint, where the clavicle (collarbone) meets the acromion of the scapula (shoulder blade); the AC (and coracoclavicular) ligaments are stretched or torn, usually by a fall onto the point of the shoulder; the glenohumeral joint is not involved. The glenoid cavity of the scapula is shallow (often likened to a golf ball on a tee), a main reason the shoulder (glenohumeral joint) is the most commonly dislocated major joint. The rotator cuff is four muscles (supraspinatus, infraspinatus, teres minor, subscapularis) whose tendons hold the humeral head in the glenoid; the supraspinatus tendon is the most commonly torn. The glenoid labrum is a fibrocartilage rim around the glenoid that deepens the socket. A Bankart lesion is a tear of the anterior-inferior (front-bottom) labrum, typically caused by an anterior dislocation. A SLAP lesion (superior labrum, anterior to posterior) is a tear of the top of the labrum, where the long head of the biceps tendon attaches; it is common in overhead throwing athletes.",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK459125/",
+   "https://orthoinfo.aaos.org/en/diseases--conditions/shoulder-separation/",
+   "https://orthoinfo.aaos.org/en/diseases--conditions/dislocated-shoulder/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK538234/",
+   "https://orthoinfo.aaos.org/en/diseases--conditions/slap-tears/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your lab partner before the practical 📚",
+  "music": "lofi-2",
+  "caption_extra": "Never Mix Them Up Again #25. Follow for #26 👀",
+  "goal": "study"
+ }
+]

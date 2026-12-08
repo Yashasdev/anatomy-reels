@@ -1,0 +1,1142 @@
+[
+ {
+  "id": "fmt-types-79",
+  "scene": "parts",
+  "for": "Athletes, coaches and parents who've rolled an ankle, plus PT, athletic-training and A&P students, for whom the ATFL-CFL-PTFL order and high vs low sprain are classic exam and sideline questions. They send it to the teammate who keeps rolling their ankle (help: it names what they actually tore and why a high sprain keeps them out longer), and students save the closing chart as a study sheet. An ankle study sequel kept in stock per the Dec 7 knees-hit rule.",
+  "title": "High vs low ankle sprain: 6 ankle ideas you'll never mix up again",
+  "question": "High ankle sprain vs Low ankle sprain. Which one did you have backwards?",
+  "hook": "High ankle sprain versus low ankle sprain. You'll never mix them up again.",
+  "hook_title": "HIGH VS LOW ANKLE SPRAIN",
+  "intro": "6 ankle ideas, outside first.",
+  "flash": [
+   "low",
+   "cfl",
+   "high",
+   "deltoid",
+   "malleoli"
+  ],
+  "types": [
+   {
+    "name": "low",
+    "label": "LOW SPRAIN",
+    "chart": [
+     "Low sprain",
+     "rolls in: ATFL first"
+    ],
+    "sound": "none",
+    "lines": [
+     "Low ankle sprain. The common one: your foot rolls in,",
+     "and the outside ligaments stretch or [tear](tˈɛɹ). First, the [ATFL](ˈeɪ tˈi ˈɛf ˈɛl), at the front."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Calcaneus.r",
+      "Cuboid bone.r",
+      "Distal phalanx of fifth finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Fibula.r",
+      "Fifth metatarsal bone.r",
+      "First metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Medial cuneiform bone.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Navicular bone.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Second metatarsal bone.r",
+      "Talus.r",
+      "Third metatarsal bone.r",
+      "Tibia.r"
+     ],
+     "orient": [
+      0,
+      0,
+      40
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.2
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.6
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.18,
+         0,
+         -30,
+         0
+        ],
+        [
+         1.4,
+         0,
+         -28,
+         0
+        ],
+        [
+         2.4,
+         0,
+         -12,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "ATFL",
+       "from": {
+        "part": "Fibula.r",
+        "at": [
+         0.25,
+         0.1,
+         0.02
+        ]
+       },
+       "to": {
+        "part": "Talus.r",
+        "at": [
+         0.05,
+         0.12,
+         0.55
+        ]
+       },
+       "width": 0.008,
+       "thick": 0.003
+      }
+     ],
+     "tears": [
+      {
+       "part": "ATFL",
+       "at": {
+        "part": "ATFL",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0.3,
+        -0.9,
+        0.2
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.002,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "ATFL"
+     ],
+     "hurt": [
+      "ATFL"
+     ],
+     "pin": {
+      "part": "ATFL",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.42,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.15
+      ]
+     ]
+    }
+   },
+   {
+    "name": "cfl",
+    "label": "CFL",
+    "chart": [
+     "CFL",
+     "fibula to heel: next"
+    ],
+    "sound": "none",
+    "lines": [
+     "[CFL](sˈi ˈɛf ˈɛl). From your fibula down to your heel bone.",
+     "Roll harder, and it [tears](tˈɛɹz) next."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Calcaneus.r",
+      "Cuboid bone.r",
+      "Distal phalanx of fifth finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Fibula.r",
+      "Fifth metatarsal bone.r",
+      "First metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Medial cuneiform bone.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Navicular bone.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Second metatarsal bone.r",
+      "Talus.r",
+      "Third metatarsal bone.r",
+      "Tibia.r"
+     ],
+     "orient": [
+      0,
+      0,
+      75
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.2
+      ]
+     ],
+     "bands": [
+      {
+       "name": "ATFL",
+       "from": {
+        "part": "Fibula.r",
+        "at": [
+         0.25,
+         0.1,
+         0.02
+        ]
+       },
+       "to": {
+        "part": "Talus.r",
+        "at": [
+         0.05,
+         0.12,
+         0.55
+        ]
+       },
+       "width": 0.008,
+       "thick": 0.003
+      },
+      {
+       "name": "CFL",
+       "from": {
+        "part": "Fibula.r",
+        "at": [
+         0.3,
+         0.6,
+         0.0
+        ]
+       },
+       "to": {
+        "part": "Calcaneus.r",
+        "at": [
+         0.02,
+         0.6,
+         0.6
+        ]
+       },
+       "width": 0.007,
+       "thick": 0.003
+      },
+      {
+       "name": "PTFL",
+       "from": {
+        "part": "Fibula.r",
+        "at": [
+         0.6,
+         0.95,
+         0.04
+        ]
+       },
+       "to": {
+        "part": "Talus.r",
+        "at": [
+         0.3,
+         1.0,
+         0.35
+        ]
+       },
+       "width": 0.007,
+       "thick": 0.003
+      }
+     ],
+     "lit": [
+      "CFL"
+     ],
+     "pin": {
+      "part": "CFL",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 0.0,
+     "chart_frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.15
+      ]
+     ],
+     "ghost": []
+    }
+   },
+   {
+    "name": "ptfl",
+    "label": "PTFL",
+    "chart": [
+     "PTFL",
+     "back: strongest of 3"
+    ],
+    "sound": "none",
+    "lines": [
+     "[PTFL](pˈi tˈi ˈɛf ˈɛl). At the back: the strongest of the three, and the one torn least."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Calcaneus.r",
+      "Cuboid bone.r",
+      "Distal phalanx of fifth finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Fibula.r",
+      "Fifth metatarsal bone.r",
+      "First metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Medial cuneiform bone.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Navicular bone.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Second metatarsal bone.r",
+      "Talus.r",
+      "Third metatarsal bone.r",
+      "Tibia.r"
+     ],
+     "orient": [
+      0,
+      0,
+      130
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.2
+      ]
+     ],
+     "bands": [
+      {
+       "name": "ATFL",
+       "from": {
+        "part": "Fibula.r",
+        "at": [
+         0.25,
+         0.1,
+         0.02
+        ]
+       },
+       "to": {
+        "part": "Talus.r",
+        "at": [
+         0.05,
+         0.12,
+         0.55
+        ]
+       },
+       "width": 0.008,
+       "thick": 0.003
+      },
+      {
+       "name": "CFL",
+       "from": {
+        "part": "Fibula.r",
+        "at": [
+         0.3,
+         0.6,
+         0.0
+        ]
+       },
+       "to": {
+        "part": "Calcaneus.r",
+        "at": [
+         0.02,
+         0.6,
+         0.6
+        ]
+       },
+       "width": 0.007,
+       "thick": 0.003
+      },
+      {
+       "name": "PTFL",
+       "from": {
+        "part": "Fibula.r",
+        "at": [
+         0.6,
+         0.95,
+         0.04
+        ]
+       },
+       "to": {
+        "part": "Talus.r",
+        "at": [
+         0.3,
+         1.0,
+         0.35
+        ]
+       },
+       "width": 0.007,
+       "thick": 0.003
+      }
+     ],
+     "lit": [
+      "PTFL"
+     ],
+     "pin": {
+      "part": "PTFL",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 0.0,
+     "chart_frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.15
+      ]
+     ],
+     "ghost": []
+    }
+   },
+   {
+    "name": "high",
+    "label": "HIGH SPRAIN",
+    "chart": [
+     "High sprain",
+     "twists out: leg bones"
+    ],
+    "sound": "none",
+    "lines": [
+     "High ankle sprain. Your foot twists outward,",
+     "and the ligaments joining your two leg bones, above the ankle, stretch or [tear](tˈɛɹ).",
+     "Exam trap: it's not the outside ligaments, and it's slower to heal."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Calcaneus.r",
+      "Cuboid bone.r",
+      "Distal phalanx of fifth finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Fibula.r",
+      "Fifth metatarsal bone.r",
+      "First metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Medial cuneiform bone.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Navicular bone.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Second metatarsal bone.r",
+      "Talus.r",
+      "Third metatarsal bone.r",
+      "Tibia.r"
+     ],
+     "orient": [
+      0,
+      0,
+      25
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.3
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.6
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0,
+         -28
+        ],
+        [
+         1.4,
+         0,
+         0,
+         -28
+        ],
+        [
+         2.4,
+         0,
+         0,
+         -12
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Fibula.r"
+       ],
+       "pivot": {
+        "part": "Fibula.r",
+        "at": [
+         0.5,
+         0.5,
+         0.9
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0,
+         -6,
+         -0.0035,
+         -0.001,
+         0
+        ],
+        [
+         1.4,
+         0,
+         0,
+         -6,
+         -0.0035,
+         -0.001,
+         0
+        ],
+        [
+         2.4,
+         0,
+         0,
+         -3,
+         -0.002,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "AITFL",
+       "from": {
+        "part": "Fibula.r",
+        "at": [
+         0.75,
+         0.05,
+         0.1
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.05,
+         0.1,
+         0.04
+        ]
+       },
+       "width": 0.009,
+       "thick": 0.0028
+      },
+      {
+       "name": "Syndesmosis",
+       "from": {
+        "part": "Fibula.r",
+        "at": [
+         0.8,
+         0.2,
+         0.17
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.05,
+         0.3,
+         0.12
+        ]
+       },
+       "width": 0.012,
+       "thick": 0.0025
+      }
+     ],
+     "tears": [
+      {
+       "part": "AITFL",
+       "at": {
+        "part": "AITFL",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        1,
+        0,
+        0
+       ],
+       "groups": [
+        2,
+        0
+       ],
+       "gap": 0.0015,
+       "delay": 0.12
+      }
+     ],
+     "lit": [
+      "AITFL",
+      "Syndesmosis"
+     ],
+     "hurt": [
+      "AITFL",
+      "Syndesmosis"
+     ],
+     "pin": {
+      "part": "AITFL",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "AITFL",
+      "at": [
+       0.5,
+       0.5,
+       0.9
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.22
+      ]
+     ]
+    }
+   },
+   {
+    "name": "deltoid",
+    "label": "DELTOID",
+    "chart": [
+     "Deltoid",
+     "inside: a Greek delta"
+    ],
+    "sound": "none",
+    "lines": [
+     "Deltoid ligament. The thick fan on the inside, shaped like a Greek delta.",
+     "Usually your foot rolls outward to sprain it, and that's much rarer."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -80
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.2
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.6
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.18,
+         0,
+         24,
+         0
+        ],
+        [
+         1.4,
+         0,
+         22,
+         0
+        ],
+        [
+         2.4,
+         0,
+         9,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Deltoid ligament",
+       "from": {
+        "xyz": [
+         -0.048,
+         0.034,
+         0.083
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.051,
+         0.04,
+         0.058
+        ],
+        "group": 1
+       },
+       "width": 0.012,
+       "thick": 0.003
+      }
+     ],
+     "tears": [
+      {
+       "part": "Deltoid ligament",
+       "at": {
+        "part": "Deltoid ligament",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "groups": [
+        0,
+        1
+       ],
+       "gap": 0.002,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "Deltoid ligament"
+     ],
+     "hurt": [
+      "Deltoid ligament"
+     ],
+     "pin": {
+      "part": "Deltoid ligament",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.05,
+       0.037,
+       0.07
+      ]
+     },
+     "zoom": 0.42,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.15
+      ]
+     ]
+    }
+   },
+   {
+    "name": "malleoli",
+    "label": "MALLEOLI",
+    "chart": [
+     "Malleoli",
+     "outer: fibula, lower"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Malleoli](məlˈiːoʊlaɪ). Your ankle bumps: the outer one is the end of your fibula,",
+     "the inner one, your tibia. The outer bump sits lower."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      0,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.2
+      ]
+     ],
+     "lit": [
+      "Fibula.r",
+      "Tibia.r"
+     ],
+     "pin": {
+      "part": "Fibula.r",
+      "at": [
+       0.3,
+       0.5,
+       0.03
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 0.0,
+     "chart_frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.15
+      ]
+     ],
+     "focus": {
+      "xyz": [
+       -0.078,
+       0.04,
+       0.085
+      ]
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Which one did *you* have backwards?",
+   "Save this for your practical, and follow for [#25](nˈʌmbɚ twˈɛnti fˈaɪv).",
+   "Send this to the teammate who keeps rolling their ankle."
+  ],
+  "grid_title": "HIGH VS LOW ANKLE SPRAIN",
+  "why": "A typical (low, lateral) ankle sprain happens when the foot rolls inward (inversion, usually with plantar flexion) and injures the lateral ligaments: the anterior talofibular ligament (ATFL, from the front of the lateral malleolus of the fibula to the talus) is the first and most often injured; with more force the calcaneofibular ligament (CFL, from near the tip of the fibula down to the lateral calcaneus, the heel bone) tears next; the posterior talofibular ligament (PTFL) is the strongest of the three and the least often torn. A high ankle sprain is an injury to the distal tibiofibular syndesmosis (the ligaments joining the tibia and fibula above the ankle joint, such as the anterior inferior tibiofibular ligament), usually from external rotation (the foot twisting outward); it is less common than a lateral sprain and typically takes longer to recover. The deltoid ligament is the strong, triangular (fan-shaped, named for the Greek letter delta) medial ligament of the ankle; it is usually injured by eversion (the foot rolling outward), and isolated deltoid sprains are much less common than lateral sprains. The lateral malleolus is the distal end of the fibula; the medial malleolus is the distal end of the tibia; the lateral malleolus extends farther distally (lower) than the medial malleolus.",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK459212/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK545175/",
+   "https://orthoinfo.aaos.org/en/diseases--conditions/sprained-ankle/",
+   "https://teachmeanatomy.info/lower-limb/joints/ankle-joint/",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the teammate who keeps rolling their ankle 🦶",
+  "music": "lofi-3",
+  "caption_extra": "Never Mix Them Up Again #24. Follow for #25 👀",
+  "goal": "study"
+ }
+]
