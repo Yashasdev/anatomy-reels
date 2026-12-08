@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-07T17:19:14+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/47877199200",
+ "generated_at": "2026-12-08T00:49:13+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/47957126080",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -94,15 +94,15 @@
   {
    "series": "types",
    "kind": "formats",
-   "post": "fmt-types-43",
-   "views": 2340,
-   "baseline": 2710,
+   "post": "fmt-types-55",
+   "views": 240728,
+   "baseline": 2632,
    "by": [
-    "shares"
+    "views"
    ],
-   "date": "2026-12-06",
-   "until": "2026-12-10",
-   "left": 24,
+   "date": "2026-12-07",
+   "until": "2026-12-11",
+   "left": 27,
    "make_more": false
   }
  ],
@@ -471,7 +471,11 @@
     "tiktok",
     "youtube"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ]
   },
   {
    "slot": "2026-12-06T18:00:00-05:00",
@@ -484,7 +488,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-06T20:00:00-05:00",
@@ -498,7 +505,11 @@
     "tiktok",
     "youtube"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ]
   },
   {
    "slot": "2026-12-07T09:30:00-05:00",
@@ -511,7 +522,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-07T12:30:00-05:00",
@@ -524,7 +538,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-07T16:00:00-05:00",
@@ -538,7 +555,11 @@
     "tiktok",
     "youtube"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ]
   },
   {
    "slot": "2026-12-07T18:00:00-05:00",
@@ -551,7 +572,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-07T20:00:00-05:00",
@@ -582,33 +606,33 @@
   }
  ],
  "metrics": {
-  "updated_at": "2026-12-06T19:31:13Z",
+  "updated_at": "2026-12-08T00:49:08Z",
   "totals": {
-   "views": 5000244,
-   "reactions": 248696,
-   "comments": 4001,
-   "shares": 30729,
-   "saves": 23781
+   "views": 5357115,
+   "reactions": 256707,
+   "comments": 4243,
+   "shares": 31755,
+   "saves": 24352
   },
   "by_platform": [
    {
     "platform": "instagram",
-    "posts": 179,
-    "views": 1892401,
+    "posts": 186,
+    "views": 2163623,
     "watched": 24.9,
-    "watch_samples": 140
+    "watch_samples": 147
    },
    {
     "platform": "tiktok",
-    "posts": 181,
-    "views": 3054817,
-    "watched": 23.6,
-    "watch_samples": 158
+    "posts": 188,
+    "views": 3134868,
+    "watched": 23.5,
+    "watch_samples": 165
    },
    {
     "platform": "youtube",
-    "posts": 123,
-    "views": 53026,
+    "posts": 126,
+    "views": 58624,
     "watched": null,
     "watch_samples": 0
    }
