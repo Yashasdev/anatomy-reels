@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T00:05:57+00:00",
+ "generated_at": "2026-12-09T00:48:11+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48192836370",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -9,9 +9,9 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 60,
- "total": 258,
- "posted": 198,
+ "unused": 58,
+ "total": 260,
+ "posted": 202,
  "ramp": [
   [
    0,
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 79
+   "posted": 81
   }
  },
  "banks": {
@@ -59,11 +59,11 @@
   },
   "chest": {
    "total": 14,
-   "unused": 6
+   "unused": 5
   },
   "thigh": {
    "total": 15,
-   "unused": 7
+   "unused": 6
   },
   "arm": {
    "total": 16,
@@ -102,79 +102,11 @@
    ],
    "date": "2026-12-07",
    "until": "2026-12-11",
-   "left": 27,
+   "left": 26,
    "make_more": false
   }
  ],
  "posts": [
-  {
-   "slot": "2026-12-03T20:00:00-05:00",
-   "day": 169,
-   "id": "fmt-types-40",
-   "organ": null,
-   "title": "Every way you can hurt your hip: the 6 big ones",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-03-2000-fmt-types-40.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-12-04T09:30:00-05:00",
-   "day": 170,
-   "id": "fmt-types-25",
-   "organ": null,
-   "title": "Every way you can hurt your hand: the 6 big ones",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-04-0930-fmt-types-25.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-04T12:30:00-05:00",
-   "day": 171,
-   "id": "fmt-types-43",
-   "organ": null,
-   "title": "Abduction vs adduction: 5 moves you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-04-1230-fmt-types-43.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-04T16:00:00-05:00",
-   "day": 172,
-   "id": "fmt-diagnose-17",
-   "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-04-1600-fmt-diagnose-17.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
   {
    "slot": "2026-12-04T18:00:00-05:00",
    "day": 173,
@@ -588,6 +520,60 @@
    "platforms": [
     "instagram",
     "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-09T20:00:00-05:00",
+   "day": 199,
+   "id": "chest-09",
+   "organ": "chest",
+   "title": "The Rib Cage",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-2000-chest-09.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-10T09:30:00-05:00",
+   "day": 200,
+   "id": "thigh-09",
+   "organ": "thigh",
+   "title": "Leg Muscles",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-0930-thigh-09.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-10T12:30:00-05:00",
+   "day": 201,
+   "id": "fmt-types-53",
+   "organ": null,
+   "title": "Top 5 most anatomically challenging sports, re-ranked (our ranking)",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-1230-fmt-types-53.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-10T16:00:00-05:00",
+   "day": 202,
+   "id": "fmt-diagnose-22",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-1600-fmt-diagnose-22.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
    ],
    "sent": []
   }
