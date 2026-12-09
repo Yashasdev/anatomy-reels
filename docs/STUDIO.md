@@ -40,6 +40,28 @@ Stock is counted in days: ready videos (published, not posted or queued, not on 
   twice or fails its check, disk is under 4 GB, the Mac was off or asleep for a day, a promotion didn't land, or any
   format has under 3 days of stock (renders included).
 
+## Fast renders (config `studio.fast_render`, off)
+
+`anatomy/fastrender.py`, built and measured Dec 9, 2026 (`docs/reports/fast-render-2026-12-09.md`). With
+`"fast_render": false` (the default) nothing changes: Types and Diagnose build exactly as before. With `true`, Blender
+runs the same command in the background and the 2D pass (labels, captions, the encoder) follows it frame by frame
+instead of starting after the last frame, so a job ends a few seconds after Blender does. A frame is read only once
+it's complete (Blender has written the next one, or finished). Stills, previews and Healing Clock videos keep the
+normal path.
+
+The queue passes its own switch to every job (`STUDIO_FAST_RENDER`), so the value in main's `config.json` applies at
+once, also to jobs whose commit is older; jobs written before this code existed always render the normal way.
+
+- Turn on: set `"fast_render": true` under `"studio"` in `config.json` on main (PR, merge). The runner picks it up
+  when it next updates to main.
+- Turn off: set it back to `false` (or revert that commit). For one render by hand: `STUDIO_FAST_RENDER=0`.
+
+What the measurements showed (10 jobs, `docs/reports/fast-render-2026-12-09.md`): Blender is about 90% of a job and
+keeps the GPU about 90% busy, so the GPU's drawing time (0.43-0.94 s a frame at 32 samples on the M5, about 25 min for
+a Types video) is the floor. The switch saves 4-9% (Types median 32.9 -> 30.3 min). Two or three Blender processes,
+uncompressed frames and fewer samples were tried: the first two were slower, and 16 samples changed the picture
+(SSIM 0.989 on the 3D layer), so none are used.
+
 ## Writing new items (the writer follows this)
 
 Pick topics share-first (the viral-reels skill). Every item names **who it's for**, **who they send it to** and
