@@ -619,19 +619,47 @@ def approved_after(state: dict, lines: list[dict]) -> set[str]:
 
 def pin_pairs(state: dict, vids: list[dict], hist: list[dict], now: datetime, pending: dict[str, str]) -> list[tuple[str, str]]:
     """settings.json "pins": {slot: [ids, best first]}: Yashas's picks for a slot. The first ready one goes in as soon as
-    the slot is queued (a quiz there, 2+ hours away). Pins win over the automatic choice."""
+    the slot is queued and 2+ hours away, replacing WHATEVER the daily plan put there (a quiz or another studio video,
+    which goes back to unused). Before Dec 9, 2026 pins only replaced quizzes, so pins on the 12:30/16:00 format slots,
+    which the plan always fills with a studio video, were silently ignored (the meniscus sequel missed Dec 8)."""
     ready = {v["id"] for v in vids}
     used = set(pending.values())
     out = []
     for slot, ids in sorted(state.get("pins", {}).items()):
         h = next((x for x in hist if x["slot"] == slot), None)
-        if h is None or h.get("kind") in series.SERIES or slot in pending or \
-                datetime.fromisoformat(slot) <= now + PROMOTE_LEAD:
+        if h is None or h["id"] in ids or slot in pending or datetime.fromisoformat(slot) <= now + PROMOTE_LEAD:
             continue
         pick = next((i for i in ids if i in ready and i not in used), None)
         if pick:
             out.append((slot, pick))
             used.add(pick)
+    return out
+
+
+def sports_cap_pairs(state: dict, vids: list[dict], hist: list[dict], now: datetime, pending: dict[str, str],
+                     taken: set[str]) -> list[tuple[str, str]]:
+    """The daily plan picks format videos without the mix's sports cap, so a day could get two sports rankings (Dec 9,
+    2026). Past the cap (mix "sports", from mix "from"), swap the later ones for a ready non-sports video. Pinned slots
+    are left alone."""
+    mix = state.get("mix") or {}
+    cap = mix.get("sports")
+    if cap is None:
+        return []
+    pins = state.get("pins", {})
+    spare = [v for v in vids if not is_sports(v) and v["id"] not in taken and v["id"] not in pending.values()]
+    out, by_day = [], {}
+    for h in sorted(hist, key=lambda x: x["slot"]):
+        day = datetime.fromisoformat(h["slot"]).astimezone(TZ).date().isoformat()
+        cur = pending.get(h["slot"], h["id"])
+        if day < mix.get("from", "") or h.get("kind") not in series.SERIES and cur == h["id"]:
+            continue
+        if not is_sports(h if cur == h["id"] else next((v for v in vids if v["id"] == cur), {"id": cur})):
+            continue
+        by_day[day] = by_day.get(day, 0) + 1
+        if by_day[day] <= cap or h["slot"] in pins or h["slot"] in pending or \
+                datetime.fromisoformat(h["slot"]) <= now + PROMOTE_LEAD or not spare:
+            continue
+        out.append((h["slot"], spare.pop(0)["id"]))
     return out
 
 
@@ -662,6 +690,7 @@ def promote_pass(state: dict, now: datetime | None = None) -> None:
     for v in vids:
         v["_goal"] = goal_of(v, study)
     pinned = pin_pairs(decisions(), vids, hist, now, pending)
+    pinned += sports_cap_pairs(decisions(), vids, hist, now, {**pending, **dict(pinned)}, {i for _, i in pinned})
     for slot, vid in pinned:
         pending[slot] = vid
     vids = [v for v in vids if v["id"] not in {vid for _, vid in pinned}]

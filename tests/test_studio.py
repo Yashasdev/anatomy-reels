@@ -232,3 +232,20 @@ def test_deep_dives_every_other_day_from_dec_8(monkeypatch):
     tz = ZoneInfo("America/New_York")
     got = [series.series_for(datetime(2026, 12, d, 18, 0, tzinfo=tz)) for d in (7, 8, 9, 10)]
     assert got == ["deepdive", "deepdive", None, "deepdive"]
+
+
+def test_pins_replace_studio_videos_too():
+    hist = [vid("2026-12-09T12:30:00-05:00", "fmt-types-56")]
+    vids = [{"id": "fmt-types-58", "_fmt": "types"}]
+    assert studio.pin_pairs({"pins": {"2026-12-09T12:30:00-05:00": ["fmt-types-58"]}}, vids, hist, NOW, {}) == \
+        [("2026-12-09T12:30:00-05:00", "fmt-types-58")]
+    hist = [vid("2026-12-09T12:30:00-05:00", "fmt-types-58")]  # already there: nothing to do
+    assert studio.pin_pairs({"pins": {"2026-12-09T12:30:00-05:00": ["fmt-types-58"]}}, vids, hist, NOW, {}) == []
+
+
+def test_a_second_sports_ranking_in_a_day_is_swapped():
+    hist = [{**vid("2026-12-09T12:30:00-05:00", "fmt-types-56"), "title": "Top 5 sports that build the strongest bones"},
+            {**vid("2026-12-09T20:00:00-05:00", "fmt-types-78"), "title": "You asked: 6 sports you said we missed", "sports": True}]
+    vids = [{"id": "fmt-types-60", "title": "Medial vs lateral", "_fmt": "types"}]
+    state = {"mix": {"from": "2026-12-08", "sports": 1}}
+    assert studio.sports_cap_pairs(state, vids, hist, NOW, {}, set()) == [("2026-12-09T20:00:00-05:00", "fmt-types-60")]
