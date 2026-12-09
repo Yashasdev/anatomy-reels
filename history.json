@@ -3276,5 +3276,70 @@
     "music": "ambient-5",
     "promoted": "2026-12-08",
     "replaced": "arm-12"
+  },
+  {
+    "slot": "2026-12-09T20:00:00-05:00",
+    "day": 199,
+    "id": "chest-09",
+    "organ": "chest",
+    "title": "The Rib Cage",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-2000-chest-09.mp4",
+    "video_seconds": 21.81,
+    "buffer": {
+      "instagram": "6b18a538c1b882a158bc396e",
+      "tiktok": "6b18a53804aa15401b5ba9e6",
+      "youtube": "6b18a53904aa15401b5baa34"
+    },
+    "music": "ambient-2",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-10T09:30:00-05:00",
+    "day": 200,
+    "id": "thigh-09",
+    "organ": "thigh",
+    "title": "Leg Muscles",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-0930-thigh-09.mp4",
+    "video_seconds": 21.98,
+    "buffer": {
+      "instagram": "6b18a53a04aa15401b5baa7a",
+      "tiktok": "6b18a53b744b472620e8717c"
+    },
+    "music": "lofi-2",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-10T12:30:00-05:00",
+    "day": 201,
+    "id": "fmt-types-53",
+    "organ": null,
+    "title": "Top 5 most anatomically challenging sports, re-ranked (our ranking)",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-1230-fmt-types-53.mp4",
+    "video_seconds": 59.0,
+    "buffer": {
+      "instagram": "6b18a53c04aa15401b5bab37",
+      "tiktok": "6b18a53dc3b2b8bca20783d3"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-1",
+    "hot": "types"
+  },
+  {
+    "slot": "2026-12-10T16:00:00-05:00",
+    "day": 202,
+    "id": "fmt-diagnose-22",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-1600-fmt-diagnose-22.mp4",
+    "video_seconds": 32.73,
+    "buffer": {
+      "instagram": "6b18a53e04aa15401b5bac0b",
+      "tiktok": "6b18a53fc3b2b8bca207845b",
+      "youtube": "6b18a540c1b882a158bc3c2d"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "ambient-2"
   }
 ]
