@@ -42,7 +42,7 @@ import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from . import music
+from . import fastrender, music
 import re
 
 from .make import KOKORO, MODEL_URL, blender, ffmpeg, respell
@@ -809,7 +809,10 @@ def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int,
     return ROOT / "render" / "fracture_scene.py", spec
 
 
-def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
+def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48, fast: bool | None = None) -> float:
+    if fastrender.enabled() if fast is None else fast:  # config "studio" "fast_render" (off by default)
+        with fastrender.session(sys.modules[__name__]):
+            return build(q, out, scale, samples, fast=False)
     W, H = int(1080 * scale), int(1920 * scale)
     work = Path(tempfile.mkdtemp(prefix="types-"))
     lines = speak(q["script"], work / "voice")

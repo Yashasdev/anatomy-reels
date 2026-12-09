@@ -193,6 +193,7 @@
     "youtube_title": "Ask the Ace #{n}: {topic}"
   },
   "studio": {
+    "fast_render": false,
     "per_day": {
       "types": 3.5,
       "diagnose": 1,

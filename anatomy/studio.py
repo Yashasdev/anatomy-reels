@@ -175,6 +175,17 @@ def blender_threads() -> str:
     return str(CONFIG.get("studio", {}).get("blender_threads", 4))
 
 
+def fast_render() -> bool:
+    """config "studio" "fast_render" (off by default; anatomy/fastrender.py, docs/STUDIO.md "Fast renders")."""
+    return bool(CONFIG.get("studio", {}).get("fast_render", False))
+
+
+def render_env() -> dict:
+    """A job's render environment. STUDIO_FAST_RENDER carries this runner's switch to the job's own checkout, so the
+    switch in main's config.json decides for every job at once ("0": the normal path; older checkouts ignore it)."""
+    return {**os.environ, "BLENDER_THREADS": blender_threads(), "STUDIO_FAST_RENDER": "1" if fast_render() else "0"}
+
+
 HEAVY = re.compile(r"blender|remotion|manim|render_experiments\.sh|anatomy\.(types|diagnose|cinematic) (release|preview|stills)",
                    re.I)
 SHELLS = {"zsh", "bash", "sh", "-zsh", "-bash", "dash", "fish"}
@@ -350,7 +361,7 @@ def render_job(job: dict) -> tuple[Path, Path, str] | None:
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     logf = out / "render.log"
-    env = {**os.environ, "BLENDER_THREADS": blender_threads()}
+    env = render_env()
     env.pop("TYPES_CACHE", None)  # never keep a 3D cache (the disk is small)
     started = time.time()
     src = None
