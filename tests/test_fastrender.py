@@ -58,6 +58,7 @@ def capture(monkeypatch, module, tmp_path):
     work = tmp_path / "work"
     monkeypatch.setattr(module.tempfile, "mkdtemp", lambda prefix="": (work.mkdir(), str(work))[1])
     monkeypatch.setattr(types, "speak", lambda texts, out, *a, **k: fake_lines(len(texts), out))
+    monkeypatch.setattr(module, "blender", lambda: BLENDER)  # GitHub's runner has no Blender
     seen = {}
 
     def run(cmd, *a, **k):
@@ -79,7 +80,7 @@ def test_types_with_the_switch_off_runs_blender_exactly_as_before(monkeypatch, t
     segs, cues, length = types.plan(q, lines)
     script, spec = types.scene_for(q, segs, int(round(length * types.FPS)), work / "frames", 1080, 1920, 32, cues, lines)
     # the command main built before the switch existed (Dec 9, 2026)
-    assert seen["cmd"] == [make_blender(), "-b", "--factory-startup", "-t", "8", "--python", str(script), "--",
+    assert seen["cmd"] == [BLENDER, "-b", "--factory-startup", "-t", "8", "--python", str(script), "--",
                            json.dumps(spec)]
     assert seen["subprocess"] is __import__("subprocess") and seen["Image"] is __import__("PIL.Image").Image
 
@@ -92,17 +93,12 @@ def test_diagnose_with_the_switch_off_runs_blender_exactly_as_before(monkeypatch
     lines = fake_lines(len(q["script"]), tmp_path / "again")
     segs, cues, marks = diagnose.plan(q, lines)
     spec = diagnose.spec_for(q, segs, int(round(marks["end"] * diagnose.FPS)), work / "frames", 1080, 1920, 32)
-    assert seen["cmd"] == ["nice", "-n", "10", make_blender(), "-b", "--factory-startup", "-t", "8", "--python",
+    assert seen["cmd"] == ["nice", "-n", "10", BLENDER, "-b", "--factory-startup", "-t", "8", "--python",
                            str(ROOT / "render" / "types_scene.py"), "--", json.dumps(spec)]
     assert seen["subprocess"] is __import__("subprocess") and seen["Image"] is __import__("PIL.Image").Image
 
 
-def make_blender():
-    from anatomy.make import blender
-    try:
-        return blender()
-    except SystemExit:  # no Blender on this machine (GitHub): build() would have failed the same way
-        pytest.skip("Blender isn't installed")
+BLENDER = "/Applications/Blender.app/Contents/MacOS/Blender"
 
 
 # --- streaming, with a stand-in Blender ---------------------------------------------------------------------------
@@ -155,7 +151,8 @@ def test_frames_are_read_complete_while_blender_is_still_rendering(tmp_path):
         r = m.subprocess.run(cmd, capture_output=True, text=True)
         assert r.returncode == 0 and (out / "anchors.json").exists() and (out / "thumb_a.png").exists()
         assert not (out / "00029.png").exists()  # returned before the last frame: the 2D pass starts now
-        assert len(m.coverage(out, 0, 30)) == 32  # coverage waited for the frames it averages
+        seen = set(m.coverage(out, 0, 30))  # coverage waited for every frame it averages (each third one)
+        assert {f"{k:05d}.png" for k in range(0, 30, 3)} <= seen
         for k in range(30):
             m.Image.real = Opened
             assert m.Image.open(out / f"{k:05d}.png") == b"A" * 500 + b"B" * 500
