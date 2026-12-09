@@ -3280,33 +3280,39 @@
   {
     "slot": "2026-12-09T20:00:00-05:00",
     "day": 199,
-    "id": "chest-09",
-    "organ": "chest",
-    "title": "The Rib Cage",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-2000-chest-09.mp4",
-    "video_seconds": 21.81,
+    "id": "fmt-types-78",
+    "organ": null,
+    "title": "You asked: 6 sports you said we missed, hardest on your knees (our ranking)",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-2000-fmt-types-78.mp4",
+    "video_seconds": 71.83,
     "buffer": {
       "instagram": "6b18a538c1b882a158bc396e",
       "tiktok": "6b18a53804aa15401b5ba9e6",
       "youtube": "6b18a53904aa15401b5baa34"
     },
-    "music": "ambient-2",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-4",
+    "promoted": "2026-12-09",
+    "replaced": "chest-09"
   },
   {
     "slot": "2026-12-10T09:30:00-05:00",
     "day": 200,
-    "id": "thigh-09",
-    "organ": "thigh",
-    "title": "Leg Muscles",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-0930-thigh-09.mp4",
-    "video_seconds": 21.98,
+    "id": "fmt-types-30",
+    "organ": null,
+    "title": "Every joint you can dislocate: the 6 big ones",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-0930-fmt-types-30.mp4",
+    "video_seconds": 47.73,
     "buffer": {
       "instagram": "6b18a53a04aa15401b5baa7a",
       "tiktok": "6b18a53b744b472620e8717c"
     },
-    "music": "lofi-2",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-2",
+    "promoted": "2026-12-09",
+    "replaced": "thigh-09"
   },
   {
     "slot": "2026-12-10T12:30:00-05:00",
