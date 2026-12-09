@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-09T01:07:23+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48202009060",
+ "generated_at": "2026-12-09T05:02:39+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48232943428",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-07",
    "until": "2026-12-11",
-   "left": 24,
+   "left": 25,
    "make_more": false
   }
  ],
@@ -486,10 +486,10 @@
   {
    "slot": "2026-12-09T12:30:00-05:00",
    "day": 196,
-   "id": "fmt-types-56",
+   "id": "fmt-types-58",
    "organ": null,
-   "title": "Top 5 sports that build the strongest bones (our ranking)",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-1230-fmt-types-56.mp4",
+   "title": "Meniscus vs ACL: 6 knee terms you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-1230-fmt-types-58.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -553,10 +553,10 @@
   {
    "slot": "2026-12-10T12:30:00-05:00",
    "day": 201,
-   "id": "fmt-types-53",
+   "id": "fmt-types-72",
    "organ": null,
-   "title": "Top 5 most anatomically challenging sports, re-ranked (our ranking)",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-1230-fmt-types-53.mp4",
+   "title": "Runner's knee vs jumper's knee: 6 knee facts you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-1230-fmt-types-72.mp4",
    "platforms": [
     "instagram",
     "tiktok"
