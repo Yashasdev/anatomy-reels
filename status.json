@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-09T00:48:11+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48192836370",
+ "generated_at": "2026-12-09T01:07:23+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48202009060",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 58,
- "total": 260,
+ "unused": 60,
+ "total": 262,
  "posted": 202,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 81
+   "posted": 83
   }
  },
  "banks": {
@@ -59,11 +59,11 @@
   },
   "chest": {
    "total": 14,
-   "unused": 5
+   "unused": 6
   },
   "thigh": {
    "total": 15,
-   "unused": 6
+   "unused": 7
   },
   "arm": {
    "total": 16,
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-07",
    "until": "2026-12-11",
-   "left": 26,
+   "left": 24,
    "make_more": false
   }
  ],
@@ -526,10 +526,10 @@
   {
    "slot": "2026-12-09T20:00:00-05:00",
    "day": 199,
-   "id": "chest-09",
-   "organ": "chest",
-   "title": "The Rib Cage",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-2000-chest-09.mp4",
+   "id": "fmt-types-78",
+   "organ": null,
+   "title": "You asked: 6 sports you said we missed, hardest on your knees (our ranking)",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-2000-fmt-types-78.mp4",
    "platforms": [
     "instagram",
     "tiktok",
@@ -540,10 +540,10 @@
   {
    "slot": "2026-12-10T09:30:00-05:00",
    "day": 200,
-   "id": "thigh-09",
-   "organ": "thigh",
-   "title": "Leg Muscles",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-0930-thigh-09.mp4",
+   "id": "fmt-types-30",
+   "organ": null,
+   "title": "Every joint you can dislocate: the 6 big ones",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-0930-fmt-types-30.mp4",
    "platforms": [
     "instagram",
     "tiktok"
