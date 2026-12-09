@@ -3228,19 +3228,20 @@
   {
     "slot": "2026-12-09T12:30:00-05:00",
     "day": 196,
-    "id": "fmt-types-56",
+    "id": "fmt-types-58",
     "organ": null,
-    "title": "Top 5 sports that build the strongest bones (our ranking)",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-1230-fmt-types-56.mp4",
-    "video_seconds": 69.73,
+    "title": "Meniscus vs ACL: 6 knee terms you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-09-1230-fmt-types-58.mp4",
+    "video_seconds": 76.77,
     "buffer": {
       "instagram": "6b177ddf8f7a00e624ef054c",
       "tiktok": "6b177ddf633bd0885bac08c9"
     },
     "kind": "formats",
     "format": "types",
-    "music": "ambient-2",
-    "hot": "types"
+    "music": "lofi-1",
+    "promoted": "2026-12-09",
+    "replaced": "fmt-types-56"
   },
   {
     "slot": "2026-12-09T16:00:00-05:00",
@@ -3317,19 +3318,20 @@
   {
     "slot": "2026-12-10T12:30:00-05:00",
     "day": 201,
-    "id": "fmt-types-53",
+    "id": "fmt-types-72",
     "organ": null,
-    "title": "Top 5 most anatomically challenging sports, re-ranked (our ranking)",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-1230-fmt-types-53.mp4",
-    "video_seconds": 59.0,
+    "title": "Runner's knee vs jumper's knee: 6 knee facts you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-1230-fmt-types-72.mp4",
+    "video_seconds": 64.8,
     "buffer": {
       "instagram": "6b18a53c04aa15401b5bab37",
       "tiktok": "6b18a53dc3b2b8bca20783d3"
     },
     "kind": "formats",
     "format": "types",
-    "music": "ambient-1",
-    "hot": "types"
+    "music": "ambient-3",
+    "promoted": "2026-12-09",
+    "replaced": "fmt-types-53"
   },
   {
     "slot": "2026-12-10T16:00:00-05:00",
