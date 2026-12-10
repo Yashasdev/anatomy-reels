@@ -441,9 +441,19 @@ def run_external(job: dict) -> str:
     return "done"
 
 
+def is_value(v: dict) -> bool:
+    """A "value video" (Dec 10, 2026, Yashas): a study video built to also go viral, like Types of fracture and
+    supination vs pronation. Marked "value": true on the job and the published json, or listed in settings.json
+    "value_ids"."""
+    return bool(v.get("value")) or v.get("id") in set(decisions().get("value_ids", []))
+
+
 def next_job(waiting: list[dict], anatomy_days: float | None, ready: dict[str, float] | None = None) -> dict:
     """A format under its front_until_days of ready videos (deep dives: 4) renders first. Then Anatomy's daily slots
     come first while its studio stock (renders included) is under 3 days; otherwise jobs take turns in order."""
+    value = [j for j in waiting if is_value(j)]  # Dec 10, 2026 (Yashas): value videos render first
+    if value:
+        return value[0]
     front = stock.settings().get("front_until_days", {})
     for fmt, floor in front.items():
         if ready is not None and ready.get(fmt, 0) < floor:
@@ -512,7 +522,7 @@ def promotable(indexes: dict[str, list[dict]], hist: list[dict], approved: set[s
             free = not v.get("hold") or v["id"] in approved or (v.get("release_on_hit") and v["release_on_hit"] in hot)
             if fmt in want and v["id"] not in used and free:
                 out.append({**v, "_fmt": fmt, "_hot": run in hot})
-    return sorted(out, key=lambda v: not v["_hot"])  # stable: hot first, release order kept within each
+    return sorted(out, key=lambda v: (not v["_hot"], not is_value(v)))  # hot, then value videos, then release order
 
 
 def goal_of(v: dict, study: set[str] = frozenset()) -> str:
