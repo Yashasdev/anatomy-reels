@@ -1,5 +1,7 @@
 # Fast render experiment (Dec 9, 2026)
 
+> **Dropped Dec 10, 2026 (Yashas):** a 4-9% gain wasn't worth it, so the fast-render code was removed (revert of PR #110). Kept only as a record of where render time goes.
+
 Goal from the be-delusional ask: make Anatomy studio renders 10x faster on the M5 Air (Types under 3 min from a
 26.5-min median; Diagnose under 90 s from 15 min) with the same output. **Result: 10x is not physically possible on
 this Mac at today's quality.** The GPU's own drawing time is about 83% of a job, and nothing that leaves the picture
