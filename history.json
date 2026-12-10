@@ -3369,33 +3369,38 @@
   {
     "slot": "2026-12-10T20:00:00-05:00",
     "day": 204,
-    "id": "chest-09",
-    "organ": "chest",
-    "title": "The Rib Cage",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-2000-chest-09.mp4",
-    "video_seconds": 21.81,
+    "id": "fmt-types-53",
+    "organ": null,
+    "title": "Top 5 most anatomically challenging sports, re-ranked (our ranking)",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-2000-fmt-types-53.mp4",
+    "video_seconds": 59.0,
     "buffer": {
       "instagram": "6b1a2ed7563a660e279af538",
       "tiktok": "6b1a2ed7263843d08b3f98c8",
       "youtube": "6b1a2ed8eaf8fcd7aca53c8d"
     },
-    "music": "ambient-2",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-1",
+    "promoted": "2026-12-10",
+    "replaced": "chest-09"
   },
   {
     "slot": "2026-12-11T09:30:00-05:00",
     "day": 205,
-    "id": "thigh-09",
-    "organ": "thigh",
-    "title": "Leg Muscles",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-0930-thigh-09.mp4",
-    "video_seconds": 21.98,
+    "id": "dd-onetake-ear",
+    "organ": null,
+    "title": "One sound. One take.",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-0930-dd-onetake-ear.mp4",
+    "video_seconds": 54.9,
     "buffer": {
       "instagram": "6b1a2ed9c0e3979f17c6fd84",
       "tiktok": "6b1a2edaeaf8fcd7aca53cc0"
     },
-    "music": "pop-5",
-    "look": "studio"
+    "kind": "deepdive",
+    "music": "drone-A",
+    "promoted": "2026-12-10",
+    "replaced": "thigh-09"
   },
   {
     "slot": "2026-12-11T12:30:00-05:00",
@@ -3434,16 +3439,18 @@
   {
     "slot": "2026-12-11T18:00:00-05:00",
     "day": 208,
-    "id": "arm-12",
-    "organ": "arm",
-    "title": "The Arm",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-1800-arm-12.mp4",
-    "video_seconds": 22.53,
+    "id": "dd-onetake-eye",
+    "organ": null,
+    "title": "One ray of light. One take.",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-1800-dd-onetake-eye.mp4",
+    "video_seconds": 53.39,
     "buffer": {
       "instagram": "6b1a2ee0c0e3979f17c6fd87",
       "tiktok": "6b1a2ee1ea9a707d39440234"
     },
-    "music": "science-2",
-    "look": "classic"
+    "kind": "deepdive",
+    "music": "drone-A",
+    "promoted": "2026-12-10",
+    "replaced": "arm-12"
   }
 ]
