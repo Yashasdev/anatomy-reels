@@ -445,7 +445,10 @@ def is_value(v: dict) -> bool:
     """A "value video" (Dec 10, 2026, Yashas): a study video built to also go viral, like Types of fracture and
     supination vs pronation. Marked "value": true on the job and the published json, or listed in settings.json
     "value_ids"."""
-    return bool(v.get("value")) or v.get("id") in set(decisions().get("value_ids", []))
+    if v.get("value") or v.get("id") in set(decisions().get("value_ids", [])):
+        return True
+    note = read_json(HOME / "reserved.json", {}).get(v.get("id"), "")  # ids a value-video writer claimed
+    return "value" in str(note).lower()
 
 
 def next_job(waiting: list[dict], anatomy_days: float | None, ready: dict[str, float] | None = None) -> dict:
