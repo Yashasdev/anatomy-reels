@@ -41,7 +41,7 @@ import numpy as np
 import soundfile as sf
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from . import fastrender, music
+from . import music
 from . import types as T
 from .make import blender, ffmpeg
 
@@ -414,10 +414,7 @@ def run_blender(spec: dict) -> None:
         raise SystemExit("Blender failed")
 
 
-def build(q: dict, out: Path, scale: float = 1.0, samples: int = 32, step: int = 1, fast: bool | None = None) -> float:
-    if step == 1 and (fastrender.enabled() if fast is None else fast):  # config "studio" "fast_render" (off by default)
-        with fastrender.session(sys.modules[__name__]):
-            return build(q, out, scale, samples, step, fast=False)
+def build(q: dict, out: Path, scale: float = 1.0, samples: int = 32, step: int = 1) -> float:
     W, H = int(1080 * scale), int(1920 * scale)
     s = scale
     work = Path(tempfile.mkdtemp(prefix="diagnose-"))
