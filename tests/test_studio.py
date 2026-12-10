@@ -249,3 +249,11 @@ def test_a_second_sports_ranking_in_a_day_is_swapped():
     vids = [{"id": "fmt-types-60", "title": "Medial vs lateral", "_fmt": "types"}]
     state = {"mix": {"from": "2026-12-08", "sports": 1}}
     assert studio.sports_cap_pairs(state, vids, hist, NOW, {}, set()) == [("2026-12-09T20:00:00-05:00", "fmt-types-60")]
+
+
+def test_value_videos_render_and_post_first(monkeypatch):
+    monkeypatch.setattr(studio, "decisions", lambda: {"value_ids": ["fmt-types-90"]})
+    waiting = [{"id": "fmt-types-80", "kind": "types"}, {"id": "fmt-types-91", "kind": "types", "value": True}]
+    assert studio.next_job(waiting, 5.0, {"deepdive": 9.0})["id"] == "fmt-types-91"
+    idx = {"formats": [{"id": "fmt-types-80", "format": "types"}, {"id": "fmt-types-90", "format": "types"}], "deepdive": []}
+    assert [v["id"] for v in studio.promotable(idx, [], set(), {})] == ["fmt-types-90", "fmt-types-80"]
