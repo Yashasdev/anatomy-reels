@@ -639,7 +639,52 @@
    "series": "types",
    "date": "2026-12-07",
    "until": "2026-12-11"
+  },
+  {
+   "post": "dd-onetake-muscle",
+   "buffer_id": "6b15da83e86a979a5a648f2e",
+   "day": 188,
+   "title": "One muscle contraction. One take.",
+   "kind": "deepdive",
+   "age_hours": 50.7,
+   "views": 773,
+   "baseline": 1233,
+   "shares": 9,
+   "reach": 605,
+   "share_rate": 0.0149,
+   "share_baseline": 0.0038,
+   "compared_with": "deepdive (26 posts)",
+   "factor": 3,
+   "by": [
+    "shares"
+   ],
+   "series": "onetake",
+   "date": "2026-12-09",
+   "until": "2026-12-13"
+  },
+  {
+   "post": "fmt-types-54",
+   "buffer_id": "6b177dd9ca111b1e8728824b",
+   "day": 194,
+   "title": "Top 5 sports hardest on your shoulders (our ranking)",
+   "kind": "formats",
+   "format": "types",
+   "age_hours": 24.7,
+   "views": 123466,
+   "baseline": 2547,
+   "shares": 489,
+   "reach": 99062,
+   "share_rate": 0.0049,
+   "share_baseline": 0.0031,
+   "compared_with": "types (30 posts)",
+   "factor": 3,
+   "by": [
+    "views"
+   ],
+   "series": "types",
+   "date": "2026-12-09",
+   "until": "2026-12-13"
   }
  ],
- "updated_at": "2026-12-08T22:39:27Z"
+ "updated_at": "2026-12-10T01:47:01Z"
 }
