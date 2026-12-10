@@ -1136,7 +1136,8 @@ def word_check(q: dict) -> list[tuple[str, str]]:
             "palmer": "palmar", "planter": "plantar", "parasagital": "parasagittal", "vs": "versus",
             "semitendinosis": "semitendinosus", "semimembranosis": "semimembranosus",
             "milk": "milc", "maleoli": "malleoli", "bancart": "bankart",
-            "spondylolisis": "spondylolysis", "disk": "disc"}
+            "spondylolisis": "spondylolysis", "disk": "disc",
+            "supraspinus": "supraspinous", "infraspinus": "infraspinous", "spinus": "spinous"}
     # (fmt-diagnose-26; the surname Osgood, fmt-diagnose-31; palmar, plantar and parasagittal, fmt-types-60 and 61;
     # whisper writes "versus" as "vs.", fmt-types-74; it spells the hamstrings' -osus as the commoner -osis whatever
     # the vowel Kokoro is given (-səs, -sʌs, -sʊs, -sɐs all came back "tendinosis"), fmt-types-73)
@@ -1144,6 +1145,7 @@ def word_check(q: dict) -> list[tuple[str, str]]:
     # whisper spells malleoli (məlˈiːoʊlaɪ, said right) with one l, fmt-types-79
     # and the surname Bankart (said right) as "Bancart", fmt-types-80
     # spondylolysis (said right) as "spondylolisis", and disc as "disk" (the same word), fmt-types-81
+    # the fossae's -spinous (said right; -ous and -us sound the same) as "-spinus", fmt-types-82
     # "#2" on screen is voiced "number two" (its [#2](nˈʌmbɚ tˈuː) mark), so that's what whisper should hear
     joined = {"green stick": "greenstick", "plantar flexion": "plantarflexion",  # one-word terms whisper writes as two
               "snuff box": "snuffbox", "hyper extension": "hyperextension", "mid sagittal": "midsagittal",
@@ -1152,7 +1154,8 @@ def word_check(q: dict) -> list[tuple[str, str]]:
               "semi tendinosus": "semitendinosus", "semi-tendinosis": "semitendinosus",
               "semi tendinosis": "semitendinosus", "semi-membranosis": "semimembranosus",
               "semi membranosis": "semimembranosus",
-              "knee cap": "kneecap", "knee-cap": "kneecap", "take downs": "takedowns", "take-downs": "takedowns"}  # (fmt-types-52, 57; fmt-diagnose-28; fmt-types-59, 61, 73, 77)
+              "knee cap": "kneecap", "knee-cap": "kneecap", "take downs": "takedowns", "take-downs": "takedowns",
+              "collar bone": "collarbone"}  # (fmt-types-52, 57; fmt-diagnose-28; fmt-types-59, 61, 73, 77, 82)
     norm = lambda t: [same.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", re.sub(r"[\s-]+", " ", re.sub(r"#(\d+)", r"number \1", t.lower()))).split()]  # noqa: E731,E501
     _norm = norm
     norm = lambda t: _norm(re.sub("|".join(joined), lambda m: joined[m.group(0).lower()], t, flags=re.I))  # noqa: E731

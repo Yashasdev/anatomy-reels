@@ -1,0 +1,686 @@
+[
+ {
+  "id": "fmt-types-82",
+  "scene": "parts",
+  "for": "A&P, nursing, pre-med, PT and athletic-training students learning the scapula for a bone practical (acromion vs coracoid and the fossa vs muscle names are classic mix-ups), plus the shoulder hit's audience (fmt-types-54, Top 5 sports hardest on your shoulders, 123K views): a study sequel that turns those viewers into followers. They send it to their lab partner before the practical (help: a trick for each landmark and the hollow vs muscle trap), and the closing chart is a study sheet worth saving.",
+  "title": "Acromion vs coracoid: 9 shoulder blade landmarks in 6 steps you'll never mix up",
+  "question": "Acromion vs Coracoid. Which one did you always mix up?",
+  "hook": "[Acromion](əkɹˈoʊmiən) versus [coracoid](kˈɔːɹəkɔɪd). You'll never mix them up again.",
+  "hook_title": "ACROMION VS CORACOID",
+  "intro": "9 landmarks on your shoulder blade, in 6 steps.",
+  "flash": [
+   "processes",
+   "spine",
+   "fossae",
+   "angles"
+  ],
+  "types": [
+   {
+    "name": "processes",
+    "label": "ACROMION",
+    "chart": [
+     "Acromion",
+     "top tip of shoulder"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Acromion](əkɹˈoʊmiən). The flat tip on top of your shoulder: the high point you can feel.",
+     "[Coracoid](kˈɔːɹəkɔɪd) process. A hook of bone pointing forward, under your collarbone.",
+     "Trick: coracoid means like a crow. Picture a crow's beak poking forward."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [
+      20,
+      0,
+      20
+     ],
+     "frame": [
+      [
+       -0.18,
+       -0.01,
+       1.25
+      ],
+      [
+       -0.05,
+       0.115,
+       1.43
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.17358,
+         0.04492,
+         1.41201
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ],
+       "keys2": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         0,
+         0,
+         0,
+         0.038,
+         -0.0462,
+         -0.0209
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Landmark",
+       "at": {
+        "xyz": [
+         -0.17358,
+         0.04492,
+         1.41201
+        ],
+        "group": 1
+       },
+       "size": [
+        0.005,
+        0.005,
+        0.005
+       ],
+       "kind": "disc"
+      }
+     ],
+     "lit": [
+      "Landmark"
+     ],
+     "pin": {
+      "xyz": [
+       -0.17358,
+       0.04492,
+       1.41201
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       -0.1546,
+       0.0218,
+       1.4016
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 0.0
+    },
+    "label2": "CORACOID"
+   },
+   {
+    "name": "spine",
+    "label": "SPINE",
+    "chart": [
+     "Spine",
+     "ridge on the back"
+    ],
+    "sound": "none",
+    "lines": [
+     "Spine of the scapula. The bony ridge across the back of the blade.",
+     "Follow it outward, and it ends as the acromion."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [
+      15,
+      0,
+      180
+     ],
+     "frame": [
+      [
+       -0.18,
+       -0.01,
+       1.25
+      ],
+      [
+       -0.05,
+       0.115,
+       1.43
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.11026,
+         0.09363,
+         1.38111
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Landmark",
+       "at": {
+        "xyz": [
+         -0.11026,
+         0.09363,
+         1.38111
+        ],
+        "group": 1
+       },
+       "size": [
+        0.005,
+        0.005,
+        0.005
+       ],
+       "kind": "disc"
+      }
+     ],
+     "lit": [
+      "Landmark"
+     ],
+     "pin": {
+      "xyz": [
+       -0.11026,
+       0.09363,
+       1.38111
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       -0.1103,
+       0.0936,
+       1.3811
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "fossae",
+    "label": "SUPRASPINOUS",
+    "chart": [
+     "Supraspinous",
+     "fossa: above spine"
+    ],
+    "sound": "none",
+    "lines": [
+     "Supraspinous [fossa](fˈɑːsə). The hollow above the spine, for your supraspinatus.",
+     "Infraspinous [fossa](fˈɑːsə). The bigger hollow below it, for your infraspinatus.",
+     "Exam trap: spinous names the hollow. [Spinatus](spaɪnˈeɪtəs) names the muscle."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [
+      30,
+      0,
+      180
+     ],
+     "frame": [
+      [
+       -0.18,
+       -0.01,
+       1.25
+      ],
+      [
+       -0.05,
+       0.115,
+       1.43
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.09584,
+         0.06653,
+         1.39163
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ],
+       "keys2": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         0,
+         0,
+         0,
+         0.0001,
+         0.0257,
+         -0.0601
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Landmark",
+       "at": {
+        "xyz": [
+         -0.09584,
+         0.06653,
+         1.39163
+        ],
+        "group": 1
+       },
+       "size": [
+        0.005,
+        0.005,
+        0.005
+       ],
+       "kind": "disc"
+      }
+     ],
+     "lit": [
+      "Landmark"
+     ],
+     "pin": {
+      "xyz": [
+       -0.09584,
+       0.06653,
+       1.39163
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       -0.0958,
+       0.0794,
+       1.3616
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.0
+    },
+    "label2": "INFRASPINOUS"
+   },
+   {
+    "name": "subscap",
+    "label": "SUBSCAPULAR",
+    "chart": [
+     "Subscapular",
+     "fossa: front face"
+    ],
+    "sound": "none",
+    "lines": [
+     "Subscapular [fossa](fˈɑːsə). The front face of the blade, facing your ribs.",
+     "The subscapularis muscle fills it."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      25
+     ],
+     "frame": [
+      [
+       -0.18,
+       -0.01,
+       1.25
+      ],
+      [
+       -0.05,
+       0.115,
+       1.43
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.10155,
+         0.08335,
+         1.33757
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Landmark",
+       "at": {
+        "xyz": [
+         -0.10155,
+         0.08335,
+         1.33757
+        ],
+        "group": 1
+       },
+       "size": [
+        0.005,
+        0.005,
+        0.005
+       ],
+       "kind": "disc"
+      }
+     ],
+     "lit": [
+      "Landmark"
+     ],
+     "pin": {
+      "xyz": [
+       -0.10155,
+       0.08335,
+       1.33757
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       -0.1016,
+       0.0833,
+       1.3376
+      ]
+     },
+     "zoom": 0.65,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "glenoid",
+    "label": "GLENOID",
+    "chart": [
+     "Glenoid cavity",
+     "the shallow socket"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Glenoid](ɡlˈɛnɔɪd) cavity. The shallow socket where your arm bone's ball sits."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.18,
+       -0.01,
+       1.25
+      ],
+      [
+       -0.05,
+       0.115,
+       1.43
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.14955,
+         0.04236,
+         1.37625
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Landmark",
+       "at": {
+        "xyz": [
+         -0.14955,
+         0.04236,
+         1.37625
+        ],
+        "group": 1
+       },
+       "size": [
+        0.005,
+        0.005,
+        0.005
+       ],
+       "kind": "disc"
+      }
+     ],
+     "lit": [
+      "Landmark"
+     ],
+     "pin": {
+      "xyz": [
+       -0.14955,
+       0.04236,
+       1.37625
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       -0.1495,
+       0.0424,
+       1.3762
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 0.0,
+     "ghost": [
+      "Humerus.r"
+     ]
+    }
+   },
+   {
+    "name": "angles",
+    "label": "SUPERIOR",
+    "chart": [
+     "Superior angle",
+     "top inner corner"
+    ],
+    "sound": "none",
+    "lines": [
+     "Superior angle. The top inner corner of the blade.",
+     "Inferior angle. The pointed bottom tip."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      180
+     ],
+     "frame": [
+      [
+       -0.18,
+       -0.01,
+       1.25
+      ],
+      [
+       -0.05,
+       0.115,
+       1.43
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.08284,
+         0.07703,
+         1.40987
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ]
+       ],
+       "keys2": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         0,
+         0,
+         0,
+         -0.0107,
+         0.0241,
+         -0.1556
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Landmark",
+       "at": {
+        "xyz": [
+         -0.08284,
+         0.07703,
+         1.40987
+        ],
+        "group": 1
+       },
+       "size": [
+        0.005,
+        0.005,
+        0.005
+       ],
+       "kind": "disc"
+      }
+     ],
+     "lit": [
+      "Landmark"
+     ],
+     "pin": {
+      "xyz": [
+       -0.08284,
+       0.07703,
+       1.40987
+      ],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [
+       -0.0882,
+       0.0891,
+       1.3321
+      ]
+     },
+     "zoom": 0.9,
+     "chart_t": 0.0
+    },
+    "label2": "INFERIOR"
+   }
+  ],
+  "outro": [
+   "Which one did *you* always mix up?",
+   "Save this for your practical, and follow for [#28](nˈʌmbɚ twˈɛnti ˈeɪt).",
+   "Send this to your lab partner before the practical."
+  ],
+  "grid_title": "ACROMION VS CORACOID",
+  "why": "The scapula (shoulder blade) is a flat, triangular bone on the back of the thorax. The acromion (Greek akron, tip, + omos, shoulder) is the flattened lateral end of the spine of the scapula; it forms the point (summit) of the shoulder, articulates with the clavicle and can be felt under the skin. The coracoid process (Greek korax, crow or raven: like a crow's beak) is a hook-like projection that points forward (anterolaterally) from the upper scapula, just below the lateral part of the clavicle. The spine of the scapula is the prominent ridge across the posterior surface; laterally it continues as the acromion. The supraspinous fossa lies above the spine and holds the supraspinatus muscle; the infraspinous fossa, below the spine, is larger and holds the infraspinatus muscle. The subscapular fossa is the concave anterior (costal) surface, facing the ribs, filled by the subscapularis muscle. The glenoid cavity is the shallow socket at the lateral angle that articulates with the head of the humerus. The superior angle is the upper medial corner; the inferior angle is the lowest point of the scapula. The fossae are named supraspinous, infraspinous and subscapular; the muscles in them are the supraspinatus, infraspinatus and subscapularis.",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-1-the-pectoral-girdle",
+   "https://teachmeanatomy.info/upper-limb/bones/scapula/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK531475/",
+   "https://www.kenhub.com/en/library/anatomy/scapula"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your lab partner before the practical 📚",
+  "music": "lofi-3",
+  "caption_extra": "Never Mix Them Up Again #27. Follow for #28 👀",
+  "goal": "study",
+  "caption_first": "Part 2 of the shoulders video that blew up: 9 shoulder blade landmarks for your practical 🦴"
+ }
+]
