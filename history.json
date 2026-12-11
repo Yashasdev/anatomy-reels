@@ -3457,33 +3457,39 @@
   {
     "slot": "2026-12-11T20:00:00-05:00",
     "day": 209,
-    "id": "chest-09",
-    "organ": "chest",
-    "title": "The Rib Cage",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-2000-chest-09.mp4",
-    "video_seconds": 21.81,
+    "id": "fmt-types-84",
+    "organ": null,
+    "title": "Blood through the heart, in order: 8 things you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-2000-fmt-types-84.mp4",
+    "video_seconds": 75.73,
     "buffer": {
       "instagram": "6b1b9f6e8bef3245b36072ff",
       "tiktok": "6b1b9f6e623bb2854051392c",
       "youtube": "6b1b9f6f04d05f6a7375fbc1"
     },
-    "music": "ambient-2",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-2",
+    "promoted": "2026-12-11",
+    "replaced": "chest-09"
   },
   {
     "slot": "2026-12-12T09:30:00-05:00",
     "day": 210,
-    "id": "thigh-09",
-    "organ": "thigh",
-    "title": "Leg Muscles",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-12-0930-thigh-09.mp4",
-    "video_seconds": 21.98,
+    "id": "fmt-types-86",
+    "organ": null,
+    "title": "Protraction vs retraction: 6 shoulder blade moves you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-12-0930-fmt-types-86.mp4",
+    "video_seconds": 71.1,
     "buffer": {
       "instagram": "6b1b9f7004d05f6a7375fbc2",
       "tiktok": "6b1b9f7104d05f6a7375fe72"
     },
-    "music": "science-4",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-2",
+    "promoted": "2026-12-11",
+    "replaced": "thigh-09"
   },
   {
     "slot": "2026-12-12T12:30:00-05:00",
