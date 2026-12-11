@@ -1141,6 +1141,8 @@ def word_check(q: dict) -> list[tuple[str, str]]:
             "whole": "hole", "illium": "ilium", "ileum": "ilium", "eye": "i", "synthesis": "symphysis",
             "optirator": "obturator", "upturator": "obturator", "4amen": "foramen", "halex": "hallux",
             "chords": "cords", "mitre": "miter",
+            "vernicke": "wernicke", "vernickes": "wernickes", "verneke": "wernicke", "vernekes": "wernickes",
+            "verniky": "wernicke", "vernikys": "wernickes",  # fmt-types-93: Wernicke is said VER-nih-kee, whisper writes Vernicke
             "site": "sight", "vegas": "vagus", "ponds": "pons", "vestibulococlear": "vestibulocochlear", "o": "oh",
             "nemanic": "mnemonic", "medallion": "medulla", "pneumonic": "mnemonic"}  # (fmt-types-85: cords/chords and miter/mitre are exact homophones; fmt-types-90: halex/hallux; fmt-types-91: cranial nerves, vagus is said right)
     # (fmt-diagnose-26; the surname Osgood, fmt-diagnose-31; palmar, plantar and parasagittal, fmt-types-60 and 61;
@@ -1167,10 +1169,12 @@ def word_check(q: dict) -> list[tuple[str, str]]:
               "cordy tendini": "chordae tendineae", "cordy tendineae": "chordae tendineae",
               "m c l": "mcl", "l c l": "lcl",  # fmt-types-90: spelled-out ligaments, heard as one word
               "a v": "av", "exam trap": "examtrap", "eye trick": "itrick",
-              "lr6": "l r six", "so4": "s o four", "be as both": "b is both"}  # fmt-types-92: run-together and digit spellings  # (fmt-types-52, 57; fmt-diagnose-28; fmt-types-59, 61, 73, 77, 82, 86, 87, 88: whisper splits protraction, pronation and foramen; fmt-types-85: semilunar, and chordae tendineae heard "Cordy tendini")
+              "lr6": "l r six", "so4": "s o four", "be as both": "b is both",  # fmt-types-92: run-together and digit spellings
+              "post central": "postcentral", "post-central": "postcentral", "pre central": "precentral",
+              "pre-central": "precentral", "vernicci": "wernicke"}  # (fmt-types-93: pre/postcentral heard split; fmt-types-52, 57; fmt-diagnose-28; fmt-types-59, 61, 73, 77, 82, 86, 87, 88: whisper splits protraction, pronation and foramen; fmt-types-85: semilunar, and chordae tendineae heard "Cordy tendini")
     norm = lambda t: [same.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", re.sub(r"[\s-]+", " ", re.sub(r"#(\d+)", r"number \1", t.lower()))).split()]  # noqa: E731,E501
     _norm = norm
-    norm = lambda t: _norm(re.sub("|".join(joined), lambda m: joined[m.group(0).lower()], t, flags=re.I))  # noqa: E731
+    norm = lambda t: _norm(re.sub("|".join(rf"\b{k}\b" for k in joined), lambda m: joined[m.group(0).lower()], t, flags=re.I))  # noqa: E731
     bad = []
     for line, (wav, sec) in zip(q["script"], speak(q["script"], work)):
         got = heard(wav)
