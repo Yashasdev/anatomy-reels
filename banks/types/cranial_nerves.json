@@ -1,0 +1,2135 @@
+[
+ {
+  "id": "fmt-types-91",
+  "scene": "parts",
+  "for": "A&P, nursing, pre-med, PT and dental students: every one of them has to recite the twelve cranial nerves in order. They send it to their study group before the nervous-system exam (help: the names, the four levels they go with and the mnemonic on one chart), and the closing chart is a study sheet worth saving.",
+  "title": "The 12 cranial nerves, in order: 6 steps you'll never mix up again",
+  "question": "The 12 cranial nerves, in order. Which one did you forget?",
+  "hook": "The twelve cranial nerves, in order. You'll never mix them up again.",
+  "hook_title": "12 CRANIAL NERVES",
+  "intro": "12 nerves, 4 levels, 1 mnemonic, in 6 parts.",
+  "flash": [
+   "one",
+   "three",
+   "five",
+   "nine"
+  ],
+  "types": [
+   {
+    "name": "one",
+    "label": "ONE AND TWO",
+    "chart": [
+     "I · II",
+     "I Olfactory",
+     "II Optic"
+    ],
+    "sound": "none",
+    "lines": [
+     "One, [olfactory](ɑːlfˈæktɚɹi): smell.",
+     "Two, optic: sight.",
+     "These two come off the front of the brain, above the brainstem."
+    ],
+    "show": {
+     "model": "brain",
+     "parts": [
+      "Adenohypophysis",
+      "Amygdaloid body.l",
+      "Amygdaloid body.r",
+      "Angular gyrus.l",
+      "Angular gyrus.r",
+      "Anterior quadrangular lobule.l",
+      "Anterior quadrangular lobule.r",
+      "Biventral lobule.l",
+      "Biventral lobule.r",
+      "Caudate nucleus.l",
+      "Caudate nucleus.r",
+      "Central lobule",
+      "Cingulate gyrus (Posteroventral part*).l",
+      "Cingulate gyrus (Posteroventral part*).r",
+      "Cingulate gyrus and sulcus (Middle anterior part).l",
+      "Cingulate gyrus and sulcus (Middle anterior part).r",
+      "Cingulate gyrus and sulcus (Middle posterior part).l",
+      "Cingulate gyrus and sulcus (Middle posterior part).r",
+      "Cingulate gyrus and sulcus (Posterior dorsal part).l",
+      "Cingulate gyrus and sulcus (Posterior dorsal part).r",
+      "Corpus callosum",
+      "Culmen",
+      "Cuneus.l",
+      "Cuneus.r",
+      "Declive",
+      "Flocculus.l",
+      "Flocculus.r",
+      "Folium of vermis",
+      "Fornix.l",
+      "Fornix.r",
+      "Gracile lobule.l",
+      "Gracile lobule.r",
+      "Hippocampus.l",
+      "Hippocampus.r",
+      "Hypothalamus",
+      "Inferior colliculus.l",
+      "Inferior colliculus.r",
+      "Inferior occipital gyrus and sulcus*.l",
+      "Inferior occipital gyrus and sulcus*.r",
+      "Inferior semilunar lobule.l",
+      "Inferior semilunar lobule.r",
+      "Inferior temporal gyrus.l",
+      "Inferior temporal gyrus.r",
+      "Insula (Subcentral gyrus and ant. and post. sulci*).l",
+      "Insula (Subcentral gyrus and ant. and post. sulci*).r",
+      "Lateral occipital gyrus (Middle occipital gyrus*).l",
+      "Lateral occipital gyrus (Middle occipital gyrus*).r",
+      "Lateral occipitotemporal gyrus.l",
+      "Lateral occipitotemporal gyrus.r",
+      "Lingual gyrus.l",
+      "Lingual gyrus.r",
+      "Lingula of cerebellum",
+      "Medial occipitotemporal gyrus (Parahippocampal*).l",
+      "Medial occipitotemporal gyrus (Parahippocampal*).r",
+      "Medulla oblongata.l",
+      "Medulla oblongata.r",
+      "Midbrain.l",
+      "Midbrain.r",
+      "Middle frontal gyrus.l",
+      "Middle frontal gyrus.r",
+      "Middle temporal gyrus.l",
+      "Middle temporal gyrus.r",
+      "Neurohypophysis",
+      "Nodule of vermis",
+      "Occipital pole.l",
+      "Occipital pole.r",
+      "Opercular part of inferior frontal gyrus.l",
+      "Opercular part of inferior frontal gyrus.r",
+      "Optic chiasm.l",
+      "Optic chiasm.r",
+      "Orbital gyri (Frontomarginal gyrus and sulcus*).l",
+      "Orbital gyri (Frontomarginal gyrus and sulcus*).r",
+      "Orbital gyri.l",
+      "Orbital gyri.r",
+      "Orbital part of  inferior frontal gyrus.l",
+      "Orbital part of  inferior frontal gyrus.r",
+      "Paracentral gyrus and sulcus*.l",
+      "Paracentral gyrus and sulcus*.r",
+      "Pons.l",
+      "Pons.r",
+      "Postcentral gyrus.l",
+      "Postcentral gyrus.r",
+      "Posterior quadrangular lobule.l",
+      "Posterior quadrangular lobule.r",
+      "Precentral gyrus.l",
+      "Precentral gyrus.r",
+      "Precuneus.l",
+      "Precuneus.r",
+      "Putamen.l",
+      "Putamen.r",
+      "Pyramis of vermis",
+      "Straight gyrus (Gyrus rectus).l",
+      "Straight gyrus (Gyrus rectus).r",
+      "Superior colliculus.l",
+      "Superior colliculus.r",
+      "Superior frontal gyrus.l",
+      "Superior frontal gyrus.r",
+      "Superior occipital gyri.l",
+      "Superior occipital gyri.r",
+      "Superior parietal lobule.l",
+      "Superior parietal lobule.r",
+      "Superior semilunar lobule.l",
+      "Superior semilunar lobule.r",
+      "Superior temporal gyrus (Lateral part).l",
+      "Superior temporal gyrus (Lateral part).r",
+      "Supramarginal gyrus.l",
+      "Supramarginal gyrus.r",
+      "Temporal pole.l",
+      "Temporal pole.r",
+      "Thalamus.l",
+      "Thalamus.r",
+      "Tonsil of cerebellum.l",
+      "Tonsil of cerebellum.r",
+      "Transverse frontopolar gyrus and sulcus*.l",
+      "Transverse frontopolar gyrus and sulcus*.r",
+      "Transverse temporal gyri.l",
+      "Transverse temporal gyri.r",
+      "Triangular part of inferior frontal gyrus.l",
+      "Triangular part of inferior frontal gyrus.r",
+      "Tuber of vermis",
+      "Uvula of vermis",
+      "Wing of central lobule.l",
+      "Wing of central lobule.r"
+     ],
+     "orient": [
+      -90,
+      0,
+      0
+     ],
+     "frame": [
+      [
+       -0.07,
+       -0.085,
+       1.52
+      ],
+      [
+       0.07,
+       0.1,
+       1.7
+      ]
+     ],
+     "organ": {
+      "tissue": {
+       "Adenohypophysis": "brain",
+       "Amygdaloid body.l": "brain",
+       "Amygdaloid body.r": "brain",
+       "Angular gyrus.l": "brain",
+       "Angular gyrus.r": "brain",
+       "Anterior quadrangular lobule.l": "brain",
+       "Anterior quadrangular lobule.r": "brain",
+       "Biventral lobule.l": "brain",
+       "Biventral lobule.r": "brain",
+       "Caudate nucleus.l": "brain",
+       "Caudate nucleus.r": "brain",
+       "Central lobule": "brain",
+       "Cingulate gyrus (Posteroventral part*).l": "brain",
+       "Cingulate gyrus (Posteroventral part*).r": "brain",
+       "Cingulate gyrus and sulcus (Middle anterior part).l": "brain",
+       "Cingulate gyrus and sulcus (Middle anterior part).r": "brain",
+       "Cingulate gyrus and sulcus (Middle posterior part).l": "brain",
+       "Cingulate gyrus and sulcus (Middle posterior part).r": "brain",
+       "Cingulate gyrus and sulcus (Posterior dorsal part).l": "brain",
+       "Cingulate gyrus and sulcus (Posterior dorsal part).r": "brain",
+       "Corpus callosum": "brain",
+       "Culmen": "brain",
+       "Cuneus.l": "brain",
+       "Cuneus.r": "brain",
+       "Declive": "brain",
+       "Flocculus.l": "brain",
+       "Flocculus.r": "brain",
+       "Folium of vermis": "brain",
+       "Fornix.l": "brain",
+       "Fornix.r": "brain",
+       "Gracile lobule.l": "brain",
+       "Gracile lobule.r": "brain",
+       "Hippocampus.l": "brain",
+       "Hippocampus.r": "brain",
+       "Hypothalamus": "brain",
+       "Inferior colliculus.l": "brain",
+       "Inferior colliculus.r": "brain",
+       "Inferior occipital gyrus and sulcus*.l": "brain",
+       "Inferior occipital gyrus and sulcus*.r": "brain",
+       "Inferior semilunar lobule.l": "brain",
+       "Inferior semilunar lobule.r": "brain",
+       "Inferior temporal gyrus.l": "brain",
+       "Inferior temporal gyrus.r": "brain",
+       "Insula (Subcentral gyrus and ant. and post. sulci*).l": "brain",
+       "Insula (Subcentral gyrus and ant. and post. sulci*).r": "brain",
+       "Lateral occipital gyrus (Middle occipital gyrus*).l": "brain",
+       "Lateral occipital gyrus (Middle occipital gyrus*).r": "brain",
+       "Lateral occipitotemporal gyrus.l": "brain",
+       "Lateral occipitotemporal gyrus.r": "brain",
+       "Lingual gyrus.l": "brain",
+       "Lingual gyrus.r": "brain",
+       "Lingula of cerebellum": "brain",
+       "Medial occipitotemporal gyrus (Parahippocampal*).l": "brain",
+       "Medial occipitotemporal gyrus (Parahippocampal*).r": "brain",
+       "Medulla oblongata.l": "brain",
+       "Medulla oblongata.r": "brain",
+       "Midbrain.l": "brain",
+       "Midbrain.r": "brain",
+       "Middle frontal gyrus.l": "brain",
+       "Middle frontal gyrus.r": "brain",
+       "Middle temporal gyrus.l": "brain",
+       "Middle temporal gyrus.r": "brain",
+       "Neurohypophysis": "brain",
+       "Nodule of vermis": "brain",
+       "Occipital pole.l": "brain",
+       "Occipital pole.r": "brain",
+       "Opercular part of inferior frontal gyrus.l": "brain",
+       "Opercular part of inferior frontal gyrus.r": "brain",
+       "Optic chiasm.l": "brain",
+       "Optic chiasm.r": "brain",
+       "Orbital gyri (Frontomarginal gyrus and sulcus*).l": "brain",
+       "Orbital gyri (Frontomarginal gyrus and sulcus*).r": "brain",
+       "Orbital gyri.l": "brain",
+       "Orbital gyri.r": "brain",
+       "Orbital part of  inferior frontal gyrus.l": "brain",
+       "Orbital part of  inferior frontal gyrus.r": "brain",
+       "Paracentral gyrus and sulcus*.l": "brain",
+       "Paracentral gyrus and sulcus*.r": "brain",
+       "Pons.l": "brain",
+       "Pons.r": "brain",
+       "Postcentral gyrus.l": "brain",
+       "Postcentral gyrus.r": "brain",
+       "Posterior quadrangular lobule.l": "brain",
+       "Posterior quadrangular lobule.r": "brain",
+       "Precentral gyrus.l": "brain",
+       "Precentral gyrus.r": "brain",
+       "Precuneus.l": "brain",
+       "Precuneus.r": "brain",
+       "Putamen.l": "brain",
+       "Putamen.r": "brain",
+       "Pyramis of vermis": "brain",
+       "Straight gyrus (Gyrus rectus).l": "brain",
+       "Straight gyrus (Gyrus rectus).r": "brain",
+       "Superior colliculus.l": "brain",
+       "Superior colliculus.r": "brain",
+       "Superior frontal gyrus.l": "brain",
+       "Superior frontal gyrus.r": "brain",
+       "Superior occipital gyri.l": "brain",
+       "Superior occipital gyri.r": "brain",
+       "Superior parietal lobule.l": "brain",
+       "Superior parietal lobule.r": "brain",
+       "Superior semilunar lobule.l": "brain",
+       "Superior semilunar lobule.r": "brain",
+       "Superior temporal gyrus (Lateral part).l": "brain",
+       "Superior temporal gyrus (Lateral part).r": "brain",
+       "Supramarginal gyrus.l": "brain",
+       "Supramarginal gyrus.r": "brain",
+       "Temporal pole.l": "brain",
+       "Temporal pole.r": "brain",
+       "Thalamus.l": "brain",
+       "Thalamus.r": "brain",
+       "Tonsil of cerebellum.l": "brain",
+       "Tonsil of cerebellum.r": "brain",
+       "Transverse frontopolar gyrus and sulcus*.l": "brain",
+       "Transverse frontopolar gyrus and sulcus*.r": "brain",
+       "Transverse temporal gyri.l": "brain",
+       "Transverse temporal gyri.r": "brain",
+       "Triangular part of inferior frontal gyrus.l": "brain",
+       "Triangular part of inferior frontal gyrus.r": "brain",
+       "Tuber of vermis": "brain",
+       "Uvula of vermis": "brain",
+       "Wing of central lobule.l": "brain",
+       "Wing of central lobule.r": "brain"
+      },
+      "glow": [
+       {
+        "parts": [
+         "Straight gyrus (Gyrus rectus).l",
+         "Straight gyrus (Gyrus rectus).r",
+         "Optic chiasm.l",
+         "Optic chiasm.r"
+        ],
+        "color": [
+         0.1,
+         0.8,
+         1.0
+        ],
+        "keys": [
+         [
+          0,
+          0.0
+         ],
+         [
+          0.5,
+          3.0
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "I\nOLFACTORY",
+        "when": [
+         "L1",
+         "E1"
+        ],
+        "pins": [
+         {
+          "part": "Straight gyrus (Gyrus rectus).l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         758,
+         1000
+        ],
+        "color": [
+         110,
+         215,
+         255
+        ]
+       },
+       {
+        "text": "II\nOPTIC",
+        "when": [
+         "L2",
+         "E2"
+        ],
+        "pins": [
+         {
+          "part": "Optic chiasm.l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         814,
+         1000
+        ],
+        "color": [
+         110,
+         215,
+         255
+        ]
+       }
+      ]
+     },
+     "pin": {
+      "part": "Optic chiasm.l",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Optic chiasm.l",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 1.5
+    }
+   },
+   {
+    "name": "three",
+    "label": "THREE AND FOUR",
+    "chart": [
+     "III · IV",
+     "III Oculomotor",
+     "IV Trochlear"
+    ],
+    "sound": "none",
+    "lines": [
+     "Three, [oculomotor](ˌɑːkjuːloʊmˈoʊɾɚ), and four, [trochlear](tɹˈɑːklɪɚ).",
+     "Both move your eyes, and both leave the midbrain."
+    ],
+    "show": {
+     "model": "brain",
+     "parts": [
+      "Adenohypophysis",
+      "Amygdaloid body.l",
+      "Angular gyrus.l",
+      "Anterior quadrangular lobule.l",
+      "Biventral lobule.l",
+      "Caudate nucleus.l",
+      "Central lobule",
+      "Cingulate gyrus (Posteroventral part*).l",
+      "Cingulate gyrus and sulcus (Middle anterior part).l",
+      "Cingulate gyrus and sulcus (Middle posterior part).l",
+      "Cingulate gyrus and sulcus (Posterior dorsal part).l",
+      "Corpus callosum",
+      "Culmen",
+      "Cuneus.l",
+      "Declive",
+      "Flocculus.l",
+      "Folium of vermis",
+      "Fornix.l",
+      "Gracile lobule.l",
+      "Hippocampus.l",
+      "Hypothalamus",
+      "Inferior colliculus.l",
+      "Inferior occipital gyrus and sulcus*.l",
+      "Inferior semilunar lobule.l",
+      "Inferior temporal gyrus.l",
+      "Insula (Subcentral gyrus and ant. and post. sulci*).l",
+      "Lateral occipital gyrus (Middle occipital gyrus*).l",
+      "Lateral occipitotemporal gyrus.l",
+      "Lingual gyrus.l",
+      "Lingula of cerebellum",
+      "Medial occipitotemporal gyrus (Parahippocampal*).l",
+      "Medulla oblongata.l",
+      "Midbrain.l",
+      "Middle frontal gyrus.l",
+      "Middle temporal gyrus.l",
+      "Neurohypophysis",
+      "Nodule of vermis",
+      "Occipital pole.l",
+      "Opercular part of inferior frontal gyrus.l",
+      "Optic chiasm.l",
+      "Orbital gyri (Frontomarginal gyrus and sulcus*).l",
+      "Orbital gyri.l",
+      "Orbital part of  inferior frontal gyrus.l",
+      "Paracentral gyrus and sulcus*.l",
+      "Pons.l",
+      "Postcentral gyrus.l",
+      "Posterior quadrangular lobule.l",
+      "Precentral gyrus.l",
+      "Precuneus.l",
+      "Putamen.l",
+      "Pyramis of vermis",
+      "Straight gyrus (Gyrus rectus).l",
+      "Superior colliculus.l",
+      "Superior frontal gyrus.l",
+      "Superior occipital gyri.l",
+      "Superior parietal lobule.l",
+      "Superior semilunar lobule.l",
+      "Superior temporal gyrus (Lateral part).l",
+      "Supramarginal gyrus.l",
+      "Temporal pole.l",
+      "Thalamus.l",
+      "Tonsil of cerebellum.l",
+      "Transverse frontopolar gyrus and sulcus*.l",
+      "Transverse temporal gyri.l",
+      "Triangular part of inferior frontal gyrus.l",
+      "Tuber of vermis",
+      "Uvula of vermis",
+      "Wing of central lobule.l"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.07,
+       -0.085,
+       1.52
+      ],
+      [
+       0.07,
+       0.1,
+       1.7
+      ]
+     ],
+     "organ": {
+      "tissue": {
+       "Adenohypophysis": "brain",
+       "Amygdaloid body.l": "brain",
+       "Angular gyrus.l": "brain",
+       "Anterior quadrangular lobule.l": "brain",
+       "Biventral lobule.l": "brain",
+       "Caudate nucleus.l": "brain",
+       "Central lobule": "brain",
+       "Cingulate gyrus (Posteroventral part*).l": "brain",
+       "Cingulate gyrus and sulcus (Middle anterior part).l": "brain",
+       "Cingulate gyrus and sulcus (Middle posterior part).l": "brain",
+       "Cingulate gyrus and sulcus (Posterior dorsal part).l": "brain",
+       "Corpus callosum": "brain",
+       "Culmen": "brain",
+       "Cuneus.l": "brain",
+       "Declive": "brain",
+       "Flocculus.l": "brain",
+       "Folium of vermis": "brain",
+       "Fornix.l": "brain",
+       "Gracile lobule.l": "brain",
+       "Hippocampus.l": "brain",
+       "Hypothalamus": "brain",
+       "Inferior colliculus.l": "brain",
+       "Inferior occipital gyrus and sulcus*.l": "brain",
+       "Inferior semilunar lobule.l": "brain",
+       "Inferior temporal gyrus.l": "brain",
+       "Insula (Subcentral gyrus and ant. and post. sulci*).l": "brain",
+       "Lateral occipital gyrus (Middle occipital gyrus*).l": "brain",
+       "Lateral occipitotemporal gyrus.l": "brain",
+       "Lingual gyrus.l": "brain",
+       "Lingula of cerebellum": "brain",
+       "Medial occipitotemporal gyrus (Parahippocampal*).l": "brain",
+       "Medulla oblongata.l": "brain",
+       "Midbrain.l": "brain",
+       "Middle frontal gyrus.l": "brain",
+       "Middle temporal gyrus.l": "brain",
+       "Neurohypophysis": "brain",
+       "Nodule of vermis": "brain",
+       "Occipital pole.l": "brain",
+       "Opercular part of inferior frontal gyrus.l": "brain",
+       "Optic chiasm.l": "brain",
+       "Orbital gyri (Frontomarginal gyrus and sulcus*).l": "brain",
+       "Orbital gyri.l": "brain",
+       "Orbital part of  inferior frontal gyrus.l": "brain",
+       "Paracentral gyrus and sulcus*.l": "brain",
+       "Pons.l": "brain",
+       "Postcentral gyrus.l": "brain",
+       "Posterior quadrangular lobule.l": "brain",
+       "Precentral gyrus.l": "brain",
+       "Precuneus.l": "brain",
+       "Putamen.l": "brain",
+       "Pyramis of vermis": "brain",
+       "Straight gyrus (Gyrus rectus).l": "brain",
+       "Superior colliculus.l": "brain",
+       "Superior frontal gyrus.l": "brain",
+       "Superior occipital gyri.l": "brain",
+       "Superior parietal lobule.l": "brain",
+       "Superior semilunar lobule.l": "brain",
+       "Superior temporal gyrus (Lateral part).l": "brain",
+       "Supramarginal gyrus.l": "brain",
+       "Temporal pole.l": "brain",
+       "Thalamus.l": "brain",
+       "Tonsil of cerebellum.l": "brain",
+       "Transverse frontopolar gyrus and sulcus*.l": "brain",
+       "Transverse temporal gyri.l": "brain",
+       "Triangular part of inferior frontal gyrus.l": "brain",
+       "Tuber of vermis": "brain",
+       "Uvula of vermis": "brain",
+       "Wing of central lobule.l": "brain"
+      },
+      "glow": [
+       {
+        "parts": [
+         "Midbrain.l",
+         "Midbrain.r"
+        ],
+        "color": [
+         1.0,
+         0.85,
+         0.1
+        ],
+        "keys": [
+         [
+          0,
+          0.0
+         ],
+         [
+          0.5,
+          3.0
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "III\nOCULOMOTOR",
+        "when": [
+         "L1",
+         "E1"
+        ],
+        "pins": [
+         {
+          "part": "Midbrain.l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         736,
+         1000
+        ],
+        "color": [
+         255,
+         200,
+         70
+        ]
+       },
+       {
+        "text": "IV\nTROCHLEAR",
+        "when": [
+         "L1+1.7",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Midbrain.l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         758,
+         1000
+        ],
+        "color": [
+         255,
+         200,
+         70
+        ]
+       }
+      ]
+     },
+     "pin": {
+      "part": "Midbrain.l",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Midbrain.l",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.5
+    }
+   },
+   {
+    "name": "five",
+    "label": "FIVE TO EIGHT",
+    "chart": [
+     "V · VIII",
+     "V Trigeminal",
+     "VI Abducens",
+     "VII Facial",
+     "VIII Vestibulocochlear"
+    ],
+    "sound": "none",
+    "lines": [
+     "Five, [trigeminal](tɹaɪdʒˈɛmɪnəl): feeling in your face, and chewing.",
+     "Six, [abducens](æbdˈuːsənz): turns your eye outward.",
+     "Seven, facial: mainly your expressions.",
+     "Eight, [vestibulocochlear](vɛstˌɪbjuːloʊkˈɑːklɪɚ): hearing and balance.",
+     "These four go with the [pons](pˈɑːnz)."
+    ],
+    "show": {
+     "model": "brain",
+     "parts": [
+      "Adenohypophysis",
+      "Amygdaloid body.l",
+      "Angular gyrus.l",
+      "Anterior quadrangular lobule.l",
+      "Biventral lobule.l",
+      "Caudate nucleus.l",
+      "Central lobule",
+      "Cingulate gyrus (Posteroventral part*).l",
+      "Cingulate gyrus and sulcus (Middle anterior part).l",
+      "Cingulate gyrus and sulcus (Middle posterior part).l",
+      "Cingulate gyrus and sulcus (Posterior dorsal part).l",
+      "Corpus callosum",
+      "Culmen",
+      "Cuneus.l",
+      "Declive",
+      "Flocculus.l",
+      "Folium of vermis",
+      "Fornix.l",
+      "Gracile lobule.l",
+      "Hippocampus.l",
+      "Hypothalamus",
+      "Inferior colliculus.l",
+      "Inferior occipital gyrus and sulcus*.l",
+      "Inferior semilunar lobule.l",
+      "Inferior temporal gyrus.l",
+      "Insula (Subcentral gyrus and ant. and post. sulci*).l",
+      "Lateral occipital gyrus (Middle occipital gyrus*).l",
+      "Lateral occipitotemporal gyrus.l",
+      "Lingual gyrus.l",
+      "Lingula of cerebellum",
+      "Medial occipitotemporal gyrus (Parahippocampal*).l",
+      "Medulla oblongata.l",
+      "Midbrain.l",
+      "Middle frontal gyrus.l",
+      "Middle temporal gyrus.l",
+      "Neurohypophysis",
+      "Nodule of vermis",
+      "Occipital pole.l",
+      "Opercular part of inferior frontal gyrus.l",
+      "Optic chiasm.l",
+      "Orbital gyri (Frontomarginal gyrus and sulcus*).l",
+      "Orbital gyri.l",
+      "Orbital part of  inferior frontal gyrus.l",
+      "Paracentral gyrus and sulcus*.l",
+      "Pons.l",
+      "Postcentral gyrus.l",
+      "Posterior quadrangular lobule.l",
+      "Precentral gyrus.l",
+      "Precuneus.l",
+      "Putamen.l",
+      "Pyramis of vermis",
+      "Straight gyrus (Gyrus rectus).l",
+      "Superior colliculus.l",
+      "Superior frontal gyrus.l",
+      "Superior occipital gyri.l",
+      "Superior parietal lobule.l",
+      "Superior semilunar lobule.l",
+      "Superior temporal gyrus (Lateral part).l",
+      "Supramarginal gyrus.l",
+      "Temporal pole.l",
+      "Thalamus.l",
+      "Tonsil of cerebellum.l",
+      "Transverse frontopolar gyrus and sulcus*.l",
+      "Transverse temporal gyri.l",
+      "Triangular part of inferior frontal gyrus.l",
+      "Tuber of vermis",
+      "Uvula of vermis",
+      "Wing of central lobule.l"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.07,
+       -0.085,
+       1.52
+      ],
+      [
+       0.07,
+       0.1,
+       1.7
+      ]
+     ],
+     "organ": {
+      "tissue": {
+       "Adenohypophysis": "brain",
+       "Amygdaloid body.l": "brain",
+       "Angular gyrus.l": "brain",
+       "Anterior quadrangular lobule.l": "brain",
+       "Biventral lobule.l": "brain",
+       "Caudate nucleus.l": "brain",
+       "Central lobule": "brain",
+       "Cingulate gyrus (Posteroventral part*).l": "brain",
+       "Cingulate gyrus and sulcus (Middle anterior part).l": "brain",
+       "Cingulate gyrus and sulcus (Middle posterior part).l": "brain",
+       "Cingulate gyrus and sulcus (Posterior dorsal part).l": "brain",
+       "Corpus callosum": "brain",
+       "Culmen": "brain",
+       "Cuneus.l": "brain",
+       "Declive": "brain",
+       "Flocculus.l": "brain",
+       "Folium of vermis": "brain",
+       "Fornix.l": "brain",
+       "Gracile lobule.l": "brain",
+       "Hippocampus.l": "brain",
+       "Hypothalamus": "brain",
+       "Inferior colliculus.l": "brain",
+       "Inferior occipital gyrus and sulcus*.l": "brain",
+       "Inferior semilunar lobule.l": "brain",
+       "Inferior temporal gyrus.l": "brain",
+       "Insula (Subcentral gyrus and ant. and post. sulci*).l": "brain",
+       "Lateral occipital gyrus (Middle occipital gyrus*).l": "brain",
+       "Lateral occipitotemporal gyrus.l": "brain",
+       "Lingual gyrus.l": "brain",
+       "Lingula of cerebellum": "brain",
+       "Medial occipitotemporal gyrus (Parahippocampal*).l": "brain",
+       "Medulla oblongata.l": "brain",
+       "Midbrain.l": "brain",
+       "Middle frontal gyrus.l": "brain",
+       "Middle temporal gyrus.l": "brain",
+       "Neurohypophysis": "brain",
+       "Nodule of vermis": "brain",
+       "Occipital pole.l": "brain",
+       "Opercular part of inferior frontal gyrus.l": "brain",
+       "Optic chiasm.l": "brain",
+       "Orbital gyri (Frontomarginal gyrus and sulcus*).l": "brain",
+       "Orbital gyri.l": "brain",
+       "Orbital part of  inferior frontal gyrus.l": "brain",
+       "Paracentral gyrus and sulcus*.l": "brain",
+       "Pons.l": "brain",
+       "Postcentral gyrus.l": "brain",
+       "Posterior quadrangular lobule.l": "brain",
+       "Precentral gyrus.l": "brain",
+       "Precuneus.l": "brain",
+       "Putamen.l": "brain",
+       "Pyramis of vermis": "brain",
+       "Straight gyrus (Gyrus rectus).l": "brain",
+       "Superior colliculus.l": "brain",
+       "Superior frontal gyrus.l": "brain",
+       "Superior occipital gyri.l": "brain",
+       "Superior parietal lobule.l": "brain",
+       "Superior semilunar lobule.l": "brain",
+       "Superior temporal gyrus (Lateral part).l": "brain",
+       "Supramarginal gyrus.l": "brain",
+       "Temporal pole.l": "brain",
+       "Thalamus.l": "brain",
+       "Tonsil of cerebellum.l": "brain",
+       "Transverse frontopolar gyrus and sulcus*.l": "brain",
+       "Transverse temporal gyri.l": "brain",
+       "Triangular part of inferior frontal gyrus.l": "brain",
+       "Tuber of vermis": "brain",
+       "Uvula of vermis": "brain",
+       "Wing of central lobule.l": "brain"
+      },
+      "glow": [
+       {
+        "parts": [
+         "Pons.l",
+         "Pons.r"
+        ],
+        "color": [
+         1.0,
+         0.35,
+         0.05
+        ],
+        "keys": [
+         [
+          0,
+          0.0
+         ],
+         [
+          0.5,
+          3.0
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "V\nTRIGEMINAL",
+        "when": [
+         "L1",
+         "E1"
+        ],
+        "pins": [
+         {
+          "part": "Pons.l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         756,
+         1000
+        ],
+        "color": [
+         255,
+         130,
+         70
+        ]
+       },
+       {
+        "text": "VI\nABDUCENS",
+        "when": [
+         "L2",
+         "E2"
+        ],
+        "pins": [
+         {
+          "part": "Pons.l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         768,
+         1000
+        ],
+        "color": [
+         255,
+         130,
+         70
+        ]
+       },
+       {
+        "text": "VII\nFACIAL",
+        "when": [
+         "L3",
+         "E3"
+        ],
+        "pins": [
+         {
+          "part": "Pons.l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         803,
+         1000
+        ],
+        "color": [
+         255,
+         130,
+         70
+        ]
+       },
+       {
+        "text": "VIII\nVESTIBULOCOCHLEAR",
+        "when": [
+         "L4",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Pons.l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         665,
+         1000
+        ],
+        "color": [
+         255,
+         130,
+         70
+        ]
+       }
+      ]
+     },
+     "pin": {
+      "part": "Pons.l",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Pons.l",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.5
+    }
+   },
+   {
+    "name": "nine",
+    "label": "NINE TO TWELVE",
+    "chart": [
+     "IX · XII",
+     "IX Glossopharyngeal",
+     "X Vagus",
+     "XI Accessory",
+     "XII Hypoglossal"
+    ],
+    "sound": "none",
+    "lines": [
+     "Nine, [glossopharyngeal](ɡlˌɑːsoʊfɚɹˈɪndʒiəl): swallowing, and taste at the back of the tongue.",
+     "Ten, [vagus](vˈeɪɡəs), the wanderer: down to your heart and gut.",
+     "Eleven, accessory: shrug your shoulders.",
+     "Twelve, [hypoglossal](haɪpoʊɡlˈɑːsəl): moves your tongue.",
+     "These four go with the [medulla](mɪdˈʌlə)."
+    ],
+    "show": {
+     "model": "brain",
+     "parts": [
+      "Adenohypophysis",
+      "Amygdaloid body.l",
+      "Angular gyrus.l",
+      "Anterior quadrangular lobule.l",
+      "Biventral lobule.l",
+      "Caudate nucleus.l",
+      "Central lobule",
+      "Cingulate gyrus (Posteroventral part*).l",
+      "Cingulate gyrus and sulcus (Middle anterior part).l",
+      "Cingulate gyrus and sulcus (Middle posterior part).l",
+      "Cingulate gyrus and sulcus (Posterior dorsal part).l",
+      "Corpus callosum",
+      "Culmen",
+      "Cuneus.l",
+      "Declive",
+      "Flocculus.l",
+      "Folium of vermis",
+      "Fornix.l",
+      "Gracile lobule.l",
+      "Hippocampus.l",
+      "Hypothalamus",
+      "Inferior colliculus.l",
+      "Inferior occipital gyrus and sulcus*.l",
+      "Inferior semilunar lobule.l",
+      "Inferior temporal gyrus.l",
+      "Insula (Subcentral gyrus and ant. and post. sulci*).l",
+      "Lateral occipital gyrus (Middle occipital gyrus*).l",
+      "Lateral occipitotemporal gyrus.l",
+      "Lingual gyrus.l",
+      "Lingula of cerebellum",
+      "Medial occipitotemporal gyrus (Parahippocampal*).l",
+      "Medulla oblongata.l",
+      "Midbrain.l",
+      "Middle frontal gyrus.l",
+      "Middle temporal gyrus.l",
+      "Neurohypophysis",
+      "Nodule of vermis",
+      "Occipital pole.l",
+      "Opercular part of inferior frontal gyrus.l",
+      "Optic chiasm.l",
+      "Orbital gyri (Frontomarginal gyrus and sulcus*).l",
+      "Orbital gyri.l",
+      "Orbital part of  inferior frontal gyrus.l",
+      "Paracentral gyrus and sulcus*.l",
+      "Pons.l",
+      "Postcentral gyrus.l",
+      "Posterior quadrangular lobule.l",
+      "Precentral gyrus.l",
+      "Precuneus.l",
+      "Putamen.l",
+      "Pyramis of vermis",
+      "Straight gyrus (Gyrus rectus).l",
+      "Superior colliculus.l",
+      "Superior frontal gyrus.l",
+      "Superior occipital gyri.l",
+      "Superior parietal lobule.l",
+      "Superior semilunar lobule.l",
+      "Superior temporal gyrus (Lateral part).l",
+      "Supramarginal gyrus.l",
+      "Temporal pole.l",
+      "Thalamus.l",
+      "Tonsil of cerebellum.l",
+      "Transverse frontopolar gyrus and sulcus*.l",
+      "Transverse temporal gyri.l",
+      "Triangular part of inferior frontal gyrus.l",
+      "Tuber of vermis",
+      "Uvula of vermis",
+      "Wing of central lobule.l"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.07,
+       -0.085,
+       1.52
+      ],
+      [
+       0.07,
+       0.1,
+       1.7
+      ]
+     ],
+     "organ": {
+      "tissue": {
+       "Adenohypophysis": "brain",
+       "Amygdaloid body.l": "brain",
+       "Angular gyrus.l": "brain",
+       "Anterior quadrangular lobule.l": "brain",
+       "Biventral lobule.l": "brain",
+       "Caudate nucleus.l": "brain",
+       "Central lobule": "brain",
+       "Cingulate gyrus (Posteroventral part*).l": "brain",
+       "Cingulate gyrus and sulcus (Middle anterior part).l": "brain",
+       "Cingulate gyrus and sulcus (Middle posterior part).l": "brain",
+       "Cingulate gyrus and sulcus (Posterior dorsal part).l": "brain",
+       "Corpus callosum": "brain",
+       "Culmen": "brain",
+       "Cuneus.l": "brain",
+       "Declive": "brain",
+       "Flocculus.l": "brain",
+       "Folium of vermis": "brain",
+       "Fornix.l": "brain",
+       "Gracile lobule.l": "brain",
+       "Hippocampus.l": "brain",
+       "Hypothalamus": "brain",
+       "Inferior colliculus.l": "brain",
+       "Inferior occipital gyrus and sulcus*.l": "brain",
+       "Inferior semilunar lobule.l": "brain",
+       "Inferior temporal gyrus.l": "brain",
+       "Insula (Subcentral gyrus and ant. and post. sulci*).l": "brain",
+       "Lateral occipital gyrus (Middle occipital gyrus*).l": "brain",
+       "Lateral occipitotemporal gyrus.l": "brain",
+       "Lingual gyrus.l": "brain",
+       "Lingula of cerebellum": "brain",
+       "Medial occipitotemporal gyrus (Parahippocampal*).l": "brain",
+       "Medulla oblongata.l": "brain",
+       "Midbrain.l": "brain",
+       "Middle frontal gyrus.l": "brain",
+       "Middle temporal gyrus.l": "brain",
+       "Neurohypophysis": "brain",
+       "Nodule of vermis": "brain",
+       "Occipital pole.l": "brain",
+       "Opercular part of inferior frontal gyrus.l": "brain",
+       "Optic chiasm.l": "brain",
+       "Orbital gyri (Frontomarginal gyrus and sulcus*).l": "brain",
+       "Orbital gyri.l": "brain",
+       "Orbital part of  inferior frontal gyrus.l": "brain",
+       "Paracentral gyrus and sulcus*.l": "brain",
+       "Pons.l": "brain",
+       "Postcentral gyrus.l": "brain",
+       "Posterior quadrangular lobule.l": "brain",
+       "Precentral gyrus.l": "brain",
+       "Precuneus.l": "brain",
+       "Putamen.l": "brain",
+       "Pyramis of vermis": "brain",
+       "Straight gyrus (Gyrus rectus).l": "brain",
+       "Superior colliculus.l": "brain",
+       "Superior frontal gyrus.l": "brain",
+       "Superior occipital gyri.l": "brain",
+       "Superior parietal lobule.l": "brain",
+       "Superior semilunar lobule.l": "brain",
+       "Superior temporal gyrus (Lateral part).l": "brain",
+       "Supramarginal gyrus.l": "brain",
+       "Temporal pole.l": "brain",
+       "Thalamus.l": "brain",
+       "Tonsil of cerebellum.l": "brain",
+       "Transverse frontopolar gyrus and sulcus*.l": "brain",
+       "Transverse temporal gyri.l": "brain",
+       "Triangular part of inferior frontal gyrus.l": "brain",
+       "Tuber of vermis": "brain",
+       "Uvula of vermis": "brain",
+       "Wing of central lobule.l": "brain"
+      },
+      "glow": [
+       {
+        "parts": [
+         "Medulla oblongata.l",
+         "Medulla oblongata.r"
+        ],
+        "color": [
+         1.0,
+         0.15,
+         0.6
+        ],
+        "keys": [
+         [
+          0,
+          0.0
+         ],
+         [
+          0.5,
+          3.0
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "IX\nGLOSSOPHARYNGEAL",
+        "when": [
+         "L1",
+         "E1"
+        ],
+        "pins": [
+         {
+          "part": "Medulla oblongata.l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         670,
+         1000
+        ],
+        "color": [
+         255,
+         120,
+         175
+        ]
+       },
+       {
+        "text": "X\nVAGUS",
+        "when": [
+         "L2",
+         "E2"
+        ],
+        "pins": [
+         {
+          "part": "Medulla oblongata.l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         806,
+         1000
+        ],
+        "color": [
+         255,
+         120,
+         175
+        ]
+       },
+       {
+        "text": "XI\nACCESSORY",
+        "when": [
+         "L3",
+         "E3"
+        ],
+        "pins": [
+         {
+          "part": "Medulla oblongata.l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         759,
+         1000
+        ],
+        "color": [
+         255,
+         120,
+         175
+        ]
+       },
+       {
+        "text": "XII\nHYPOGLOSSAL",
+        "when": [
+         "L4",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Medulla oblongata.l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         734,
+         1000
+        ],
+        "color": [
+         255,
+         120,
+         175
+        ]
+       }
+      ]
+     },
+     "pin": {
+      "part": "Medulla oblongata.l",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Medulla oblongata.l",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.5
+    }
+   },
+   {
+    "name": "rule",
+    "label": "RULE OF FOUR",
+    "chart": [
+     "Rule of four",
+     "2 above the stem",
+     "2 midbrain",
+     "4 pons",
+     "4 medulla"
+    ],
+    "sound": "none",
+    "lines": [
+     "Rule of four: two above the brainstem, two at the midbrain,",
+     "four at the [pons](pˈɑːnz), four at the [medulla](mɪdˈʌlə)."
+    ],
+    "show": {
+     "model": "brain",
+     "parts": [
+      "Adenohypophysis",
+      "Amygdaloid body.l",
+      "Angular gyrus.l",
+      "Anterior quadrangular lobule.l",
+      "Biventral lobule.l",
+      "Caudate nucleus.l",
+      "Central lobule",
+      "Cingulate gyrus (Posteroventral part*).l",
+      "Cingulate gyrus and sulcus (Middle anterior part).l",
+      "Cingulate gyrus and sulcus (Middle posterior part).l",
+      "Cingulate gyrus and sulcus (Posterior dorsal part).l",
+      "Corpus callosum",
+      "Culmen",
+      "Cuneus.l",
+      "Declive",
+      "Flocculus.l",
+      "Folium of vermis",
+      "Fornix.l",
+      "Gracile lobule.l",
+      "Hippocampus.l",
+      "Hypothalamus",
+      "Inferior colliculus.l",
+      "Inferior occipital gyrus and sulcus*.l",
+      "Inferior semilunar lobule.l",
+      "Inferior temporal gyrus.l",
+      "Insula (Subcentral gyrus and ant. and post. sulci*).l",
+      "Lateral occipital gyrus (Middle occipital gyrus*).l",
+      "Lateral occipitotemporal gyrus.l",
+      "Lingual gyrus.l",
+      "Lingula of cerebellum",
+      "Medial occipitotemporal gyrus (Parahippocampal*).l",
+      "Medulla oblongata.l",
+      "Midbrain.l",
+      "Middle frontal gyrus.l",
+      "Middle temporal gyrus.l",
+      "Neurohypophysis",
+      "Nodule of vermis",
+      "Occipital pole.l",
+      "Opercular part of inferior frontal gyrus.l",
+      "Optic chiasm.l",
+      "Orbital gyri (Frontomarginal gyrus and sulcus*).l",
+      "Orbital gyri.l",
+      "Orbital part of  inferior frontal gyrus.l",
+      "Paracentral gyrus and sulcus*.l",
+      "Pons.l",
+      "Postcentral gyrus.l",
+      "Posterior quadrangular lobule.l",
+      "Precentral gyrus.l",
+      "Precuneus.l",
+      "Putamen.l",
+      "Pyramis of vermis",
+      "Straight gyrus (Gyrus rectus).l",
+      "Superior colliculus.l",
+      "Superior frontal gyrus.l",
+      "Superior occipital gyri.l",
+      "Superior parietal lobule.l",
+      "Superior semilunar lobule.l",
+      "Superior temporal gyrus (Lateral part).l",
+      "Supramarginal gyrus.l",
+      "Temporal pole.l",
+      "Thalamus.l",
+      "Tonsil of cerebellum.l",
+      "Transverse frontopolar gyrus and sulcus*.l",
+      "Transverse temporal gyri.l",
+      "Triangular part of inferior frontal gyrus.l",
+      "Tuber of vermis",
+      "Uvula of vermis",
+      "Wing of central lobule.l"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.07,
+       -0.085,
+       1.52
+      ],
+      [
+       0.07,
+       0.1,
+       1.7
+      ]
+     ],
+     "organ": {
+      "tissue": {
+       "Adenohypophysis": "brain",
+       "Amygdaloid body.l": "brain",
+       "Angular gyrus.l": "brain",
+       "Anterior quadrangular lobule.l": "brain",
+       "Biventral lobule.l": "brain",
+       "Caudate nucleus.l": "brain",
+       "Central lobule": "brain",
+       "Cingulate gyrus (Posteroventral part*).l": "brain",
+       "Cingulate gyrus and sulcus (Middle anterior part).l": "brain",
+       "Cingulate gyrus and sulcus (Middle posterior part).l": "brain",
+       "Cingulate gyrus and sulcus (Posterior dorsal part).l": "brain",
+       "Corpus callosum": "brain",
+       "Culmen": "brain",
+       "Cuneus.l": "brain",
+       "Declive": "brain",
+       "Flocculus.l": "brain",
+       "Folium of vermis": "brain",
+       "Fornix.l": "brain",
+       "Gracile lobule.l": "brain",
+       "Hippocampus.l": "brain",
+       "Hypothalamus": "brain",
+       "Inferior colliculus.l": "brain",
+       "Inferior occipital gyrus and sulcus*.l": "brain",
+       "Inferior semilunar lobule.l": "brain",
+       "Inferior temporal gyrus.l": "brain",
+       "Insula (Subcentral gyrus and ant. and post. sulci*).l": "brain",
+       "Lateral occipital gyrus (Middle occipital gyrus*).l": "brain",
+       "Lateral occipitotemporal gyrus.l": "brain",
+       "Lingual gyrus.l": "brain",
+       "Lingula of cerebellum": "brain",
+       "Medial occipitotemporal gyrus (Parahippocampal*).l": "brain",
+       "Medulla oblongata.l": "brain",
+       "Midbrain.l": "brain",
+       "Middle frontal gyrus.l": "brain",
+       "Middle temporal gyrus.l": "brain",
+       "Neurohypophysis": "brain",
+       "Nodule of vermis": "brain",
+       "Occipital pole.l": "brain",
+       "Opercular part of inferior frontal gyrus.l": "brain",
+       "Optic chiasm.l": "brain",
+       "Orbital gyri (Frontomarginal gyrus and sulcus*).l": "brain",
+       "Orbital gyri.l": "brain",
+       "Orbital part of  inferior frontal gyrus.l": "brain",
+       "Paracentral gyrus and sulcus*.l": "brain",
+       "Pons.l": "brain",
+       "Postcentral gyrus.l": "brain",
+       "Posterior quadrangular lobule.l": "brain",
+       "Precentral gyrus.l": "brain",
+       "Precuneus.l": "brain",
+       "Putamen.l": "brain",
+       "Pyramis of vermis": "brain",
+       "Straight gyrus (Gyrus rectus).l": "brain",
+       "Superior colliculus.l": "brain",
+       "Superior frontal gyrus.l": "brain",
+       "Superior occipital gyri.l": "brain",
+       "Superior parietal lobule.l": "brain",
+       "Superior semilunar lobule.l": "brain",
+       "Superior temporal gyrus (Lateral part).l": "brain",
+       "Supramarginal gyrus.l": "brain",
+       "Temporal pole.l": "brain",
+       "Thalamus.l": "brain",
+       "Tonsil of cerebellum.l": "brain",
+       "Transverse frontopolar gyrus and sulcus*.l": "brain",
+       "Transverse temporal gyri.l": "brain",
+       "Triangular part of inferior frontal gyrus.l": "brain",
+       "Tuber of vermis": "brain",
+       "Uvula of vermis": "brain",
+       "Wing of central lobule.l": "brain"
+      },
+      "glow": [
+       {
+        "parts": [
+         "Straight gyrus (Gyrus rectus).l",
+         "Straight gyrus (Gyrus rectus).r",
+         "Optic chiasm.l",
+         "Optic chiasm.r"
+        ],
+        "color": [
+         0.1,
+         0.8,
+         1.0
+        ],
+        "keys": [
+         [
+          "L1+0.9",
+          0.0
+         ],
+         [
+          "L1+1.4",
+          3.0
+         ]
+        ]
+       },
+       {
+        "parts": [
+         "Midbrain.l",
+         "Midbrain.r"
+        ],
+        "color": [
+         1.0,
+         0.85,
+         0.1
+        ],
+        "keys": [
+         [
+          "L1+2.1",
+          0.0
+         ],
+         [
+          "L1+2.6",
+          3.0
+         ]
+        ]
+       },
+       {
+        "parts": [
+         "Pons.l",
+         "Pons.r"
+        ],
+        "color": [
+         1.0,
+         0.35,
+         0.05
+        ],
+        "keys": [
+         [
+          "L2",
+          0.0
+         ],
+         [
+          "L2+0.5",
+          3.0
+         ]
+        ]
+       },
+       {
+        "parts": [
+         "Medulla oblongata.l",
+         "Medulla oblongata.r"
+        ],
+        "color": [
+         1.0,
+         0.15,
+         0.6
+        ],
+        "keys": [
+         [
+          "L2+1.2",
+          0.0
+         ],
+         [
+          "L2+1.7",
+          3.0
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "2 ABOVE THE STEM\nI, II",
+        "when": [
+         "L1+0.9",
+         "L1+2.1"
+        ],
+        "pins": [
+         {
+          "part": "Straight gyrus (Gyrus rectus).l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         480,
+         330
+        ],
+        "color": [
+         110,
+         215,
+         255
+        ]
+       },
+       {
+        "text": "2 AT THE MIDBRAIN\nIII, IV",
+        "when": [
+         "L1+2.1",
+         "L2"
+        ],
+        "pins": [
+         {
+          "part": "Midbrain.l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         480,
+         330
+        ],
+        "color": [
+         255,
+         200,
+         70
+        ]
+       },
+       {
+        "text": "4 AT THE PONS\nV, VI, VII, VIII",
+        "when": [
+         "L2",
+         "L2+1.2"
+        ],
+        "pins": [
+         {
+          "part": "Pons.l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         480,
+         330
+        ],
+        "color": [
+         255,
+         130,
+         70
+        ]
+       },
+       {
+        "text": "4 AT THE MEDULLA\nIX, X, XI, XII",
+        "when": [
+         "L2+1.2",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Medulla oblongata.l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         480,
+         330
+        ],
+        "color": [
+         255,
+         120,
+         175
+        ]
+       }
+      ]
+     },
+     "pin": {
+      "part": "Pons.l",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Pons.l",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.8,
+     "chart_t": 1.5
+    }
+   },
+   {
+    "name": "mnemonic",
+    "label": "MNEMONIC",
+    "chart": [
+     "Mnemonic",
+     "Oh Oh Oh To Touch",
+     "And Feel Very Good",
+     "Velvet Such Heaven"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Mnemonic](nɪmˈɑːnɪk). Oh, Oh, Oh, To Touch And Feel Very Good Velvet. Such Heaven."
+    ],
+    "show": {
+     "model": "brain",
+     "parts": [
+      "Adenohypophysis",
+      "Amygdaloid body.l",
+      "Angular gyrus.l",
+      "Anterior quadrangular lobule.l",
+      "Biventral lobule.l",
+      "Caudate nucleus.l",
+      "Central lobule",
+      "Cingulate gyrus (Posteroventral part*).l",
+      "Cingulate gyrus and sulcus (Middle anterior part).l",
+      "Cingulate gyrus and sulcus (Middle posterior part).l",
+      "Cingulate gyrus and sulcus (Posterior dorsal part).l",
+      "Corpus callosum",
+      "Culmen",
+      "Cuneus.l",
+      "Declive",
+      "Flocculus.l",
+      "Folium of vermis",
+      "Fornix.l",
+      "Gracile lobule.l",
+      "Hippocampus.l",
+      "Hypothalamus",
+      "Inferior colliculus.l",
+      "Inferior occipital gyrus and sulcus*.l",
+      "Inferior semilunar lobule.l",
+      "Inferior temporal gyrus.l",
+      "Insula (Subcentral gyrus and ant. and post. sulci*).l",
+      "Lateral occipital gyrus (Middle occipital gyrus*).l",
+      "Lateral occipitotemporal gyrus.l",
+      "Lingual gyrus.l",
+      "Lingula of cerebellum",
+      "Medial occipitotemporal gyrus (Parahippocampal*).l",
+      "Medulla oblongata.l",
+      "Midbrain.l",
+      "Middle frontal gyrus.l",
+      "Middle temporal gyrus.l",
+      "Neurohypophysis",
+      "Nodule of vermis",
+      "Occipital pole.l",
+      "Opercular part of inferior frontal gyrus.l",
+      "Optic chiasm.l",
+      "Orbital gyri (Frontomarginal gyrus and sulcus*).l",
+      "Orbital gyri.l",
+      "Orbital part of  inferior frontal gyrus.l",
+      "Paracentral gyrus and sulcus*.l",
+      "Pons.l",
+      "Postcentral gyrus.l",
+      "Posterior quadrangular lobule.l",
+      "Precentral gyrus.l",
+      "Precuneus.l",
+      "Putamen.l",
+      "Pyramis of vermis",
+      "Straight gyrus (Gyrus rectus).l",
+      "Superior colliculus.l",
+      "Superior frontal gyrus.l",
+      "Superior occipital gyri.l",
+      "Superior parietal lobule.l",
+      "Superior semilunar lobule.l",
+      "Superior temporal gyrus (Lateral part).l",
+      "Supramarginal gyrus.l",
+      "Temporal pole.l",
+      "Thalamus.l",
+      "Tonsil of cerebellum.l",
+      "Transverse frontopolar gyrus and sulcus*.l",
+      "Transverse temporal gyri.l",
+      "Triangular part of inferior frontal gyrus.l",
+      "Tuber of vermis",
+      "Uvula of vermis",
+      "Wing of central lobule.l"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.07,
+       -0.085,
+       1.52
+      ],
+      [
+       0.07,
+       0.1,
+       1.7
+      ]
+     ],
+     "organ": {
+      "tissue": {
+       "Adenohypophysis": "brain",
+       "Amygdaloid body.l": "brain",
+       "Angular gyrus.l": "brain",
+       "Anterior quadrangular lobule.l": "brain",
+       "Biventral lobule.l": "brain",
+       "Caudate nucleus.l": "brain",
+       "Central lobule": "brain",
+       "Cingulate gyrus (Posteroventral part*).l": "brain",
+       "Cingulate gyrus and sulcus (Middle anterior part).l": "brain",
+       "Cingulate gyrus and sulcus (Middle posterior part).l": "brain",
+       "Cingulate gyrus and sulcus (Posterior dorsal part).l": "brain",
+       "Corpus callosum": "brain",
+       "Culmen": "brain",
+       "Cuneus.l": "brain",
+       "Declive": "brain",
+       "Flocculus.l": "brain",
+       "Folium of vermis": "brain",
+       "Fornix.l": "brain",
+       "Gracile lobule.l": "brain",
+       "Hippocampus.l": "brain",
+       "Hypothalamus": "brain",
+       "Inferior colliculus.l": "brain",
+       "Inferior occipital gyrus and sulcus*.l": "brain",
+       "Inferior semilunar lobule.l": "brain",
+       "Inferior temporal gyrus.l": "brain",
+       "Insula (Subcentral gyrus and ant. and post. sulci*).l": "brain",
+       "Lateral occipital gyrus (Middle occipital gyrus*).l": "brain",
+       "Lateral occipitotemporal gyrus.l": "brain",
+       "Lingual gyrus.l": "brain",
+       "Lingula of cerebellum": "brain",
+       "Medial occipitotemporal gyrus (Parahippocampal*).l": "brain",
+       "Medulla oblongata.l": "brain",
+       "Midbrain.l": "brain",
+       "Middle frontal gyrus.l": "brain",
+       "Middle temporal gyrus.l": "brain",
+       "Neurohypophysis": "brain",
+       "Nodule of vermis": "brain",
+       "Occipital pole.l": "brain",
+       "Opercular part of inferior frontal gyrus.l": "brain",
+       "Optic chiasm.l": "brain",
+       "Orbital gyri (Frontomarginal gyrus and sulcus*).l": "brain",
+       "Orbital gyri.l": "brain",
+       "Orbital part of  inferior frontal gyrus.l": "brain",
+       "Paracentral gyrus and sulcus*.l": "brain",
+       "Pons.l": "brain",
+       "Postcentral gyrus.l": "brain",
+       "Posterior quadrangular lobule.l": "brain",
+       "Precentral gyrus.l": "brain",
+       "Precuneus.l": "brain",
+       "Putamen.l": "brain",
+       "Pyramis of vermis": "brain",
+       "Straight gyrus (Gyrus rectus).l": "brain",
+       "Superior colliculus.l": "brain",
+       "Superior frontal gyrus.l": "brain",
+       "Superior occipital gyri.l": "brain",
+       "Superior parietal lobule.l": "brain",
+       "Superior semilunar lobule.l": "brain",
+       "Superior temporal gyrus (Lateral part).l": "brain",
+       "Supramarginal gyrus.l": "brain",
+       "Temporal pole.l": "brain",
+       "Thalamus.l": "brain",
+       "Tonsil of cerebellum.l": "brain",
+       "Transverse frontopolar gyrus and sulcus*.l": "brain",
+       "Transverse temporal gyri.l": "brain",
+       "Triangular part of inferior frontal gyrus.l": "brain",
+       "Tuber of vermis": "brain",
+       "Uvula of vermis": "brain",
+       "Wing of central lobule.l": "brain"
+      },
+      "glow": [
+       {
+        "parts": [
+         "Straight gyrus (Gyrus rectus).l",
+         "Straight gyrus (Gyrus rectus).r",
+         "Optic chiasm.l",
+         "Optic chiasm.r"
+        ],
+        "color": [
+         0.1,
+         0.8,
+         1.0
+        ],
+        "keys": [
+         [
+          "L1+0.9",
+          0.0
+         ],
+         [
+          "L1+1.4",
+          3.0
+         ]
+        ]
+       },
+       {
+        "parts": [
+         "Midbrain.l",
+         "Midbrain.r"
+        ],
+        "color": [
+         1.0,
+         0.85,
+         0.1
+        ],
+        "keys": [
+         [
+          "L1+1.6",
+          0.0
+         ],
+         [
+          "L1+2.1",
+          3.0
+         ]
+        ]
+       },
+       {
+        "parts": [
+         "Pons.l",
+         "Pons.r"
+        ],
+        "color": [
+         1.0,
+         0.35,
+         0.05
+        ],
+        "keys": [
+         [
+          "L1+2.4",
+          0.0
+         ],
+         [
+          "L1+2.9",
+          3.0
+         ]
+        ]
+       },
+       {
+        "parts": [
+         "Medulla oblongata.l",
+         "Medulla oblongata.r"
+        ],
+        "color": [
+         1.0,
+         0.15,
+         0.6
+        ],
+        "keys": [
+         [
+          "L1+3.5",
+          0.0
+         ],
+         [
+          "L1+4",
+          3.0
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "OH, OH\nI, II",
+        "when": [
+         "L1+0.9",
+         "L1+1.6"
+        ],
+        "pins": [
+         {
+          "part": "Straight gyrus (Gyrus rectus).l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         480,
+         330
+        ],
+        "color": [
+         110,
+         215,
+         255
+        ]
+       },
+       {
+        "text": "OH, TO\nIII, IV",
+        "when": [
+         "L1+1.6",
+         "L1+2.4"
+        ],
+        "pins": [
+         {
+          "part": "Midbrain.l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         480,
+         330
+        ],
+        "color": [
+         255,
+         200,
+         70
+        ]
+       },
+       {
+        "text": "TOUCH AND FEEL VERY\nV, VI, VII, VIII",
+        "when": [
+         "L1+2.4",
+         "L1+3.5"
+        ],
+        "pins": [
+         {
+          "part": "Pons.l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         480,
+         330
+        ],
+        "color": [
+         255,
+         130,
+         70
+        ]
+       },
+       {
+        "text": "GOOD VELVET SUCH HEAVEN\nIX, X, XI, XII",
+        "when": [
+         "L1+3.5",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Medulla oblongata.l",
+          "at": [
+           0.5,
+           0.5,
+           0.5
+          ]
+         }
+        ],
+        "place": [
+         480,
+         330
+        ],
+        "color": [
+         255,
+         120,
+         175
+        ]
+       }
+      ]
+     },
+     "pin": {
+      "part": "Pons.l",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Pons.l",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.8,
+     "chart_t": 1.5
+    }
+   }
+  ],
+  "outro": [
+   "Which nerve did *you* forget?",
+   "Save this for your exam, and follow for [#37](nˈʌmbɚ θˈɜːɾi sˈɛvən): sensory or motor.",
+   "Send this to your study group before the nervous system exam."
+  ],
+  "grid_title": "12 CRANIAL NERVES",
+  "why": "There are twelve pairs of cranial nerves, numbered with Roman numerals I to XII in the order they attach to the brain from front to back. I olfactory (smell); II optic (vision); III oculomotor and IV trochlear (both move the eyes); V trigeminal (sensation of the face, and the muscles of chewing); VI abducens (turns the eye outward); VII facial (mainly the muscles of facial expression); VIII vestibulocochlear (hearing and balance); IX glossopharyngeal (swallowing, and taste from the back third of the tongue, among other jobs); X vagus (the 'wanderer': parasympathetic fibers to the heart and the gut); XI accessory (shrugging the shoulders: trapezius and sternocleidomastoid); XII hypoglossal (moves the tongue). A teaching grouping, the 'rule of four', pairs them with levels of the brain: I and II attach above the brainstem (the olfactory bulb under the frontal lobe, the optic nerve at the optic chiasm); III and IV at the midbrain; V to VIII are taught with the pons; IX to XII with the medulla. It is a simplification: VI, VII and VIII emerge near where the pons meets the medulla, and the accessory nerve's spinal root comes from the upper spinal cord. Mnemonic for the names in order: 'Oh, Oh, Oh, To Touch And Feel Very Good Velvet. Such Heaven.' (olfactory, optic, oculomotor, trochlear, trigeminal, abducens, facial, vestibulocochlear, glossopharyngeal, vagus, spinal accessory, hypoglossal). In the video the 3D brain has no nerves (the model has none): each colour lights the part of the brain the group is taught with.",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-1-the-embryologic-perspective",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-6-testing-the-cranial-nerves",
+   "https://www.ncbi.nlm.nih.gov/books/NBK538243/",
+   "https://teachmeanatomy.info/neuroanatomy/cranial-nerves/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your study group before the nervous system exam 📚",
+  "music": "lofi-3",
+  "caption_extra": "Never Mix Them Up Again #36. Follow for #37 👀",
+  "goal": "study",
+  "value": true
+ }
+]
