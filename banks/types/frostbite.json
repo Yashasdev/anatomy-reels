@@ -1,0 +1,930 @@
+[
+ {
+  "id": "fmt-types-97",
+  "scene": "parts",
+  "for": "Anyone who lives with real winters, skis, snowboards, hikes or works outside, and the TikTok viewers of the burn degrees video. They send it to the friend who skis without gloves (help: the warming rules, warm water not hot and no rubbing, are things people get wrong), and students save the chart: the degrees by skin layer.",
+  "goal": "study",
+  "experiment": {
+   "variable": "TikTok sequel: a visceral body topic that hit on TikTok (not Instagram), made 61-75 s long so it qualifies for TikTok's Creator Rewards (over 1 minute)",
+   "compare_with": [
+    "fmt-types-27 (Every degree of burn: 164K TikTok views, 3.2K Instagram)"
+   ],
+   "hypothesis": "The burn video's skin block and its degree-by-depth structure carry over to frostbite, a winter topic in December; the calm first-aid lines (warm water, no rubbing) drive saves and sends.",
+   "judge": "TikTok at 1 and 3 days: views and % watched against TikTok's own median (anatomy/hits.py per platform), then shares; Instagram judged separately."
+  },
+  "title": "Frostnip and every degree of frostbite: 5 cold injuries, by depth",
+  "question": "Have you ever had frostnip?",
+  "hook": "Every degree of frostbite. The deepest one can reach the bone.",
+  "hook_title": "EVERY DEGREE OF FROSTBITE",
+  "intro": "Frostnip, the warning stage, then the 4 degrees of frostbite: 5 in all.",
+  "flash": [
+   "first",
+   "second",
+   "third",
+   "fourth"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "types": [
+   {
+    "name": "frostnip",
+    "label": "FROSTNIP",
+    "chart": [
+     "Frostnip",
+     "no lasting damage"
+    ],
+    "sound": "none",
+    "lines": [
+     "Frostnip. Cold skin turns pale, stings, then goes numb.",
+     "Nothing freezes, and it leaves no lasting damage."
+    ],
+    "show": {
+     "model": "skin",
+     "parts": [
+      "Epidermis",
+      "Epidermis burn",
+      "Dermis",
+      "Dermis burn",
+      "Fat",
+      "Fat burn",
+      "Muscle",
+      "Muscle burn",
+      "Bone",
+      "Bone burn",
+      "Nerve",
+      "Hair",
+      "Hair burn",
+      "Follicle",
+      "Follicle burn",
+      "Gland",
+      "Artery",
+      "Artery burn",
+      "Vein",
+      "Vein burn"
+     ],
+     "orient": [
+      30,
+      0,
+      22
+     ],
+     "frame": [
+      [
+       -0.042,
+       -0.03,
+       -0.05
+      ],
+      [
+       0.042,
+       0.03,
+       0.004
+      ]
+     ],
+     "focus": {
+      "xyz": [
+       0.0,
+       -0.02,
+       -0.012
+      ]
+     },
+     "zoom": 0.6,
+     "tint": [
+      {
+       "parts": [
+        "Epidermis burn"
+       ],
+       "to": [
+        0.82,
+        0.76,
+        0.74
+       ],
+       "at": [
+        0.0,
+        0.8
+       ]
+      },
+      {
+       "parts": [
+        "Epidermis burn"
+       ],
+       "to": [
+        0.78,
+        0.42,
+        0.36
+       ],
+       "at": [
+        1.6,
+        2.6
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       0.0,
+       -0.03,
+       -0.0015
+      ]
+     },
+     "chart_t": 2.2
+    }
+   },
+   {
+    "name": "first",
+    "label": "FIRST DEGREE",
+    "chart": [
+     "First degree",
+     "top layer freezes"
+    ],
+    "sound": "none",
+    "lines": [
+     "First degree. Ice crystals form in the top layer of skin,",
+     "and pull the water out of its cells.",
+     "The skin turns white or grayish-yellow, hard and numb."
+    ],
+    "show": {
+     "model": "skin",
+     "parts": [
+      "Epidermis",
+      "Epidermis burn",
+      "Dermis",
+      "Dermis burn",
+      "Fat",
+      "Fat burn",
+      "Muscle",
+      "Muscle burn",
+      "Bone",
+      "Bone burn",
+      "Nerve",
+      "Hair",
+      "Hair burn",
+      "Follicle",
+      "Follicle burn",
+      "Gland",
+      "Artery",
+      "Artery burn",
+      "Vein",
+      "Vein burn"
+     ],
+     "orient": [
+      30,
+      0,
+      22
+     ],
+     "frame": [
+      [
+       -0.042,
+       -0.03,
+       -0.05
+      ],
+      [
+       0.042,
+       0.03,
+       0.004
+      ]
+     ],
+     "focus": {
+      "xyz": [
+       0.0,
+       -0.02,
+       -0.012
+      ]
+     },
+     "zoom": 0.6,
+     "tint": [
+      {
+       "parts": [
+        "Epidermis burn"
+       ],
+       "to": [
+        0.84,
+        0.82,
+        0.74
+       ],
+       "at": [
+        0.3,
+        1.2
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       0.0,
+       -0.03,
+       -0.0015
+      ]
+     },
+     "chart_t": 2.4,
+     "blobs": [
+      {
+       "name": "Ice 1",
+       "at": {
+        "xyz": [
+         -0.013,
+         -0.0302,
+         -0.0012
+        ]
+       },
+       "size": [
+        0.0013,
+        0.0007,
+        0.0013
+       ],
+       "kind": "disc",
+       "grow": [
+        0.0,
+        0.6
+       ]
+      },
+      {
+       "name": "Ice 2",
+       "at": {
+        "xyz": [
+         -0.0075,
+         -0.0302,
+         -0.0022
+        ]
+       },
+       "size": [
+        0.0013,
+        0.0007,
+        0.0013
+       ],
+       "kind": "disc",
+       "grow": [
+        0.25,
+        0.85
+       ]
+      },
+      {
+       "name": "Ice 3",
+       "at": {
+        "xyz": [
+         -0.002,
+         -0.0302,
+         -0.0011
+        ]
+       },
+       "size": [
+        0.0013,
+        0.0007,
+        0.0013
+       ],
+       "kind": "disc",
+       "grow": [
+        0.5,
+        1.1
+       ]
+      },
+      {
+       "name": "Ice 4",
+       "at": {
+        "xyz": [
+         0.0035,
+         -0.0302,
+         -0.0023
+        ]
+       },
+       "size": [
+        0.0013,
+        0.0007,
+        0.0013
+       ],
+       "kind": "disc",
+       "grow": [
+        0.75,
+        1.35
+       ]
+      },
+      {
+       "name": "Ice 5",
+       "at": {
+        "xyz": [
+         0.009,
+         -0.0302,
+         -0.0013
+        ]
+       },
+       "size": [
+        0.0013,
+        0.0007,
+        0.0013
+       ],
+       "kind": "disc",
+       "grow": [
+        1.0,
+        1.6
+       ]
+      },
+      {
+       "name": "Ice 6",
+       "at": {
+        "xyz": [
+         0.014,
+         -0.0302,
+         -0.0021
+        ]
+       },
+       "size": [
+        0.0013,
+        0.0007,
+        0.0013
+       ],
+       "kind": "disc",
+       "grow": [
+        1.25,
+        1.85
+       ]
+      },
+      {
+       "name": "Ice 7",
+       "at": {
+        "xyz": [
+         0.0,
+         -0.0302,
+         -0.0028
+        ]
+       },
+       "size": [
+        0.0013,
+        0.0007,
+        0.0013
+       ],
+       "kind": "disc",
+       "grow": [
+        1.5,
+        2.1
+       ]
+      }
+     ],
+     "flash_window": [
+      0.6,
+      1.4
+     ]
+    }
+   },
+   {
+    "name": "second",
+    "label": "SECOND DEGREE",
+    "chart": [
+     "Second degree",
+     "clear blisters"
+    ],
+    "sound": "none",
+    "lines": [
+     "Second degree. The freeze reaches the upper dermis, the layer below.",
+     "Within a day or two of warming up, blisters of clear or milky fluid form."
+    ],
+    "show": {
+     "model": "skin",
+     "parts": [
+      "Epidermis",
+      "Epidermis burn",
+      "Dermis",
+      "Dermis burn",
+      "Fat",
+      "Fat burn",
+      "Muscle",
+      "Muscle burn",
+      "Bone",
+      "Bone burn",
+      "Nerve",
+      "Hair",
+      "Hair burn",
+      "Follicle",
+      "Follicle burn",
+      "Gland",
+      "Artery",
+      "Artery burn",
+      "Vein",
+      "Vein burn"
+     ],
+     "orient": [
+      30,
+      0,
+      22
+     ],
+     "frame": [
+      [
+       -0.042,
+       -0.03,
+       -0.05
+      ],
+      [
+       0.042,
+       0.03,
+       0.004
+      ]
+     ],
+     "focus": {
+      "xyz": [
+       0.0,
+       -0.02,
+       -0.012
+      ]
+     },
+     "zoom": 0.6,
+     "tint": [
+      {
+       "parts": [
+        "Epidermis burn"
+       ],
+       "to": [
+        0.84,
+        0.82,
+        0.74
+       ],
+       "at": [
+        -1,
+        0
+       ]
+      },
+      {
+       "parts": [
+        "Dermis burn"
+       ],
+       "to": [
+        0.86,
+        0.74,
+        0.72
+       ],
+       "at": [
+        0.0,
+        1.0
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       0.0,
+       -0.03,
+       -0.006
+      ]
+     },
+     "chart_t": 2.6,
+     "blobs": [
+      {
+       "name": "Blister 1",
+       "at": {
+        "xyz": [
+         -0.006,
+         -0.008,
+         0.0
+        ]
+       },
+       "size": [
+        0.0075,
+        0.006,
+        0.00375
+       ],
+       "kind": "blister",
+       "grow": [
+        0.8,
+        1.4
+       ]
+      },
+      {
+       "name": "Blister 2",
+       "at": {
+        "xyz": [
+         0.008,
+         0.003,
+         0.0
+        ]
+       },
+       "size": [
+        0.006,
+        0.0048,
+        0.003
+       ],
+       "kind": "blister",
+       "grow": [
+        1.05,
+        1.65
+       ]
+      },
+      {
+       "name": "Blister 3",
+       "at": {
+        "xyz": [
+         -0.001,
+         0.013,
+         0.0
+        ]
+       },
+       "size": [
+        0.005,
+        0.004,
+        0.0025
+       ],
+       "kind": "blister",
+       "grow": [
+        1.3,
+        1.9
+       ]
+      }
+     ],
+     "flash_window": [
+      1.0,
+      1.8
+     ]
+    }
+   },
+   {
+    "name": "third",
+    "label": "THIRD DEGREE",
+    "chart": [
+     "Third degree",
+     "blood blisters"
+    ],
+    "sound": "none",
+    "lines": [
+     "Third degree goes all the way through the skin.",
+     "Blood-filled blisters form,",
+     "and over days to weeks, the skin hardens into a black crust."
+    ],
+    "show": {
+     "model": "skin",
+     "parts": [
+      "Epidermis",
+      "Epidermis burn",
+      "Dermis",
+      "Dermis burn",
+      "Fat",
+      "Fat burn",
+      "Muscle",
+      "Muscle burn",
+      "Bone",
+      "Bone burn",
+      "Nerve",
+      "Hair",
+      "Hair burn",
+      "Follicle",
+      "Follicle burn",
+      "Gland",
+      "Artery",
+      "Artery burn",
+      "Vein",
+      "Vein burn"
+     ],
+     "orient": [
+      30,
+      0,
+      22
+     ],
+     "frame": [
+      [
+       -0.042,
+       -0.03,
+       -0.05
+      ],
+      [
+       0.042,
+       0.03,
+       0.004
+      ]
+     ],
+     "focus": {
+      "xyz": [
+       0.0,
+       -0.02,
+       -0.012
+      ]
+     },
+     "zoom": 0.6,
+     "tint": [
+      {
+       "parts": [
+        "Epidermis burn"
+       ],
+       "to": [
+        0.84,
+        0.82,
+        0.74
+       ],
+       "at": [
+        -1,
+        0
+       ]
+      },
+      {
+       "parts": [
+        "Dermis burn"
+       ],
+       "to": [
+        0.84,
+        0.82,
+        0.74
+       ],
+       "at": [
+        0.0,
+        0.8
+       ]
+      },
+      {
+       "parts": [
+        "Hair burn",
+        "Follicle burn",
+        "Artery burn",
+        "Vein burn"
+       ],
+       "to": [
+        0.35,
+        0.32,
+        0.3
+       ],
+       "at": [
+        0.2,
+        1.0
+       ]
+      },
+      {
+       "parts": [
+        "Nerve"
+       ],
+       "to": [
+        0.25,
+        0.2,
+        0.16
+       ],
+       "at": [
+        0.4,
+        1.2
+       ]
+      },
+      {
+       "parts": [
+        "Epidermis burn"
+       ],
+       "to": [
+        0.1,
+        0.07,
+        0.06
+       ],
+       "at": [
+        2.4,
+        3.6
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       0.0,
+       -0.03,
+       -0.008
+      ]
+     },
+     "chart_t": 3.0,
+     "blobs": [
+      {
+       "name": "Blood blister 1",
+       "at": {
+        "xyz": [
+         -0.006,
+         -0.008,
+         0.0
+        ]
+       },
+       "size": [
+        0.006,
+        0.0048000000000000004,
+        0.003
+       ],
+       "kind": "cell",
+       "grow": [
+        0.8,
+        1.4
+       ]
+      },
+      {
+       "name": "Blood blister 2",
+       "at": {
+        "xyz": [
+         0.008,
+         0.003,
+         0.0
+        ]
+       },
+       "size": [
+        0.0048000000000000004,
+        0.0038399999999999997,
+        0.0024000000000000002
+       ],
+       "kind": "cell",
+       "grow": [
+        1.05,
+        1.65
+       ]
+      },
+      {
+       "name": "Blood blister 3",
+       "at": {
+        "xyz": [
+         -0.001,
+         0.013,
+         0.0
+        ]
+       },
+       "size": [
+        0.004,
+        0.0032,
+        0.002
+       ],
+       "kind": "cell",
+       "grow": [
+        1.3,
+        1.9
+       ]
+      }
+     ],
+     "flash_window": [
+      0.8,
+      1.6
+     ]
+    }
+   },
+   {
+    "name": "fourth",
+    "label": "FOURTH DEGREE",
+    "chart": [
+     "Fourth degree",
+     "fat, muscle, bone"
+    ],
+    "sound": "none",
+    "lines": [
+     "Fourth degree. Through the skin, into fat, muscle, and even bone.",
+     "That tissue dies and turns black, and it's often lost or has to be removed."
+    ],
+    "show": {
+     "model": "skin",
+     "parts": [
+      "Epidermis",
+      "Epidermis burn",
+      "Dermis",
+      "Dermis burn",
+      "Fat",
+      "Fat burn",
+      "Muscle",
+      "Muscle burn",
+      "Bone",
+      "Bone burn",
+      "Nerve",
+      "Hair",
+      "Hair burn",
+      "Follicle",
+      "Follicle burn",
+      "Gland",
+      "Artery",
+      "Artery burn",
+      "Vein",
+      "Vein burn"
+     ],
+     "orient": [
+      30,
+      0,
+      22
+     ],
+     "frame": [
+      [
+       -0.042,
+       -0.03,
+       -0.05
+      ],
+      [
+       0.042,
+       0.03,
+       0.004
+      ]
+     ],
+     "focus": {
+      "xyz": [
+       0.0,
+       -0.02,
+       -0.012
+      ]
+     },
+     "zoom": 0.6,
+     "tint": [
+      {
+       "parts": [
+        "Epidermis burn",
+        "Dermis burn"
+       ],
+       "to": [
+        0.12,
+        0.09,
+        0.08
+       ],
+       "at": [
+        0.0,
+        0.6
+       ]
+      },
+      {
+       "parts": [
+        "Hair burn",
+        "Follicle burn",
+        "Artery burn",
+        "Vein burn",
+        "Nerve"
+       ],
+       "to": [
+        0.15,
+        0.12,
+        0.1
+       ],
+       "at": [
+        0.2,
+        0.8
+       ]
+      },
+      {
+       "parts": [
+        "Fat burn"
+       ],
+       "to": [
+        0.28,
+        0.2,
+        0.1
+       ],
+       "at": [
+        0.4,
+        1.0
+       ]
+      },
+      {
+       "parts": [
+        "Muscle burn"
+       ],
+       "to": [
+        0.18,
+        0.08,
+        0.06
+       ],
+       "at": [
+        0.8,
+        1.4
+       ]
+      },
+      {
+       "parts": [
+        "Bone burn"
+       ],
+       "to": [
+        0.36,
+        0.32,
+        0.28
+       ],
+       "at": [
+        1.2,
+        1.8
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       0.0,
+       -0.03,
+       -0.03
+      ]
+     },
+     "chart_t": 2.4,
+     "flash_window": [
+      0.6,
+      1.4
+     ]
+    }
+   }
+  ],
+  "outro": [
+   "Have *you* ever had frostnip?",
+   "Numb, white, or waxy skin? Get somewhere warm, and see a doctor.",
+   "Warm it in warm water, not hot, and don't rub it.",
+   "No heaters: numb skin burns easily.",
+   "Save this for winter, and follow for part 2.",
+   "Send this to the friend who skis without gloves."
+  ],
+  "grid_title": "FROSTNIP + THE 4 DEGREES",
+  "why": "Frostbite is skin and the tissue under it freezing; it most often affects the nose, ears, cheeks, chin, fingers and toes. Signs: numbness, and skin that turns white or grayish-yellow and feels unusually firm or waxy (CDC). Frostnip is the mildest cold injury: the skin gets cold, pale or red, stings and goes numb, but the tissue doesn't freeze, and it recovers fully once warmed (StatPearls; Cleveland Clinic). In frostbite, ice crystals form in the fluid between the cells and draw water out of them, so the cells dry out and are damaged, and the blood vessels are injured too (StatPearls). The degrees, by depth: first degree, the epidermis (top layer) freezes: numb, white, then red and swollen after warming, no blisters; second degree, into the upper dermis: blisters of clear or milky fluid within 24 to 48 hours of rewarming; third degree, through the full thickness of the skin: blood-filled blisters, and over days to weeks the skin hardens into a black, hard crust (eschar); fourth degree, through the skin into the fat, muscle, tendon and bone: the tissue dies and is often lost or amputated (StatPearls). Warming (CDC): get into a warm room; immerse the area in warm, not hot, water (test it with unaffected skin), or warm it with body heat; don't thaw it if it could freeze again before you reach care (StatPearls); don't rub or massage it; don't use a heating pad, heat lamp, stove, fireplace or radiator, because numb skin burns easily; don't walk on frostbitten feet or toes. Frostbite needs medical care; if someone is also shivering hard, confused or very drowsy (signs of hypothermia), call 911.",
+  "hashtags": [
+   "#frostbite",
+   "#winter",
+   "#skin",
+   "#anatomy",
+   "#firstaid"
+  ],
+  "sources": [
+   "https://www.cdc.gov/winter-weather/prevention/preventing-frostbite.html",
+   "https://www.ncbi.nlm.nih.gov/books/NBK536914/",
+   "https://my.clevelandclinic.org/health/diseases/15439-frostbite",
+   "https://www.nhs.uk/conditions/frostbite/"
+  ],
+  "credit": "3D skin layers: made in Blender for Anatomy Ace",
+  "send": "Send this to the friend who skis without gloves 🧤",
+  "music": "ambient-1",
+  "line_gap": 0.32,
+  "type_tail": 0.15,
+  "flash_hit": "none",
+  "caption_first": "Every degree of frostbite, layer by layer 🥶",
+  "caption_second": "Frostnip, then all 4 degrees of frostbite: how deep each goes, and how to warm it up safely.",
+  "youtube_title": "Every degree of frostbite, layer by layer"
+ }
+]

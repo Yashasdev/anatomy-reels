@@ -23,6 +23,8 @@ ITEMS = types.items()
 FRACTURE = next(q for q in ITEMS if q["id"] == "fmt-types-01")
 PARTS_ITEMS = [q for q in ITEMS if q.get("scene") == "parts"]
 CELL_TYPES = re.search(r"CELL_TYPES = (\{.*?\})", (ROOT / "render" / "types_scene.py").read_text()).group(1)
+SKIN = [n for layer in ("Epidermis", "Dermis", "Fat", "Muscle", "Bone") for n in (layer, layer + " burn")] + ["Nerve", "Gland"] + \
+    [n for k in ("Hair", "Follicle", "Artery", "Vein") for n in (k, k + " burn")]
 CELLS = [f"{t} {k}{m}" for t, marks in eval(CELL_TYPES).items() for k in range(1, 5)  # noqa: S307
          for m in [""] + [" " + x for x in marks.split()]]
 # the joined skeleton (fmt-types-12 on): the bones of these models, right-side parts mirrored to make the left
@@ -83,6 +85,16 @@ def points(show: dict):
         yield b["to"]
     for t in show.get("tears", []):
         yield t["at"]
+    for p in show.get("props", []):
+        yield p["from"]
+        yield p["to"]
+    for c in show.get("cuts", []):
+        for pl in c["planes"]:
+            yield pl["at"]
+            if pl.get("only"):
+                yield pl["only"]
+        for p in c.get("pieces", []):
+            yield p["near"]
     for b in show.get("blobs", []):
         yield b["at"]
     for a in show.get("arrows", []):  # force arrows (fmt-types-55 on)
@@ -94,14 +106,21 @@ def test_parts_items_name_real_parts(q):
     """Every part a show uses is in its model (assets/models/parts.json) or is one of its own straps."""
     for t in q["types"]:
         s = t["show"]
-        model = {"cells": CELLS, "skeleton": SKELETON}.get(s["model"]) or PARTS[s["model"]]  # built in the scene
-        assert s["model"] in ("cells", "skeleton") or (ROOT / "assets" / "models" / f"{s['model']}.blend").exists()
+        model = {"cells": CELLS, "skeleton": SKELETON, "skin": SKIN}.get(s["model"]) or PARTS[s["model"]]  # built in the scene
+        assert s["model"] in ("cells", "skeleton", "skin") or (ROOT / "assets" / "models" / f"{s['model']}.blend").exists()
         parts = set(s.get("parts") or model)
         assert parts <= set(model), t["name"]
         bands = {b["name"] for b in s.get("bands", [])} | {b["name"] for b in s.get("blobs", [])}
+        bands |= {p["name"] for p in s.get("props", [])} | {p["name"] for c in s.get("cuts", []) for p in c["pieces"] if p.get("name")}
         known = parts | bands
         for key in ("smooth", "lit", "hurt", "ghost", "chart_hide"):
             assert set(s.get(key, [])) <= known, (t["name"], key)
+        for x in s.get("tint", []):
+            assert set(x["parts"]) <= known and len(x["to"]) == 3, (t["name"], "tint")
+        for x in s.get("props", []):
+            assert x["shape"] in ("rod", "plate", "tube") and x.get("kind", "metal") in ("metal", "cast", "cartilage")
+        for x in s.get("cuts", []):
+            assert x["part"] in parts and x["planes"]
         for mv in s.get("moves", []):
             assert set(mv["parts"]) <= parts and all(len(k) in (4, 7) for k in mv["keys"])
             assert [k[0] for k in mv["keys"]] == sorted(k[0] for k in mv["keys"]), "keys in time order"
@@ -127,6 +146,7 @@ def test_parts_items_name_real_parts(q):
         for j, row in enumerate(t.get("chart") or [t["label"].title()]):  # fits under its picture (3 across)
             assert d.textlength(row, font=types.BOLD(30) if j == 0 else types.CAPTION(23)) < 270, row
     assert q["credit"] == ("3D red blood cells: made in Blender for Anatomy Ace" if s["model"] == "cells"
+                           else "3D skin layers: made in Blender for Anatomy Ace" if s["model"] == "skin"
                            else "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)")
 
 
@@ -200,7 +220,8 @@ def test_the_chart_stays_in_the_phone_safe_area(n):
 
 
 def test_the_caption_has_no_answer_key_and_credits_the_model():
-    for q, credit in [(FRACTURE, "NIH 3D")] + [(x, "made in Blender" if x["id"] == "fmt-types-09" else "Z-Anatomy") for x in PARTS_ITEMS]:
+    for q, credit in [(FRACTURE, "NIH 3D")] + [(x, "made in Blender" if x["id"] == "fmt-types-09" or x["types"][0]["show"]["model"] == "skin" else "Z-Anatomy")
+                                               for x in PARTS_ITEMS]:
         info = types.info({**q, "music": "lofi-1"}, 64.0)
         text = publish.caption({**info, "kind": "formats", "series": "formats"})
         assert text.startswith(q.get("caption_first") or types.shown(q["hook"])) and "Comment below" in text
@@ -269,7 +290,7 @@ def test_hook_shows_are_pills_with_labels_that_fit():
 
 def test_new_scene_blocks_stay_out_of_older_videos_keys():
     text = (ROOT / "render" / "types_scene.py").read_text()
-    for block in ("pills", "calm", "organs", "loads", "vessels"):
+    for block in ("pills", "calm", "props", "organs", "loads", "vessels"):
         assert re.search(rf"# --- {block} .*?# --- end {block}\n\n", text, re.S)
 
 
