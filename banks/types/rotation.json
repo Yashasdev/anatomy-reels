@@ -19,8 +19,8 @@
     "name": "names",
     "label": "INTERNAL",
     "chart": [
-     "Internal = medial",
-     "external = lateral"
+     "Two names",
+     "medial / lateral"
     ],
     "sound": "none",
     "lines": [
@@ -252,7 +252,7 @@
     "label": "SHOULDER IN",
     "chart": [
      "Shoulder",
-     "elbow 90: hand in"
+     "hand in = internal"
     ],
     "sound": "none",
     "lines": [
@@ -844,7 +844,7 @@
     "name": "hip",
     "label": "HIP TRAP",
     "chart": [
-     "Hip, knee bent",
+     "Hip trap",
      "foot out = internal"
     ],
     "sound": "none",
@@ -1537,7 +1537,7 @@
     "label": "TRICK",
     "chart": [
      "Bone front",
-     "to midline = internal"
+     "to midline = in"
     ],
     "sound": "none",
     "lines": [
@@ -1918,7 +1918,7 @@
     "label": "PRONATION",
     "chart": [
      "Pronation",
-     "forearm, not shoulder"
+     "in the forearm"
     ],
     "sound": "none",
     "lines": [
