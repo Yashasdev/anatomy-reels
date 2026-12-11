@@ -157,3 +157,15 @@ its viewers better than the hit itself?
 
 Fill in from Business Suite (follows per post) at 1 day. If the study sequels convert at 3x+ the hit's rate, every
 future sports hit gets 2-3 study sequels within 24 hours.
+
+## Dec 11, 2026: content rule (Yashas)
+
+"The latest video of the top 5 most anatomically challenging sports remake is not ideal. That isn't the point of this
+page, it's just some fun videos, but we shouldn't be reordering a ranking list just because of comments. I liked how
+you did the wrestling comment and you said the sports you said we missed, but make sure not to sway from the Anatomy
+Ace portion."
+
+- fmt-types-53 (challenging sports, re-ranked; posted Dec 10 20:00) put on hold; no more re-ranked lists.
+- Viewer-request sequels stay (fmt-types-77 wrestling knee, fmt-types-78 the sports you said we missed) when every item
+  teaches real anatomy; the sport is only the hook.
+- Sports stay at most 1 a day; the study formats are the core.

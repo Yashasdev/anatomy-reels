@@ -669,13 +669,13 @@
    "title": "Top 5 sports hardest on your shoulders (our ranking)",
    "kind": "formats",
    "format": "types",
-   "age_hours": 24.7,
-   "views": 123466,
-   "baseline": 2547,
-   "shares": 489,
-   "reach": 99062,
-   "share_rate": 0.0049,
-   "share_baseline": 0.0031,
+   "age_hours": 51.7,
+   "views": 187655,
+   "baseline": 2793,
+   "shares": 839,
+   "reach": 158973,
+   "share_rate": 0.0053,
+   "share_baseline": 0.0033,
    "compared_with": "types (30 posts)",
    "factor": 3,
    "by": [
@@ -684,7 +684,77 @@
    "series": "types",
    "date": "2026-12-09",
    "until": "2026-12-13"
+  },
+  {
+   "post": "fmt-types-28",
+   "buffer_id": "6b177de3fefd84487b3c16f0",
+   "day": 198,
+   "title": "Every muscle and tendon you can tear: the 5 big ones",
+   "kind": "formats",
+   "format": "types",
+   "age_hours": 29.7,
+   "views": 14756,
+   "baseline": 2793,
+   "shares": 35,
+   "reach": 12690,
+   "share_rate": 0.0028,
+   "share_baseline": 0.0042,
+   "compared_with": "types (30 posts)",
+   "factor": 3,
+   "by": [
+    "views"
+   ],
+   "series": "types",
+   "date": "2026-12-10",
+   "until": "2026-12-14"
+  },
+  {
+   "post": "fmt-types-78",
+   "buffer_id": "6b18a538c1b882a158bc396e",
+   "day": 199,
+   "title": "You asked: 6 sports you said we missed, hardest on your knees (our ranking)",
+   "kind": "formats",
+   "format": "types",
+   "age_hours": 27.7,
+   "views": 40014,
+   "baseline": 2793,
+   "shares": 399,
+   "reach": 33359,
+   "share_rate": 0.012,
+   "share_baseline": 0.0033,
+   "compared_with": "types (30 posts)",
+   "factor": 3,
+   "by": [
+    "views",
+    "shares"
+   ],
+   "series": "types",
+   "date": "2026-12-10",
+   "until": "2026-12-14"
+  },
+  {
+   "post": "fmt-types-30",
+   "buffer_id": "6b18a53a04aa15401b5baa7a",
+   "day": 200,
+   "title": "Every joint you can dislocate: the 6 big ones",
+   "kind": "formats",
+   "format": "types",
+   "age_hours": 14.3,
+   "views": 9435,
+   "baseline": 2793,
+   "shares": 5,
+   "reach": 8093,
+   "share_rate": 0.0006,
+   "share_baseline": 0.0042,
+   "compared_with": "types (30 posts)",
+   "factor": 3,
+   "by": [
+    "views"
+   ],
+   "series": "types",
+   "date": "2026-12-10",
+   "until": "2026-12-14"
   }
  ],
- "updated_at": "2026-12-10T01:47:01Z"
+ "updated_at": "2026-12-11T04:47:52Z"
 }

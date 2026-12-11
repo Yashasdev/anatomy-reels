@@ -37,6 +37,15 @@ where a second answer is tempting.
 renders each new question from 8 angles and fails it if the glowing part is hard to see
 (`scripts/check_visible.py`; the contact sheet is in the run's artifacts).
 
+## Anatomy Ace is a study and anatomy channel first (Yashas, Dec 11, 2026)
+
+- Never make a "re-ranked" video: a ranking reordered because of comments. (fmt-types-53, the re-ranked challenging
+  sports list, was one; it's on hold.)
+- Viewer-request sequels are fine ("You asked: the sports you said we missed", the wrestling knee video) when every
+  item teaches real anatomy: which structure, how it gets hurt, the mechanism. The sport or the comment is only the hook.
+- Sports content is a small side dish, at most 1 a day. The core is the Never Mix Them Up series, every-type-of sets,
+  Diagnose This and deep dives.
+
 ## Rules
 
 - Standard textbook anatomy only, and check every fact (web search: a textbook, university or medical-education

@@ -2686,7 +2686,7 @@ def _vessel_organ_init_ext(self, sh, o, tag, name):
         pts = resample([Vector(p) for p in v["pts"]], 0.0008)
         r = v.get("r", [0.002, 0.002])
         me = tube_mesh(f"{tag}:{v['name']}", [p - pts[0] for p in pts], r[0], r[1], seg=20)
-        m = organ_mat(f"{tag}:{v['name']}", v.get("kind", "artery"), v.get("alpha", 1.0))
+        m = organ_mat(f"{tag}:{v['name']}", v.get("kind", "artery"), v.get("alpha", 1.0), glow=self.glow_colour(v["name"]))
         me.materials.append(m)
         e = self.holder(f"vessel {v['name']}", pts[0])
         ob = link_obj(f"{tag}:{v['name']}", me)
@@ -2751,6 +2751,62 @@ def _vessel_organ_init_ext(self, sh, o, tag, name):
 
 
 Organ.__init__ = _vessel_organ_init_ext
+
+
+# heart valves (fmt-types-85): "flaps" in an organ block draws a valve's cusps around an opening, each a part of the show
+# ("<name> flap 0".. so glow and notes can use them):
+#   {"name", "at": [x, y, z] (the middle of the opening), "axis": [x, y, z] (the way the blood goes through it), "r",
+#    "n" (cusps: 3 for the tricuspid and the semilunar valves, 2 for the mitral), "length" (a multiple of r, default
+#    1.35), "kind", "open": [[t, f]] (1: lying back against the wall, 0: shut, free edges meeting in the middle),
+#    "phase" (degrees the first cusp is turned round the axis)}
+# A papillary muscle and its cords are plain "vessels" (a tube with a kind): kinds "papillary" and "cord".
+TISSUE.update({
+    "cusp": ((0.90, 0.78, 0.58), 0.35, 0.3, 0.5),
+    "papillary": ((0.74, 0.13, 0.10), 0.38, 0.45, 0.3),
+    "cord": ((0.93, 0.90, 0.80), 0.4, 0.0, 0.2),
+})
+_flaps_organ_init = Organ.__init__
+
+
+def _flaps_init(self, sh, o, tag, name):
+    _flaps_organ_init(self, sh, o, tag, name)
+    for va in o.get("flaps", []):
+        c, ax, R = Vector(va["at"]), Vector(va["axis"]).normalized(), va.get("r", 0.01)
+        n, L = va.get("n", 3), R * va.get("length", 1.35)
+        e1 = ax.orthogonal().normalized()
+        e2 = ax.cross(e1).normalized()
+        opens = self.keys(va["open"])
+        shut = math.asin(min(0.99, 0.97 * R / L))
+        cusps = []
+        for i in range(n):
+            a = math.radians(va.get("phase", 0)) + 2 * math.pi * i / n
+            u = e1 * math.cos(a) + e2 * math.sin(a)  # from the middle out to this cusp's hinge
+            nm = f"{va['name']} flap {i}"
+            e = self.holder(f"cusp {nm}", c + u * R * 0.97)
+            loc_x, loc_y = ax.cross(u).normalized(), -u
+            base = Matrix((loc_x, loc_y, ax)).transposed()
+            if base.determinant() < 0:
+                loc_x = -loc_x
+                base = Matrix((loc_x, loc_y, ax)).transposed()
+            e.rotation_euler = base.to_euler()
+            me = _cusp_mesh(f"{tag}:{nm}", R * (0.9 if n > 2 else 1.0), L)
+            m = organ_mat(f"{tag}:{nm}", va.get("kind", "cusp"), glow=self.glow_colour(nm))
+            me.materials.append(m)
+            ob = link_obj(f"{tag}:{nm}", me)
+            ob.parent = e
+            sh.parts[nm], sh.mats[nm], sh.group_of[nm] = ob, m, 0
+            self.extra.append(ob)
+            cusps.append(ob)
+
+        def run(t, k, cusps=cusps, opens=opens, shut=shut):
+            f = curve(opens, t, 1.0)
+            ang = math.radians(6) * f + shut * (1 - f)
+            for ob in cusps:
+                put(ob, "rotation_euler", Euler((-ang, 0, 0)), k)
+        self.keyed.append(run)
+
+
+Organ.__init__ = _flaps_init
 
 
 # bone cells (fmt-types-67): "bone_cells" in an organ block draws a slab of bone seen up close and the cells that
