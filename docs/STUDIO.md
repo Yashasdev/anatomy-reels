@@ -40,6 +40,15 @@ Stock is counted in days: ready videos (published, not posted or queued, not on 
   twice or fails its check, disk is under 4 GB, the Mac was off or asleep for a day, a promotion didn't land, or any
   format has under 3 days of stock (renders included).
 
+## Anatomy Ace is a study and anatomy channel first (Yashas, Dec 11, 2026)
+
+- Never make a "re-ranked" video: a ranking reordered because of comments. (fmt-types-53, the re-ranked challenging
+  sports list, was one; it's on hold.)
+- Viewer-request sequels are fine ("You asked: the sports you said we missed", the wrestling knee video) when every
+  item teaches real anatomy: which structure, how it gets hurt, the mechanism. The sport or the comment is only the hook.
+- Sports content is a small side dish, at most 1 a day. The core is the Never Mix Them Up series, every-type-of sets,
+  Diagnose This and deep dives.
+
 ## Writing new items (the writer follows this)
 
 Pick topics share-first (the viral-reels skill). Every item names **who it's for**, **who they send it to** and
