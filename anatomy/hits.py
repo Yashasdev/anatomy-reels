@@ -3,7 +3,8 @@
     python -m anatomy.hits         # after the tracker (track.yml): find hits, update hits.json, warn on low stock
 
 Why: a small account grows when it follows a hit fast with more of the same (RedPenPrep posts sequels in the same
-series within a day). Once a day, after metrics.json is updated, an Instagram post 12-72 hours old is a **hit** when
+series within a day). Once a day, after metrics.json is updated, a post 12-72 hours old is a **hit** when (each
+platform judged on its own, Instagram and TikTok, from Dec 11, 2026; before that Instagram only)
 
 - its latest views are at least 3x the median of the last 30 Instagram posts of its own type (quizzes, deep dives,
   or that format) at about the same age (their 1-day snapshot where there is one, else their latest numbers if
@@ -83,13 +84,22 @@ def _rate(n: dict) -> float | None:
     return n["shares"] / n["reach"] if n.get("reach") and isinstance(n.get("shares"), (int, float)) else None
 
 
+PLATFORMS = ("instagram", "tiktok")  # Dec 11, 2026: TikTok and Instagram pick different hits, so each is judged on
+                                     # its own (a TikTok hit gets sequels even if it flopped on Instagram)
+
+
 def detect(metrics: dict, now: datetime) -> list[dict]:
+    """Hits on every platform in PLATFORMS, each judged only against that platform's own posts."""
+    return [h for pl in PLATFORMS for h in detect_on(metrics, now, pl)]
+
+
+def detect_on(metrics: dict, now: datetime, platform: str = "instagram") -> list[dict]:
     """Instagram posts 12-72 hours old that are hits right now, with the numbers that made them one. Each post is
     compared with the last 30 of its own type (quiz, deepdive, or that format): 3x their median. A format with
     fewer than 6 of its own is compared with the last 30 of all formats instead; anything else with fewer than 6
     gets no verdict (never compared across kinds: deep dives get shared about 10x as much as quizzes)."""
     ig = sorted((dict(r, buffer_id=pid) for pid, r in metrics.get("posts", {}).items()
-                 if r.get("platform") == "instagram" and r.get("sent_at") and parse_time(r["sent_at"]) <= now),
+                 if r.get("platform") == platform and r.get("sent_at") and parse_time(r["sent_at"]) <= now),
                 key=lambda r: r["sent_at"])
     comparable = [(r, n) for r in ig if (n := _numbers(r, now)) and isinstance(n.get("views"), (int, float))]
     out = []
@@ -121,7 +131,7 @@ def detect(metrics: dict, now: datetime) -> list[dict]:
                 and latest.get("shares", 0) >= MIN_SHARES):
             by.append("shares")
         if by:
-            out.append({"post": rec["id"], "buffer_id": rec["buffer_id"], "day": rec.get("day"),
+            out.append({"post": rec["id"], "buffer_id": rec["buffer_id"], "day": rec.get("day"), "platform": platform,
                         "title": rec.get("title"), "kind": series_kind(rec),
                         **({"format": rec["type"]} if series_kind(rec) == "formats" else {}),
                         "age_hours": round(age, 1), "views": latest["views"], "baseline": round(views_base),
