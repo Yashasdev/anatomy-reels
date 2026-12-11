@@ -835,7 +835,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- organs .*?# --- end organs\n\n", "", text, flags=re.S)
     if not any(sh.get("organ", {}).get("notes") for sh in shows):
         text = re.sub(r"# --- notes .*?# --- end notes\n\n", "", text, flags=re.S)
-    if not any(sh.get("organ", {}).get(k) for sh in shows for k in ("vessels", "rings", "valves", "bone_cells")):
+    if not any(sh.get("organ", {}).get(k) for sh in shows for k in ("vessels", "rings", "valves", "flaps", "bone_cells")):
         text = re.sub(r"# --- vessels .*?# --- end vessels\n\n", "", text, flags=re.S)
     if not any(sh.get("arrows") or sh.get("fill") for sh in shows):
         text = re.sub(r"# --- loads .*?# --- end loads\n\n", "", text, flags=re.S)
@@ -1137,7 +1137,8 @@ def word_check(q: dict) -> list[tuple[str, str]]:
             "semitendinosis": "semitendinosus", "semimembranosis": "semimembranosus",
             "milk": "milc", "maleoli": "malleoli", "bancart": "bankart",
             "spondylolisis": "spondylolysis", "disk": "disc",
-            "supraspinus": "supraspinous", "infraspinus": "infraspinous", "spinus": "spinous"}
+            "supraspinus": "supraspinous", "infraspinus": "infraspinous", "spinus": "spinous",
+            "chords": "cords", "mitre": "miter"}  # (fmt-types-85: cords/chords and miter/mitre are exact homophones)
     # (fmt-diagnose-26; the surname Osgood, fmt-diagnose-31; palmar, plantar and parasagittal, fmt-types-60 and 61;
     # whisper writes "versus" as "vs.", fmt-types-74; it spells the hamstrings' -osus as the commoner -osis whatever
     # the vowel Kokoro is given (-səs, -sʌs, -sʊs, -sɐs all came back "tendinosis"), fmt-types-73)
@@ -1155,7 +1156,9 @@ def word_check(q: dict) -> list[tuple[str, str]]:
               "semi tendinosis": "semitendinosus", "semi-membranosis": "semimembranosus",
               "semi membranosis": "semimembranosus",
               "knee cap": "kneecap", "knee-cap": "kneecap", "take downs": "takedowns", "take-downs": "takedowns",
-              "collar bone": "collarbone", "pro traction": "protraction"}  # (fmt-types-52, 57; fmt-diagnose-28; fmt-types-59, 61, 73, 77, 82, 86: whisper splits protraction)
+              "collar bone": "collarbone", "pro traction": "protraction",
+              "semi lunar": "semilunar", "semi alunar": "semilunar", "semi-lunar": "semilunar", "semi-alunar": "semilunar", "cordy tendini": "chordae tendineae",
+              "cordy tendineae": "chordae tendineae", "a v": "av"}  # (fmt-types-85: whisper spells chordae tendineae "Cordy tendini")  # (fmt-types-52, 57; fmt-diagnose-28; fmt-types-59, 61, 73, 77, 82, 86: whisper splits protraction)
     norm = lambda t: [same.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", re.sub(r"[\s-]+", " ", re.sub(r"#(\d+)", r"number \1", t.lower()))).split()]  # noqa: E731,E501
     _norm = norm
     norm = lambda t: _norm(re.sub("|".join(joined), lambda m: joined[m.group(0).lower()], t, flags=re.I))  # noqa: E731

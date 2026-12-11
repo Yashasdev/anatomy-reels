@@ -351,6 +351,7 @@ def test_organ_notes_fit_the_phone_and_pin_real_things(q):
             built |= {"AED", "Spark"} | {f"Pad {i}" for i in range(len(o["shock"]["pads"]))}
         built |= {v["name"] for k in ("vessels", "rings") for v in o.get(k, [])}  # drawn vessels (fmt-types-65 on)
         built |= {f"{v['name']} {i}" for v in o.get("valves", []) for i in (0, 1)}
+        built |= {f"{v['name']} flap {i}" for v in o.get("flaps", []) for i in range(v.get("n", 3))}  # fmt-types-85's cusps
         built |= {"Section"} if o.get("section") else set()  # the airway slice (fmt-types-66 labels it)
         bc = o.get("bone_cells") or {}  # fmt-types-67's bone cells
         built |= ({"Bone", "Osteoclast", "Osteoid", "New bone"} | {f"Osteoblast {i}" for i in range(9)}
