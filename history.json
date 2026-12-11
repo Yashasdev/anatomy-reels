@@ -3405,11 +3405,11 @@
   {
     "slot": "2026-12-11T12:30:00-05:00",
     "day": 206,
-    "id": "fmt-types-56",
+    "id": "fmt-types-77",
     "organ": null,
-    "title": "Top 5 sports that build the strongest bones (our ranking)",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-1230-fmt-types-56.mp4",
-    "video_seconds": 69.73,
+    "title": "Kneecap bursitis vs a torn meniscus: 6 wrestling knee facts you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-1230-fmt-types-77.mp4",
+    "video_seconds": 71.53,
     "buffer": {
       "instagram": "6b1a2edc263843d08b3f98cb",
       "tiktok": "6b1a2edcea9a707d3944021a"
@@ -3417,7 +3417,8 @@
     "kind": "formats",
     "format": "types",
     "music": "ambient-2",
-    "hot": "types"
+    "promoted": "2026-12-11",
+    "replaced": "fmt-types-56"
   },
   {
     "slot": "2026-12-11T16:00:00-05:00",
