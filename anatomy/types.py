@@ -904,8 +904,10 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             title(img, q["grid_title"], fade, scale)
             if q.get("scene") == "parts":
                 card = q.get("credit_card")
+                # "chart_bottom" (fmt-types-91): a chart whose rows carry three or four small lines ends higher, so the
+                # bottom row's lines stay clear of the closing caption
                 chart(img, thumbs, [charts[t["name"]] for t in q["types"]], t - sg["start"], scale,
-                      CREDIT_TOP if card else 0)
+                      CREDIT_TOP if card else q.get("chart_bottom", 0))
                 if card:
                     at = next(c["at"] for c in cues if c["line"] == len(q["script"]) - len(q["outro"]) + card["from_line"])
                     credit_card(img, card, min(1.0, max(0.0, (t - at + 0.1) / 0.35)), scale)
