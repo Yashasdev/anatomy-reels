@@ -29,7 +29,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from study_b_bank import PH, study  # noqa: E402
+from study_b_bank import HAND, PH, study  # noqa: E402
 from study_e_bank import pair_title  # noqa: E402
 from writer_bank import BANK, pt, ty  # noqa: E402
 
@@ -240,6 +240,172 @@ TRAPEZIUS = {"model": "neck", "parts": NECK, "orient": [0, 0, 180], "frame": [[-
              "lit": TRAPS, "pin": pt(TRAPS[1], [0.5, 1.0, 0.5]), "focus": xyz((-0.07, 0.1, 1.38)), "zoom": 0.8,
              "chart_t": 0.0}
 
+
+# --- fmt-types-87: internal vs external rotation (models "forearm" and "thigh") ----------------------------------------
+# A long-axis turn is the same few lines for the arm bone and the thigh bone: the bone spins about the line from the
+# centre of its ball (the shoulder or the hip) to the middle of its far end (the elbow or the knee), which is nearly
+# straight up and down. About that line (z, pointing up) a positive turn carries the front of a RIGHT bone toward
+# the midline, which is +x: the right-hand rule takes the front (-y) to +x. That is internal (medial) rotation, and
+# a negative turn is external (lateral). A bent elbow or knee is a second turn about the body's own left-right
+# line (-90 at the elbow, so the forearm points to the front, +90 at the knee, so the shin points to the back),
+# and the turn of the long bone carries it round. Each key is the bone's whole pose, so the forearm and shin stay
+# joined to the bone above.
+# Read from the atlas meshes (Blender, Dec 10, under the studio lock), body coordinates. "arm" (model "forearm", which has
+# the whole right arm bone, both forearm bones and the hand): top = the centre of the sphere fitted to the arm bone's
+# ball; low = the middle of its far end (the condyles), which is where the elbow bends. "leg" (model "thigh"): the same
+# for the thigh bone (the hip's ball, the knee's condyles).
+LIMBS = {"arm": {"top": [-0.1675, 0.027, 1.3826], "low": [-0.2212, 0.0353, 1.1]},
+         "leg": {"top": [-0.0844, 0.0052, 0.8585], "low": [-0.0756, 0.0328, 0.443]}}
+
+
+def ramp(t, a, b):
+    return smooth((t - a) / (b - a))
+
+
+def track(t, pts):
+    """A value that eases from one (time, value) point to the next, resting on each."""
+    if t <= pts[0][0]:
+        return pts[0][1]
+    for (t0, a), (t1, b) in zip(pts, pts[1:]):
+        if t <= t1:
+            return a + (b - a) * smooth((t - t0) / (t1 - t0))
+    return pts[-1][1]
+
+
+def keys_t(motion_t, end, pivot, frame, step=1 / HZ):
+    """Scene keys for a bone whose pose at time t is the 4x4 motion_t(t), every 1/HZ second from 0 to `end`."""
+    out, prev = [], None
+    for t in sorted({round(i * step, 3) for i in range(int(end / step) + 1)} | {round(end, 3)}):
+        m = motion_t(t)
+        prev = euler(frame.T @ m[:3, :3] @ frame, prev)
+        slide = frame.T @ (at(m, pivot) - np.asarray(pivot))
+        out.append([t] + [round(v, 2) for v in prev] + [round(float(v), 4) for v in slide])
+    return out
+
+
+def limb(name):
+    """A limb's ball centre, far-end centre, turn axis (up) and its own frame: x across the body, z up the bone."""
+    top, low = np.array(LIMBS[name]["top"]), np.array(LIMBS[name]["low"])
+    z = (top - low) / np.linalg.norm(top - low)
+    x = X - (X @ z) * z
+    return top, low, z, frame_of(x / np.linalg.norm(x), z)
+
+
+def long_axis_moves(name, groups, end, spin, flex=None):
+    """Moves for a limb turning about its long bone. `groups`: [(parts, where)], where "top" (turns about the ball)
+    or "far" (turns about the far end, bent by flex(t) degrees about x first: -flex, so the forearm swings to the
+    front). spin(t): degrees of turn (positive is internal)."""
+    top, low, z, f = limb(name)
+    out = []
+    for parts, where in groups:
+        pivot = top if where == "top" else low
+
+        def motion_t(t, where=where, pivot=pivot):
+            s = rot(z, spin(t))
+            if where == "far":
+                s = s @ rot(f[:, 0], -flex(t))
+            return about(pivot, s)
+        out.append({"parts": parts, "pivot": xyz(pivot), "axes": axes_json(pivot, f),
+                    "keys": keys_t(motion_t, end, pivot, f)})
+    return out
+
+
+FOREARM_BONES = HAND  # the two forearm bones and every hand bone: they bend and turn as one
+RIGHT_ARM = ["Humerus.r"] + HAND
+RIGHT_LEG = ["Hip bone.r", "Femur.r", "Tibia.r", "Fibula.r", "Patella.r"]
+LEG_BONES = ["Femur.r", "Tibia.r", "Fibula.r", "Patella.r"]
+
+
+def arm_moves(spin, flex, end):
+    """The right arm bone turning about its long axis, with the forearm hinged at the elbow bent by flex(t) degrees."""
+    return long_axis_moves("arm", [(["Humerus.r"], "top"), (FOREARM_BONES, "far")], end, spin, flex)
+
+
+def straight_leg_moves(spin, end):
+    return long_axis_moves("leg", [(LEG_BONES, "top")], end, spin)
+
+
+def seated_leg_moves(spin, hipflex, kneeflex, end):
+    """Hip bent forward by hipflex(t) degrees, knee bent by kneeflex(t), the thigh bone turning by spin(t). The thigh
+    bone turns about its own long axis first, then the whole leg swings forward at the hip; the shin and kneecap
+    ride the thigh bone and bend at the knee (the kneecap half as far)."""
+    top, low, z, f = limb("leg")
+    out = []
+    for parts, share in ((["Femur.r"], None), (["Tibia.r", "Fibula.r"], 1.0), (["Patella.r"], 0.5)):
+        pivot = top if share is None else low
+
+        def motion_t(t, share=share):
+            m = about(top, rot(f[:, 0], -hipflex(t)) @ rot(z, spin(t)))
+            if share:
+                m = m @ about(low, rot(f[:, 0], share * kneeflex(t)))
+            return m
+        out.append({"parts": parts, "pivot": xyz(pivot), "axes": axes_json(pivot, f),
+                    "keys": keys_t(motion_t, end, pivot, f)})
+    return out
+
+
+def circumduction(t0, t1, tilt):
+    """Arm tilting out by `tilt` degrees and drawing one full circle (no spin about its own axis) between t0 and t1."""
+    top, low, z, f = limb("arm")
+
+    def motion_t(t):
+        a = tilt * ramp(t, t0, t0 + 0.5) * (1 - ramp(t, t1 - 0.5, t1))
+        phi = 360 * min(1.0, max(0.0, (t - t0) / (t1 - t0)))
+        return about(top, rot(Z, phi) @ rot(X, -a) @ rot(Z, -phi))
+    return motion_t
+
+
+LEG_BOX = [[-0.2, -0.07, 0.05], [0.02, 0.12, 1.02]]
+ARM_BOX = [[-0.52, -0.3, 0.6], [0.14, 0.35, 1.45]]
+SHOULDER_BOX = [[-0.5, -0.3, 1.0], [0.08, 0.1, 1.45]]
+HIP_BOX = [[-0.32, -0.5, 0.45], [0.14, 0.1, 1.02]]
+SHOULDER_VIEW, HIP_VIEW = (40, 0, 0), (25, 0, 20)
+
+
+def arm_moves(spin, flex, end):
+    """The right arm bone turning about its long axis, with the forearm hinged at the elbow bent by flex(t) degrees."""
+    return long_axis_moves("arm", [(["Humerus.r"], "top"), (FOREARM_BONES, "far")], end, spin, flex)
+
+
+def straight_arm_moves(spin, end):
+    """Arm hanging straight: the arm bone and the forearm turn together about the long axis."""
+    return long_axis_moves("arm", [(RIGHT_ARM, "top")], end, spin)
+
+
+def straight_leg_moves(spin, end):
+    return long_axis_moves("leg", [(LEG_BONES, "top")], end, spin)
+
+
+def seated_leg_moves(spin, hipflex, kneeflex, end):
+    """Hip bent forward by hipflex(t) degrees, knee bent by kneeflex(t), the thigh bone turning by spin(t). The thigh
+    bone turns about its own long axis first, then the whole leg swings forward at the hip; the shin and kneecap
+    ride the thigh bone and bend at the knee (the kneecap half as far)."""
+    top, low, z, f = limb("leg")
+    out = []
+    for parts, share in ((["Femur.r"], None), (["Tibia.r", "Fibula.r"], 1.0), (["Patella.r"], 0.5)):
+        pivot = top if share is None else low
+
+        def motion_t(t, share=share):
+            m = about(top, rot(f[:, 0], -hipflex(t)) @ rot(z, spin(t)))
+            if share:
+                m = m @ about(low, rot(f[:, 0], share * kneeflex(t)))
+            return m
+        out.append({"parts": parts, "pivot": xyz(pivot), "axes": axes_json(pivot, f),
+                    "keys": keys_t(motion_t, end, pivot, f)})
+    return out
+
+
+def circumduction(t0, t1, tilt):
+    """Arm tilting out by `tilt` degrees and drawing one full circle (no spin about its own axis) between t0 and t1."""
+    top, low, z, f = limb("arm")
+
+    def motion_t(t):
+        a = tilt * ramp(t, t0, t0 + 0.5) * (1 - ramp(t, t1 - 0.5, t1))
+        phi = 360 * min(1.0, max(0.0, (t - t0) / (t1 - t0)))
+        return about(top, rot(Z, phi) @ rot(X, -a) @ rot(Z, -phi))
+    return motion_t
+
+
 WHY = ("The scapula (shoulder blade) glides over the back of the rib cage. Six common scapular movements come in three pairs. "
        "Elevation moves it up and depression moves it down. Protraction moves it forward and outward around the thorax, away "
        "from the spine (also called scapular abduction); retraction moves it back toward the spine (also called scapular "
@@ -249,6 +415,16 @@ WHY = ("The scapula (shoulder blade) glides over the back of the rib cage. Six c
        "average ratio, which varies with the movement). The trapezius elevates (upper fibers), retracts (middle fibers) and depresses (lower fibers) the "
        "scapula; the upper and lower fibers also help rotate it upward, along with serratus anterior.")
 WHO = "A&P, nursing, PT and kinesiology students before a practical, and lifters who hear 'retract your shoulder blades'. They send it to their lab partner before the practical (help: the six scapula moves are a classic exam list, each with a trick and the trap), and the closing chart is a study sheet worth saving."
+ROT_WHY = ("Internal (medial) rotation turns the anterior surface of a limb toward the midline of the body; external (lateral) "
+           "rotation turns it away from the midline. With the upper arm at the side and the elbow bent to 90 degrees, internal rotation at the shoulder "
+           "brings the hand toward the abdomen and external rotation takes it away from the body. At the hip, with the "
+           "hip and knee bent to 90 degrees, internal rotation of the thigh swings the foot outward and external rotation swings it inward. "
+           "Rotation is movement about a bone's own long axis; circumduction is circular movement of the distal end of "
+           "a limb (the limb sweeps a cone). Pronation (with the elbow bent, turning the palm down) happens at the radioulnar joints, where "
+           "the radius crosses over the ulna, not at the shoulder.")
+ROT_WHO = ("PT, kinesiology, A&P and nursing students before a practical. They send it to the lab partner who always gets "
+           "hip rotation backwards (help: the foot-swings-out trap and the front-of-the-bone trick settle it), and the "
+           "closing chart is a study sheet worth saving.")
 PRO = "[Protraction](pɹoʊtɹˈækʃən)"
 
 ITEMS = [
@@ -285,6 +461,96 @@ ITEMS = [
         WHO, value=True, line_gap=0.32, flash_close=True), "PROTRACTION VS RETRACTION"),
 ]
 
+
+# --- the six shots of fmt-types-87 --------------------------------------------------------------------------------
+def shot(model, parts, moves, orient, box, lit, pin, focus, zoom, chart_t, **extra):
+    return {"model": model, "parts": parts, "orient": list(orient), "frame": box, "moves": moves, "lit": lit,
+            "pin": pin, **({"focus": focus} if focus else {}), "zoom": zoom, "chart_t": chart_t, **extra}
+
+
+def build_rotation_shots():
+    """The five shots with moving bones. Times are seconds after the type's event, set to its lines (names: lines
+    start at -0.1 and 4.0; shoulder -0.1, 3.5, 7.6; hip -0.1, 2.1, 6.1; trick -0.1, 1.9; rotation -0.1, 3.0; pronation
+    -0.1, 3.3, 6.0)."""
+    # 1. the two names: the whole leg turns in, then out (front view: the kneecap swings to the midline, then away)
+    names_spin = lambda t: track(t, [(0, 0), (0.3, 0), (1.6, 38), (3.8, 38), (5.4, -38), (7.0, -38), (8.0, 0)])
+    names = shot("thigh", RIGHT_LEG, straight_leg_moves(names_spin, 8.0), (0, 0, 0), LEG_BOX, ["Femur.r"],
+                 pt("Femur.r", [0.5, 0.5, 0.5]), None, 1.0, 0.5)
+    # 2. the shoulder: the elbow bends to 90, the hand swings in (internal), then out past the start (external)
+    flex = lambda t: track(t, [(0, 0), (0.4, 0), (2.4, 90)])
+    sh_spin = lambda t: track(t, [(0, 0), (3.8, 0), (5.0, 40), (7.7, 40), (9.2, -40), (10.0, -40), (10.9, 0)])
+    shoulder = shot("forearm", RIGHT_ARM, arm_moves(sh_spin, flex, 10.9), SHOULDER_VIEW, SHOULDER_BOX,
+                    ["Radius.r", "Ulna.r"], pt("Ulna.r", [0.5, 0.5, 0.8]), xyz((-0.2, -0.08, 1.2)), 1.15, 0.5)
+    # 3. the hip trap, seated (hip and knee at 90): the thigh bone turns in and the shin swings OUT, then the same again
+    # while the line says to watch the thigh bone, then out the other way
+    bend = lambda t: track(t, [(0, 0), (0.1, 0), (1.5, 90)])
+    hp_spin = lambda t: track(t, [(0, 0), (2.3, 0), (3.5, 35), (4.1, 35), (5.4, -35), (6.2, 0), (7.0, 0), (8.2, 35),
+                                  (9.4, 35)])
+    hip = shot("thigh", RIGHT_LEG, seated_leg_moves(hp_spin, bend, bend, 9.4), HIP_VIEW, HIP_BOX,
+               ["Femur.r"], pt("Femur.r", [0.5, 0.5, 0.5]), None, 0.9, 0.5)
+    # 4. the trick: the kneecap is the front of the bone; toward the midline is internal
+    tr_spin = lambda t: track(t, [(0, 0), (1.75, 0), (3.0, 38), (4.1, 38)])
+    trick = shot("thigh", RIGHT_LEG, straight_leg_moves(tr_spin, 4.1), (0, 0, 0), LEG_BOX, ["Patella.r"],
+                 pt("Patella.r", [0.5, 0.5, 0.5]), pt("Patella.r", [0.5, 0.5, 0.5]), 0.6, 0.5)
+    # 5. rotation (spin in place), then circumduction (the far end draws a circle)
+    top, low, z, f = limb("arm")
+    rc_spin = lambda t: track(t, [(0, 0), (0.2, 0), (0.9, 60), (1.1, 60), (2.0, -60), (2.1, -60), (2.8, 0)])
+    circ = circumduction(3.05, 5.9, 30)
+    motion = lambda t: about(top, rot(z, rc_spin(t))) if t < 3.0 else circ(t)
+    keys = keys_t(motion, 5.95, top, np.eye(3))
+    rotcirc = shot("forearm", RIGHT_ARM, [{"parts": RIGHT_ARM, "pivot": xyz(top), "keys": keys}],
+                   (0, 0, 0), ARM_BOX, ["Humerus.r"], pt("Humerus.r", [0.5, 0.5, 0.5]), None, 0.9, 0.5)
+    return names, shoulder, hip, trick, rotcirc
+
+
+def pronation_shot():
+    """The forearm turning palm up to palm down and back (the radius crosses the ulna), the arm bone not moving.
+    Same pivot, axes and parts as fmt-types-08's supination shot, with the arm bone added to stay still."""
+    turn = [[0, 0, 0, 0], [0.3, 0, 0, 0], [1.5, 85, 0, 0], [3.8, 85, 0, 0], [5.2, 0, 0, 0], [6.1, 0, 0, 0],
+            [7.5, 85, 0, 0], [9.6, 85, 0, 0]]
+    mv = {"parts": [p for p in HAND if p != "Ulna.r"],
+          "pivot": xyz([-0.2365, 0.0305, 1.0927]),
+          "axes": {"x": [xyz([-0.2481, -0.016, 0.8571]), xyz([-0.2365, 0.0305, 1.0927])],
+                   "z": [xyz([-0.3, 0.0, 0.95]), xyz([-0.2, 0.0, 0.95])]},
+          "keys": turn}
+    return {"model": "forearm", "parts": RIGHT_ARM, "orient": [10, 0, 0], "moves": [mv], "lit": ["Radius.r"],
+            "pin": pt("Radius.r", [0.4, 0.5, 0.3]), "zoom": 0.7, "chart_t": 0.75}
+
+
+NAMES, SHOULDER, HIP, TRICK, ROTCIRC = build_rotation_shots()
+ITEMS.append(pair_title(study(
+    "fmt-types-87", "rotation", 32, "Internal", "External",
+    "Internal versus external rotation. You'll never mix them up again.",
+    "Internal vs external rotation: 6 things you'll never mix up again",
+    "2 joints, 6 parts, 1 big trap.", [
+        {**ty("names", "INTERNAL", ["Internal = medial", "external = lateral"], "none",
+              ["Internal rotation and medial rotation are the same move.",
+               "External and lateral: also the same. Two names, one answer."], NAMES), "label2": "EXTERNAL"},
+        {**ty("shoulder", "SHOULDER IN", ["Shoulder", "elbow 90: hand in"], "none",
+              ["Shoulder first: elbow at your side, bent to a right angle.",
+               "Your hand swings in toward your belly. That's internal rotation.",
+               "Shoulder, external: your hand swings out, away from you."], SHOULDER),
+         "label2": "SHOULDER OUT", "switch_line": 2},
+        ty("hip", "HIP TRAP", ["Hip, knee bent", "foot out = internal"], "none",
+           ["Hip next. Sit with your knee bent.",
+            "Exam trap: your foot swings out during internal rotation.",
+            "Watch the thigh bone, not the foot. Its front turns in."], HIP),
+        ty("trick", "TRICK", ["Bone front", "to midline = internal"], "none",
+           ["Trick. Watch the front of the bone.",
+            "Turning toward the midline is internal."], TRICK),
+        {**ty("rotation", "ROTATION", ["Rotation", "vs circumduction"], "none",
+              ["Rotation spins a bone on its own long axis.",
+               "Circumduction draws a circle with its far end."], ROTCIRC), "label2": "CIRCUMDUCTION"},
+        ty("pronation", "PRONATION", ["Pronation", "forearm, not shoulder"], "none",
+           ["[Pronation](pɹoʊnˈeɪʃən), with your elbow bent, turns your palm down.",
+            "It happens in your forearm, not your shoulder.",
+            "The radius crosses over the ulna, and the arm bone stays still."], pronation_shot()),
+    ], ["names", "shoulder", "hip", "rotation"], "Which one did you have backwards?",
+    ROT_WHY,
+    ["https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements"],
+    "lofi-2",
+    ROT_WHO, send="Send this to the lab partner who gets hip rotation backwards 📚", value=True, line_gap=0.32),
+    "INTERNAL VS EXTERNAL ROTATION"))
 
 def compact(text):
     """Each list of numbers on one line (the keys run to hundreds of rows)."""
