@@ -1142,7 +1142,7 @@ def word_check(q: dict) -> list[tuple[str, str]]:
             "optirator": "obturator", "upturator": "obturator", "4amen": "foramen", "halex": "hallux",
             "chords": "cords", "mitre": "miter",
             "site": "sight", "vegas": "vagus", "ponds": "pons", "vestibulococlear": "vestibulocochlear", "o": "oh",
-            "nemanic": "mnemonic", "medallion": "medulla"}  # (fmt-types-85: cords/chords and miter/mitre are exact homophones; fmt-types-90: halex/hallux; fmt-types-91: cranial nerves, vagus is said right)
+            "nemanic": "mnemonic", "medallion": "medulla", "pneumonic": "mnemonic"}  # (fmt-types-85: cords/chords and miter/mitre are exact homophones; fmt-types-90: halex/hallux; fmt-types-91: cranial nerves, vagus is said right)
     # (fmt-diagnose-26; the surname Osgood, fmt-diagnose-31; palmar, plantar and parasagittal, fmt-types-60 and 61;
     # whisper writes "versus" as "vs.", fmt-types-74; it spells the hamstrings' -osus as the commoner -osis whatever
     # the vowel Kokoro is given (-səs, -sʌs, -sʊs, -sɐs all came back "tendinosis"), fmt-types-73)
@@ -1166,7 +1166,8 @@ def word_check(q: dict) -> list[tuple[str, str]]:
               "semi lunar": "semilunar", "semi alunar": "semilunar", "semi-lunar": "semilunar", "semi-alunar": "semilunar",
               "cordy tendini": "chordae tendineae", "cordy tendineae": "chordae tendineae",
               "m c l": "mcl", "l c l": "lcl",  # fmt-types-90: spelled-out ligaments, heard as one word
-              "a v": "av"}  # (fmt-types-52, 57; fmt-diagnose-28; fmt-types-59, 61, 73, 77, 82, 86, 87, 88: whisper splits protraction, pronation and foramen; fmt-types-85: semilunar, and chordae tendineae heard "Cordy tendini")
+              "a v": "av", "exam trap": "examtrap", "eye trick": "itrick",
+              "lr6": "l r six", "so4": "s o four", "be as both": "b is both"}  # fmt-types-92: run-together and digit spellings  # (fmt-types-52, 57; fmt-diagnose-28; fmt-types-59, 61, 73, 77, 82, 86, 87, 88: whisper splits protraction, pronation and foramen; fmt-types-85: semilunar, and chordae tendineae heard "Cordy tendini")
     norm = lambda t: [same.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", re.sub(r"[\s-]+", " ", re.sub(r"#(\d+)", r"number \1", t.lower()))).split()]  # noqa: E731,E501
     _norm = norm
     norm = lambda t: _norm(re.sub("|".join(joined), lambda m: joined[m.group(0).lower()], t, flags=re.I))  # noqa: E731
