@@ -364,6 +364,9 @@ def test_organ_notes_fit_the_phone_and_pin_real_things(q):
             x, y = n["place"]
             assert x - w / 2 >= types.LABEL_X[0] and x + w / 2 <= 900, n["text"]
             assert 245 <= y - h / 2 and y + h / 2 <= types.CAPTION_Y - 3 * 62 / 2 - 8, n["text"]  # above three caption rows
+            # a note's colour is drawn by Pillow: three whole numbers 0-255 (a 0-1 glow colour here crashed
+            # fmt-types-85's render after 50 minutes of Blender, twice)
+            assert all(isinstance(c, int) and 0 <= c <= 255 for c in n.get("color", (255, 255, 255))), n["text"]
             for p in n["pins"]:
                 assert p["obj"] in built if "obj" in p else p["part"] in parts, (n["text"], p)
 
