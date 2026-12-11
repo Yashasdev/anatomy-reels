@@ -1,0 +1,843 @@
+[
+ {
+  "id": "fmt-types-98",
+  "scene": "parts",
+  "for": "Students learning the skin layers and burn depths (A&P, nursing, EMT, pre-med) and everyone who saw the burn degrees video on TikTok. They send it to the friend who still puts butter on burns, and save the chart (each skin structure and the burn depth that destroys it) for the integumentary exam.",
+  "goal": "study",
+  "experiment": {
+   "variable": "TikTok sequel: a visceral body topic that hit on TikTok (not Instagram), made 61-75 s long so it qualifies for TikTok's Creator Rewards (over 1 minute)",
+   "compare_with": [
+    "fmt-types-27 (Every degree of burn: 164K TikTok views, 3.2K Instagram)"
+   ],
+   "hypothesis": "A part 2 that answers the burn video's surprise (why a deeper burn can hurt less) keeps its TikTok audience and turns it into saves: one skin structure per beat, then the payoff.",
+   "judge": "TikTok at 1 and 3 days: views and % watched against TikTok's own median (anatomy/hits.py per platform), then shares; Instagram judged separately."
+  },
+  "title": "What a burn destroys, layer by layer: 6 things",
+  "question": "Which layer surprised you?",
+  "hook": "What a burn destroys, layer by layer. The deepest burns can hurt the least.",
+  "hook_title": "WHAT A BURN DESTROYS",
+  "intro": "Part 2: 6 things, top to bottom.",
+  "flash": [
+   "epidermis",
+   "vessels",
+   "numb",
+   "deep"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "types": [
+   {
+    "name": "epidermis",
+    "label": "EPIDERMIS",
+    "chart": [
+     "Epidermis",
+     "1st degree, no scar"
+    ],
+    "sound": "none",
+    "lines": [
+     "Epidermis. The thin outer layer, your waterproof barrier.",
+     "A first-degree burn stops here: it heals in about a week, no scar."
+    ],
+    "show": {
+     "model": "skin",
+     "parts": [
+      "Epidermis",
+      "Epidermis burn",
+      "Dermis",
+      "Dermis burn",
+      "Fat",
+      "Fat burn",
+      "Muscle",
+      "Muscle burn",
+      "Bone",
+      "Bone burn",
+      "Nerve",
+      "Hair",
+      "Hair burn",
+      "Follicle",
+      "Follicle burn",
+      "Gland",
+      "Artery",
+      "Artery burn",
+      "Vein",
+      "Vein burn"
+     ],
+     "orient": [
+      30,
+      0,
+      22
+     ],
+     "frame": [
+      [
+       -0.042,
+       -0.03,
+       -0.05
+      ],
+      [
+       0.042,
+       0.03,
+       0.004
+      ]
+     ],
+     "focus": {
+      "xyz": [
+       0.0,
+       -0.02,
+       -0.012
+      ]
+     },
+     "zoom": 0.6,
+     "tint": [
+      {
+       "parts": [
+        "Epidermis burn"
+       ],
+       "to": [
+        0.8,
+        0.16,
+        0.12
+       ],
+       "at": [
+        0.0,
+        0.8
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       0.0,
+       -0.03,
+       -0.0015
+      ]
+     },
+     "chart_t": 2.2,
+     "lit": [
+      "Epidermis",
+      "Epidermis burn"
+     ],
+     "flash_window": [
+      0.4,
+      1.2
+     ]
+    }
+   },
+   {
+    "name": "nerves",
+    "label": "NERVE ENDINGS",
+    "chart": [
+     "Nerve endings",
+     "2nd: often very painful"
+    ],
+    "sound": "none",
+    "lines": [
+     "Nerve endings. They sit in the dermis, the layer below.",
+     "A second-degree burn irritates them without killing them,",
+     "so it's often the most painful."
+    ],
+    "show": {
+     "model": "skin",
+     "parts": [
+      "Epidermis",
+      "Epidermis burn",
+      "Dermis",
+      "Dermis burn",
+      "Fat",
+      "Fat burn",
+      "Muscle",
+      "Muscle burn",
+      "Bone",
+      "Bone burn",
+      "Nerve",
+      "Hair",
+      "Hair burn",
+      "Follicle",
+      "Follicle burn",
+      "Gland",
+      "Artery",
+      "Artery burn",
+      "Vein",
+      "Vein burn"
+     ],
+     "orient": [
+      30,
+      0,
+      22
+     ],
+     "frame": [
+      [
+       -0.042,
+       -0.03,
+       -0.05
+      ],
+      [
+       0.042,
+       0.03,
+       0.004
+      ]
+     ],
+     "focus": {
+      "xyz": [
+       0.0,
+       -0.02,
+       -0.012
+      ]
+     },
+     "zoom": 0.6,
+     "tint": [
+      {
+       "parts": [
+        "Epidermis burn"
+       ],
+       "to": [
+        0.8,
+        0.16,
+        0.12
+       ],
+       "at": [
+        -1,
+        0
+       ]
+      },
+      {
+       "parts": [
+        "Dermis burn"
+       ],
+       "to": [
+        0.82,
+        0.2,
+        0.16
+       ],
+       "at": [
+        0.0,
+        1.0
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       -0.02,
+       -0.03,
+       -0.012
+      ]
+     },
+     "chart_t": 2.2,
+     "lit": [
+      "Nerve"
+     ]
+    }
+   },
+   {
+    "name": "vessels",
+    "label": "BLOOD VESSELS",
+    "chart": [
+     "Blood vessels",
+     "leak: blisters"
+    ],
+    "sound": "none",
+    "lines": [
+     "Blood vessels. Heat makes their walls leak fluid,",
+     "and the fluid pools under the top layer, lifting it into a blister."
+    ],
+    "show": {
+     "model": "skin",
+     "parts": [
+      "Epidermis",
+      "Epidermis burn",
+      "Dermis",
+      "Dermis burn",
+      "Fat",
+      "Fat burn",
+      "Muscle",
+      "Muscle burn",
+      "Bone",
+      "Bone burn",
+      "Nerve",
+      "Hair",
+      "Hair burn",
+      "Follicle",
+      "Follicle burn",
+      "Gland",
+      "Artery",
+      "Artery burn",
+      "Vein",
+      "Vein burn"
+     ],
+     "orient": [
+      30,
+      0,
+      22
+     ],
+     "frame": [
+      [
+       -0.042,
+       -0.03,
+       -0.05
+      ],
+      [
+       0.042,
+       0.03,
+       0.004
+      ]
+     ],
+     "focus": {
+      "xyz": [
+       0.0,
+       -0.02,
+       -0.012
+      ]
+     },
+     "zoom": 0.6,
+     "tint": [
+      {
+       "parts": [
+        "Epidermis burn"
+       ],
+       "to": [
+        0.8,
+        0.16,
+        0.12
+       ],
+       "at": [
+        -1,
+        0
+       ]
+      },
+      {
+       "parts": [
+        "Dermis burn"
+       ],
+       "to": [
+        0.78,
+        0.14,
+        0.12
+       ],
+       "at": [
+        -1,
+        0
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       -0.02,
+       -0.03,
+       -0.0165
+      ]
+     },
+     "chart_t": 2.4,
+     "blobs": [
+      {
+       "name": "Blister 1",
+       "at": {
+        "xyz": [
+         -0.006,
+         -0.008,
+         0.0
+        ]
+       },
+       "size": [
+        0.0075,
+        0.006,
+        0.00375
+       ],
+       "kind": "blister",
+       "grow": [
+        0.6,
+        1.2
+       ]
+      },
+      {
+       "name": "Blister 2",
+       "at": {
+        "xyz": [
+         0.008,
+         0.003,
+         0.0
+        ]
+       },
+       "size": [
+        0.006,
+        0.0048,
+        0.003
+       ],
+       "kind": "blister",
+       "grow": [
+        0.85,
+        1.45
+       ]
+      },
+      {
+       "name": "Blister 3",
+       "at": {
+        "xyz": [
+         -0.001,
+         0.013,
+         0.0
+        ]
+       },
+       "size": [
+        0.005,
+        0.004,
+        0.0025
+       ],
+       "kind": "blister",
+       "grow": [
+        1.1,
+        1.7000000000000002
+       ]
+      }
+     ],
+     "flash_window": [
+      0.9,
+      1.7
+     ]
+    }
+   },
+   {
+    "name": "numb",
+    "label": "WHY IT HURTS LESS",
+    "chart": [
+     "3rd degree",
+     "nerves gone: numb"
+    ],
+    "sound": "none",
+    "lines": [
+     "Why a deep burn can hurt less:",
+     "a third-degree burn destroys the nerve endings.",
+     "The skin may look white or leathery, and feel numb."
+    ],
+    "show": {
+     "model": "skin",
+     "parts": [
+      "Epidermis",
+      "Epidermis burn",
+      "Dermis",
+      "Dermis burn",
+      "Fat",
+      "Fat burn",
+      "Muscle",
+      "Muscle burn",
+      "Bone",
+      "Bone burn",
+      "Nerve",
+      "Hair",
+      "Hair burn",
+      "Follicle",
+      "Follicle burn",
+      "Gland",
+      "Artery",
+      "Artery burn",
+      "Vein",
+      "Vein burn"
+     ],
+     "orient": [
+      30,
+      0,
+      22
+     ],
+     "frame": [
+      [
+       -0.042,
+       -0.03,
+       -0.05
+      ],
+      [
+       0.042,
+       0.03,
+       0.004
+      ]
+     ],
+     "focus": {
+      "xyz": [
+       0.0,
+       -0.02,
+       -0.012
+      ]
+     },
+     "zoom": 0.6,
+     "tint": [
+      {
+       "parts": [
+        "Epidermis burn"
+       ],
+       "to": [
+        0.07,
+        0.045,
+        0.035
+       ],
+       "at": [
+        0.0,
+        0.6
+       ]
+      },
+      {
+       "parts": [
+        "Dermis burn"
+       ],
+       "to": [
+        0.88,
+        0.84,
+        0.74
+       ],
+       "at": [
+        0.2,
+        1.0
+       ]
+      },
+      {
+       "parts": [
+        "Hair burn",
+        "Follicle burn",
+        "Artery burn",
+        "Vein burn"
+       ],
+       "to": [
+        0.07,
+        0.045,
+        0.035
+       ],
+       "at": [
+        0.3,
+        1.0
+       ]
+      },
+      {
+       "parts": [
+        "Nerve"
+       ],
+       "to": [
+        0.25,
+        0.2,
+        0.16
+       ],
+       "at": [
+        0.6,
+        1.4
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       0.0,
+       -0.03,
+       -0.012
+      ]
+     },
+     "chart_t": 2.4,
+     "flash_window": [
+      0.6,
+      1.4
+     ]
+    }
+   },
+   {
+    "name": "scar",
+    "label": "WHY IT SCARS",
+    "chart": [
+     "Why it scars",
+     "scar fills the gap"
+    ],
+    "sound": "none",
+    "lines": [
+     "Why does it scar? Follicles and sweat glands hold the cells that regrow skin.",
+     "Burn them away, and skin can only creep in from the edges,",
+     "while scar tissue fills the gap."
+    ],
+    "show": {
+     "model": "skin",
+     "parts": [
+      "Epidermis",
+      "Epidermis burn",
+      "Dermis",
+      "Dermis burn",
+      "Fat",
+      "Fat burn",
+      "Muscle",
+      "Muscle burn",
+      "Bone",
+      "Bone burn",
+      "Nerve",
+      "Hair",
+      "Hair burn",
+      "Follicle",
+      "Follicle burn",
+      "Gland",
+      "Artery",
+      "Artery burn",
+      "Vein",
+      "Vein burn"
+     ],
+     "orient": [
+      30,
+      0,
+      22
+     ],
+     "frame": [
+      [
+       -0.042,
+       -0.03,
+       -0.05
+      ],
+      [
+       0.042,
+       0.03,
+       0.004
+      ]
+     ],
+     "focus": {
+      "xyz": [
+       0.0,
+       -0.02,
+       -0.012
+      ]
+     },
+     "zoom": 0.6,
+     "tint": [
+      {
+       "parts": [
+        "Epidermis burn"
+       ],
+       "to": [
+        0.07,
+        0.045,
+        0.035
+       ],
+       "at": [
+        -1,
+        0
+       ]
+      },
+      {
+       "parts": [
+        "Dermis burn"
+       ],
+       "to": [
+        0.88,
+        0.84,
+        0.74
+       ],
+       "at": [
+        -1,
+        0
+       ]
+      },
+      {
+       "parts": [
+        "Hair burn",
+        "Follicle burn",
+        "Artery burn",
+        "Vein burn"
+       ],
+       "to": [
+        0.07,
+        0.045,
+        0.035
+       ],
+       "at": [
+        -1,
+        0
+       ]
+      },
+      {
+       "parts": [
+        "Nerve"
+       ],
+       "to": [
+        0.25,
+        0.2,
+        0.16
+       ],
+       "at": [
+        -1,
+        0
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       -0.034,
+       -0.03,
+       -0.0145
+      ]
+     },
+     "chart_t": 2.2,
+     "lit": [
+      "Hair",
+      "Follicle",
+      "Gland"
+     ]
+    }
+   },
+   {
+    "name": "deep",
+    "label": "MUSCLE AND BONE",
+    "chart": [
+     "4th degree",
+     "muscle, bone"
+    ],
+    "sound": "none",
+    "lines": [
+     "Muscle and bone. A fourth-degree burn goes through the skin and fat,",
+     "into muscle, even bone."
+    ],
+    "show": {
+     "model": "skin",
+     "parts": [
+      "Epidermis",
+      "Epidermis burn",
+      "Dermis",
+      "Dermis burn",
+      "Fat",
+      "Fat burn",
+      "Muscle",
+      "Muscle burn",
+      "Bone",
+      "Bone burn",
+      "Nerve",
+      "Hair",
+      "Hair burn",
+      "Follicle",
+      "Follicle burn",
+      "Gland",
+      "Artery",
+      "Artery burn",
+      "Vein",
+      "Vein burn"
+     ],
+     "orient": [
+      30,
+      0,
+      22
+     ],
+     "frame": [
+      [
+       -0.042,
+       -0.03,
+       -0.05
+      ],
+      [
+       0.042,
+       0.03,
+       0.004
+      ]
+     ],
+     "focus": {
+      "xyz": [
+       0.0,
+       -0.02,
+       -0.012
+      ]
+     },
+     "zoom": 0.6,
+     "tint": [
+      {
+       "parts": [
+        "Epidermis burn",
+        "Dermis burn",
+        "Hair burn",
+        "Follicle burn",
+        "Artery burn",
+        "Vein burn",
+        "Nerve"
+       ],
+       "to": [
+        0.07,
+        0.045,
+        0.035
+       ],
+       "at": [
+        0.0,
+        0.6
+       ]
+      },
+      {
+       "parts": [
+        "Fat burn"
+       ],
+       "to": [
+        0.22,
+        0.12,
+        0.05
+       ],
+       "at": [
+        0.4,
+        1.0
+       ]
+      },
+      {
+       "parts": [
+        "Muscle burn"
+       ],
+       "to": [
+        0.14,
+        0.05,
+        0.035
+       ],
+       "at": [
+        0.8,
+        1.4
+       ]
+      },
+      {
+       "parts": [
+        "Bone burn"
+       ],
+       "to": [
+        0.32,
+        0.28,
+        0.24
+       ],
+       "at": [
+        1.2,
+        1.8
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       0.0,
+       -0.03,
+       -0.024
+      ]
+     },
+     "chart_t": 2.4,
+     "flash_window": [
+      0.8,
+      1.6
+     ]
+    }
+   }
+  ],
+  "outro": [
+   "Burned? Cool it under cool running water for 20 minutes.",
+   "Bigger than your hand, or white or charred? Go to the ER.",
+   "Save this for your exam, and follow for part 3.",
+   "Send this to the friend who still puts butter on burns."
+  ],
+  "grid_title": "WHAT A BURN DESTROYS",
+  "why": "Skin has two layers: the epidermis, the thin outer barrier, and the dermis below it, which holds the nerve endings, blood vessels, hair follicles and sweat glands; under it lies fat (subcutaneous tissue), then muscle. A first-degree (superficial) burn involves only the epidermis: red and painful, no blisters, it heals in about a week without a scar. A second-degree (partial-thickness) burn reaches into the dermis: damaged vessels leak fluid, which collects under the epidermis as blisters, and with the nerve endings irritated but alive, superficial second-degree burns are often the most painful. Partial-thickness burns heal from the skin cells that line the hair follicles and sweat glands deeper in the dermis. A third-degree (full-thickness) burn destroys the whole dermis, including its nerve endings, so the skin may look white, leathery or charred and feel numb. With the follicles and glands gone, skin can only grow in from the edges while scar tissue fills the wound; all but small ones usually need skin grafts. Full-thickness burns can reach the fat; a fourth-degree burn goes through the skin and fat into muscle, tendon or bone (StatPearls; MSD Manual; Cleveland Clinic). First aid (NHS): cool the burn under cool or lukewarm running water for 20 minutes; no ice, creams or butter. Go to A&E / the ER for a burn bigger than the injured person's hand, any burn that makes the skin white or charred, a chemical or electrical burn, or blistering burns on the face, hands, arms, feet, legs or genitals.",
+  "hashtags": [
+   "#burns",
+   "#skin",
+   "#anatomy",
+   "#firstaid",
+   "#nursingstudent"
+  ],
+  "sources": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK539773/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK430795/",
+   "https://my.clevelandclinic.org/health/diseases/12063-burns",
+   "https://www.msdmanuals.com/professional/injuries-poisoning/burns/burns",
+   "https://www.nhs.uk/conditions/burns-and-scalds/"
+  ],
+  "credit": "3D skin layers: made in Blender for Anatomy Ace",
+  "send": "Send this to the friend who still puts butter on burns 🔥",
+  "music": "ambient-4",
+  "line_gap": 0.32,
+  "type_tail": 0.15,
+  "flash_hit": "none",
+  "caption_first": "What a burn destroys, layer by layer 🔥",
+  "caption_second": "Part 2 of the burn video: why a deep burn can hurt less, and why it scars.",
+  "youtube_title": "What a burn destroys, layer by layer"
+ }
+]

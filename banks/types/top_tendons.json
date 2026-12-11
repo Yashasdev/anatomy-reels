@@ -1,0 +1,860 @@
+[
+ {
+  "id": "fmt-types-96",
+  "scene": "parts",
+  "for": "Anyone who lifts, plays a sport or has torn something (and the TikTok viewers who argued the painful-bones order): they argue the order in the comments ('Achilles is #1, trust me') and send it to the gym friend who lifts way too heavy. Each entry teaches the tendon, where it attaches and how it tears, so it still teaches anatomy.",
+  "goal": "reach",
+  "experiment": {
+   "variable": "TikTok sequel: a visceral body topic that hit on TikTok (not Instagram), made 61-75 s long so it qualifies for TikTok's Creator Rewards (over 1 minute)",
+   "compare_with": [
+    "fmt-types-20 (Top 5 most painful bones to break: 2.24M TikTok views, 14K Instagram)"
+   ],
+   "hypothesis": "The painful-bones ranking's TikTok audience comes back for the same debate on tendons, and the 61+ s length earns Creator Rewards; watch-through should hold near fmt-types-20's because the countdown keeps #1 for last.",
+   "judge": "TikTok at 1 and 3 days: views and % watched against TikTok's own median (anatomy/hits.py per platform), then shares; Instagram judged separately."
+  },
+  "title": "Top 5 most painful tendons to tear (our ranking)",
+  "question": "What would you put at #1?",
+  "hook": "Top 5 most painful tendons to [tear](tˈɛɹ). [#1](nˈʌmbɚ wˈʌn) isn't even close.",
+  "hook_title": "TOP 5 MOST PAINFUL TENDONS TO TEAR",
+  "intro": "Here's our ranking, from 5 to 1.",
+  "flash": [
+   "cuff",
+   "hamstring",
+   "biceps",
+   "quad"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "types": [
+   {
+    "name": "cuff",
+    "label": "#5 ROTATOR CUFF",
+    "chart": [
+     "#5 Rotator cuff",
+     "wears or rips"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#5](nˈʌmbɚ fˈaɪv), the rotator cuff.",
+     "Its tendons help hold your shoulder's ball in its socket.",
+     "The top one wears thin with age, or rips in a fall onto an outstretched arm."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r",
+      "Supraspinatus muscle.r",
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "orient": [
+      60,
+      0,
+      180
+     ],
+     "frame": [
+      [
+       -0.21,
+       0.0,
+       1.3
+      ],
+      [
+       -0.06,
+       0.11,
+       1.43
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Supraspinatus muscle.r",
+       "at": {
+        "xyz": [
+         -0.172,
+         0.045,
+         1.4
+        ]
+       },
+       "normal": [
+        -1,
+        0,
+        0
+       ],
+       "gap": 0.005,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "Supraspinatus muscle.r"
+     ],
+     "hurt": [
+      "Supraspinatus muscle.r"
+     ],
+     "ghost": [
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "pin": {
+      "part": "Supraspinatus muscle.r",
+      "at": [
+       0.15,
+       0.5,
+       0.8
+      ]
+     },
+     "focus": {
+      "part": "Supraspinatus muscle.r",
+      "at": [
+       0.3,
+       0.5,
+       0.7
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "hamstring",
+    "label": "#4 HAMSTRING",
+    "chart": [
+     "#4 Hamstring",
+     "off the sit bone"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#4](nˈʌmbɚ fˈɔːɹ), the hamstring tendons, at your sit bone.",
+     "Slip into the splits with your knee straight,",
+     "and they can [tear](tˈɛɹ) right off the bone.",
+     "A pop, then a huge bruise spreads down the back of your thigh."
+    ],
+    "show": {
+     "model": "hamstring",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Long head of biceps femoris muscle.r",
+      "Short head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r"
+     ],
+     "orient": [
+      0,
+      0,
+      180
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.4
+      ],
+      [
+       0.0,
+       0.1,
+       0.92
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Long head of biceps femoris muscle.r",
+        "Semitendinosus muscle.r",
+        "Semimembranosus muscle.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.07,
+         0.05,
+         0.8
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         0,
+         0,
+         0,
+         0.004,
+         -0.03
+        ],
+        [
+         1.6,
+         0,
+         0,
+         0,
+         0,
+         0.004,
+         -0.03
+        ],
+        [
+         2.6,
+         0,
+         0,
+         0,
+         0,
+         0.002,
+         -0.022
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Long head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r"
+     ],
+     "hurt": [
+      "Long head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r"
+     ],
+     "ghost": [
+      "Short head of biceps femoris muscle.r"
+     ],
+     "pin": {
+      "part": "Hip bone.r",
+      "at": [
+       0.6,
+       0.8,
+       0.0
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.065,
+       0.06,
+       0.78
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "biceps",
+    "label": "#3 BICEPS",
+    "chart": [
+     "#3 Biceps",
+     "snaps at the elbow"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#3](nˈʌmbɚ θɹˈiː), the biceps tendon at your elbow.",
+     "A heavy load forces your bent elbow straight,",
+     "and it [tears](tˈɛɹz) off your forearm bone.",
+     "Your biceps bunches up toward your shoulder."
+    ],
+    "show": {
+     "model": "forearm",
+     "orient": [
+      0,
+      0,
+      70
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.1,
+       0.96
+      ],
+      [
+       -0.16,
+       0.05,
+       1.18
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Radius.r",
+        "Ulna.r",
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "part": "Humerus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.04
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         -75,
+         0,
+         0
+        ],
+        [
+         0.3,
+         -15,
+         0,
+         0
+        ],
+        [
+         2.0,
+         -15,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Biceps tendon",
+       "from": {
+        "part": "Humerus.r",
+        "at": [
+         0.5,
+         0.0,
+         0.16
+        ]
+       },
+       "to": {
+        "part": "Radius.r",
+        "at": [
+         0.5,
+         0.0,
+         0.86
+        ]
+       },
+       "width": 0.011,
+       "thick": 0.005
+      }
+     ],
+     "tears": [
+      {
+       "part": "Biceps tendon",
+       "at": {
+        "part": "Biceps tendon",
+        "at": [
+         0.5,
+         0.5,
+         0.3
+        ]
+       },
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "groups": [
+        0,
+        1
+       ],
+       "gap": 0.008,
+       "delay": 0.3
+      }
+     ],
+     "lit": [
+      "Biceps tendon"
+     ],
+     "hurt": [
+      "Biceps tendon"
+     ],
+     "pin": {
+      "part": "Biceps tendon",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Humerus.r",
+      "at": [
+       0.5,
+       0.5,
+       0.05
+      ]
+     },
+     "zoom": 0.4,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [
+       -0.3,
+       -0.1,
+       0.96
+      ],
+      [
+       -0.16,
+       0.05,
+       1.18
+      ]
+     ]
+    }
+   },
+   {
+    "name": "quad",
+    "label": "#2 QUADRICEPS",
+    "chart": [
+     "#2 Quadriceps",
+     "can't straighten"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#2](nˈʌmbɚ tˈuː), the quadriceps tendon, above your kneecap.",
+     "Land awkwardly on a partly bent knee,",
+     "and the load can rip it off your kneecap.",
+     "Your kneecap can droop, and you may not be able to straighten your leg."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      55
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.3
+      ],
+      [
+       -0.03,
+       0.07,
+       0.58
+      ]
+     ],
+     "bands": [
+      {
+       "name": "Quadriceps tendon",
+       "from": {
+        "xyz": [
+         -0.086,
+         -0.006,
+         0.535
+        ]
+       },
+       "to": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.3,
+         1.0
+        ]
+       },
+       "width": 0.028,
+       "thick": 0.006
+      },
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.2,
+         0.0
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.42,
+         0.0,
+         0.86
+        ]
+       },
+       "width": 0.022,
+       "thick": 0.0045
+      }
+     ],
+     "arrows": [
+      {
+       "name": "pull",
+       "to": {
+        "xyz": [
+         -0.086,
+         -0.012,
+         0.56
+        ]
+       },
+       "dir": [
+        0,
+        0,
+        1
+       ],
+       "len": 0.05,
+       "r": 0.0045,
+       "at": [
+        0.05
+       ]
+      }
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "part": "Patella.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.3,
+         0,
+         0,
+         0
+        ],
+        [
+         0.5,
+         6,
+         0,
+         0,
+         0,
+         -0.002,
+         -0.006
+        ],
+        [
+         2.0,
+         6,
+         0,
+         0,
+         0,
+         -0.002,
+         -0.006
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Quadriceps tendon",
+       "at": {
+        "part": "Quadriceps tendon",
+        "at": [
+         0.5,
+         0.5,
+         0.35
+        ]
+       },
+       "normal": [
+        0,
+        0.1,
+        1
+       ],
+       "groups": [
+        0,
+        1
+       ],
+       "gap": 0.006,
+       "delay": 0.3
+      }
+     ],
+     "lit": [
+      "Quadriceps tendon"
+     ],
+     "hurt": [
+      "Quadriceps tendon"
+     ],
+     "pin": {
+      "part": "Quadriceps tendon",
+      "at": [
+       0.5,
+       0.0,
+       0.6
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.2
+    }
+   },
+   {
+    "name": "achilles",
+    "label": "#1 ACHILLES",
+    "chart": [
+     "#1 Achilles",
+     "like a kick"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#1](nˈʌmbɚ wˈʌn), the Achilles, the biggest tendon in your body.",
+     "Push off hard to sprint or jump, and it can snap just above your heel.",
+     "People say it feels like being kicked in the calf."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Calcaneus.r",
+      "Cuboid bone.r",
+      "Distal phalanx of fifth finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Fibula.r",
+      "Fifth metatarsal bone.r",
+      "First metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Medial cuneiform bone.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Navicular bone.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Second metatarsal bone.r",
+      "Talus.r",
+      "Third metatarsal bone.r",
+      "Tibia.r"
+     ],
+     "orient": [
+      0,
+      0,
+      95
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.3
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.6
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.3,
+         18,
+         0,
+         0
+        ],
+        [
+         0.5,
+         18,
+         0,
+         0
+        ],
+        [
+         1.2,
+         4,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Achilles tendon",
+       "from": {
+        "xyz": [
+         -0.074,
+         0.088,
+         0.27
+        ]
+       },
+       "to": {
+        "part": "Calcaneus.r",
+        "at": [
+         0.5,
+         1.0,
+         0.6
+        ]
+       },
+       "width": 0.017,
+       "thick": 0.009
+      }
+     ],
+     "tears": [
+      {
+       "part": "Achilles tendon",
+       "at": {
+        "part": "Achilles tendon",
+        "at": [
+         0.5,
+         0.5,
+         0.35
+        ]
+       },
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "groups": [
+        0,
+        1
+       ],
+       "gap": 0.007,
+       "delay": 0.3
+      }
+     ],
+     "lit": [
+      "Achilles tendon"
+     ],
+     "hurt": [
+      "Achilles tendon"
+     ],
+     "pin": {
+      "part": "Achilles tendon",
+      "at": [
+       0.5,
+       0.5,
+       0.35
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.22
+      ]
+     ]
+    }
+   }
+  ],
+  "outro": [
+   "What's *your* [#1](nˈʌmbɚ wˈʌn)? Comment below.",
+   "Save this, and follow for part 2.",
+   "Send this to the gym friend who lifts way too heavy."
+  ],
+  "grid_title": "MOST PAINFUL TENDONS TO TEAR",
+  "why": "Our ranking (our judgment); every fact is sourced. Rotator cuff: four muscles whose tendons cover the head of the upper arm bone and help keep it in the shoulder socket; the supraspinatus (top) tendon tears most often; tears come from a fall on an outstretched arm, or from wear with age and overuse; pain at rest and at night, especially lying on that shoulder, is a common symptom (AAOS OrthoInfo). Hamstring tendon avulsion: the hamstring tendons attach the back of the thigh to the ischial tuberosity (the sit bone); an avulsion is the tendon tearing completely off the bone, usually when the hip is forced to bend with the knee straight, as in a slip into the splits or water skiing; symptoms are sudden sharp pain, a pop, and bruising down the back of the thigh (AAOS OrthoInfo; hamstring review, 2019). Distal biceps tendon: attaches the biceps to the radius at the elbow; it usually tears when the elbow is forced straight against a heavy load; signs include a pop, pain, bruising, and a bulge in the upper arm as the biceps pulls back (AAOS OrthoInfo). Quadriceps tendon: attaches the thigh muscles to the top of the kneecap; it often tears in an awkward landing with the foot planted and the knee partly bent; afterward the kneecap can sag and you may not be able to straighten the knee (AAOS OrthoInfo). Achilles tendon: the largest tendon in the body, joining the calf muscles to the heel bone; ruptures usually happen about 2 to 6 cm (1 to 2.5 inches) above the heel, often with a sudden push-off; many people feel a pop and say it felt like being kicked in the calf (AAOS OrthoInfo; Achilles review, 2020). A sudden pop with weakness after an injury should be checked by a doctor within days: some tears need surgery soon.",
+  "hashtags": [
+   "#tendon",
+   "#achilles",
+   "#injury",
+   "#anatomy",
+   "#gym"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/rotator-cuff-tears/",
+   "https://www.orthoinfo.org/en/diseases--conditions/hamstring-muscle-injuries/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6542878/",
+   "https://www.orthoinfo.org/en/diseases--conditions/biceps-tendon-tear-at-the-elbow/",
+   "https://www.orthoinfo.org/en/diseases--conditions/quadriceps-tendon-tear/",
+   "https://www.orthoinfo.org/en/diseases--conditions/achilles-tendon-rupture/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7804867/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the gym friend who lifts way too heavy 🏋️",
+  "music": "ambient-3",
+  "line_gap": 0.32,
+  "type_tail": 0.15,
+  "flash_hit": "pop",
+  "sports": false,
+  "caption_first": "Top 5 most painful tendons to tear (our ranking) 😬",
+  "caption_second": "Part 2 of the most painful bones video: how each tendon tears, from the rotator cuff to #1.",
+  "youtube_title": "Top 5 most painful tendons to tear (our ranking)"
+ }
+]
