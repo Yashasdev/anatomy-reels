@@ -128,7 +128,7 @@ def _find(full: str, word_ph: str, start: int) -> tuple[int, int]:
     """Where a word's phonemes sit in the line's, ignoring stress marks; whole words only."""
     bare = word_ph.replace("ˈ", "").replace("ˌ", "").rstrip(".,?!")
     pattern = "".join("[ˈˌ]?" + re.escape(ch) for ch in bare)
-    m = re.compile(r"(?:(?<=\s)|^)" + pattern + r"(?=[\s.,?!]|$)").search(full, start)
+    m = re.compile(r"(?:(?<=\s)|^)" + pattern + r"(?=[\s.,?!:;]|$)").search(full, start)
     if not m:
         raise ValueError(f"can't find {word_ph!r} in {full!r}; mark a different word")
     return m.start(), m.end()
@@ -1140,7 +1140,9 @@ def word_check(q: dict) -> list[tuple[str, str]]:
             "supraspinus": "supraspinous", "infraspinus": "infraspinous", "spinus": "spinous",
             "whole": "hole", "illium": "ilium", "ileum": "ilium", "eye": "i", "synthesis": "symphysis",
             "optirator": "obturator", "upturator": "obturator", "4amen": "foramen", "halex": "hallux",
-            "chords": "cords", "mitre": "miter"}  # (fmt-types-85: cords/chords and miter/mitre are exact homophones; fmt-types-90: halex/hallux)
+            "chords": "cords", "mitre": "miter",
+            "site": "sight", "vegas": "vagus", "ponds": "pons", "vestibulococlear": "vestibulocochlear", "o": "oh",
+            "nemanic": "mnemonic", "medallion": "medulla"}  # (fmt-types-85: cords/chords and miter/mitre are exact homophones; fmt-types-90: halex/hallux; fmt-types-91: cranial nerves, vagus is said right)
     # (fmt-diagnose-26; the surname Osgood, fmt-diagnose-31; palmar, plantar and parasagittal, fmt-types-60 and 61;
     # whisper writes "versus" as "vs.", fmt-types-74; it spells the hamstrings' -osus as the commoner -osis whatever
     # the vowel Kokoro is given (-səs, -sʌs, -sʊs, -sɐs all came back "tendinosis"), fmt-types-73)
@@ -1160,7 +1162,7 @@ def word_check(q: dict) -> list[tuple[str, str]]:
               "semi membranosis": "semimembranosus",
               "knee cap": "kneecap", "knee-cap": "kneecap", "take downs": "takedowns", "take-downs": "takedowns",
               "collar bone": "collarbone", "pro traction": "protraction", "for raymond": "foramen", "for rayman": "foramen",
-              "pro nation": "pronation",
+              "pro nation": "pronation", "brain stem": "brainstem", "forego": "four go",
               "semi lunar": "semilunar", "semi alunar": "semilunar", "semi-lunar": "semilunar", "semi-alunar": "semilunar",
               "cordy tendini": "chordae tendineae", "cordy tendineae": "chordae tendineae",
               "m c l": "mcl", "l c l": "lcl",  # fmt-types-90: spelled-out ligaments, heard as one word
