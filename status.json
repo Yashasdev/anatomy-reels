@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-10T04:47:42+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48469708426",
+ "generated_at": "2026-12-11T04:47:53+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48715851456",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 57,
- "total": 265,
+ "unused": 60,
+ "total": 268,
  "posted": 208,
  "ramp": [
   [
@@ -29,7 +29,7 @@
    ],
    "from": "2026-11-07",
    "cycle": null,
-   "posted": 30
+   "posted": 32
   },
   "formats": {
    "slots": [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 85
+   "posted": 86
   }
  },
  "banks": {
@@ -59,15 +59,15 @@
   },
   "chest": {
    "total": 14,
-   "unused": 5
+   "unused": 6
   },
   "thigh": {
    "total": 15,
-   "unused": 6
+   "unused": 7
   },
   "arm": {
    "total": 16,
-   "unused": 4
+   "unused": 5
   },
   "spine": {
    "total": 14,
@@ -94,15 +94,16 @@
   {
    "series": "types",
    "kind": "formats",
-   "post": "fmt-types-54",
-   "views": 123466,
-   "baseline": 2547,
+   "post": "fmt-types-78",
+   "views": 40014,
+   "baseline": 2793,
    "by": [
-    "views"
+    "views",
+    "shares"
    ],
-   "date": "2026-12-09",
-   "until": "2026-12-13",
-   "left": 24,
+   "date": "2026-12-10",
+   "until": "2026-12-14",
+   "left": 29,
    "make_more": false
   },
   {
@@ -116,8 +117,8 @@
    ],
    "date": "2026-12-09",
    "until": "2026-12-13",
-   "left": 3,
-   "make_more": false
+   "left": 2,
+   "make_more": true
   }
  ],
  "posts": [
@@ -486,7 +487,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-10T12:30:00-05:00",
@@ -499,7 +503,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-10T16:00:00-05:00",
@@ -513,7 +520,11 @@
     "tiktok",
     "youtube"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ]
   },
   {
    "slot": "2026-12-10T18:00:00-05:00",
@@ -526,29 +537,36 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-10T20:00:00-05:00",
    "day": 204,
-   "id": "chest-09",
-   "organ": "chest",
-   "title": "The Rib Cage",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-2000-chest-09.mp4",
+   "id": "fmt-types-53",
+   "organ": null,
+   "title": "Top 5 most anatomically challenging sports, re-ranked (our ranking)",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-2000-fmt-types-53.mp4",
    "platforms": [
     "instagram",
     "tiktok",
     "youtube"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ]
   },
   {
    "slot": "2026-12-11T09:30:00-05:00",
    "day": 205,
-   "id": "thigh-09",
-   "organ": "thigh",
-   "title": "Leg Muscles",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-0930-thigh-09.mp4",
+   "id": "dd-onetake-ear",
+   "organ": null,
+   "title": "One sound. One take.",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-0930-dd-onetake-ear.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -585,10 +603,10 @@
   {
    "slot": "2026-12-11T18:00:00-05:00",
    "day": 208,
-   "id": "arm-12",
-   "organ": "arm",
-   "title": "The Arm",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-1800-arm-12.mp4",
+   "id": "dd-onetake-eye",
+   "organ": null,
+   "title": "One ray of light. One take.",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-1800-dd-onetake-eye.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -597,32 +615,32 @@
   }
  ],
  "metrics": {
-  "updated_at": "2026-12-10T01:46:54Z",
+  "updated_at": "2026-12-11T04:47:46Z",
   "totals": {
-   "views": 6448614,
-   "reactions": 287870,
-   "comments": 5869,
-   "shares": 34992,
-   "saves": 25489
+   "views": 6914499,
+   "reactions": 305589,
+   "comments": 6570,
+   "shares": 36921,
+   "saves": 26118
   },
   "by_platform": [
    {
     "platform": "instagram",
-    "posts": 197,
-    "views": 2767060,
+    "posts": 202,
+    "views": 2991399,
     "watched": 24.5,
-    "watch_samples": 158
+    "watch_samples": 163
    },
    {
     "platform": "tiktok",
-    "posts": 199,
-    "views": 3617892,
-    "watched": 23.2,
-    "watch_samples": 176
+    "posts": 204,
+    "views": 3859438,
+    "watched": 23.1,
+    "watch_samples": 181
    },
    {
     "platform": "youtube",
-    "posts": 131,
+    "posts": 133,
     "views": 63662,
     "watched": null,
     "watch_samples": 0
