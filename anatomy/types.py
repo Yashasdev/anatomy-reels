@@ -1132,12 +1132,14 @@ def word_check(q: dict) -> list[tuple[str, str]]:
     work = Path(tempfile.mkdtemp(prefix="say-"))
     same = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight",
             "9": "nine", "10": "ten", "11": "eleven", "12": "twelve", "13": "thirteen", "tendonitis": "tendinitis",
-            "humorous": "humerus", "osgoode": "osgood",  # exact homophones: whisper writes the common word
+            "humorous": "humerus", "sessamoid": "sesamoid", "osgoode": "osgood",  # exact homophones: whisper writes the common word
             "palmer": "palmar", "planter": "plantar", "parasagital": "parasagittal", "vs": "versus",
             "semitendinosis": "semitendinosus", "semimembranosis": "semimembranosus",
             "milk": "milc", "maleoli": "malleoli", "bancart": "bankart",
             "spondylolisis": "spondylolysis", "disk": "disc",
             "supraspinus": "supraspinous", "infraspinus": "infraspinous", "spinus": "spinous",
+            "whole": "hole", "illium": "ilium", "ileum": "ilium", "eye": "i", "synthesis": "symphysis",
+            "optirator": "obturator", "upturator": "obturator", "4amen": "foramen",
             "chords": "cords", "mitre": "miter"}  # (fmt-types-85: cords/chords and miter/mitre are exact homophones)
     # (fmt-diagnose-26; the surname Osgood, fmt-diagnose-31; palmar, plantar and parasagittal, fmt-types-60 and 61;
     # whisper writes "versus" as "vs.", fmt-types-74; it spells the hamstrings' -osus as the commoner -osis whatever
@@ -1147,6 +1149,7 @@ def word_check(q: dict) -> list[tuple[str, str]]:
     # and the surname Bankart (said right) as "Bancart", fmt-types-80
     # spondylolysis (said right) as "spondylolisis", and disc as "disk" (the same word), fmt-types-81
     # the fossae's -spinous (said right; -ous and -us sound the same) as "-spinus", fmt-types-82
+    # ileum and ilium are said the same (hole/whole too), fmt-types-88
     # "#2" on screen is voiced "number two" (its [#2](nˈʌmbɚ tˈuː) mark), so that's what whisper should hear
     joined = {"green stick": "greenstick", "plantar flexion": "plantarflexion",  # one-word terms whisper writes as two
               "snuff box": "snuffbox", "hyper extension": "hyperextension", "mid sagittal": "midsagittal",
@@ -1156,9 +1159,11 @@ def word_check(q: dict) -> list[tuple[str, str]]:
               "semi tendinosis": "semitendinosus", "semi-membranosis": "semimembranosus",
               "semi membranosis": "semimembranosus",
               "knee cap": "kneecap", "knee-cap": "kneecap", "take downs": "takedowns", "take-downs": "takedowns",
-              "collar bone": "collarbone", "pro traction": "protraction",
-              "semi lunar": "semilunar", "semi alunar": "semilunar", "semi-lunar": "semilunar", "semi-alunar": "semilunar", "cordy tendini": "chordae tendineae",
-              "cordy tendineae": "chordae tendineae", "a v": "av"}  # (fmt-types-85: whisper spells chordae tendineae "Cordy tendini")  # (fmt-types-52, 57; fmt-diagnose-28; fmt-types-59, 61, 73, 77, 82, 86: whisper splits protraction)
+              "collar bone": "collarbone", "pro traction": "protraction", "for raymond": "foramen", "for rayman": "foramen",
+              "pro nation": "pronation",
+              "semi lunar": "semilunar", "semi alunar": "semilunar", "semi-lunar": "semilunar", "semi-alunar": "semilunar",
+              "cordy tendini": "chordae tendineae", "cordy tendineae": "chordae tendineae",
+              "a v": "av"}  # (fmt-types-52, 57; fmt-diagnose-28; fmt-types-59, 61, 73, 77, 82, 86, 87, 88: whisper splits protraction, pronation and foramen; fmt-types-85: semilunar, and chordae tendineae heard "Cordy tendini")
     norm = lambda t: [same.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", re.sub(r"[\s-]+", " ", re.sub(r"#(\d+)", r"number \1", t.lower()))).split()]  # noqa: E731,E501
     _norm = norm
     norm = lambda t: _norm(re.sub("|".join(joined), lambda m: joined[m.group(0).lower()], t, flags=re.I))  # noqa: E731

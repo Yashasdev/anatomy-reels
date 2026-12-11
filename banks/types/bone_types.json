@@ -1,0 +1,1429 @@
+[
+ {
+  "id": "fmt-types-89",
+  "scene": "parts",
+  "for": "A&P and nursing students in the first weeks of the skeletal unit, where the five bone classes and the finger-bone trap are early exam questions. They send it to their study group (help: one example bone lit per type on a real 3D skeleton, and the closing chart is a one-screen study sheet worth saving).",
+  "title": "The 5 types of bone and 1 exam trap, in 6 steps you'll never mix up",
+  "question": "5 types of bone. Which one did you always mix up?",
+  "hook": "Long, short, flat, irregular, [sesamoid](sˈɛsəmɔɪd). You'll never mix them up again.",
+  "hook_title": "5 TYPES OF BONE",
+  "intro": "5 bone shapes and 1 exam trap, in 6 parts.",
+  "flash": [
+   "long",
+   "short",
+   "flat",
+   "irregular",
+   "sesamoid"
+  ],
+  "types": [
+   {
+    "name": "long",
+    "label": "LONG BONES",
+    "chart": [
+     "Long",
+     "femur: a lever"
+    ],
+    "sound": "none",
+    "lines": [
+     "Long bones. Longer than they are wide, like your thigh bone.",
+     "They work as levers when muscles pull."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r"
+     ],
+     "orient": [
+      0,
+      0,
+      30
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.42
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Femur.r",
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "fit": "Femur.r",
+        "at": [
+         0.85,
+         0.4,
+         0.97
+        ],
+        "r": 0.022
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.6,
+         -35,
+         0,
+         0
+        ],
+        [
+         1.4,
+         0,
+         15,
+         0
+        ],
+        [
+         2.2,
+         20,
+         0,
+         0
+        ],
+        [
+         3.0,
+         0,
+         0,
+         0
+        ],
+        [
+         3.8,
+         -35,
+         0,
+         0
+        ],
+        [
+         4.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Femur.r"
+     ],
+     "pin": {
+      "part": "Femur.r",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Femur.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.5
+    }
+   },
+   {
+    "name": "trap",
+    "label": "EXAM TRAP",
+    "chart": [
+     "Exam trap",
+     "fingers are long"
+    ],
+    "sound": "none",
+    "lines": [
+     "Exam trap: your finger bones are long bones too.",
+     "The classes are about shape, not size."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Scaphoid bone.r",
+      "Lunate bone.r",
+      "Triquetrum bone.r",
+      "Pisiform bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      0,
+      180,
+      0
+     ],
+     "frame": [
+      [
+       -0.33,
+       -0.06,
+       0.62
+      ],
+      [
+       -0.17,
+       0.02,
+       0.88
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.2,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.45,
+         0,
+         0,
+         0,
+         0,
+         -0.012,
+         0
+        ],
+        [
+         1.7999999999999998,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         2.0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         2.25,
+         0,
+         0,
+         0,
+         0,
+         -0.012,
+         0
+        ],
+        [
+         2.6,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         2.8,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         3.05,
+         0,
+         0,
+         0,
+         0,
+         -0.012,
+         0
+        ],
+        [
+         3.4,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         3.6000000000000005,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         3.8500000000000005,
+         0,
+         0,
+         0,
+         0,
+         -0.012,
+         0
+        ],
+        [
+         4.2,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         4.4,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         4.65,
+         0,
+         0,
+         0,
+         0,
+         -0.012,
+         0
+        ],
+        [
+         5.0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "pin": {
+      "part": "Proximal phalanx of third finger of hand.r",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Proximal phalanx of third finger of hand.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "short",
+    "label": "SHORT BONES",
+    "chart": [
+     "Short",
+     "cubes: wrist"
+    ],
+    "sound": "none",
+    "lines": [
+     "Short bones. About as wide as they are long, like little cubes.",
+     "Your wrist has eight, for stability and a little movement."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Scaphoid bone.r",
+      "Lunate bone.r",
+      "Triquetrum bone.r",
+      "Pisiform bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      0,
+      180,
+      0
+     ],
+     "frame": [
+      [
+       -0.305,
+       -0.05,
+       0.8
+      ],
+      [
+       -0.225,
+       0.0,
+       0.905
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Scaphoid bone.r",
+        "Lunate bone.r",
+        "Triquetrum bone.r",
+        "Pisiform bone.r"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.2,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.45,
+         0,
+         0,
+         0,
+         0.006,
+         0,
+         0
+        ],
+        [
+         1.7999999999999998,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Capitate bone.r",
+        "Hamate bone.r"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         2.5999999999999996,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         2.8499999999999996,
+         0,
+         0,
+         0,
+         0.006,
+         0,
+         0
+        ],
+        [
+         3.1999999999999997,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Scaphoid bone.r",
+      "Lunate bone.r",
+      "Triquetrum bone.r",
+      "Pisiform bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Capitate bone.r",
+      "Hamate bone.r"
+     ],
+     "pin": {
+      "part": "Capitate bone.r",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Capitate bone.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 0.0,
+     "chart_frame": [
+      [
+       -0.3,
+       -0.04,
+       0.815
+      ],
+      [
+       -0.235,
+       0.0,
+       0.875
+      ]
+     ]
+    }
+   },
+   {
+    "name": "flat",
+    "label": "FLAT BONES",
+    "chart": [
+     "Flat",
+     "plates: sternum, ribs"
+    ],
+    "sound": "none",
+    "lines": [
+     "Flat bones. Thin plates that shield what's underneath.",
+     "Your breastbone, your ribs, the roof of your skull."
+    ],
+    "show": {
+     "model": "chest",
+     "parts": [
+      "Manubrium of sternum",
+      "Body of sternum",
+      "Xiphoid process",
+      "First rib.l",
+      "First rib.r",
+      "Second rib.l",
+      "Second rib.r",
+      "Third rib.l",
+      "Third rib.r",
+      "Fourth rib.l",
+      "Fourth rib.r",
+      "Fifth rib.l",
+      "Fifth rib.r",
+      "Sixth rib.l",
+      "Sixth rib.r",
+      "Seventh rib.l",
+      "Seventh rib.r",
+      "Eighth rib.l",
+      "Eighth rib.r",
+      "Ninth rib.l",
+      "Ninth rib.r",
+      "Tenth rib.l",
+      "Tenth rib.r",
+      "Eleventh rib.l",
+      "Eleventh rib.r",
+      "Twelfth rib.l",
+      "Twelfth rib.r"
+     ],
+     "orient": [
+      0,
+      0,
+      20
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Manubrium of sternum",
+        "Body of sternum",
+        "Xiphoid process"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.25,
+         0,
+         0,
+         0,
+         0,
+         -0.012,
+         0
+        ],
+        [
+         1.6,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "First rib.r",
+        "Second rib.r",
+        "Third rib.r",
+        "Fourth rib.r",
+        "Fifth rib.r",
+        "Sixth rib.r",
+        "Seventh rib.r",
+        "Eighth rib.r",
+        "Ninth rib.r",
+        "Tenth rib.r",
+        "Eleventh rib.r",
+        "Twelfth rib.r"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         2.3,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         2.55,
+         0,
+         0,
+         0,
+         0,
+         -0.012,
+         0
+        ],
+        [
+         2.9,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "First rib.l",
+        "Second rib.l",
+        "Third rib.l",
+        "Fourth rib.l",
+        "Fifth rib.l",
+        "Sixth rib.l",
+        "Seventh rib.l",
+        "Eighth rib.l",
+        "Ninth rib.l",
+        "Tenth rib.l",
+        "Eleventh rib.l",
+        "Twelfth rib.l"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         3.6,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         3.85,
+         0,
+         0,
+         0,
+         0,
+         -0.012,
+         0
+        ],
+        [
+         4.2,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Manubrium of sternum",
+      "Body of sternum",
+      "Xiphoid process",
+      "First rib.l",
+      "First rib.r",
+      "Second rib.l",
+      "Second rib.r",
+      "Third rib.l",
+      "Third rib.r",
+      "Fourth rib.l",
+      "Fourth rib.r",
+      "Fifth rib.l",
+      "Fifth rib.r",
+      "Sixth rib.l",
+      "Sixth rib.r",
+      "Seventh rib.l",
+      "Seventh rib.r",
+      "Eighth rib.l",
+      "Eighth rib.r",
+      "Ninth rib.l",
+      "Ninth rib.r",
+      "Tenth rib.l",
+      "Tenth rib.r",
+      "Eleventh rib.l",
+      "Eleventh rib.r",
+      "Twelfth rib.l",
+      "Twelfth rib.r"
+     ],
+     "pin": {
+      "part": "Fourth rib.r",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Body of sternum",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.9,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "irregular",
+    "label": "IRREGULAR BONES",
+    "chart": [
+     "Irregular",
+     "fits none: vertebrae"
+    ],
+    "sound": "none",
+    "lines": [
+     "Irregular bones. Shapes that fit no other group.",
+     "Every vertebra is one."
+    ],
+    "show": {
+     "model": "spine",
+     "parts": [
+      "Vertebra C3",
+      "Vertebra C4",
+      "Vertebra C5",
+      "Vertebra C6",
+      "Vertebra C7",
+      "Vertebra T1",
+      "Vertebra T2",
+      "Vertebra T3",
+      "Vertebra T4",
+      "Vertebra T5",
+      "Vertebra T6",
+      "Vertebra T7",
+      "Vertebra T8",
+      "Vertebra T9",
+      "Vertebra T10",
+      "Vertebra T11",
+      "Vertebra T12",
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5",
+      "Atlas (C1)",
+      "Axis (C2)"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Atlas (C1)",
+        "Axis (C2)",
+        "Vertebra C3",
+        "Vertebra C4",
+        "Vertebra C5",
+        "Vertebra C6",
+        "Vertebra C7"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.25,
+         0,
+         0,
+         0,
+         0,
+         -0.012,
+         0
+        ],
+        [
+         1.6,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Vertebra T1",
+        "Vertebra T2",
+        "Vertebra T3",
+        "Vertebra T4",
+        "Vertebra T5",
+        "Vertebra T6",
+        "Vertebra T7",
+        "Vertebra T8",
+        "Vertebra T9",
+        "Vertebra T10",
+        "Vertebra T11",
+        "Vertebra T12"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         2.2,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         2.45,
+         0,
+         0,
+         0,
+         0,
+         -0.012,
+         0
+        ],
+        [
+         2.8000000000000003,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Vertebra L1",
+        "Vertebra L2",
+        "Vertebra L3",
+        "Vertebra L4",
+        "Vertebra L5"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0,
+         0
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         3.4,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         3.65,
+         0,
+         0,
+         0,
+         0,
+         -0.012,
+         0
+        ],
+        [
+         4.0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Vertebra C3",
+      "Vertebra C4",
+      "Vertebra C5",
+      "Vertebra C6",
+      "Vertebra C7",
+      "Vertebra T1",
+      "Vertebra T2",
+      "Vertebra T3",
+      "Vertebra T4",
+      "Vertebra T5",
+      "Vertebra T6",
+      "Vertebra T7",
+      "Vertebra T8",
+      "Vertebra T9",
+      "Vertebra T10",
+      "Vertebra T11",
+      "Vertebra T12",
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5",
+      "Atlas (C1)",
+      "Axis (C2)"
+     ],
+     "pin": {
+      "part": "Vertebra L3",
+      "at": [
+       0.5,
+       1.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Vertebra L1",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.0
+    }
+   },
+   {
+    "name": "sesamoid",
+    "label": "SESAMOID BONES",
+    "chart": [
+     "Sesamoid",
+     "in a tendon: kneecap"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Sesamoid](sˈɛsəmɔɪd) bones. Small bones that form inside a tendon.",
+     "Your kneecap is the biggest one.",
+     "[Sesamoid](sˈɛsəmɔɪd) means shaped like a [sesame](sˈɛsəmi) seed."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [
+      0,
+      0,
+      70
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.03,
+       0.26
+      ],
+      [
+       -0.03,
+       0.07,
+       0.62
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.8,
+         85,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.8,
+         85,
+         0,
+         0
+        ],
+        [
+         3.8,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.8,
+         40,
+         0,
+         0
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0
+        ],
+        [
+         2.8,
+         40,
+         0,
+         0
+        ],
+        [
+         3.8,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Patella.r"
+     ],
+     "pin": {
+      "part": "Patella.r",
+      "at": [
+       0.5,
+       0.0,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Patella.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.0
+    }
+   }
+  ],
+  "outro": [
+   "Which type did *you* always mix up?",
+   "Save this for your practical, and follow for [#35](nˈʌmbɚ θˈɜːɾi fˈaɪv).",
+   "Send this to your study group before the exam."
+  ],
+  "grid_title": "THE 5 TYPES OF BONE",
+  "why": "Bones are classified by shape into five main groups. Long bones are longer than they are wide, with a shaft and two ends; they act as levers (the femur, and also the bones of the fingers). Short bones are about as long as they are wide, cube-like, and add stability and some limited motion (the carpals of the wrist and the tarsals of the ankle). Flat bones are thin and often curved, and protect organs (the sternum, the ribs and the bones of the skull roof). Irregular bones have shapes that fit none of the other groups (the vertebrae). Sesamoid bones are small bones that develop within a tendon; the patella is the largest, and the name means sesame-seed-like. Exam trap: the classification is by shape, not size, so the finger bones (phalanges) are long bones.",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure",
+   "https://www.ncbi.nlm.nih.gov/books/NBK541119/",
+   "https://teachmeanatomy.info/the-basics/bones/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your study group before the exam 📚",
+  "music": "lofi-4",
+  "caption_extra": "Never Mix Them Up Again #34. Follow for #35 👀",
+  "goal": "study",
+  "caption_first": "The 5 types of bone, with the exam trap, for your A&P exam 🦴",
+  "value": true
+ }
+]
