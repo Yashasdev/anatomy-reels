@@ -3457,11 +3457,11 @@
   {
     "slot": "2026-12-11T20:00:00-05:00",
     "day": 209,
-    "id": "fmt-types-84",
+    "id": "fmt-types-88",
     "organ": null,
-    "title": "Blood through the heart, in order: 8 things you'll never mix up again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-2000-fmt-types-84.mp4",
-    "video_seconds": 75.73,
+    "title": "Ilium vs ischium vs pubis: the hip bone is 3 bones, in 7 steps you'll never mix up",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-2000-fmt-types-88.mp4",
+    "video_seconds": 73.9,
     "buffer": {
       "instagram": "6b1b9f6e8bef3245b36072ff",
       "tiktok": "6b1b9f6e623bb2854051392c",
@@ -3469,9 +3469,9 @@
     },
     "kind": "formats",
     "format": "types",
-    "music": "lofi-2",
+    "music": "lofi-4",
     "promoted": "2026-12-11",
-    "replaced": "chest-09"
+    "replaced": "fmt-types-84"
   },
   {
     "slot": "2026-12-12T09:30:00-05:00",
