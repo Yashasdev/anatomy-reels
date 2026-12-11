@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-11T04:47:53+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48715851456",
+ "generated_at": "2026-12-11T05:38:39+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48722162056",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -103,7 +103,7 @@
    ],
    "date": "2026-12-10",
    "until": "2026-12-14",
-   "left": 29,
+   "left": 30,
    "make_more": false
   },
   {
@@ -576,10 +576,10 @@
   {
    "slot": "2026-12-11T12:30:00-05:00",
    "day": 206,
-   "id": "fmt-types-56",
+   "id": "fmt-types-77",
    "organ": null,
-   "title": "Top 5 sports that build the strongest bones (our ranking)",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-1230-fmt-types-56.mp4",
+   "title": "Kneecap bursitis vs a torn meniscus: 6 wrestling knee facts you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-1230-fmt-types-77.mp4",
    "platforms": [
     "instagram",
     "tiktok"
