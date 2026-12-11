@@ -61,6 +61,7 @@ MIN_FREE_GB = 4
 COOL_DOWN = 120
 LENGTHS = {"types": (45, 80), "diagnose": (20, 45), "deepdive": (25, 80)}  # seconds a finished video may run
 QUIET = (22, 8)  # no texts from 10 PM to 8 AM; they wait for the morning
+CAPTION_MAX = 2200  # Instagram and TikTok caption limit
 PROMOTE_LEAD = timedelta(hours=2)  # a promotion needs a slot at least this far ahead (the workflow takes minutes)
 PROMOTE_WAIT = timedelta(minutes=50)  # a dispatched promotion not in history after this didn't land
 
@@ -336,6 +337,8 @@ def check_video(mp4: Path, info: dict, kind: str, log_text: str = "") -> list[st
         text = series.caption(q)
         if re.search(r"\[[^\]]+\]\(", text):
             bad.append("a pronunciation mark is left in the caption")
+        if len(text) > CAPTION_MAX:  # Dec 11, 2026: Buffer refused a 2,558-character caption every hour
+            bad.append(f"caption is {len(text)} characters (Instagram and TikTok allow {CAPTION_MAX})")
     except Exception as e:
         bad.append(f"the caption doesn't build ({e})")
     if label_out(log_text):
@@ -676,6 +679,17 @@ def sports_cap_pairs(state: dict, vids: list[dict], hist: list[dict], now: datet
     return out
 
 
+def gave_up_pairs(lines: list[dict], hist: list[dict], now: datetime) -> set[tuple[str, str]]:
+    """(slot, id) promotions dispatched twice or more that never landed (each older than PROMOTE_WAIT)."""
+    landed = {(h["slot"], h["id"]) for h in hist}
+    failed: dict[tuple[str, str], int] = {}
+    for x in lines:
+        k = (x.get("slot"), x.get("id"))
+        if x["event"] == "promote_dispatched" and k not in landed and now - datetime.fromisoformat(x["at"]) >= PROMOTE_WAIT:
+            failed[k] = failed.get(k, 0) + 1
+    return {k for k, n in failed.items() if n >= 2}
+
+
 def promote_pass(state: dict, now: datetime | None = None) -> None:
     now = now or now_utc()
     if os.environ.get("STUDIO_NO_PROMOTE") or decisions().get("promote") is False:
@@ -694,6 +708,9 @@ def promote_pass(state: dict, now: datetime | None = None) -> None:
                 alert(state, f"promote:{x['id']}", f"Anatomy: promoting {x['id']} into {x['slot'][:16]} didn't go through. "
                                                     "I'll try another slot; nothing for you to do yet.")
     pending = pending_promotions(lines, hist, now)
+    # a slot+video that already failed twice isn't tried again (Dec 10-11: one bad caption was retried hourly, using up
+    # Buffer requests); it shows as an attention event instead
+    gave_up = gave_up_pairs(lines, hist, now)
     approved = set(decisions().get("approved", [])) | approved_after(decisions(), lines)
     hot = hot_series(now)
     hit_watch(state, indexes, hist, hot, now)
@@ -714,6 +731,12 @@ def promote_pass(state: dict, now: datetime | None = None) -> None:
                                 decisions().get("mix"), goals)
     if not pairs:
         log(f"promote: nothing to do ({len(vids)} ready, no free quiz slot for them)" if vids else "promote: no ready studio video")
+        return
+    dropped = [p for p in pairs if p in gave_up]
+    for slot, vid in dropped:
+        alert(state, f"gaveup:{vid}:{slot}", f"Anatomy: promoting {vid} into {slot[:16]} failed twice; not retrying.")
+    pairs = [p for p in pairs if p not in gave_up]
+    if not pairs:
         return
     if dispatch(pairs):
         for slot, vid in pairs:
