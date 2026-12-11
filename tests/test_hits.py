@@ -258,3 +258,15 @@ def test_a_new_format_is_judged_against_the_other_formats():
     assert [h["buffer_id"] for h in out] == ["p"] and out[0]["compared_with"] == "all formats (6 posts)"
     assert found(*others, rec("p", 30, 2999, kind="types")) == {}
     assert found(*others[:5], rec("p", 30, 50000, kind="types")) == {}, "5 formats in all: no verdict"
+
+
+def test_tiktok_hits_are_judged_against_tiktok_alone():
+    """Dec 11, 2026: TikTok and Instagram pick different hits (painful bones: 2.2M on TikTok, 14K on Instagram)."""
+    tt = dict(rec(f"t{k}", 100 + 24 * k, 5000, platform="tiktok") for k in range(30))
+    m = metrics(rec("p-tt", 30, 15000, platform="tiktok"), rec("p-ig", 30, 1500))
+    m["posts"].update(tt)
+    out = {h["buffer_id"]: h["platform"] for h in hits.detect(m, NOW)}
+    assert out == {"p-tt": "tiktok"}  # 3x TikTok's 5,000 median; the IG post is only 1.5x its 1,000
+    m2 = metrics(rec("p-tt", 30, 12000, platform="tiktok"))
+    m2["posts"].update(tt)
+    assert hits.detect(m2, NOW) == []  # 12,000 is a lot by Instagram's numbers but not 3x TikTok's median
