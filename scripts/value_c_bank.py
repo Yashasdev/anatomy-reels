@@ -14,6 +14,10 @@ from 38 to 172 degrees (0 = straight back, 90 = up), the pubis 172 to 250 and th
 about 2/5 ilium, 2/5 ischium and 1/5 pubis, the ischial spine is ischium and the two rami meet under the foramen.
 Blue = ilium, green = ischium, pink = pubis, in every shot. Landmarks are glowing dots on mesh vertices (the fmt-types-82
 technique, scripts/study_f_bank.py). The ileum is a drawn tube (an organ "vessel"): the atlas has no small intestine.
+
+fmt-types-89 (#34): the 5 types of bone (long, short, flat, irregular, sesamoid) plus the finger-bone exam trap, 6 steps,
+a sequel to "6 types of joint" (banks/types/joints.json). Each step has its own model so the picture changes with the
+type; the example bones glow and nudge one after another (a move group per bone or row).
 """
 import json
 import math
@@ -22,6 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from study_b_bank import PH, study as _study  # noqa: E402
+from study_b_bank import CARPALS, DISTAL, HAND, PROXIMAL, WRIST  # noqa: E402
 from writer_bank import BANK, pt, ty  # noqa: E402
 
 PH.update({34: "θˈɜːɾi fˈɔːɹ", 35: "θˈɜːɾi fˈaɪv"})
@@ -227,7 +232,118 @@ HIP = study(
     question="Ilium vs ischium vs pubis. Which one did you always mix up?",
     caption_first="Your hip bone is really 3 bones: ilium vs ischium vs pubis, for your practical 🦴")
 
-ITEMS = [HIP]
+
+# --- fmt-types-89: the 5 types of bone ------------------------------------------------------------------------------
+def nudge(groups, step=0.7, start=1.0, d=(0, 0, 0)):
+    """One move group per example bone (or row): each slides out and back in turn, `step` seconds apart, so the lit
+    bones answer the voice one after another."""
+    out = []
+    for i, parts in enumerate(groups):
+        t = start + i * step
+        out.append({"parts": parts, "pivot": {"xyz": [0, 0, 0]},
+                    "keys": [[0, 0, 0, 0, 0, 0, 0], [t, 0, 0, 0, 0, 0, 0], [t + 0.25, 0, 0, 0, *d],
+                             [t + 0.6, 0, 0, 0, 0, 0, 0]]})
+    return out
+
+
+FINGERS = {f: [f"{p} phalanx of {f} finger of hand.r" for p in ("Proximal", "Middle", "Distal")
+              if not (f == "first" and p == "Middle")] for f in ("first", "second", "third", "fourth", "fifth")}
+PHALANGES = [p for ps in FINGERS.values() for p in ps]
+HAND_ALL = ["Radius.r", "Ulna.r"] + list(CARPALS) + [
+    f"{w} metacarpal bone.r" for w in ("First", "Second", "Third", "Fourth", "Fifth")] + PHALANGES
+KNEE_PIVOT = [-0.088, 0.028, 0.455]
+VERTEBRAE = [f"Vertebra {v}" for v in ["C3", "C4", "C5", "C6", "C7"] + [f"T{i}" for i in range(1, 13)] +
+             [f"L{i}" for i in range(1, 6)]] + ["Atlas (C1)", "Axis (C2)"]
+RIBS = [f"{w} rib.{s}" for w in ("First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth",
+                                 "Tenth", "Eleventh", "Twelfth") for s in "lr"]
+STERNUM = ["Manubrium of sternum", "Body of sternum", "Xiphoid process"]
+
+LONG_SHOW = {
+    "model": "thigh", "parts": ["Hip bone.r", "Femur.r", "Tibia.r", "Fibula.r"], "orient": [0, 0, 30],
+    "frame": [[-0.16, -0.06, 0.42], [0.0, 0.09, 1.02]],
+    "moves": [{"parts": ["Femur.r", "Tibia.r", "Fibula.r"],
+               "pivot": {"fit": "Femur.r", "at": [0.85, 0.4, 0.97], "r": 0.022},
+               "keys": [[0, 0, 0, 0], [0.6, -35, 0, 0], [1.4, 0, 15, 0], [2.2, 20, 0, 0], [3.0, 0, 0, 0],
+                        [3.8, -35, 0, 0], [4.6, 0, 0, 0]]}],
+    "lit": ["Femur.r"], "pin": pt("Femur.r", [0.5, 0.0, 0.5]), "focus": pt("Femur.r", [0.5, 0.5, 0.5]),
+    "zoom": 0.6, "chart_t": 0.5}
+TRAP_SHOW = {
+    "model": "forearm", "parts": HAND_ALL, "orient": [0, 180, 0], "frame": [[-0.33, -0.06, 0.62], [-0.17, 0.02, 0.88]],
+    "moves": nudge(list(FINGERS.values()), step=0.8, start=1.2, d=(0, -0.012, 0)),
+    "lit": PHALANGES, "pin": pt(FINGERS["third"][0], [0.5, 0.0, 0.5]), "focus": pt(FINGERS["third"][0], [0.5, 0.5, 0.5]),
+    "zoom": 0.6, "chart_t": 0.0}
+SHORT_SHOW = {
+    "model": "forearm", "parts": HAND, "orient": [0, 180, 0], "frame": WRIST,
+    "moves": nudge([PROXIMAL, DISTAL], step=1.4, start=1.2, d=(0.006, 0, 0)),
+    "lit": list(CARPALS), "pin": pt("Capitate bone.r", [0.5, 0.0, 0.5]), "focus": pt("Capitate bone.r", [0.5, 0.5, 0.5]),
+    "zoom": 0.5, "chart_t": 0.0, "chart_frame": [[-0.3, -0.04, 0.815], [-0.235, 0.0, 0.875]]}
+FLAT_SHOW = {
+    "model": "chest", "parts": STERNUM + RIBS, "orient": [0, 0, 20],
+    "moves": nudge([STERNUM, [r for r in RIBS if r.endswith("r")], [r for r in RIBS if r.endswith("l")]],
+                   step=1.3, start=1.0, d=(0, -0.012, 0)),
+    "lit": STERNUM + RIBS, "pin": pt("Fourth rib.r", [0.5, 0.0, 0.5]), "focus": pt("Body of sternum", [0.5, 0.5, 0.5]),
+    "zoom": 0.9, "chart_t": 0.0}
+IRREGULAR_SHOW = {
+    "model": "spine", "parts": VERTEBRAE, "orient": [0, 0, 90],
+    "moves": nudge([["Atlas (C1)", "Axis (C2)"] + [f"Vertebra C{i}" for i in range(3, 8)],
+                    [f"Vertebra T{i}" for i in range(1, 13)], [f"Vertebra L{i}" for i in range(1, 6)]],
+                   step=1.2, start=1.0, d=(0, -0.012, 0)),
+    "lit": VERTEBRAE, "pin": pt("Vertebra L3", [0.5, 1.0, 0.5]), "focus": pt("Vertebra L1", [0.5, 0.5, 0.5]),
+    "zoom": 0.6, "chart_t": 0.0}
+SESAMOID_SHOW = {
+    "model": "knee", "parts": ["Femur.r", "Tibia.r", "Fibula.r", "Patella.r"], "orient": [0, 0, 70],
+    "frame": [[-0.14, -0.03, 0.26], [-0.03, 0.07, 0.62]],
+    "moves": [{"parts": ["Tibia.r", "Fibula.r"], "pivot": {"xyz": KNEE_PIVOT},
+               "keys": [[0, 0, 0, 0], [0.8, 85, 0, 0], [1.8, 0, 0, 0], [2.8, 85, 0, 0], [3.8, 0, 0, 0]]},
+              {"parts": ["Patella.r"], "pivot": {"xyz": KNEE_PIVOT},
+               "keys": [[0, 0, 0, 0], [0.8, 40, 0, 0], [1.8, 0, 0, 0], [2.8, 40, 0, 0], [3.8, 0, 0, 0]]}],
+    "lit": ["Patella.r"], "pin": pt("Patella.r", [0.5, 0.0, 0.5]), "focus": pt("Patella.r", [0.5, 0.5, 0.5]),
+    "zoom": 0.6, "chart_t": 0.0}
+
+SES = "[Sesamoid](sˈɛsəmɔɪd)"
+BONES = study(
+    "fmt-types-89", "bone_types", 34, "Long", "Sesamoid",
+    f"Long, short, flat, irregular, {'[sesamoid](sˈɛsəmɔɪd)'}. You'll never mix them up again.",
+    "The 5 types of bone and 1 exam trap, in 6 steps you'll never mix up",
+    "5 bone shapes and 1 exam trap, in 6 parts.", [
+        ty("long", "LONG BONES", ["Long", "femur: a lever"], "none",
+           ["Long bones. Longer than they are wide, like your thigh bone.",
+            "They work as levers when muscles pull."], LONG_SHOW),
+        ty("trap", "EXAM TRAP", ["Exam trap", "fingers are long"], "none",
+           ["Exam trap: your finger bones are long bones too.",
+            "The classes are about shape, not size."], TRAP_SHOW),
+        ty("short", "SHORT BONES", ["Short", "cubes: wrist"], "none",
+           ["Short bones. About as wide as they are long, like little cubes.",
+            "Your wrist has eight, for stability and a little movement."], SHORT_SHOW),
+        ty("flat", "FLAT BONES", ["Flat", "plates: sternum, ribs"], "none",
+           ["Flat bones. Thin plates that shield what's underneath.",
+            "Your breastbone, your ribs, the roof of your skull."], FLAT_SHOW),
+        ty("irregular", "IRREGULAR BONES", ["Irregular", "fits none: vertebrae"], "none",
+           ["Irregular bones. Shapes that fit no other group.", "Every vertebra is one."], IRREGULAR_SHOW),
+        ty("sesamoid", "SESAMOID BONES", ["Sesamoid", "in a tendon: kneecap"], "none",
+           [f"{SES} bones. Small bones that form inside a tendon.",
+            "Your kneecap is the biggest one.", f"{SES} means shaped like a [sesame](sˈɛsəmi) seed."], SESAMOID_SHOW),
+    ], ["long", "short", "flat", "irregular", "sesamoid"], "Which type did you always mix up?",
+    "Bones are classified by shape into five main groups. Long bones are longer than they are wide, with a shaft and two "
+    "ends; they act as levers (the femur, and also the bones of the fingers). Short bones are about as long as they are "
+    "wide, cube-like, and add stability and some limited motion (the carpals of the wrist and the tarsals of the ankle). "
+    "Flat bones are thin and often curved, and protect organs (the sternum, the ribs and the bones of the skull roof). "
+    "Irregular bones have shapes that fit none of the other groups (the vertebrae). Sesamoid bones are small bones "
+    "that develop within a tendon; the patella is the largest, and the name means sesame-seed-like. Exam trap: the "
+    "classification is by shape, not size, so the finger bones (phalanges) are long bones.",
+    ["https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure",
+     "https://www.ncbi.nlm.nih.gov/books/NBK541119/",
+     "https://teachmeanatomy.info/the-basics/bones/"],
+    "lofi-4",
+    "A&P and nursing students in the first weeks of the skeletal unit, where the five bone classes and the "
+    "finger-bone trap are early exam questions. They send it to their study group (help: one example bone lit per "
+    "type on a real 3D skeleton, and the closing chart is a one-screen study sheet worth saving).",
+    send=SEND.replace("lab partner before the practical", "study group before the exam"),
+    hook_title="5 TYPES OF BONE", grid_title="THE 5 TYPES OF BONE",
+    question="5 types of bone. Which one did you always mix up?",
+    caption_first="The 5 types of bone, with the exam trap, for your A&P exam 🦴")
+
+ITEMS = [HIP, BONES]
 
 if __name__ == "__main__":
     for file, q in ITEMS:
