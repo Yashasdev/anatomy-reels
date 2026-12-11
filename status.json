@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-11T07:54:27+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48740124998",
+ "generated_at": "2026-12-11T17:37:00+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48838160674",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -103,7 +103,7 @@
    ],
    "date": "2026-12-10",
    "until": "2026-12-14",
-   "left": 28,
+   "left": 33,
    "make_more": false
   },
   {
@@ -117,7 +117,7 @@
    ],
    "date": "2026-12-09",
    "until": "2026-12-13",
-   "left": 1,
+   "left": 2,
    "make_more": true
   }
  ],
@@ -532,10 +532,10 @@
   {
    "slot": "2026-12-11T20:00:00-05:00",
    "day": 209,
-   "id": "fmt-types-84",
+   "id": "fmt-types-88",
    "organ": null,
-   "title": "Blood through the heart, in order: 8 things you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-2000-fmt-types-84.mp4",
+   "title": "Ilium vs ischium vs pubis: the hip bone is 3 bones, in 7 steps you'll never mix up",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-2000-fmt-types-88.mp4",
    "platforms": [
     "instagram",
     "tiktok",
