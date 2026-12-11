@@ -1139,7 +1139,7 @@ def word_check(q: dict) -> list[tuple[str, str]]:
             "spondylolisis": "spondylolysis", "disk": "disc",
             "supraspinus": "supraspinous", "infraspinus": "infraspinous", "spinus": "spinous",
             "whole": "hole", "illium": "ilium", "ileum": "ilium", "eye": "i", "synthesis": "symphysis",
-            "optirator": "obturator", "upturator": "obturator", "4amen": "foramen"}
+            "optirator": "obturator", "upturator": "obturator", "4amen": "foramen", "halex": "hallux"}
     # (fmt-diagnose-26; the surname Osgood, fmt-diagnose-31; palmar, plantar and parasagittal, fmt-types-60 and 61;
     # whisper writes "versus" as "vs.", fmt-types-74; it spells the hamstrings' -osus as the commoner -osis whatever
     # the vowel Kokoro is given (-səs, -sʌs, -sʊs, -sɐs all came back "tendinosis"), fmt-types-73)
@@ -1158,7 +1158,8 @@ def word_check(q: dict) -> list[tuple[str, str]]:
               "semi tendinosis": "semitendinosus", "semi-membranosis": "semimembranosus",
               "semi membranosis": "semimembranosus",
               "knee cap": "kneecap", "knee-cap": "kneecap", "take downs": "takedowns", "take-downs": "takedowns",
-              "collar bone": "collarbone", "pro traction": "protraction", "for raymond": "foramen", "for rayman": "foramen"}  # (fmt-types-52, 57; fmt-diagnose-28; fmt-types-59, 61, 73, 77, 82, 86, 88: whisper splits protraction and foramen)
+              "collar bone": "collarbone", "pro traction": "protraction", "for raymond": "foramen", "for rayman": "foramen",
+              "m c l": "mcl", "l c l": "lcl"}  # fmt-types-90: spelled-out ligaments, heard as one word  # (fmt-types-52, 57; fmt-diagnose-28; fmt-types-59, 61, 73, 77, 82, 86, 88: whisper splits protraction and foramen)
     norm = lambda t: [same.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", re.sub(r"[\s-]+", " ", re.sub(r"#(\d+)", r"number \1", t.lower()))).split()]  # noqa: E731,E501
     _norm = norm
     norm = lambda t: _norm(re.sub("|".join(joined), lambda m: joined[m.group(0).lower()], t, flags=re.I))  # noqa: E731
