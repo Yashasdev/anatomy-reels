@@ -37,6 +37,7 @@ SVC, IVC = "Superior vena cava", "Inferior vena cava (thoracic part)"
 VESSELS = {AO: "aorta", ARCH: "aorta", TRUNK: "vein", LPA: "vein", RPA: "vein", SVC: "vein", IVC: "vein"}
 FRAME = [[-0.05, -0.085, 1.17], [0.085, 0.04, 1.40]]  # fmt-types-65's framing of the whole heart
 BLUE, RED, CREAM, GOLD = [120, 170, 255], [255, 120, 110], [240, 228, 205], [1.0, 0.78, 0.22]
+GOLD_NOTE = [255, 199, 56]  # GOLD for a note: note colours are 0-255 whole numbers (glow colours are 0-1)
 
 # valve sites and chamber middles (body coordinates: x toward the patient's left, -y front, z up)
 TRI, MIT, PULV, AORV = [-0.0076, -0.039, 1.285], [0.037, -0.0105, 1.302], [0.028, -0.051, 1.327], [0.013, -0.026, 1.314]
@@ -334,23 +335,23 @@ AV_SHOW = valves(CHAMBERS, [flaps("Tricuspid", [[0, 1.0], [1.2, 1.0], [1.8, 0.0]
                   on(["Mitral flap 0", "Mitral flap 1"], 1.0, 1.3)],
                  [note("ATRIUM", [0.2, "END"], [{"part": LA, "at": [0.5, 0.5, 0.9]}], [780, 560], CREAM),
                   note("VENTRICLE", [0.2, "END"], [{"part": LV, "at": [0.5, 0.5, 0.2]}], [740, 1160], CREAM),
-                  note("AV VALVE", [2.0, "END"], [{"obj": "Tricuspid flap 0"}, {"obj": "Mitral flap 0"}], [270, 1160], GOLD)],
+                  note("AV VALVE", [2.0, "END"], [{"obj": "Tricuspid flap 0"}, {"obj": "Mitral flap 0"}], [270, 1160], GOLD_NOTE)],
                  zoom=0.6, orient=(0, 0, 0), focus=(0.02, -0.03, 1.29))
 TRI_FLAPS = flaps("Tricuspid", SHUT)
 TRI_SHOW = valves(CH_R, [TRI_FLAPS], lit_flaps("Tricuspid", 3, 0.3, 0.55),
                   [note("TRICUSPID: 3 FLAPS", [0.3, "L2"], [{"obj": "Tricuspid flap 0"}], [560, 1160], CREAM),
-                   note("TRY BEFORE YOU BUY", ["L2", "END"], [{"obj": "Tricuspid flap 1"}], [560, 1160], GOLD)],
+                   note("TRY BEFORE YOU BUY", ["L2", "END"], [{"obj": "Tricuspid flap 1"}], [560, 1160], GOLD_NOTE)],
                   zoom=0.5, focus=(0.0, -0.045, 1.282), orient=(0, 0, -54))
 MIT_FLAPS = flaps("Mitral", SHUT)
 MIT_SHOW = valves(CH_L, [MIT_FLAPS], lit_flaps("Mitral", 2, 0.3, 0.6),
                   [note("MITRAL: 2 FLAPS", [0.3, "L2"], [{"obj": "Mitral flap 0"}], [560, 1160], CREAM),
-                   note("A BISHOP'S MITER", ["L2", "END"], [{"obj": "Mitral flap 1"}], [560, 1160], GOLD)],
+                   note("A BISHOP'S MITER", ["L2", "END"], [{"obj": "Mitral flap 1"}], [560, 1160], GOLD_NOTE)],
                   zoom=0.5, focus=(0.035, -0.012, 1.29), orient=(0, 0, -75))
 PM_R, PM_R_NAMES, PM_R_CORDS = cords("Tricuspid", 3, ["RV papillary 0", "RV papillary 1", "RV papillary 2"])
 STRINGS = valves(CH_R, [TRI_FLAPS],
                  [on(PM_R_CORDS, 0.2, 1.4, until="L2"), on(PM_R_NAMES, "L2", 1.5)],
                  [note("CHORDAE TENDINEAE", [0.3, "L2"], [{"obj": PM_R_CORDS[0]}], [560, 1160], CREAM),
-                  note("PAPILLARY MUSCLES", ["L2", "END"], [{"obj": PM_R_NAMES[0]}], [560, 1160], GOLD)],
+                  note("PAPILLARY MUSCLES", ["L2", "END"], [{"obj": PM_R_NAMES[0]}], [560, 1160], GOLD_NOTE)],
                  cord_blocks=[PM_R], zoom=0.45, focus=(0.0, -0.05, 1.27), orient=(0, 0, 18))
 SEMI_FLAPS = [flaps("Pulmonary", [[0, 1.0], [0.5, 1.0], [1.1, 0.0]]), flaps("Aortic", [[0, 1.0], [1.5, 1.0], [2.1, 0.0]])]
 SEMI = valves(CHAMBERS + [TRUNK, AO], SEMI_FLAPS,
@@ -366,13 +367,13 @@ LUBDUB = valves(CHAMBERS + [TRUNK, AO],
                 [on(["Tricuspid flap 0", "Tricuspid flap 1", "Tricuspid flap 2", "Mitral flap 0", "Mitral flap 1"], 0.7, 1.6,
                     until="L2"),
                  on([f"Pulmonary flap {i}" for i in range(3)] + [f"Aortic flap {i}" for i in range(3)], "L2", 1.6)],
-                [note("LUB:\nAV VALVES CLOSE", [0.5, "L2"], [{"obj": "Tricuspid flap 0"}, {"obj": "Mitral flap 0"}], [560, 1160], GOLD),
+                [note("LUB:\nAV VALVES CLOSE", [0.5, "L2"], [{"obj": "Tricuspid flap 0"}, {"obj": "Mitral flap 0"}], [560, 1160], GOLD_NOTE),
                  note("DUB:\nSEMILUNAR VALVES CLOSE", ["L2+0.3", "END"], [{"obj": "Pulmonary flap 0"}, {"obj": "Aortic flap 0"}],
-                      [560, 1160], GOLD)], zoom=0.6, focus=(0.02, -0.03, 1.3), orient=(0, 0, -20))
+                      [560, 1160], GOLD_NOTE)], zoom=0.6, focus=(0.02, -0.03, 1.3), orient=(0, 0, -20))
 TRAP = valves(CHAMBERS + [TRUNK, AO],
               [flaps(n, [[0, 1.0], [0.6, 1.0], [1.0, 0.0]]) for n in FIRST],
               [on([f"{n} flap {i}" for n in FIRST for i in range(FIRST[n]["n"])], 0.8, 1.6)],
-              [note("HEART SOUNDS =\nVALVES CLOSING", [0.5, "END"], [{"obj": "Tricuspid flap 0"}], [560, 1160], GOLD)],
+              [note("HEART SOUNDS =\nVALVES CLOSING", [0.5, "END"], [{"obj": "Tricuspid flap 0"}], [560, 1160], GOLD_NOTE)],
               zoom=0.6, focus=(0.02, -0.03, 1.3), orient=(0, 0, 15))
 
 VALVE_ITEM = value(study(
