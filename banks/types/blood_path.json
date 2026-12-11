@@ -1,7 +1,7 @@
 [
  {
   "id": "fmt-types-84",
-  "scene": "parts",
+  "scene": "heart",
   "for": "A&P, nursing, pre-med and EMT students before a cardiovascular exam: everyone has to recite the path of blood through the heart in order (the most-searched heart study topic). They send it to their study group before the heart exam (help: the whole path in order on one chart, the pulmonary artery trap and Try Pulling My Aorta for the valves), and the closing chart is a study sheet worth saving.",
   "title": "Blood through the heart, in order: 8 things you'll never mix up again",
   "question": "Blood through the heart, in order. Which step did you forget?",
@@ -30,382 +30,122 @@
      "Right atrium. Both veins empty here, on the patient's right."
     ],
     "show": {
-     "model": "heart_vessels",
-     "parts": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle",
-      "Ascending aorta",
-      "Aortic arch",
-      "Pulmonary trunk",
-      "Left pulmonary artery",
-      "Right pulmonary artery",
-      "Superior vena cava",
-      "Inferior vena cava (thoracic part)"
-     ],
-     "orient": [
-      0,
-      0,
-      28
-     ],
-     "frame": [
+     "views": [
       [
-       -0.05,
-       -0.085,
-       1.17
+       0,
+       "cava"
       ],
       [
-       0.085,
-       0.04,
-       1.4
+       "L2",
+       "ra"
       ]
      ],
-     "smooth": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle"
-     ],
-     "organ": {
-      "tissue": {
-       "Right atrium": "myocardium",
-       "Right ventricle": "myocardium",
-       "Left atrium": "myocardium",
-       "Left ventricle": "myocardium",
-       "Ascending aorta": "aorta",
-       "Aortic arch": "aorta",
-       "Pulmonary trunk": "vein",
-       "Left pulmonary artery": "vein",
-       "Right pulmonary artery": "vein",
-       "Superior vena cava": "vein",
-       "Inferior vena cava (thoracic part)": "vein"
-      },
-      "alpha": {
-       "Right atrium": 0.38,
-       "Right ventricle": 0.38,
-       "Left atrium": 0.38,
-       "Left ventricle": 0.38,
-       "Ascending aorta": 0.45,
-       "Aortic arch": 0.45,
-       "Pulmonary trunk": 0.45,
-       "Left pulmonary artery": 0.45,
-       "Right pulmonary artery": 0.45,
-       "Superior vena cava": 0.45,
-       "Inferior vena cava (thoracic part)": 0.45
-      },
-      "heart": {
-       "parts": [
-        "Right atrium",
-        "Right ventricle",
-        "Left atrium",
-        "Left ventricle"
-       ],
-       "pivot": {
-        "xyz": [
-         0.025,
-         -0.03,
-         1.29
-        ]
-       },
-       "axis": [
-        [
-         0.012,
-         -0.02,
-         1.33
-        ],
-        [
-         0.06,
-         -0.065,
-         1.245
-        ]
-       ],
-       "rhythm": [
-        [
-         -9,
-         99,
-         "beat"
-        ]
-       ],
-       "glow_parts": []
-      },
-      "glow": [
-       {
-        "parts": [
-         "Superior vena cava",
-         "Inferior vena cava (thoracic part)"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          0.0,
-          0.0
-         ],
-         [
-          0.5,
-          1.4
-         ],
-         [
-          "L2",
-          1.4
-         ],
-         [
-          "L2+0.5",
-          0.25
-         ]
-        ]
-       },
-       {
-        "parts": [
-         "Right atrium"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          "L2",
-          0.0
-         ],
-         [
-          "L2+0.5",
-          1.4
-         ]
-        ]
-       }
-      ],
-      "flows": [
-       {
-        "kind": "air",
-        "size": 0.0021,
-        "name": "SVC flow",
-        "path": [
-         {
-          "xyz": [
-           -0.0144,
-           -0.023,
-           1.3742
-          ]
-         },
-         {
-          "xyz": [
-           -0.0166,
-           -0.0178,
-           1.3408
-          ]
-         },
-         {
-          "xyz": [
-           -0.017,
-           -0.02,
-           1.312
-          ]
-         },
-         {
-          "xyz": [
-           -0.018,
-           -0.02,
-           1.298
-          ]
-         }
-        ],
-        "n": 16,
-        "v": [
-         [
-          0,
-          0.025
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 0.85
-       },
-       {
-        "kind": "air",
-        "size": 0.0021,
-        "name": "IVC flow",
-        "path": [
-         {
-          "xyz": [
-           -0.0095,
-           -0.0145,
-           1.1721
-          ]
-         },
-         {
-          "xyz": [
-           -0.0102,
-           -0.009,
-           1.2217
-          ]
-         },
-         {
-          "xyz": [
-           -0.0146,
-           -0.0218,
-           1.2627
-          ]
-         },
-         {
-          "xyz": [
-           -0.017,
-           -0.02,
-           1.283
-          ]
-         }
-        ],
-        "n": 26,
-        "v": [
-         [
-          0,
-          0.03
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 0.85
-       }
-      ],
-      "notes": [
-       {
-        "text": "SUPERIOR\nVENA CAVA",
-        "when": [
-         0.3,
-         "L2"
-        ],
-        "pins": [
-         {
-          "part": "Superior vena cava",
-          "at": [
-           0.5,
-           0.0,
-           0.8
-          ]
-         }
-        ],
-        "place": [
-         290,
-         440
-        ],
-        "color": [
-         120,
-         170,
-         255
-        ]
-       },
-       {
-        "text": "INFERIOR\nVENA CAVA",
-        "when": [
-         0.3,
-         "L2"
-        ],
-        "pins": [
-         {
-          "part": "Inferior vena cava (thoracic part)",
-          "at": [
-           0.5,
-           0.0,
-           0.3
-          ]
-         }
-        ],
-        "place": [
-         680,
-         1160
-        ],
-        "color": [
-         120,
-         170,
-         255
-        ]
-       },
-       {
-        "text": "BLUE: OXYGEN-POOR BLOOD",
-        "when": [
-         "L2+0.3",
-         "END"
-        ],
-        "pins": [
-         {
-          "part": "Right atrium",
-          "at": [
-           0.4,
-           0.0,
-           0.5
-          ]
-         }
-        ],
-        "place": [
-         510,
-         1180
-        ],
-        "color": [
-         120,
-         170,
-         255
-        ]
-       }
-      ]
-     },
-     "focus": {
-      "xyz": [
-       -0.005,
-       -0.03,
-       1.28
-      ]
-     },
-     "zoom": 0.9,
-     "chart_t": "END-0.6",
-     "moves": [
+     "lights": [
       {
-       "parts": [],
-       "pivot": {
-        "xyz": [
-         -0.0155,
-         -0.03,
-         1.357
-        ]
-       },
-       "keys": [
-        [
-         0,
-         0,
-         0,
-         0
-        ]
+       "what": [
+        "superior vena cava",
+        "inferior vena cava"
        ],
-       "keys2": [
-        [
-         0,
-         0,
-         0,
-         0
-        ],
-        [
-         0.45,
-         0,
-         0,
-         0,
-         -0.0145,
-         -0.015,
-         -0.057
-        ]
+       "when": [
+        0,
+        "E1+0.1"
+       ],
+       "color": "gold"
+      },
+      {
+       "what": [
+        "right atrium"
+       ],
+       "when": [
+        "L2",
+        "END"
+       ],
+       "color": "gold"
+      }
+     ],
+     "pin": [
+      [
+       0,
+       "svc"
+      ],
+      [
+       "L2",
+       "ra"
+      ]
+     ],
+     "place": [
+      [
+       620,
+       470
+      ],
+      1
+     ],
+     "notes": [
+      {
+       "text": "SUPERIOR\nVENA CAVA",
+       "when": [
+        0.35,
+        "L2"
+       ],
+       "pins": [
+        "svc"
+       ],
+       "place": [
+        770,
+        700
+       ],
+       "color": [
+        120,
+        170,
+        255
+       ]
+      },
+      {
+       "text": "INFERIOR\nVENA CAVA",
+       "when": [
+        0.35,
+        "L2"
+       ],
+       "pins": [
+        "ivc"
+       ],
+       "place": [
+        720,
+        1030
+       ],
+       "color": [
+        120,
+        170,
+        255
+       ]
+      },
+      {
+       "text": "BLUE: OXYGEN-POOR BLOOD",
+       "when": [
+        "L2+0.4",
+        "END"
+       ],
+       "pins": [
+        "ra"
+       ],
+       "place": [
+        540,
+        1080
+       ],
+       "color": [
+        120,
+        170,
+        255
        ]
       }
      ],
-     "pin": {
-      "xyz": [
-       -0.0155,
-       -0.03,
-       1.357
-      ],
-      "group": 1
+     "chart": {
+      "view": "wide",
+      "lights": [
+       "superior vena cava",
+       "inferior vena cava",
+       "right atrium"
+      ]
      }
     },
     "label2": "RIGHT ATRIUM"
@@ -423,286 +163,104 @@
      "Right ventricle. This chamber pumps only to your lungs."
     ],
     "show": {
-     "model": "heart_vessels",
-     "parts": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle",
-      "Ascending aorta",
-      "Aortic arch",
-      "Pulmonary trunk",
-      "Left pulmonary artery",
-      "Right pulmonary artery",
-      "Superior vena cava",
-      "Inferior vena cava (thoracic part)"
-     ],
-     "orient": [
-      0,
-      0,
-      18
-     ],
-     "frame": [
+     "views": [
       [
-       -0.05,
-       -0.085,
-       1.17
+       0,
+       "tricuspid"
       ],
       [
-       0.085,
-       0.04,
-       1.4
+       "L2",
+       "rv"
       ]
      ],
-     "smooth": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle"
-     ],
-     "organ": {
-      "tissue": {
-       "Right atrium": "myocardium",
-       "Right ventricle": "myocardium",
-       "Left atrium": "myocardium",
-       "Left ventricle": "myocardium",
-       "Ascending aorta": "aorta",
-       "Aortic arch": "aorta",
-       "Pulmonary trunk": "vein",
-       "Left pulmonary artery": "vein",
-       "Right pulmonary artery": "vein",
-       "Superior vena cava": "vein",
-       "Inferior vena cava (thoracic part)": "vein"
-      },
-      "alpha": {
-       "Right atrium": 0.38,
-       "Right ventricle": 0.38,
-       "Left atrium": 0.38,
-       "Left ventricle": 0.38,
-       "Ascending aorta": 0.45,
-       "Aortic arch": 0.45,
-       "Pulmonary trunk": 0.45,
-       "Left pulmonary artery": 0.45,
-       "Right pulmonary artery": 0.45,
-       "Superior vena cava": 0.45,
-       "Inferior vena cava (thoracic part)": 0.45
-      },
-      "heart": {
-       "parts": [
-        "Right atrium",
-        "Right ventricle",
-        "Left atrium",
-        "Left ventricle"
-       ],
-       "pivot": {
-        "xyz": [
-         0.025,
-         -0.03,
-         1.29
-        ]
-       },
-       "axis": [
-        [
-         0.012,
-         -0.02,
-         1.33
-        ],
-        [
-         0.06,
-         -0.065,
-         1.245
-        ]
-       ],
-       "rhythm": [
-        [
-         -9,
-         99,
-         "beat"
-        ]
-       ],
-       "glow_parts": []
-      },
-      "glow": [
-       {
-        "parts": [
-         "Right atrium"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          0.0,
-          0.0
-         ],
-         [
-          0.5,
-          0.5
-         ],
-         [
-          "L2",
-          0.5
-         ],
-         [
-          "L2+0.5",
-          0.25
-         ]
-        ]
-       },
-       {
-        "parts": [
-         "Right ventricle"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          "L2",
-          0.0
-         ],
-         [
-          "L2+0.5",
-          1.4
-         ]
-        ]
-       }
-      ],
-      "flows": [
-       {
-        "kind": "air",
-        "size": 0.0021,
-        "name": "RA to RV",
-        "path": [
-         {
-          "xyz": [
-           -0.017,
-           -0.02,
-           1.312
-          ]
-         },
-         {
-          "xyz": [
-           -0.018,
-           -0.02,
-           1.298
-          ]
-         },
-         {
-          "xyz": [
-           -0.0076,
-           -0.039,
-           1.285
-          ]
-         },
-         {
-          "xyz": [
-           0.017,
-           -0.057,
-           1.272
-          ]
-         },
-         {
-          "xyz": [
-           0.022,
-           -0.053,
-           1.252
-          ]
-         }
-        ],
-        "n": 26,
-        "v": [
-         [
-          0,
-          0.03
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 0.85
-       }
-      ],
-      "notes": []
-     },
-     "focus": {
-      "xyz": [
-       0.0,
-       -0.045,
-       1.282
-      ]
-     },
-     "zoom": 0.75,
-     "chart_t": "END-0.6",
-     "moves": [
+     "lights": [
       {
-       "parts": [],
-       "pivot": {
-        "xyz": [
-         -0.0076,
-         -0.039,
-         1.285
-        ]
-       },
-       "keys": [
-        [
-         0,
-         0,
-         0,
-         0
-        ]
+       "what": [
+        "tricuspid valve"
        ],
-       "keys2": [
-        [
-         0,
-         0,
-         0,
-         0
-        ],
-        [
-         0.45,
-         0,
-         0,
-         0,
-         0.0276,
-         -0.036,
-         -0.017
-        ]
+       "when": [
+        0,
+        "E1+0.1"
+       ],
+       "color": "gold"
+      },
+      {
+       "what": [
+        "right ventricle"
+       ],
+       "when": [
+        "L2",
+        "END"
+       ],
+       "color": "gold"
+      }
+     ],
+     "pin": [
+      [
+       0,
+       "tricuspid"
+      ],
+      [
+       "L2",
+       "rv"
+      ]
+     ],
+     "place": [
+      [
+       600,
+       420
+      ],
+      1
+     ],
+     "notes": [
+      {
+       "text": "3 FLAPS (CUSPS)",
+       "when": [
+        "L1@0.3",
+        "E1+0.1"
+       ],
+       "pins": [
+        "tri1",
+        "tri2",
+        "tri3"
+       ],
+       "place": [
+        560,
+        1080
+       ],
+       "color": [
+        240,
+        228,
+        205
+       ]
+      },
+      {
+       "text": "SEPTUM\nthe wall between the ventricles",
+       "when": [
+        "L2@0.5",
+        "END"
+       ],
+       "pins": [
+        "septum"
+       ],
+       "place": [
+        560,
+        1050
+       ],
+       "color": [
+        240,
+        228,
+        205
        ]
       }
      ],
-     "pin": {
-      "xyz": [
-       -0.0076,
-       -0.039,
-       1.285
-      ],
-      "group": 1
-     },
-     "blobs": [
-      {
-       "name": "Tricuspid valve",
-       "at": {
-        "xyz": [
-         -0.0076,
-         -0.039,
-         1.285
-        ]
-       },
-       "size": [
-        0.0045,
-        0.0045,
-        0.0045
-       ],
-       "kind": "disc"
-      }
-     ],
-     "lit": [
-      "Tricuspid valve"
-     ]
+     "chart": {
+      "view": "wide",
+      "lights": [
+       "tricuspid valve",
+       "right ventricle"
+      ]
+     }
     },
     "label2": "RIGHT VENTRICLE"
    },
@@ -721,407 +279,158 @@
      "Artery just means away from the heart."
     ],
     "show": {
-     "model": "heart_vessels",
-     "parts": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle",
-      "Ascending aorta",
-      "Aortic arch",
-      "Pulmonary trunk",
-      "Left pulmonary artery",
-      "Right pulmonary artery",
-      "Superior vena cava",
-      "Inferior vena cava (thoracic part)"
-     ],
-     "orient": [
-      0,
-      0,
-      -35
-     ],
-     "frame": [
+     "views": [
       [
-       -0.05,
-       -0.085,
-       1.22
+       0,
+       "pulmonary"
       ],
       [
-       0.1,
-       0.05,
-       1.4
+       "L2",
+       "pt"
       ]
      ],
-     "smooth": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle"
-     ],
-     "organ": {
-      "tissue": {
-       "Right atrium": "myocardium",
-       "Right ventricle": "myocardium",
-       "Left atrium": "myocardium",
-       "Left ventricle": "myocardium",
-       "Ascending aorta": "aorta",
-       "Aortic arch": "aorta",
-       "Pulmonary trunk": "vein",
-       "Left pulmonary artery": "vein",
-       "Right pulmonary artery": "vein",
-       "Superior vena cava": "vein",
-       "Inferior vena cava (thoracic part)": "vein"
-      },
-      "alpha": {
-       "Right atrium": 0.38,
-       "Right ventricle": 0.38,
-       "Left atrium": 0.38,
-       "Left ventricle": 0.38,
-       "Ascending aorta": 0.45,
-       "Aortic arch": 0.45,
-       "Pulmonary trunk": 0.45,
-       "Left pulmonary artery": 0.45,
-       "Right pulmonary artery": 0.45,
-       "Superior vena cava": 0.45,
-       "Inferior vena cava (thoracic part)": 0.45
-      },
-      "heart": {
-       "parts": [
-        "Right atrium",
-        "Right ventricle",
-        "Left atrium",
-        "Left ventricle"
-       ],
-       "pivot": {
-        "xyz": [
-         0.025,
-         -0.03,
-         1.29
-        ]
-       },
-       "axis": [
-        [
-         0.012,
-         -0.02,
-         1.33
-        ],
-        [
-         0.06,
-         -0.065,
-         1.245
-        ]
-       ],
-       "rhythm": [
-        [
-         -9,
-         99,
-         "beat"
-        ]
-       ],
-       "glow_parts": []
-      },
-      "glow": [
-       {
-        "parts": [
-         "Right ventricle"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          0.0,
-          0.0
-         ],
-         [
-          0.5,
-          0.5
-         ],
-         [
-          "L2",
-          0.5
-         ],
-         [
-          "L2+0.5",
-          0.25
-         ]
-        ]
-       },
-       {
-        "parts": [
-         "Pulmonary trunk",
-         "Left pulmonary artery",
-         "Right pulmonary artery"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          "L2",
-          0.0
-         ],
-         [
-          "L2+0.5",
-          1.4
-         ]
-        ]
-       }
-      ],
-      "flows": [
-       {
-        "kind": "air",
-        "size": 0.0021,
-        "name": "RV to lungs",
-        "path": [
-         {
-          "xyz": [
-           0.02,
-           -0.055,
-           1.258
-          ]
-         },
-         {
-          "xyz": [
-           0.019,
-           -0.058,
-           1.29
-          ]
-         },
-         {
-          "xyz": [
-           0.028,
-           -0.051,
-           1.327
-          ]
-         },
-         {
-          "xyz": [
-           0.026,
-           -0.042,
-           1.348
-          ]
-         },
-         {
-          "xyz": [
-           0.024,
-           -0.02,
-           1.352
-          ]
-         },
-         {
-          "xyz": [
-           0.0339,
-           0.0043,
-           1.3466
-          ]
-         },
-         {
-          "xyz": [
-           0.06,
-           0.016,
-           1.31
-          ]
-         },
-         {
-          "xyz": [
-           0.0862,
-           0.028,
-           1.2687
-          ]
-         }
-        ],
-        "n": 38,
-        "v": [
-         [
-          0,
-          0.035
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 0.85
-       },
-       {
-        "kind": "air",
-        "size": 0.0021,
-        "name": "Right branch",
-        "path": [
-         {
-          "xyz": [
-           0.024,
-           -0.02,
-           1.352
-          ]
-         },
-         {
-          "xyz": [
-           0.0098,
-           -0.0014,
-           1.341
-          ]
-         },
-         {
-          "xyz": [
-           -0.012,
-           0.003,
-           1.336
-          ]
-         },
-         {
-          "xyz": [
-           -0.0335,
-           0.007,
-           1.3309
-          ]
-         }
-        ],
-        "n": 12,
-        "v": [
-         [
-          0,
-          0.03
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 0.85
-       }
-      ],
-      "notes": [
-       {
-        "text": "TO THE RIGHT LUNG",
-        "when": [
-         "L2+0.4",
-         "END"
-        ],
-        "pins": [
-         {
-          "part": "Right pulmonary artery",
-          "at": [
-           0.1,
-           0.5,
-           0.5
-          ]
-         }
-        ],
-        "place": [
-         360,
-         600
-        ],
-        "color": [
-         120,
-         170,
-         255
-        ]
-       },
-       {
-        "text": "TO THE LEFT LUNG",
-        "when": [
-         "L2+0.4",
-         "END"
-        ],
-        "pins": [
-         {
-          "part": "Left pulmonary artery",
-          "at": [
-           0.9,
-           0.5,
-           0.3
-          ]
-         }
-        ],
-        "place": [
-         670,
-         1150
-        ],
-        "color": [
-         120,
-         170,
-         255
-        ]
-       }
-      ]
-     },
-     "focus": {
-      "xyz": [
-       0.03,
-       -0.03,
-       1.325
-      ]
-     },
-     "zoom": 0.7,
-     "chart_t": "END-0.6",
-     "moves": [
+     "lights": [
       {
-       "parts": [],
-       "pivot": {
-        "xyz": [
-         0.028,
-         -0.051,
-         1.327
-        ]
-       },
-       "keys": [
-        [
-         0,
-         0,
-         0,
-         0
-        ]
+       "what": [
+        "pulmonary valve"
        ],
-       "keys2": [
-        [
-         0,
-         0,
-         0,
-         0
-        ],
-        [
-         0.45,
-         0,
-         0,
-         0,
-         0.002,
-         0.021,
-         0.025
-        ]
+       "when": [
+        0,
+        "E1+0.1"
+       ],
+       "color": "gold"
+      },
+      {
+       "what": [
+        "pulmonary trunk",
+        "left pulmonary artery",
+        "right pulmonary artery"
+       ],
+       "when": [
+        "L2",
+        "L3"
+       ],
+       "color": "gold"
+      },
+      {
+       "what": [
+        "pulmonary trunk",
+        "left pulmonary artery",
+        "right pulmonary artery"
+       ],
+       "when": [
+        "L3",
+        "END"
+       ],
+       "color": "blue"
+      }
+     ],
+     "pin": [
+      [
+       0,
+       "pulmonary"
+      ],
+      [
+       "L2",
+       "pt"
+      ]
+     ],
+     "place": [
+      [
+       330,
+       470
+      ],
+      -1
+     ],
+     "notes": [
+      {
+       "text": "LEFT\nPULMONARY ARTERY",
+       "when": [
+        "L2@0.45",
+        "L3"
+       ],
+       "pins": [
+        "lpa"
+       ],
+       "place": [
+        790,
+        1030
+       ],
+       "color": [
+        240,
+        228,
+        205
+       ]
+      },
+      {
+       "text": "RIGHT\nPULMONARY ARTERY",
+       "when": [
+        "L2@0.45",
+        "L3"
+       ],
+       "pins": [
+        "rpa"
+       ],
+       "place": [
+        290,
+        900
+       ],
+       "color": [
+        240,
+        228,
+        205
+       ]
+      },
+      {
+       "text": "ARTERIES, YET OXYGEN-POOR",
+       "when": [
+        "L3+0.3",
+        "L4"
+       ],
+       "pins": [
+        "lpa",
+        "rpa"
+       ],
+       "place": [
+        500,
+        1080
+       ],
+       "color": [
+        120,
+        170,
+        255
+       ]
+      },
+      {
+       "text": "ARTERY = AWAY FROM THE HEART",
+       "when": [
+        "L4",
+        "END"
+       ],
+       "pins": [
+        "lpa",
+        "rpa"
+       ],
+       "place": [
+        500,
+        1080
+       ],
+       "color": [
+        240,
+        228,
+        205
        ]
       }
      ],
-     "pin": {
-      "xyz": [
-       0.028,
-       -0.051,
-       1.327
-      ],
-      "group": 1
-     },
-     "blobs": [
-      {
-       "name": "Pulmonary valve",
-       "at": {
-        "xyz": [
-         0.028,
-         -0.051,
-         1.327
-        ]
-       },
-       "size": [
-        0.0045,
-        0.0045,
-        0.0045
-       ],
-       "kind": "disc"
-      }
-     ],
-     "lit": [
-      "Pulmonary valve"
-     ]
+     "chart": {
+      "view": "wide",
+      "lights": [
+       "pulmonary valve",
+       "pulmonary trunk",
+       "left pulmonary artery",
+       "right pulmonary artery"
+      ]
+     }
     },
     "label2": "PULMONARY TRUNK"
    },
@@ -1137,353 +446,86 @@
      "Lungs. Blood trades carbon dioxide for oxygen."
     ],
     "show": {
-     "model": "lungs",
-     "parts": [
-      "Superior lobe of right lung",
-      "Middle lobe of right lung",
-      "Inferior lobe of right lung",
-      "Superior lobe of left lung",
-      "Inferior lobe of left lung"
-     ],
-     "orient": [
-      90,
-      0,
-      0
-     ],
-     "frame": [
+     "views": [
       [
-       -0.135,
-       1.16,
-       -0.09
-      ],
-      [
-       0.135,
-       1.435,
-       0.105
+       0,
+       "lungs"
       ]
      ],
-     "smooth": [
-      "Superior lobe of right lung",
-      "Middle lobe of right lung",
-      "Inferior lobe of right lung",
-      "Superior lobe of left lung",
-      "Inferior lobe of left lung"
+     "lights": [
+      {
+       "what": [
+        "lungs"
+       ],
+       "when": [
+        0.1,
+        "END"
+       ],
+       "color": "gold"
+      }
      ],
-     "organ": {
-      "tissue": {
-       "Superior lobe of right lung": "mucosa",
-       "Middle lobe of right lung": "mucosa",
-       "Inferior lobe of right lung": "mucosa",
-       "Superior lobe of left lung": "mucosa",
-       "Inferior lobe of left lung": "mucosa"
+     "pin": [
+      [
+       0,
+       "lung_r"
+      ]
+     ],
+     "place": [
+      [
+       330,
+       430
+      ],
+      -1
+     ],
+     "notes": [
+      {
+       "text": "IN: OXYGEN-POOR",
+       "when": [
+        0.4,
+        "END"
+       ],
+       "pins": [
+        "rpa",
+        "lpa"
+       ],
+       "place": [
+        500,
+        600
+       ],
+       "color": [
+        120,
+        170,
+        255
+       ]
       },
-      "alpha": {
-       "Superior lobe of right lung": 0.42,
-       "Middle lobe of right lung": 0.42,
-       "Inferior lobe of right lung": 0.42,
-       "Superior lobe of left lung": 0.42,
-       "Inferior lobe of left lung": 0.42
-      },
-      "also": [
-       {
-        "model": "heart",
-        "parts": [
-         "Right atrium",
-         "Right ventricle",
-         "Left atrium",
-         "Left ventricle"
-        ],
-        "kind": "myocardium",
-        "smooth": true
-       }
-      ],
-      "glow": [
-       {
-        "parts": [
-         "Superior lobe of right lung",
-         "Middle lobe of right lung",
-         "Inferior lobe of right lung",
-         "Superior lobe of left lung",
-         "Inferior lobe of left lung"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          0.2,
-          0.0
-         ],
-         [
-          0.7,
-          0.5
-         ]
-        ]
-       }
-      ],
-      "flows": [
-       {
-        "kind": "air",
-        "size": 0.003,
-        "name": "In right",
-        "path": [
-         {
-          "xyz": [
-           0.026,
-           1.348,
-           0.042
-          ]
-         },
-         {
-          "xyz": [
-           0.0098,
-           1.341,
-           0.0014
-          ]
-         },
-         {
-          "xyz": [
-           -0.0335,
-           1.331,
-           -0.007
-          ]
-         },
-         {
-          "xyz": [
-           -0.07,
-           1.335,
-           -0.0
-          ]
-         },
-         {
-          "xyz": [
-           -0.095,
-           1.3,
-           0.01
-          ]
-         }
-        ],
-        "n": 18,
-        "v": [
-         [
-          0,
-          0.035
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 0.85
-       },
-       {
-        "kind": "blood",
-        "size": 0.003,
-        "name": "Out right",
-        "path": [
-         {
-          "xyz": [
-           -0.095,
-           1.27,
-           0.01
-          ]
-         },
-         {
-          "xyz": [
-           -0.075,
-           1.285,
-           -0.02
-          ]
-         },
-         {
-          "xyz": [
-           -0.05,
-           1.3,
-           -0.04
-          ]
-         },
-         {
-          "xyz": [
-           -0.01,
-           1.305,
-           -0.03
-          ]
-         }
-        ],
-        "n": 14,
-        "v": [
-         [
-          0,
-          0.035
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 1.2
-       },
-       {
-        "kind": "air",
-        "size": 0.003,
-        "name": "In left",
-        "path": [
-         {
-          "xyz": [
-           0.026,
-           1.348,
-           0.042
-          ]
-         },
-         {
-          "xyz": [
-           0.034,
-           1.347,
-           -0.004
-          ]
-         },
-         {
-          "xyz": [
-           0.06,
-           1.335,
-           -0.028
-          ]
-         },
-         {
-          "xyz": [
-           0.09,
-           1.33,
-           -0.01
-          ]
-         },
-         {
-          "xyz": [
-           0.108,
-           1.3,
-           0.01
-          ]
-         }
-        ],
-        "n": 18,
-        "v": [
-         [
-          0,
-          0.035
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 0.85
-       },
-       {
-        "kind": "blood",
-        "size": 0.003,
-        "name": "Out left",
-        "path": [
-         {
-          "xyz": [
-           0.108,
-           1.27,
-           0.01
-          ]
-         },
-         {
-          "xyz": [
-           0.09,
-           1.285,
-           -0.02
-          ]
-         },
-         {
-          "xyz": [
-           0.075,
-           1.3,
-           -0.04
-          ]
-         },
-         {
-          "xyz": [
-           0.04,
-           1.305,
-           -0.03
-          ]
-         }
-        ],
-        "n": 14,
-        "v": [
-         [
-          0,
-          0.035
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 1.2
-       }
-      ],
-      "notes": [
-       {
-        "text": "IN: OXYGEN-POOR",
-        "when": [
-         0.4,
-         "END"
-        ],
-        "pins": [
-         {
-          "part": "Superior lobe of right lung",
-          "at": [
-           0.6,
-           0.3,
-           1.0
-          ]
-         }
-        ],
-        "place": [
-         345,
-         560
-        ],
-        "color": [
-         120,
-         170,
-         255
-        ]
-       },
-       {
-        "text": "OUT: OXYGEN-RICH",
-        "when": [
-         1.2,
-         "END"
-        ],
-        "pins": [
-         {
-          "part": "Inferior lobe of left lung",
-          "at": [
-           0.4,
-           0.6,
-           0.6
-          ]
-         }
-        ],
-        "place": [
-         665,
-         1180
-        ],
-        "color": [
-         255,
-         120,
-         110
-        ]
-       }
+      {
+       "text": "OUT: OXYGEN-RICH",
+       "when": [
+        1.0,
+        "END"
+       ],
+       "pins": [
+        "pv1",
+        "pv2"
+       ],
+       "place": [
+        620,
+        1080
+       ],
+       "color": [
+        255,
+        120,
+        110
+       ]
+      }
+     ],
+     "chart": {
+      "view": "lungs",
+      "lights": [
+       "lungs"
       ]
      },
-     "pin": {
-      "part": "Superior lobe of right lung",
-      "at": [
-       0.4,
-       0.9,
-       1.0
-      ]
-     },
-     "zoom": 0.85,
-     "chart_t": "END-0.6"
+     "lungs": true
     }
    },
    {
@@ -1499,486 +541,105 @@
      "Left atrium. All four veins empty into it."
     ],
     "show": {
-     "model": "heart_vessels",
-     "parts": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle",
-      "Pulmonary trunk",
-      "Left pulmonary artery",
-      "Right pulmonary artery",
-      "Aortic arch"
-     ],
-     "orient": [
-      0,
-      0,
-      160
-     ],
-     "frame": [
+     "views": [
       [
-       -0.06,
-       -0.085,
-       1.22
+       0,
+       "pvs"
       ],
       [
-       0.1,
-       0.05,
-       1.4
+       "L2",
+       "la"
       ]
      ],
-     "smooth": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle"
-     ],
-     "organ": {
-      "tissue": {
-       "Right atrium": "myocardium",
-       "Right ventricle": "myocardium",
-       "Left atrium": "myocardium",
-       "Left ventricle": "myocardium",
-       "Aortic arch": "aorta",
-       "Pulmonary trunk": "vein",
-       "Left pulmonary artery": "vein",
-       "Right pulmonary artery": "vein"
-      },
-      "alpha": {
-       "Right atrium": 0.38,
-       "Right ventricle": 0.38,
-       "Left atrium": 0.38,
-       "Left ventricle": 0.38,
-       "Aortic arch": 0.45,
-       "Pulmonary trunk": 0.45,
-       "Left pulmonary artery": 0.45,
-       "Right pulmonary artery": 0.45
-      },
-      "heart": {
-       "parts": [
-        "Right atrium",
-        "Right ventricle",
-        "Left atrium",
-        "Left ventricle"
-       ],
-       "pivot": {
-        "xyz": [
-         0.025,
-         -0.03,
-         1.29
-        ]
-       },
-       "axis": [
-        [
-         0.012,
-         -0.02,
-         1.33
-        ],
-        [
-         0.06,
-         -0.065,
-         1.245
-        ]
-       ],
-       "rhythm": [
-        [
-         -9,
-         99,
-         "beat"
-        ]
-       ],
-       "glow_parts": []
-      },
-      "glow": [
-       {
-        "parts": [
-         "Left atrium"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          "L2",
-          0.0
-         ],
-         [
-          "L2+0.5",
-          1.4
-         ]
-        ]
-       }
-      ],
-      "flows": [
-       {
-        "kind": "blood",
-        "size": 0.0021,
-        "name": "RPV sup flow",
-        "path": [
-         {
-          "xyz": [
-           -0.05,
-           0.045,
-           1.326
-          ]
-         },
-         {
-          "xyz": [
-           -0.03,
-           0.04,
-           1.322
-          ]
-         },
-         {
-          "xyz": [
-           -0.01,
-           0.03,
-           1.317
-          ]
-         },
-         {
-          "xyz": [
-           0.015,
-           0.012,
-           1.305
-          ]
-         }
-        ],
-        "n": 10,
-        "v": [
-         [
-          0,
-          0.02
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 1.2
-       },
-       {
-        "kind": "blood",
-        "size": 0.0021,
-        "name": "RPV inf flow",
-        "path": [
-         {
-          "xyz": [
-           -0.05,
-           0.045,
-           1.284
-          ]
-         },
-         {
-          "xyz": [
-           -0.03,
-           0.04,
-           1.288
-          ]
-         },
-         {
-          "xyz": [
-           -0.01,
-           0.03,
-           1.293
-          ]
-         },
-         {
-          "xyz": [
-           0.015,
-           0.012,
-           1.305
-          ]
-         }
-        ],
-        "n": 10,
-        "v": [
-         [
-          0,
-          0.02
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 1.2
-       },
-       {
-        "kind": "blood",
-        "size": 0.0021,
-        "name": "LPV sup flow",
-        "path": [
-         {
-          "xyz": [
-           0.095,
-           0.045,
-           1.326
-          ]
-         },
-         {
-          "xyz": [
-           0.075,
-           0.04,
-           1.322
-          ]
-         },
-         {
-          "xyz": [
-           0.055,
-           0.03,
-           1.317
-          ]
-         },
-         {
-          "xyz": [
-           0.015,
-           0.012,
-           1.305
-          ]
-         }
-        ],
-        "n": 10,
-        "v": [
-         [
-          0,
-          0.02
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 1.2
-       },
-       {
-        "kind": "blood",
-        "size": 0.0021,
-        "name": "LPV inf flow",
-        "path": [
-         {
-          "xyz": [
-           0.095,
-           0.045,
-           1.284
-          ]
-         },
-         {
-          "xyz": [
-           0.075,
-           0.04,
-           1.288
-          ]
-         },
-         {
-          "xyz": [
-           0.055,
-           0.03,
-           1.293
-          ]
-         },
-         {
-          "xyz": [
-           0.015,
-           0.012,
-           1.305
-          ]
-         }
-        ],
-        "n": 10,
-        "v": [
-         [
-          0,
-          0.02
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 1.2
-       }
-      ],
-      "notes": [
-       {
-        "text": "RED: OXYGEN-RICH BLOOD",
-        "when": [
-         0.4,
-         "L2"
-        ],
-        "pins": [
-         {
-          "obj": "LPV sup"
-         },
-         {
-          "obj": "RPV sup"
-         }
-        ],
-        "place": [
-         540,
-         1180
-        ],
-        "color": [
-         255,
-         120,
-         110
-        ]
-       }
-      ],
-      "vessels": [
-       {
-        "name": "RPV sup",
-        "pts": [
-         [
-          -0.05,
-          0.045,
-          1.326
-         ],
-         [
-          -0.03,
-          0.04,
-          1.322
-         ],
-         [
-          -0.01,
-          0.03,
-          1.317
-         ]
-        ],
-        "r": [
-         0.0045,
-         0.0045
-        ],
-        "kind": "aorta",
-        "alpha": 0.5
-       },
-       {
-        "name": "RPV inf",
-        "pts": [
-         [
-          -0.05,
-          0.045,
-          1.284
-         ],
-         [
-          -0.03,
-          0.04,
-          1.288
-         ],
-         [
-          -0.01,
-          0.03,
-          1.293
-         ]
-        ],
-        "r": [
-         0.0045,
-         0.0045
-        ],
-        "kind": "aorta",
-        "alpha": 0.5
-       },
-       {
-        "name": "LPV sup",
-        "pts": [
-         [
-          0.095,
-          0.045,
-          1.326
-         ],
-         [
-          0.075,
-          0.04,
-          1.322
-         ],
-         [
-          0.055,
-          0.03,
-          1.317
-         ]
-        ],
-        "r": [
-         0.0045,
-         0.0045
-        ],
-        "kind": "aorta",
-        "alpha": 0.5
-       },
-       {
-        "name": "LPV inf",
-        "pts": [
-         [
-          0.095,
-          0.045,
-          1.284
-         ],
-         [
-          0.075,
-          0.04,
-          1.288
-         ],
-         [
-          0.055,
-          0.03,
-          1.293
-         ]
-        ],
-        "r": [
-         0.0045,
-         0.0045
-        ],
-        "kind": "aorta",
-        "alpha": 0.5
-       }
-      ]
-     },
-     "focus": {
-      "xyz": [
-       0.02,
-       0.01,
-       1.31
-      ]
-     },
-     "zoom": 0.8,
-     "chart_t": "END-0.6",
-     "moves": [
+     "lights": [
       {
-       "parts": [],
-       "pivot": {
-        "xyz": [
-         0.075,
-         0.04,
-         1.322
-        ]
-       },
-       "keys": [
-        [
-         0,
-         0,
-         0,
-         0
-        ]
+       "what": [
+        "pulmonary veins"
        ],
-       "keys2": [
-        [
-         0,
-         0,
-         0,
-         0
-        ],
-        [
-         0.45,
-         0,
-         0,
-         0,
-         -0.055,
-         -0.01,
-         -0.022
-        ]
+       "when": [
+        0,
+        "E1+0.1"
+       ],
+       "color": "gold"
+      },
+      {
+       "what": [
+        "left atrium"
+       ],
+       "when": [
+        "L2",
+        "END"
+       ],
+       "color": "gold"
+      }
+     ],
+     "pin": [
+      [
+       0,
+       "pv1"
+      ],
+      [
+       "L2",
+       "la"
+      ]
+     ],
+     "place": [
+      [
+       330,
+       430
+      ],
+      -1
+     ],
+     "notes": [
+      {
+       "text": "RED: OXYGEN-RICH BLOOD",
+       "when": [
+        0.4,
+        "L2"
+       ],
+       "pins": [
+        "pv1",
+        "pv2"
+       ],
+       "place": [
+        520,
+        1080
+       ],
+       "color": [
+        255,
+        120,
+        110
+       ]
+      },
+      {
+       "text": "4 PULMONARY VEINS",
+       "when": [
+        "L2@0.45",
+        "END"
+       ],
+       "pins": [
+        "pv1",
+        "pv2",
+        "pv3",
+        "pv4"
+       ],
+       "place": [
+        520,
+        1080
+       ],
+       "color": [
+        255,
+        120,
+        110
        ]
       }
      ],
-     "pin": {
-      "xyz": [
-       0.075,
-       0.04,
-       1.322
-      ],
-      "group": 1
+     "chart": {
+      "view": "wide",
+      "lights": [
+       "pulmonary veins",
+       "left atrium"
+      ]
      }
     },
     "label2": "LEFT ATRIUM"
@@ -1996,286 +657,103 @@
      "Left ventricle. The thickest wall."
     ],
     "show": {
-     "model": "heart_vessels",
-     "parts": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle",
-      "Ascending aorta",
-      "Aortic arch",
-      "Pulmonary trunk",
-      "Left pulmonary artery",
-      "Right pulmonary artery",
-      "Superior vena cava",
-      "Inferior vena cava (thoracic part)"
-     ],
-     "orient": [
-      0,
-      0,
-      -75
-     ],
-     "frame": [
+     "views": [
       [
-       -0.05,
-       -0.085,
-       1.17
+       0,
+       "mitral"
       ],
       [
-       0.085,
-       0.04,
-       1.4
+       "L2",
+       "lv"
       ]
      ],
-     "smooth": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle"
-     ],
-     "organ": {
-      "tissue": {
-       "Right atrium": "myocardium",
-       "Right ventricle": "myocardium",
-       "Left atrium": "myocardium",
-       "Left ventricle": "myocardium",
-       "Ascending aorta": "aorta",
-       "Aortic arch": "aorta",
-       "Pulmonary trunk": "vein",
-       "Left pulmonary artery": "vein",
-       "Right pulmonary artery": "vein",
-       "Superior vena cava": "vein",
-       "Inferior vena cava (thoracic part)": "vein"
-      },
-      "alpha": {
-       "Right atrium": 0.38,
-       "Right ventricle": 0.38,
-       "Left atrium": 0.38,
-       "Left ventricle": 0.38,
-       "Ascending aorta": 0.45,
-       "Aortic arch": 0.45,
-       "Pulmonary trunk": 0.45,
-       "Left pulmonary artery": 0.45,
-       "Right pulmonary artery": 0.45,
-       "Superior vena cava": 0.45,
-       "Inferior vena cava (thoracic part)": 0.45
-      },
-      "heart": {
-       "parts": [
-        "Right atrium",
-        "Right ventricle",
-        "Left atrium",
-        "Left ventricle"
-       ],
-       "pivot": {
-        "xyz": [
-         0.025,
-         -0.03,
-         1.29
-        ]
-       },
-       "axis": [
-        [
-         0.012,
-         -0.02,
-         1.33
-        ],
-        [
-         0.06,
-         -0.065,
-         1.245
-        ]
-       ],
-       "rhythm": [
-        [
-         -9,
-         99,
-         "beat"
-        ]
-       ],
-       "glow_parts": []
-      },
-      "glow": [
-       {
-        "parts": [
-         "Left atrium"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          0.0,
-          0.0
-         ],
-         [
-          0.5,
-          0.5
-         ],
-         [
-          "L2",
-          0.5
-         ],
-         [
-          "L2+0.5",
-          0.25
-         ]
-        ]
-       },
-       {
-        "parts": [
-         "Left ventricle"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          "L2",
-          0.0
-         ],
-         [
-          "L2+0.5",
-          1.4
-         ]
-        ]
-       }
-      ],
-      "flows": [
-       {
-        "kind": "blood",
-        "size": 0.0021,
-        "name": "LA to LV",
-        "path": [
-         {
-          "xyz": [
-           0.012,
-           0.016,
-           1.3
-          ]
-         },
-         {
-          "xyz": [
-           0.015,
-           0.012,
-           1.305
-          ]
-         },
-         {
-          "xyz": [
-           0.037,
-           -0.0105,
-           1.302
-          ]
-         },
-         {
-          "xyz": [
-           0.052,
-           -0.024,
-           1.278
-          ]
-         },
-         {
-          "xyz": [
-           0.052,
-           -0.026,
-           1.252
-          ]
-         }
-        ],
-        "n": 26,
-        "v": [
-         [
-          0,
-          0.03
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 1.2
-       }
-      ],
-      "notes": []
-     },
-     "focus": {
-      "xyz": [
-       0.035,
-       -0.012,
-       1.29
-      ]
-     },
-     "zoom": 0.75,
-     "chart_t": "END-0.6",
-     "moves": [
+     "lights": [
       {
-       "parts": [],
-       "pivot": {
-        "xyz": [
-         0.037,
-         -0.0105,
-         1.302
-        ]
-       },
-       "keys": [
-        [
-         0,
-         0,
-         0,
-         0
-        ]
+       "what": [
+        "mitral valve"
        ],
-       "keys2": [
-        [
-         0,
-         0,
-         0,
-         0
-        ],
-        [
-         0.45,
-         0,
-         0,
-         0,
-         0.033,
-         -0.0195,
-         -0.032
-        ]
+       "when": [
+        0,
+        "E1+0.1"
+       ],
+       "color": "gold"
+      },
+      {
+       "what": [
+        "left ventricle"
+       ],
+       "when": [
+        "L2",
+        "END"
+       ],
+       "color": "gold"
+      }
+     ],
+     "pin": [
+      [
+       0,
+       "mitral"
+      ],
+      [
+       "L2",
+       "lv"
+      ]
+     ],
+     "place": [
+      [
+       330,
+       420
+      ],
+      -1
+     ],
+     "notes": [
+      {
+       "text": "2 FLAPS (CUSPS)",
+       "when": [
+        "L1@0.3",
+        "E1+0.1"
+       ],
+       "pins": [
+        "mit1",
+        "mit2"
+       ],
+       "place": [
+        520,
+        1080
+       ],
+       "color": [
+        240,
+        228,
+        205
+       ]
+      },
+      {
+       "text": "THICKEST WALL",
+       "when": [
+        "L2@0.45",
+        "END"
+       ],
+       "pins": [
+        "lv_wall"
+       ],
+       "place": [
+        700,
+        1060
+       ],
+       "color": [
+        240,
+        228,
+        205
        ]
       }
      ],
-     "pin": {
-      "xyz": [
-       0.037,
-       -0.0105,
-       1.302
-      ],
-      "group": 1
-     },
-     "blobs": [
-      {
-       "name": "Mitral valve",
-       "at": {
-        "xyz": [
-         0.037,
-         -0.0105,
-         1.302
-        ]
-       },
-       "size": [
-        0.0045,
-        0.0045,
-        0.0045
-       ],
-       "kind": "disc"
-      }
-     ],
-     "lit": [
-      "Mitral valve"
-     ]
+     "chart": {
+      "view": "wide",
+      "lights": [
+       "mitral valve",
+       "left ventricle"
+      ]
+     }
     },
     "label2": "LEFT VENTRICLE"
    },
@@ -2292,342 +770,83 @@
      "Aorta. The biggest artery, out to your whole body."
     ],
     "show": {
-     "model": "heart_vessels",
-     "parts": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle",
-      "Ascending aorta",
-      "Aortic arch",
-      "Pulmonary trunk",
-      "Left pulmonary artery",
-      "Right pulmonary artery",
-      "Superior vena cava",
-      "Inferior vena cava (thoracic part)"
-     ],
-     "orient": [
-      0,
-      0,
-      -28
-     ],
-     "frame": [
+     "views": [
       [
-       -0.05,
-       -0.085,
-       1.17
+       0,
+       "aortic"
       ],
       [
-       0.085,
-       0.04,
-       1.4
+       "L2",
+       "aorta"
       ]
      ],
-     "smooth": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle"
-     ],
-     "organ": {
-      "tissue": {
-       "Right atrium": "myocardium",
-       "Right ventricle": "myocardium",
-       "Left atrium": "myocardium",
-       "Left ventricle": "myocardium",
-       "Ascending aorta": "aorta",
-       "Aortic arch": "aorta",
-       "Pulmonary trunk": "vein",
-       "Left pulmonary artery": "vein",
-       "Right pulmonary artery": "vein",
-       "Superior vena cava": "vein",
-       "Inferior vena cava (thoracic part)": "vein"
-      },
-      "alpha": {
-       "Right atrium": 0.38,
-       "Right ventricle": 0.38,
-       "Left atrium": 0.38,
-       "Left ventricle": 0.38,
-       "Ascending aorta": 0.45,
-       "Aortic arch": 0.45,
-       "Pulmonary trunk": 0.45,
-       "Left pulmonary artery": 0.45,
-       "Right pulmonary artery": 0.45,
-       "Superior vena cava": 0.45,
-       "Inferior vena cava (thoracic part)": 0.45
-      },
-      "heart": {
-       "parts": [
-        "Right atrium",
-        "Right ventricle",
-        "Left atrium",
-        "Left ventricle"
-       ],
-       "pivot": {
-        "xyz": [
-         0.025,
-         -0.03,
-         1.29
-        ]
-       },
-       "axis": [
-        [
-         0.012,
-         -0.02,
-         1.33
-        ],
-        [
-         0.06,
-         -0.065,
-         1.245
-        ]
-       ],
-       "rhythm": [
-        [
-         -9,
-         99,
-         "beat"
-        ]
-       ],
-       "glow_parts": []
-      },
-      "glow": [
-       {
-        "parts": [
-         "Left ventricle"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          0.0,
-          0.0
-         ],
-         [
-          0.5,
-          0.5
-         ],
-         [
-          "L2",
-          0.5
-         ],
-         [
-          "L2+0.5",
-          0.25
-         ]
-        ]
-       },
-       {
-        "parts": [
-         "Ascending aorta",
-         "Aortic arch"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          "L2",
-          0.0
-         ],
-         [
-          "L2+0.5",
-          1.4
-         ]
-        ]
-       }
-      ],
-      "flows": [
-       {
-        "kind": "blood",
-        "size": 0.0021,
-        "name": "LV to aorta",
-        "path": [
-         {
-          "xyz": [
-           0.052,
-           -0.026,
-           1.256
-          ]
-         },
-         {
-          "xyz": [
-           0.045,
-           -0.023,
-           1.292
-          ]
-         },
-         {
-          "xyz": [
-           0.03,
-           -0.024,
-           1.306
-          ]
-         },
-         {
-          "xyz": [
-           0.013,
-           -0.026,
-           1.314
-          ]
-         },
-         {
-          "xyz": [
-           0.012,
-           -0.025,
-           1.338
-          ]
-         },
-         {
-          "xyz": [
-           0.0058,
-           -0.0286,
-           1.3602
-          ]
-         },
-         {
-          "xyz": [
-           0.009,
-           -0.012,
-           1.382
-          ]
-         },
-         {
-          "xyz": [
-           0.014,
-           0.012,
-           1.384
-          ]
-         },
-         {
-          "xyz": [
-           0.0193,
-           0.0333,
-           1.3604
-          ]
-         }
-        ],
-        "n": 40,
-        "v": [
-         [
-          0,
-          0.04
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 1.2
-       }
-      ],
-      "notes": [
-       {
-        "text": "OUT TO YOUR BODY",
-        "when": [
-         "L2+0.5",
-         "END"
-        ],
-        "pins": [
-         {
-          "part": "Aortic arch",
-          "at": [
-           0.5,
-           0.9,
-           0.6
-          ]
-         }
-        ],
-        "place": [
-         640,
-         470
-        ],
-        "color": [
-         255,
-         120,
-         110
-        ]
-       }
-      ]
-     },
-     "focus": {
-      "xyz": [
-       0.02,
-       -0.025,
-       1.325
-      ]
-     },
-     "zoom": 0.75,
-     "chart_t": "END-0.6",
-     "moves": [
+     "lights": [
       {
-       "parts": [],
-       "pivot": {
-        "xyz": [
-         0.013,
-         -0.026,
-         1.314
-        ]
-       },
-       "keys": [
-        [
-         0,
-         0,
-         0,
-         0
-        ]
+       "what": [
+        "aortic valve"
        ],
-       "keys2": [
-        [
-         0,
-         0,
-         0,
-         0
-        ],
-        [
-         0.45,
-         0,
-         0,
-         0,
-         -0.005,
-         -0.01,
-         0.038
-        ]
+       "when": [
+        0,
+        "E1+0.1"
+       ],
+       "color": "gold"
+      },
+      {
+       "what": [
+        "aorta"
+       ],
+       "when": [
+        "L2",
+        "END"
+       ],
+       "color": "gold"
+      }
+     ],
+     "pin": [
+      [
+       0,
+       "aortic"
+      ],
+      [
+       "L2",
+       "aorta"
+      ]
+     ],
+     "place": [
+      [
+       330,
+       430
+      ],
+      -1
+     ],
+     "notes": [
+      {
+       "text": "OUT TO YOUR WHOLE BODY",
+       "when": [
+        "L2@0.5",
+        "END"
+       ],
+       "pins": [
+        "arch"
+       ],
+       "place": [
+        560,
+        1080
+       ],
+       "color": [
+        255,
+        120,
+        110
        ]
       }
      ],
-     "pin": {
-      "xyz": [
-       0.013,
-       -0.026,
-       1.314
-      ],
-      "group": 1
-     },
-     "blobs": [
-      {
-       "name": "Aortic valve",
-       "at": {
-        "xyz": [
-         0.013,
-         -0.026,
-         1.314
-        ]
-       },
-       "size": [
-        0.0045,
-        0.0045,
-        0.0045
-       ],
-       "kind": "disc"
-      }
-     ],
-     "lit": [
-      "Aortic valve"
-     ]
+     "chart": {
+      "view": "wide",
+      "lights": [
+       "aortic valve",
+       "aorta"
+      ]
+     }
     },
     "label2": "AORTA"
    },
@@ -2644,539 +863,170 @@
      "Tricuspid, pulmonary, mitral, aortic."
     ],
     "show": {
-     "model": "heart_vessels",
-     "parts": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle",
-      "Ascending aorta",
-      "Aortic arch",
-      "Pulmonary trunk",
-      "Left pulmonary artery",
-      "Right pulmonary artery",
-      "Superior vena cava",
-      "Inferior vena cava (thoracic part)"
-     ],
-     "orient": [
-      0,
-      0,
-      0
-     ],
-     "frame": [
+     "views": [
       [
-       -0.05,
-       -0.085,
-       1.17
-      ],
-      [
-       0.085,
-       0.04,
-       1.4
+       0,
+       "valves"
       ]
      ],
-     "smooth": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle"
-     ],
-     "organ": {
-      "tissue": {
-       "Right atrium": "myocardium",
-       "Right ventricle": "myocardium",
-       "Left atrium": "myocardium",
-       "Left ventricle": "myocardium",
-       "Ascending aorta": "aorta",
-       "Aortic arch": "aorta",
-       "Pulmonary trunk": "vein",
-       "Left pulmonary artery": "vein",
-       "Right pulmonary artery": "vein",
-       "Superior vena cava": "vein",
-       "Inferior vena cava (thoracic part)": "vein"
-      },
-      "alpha": {
-       "Right atrium": 0.3,
-       "Right ventricle": 0.3,
-       "Left atrium": 0.3,
-       "Left ventricle": 0.3,
-       "Ascending aorta": 0.45,
-       "Aortic arch": 0.45,
-       "Pulmonary trunk": 0.45,
-       "Left pulmonary artery": 0.45,
-       "Right pulmonary artery": 0.45,
-       "Superior vena cava": 0.45,
-       "Inferior vena cava (thoracic part)": 0.45
-      },
-      "heart": {
-       "parts": [
-        "Right atrium",
-        "Right ventricle",
-        "Left atrium",
-        "Left ventricle"
-       ],
-       "pivot": {
-        "xyz": [
-         0.025,
-         -0.03,
-         1.29
-        ]
-       },
-       "axis": [
-        [
-         0.012,
-         -0.02,
-         1.33
-        ],
-        [
-         0.06,
-         -0.065,
-         1.245
-        ]
-       ],
-       "rhythm": [
-        [
-         -9,
-         99,
-         "beat"
-        ]
-       ],
-       "glow_parts": []
-      },
-      "glow": [],
-      "flows": [
-       {
-        "kind": "air",
-        "size": 0.0021,
-        "name": "RA to RV",
-        "path": [
-         {
-          "xyz": [
-           -0.017,
-           -0.02,
-           1.312
-          ]
-         },
-         {
-          "xyz": [
-           -0.018,
-           -0.02,
-           1.298
-          ]
-         },
-         {
-          "xyz": [
-           -0.0076,
-           -0.039,
-           1.285
-          ]
-         },
-         {
-          "xyz": [
-           0.017,
-           -0.057,
-           1.272
-          ]
-         },
-         {
-          "xyz": [
-           0.022,
-           -0.053,
-           1.252
-          ]
-         }
-        ],
-        "n": 18,
-        "v": [
-         [
-          0,
-          0.03
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 0.85
-       },
-       {
-        "kind": "air",
-        "size": 0.0021,
-        "name": "RV to lungs",
-        "path": [
-         {
-          "xyz": [
-           0.02,
-           -0.055,
-           1.258
-          ]
-         },
-         {
-          "xyz": [
-           0.019,
-           -0.058,
-           1.29
-          ]
-         },
-         {
-          "xyz": [
-           0.028,
-           -0.051,
-           1.327
-          ]
-         },
-         {
-          "xyz": [
-           0.026,
-           -0.042,
-           1.348
-          ]
-         },
-         {
-          "xyz": [
-           0.024,
-           -0.02,
-           1.352
-          ]
-         }
-        ],
-        "n": 16,
-        "v": [
-         [
-          0,
-          0.03
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 0.85
-       },
-       {
-        "kind": "blood",
-        "size": 0.0021,
-        "name": "LA to LV",
-        "path": [
-         {
-          "xyz": [
-           0.012,
-           0.016,
-           1.3
-          ]
-         },
-         {
-          "xyz": [
-           0.015,
-           0.012,
-           1.305
-          ]
-         },
-         {
-          "xyz": [
-           0.037,
-           -0.0105,
-           1.302
-          ]
-         },
-         {
-          "xyz": [
-           0.052,
-           -0.024,
-           1.278
-          ]
-         },
-         {
-          "xyz": [
-           0.052,
-           -0.026,
-           1.252
-          ]
-         }
-        ],
-        "n": 18,
-        "v": [
-         [
-          0,
-          0.03
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 1.2
-       },
-       {
-        "kind": "blood",
-        "size": 0.0021,
-        "name": "LV to aorta",
-        "path": [
-         {
-          "xyz": [
-           0.052,
-           -0.026,
-           1.256
-          ]
-         },
-         {
-          "xyz": [
-           0.045,
-           -0.023,
-           1.292
-          ]
-         },
-         {
-          "xyz": [
-           0.03,
-           -0.024,
-           1.306
-          ]
-         },
-         {
-          "xyz": [
-           0.013,
-           -0.026,
-           1.314
-          ]
-         },
-         {
-          "xyz": [
-           0.012,
-           -0.025,
-           1.338
-          ]
-         },
-         {
-          "xyz": [
-           0.0058,
-           -0.0286,
-           1.3602
-          ]
-         },
-         {
-          "xyz": [
-           0.009,
-           -0.012,
-           1.382
-          ]
-         },
-         {
-          "xyz": [
-           0.014,
-           0.012,
-           1.384
-          ]
-         },
-         {
-          "xyz": [
-           0.0193,
-           0.0333,
-           1.3604
-          ]
-         }
-        ],
-        "n": 26,
-        "v": [
-         [
-          0,
-          0.035
-         ]
-        ],
-        "ride": false,
-        "spread": 0.0025,
-        "strength": 1.2
-       }
-      ],
-      "notes": [
-       {
-        "text": "TRY: TRICUSPID",
-        "when": [
-         "L1+1.0",
-         "END"
-        ],
-        "pins": [
-         {
-          "part": "Right atrium",
-          "at": [
-           0.65,
-           0.37,
-           0.39
-          ]
-         }
-        ],
-        "place": [
-         330,
-         1160
-        ],
-        "color": [
-         120,
-         170,
-         255
-        ]
-       },
-       {
-        "text": "PULLING: PULMONARY",
-        "when": [
-         "L1+1.3",
-         "END"
-        ],
-        "pins": [
-         {
-          "part": "Pulmonary trunk",
-          "at": [
-           0.51,
-           0.32,
-           0.08
-          ]
-         }
-        ],
-        "place": [
-         630,
-         560
-        ],
-        "color": [
-         120,
-         170,
-         255
-        ]
-       },
-       {
-        "text": "MY: MITRAL",
-        "when": [
-         "L1+1.6",
-         "END"
-        ],
-        "pins": [
-         {
-          "part": "Left ventricle",
-          "at": [
-           0.43,
-           0.7,
-           0.72
-          ]
-         }
-        ],
-        "place": [
-         730,
-         1160
-        ],
-        "color": [
-         255,
-         120,
-         110
-        ]
-       },
-       {
-        "text": "AORTA: AORTIC",
-        "when": [
-         "L1+1.9",
-         "END"
-        ],
-        "pins": [
-         {
-          "part": "Ascending aorta",
-          "at": [
-           0.54,
-           0.46,
-           0.11
-          ]
-         }
-        ],
-        "place": [
-         340,
-         470
-        ],
-        "color": [
-         255,
-         120,
-         110
-        ]
-       }
-      ]
-     },
-     "focus": {
-      "xyz": [
-       0.02,
-       -0.03,
-       1.305
-      ]
-     },
-     "zoom": 0.75,
-     "chart_t": "END-0.6",
-     "pin": {
-      "xyz": [
-       -0.0076,
-       -0.039,
-       1.285
-      ]
-     },
-     "blobs": [
+     "lights": [
       {
-       "name": "Tricuspid valve",
-       "at": {
-        "xyz": [
-         -0.0076,
-         -0.039,
-         1.285
-        ]
-       },
-       "size": [
-        0.0045,
-        0.0045,
-        0.0045
+       "what": [
+        "tricuspid valve"
        ],
-       "kind": "disc"
+       "when": [
+        "L2@0.0",
+        "END"
+       ],
+       "color": "gold"
       },
       {
-       "name": "Pulmonary valve",
-       "at": {
-        "xyz": [
-         0.028,
-         -0.051,
-         1.327
-        ]
-       },
-       "size": [
-        0.0045,
-        0.0045,
-        0.0045
+       "what": [
+        "pulmonary valve"
        ],
-       "kind": "disc"
+       "when": [
+        "L2@0.27",
+        "END"
+       ],
+       "color": "gold"
       },
       {
-       "name": "Mitral valve",
-       "at": {
-        "xyz": [
-         0.037,
-         -0.0105,
-         1.302
-        ]
-       },
-       "size": [
-        0.0045,
-        0.0045,
-        0.0045
+       "what": [
+        "mitral valve"
        ],
-       "kind": "disc"
+       "when": [
+        "L2@0.55",
+        "END"
+       ],
+       "color": "gold"
       },
       {
-       "name": "Aortic valve",
-       "at": {
-        "xyz": [
-         0.013,
-         -0.026,
-         1.314
-        ]
-       },
-       "size": [
-        0.0045,
-        0.0045,
-        0.0045
+       "what": [
+        "aortic valve"
        ],
-       "kind": "disc"
+       "when": [
+        "L2@0.75",
+        "END"
+       ],
+       "color": "gold"
       }
      ],
-     "lit": [
-      "Tricuspid valve",
-      "Pulmonary valve",
-      "Mitral valve",
-      "Aortic valve"
-     ]
+     "pin": [
+      [
+       0,
+       "tricuspid"
+      ],
+      [
+       "L2@0.0",
+       "tricuspid"
+      ],
+      [
+       "L2@0.27",
+       "pulmonary"
+      ],
+      [
+       "L2@0.55",
+       "mitral"
+      ],
+      [
+       "L2@0.75",
+       "aortic"
+      ]
+     ],
+     "place": [
+      [
+       600,
+       400
+      ],
+      1
+     ],
+     "notes": [
+      {
+       "text": "T: TRICUSPID",
+       "when": [
+        "L2@0.0",
+        "END"
+       ],
+       "pins": [
+        "tricuspid"
+       ],
+       "place": [
+        250,
+        1000
+       ],
+       "color": [
+        120,
+        170,
+        255
+       ]
+      },
+      {
+       "text": "P: PULMONARY",
+       "when": [
+        "L2@0.27",
+        "END"
+       ],
+       "pins": [
+        "pulmonary"
+       ],
+       "place": [
+        760,
+        600
+       ],
+       "color": [
+        120,
+        170,
+        255
+       ]
+      },
+      {
+       "text": "M: MITRAL",
+       "when": [
+        "L2@0.55",
+        "END"
+       ],
+       "pins": [
+        "mitral"
+       ],
+       "place": [
+        760,
+        1000
+       ],
+       "color": [
+        255,
+        120,
+        110
+       ]
+      },
+      {
+       "text": "A: AORTIC",
+       "when": [
+        "L2@0.75",
+        "END"
+       ],
+       "pins": [
+        "aortic"
+       ],
+       "place": [
+        260,
+        600
+       ],
+       "color": [
+        255,
+        120,
+        110
+       ]
+      }
+     ],
+     "chart": {
+      "view": "valves",
+      "lights": [
+       "tricuspid valve",
+       "pulmonary valve",
+       "mitral valve",
+       "aortic valve"
+      ]
+     }
     }
    }
   ],
@@ -3186,7 +1036,7 @@
    "Send this to your study group before the heart exam."
   ],
   "grid_title": "BLOOD THROUGH THE HEART",
-  "why": "The path of blood through the heart, in order: (1) the superior and inferior venae cavae return oxygen-poor (deoxygenated) blood from the body to (2) the right atrium; it passes through (3) the tricuspid (right atrioventricular) valve, which has three cusps, into (4) the right ventricle, which pumps it through (5) the pulmonary (semilunar) valve into the pulmonary trunk and (6) the left and right pulmonary arteries to (7) the lungs, where the blood gives up carbon dioxide and picks up oxygen in the pulmonary capillaries. Oxygen-rich blood returns through (8) the four pulmonary veins to (9) the left atrium, passes through (10) the mitral (bicuspid, left atrioventricular) valve, which has two cusps, into (11) the left ventricle, the chamber with the thickest wall, which pumps it through (12) the aortic (semilunar) valve into (13) the aorta, the largest artery, and out to the body (systemic circulation). Arteries carry blood away from the heart and veins carry it toward the heart, whatever its oxygen content: the pulmonary arteries carry oxygen-poor blood and the pulmonary veins oxygen-rich blood. The right side of the heart pumps to the lungs (pulmonary circuit) and the left side to the body (systemic circuit); left and right are the patient's. Mnemonic for the valves in the order blood passes them: 'Try Pulling My Aorta' (Tricuspid, Pulmonary, Mitral, Aortic). In the video, blue dots stand for oxygen-poor blood and red dots for oxygen-rich blood (the usual diagram colours; real blood is always red).",
+  "why": "The path of blood through the heart, in order: (1) the superior and inferior venae cavae return oxygen-poor (deoxygenated) blood from the body to (2) the right atrium; it passes through (3) the tricuspid (right atrioventricular) valve, which has three cusps, into (4) the right ventricle, which pumps it through (5) the pulmonary (semilunar) valve into the pulmonary trunk and (6) the left and right pulmonary arteries to (7) the lungs, where the blood gives up carbon dioxide and picks up oxygen in the pulmonary capillaries. Oxygen-rich blood returns through (8) the pulmonary veins (usually four) to (9) the left atrium, passes through (10) the mitral (bicuspid, left atrioventricular) valve, which has two cusps, into (11) the left ventricle, the chamber with the thickest wall, which pumps it through (12) the aortic (semilunar) valve into (13) the aorta, the largest artery, and out to the body (systemic circulation). Arteries carry blood away from the heart and veins carry it toward the heart, whatever its oxygen content: the pulmonary arteries carry oxygen-poor blood and the pulmonary veins oxygen-rich blood. The right side of the heart pumps to the lungs (pulmonary circuit) and the left side to the body (systemic circuit); left and right are the patient's. Mnemonic for the valves in the order blood passes them: 'Try Pulling My Aorta' (Tricuspid, Pulmonary, Mitral, Aortic). In the video, blue dots stand for oxygen-poor blood and red dots for oxygen-rich blood (the usual diagram colours; real blood is always red).",
   "hashtags": [
    "#anatomy",
    "#anatomyandphysiology",
@@ -3201,13 +1051,20 @@
    "https://www.nhlbi.nih.gov/health/heart/blood-flow",
    "https://teachmeanatomy.info/thorax/organs/heart/heart-valves/"
   ],
-  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "credit": "3D lungs: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
   "send": "Send this to your study group before the heart exam 📚",
   "music": "lofi-2",
   "caption_extra": "Never Mix Them Up Again #29. Follow for #30 👀",
   "goal": "study",
   "value": true,
   "line_gap": 0.25,
-  "type_tail": 0.12
+  "type_tail": 0.12,
+  "hook_beats": [
+   0.29,
+   0.86,
+   1.79,
+   2.36,
+   3.29
+  ]
  }
 ]

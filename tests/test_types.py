@@ -42,7 +42,7 @@ def test_item(q):
     assert len(set(names)) == len(names), "each type once"
     if q.get("scene") == "remake":
         assert set(names) <= REMAKE_BUILT, "a type the remake's script builds"
-    elif q.get("scene") != "parts":
+    elif q.get("scene") not in types.PARTS_LIKE:
         assert set(names) <= BUILT, "a type the fracture script builds"
     assert set(q["flash"]) <= set(names) | set(q.get("hook_shows", {})) and 4 <= len(q["flash"]) <= 6 or \
         q["id"] == "fmt-types-12" and len(q["flash"]) == 3 or \
@@ -53,7 +53,7 @@ def test_item(q):
         assert types.shown(t["lines"][0]).split(".")[0].split(",")[0].upper().startswith(t["label"].split()[0]), \
             "say the name first"
         for label in (t["label"], t.get("label2", "")):  # parts items' labels are placed inside x 120-960 (840 wide)
-            assert d.textlength(label, font=types.LABEL(70)) < (480 if q.get("scene") == "parts" else 400)
+            assert d.textlength(label, font=types.LABEL(70)) < (480 if q.get("scene") in types.PARTS_LIKE else 400)
         if t.get("label2"):  # a pair: its second line names the second term, and starts its moves' "keys2"
             assert types.shown(t["lines"][t.get("switch_line", 1)]).upper().startswith(t["label2"].split()[0])
     for line in q["script"]:
@@ -446,3 +446,67 @@ def test_a_remake_is_new_and_shows_cause_then_effect(q):
     assert script.name == "fracture_remake_scene.py" and spec["types"] == names
     info = types.info(q, length)
     assert info["series_name"] == q["series_name"] and info["trial_reel"] and info["hold"]
+
+
+HEART_ITEMS = [q for q in ITEMS if q.get("scene") == "heart"]
+HEART_SCENE = (ROOT / "render" / "heart_path_scene.py").read_text()
+HEART_VIEWS = set(re.findall(r'^    "(\w+)": ', HEART_SCENE.split("VIEWS = {")[1].split("\n}")[0], re.M))
+HEART_ANCHORS = set(re.findall(r'"(\w+)": ', HEART_SCENE.split("ANCH = {")[1].split("\n    }")[0]))
+HEART_ANCHORS |= {f"{v}{i}" for v, n in (("tri", 3), ("mit", 2), ("pulv", 3), ("aov", 3)) for i in range(1, n + 1)}
+HEART_PARTS = json.loads((ROOT / "assets" / "models" / "heart_cutaway.json").read_text())["parts"]
+HEART_NAMES = set(HEART_PARTS) | {"tricuspid valve", "pulmonary valve", "mitral valve", "aortic valve", "lungs"}
+HEART_TIME = re.compile(r"(END|[LE]\d+(@[\d.]+)?)([+-][\d.]+)?")
+
+
+def heart_time(x, n_lines):
+    if isinstance(x, (int, float)):
+        return True
+    m = HEART_TIME.fullmatch(x)
+    return bool(m) and (x.startswith("END") or 1 <= int(re.match(r"[LE](\d+)", x).group(1)) <= n_lines)
+
+
+@pytest.mark.parametrize("q", HEART_ITEMS, ids=[q["id"] for q in HEART_ITEMS])
+def test_heart_shows_name_what_the_scene_draws_and_fit_the_phone(q):
+    """fmt-types-84 v2 (render/heart_path_scene.py): every lit structure, pin, view and time is one the scene knows,
+    and every label and note sits in the phone's safe area."""
+    assert (ROOT / "assets" / "models" / "heart_cutaway.npz").exists()
+    for t in q["types"]:
+        s, n = t["show"], len(t["lines"])
+        assert {v for _, v in s["views"]} <= HEART_VIEWS and s["views"][0][0] == 0
+        for L in s["lights"]:
+            assert set(L["what"]) <= HEART_NAMES and L.get("color", "gold") in ("gold", "blue", "red")
+            assert all(heart_time(x, n) for x in L["when"])
+        assert all(a in HEART_ANCHORS and heart_time(tm, n) for tm, a in s["pin"])
+        assert set(s["chart"]["lights"]) <= HEART_NAMES and s["chart"]["view"] in HEART_VIEWS
+        (x, y), side = s["place"]
+        assert side in (1, -1) and types.LABEL_X[0] <= x <= types.LABEL_X[1] and 330 <= y <= 1100
+        for nt in s["notes"]:
+            assert set(nt["pins"]) <= HEART_ANCHORS and all(heart_time(x, n) for x in nt["when"])
+            rows = nt["text"].split("\n")
+            w = max(d.textlength(r, font=types.BOLD(40 if i == 0 else 34)) for i, r in enumerate(rows)) + 44
+            h = 52 + 44 * (len(rows) - 1) + 26
+            cx, cy = nt["place"]
+            assert make.SAFE_TOP <= cy - h / 2 and cy + h / 2 <= types.CAPTION_Y - 62 * 1.5, nt["text"]
+            assert cx - w / 2 >= make.SAFE_LEFT and cx + w / 2 <= (make.SAFE_RIGHT_LOW if cy + h / 2 > 1100 else 1020), nt["text"]
+
+
+@pytest.mark.parametrize("q", HEART_ITEMS, ids=[q["id"] for q in HEART_ITEMS])
+def test_heart_items_get_the_heart_scene_with_every_lines_times(q):
+    lines = [(Path("x"), 2.0)] * len(q["script"])
+    segs, cues, length = types.plan(q, lines)
+    script, spec = types.scene_for(q, segs, 10, Path("/tmp/x"), 1080, 1920, 32, cues, lines)
+    assert script.name == "heart_path_scene.py" and list(spec["shows"]) == [t["name"] for t in q["types"]]
+    for t in q["types"]:
+        assert len(spec["shows"][t["name"]]["beats"]) == len(t["lines"]) and spec["shows"][t["name"]]["end"] > 0
+
+
+def test_the_heart_cutaway_asset_matches_its_builder():
+    """assets/models/heart_cutaway.* come from scripts/build_heart_cutaway.py: the same part ids, every part used."""
+    import numpy as np
+    src = (ROOT / "scripts" / "build_heart_cutaway.py").read_text()
+    ids = eval(re.search(r"PARTS = (\{.*?\})", src, re.S).group(1))  # noqa: S307
+    assert ids == HEART_PARTS
+    z = np.load(ROOT / "assets" / "models" / "heart_cutaway.npz")
+    assert set(np.unique(z["part"]).tolist()) == set(ids.values())
+    assert len(z["verts"]) == len(z["dA"]) == len(z["dV"]) == len(z["part"])
+    assert len(z["shell_verts"]) == len(z["shell_dA"]) == len(z["shell_part"])

@@ -57,6 +57,7 @@ FLASH, INTRO_MIN, TYPE_MIN, WHIP, OUTRO, COVER_TAIL = 2.9, 3.0, 3.4, 0.27, 0.8, 
 SAY_AT = 0.32  # each type's name is said just as the bone breaks (the break is at 0.45 s)
 HOOK_BEAT = 0.35  # the pause between a phrased hook's phrases (fmt-types-12)
 CAPTION_Y, CAPTION_W = 1335, 720  # inside the phone's safe area: the like/comment column covers x > 900 down here
+PARTS_LIKE = ("parts", "heart")  # scenes drawn from a "show" per type; "heart": render/heart_path_scene.py (fmt-types-84 v2)
 LABEL_X = (120, 960)  # where the new items' yellow names stay: tall phones crop about 100 px off each side (Nov 13)
 
 
@@ -772,16 +773,17 @@ def paired(show: dict, switch: float | None) -> dict:
     return {**show, "moves": moves}
 
 
-def beats(q: dict, segs: list[dict], cues: list[dict] | None, lines: list | None) -> dict:
-    """Per type with an "organ" show (fmt-types-50 on): its lines' [start, end] in seconds after its event, and when
-    its shot ends, so the 3D can time what happens to each line ("L2", "E3" in render/types_scene.py)."""
+def beats(q: dict, segs: list[dict], cues: list[dict] | None, lines: list | None, every: bool = False) -> dict:
+    """Per type with an "organ" show (fmt-types-50 on; every type with `every`, the heart scene): its lines' [start,
+    end] in seconds after its event, and when its shot ends, so the 3D can time what happens to each line ("L2", "E3"
+    in render/types_scene.py and render/heart_path_scene.py)."""
     out = {}
     if not cues or not lines:
         return out
     first = len(q["script"]) - sum(len(t["lines"]) for t in q["types"]) - len(q["outro"])
     for t in q["types"]:
         n = len(t["lines"])
-        if t.get("show", {}).get("organ") is not None:
+        if every or t.get("show", {}).get("organ") is not None:
             sg = next(s for s in segs if s.get("name") == t["name"] and s["kind"] == "type")
             event = sg["start"] + 0.45
             out[t["name"]] = {"beats": [[round(c["at"] - event, 3), round(c["at"] + lines[c["line"]][1] - event, 3)]
@@ -798,6 +800,10 @@ def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int,
             "samples": samples, "frames": frames, "timeline": segs}
     if q.get("scene") == "remake":  # fmt-types-52: the cause-then-effect remake of the fracture video
         return ROOT / "render" / "fracture_remake_scene.py", {**spec, "types": [t["name"] for t in q["types"]]}
+    if q.get("scene") == "heart":  # fmt-types-84 v2: the cut-open translucent heart, its valves and the blood's path
+        spec["shows"] = {t["name"]: {**t["show"], **beats(q, segs, cues, lines, every=True).get(t["name"], {})}
+                         for t in q["types"]}
+        return ROOT / "render" / "heart_path_scene.py", spec
     if q.get("scene") == "parts":
         spec["shows"] = {t["name"]: paired(t["show"], next((s.get("switch") for s in segs if s.get("name") == t["name"]), None))
                          for t in q["types"]}
@@ -869,7 +875,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
     charts = {t["name"]: t.get("chart") or [t["label"].title()] for t in q["types"]}
     places: dict[int, tuple] = {}  # segment -> where its label sits (new items)
     thumbs = [crop(Image.open(work / "frames" / f"thumb_{t['name']}.png").convert("RGBA")) for t in q["types"]
-              if q.get("scene") == "parts"]
+              if q.get("scene") in PARTS_LIKE]
 
     backs = {"light": studio(W, H, True), "dark": studio(W, H, False), "black": studio(W, H, False, black=True)}
     which = []
@@ -904,7 +910,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             fade = min(1.0, (t - sg["start"]) / 0.5)
             col = tuple(int(255 * fade) for _ in range(3))
             title(img, q["grid_title"], fade, scale)
-            if q.get("scene") == "parts":
+            if q.get("scene") in PARTS_LIKE:
                 card = q.get("credit_card")
                 # "chart_bottom" (fmt-types-91): a chart whose rows carry three or four small lines ends higher, so the
                 # bottom row's lines stay clear of the closing caption
@@ -923,12 +929,14 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             pass
         elif a and a.get("small"):
             mystery = a["label"] in q.get("flash_mystery", [])  # the hook asks about it: no answer in second 1
-            small_label(img, a["xy"], "?" if mystery else labels[a["label"]], scale, big=q.get("scene") == "parts")
+            small_label(img, a["xy"], "?" if mystery else labels[a["label"]], scale, big=q.get("scene") in PARTS_LIKE)
         elif a:
             crack = sg["start"] + 0.45
             fade = min(1.0, max(0.0, (sg["end"] - 0.12 - t) / 0.25))
             spot = None
-            if q.get("scene") == "parts":
+            if q.get("scene") in PARTS_LIKE:
+                if i not in places and a.get("place"):  # the heart scene places its own labels
+                    places[i] = (tuple(a["place"][0]), a["place"][1])
                 if i not in places:
                     widest = max(labels[a["label"]], labels2.get(a["label"], ""), key=lambda x: ImageDraw.Draw(img).textlength(x, font=LABEL(74)))
                     cover = coverage(work / "frames", int((crack + 0.1) * FPS), int(sg["end"] * FPS))
@@ -941,7 +949,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             text, age = labels[a["label"]], t - crack - 0.12
             if sg.get("switch") is not None and t - crack >= sg["switch"]:  # the pair's second term
                 text, age = labels2[a["label"]], t - crack - sg["switch"]
-            callout(img, a["xy"], text, age, fade, scale, clamp=q.get("scene") == "parts", place=spot)
+            callout(img, a["xy"], text, age, fade, scale, clamp=q.get("scene") in PARTS_LIKE, place=spot)
             for n in a.get("notes", []):  # fmt-types-50: a label for everything else that appears
                 note(img, n, scale)
         if q.get("hook_title") and sg["kind"] in ("flash", "intro"):  # the title over the hook (fmt-types-14)
@@ -953,7 +961,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             series_tag(img, q["series_tag"], min(1.0, max(0.0, (segs[1]["end"] - t) / 0.3)), scale)
         cue = next((c for c in reversed(cues) if c["at"] - 0.05 <= t < c["at"] + lines[c["line"]][1] + 0.35), None)
         if cue:
-            grid_y = CHART_CAPTION_Y if q.get("scene") == "parts" else 1480
+            grid_y = CHART_CAPTION_Y if q.get("scene") in PARTS_LIKE else 1480
             caption(img, cue["text"], scale, grid_y if sg["kind"] == "grid" else CAPTION_Y)
         watermark(img, scale)
         enc.stdin.write(img.tobytes())
@@ -979,6 +987,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
     hits = {t["name"]: t.get("sound", "thud") for t in q["types"]} | {n: h.get("sound", "none") for n, h in q.get("hook_shows", {}).items()}
     if q.get("flash_hit"):  # an impact on the very first cut (fmt-types-14)
         add(event_sound(q["flash_hit"], 7), 1 / FPS, 0.9)
+    for j, at in enumerate(q.get("hook_beats", [])):  # heartbeats under the hook (fmt-types-84 v2)
+        add(event_sound("thud", 30 + j), at, 0.55 if j % 2 == 0 else 0.4)
     if q.get("ask"):  # Ask the Ace's signature sound on frame 0
         add(ace_sting(), 0.0, 0.85)
     shows = {t["name"]: t.get("show", {}) for t in q["types"]}
@@ -1003,12 +1013,12 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         if sg["kind"] == "flash":
             for j, name in enumerate(sg["types"]):
                 at = (sg["cuts"][j] if sg.get("cuts") else sg["start"] + j * (sg["end"] - sg["start"]) / len(sg["types"])) + 1 / FPS
-                if q.get("scene") == "parts":
+                if q.get("scene") in PARTS_LIKE:
                     add(event_sound(hits[name], j), at, 0.5)
                     continue
                 add(snap(j), at, 0.55)
         if sg["kind"] == "type":
-            if q.get("scene") == "parts":
+            if q.get("scene") in PARTS_LIKE:
                 add(event_sound(hits[sg["name"]], zlib.crc32(sg["name"].encode())), sg["start"] + 0.45, 0.75)
             else:
                 gain = next((t.get("snap_gain", 0.8) for t in q["types"] if t["name"] == sg["name"]), 0.8)
