@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-11T07:00:58+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48729522731",
+ "generated_at": "2026-12-11T07:54:27+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48740124998",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 58,
- "total": 271,
+ "unused": 60,
+ "total": 273,
  "posted": 213,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 88
+   "posted": 90
   }
  },
  "banks": {
@@ -59,11 +59,11 @@
   },
   "chest": {
    "total": 14,
-   "unused": 5
+   "unused": 6
   },
   "thigh": {
    "total": 15,
-   "unused": 6
+   "unused": 7
   },
   "arm": {
    "total": 16,
@@ -103,7 +103,7 @@
    ],
    "date": "2026-12-10",
    "until": "2026-12-14",
-   "left": 30,
+   "left": 28,
    "make_more": false
   },
   {
@@ -532,10 +532,10 @@
   {
    "slot": "2026-12-11T20:00:00-05:00",
    "day": 209,
-   "id": "chest-09",
-   "organ": "chest",
-   "title": "The Rib Cage",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-2000-chest-09.mp4",
+   "id": "fmt-types-84",
+   "organ": null,
+   "title": "Blood through the heart, in order: 8 things you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-2000-fmt-types-84.mp4",
    "platforms": [
     "instagram",
     "tiktok",
@@ -546,10 +546,10 @@
   {
    "slot": "2026-12-12T09:30:00-05:00",
    "day": 210,
-   "id": "thigh-09",
-   "organ": "thigh",
-   "title": "Leg Muscles",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-12-0930-thigh-09.mp4",
+   "id": "fmt-types-86",
+   "organ": null,
+   "title": "Protraction vs retraction: 6 shoulder blade moves you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-12-0930-fmt-types-86.mp4",
    "platforms": [
     "instagram",
     "tiktok"
