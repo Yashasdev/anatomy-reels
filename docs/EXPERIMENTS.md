@@ -169,3 +169,21 @@ Ace portion."
 - Viewer-request sequels stay (fmt-types-77 wrestling knee, fmt-types-78 the sports you said we missed) when every item
   teaches real anatomy; the sport is only the hook.
 - Sports stay at most 1 a day; the study formats are the core.
+
+## Dec 11, 2026: TikTok and Instagram pick different hits
+
+Views by platform (metrics.json):
+
+| Video | TikTok | Instagram |
+| --- | --- | --- |
+| Top 5 most painful bones to break (fmt-types-20) | 2,241,278 | 14,335 |
+| Every degree of burn (fmt-types-27) | 163,657 | 3,194 |
+| Every way you can hurt your knee, part 2 (fmt-types-39) | 41K | 2K |
+| 8 body movement terms (fmt-types-08) | 560 | 53K |
+| Top 5 sports hardest on your shoulders (fmt-types-54) | 25K | 188K |
+
+TikTok rewards visceral body topics ("would hurt most", pain, burns); Instagram rewards sports framing and study
+videos. From Dec 11 the hit check runs per platform: a post that does 3x its own platform's median is a hit on that
+platform and its series gets sequels, even if it flopped on the other one. **New formats are judged per platform**:
+the 1-day columns get a TikTok and an Instagram number each. TikTok's Creator Rewards only pays for videos over 1 minute,
+so TikTok-aimed sequels run 60 s or more.

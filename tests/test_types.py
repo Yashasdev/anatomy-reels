@@ -188,6 +188,25 @@ def test_the_fracture_video_is_unchanged():
         "d9c47636b31d4bec3344369b77b3d313bf18becb305a0c7f13e4d9e502eec636"
 
 
+@pytest.mark.parametrize("q", PARTS_ITEMS, ids=[q["id"] for q in PARTS_ITEMS])
+def test_the_chart_rows_stay_clear_of_the_closing_caption(q):
+    """fmt-types-91 (Dec 11): its bottom chart row had four small lines under the name, and the closing caption was
+    drawn over the last two. A cell holds its name and one or two lines; a chart with more sets "chart_bottom"
+    lower, and the bottom row's last line must still end above the three caption rows."""
+    rows = [t.get("chart") or [t["label"].title()] for t in q["types"]]
+    assert max(len(r) for r in rows) <= 5, "a chart cell holds its name and at most four small lines"
+    bottom = types.CREDIT_TOP if q.get("credit_card") else q.get("chart_bottom", types.CHART_BOTTOM)
+    assert types.CHART_TOP + 500 <= bottom <= types.CHART_BOTTOM
+    cells = types.cells(len(rows), 0 if bottom == types.CHART_BOTTOM else bottom)
+    last_y = max(y for _, y, _, _ in cells)
+    caption_top = types.CHART_CAPTION_Y - 62 * 3 / 2
+    for row, (cx, y, w, h) in zip(rows, cells):
+        if y != last_y or q.get("credit_card"):
+            continue  # upper rows run into the gap above the next row's picture; a credit card has its own check
+        end = y + h + 12 + 38 + 29 * (len(row) - 2) + 23 if len(row) > 1 else y + h + 12 + 30
+        assert end <= caption_top + 4, (row, end, caption_top)
+
+
 @pytest.mark.parametrize("n", range(1, 10))
 def test_the_chart_stays_in_the_phone_safe_area(n):
     for cx, y, w, h in types.cells(n):

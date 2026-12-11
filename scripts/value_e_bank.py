@@ -187,7 +187,10 @@ ITEMS = [
         hook_title=TITLE, grid_title=TITLE, question="The 12 cranial nerves, in order. Which one did you forget?",
         outro=["Which nerve did *you* forget?",
                f"Save this for your exam, and follow for [#37](nˈʌmbɚ {PH[37]}): sensory or motor.",
-               "Send this to your study group before the nervous system exam."]),
+               "Send this to your study group before the nervous system exam."],
+        # this chart's rows list up to four names each, so it ends higher: with the default bottom (1390) the
+        # closing caption was drawn over the last two lines of the bottom row (seen in the Dec 11 render)
+        chart_bottom=1320),
 ]
 
 # --- fmt-types-92: part 2, sensory, motor or both (#37) ---------------------------------------------------------------
