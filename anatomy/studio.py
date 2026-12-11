@@ -719,7 +719,15 @@ def promote_pass(state: dict, now: datetime | None = None) -> None:
     goals = {v["id"]: goal_of({**v, "kind": n}, study) for n in indexes for v in indexes[n]}
     for v in vids:
         v["_goal"] = goal_of(v, study)
-    pinned = pin_pairs(decisions(), vids, hist, now, pending)
+    # a pin is an explicit decision, so a pinned video posts even while held ("hold" keeps it out of automatic slots,
+    # e.g. a part 1 / part 2 pair that must post on consecutive days), but never while it's re-rendering
+    used_ids = {h["id"] for h in hist} | set(pending.values())
+    rendering = {j["id"] for j in jobs() if j["status"] in ("waiting", "rendering")}
+    pin_ids = {i for ids in decisions().get("pins", {}).values() for i in ids}
+    pinnable = vids + [{**v, "_fmt": stock.format_of(n, v)} for n in indexes for v in indexes[n]
+                       if v.get("hold") and v["id"] in pin_ids and v["id"] not in used_ids]
+    pinnable = [v for v in pinnable if v["id"] not in rendering]
+    pinned = pin_pairs(decisions(), pinnable, hist, now, pending)
     pinned += sports_cap_pairs(decisions(), vids, hist, now, {**pending, **dict(pinned)}, {i for _, i in pinned})
     for slot, vid in pinned:
         pending[slot] = vid
