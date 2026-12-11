@@ -128,7 +128,7 @@ def _find(full: str, word_ph: str, start: int) -> tuple[int, int]:
     """Where a word's phonemes sit in the line's, ignoring stress marks; whole words only."""
     bare = word_ph.replace("ˈ", "").replace("ˌ", "").rstrip(".,?!")
     pattern = "".join("[ˈˌ]?" + re.escape(ch) for ch in bare)
-    m = re.compile(r"(?:(?<=\s)|^)" + pattern + r"(?=[\s.,?!]|$)").search(full, start)
+    m = re.compile(r"(?:(?<=\s)|^)" + pattern + r"(?=[\s.,?!:;]|$)").search(full, start)
     if not m:
         raise ValueError(f"can't find {word_ph!r} in {full!r}; mark a different word")
     return m.start(), m.end()
@@ -1139,7 +1139,9 @@ def word_check(q: dict) -> list[tuple[str, str]]:
             "spondylolisis": "spondylolysis", "disk": "disc",
             "supraspinus": "supraspinous", "infraspinus": "infraspinous", "spinus": "spinous",
             "whole": "hole", "illium": "ilium", "ileum": "ilium", "eye": "i", "synthesis": "symphysis",
-            "optirator": "obturator", "upturator": "obturator", "4amen": "foramen"}
+            "optirator": "obturator", "upturator": "obturator", "4amen": "foramen",
+            "site": "sight", "vegas": "vagus", "ponds": "pons", "vestibulococlear": "vestibulocochlear", "o": "oh",
+            "nemanic": "mnemonic", "medallion": "medulla"}  # (fmt-types-91: cranial nerves; vagus is said right)
     # (fmt-diagnose-26; the surname Osgood, fmt-diagnose-31; palmar, plantar and parasagittal, fmt-types-60 and 61;
     # whisper writes "versus" as "vs.", fmt-types-74; it spells the hamstrings' -osus as the commoner -osis whatever
     # the vowel Kokoro is given (-səs, -sʌs, -sʊs, -sɐs all came back "tendinosis"), fmt-types-73)
@@ -1159,7 +1161,7 @@ def word_check(q: dict) -> list[tuple[str, str]]:
               "semi membranosis": "semimembranosus",
               "knee cap": "kneecap", "knee-cap": "kneecap", "take downs": "takedowns", "take-downs": "takedowns",
               "collar bone": "collarbone", "pro traction": "protraction", "for raymond": "foramen", "for rayman": "foramen",
-              "pro nation": "pronation"}  # (fmt-types-52, 57; fmt-diagnose-28; fmt-types-59, 61, 73, 77, 82, 86, 87, 88: whisper splits protraction, pronation and foramen)
+              "pro nation": "pronation", "brain stem": "brainstem", "forego": "four go"}  # (fmt-types-52, 57; fmt-diagnose-28; fmt-types-59, 61, 73, 77, 82, 86, 87, 88: whisper splits protraction, pronation and foramen)
     norm = lambda t: [same.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", re.sub(r"[\s-]+", " ", re.sub(r"#(\d+)", r"number \1", t.lower()))).split()]  # noqa: E731,E501
     _norm = norm
     norm = lambda t: _norm(re.sub("|".join(joined), lambda m: joined[m.group(0).lower()], t, flags=re.I))  # noqa: E731
