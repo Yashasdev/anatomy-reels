@@ -257,3 +257,10 @@ def test_value_videos_render_and_post_first(monkeypatch):
     assert studio.next_job(waiting, 5.0, {"deepdive": 9.0})["id"] == "fmt-types-91"
     idx = {"formats": [{"id": "fmt-types-80", "format": "types"}, {"id": "fmt-types-90", "format": "types"}], "deepdive": []}
     assert [v["id"] for v in studio.promotable(idx, [], set(), {})] == ["fmt-types-90", "fmt-types-80"]
+
+
+def test_a_promotion_that_fails_twice_is_not_retried():
+    d = lambda h: {"at": f"2026-12-01T{h}:00:00+00:00", "event": "promote_dispatched", "slot": "S", "id": "fmt-types-77"}
+    assert studio.gave_up_pairs([d("08")], [], NOW) == set()
+    assert studio.gave_up_pairs([d("08"), d("10")], [], NOW) == {("S", "fmt-types-77")}
+    assert studio.gave_up_pairs([d("08"), d("10")], [{"slot": "S", "id": "fmt-types-77"}], NOW) == set()
