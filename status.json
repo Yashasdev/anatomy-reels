@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T06:33:08+00:00",
+ "generated_at": "2026-12-12T07:14:19+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48942122343",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -9,9 +9,9 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 60,
- "total": 273,
- "posted": 213,
+ "unused": 57,
+ "total": 275,
+ "posted": 218,
  "ramp": [
   [
    0,
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 90
+   "posted": 92
   }
  },
  "banks": {
@@ -59,15 +59,15 @@
   },
   "chest": {
    "total": 14,
-   "unused": 6
+   "unused": 5
   },
   "thigh": {
    "total": 15,
-   "unused": 7
+   "unused": 6
   },
   "arm": {
    "total": 16,
-   "unused": 5
+   "unused": 4
   },
   "spine": {
    "total": 14,
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-11",
    "until": "2026-12-15",
-   "left": 37,
+   "left": 36,
    "make_more": false
   },
   {
@@ -121,90 +121,6 @@
   }
  ],
  "posts": [
-  {
-   "slot": "2026-12-06T20:00:00-05:00",
-   "day": 184,
-   "id": "fmt-types-55",
-   "organ": null,
-   "title": "Top 5 sports hardest on your knees (our ranking)",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-06-2000-fmt-types-55.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-12-07T09:30:00-05:00",
-   "day": 185,
-   "id": "fmt-types-26",
-   "organ": null,
-   "title": "Every way you can crack a tooth: the 5 kinds",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-07-0930-fmt-types-26.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-07T12:30:00-05:00",
-   "day": 186,
-   "id": "fmt-types-51",
-   "organ": null,
-   "title": "Ask the Ace #2: 6 ways to tear your meniscus, and 7: which ones can heal",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-07-1230-fmt-types-51.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-07T16:00:00-05:00",
-   "day": 187,
-   "id": "fmt-diagnose-20",
-   "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-07-1600-fmt-diagnose-20.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-12-07T18:00:00-05:00",
-   "day": 188,
-   "id": "dd-onetake-muscle",
-   "organ": null,
-   "title": "One muscle contraction. One take.",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-07-1800-dd-onetake-muscle.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
   {
    "slot": "2026-12-07T20:00:00-05:00",
    "day": 189,
@@ -605,6 +521,73 @@
    "organ": null,
    "title": "One rolled ankle. One take.",
    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-12-1800-dd-onetake-ankle.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-12T20:00:00-05:00",
+   "day": 214,
+   "id": "chest-09",
+   "organ": "chest",
+   "title": "The Rib Cage",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-12-2000-chest-09.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-13T09:30:00-05:00",
+   "day": 215,
+   "id": "thigh-09",
+   "organ": "thigh",
+   "title": "Leg Muscles",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-0930-thigh-09.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-13T12:30:00-05:00",
+   "day": 216,
+   "id": "fmt-types-33",
+   "organ": null,
+   "title": "Every way you can break your leg: the 6 big ones",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-1230-fmt-types-33.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-13T16:00:00-05:00",
+   "day": 217,
+   "id": "fmt-diagnose-25",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-1600-fmt-diagnose-25.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-13T18:00:00-05:00",
+   "day": 218,
+   "id": "arm-12",
+   "organ": "arm",
+   "title": "The Arm",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-1800-arm-12.mp4",
    "platforms": [
     "instagram",
     "tiktok"
