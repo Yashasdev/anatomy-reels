@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-12T09:01:27+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48955333451",
+ "generated_at": "2026-12-12T09:05:57+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48955766032",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -557,10 +557,10 @@
   {
    "slot": "2026-12-13T12:30:00-05:00",
    "day": 216,
-   "id": "fmt-types-33",
+   "id": "fmt-types-91",
    "organ": null,
-   "title": "Every way you can break your leg: the 6 big ones",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-1230-fmt-types-33.mp4",
+   "title": "The 12 cranial nerves, in order: 6 steps you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-1230-fmt-types-91.mp4",
    "platforms": [
     "instagram",
     "tiktok"
