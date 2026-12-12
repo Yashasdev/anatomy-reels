@@ -2533,6 +2533,7 @@
   "flash_mystery": [
    "both"
   ],
-  "value": true
+  "value": true,
+  "caption_clear": true
  }
 ]

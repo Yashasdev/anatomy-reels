@@ -3863,6 +3863,176 @@ scene.render.use_motion_blur = spec.get("blur", True)
 scene.render.motion_blur_shutter = 0.6
 scene.frame_start, scene.frame_end = 0, TOTAL - 1
 
+# --- clear (Dec 12, value videos): spec "clear": {"bottom", "top", "pin"} (shares of the frame height, from
+# anatomy/types.py for items with "caption_clear") keeps the subject clear of the caption band. Per frame of the hook,
+# intro, types and outro, every visible mesh is projected; when the subject's lowest pixel is below "bottom" (the
+# caption band's top less a 50 px gap), the shot is shifted up (lens shift) and, if that would push the subject's
+# top above "top" (or, for a subject already cropped at the top, the label's pin above "pin"), shrunk (focal length)
+# just enough. Both are exact 2D moves of the picture, so the light, the poses and the motion are untouched, and the
+# label pins below are projected through them. Smoothed per shot. A show's "clear_parts" limits what counts as the
+# subject (a torso the moving limb hangs from may run behind the captions; "clear_parts": [] skips the shot).
+# spec "measure": write bounds.json (the subject's top and bottom per frame, before and after) and render nothing.
+# anatomy/types.py leaves this block out of the 3D cache key when no item asks for it.
+import numpy as np  # noqa: E402
+
+CLEAR = spec.get("clear")
+BOUNDS = {}
+if CLEAR or spec.get("measure"):
+    W_c, H_c = scene.render.resolution_x, scene.render.resolution_y
+    LENS0 = cam.data.lens
+    _samples = {}
+
+    def _face_verts(me):
+        """The mesh's points that belong to a face (atlas meshes carry stray loose vertices: fmt-types-93's
+        hypothalamus has 13, ~45 cm below the brain), at most ~3000 of them."""
+        co = np.empty(len(me.vertices) * 3, np.float32)
+        me.vertices.foreach_get("co", co)
+        idx = np.empty(len(me.loops), np.int32)
+        me.loops.foreach_get("vertex_index", idx)
+        co = co.reshape(-1, 3)[np.unique(idx)] if len(idx) else co.reshape(-1, 3)
+        return co[:: max(1, len(co) // 3000)]
+
+    def _pts(o, dg):
+        """World points of a mesh, evaluated (hooks, shape keys) when it deforms."""
+        if o.modifiers or (o.data.shape_keys if hasattr(o.data, "shape_keys") else None):
+            oe = o.evaluated_get(dg)
+            co = _face_verts(oe.to_mesh())
+            oe.to_mesh_clear()
+        else:
+            if o.name not in _samples:
+                _samples[o.name] = _face_verts(o.data)
+            co = _samples[o.name]
+        m = np.array(o.matrix_world, np.float64)
+        return co @ m[:3, :3].T + m[:3, 3]
+
+    def _project(world):
+        """Pixels (x, y from the top) through the unshifted camera, and which points are in front of it."""
+        m = np.array(cam.matrix_world.inverted(), np.float64)
+        c = world @ m[:3, :3].T + m[:3, 3]
+        z = -c[:, 2]
+        front = z > cam.data.clip_start
+        z = np.where(front, z, 1.0)
+        tan = cam.data.sensor_height / 2 / LENS0
+        x = (0.5 + c[:, 0] / z / (2 * tan * W_c / H_c)) * W_c
+        y = (0.5 - c[:, 1] / z / (2 * tan)) * H_c
+        return x, y, front
+
+    def _box(sh, k, dg):
+        vis = [o for o in shown.get(k, ()) if o.type == "MESH" and not o.hide_render]
+        if sh.s.get("clear_parts") is not None:
+            keep = {id(sh.parts[n]) for n in sh.s["clear_parts"] if n in sh.parts}
+            vis = [o for o in vis if id(o) in keep]
+        if not vis:
+            return None
+        x, y, front = _project(np.concatenate([_pts(o, dg) for o in vis]))
+        inside = front & (x > 0) & (x < W_c)
+        if not inside.any():
+            return None
+        px, py, _ = _project(np.array([sh.pin_obj.matrix_world @ sh.pin_co]))
+        return float(y[inside].min()), float(y[inside].max()), float(py[0])
+
+    def _fit(box):
+        """(f, d): scale the picture by f about its centre, then move it up d px, so the box ends above the band."""
+        if box is None:
+            return 1.0, 0.0
+        top, bot, pin = box
+        L, cy = CLEAR["bottom"] * H_c, H_c / 2
+        if bot <= L:
+            return 1.0, 0.0
+        u, U = (top, min(top, CLEAR["top"] * H_c)) if top >= 0 else (pin, CLEAR["pin"] * H_c)
+        f = 1.0 if bot - u <= 1e-6 else min(1.0, (L - U) / (bot - u))
+        f = max(0.25, f)
+        return f, cy - L + (bot - cy) * f if f < 1.0 else bot - L
+
+    shots = []  # (frames, show, frames to measure)
+    for seg in TL:
+        a, b = F(seg["start"]), F(seg["end"])
+        if seg["kind"] == "flash":
+            names = seg["types"][:1] if seg.get("single") else seg["types"]
+            for i, n in enumerate(names):
+                fa, fb = shot(seg, a, b, i, len(names))
+                shots.append((range(fa, fb), SHOWN[n], range(fa, fb)))
+        elif seg["kind"] == "intro":
+            shots.append((range(a, b), SHOWN[next(s["name"] for s in TL if s["kind"] == "type")], range(a, b)))
+        elif seg["kind"] == "type":
+            w = F(0.27)
+            shots.append((range(a, b), SHOWN[seg["name"]], range(a + w, max(a + w + 1, b - w))))
+        elif seg["kind"] == "outro":
+            prev = TL[TL.index(seg) - 1].get("name")
+            if prev:
+                shots.append((range(a, b), SHOWN[prev], range(a, b)))
+    plan_ = {}
+    for frames_, sh, meas in shots:
+        if not CLEAR or sh.s.get("clear_parts") == []:
+            continue
+        fs, ds, ks = [], [], []
+        for k in meas:
+            if k >= TOTAL:
+                continue
+            scene.frame_set(k)
+            box = _box(sh, k, bpy.context.evaluated_depsgraph_get())
+            BOUNDS[k] = {"before": None if box is None else [round(box[0], 1), round(box[1], 1)]}
+            f, _ = _fit(box)
+            fs.append(f)
+            ks.append((k, box))
+        if not ks:
+            continue
+        R = max(1, F(0.4))
+        fmin = [min(fs[max(0, i - R): i + R + 1]) for i in range(len(fs))]  # the most shrink near each frame
+        fsm = [sum(fmin[max(0, i - R // 2): i + R // 2 + 1]) / len(fmin[max(0, i - R // 2): i + R // 2 + 1]) for i in range(len(fmin))]
+        for (k, box), f in zip(ks, fsm):
+            if box is None:
+                ds.append(0.0)
+                continue
+            top, bot, pin = box
+            ds.append(max(0.0, H_c / 2 + (bot - H_c / 2) * f - CLEAR["bottom"] * H_c))
+        dmax = [max(ds[max(0, i - R): i + R + 1]) for i in range(len(ds))]
+        dsm = [sum(dmax[max(0, i - R // 2): i + R // 2 + 1]) / len(dmax[max(0, i - R // 2): i + R // 2 + 1]) for i in range(len(dmax))]
+        dsm = [max(x, y) for x, y in zip(dsm, ds)]
+        by_k = {k: (f, d) for (k, _), f, d in zip(ks, fsm, dsm)}
+        first, last = by_k[ks[0][0]], by_k[ks[-1][0]]
+        for k in frames_:  # the whips hold the nearest measured frame's framing
+            plan_[k] = by_k.get(k, first if k < ks[0][0] else last)
+    if CLEAR:
+        for k in range(TOTAL):
+            f, d = plan_.get(k, (1.0, 0.0))
+            cam.data.lens = LENS0 * f
+            cam.data.shift_y = -d / max(W_c, H_c)
+            cam.data.keyframe_insert("lens", frame=k)
+            cam.data.keyframe_insert("shift_y", frame=k)
+        if cam.data.animation_data and cam.data.animation_data.action:
+            for fc in cam.data.animation_data.action.fcurves:
+                for kp in fc.keyframe_points:
+                    kp.interpolation = "LINEAR"
+        for k, (f, d) in plan_.items():  # what the subject looks like after the move
+            if k in BOUNDS and BOUNDS[k]["before"]:
+                t0, b0 = BOUNDS[k]["before"]
+                BOUNDS[k]["after"] = [round(H_c / 2 + (t0 - H_c / 2) * f - d, 1), round(H_c / 2 + (b0 - H_c / 2) * f - d, 1)]
+                BOUNDS[k]["fit"] = [round(f, 3), round(d, 1)]
+    if spec.get("measure") and CLEAR:  # check the move against Blender's own projection, on the label pins
+        for frames_, sh, meas in shots:
+            for k in list(meas)[::10]:
+                if k in BOUNDS and BOUNDS[k].get("fit"):
+                    scene.frame_set(k)
+                    f, d = BOUNDS[k]["fit"]
+                    p0 = _project(np.array([sh.pin_obj.matrix_world @ sh.pin_co]))[1][0]
+                    p = world_to_camera_view(scene, cam, sh.pin_obj.matrix_world @ sh.pin_co)
+                    BOUNDS[k]["pin"] = [round(H_c / 2 + (p0 - H_c / 2) * f - d, 1), round((1 - p.y) * H_c, 1)]
+    if spec.get("measure"):
+        if not CLEAR:  # the audit of a video as it renders today
+            for frames_, sh, meas in shots:
+                for k in meas:
+                    if k < TOTAL:
+                        scene.frame_set(k)
+                        box = _box(sh, k, bpy.context.evaluated_depsgraph_get())
+                        BOUNDS[k] = {"before": None if box is None else [round(box[0], 1), round(box[1], 1)],
+                                     "seg": sh.name}
+        out_m = Path(spec["out"])
+        out_m.mkdir(parents=True, exist_ok=True)
+        (out_m / "bounds.json").write_text(json.dumps({"height": H_c, "frames": BOUNDS}))
+        raise SystemExit(0)
+# --- end clear
+
 # where each label pin lands on screen, per frame
 W_, H_ = scene.render.resolution_x, scene.render.resolution_y
 out = Path(spec["out"])

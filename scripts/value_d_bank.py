@@ -183,6 +183,7 @@ BANK_ITEM = study(
     question="Varus vs valgus. Which one did you always swap?",
     caption_first="Varus vs valgus, shown moving on real bones, for your exam 🦴", line_gap=0.32, flash_close=True)
 
+BANK_ITEM = (BANK_ITEM[0], {**BANK_ITEM[1], "caption_clear": True})  # Dec 12: the subject ends 50 px above the caption band (anatomy/types.py clear_spec)
 ITEMS = [BANK_ITEM]
 
 if __name__ == "__main__":

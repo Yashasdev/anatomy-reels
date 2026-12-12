@@ -126,6 +126,8 @@ BW = study(
     question="Broca vs Wernicke. Which one did you always mix up?",
     caption_first="Broca vs Wernicke, with the motor and sensory strips, for your brain exam 🧠")
 
+BW = (BW[0], {**BW[1], "caption_clear": True})  # Dec 12: the subject ends 50 px above the caption band (anatomy/types.py clear_spec)
+
 if __name__ == "__main__":
     file, q = BW
     path = BANK / f"{file}.json"

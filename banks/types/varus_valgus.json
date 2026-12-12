@@ -1448,6 +1448,7 @@
   "caption_first": "Varus vs valgus, shown moving on real bones, for your exam 🦴",
   "line_gap": 0.32,
   "flash_close": true,
-  "value": true
+  "value": true,
+  "caption_clear": true
  }
 ]

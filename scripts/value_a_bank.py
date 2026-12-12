@@ -221,161 +221,82 @@ ITEMS = [
                "Send this to your study group before the heart exam."]),
 ]
 
-# --- fmt-types-85: tricuspid vs mitral, the 4 heart valves --------------------------------------------------------
+# --- fmt-types-85 v2 (Dec 12): tricuspid vs mitral, the 4 heart valves, on fmt-types-84 v2's cut-open translucent
+# heart ("scene": "heart", render/heart_path_scene.py). Yashas's notes on the 84 review apply here too: more detailed,
+# more vibrant, a visual hook, translucent so the valves show, and each valve lit up while it's named (everything else
+# dims). The real leaflets open and shut with the beat; the chordae and the papillary muscles light up on their line
+# ("papillary": true gives the muscles a part of their own). The hook flashes the four valves in turn on the beating
+# heart, with a heartbeat under it. v1's line "Pulmonary on the right, aortic on the left" read as a place on screen,
+# where the pulmonary valve actually sits to the LEFT of the aortic valve, so it now says which ventricle each guards.
 PH.update({7: "sˈɛvən"})
-FIRST = {  # body coordinates: where each valve's opening is, the way blood goes through it, and its size
-    "Tricuspid": dict(at=TRI, to=RV_C, r=0.013, n=3, phase=30),
-    "Mitral": dict(at=MIT, to=LV_C, r=0.011, n=2, phase=20),
-    "Pulmonary": dict(at=PULV, to=[0.026, -0.042, 1.348], r=0.0085, n=3, length=1.0, phase=0),
-    "Aortic": dict(at=AORV, to=[0.012, -0.025, 1.338], r=0.0085, n=3, length=1.0, phase=60),
-}
+FOUR = ["tricuspid valve", "pulmonary valve", "mitral valve", "aortic valve"]
+AVV, SLV = ["tricuspid valve", "mitral valve"], ["pulmonary valve", "aortic valve"]
 
-
-def _unit(v):
-    d = math.sqrt(sum(x * x for x in v))
-    return [x / d for x in v]
-
-
-def _add(*vs):
-    return [sum(c) for c in zip(*vs)]
-
-
-def _mul(v, k):
-    return [x * k for x in v]
-
-
-def flaps(name, open_keys, **kw):
-    """The cusps of one valve (the "flaps" block); `open_keys` [[t, f]]: 1 lying back, 0 shut."""
-    v = dict(FIRST[name])
-    return {"name": name, "at": v["at"], "axis": _unit([b - a for a, b in zip(v["at"], v.pop("to"))]),
-            "open": open_keys, **v, **kw}
-
-
-def cords(name, n_muscles, names, far=0.027, spread=0.0085, reach=0.0125, base_extra=0.011, phase=60):
-    """Papillary muscles (a tapered tube from the chamber wall) with cords to the free edges of the shut cusps:
-    returns the vessels block entries and the names of the muscles and of the cords."""
-    v = dict(FIRST[name])
-    ax = _unit([b - a for a, b in zip(v["at"], v["to"])])
-    e1 = _unit([ax[1], -ax[0], 0.0])
-    e2 = _unit([ax[1] * e1[2] - ax[2] * e1[1], ax[2] * e1[0] - ax[0] * e1[2], ax[0] * e1[1] - ax[1] * e1[0]])
-    R, n = v["r"], v["n"]
-    tip_c = _add(v["at"], _mul(ax, R * 1.35 * math.cos(math.asin(0.97 / 1.35))))  # where the shut cusps meet
-
-    def ring(deg, k):
-        a = math.radians(deg)
-        return _add(_mul(e1, k * math.cos(a)), _mul(e2, k * math.sin(a)))
-
-    out, muscles, cds = [], [], []
-    for i in range(n_muscles):
-        deg = phase + 360 * i / n_muscles
-        tip = _add(v["at"], _mul(ax, far), ring(deg, spread))
-        base = _add(v["at"], _mul(ax, far + base_extra), ring(deg, spread * 1.7))
-        mn = names[i]
-        out.append({"name": mn, "pts": [base, tip], "r": [0.0034, 0.0017], "kind": "papillary"})
-        muscles.append(mn)
-        for j in range(2):  # cords to the free edges of the two cusps either side
-            deg2 = v.get("phase", 0) + 360 * ((i + j) % n) / n if n_muscles == n else deg + (-1 if j == 0 else 1) * 45
-            edge = _add(tip_c, ring(deg2, reach * 0.35))
-            cn = f"{mn} cord {j}"
-            out.append({"name": cn, "pts": [tip, edge], "r": [0.0005, 0.0004], "kind": "cord"})
-            cds.append(cn)
-    return out, muscles, cds
-
-
-def valves(parts, flap_list, glow, notes=(), cord_blocks=(), see=0.22, zoom=1.0, focus=(0.02, -0.03, 1.29), orient=(0, 0, 0),
-           frame=FRAME, flows=(), **extra):
-    """A heart with see-through walls and the drawn valves inside (no beat: the cusps are drawn on the heart's own spot)."""
-    s = heart(orient, glow, list(flows), notes, see=see, zoom=zoom, focus=focus, frame=frame, parts=parts,
-              smooth=[p for p in parts if p in CHAMBERS], **extra)
-    s.setdefault("pin", {"xyz": list(focus)})
-    s["organ"]["flaps"] = list(flap_list)
-    s["organ"].pop("heart", None)
-    if cord_blocks:
-        s["organ"]["vessels"] = [x for blk in cord_blocks for x in blk]
-    return s
-
-
-def lit_flaps(name, n, start, gap=0.7, level=1.5, until=None):
-    """A glow on each cusp of the valve in turn."""
-    return [on([f"{name} flap {i}"], round(start + gap * i, 2) if not isinstance(start, str) else f"{start}+{gap * i:.1f}",
-               level, until) for i in range(n)]
-
-
-TRI_OFF = [[0, 0.0], [0.01, 0.0]]  # shut from the first frame
-SHUT = [[0, 0.0]]
-CH_R = ["Right atrium", "Right ventricle"]
-CH_L = ["Left atrium", "Left ventricle"]
-AV_SHOW = valves(CHAMBERS, [flaps("Tricuspid", [[0, 1.0], [1.2, 1.0], [1.8, 0.0]]),
-                            flaps("Mitral", [[0, 1.0], [1.2, 1.0], [1.8, 0.0]])],
-                 [on(["Tricuspid flap 0", "Tricuspid flap 1", "Tricuspid flap 2"], 1.0, 1.3),
-                  on(["Mitral flap 0", "Mitral flap 1"], 1.0, 1.3)],
-                 [note("ATRIUM", [0.2, "END"], [{"part": LA, "at": [0.5, 0.5, 0.9]}], [780, 560], CREAM),
-                  note("VENTRICLE", [0.2, "END"], [{"part": LV, "at": [0.5, 0.5, 0.2]}], [740, 1160], CREAM),
-                  note("AV VALVE", [2.0, "END"], [{"obj": "Tricuspid flap 0"}, {"obj": "Mitral flap 0"}], [270, 1160], GOLD_NOTE)],
-                 zoom=0.6, orient=(0, 0, 0), focus=(0.02, -0.03, 1.29))
-TRI_FLAPS = flaps("Tricuspid", SHUT)
-TRI_SHOW = valves(CH_R, [TRI_FLAPS], lit_flaps("Tricuspid", 3, 0.3, 0.55),
-                  [note("TRICUSPID: 3 FLAPS", [0.3, "L2"], [{"obj": "Tricuspid flap 0"}], [560, 1160], CREAM),
-                   note("TRY BEFORE YOU BUY", ["L2", "END"], [{"obj": "Tricuspid flap 1"}], [560, 1160], GOLD_NOTE)],
-                  zoom=0.5, focus=(0.0, -0.045, 1.282), orient=(0, 0, -54))
-MIT_FLAPS = flaps("Mitral", SHUT)
-MIT_SHOW = valves(CH_L, [MIT_FLAPS], lit_flaps("Mitral", 2, 0.3, 0.6),
-                  [note("MITRAL: 2 FLAPS", [0.3, "L2"], [{"obj": "Mitral flap 0"}], [560, 1160], CREAM),
-                   note("A BISHOP'S MITER", ["L2", "END"], [{"obj": "Mitral flap 1"}], [560, 1160], GOLD_NOTE)],
-                  zoom=0.5, focus=(0.035, -0.012, 1.29), orient=(0, 0, -75))
-PM_R, PM_R_NAMES, PM_R_CORDS = cords("Tricuspid", 3, ["RV papillary 0", "RV papillary 1", "RV papillary 2"])
-STRINGS = valves(CH_R, [TRI_FLAPS],
-                 [on(PM_R_CORDS, 0.2, 1.4, until="L2"), on(PM_R_NAMES, "L2", 1.5)],
-                 [note("CHORDAE TENDINEAE", [0.3, "L2"], [{"obj": PM_R_CORDS[0]}], [560, 1160], CREAM),
-                  note("PAPILLARY MUSCLES", ["L2", "END"], [{"obj": PM_R_NAMES[0]}], [560, 1160], GOLD_NOTE)],
-                 cord_blocks=[PM_R], zoom=0.45, focus=(0.0, -0.05, 1.27), orient=(0, 0, 18))
-SEMI_FLAPS = [flaps("Pulmonary", [[0, 1.0], [0.5, 1.0], [1.1, 0.0]]), flaps("Aortic", [[0, 1.0], [1.5, 1.0], [2.1, 0.0]])]
-SEMI = valves(CHAMBERS + [TRUNK, AO], SEMI_FLAPS,
-              [on([f"Pulmonary flap {i}" for i in range(3)], 0.8, 1.3, until="L2"),
-               on([f"Aortic flap {i}" for i in range(3)], "L2", 1.3)],
-              [note("PULMONARY: RIGHT", [0.3, "L2"], [{"obj": "Pulmonary flap 0"}], [560, 1160], CREAM),
-               note("AORTIC: LEFT", ["L2", "END"], [{"obj": "Aortic flap 0"}], [560, 1160], CREAM)],
-              zoom=0.6, focus=(0.02, -0.035, 1.32), orient=(55, 0, 0))
-LUBDUB = valves(CHAMBERS + [TRUNK, AO],
-                [flaps("Tricuspid", [[0, 1.0], [0.7, 1.0], [1.2, 0.0]]), flaps("Mitral", [[0, 1.0], [0.7, 1.0], [1.2, 0.0]]),
-                 flaps("Pulmonary", [[0, 1.0], ["L2+0.3", 1.0], ["L2+0.8", 0.0]]),
-                 flaps("Aortic", [[0, 1.0], ["L2+0.3", 1.0], ["L2+0.8", 0.0]])],
-                [on(["Tricuspid flap 0", "Tricuspid flap 1", "Tricuspid flap 2", "Mitral flap 0", "Mitral flap 1"], 0.7, 1.6,
-                    until="L2"),
-                 on([f"Pulmonary flap {i}" for i in range(3)] + [f"Aortic flap {i}" for i in range(3)], "L2", 1.6)],
-                [note("LUB:\nAV VALVES CLOSE", [0.5, "L2"], [{"obj": "Tricuspid flap 0"}, {"obj": "Mitral flap 0"}], [560, 1160], GOLD_NOTE),
-                 note("DUB:\nSEMILUNAR VALVES CLOSE", ["L2+0.3", "END"], [{"obj": "Pulmonary flap 0"}, {"obj": "Aortic flap 0"}],
-                      [560, 1160], GOLD_NOTE)], zoom=0.6, focus=(0.02, -0.03, 1.3), orient=(0, 0, -20))
-TRAP = valves(CHAMBERS + [TRUNK, AO],
-              [flaps(n, [[0, 1.0], [0.6, 1.0], [1.0, 0.0]]) for n in FIRST],
-              [on([f"{n} flap {i}" for n in FIRST for i in range(FIRST[n]["n"])], 0.8, 1.6)],
-              [note("HEART SOUNDS =\nVALVES CLOSING", [0.5, "END"], [{"obj": "Tricuspid flap 0"}], [560, 1160], GOLD_NOTE)],
-              zoom=0.6, focus=(0.02, -0.03, 1.3), orient=(0, 0, 15))
+AV_SHOW = show([[0, "valves"]], [lit(AVV, [0, "END"])], [[0, "tricuspid"]], [[330, 430], -1],
+               [tag("ATRIUM", [0.3, "END"], ["ra", "la"], [540, 560], CREAM),
+                tag("VENTRICLE", [0.3, "END"], ["rv", "lv"], [540, 1060], CREAM),
+                tag("AV VALVE", [0.9, "END"], ["tricuspid", "mitral"], [300, 820], GOLD_NOTE)],
+               {"view": "valves", "lights": AVV})
+TRI_SHOW = show([[0, "tricuspid"], ["L2", "valves"]],
+                [lit(["tricuspid valve"], [0, "END"]), lit(["mitral valve"], ["L2@0.75", "END"])],
+                [[0, "tricuspid"]], [[620, 430], 1],
+                [tag("3 FLAPS (CUSPS)", ["L1@0.35", "L2"], ["tri1", "tri2", "tri3"], [540, 1060], CREAM),
+                 tag("1ST: TRICUSPID", ["L2@0.55", "END"], ["tricuspid"], [300, 1000], GOLD_NOTE),
+                 tag("2ND: BICUSPID", ["L2@0.8", "END"], ["mitral"], [740, 640], GOLD_NOTE)],
+                {"view": "tricuspid", "lights": ["tricuspid valve"]})
+MIT_SHOW = show([[0, "mitral"]], [lit(["mitral valve"], [0, "END"])], [[0, "mitral"]], [[330, 430], -1],
+                [tag("2 FLAPS (CUSPS)", ["L1@0.3", "L2"], ["mit1", "mit2"], [540, 1060], CREAM),
+                 tag("MITER: A BISHOP'S HAT", ["L2@0.3", "END"], ["mit1", "mit2"], [540, 1060], GOLD_NOTE)],
+                {"view": "mitral", "lights": ["mitral valve"]})
+STRINGS_SHOW = show([[0, "strings"]],
+                    [lit(["chordae"], [0, "END"]), lit(["papillary muscles"], ["L2", "END"])],
+                    [[0, "cords_r"], ["L2", "pap_r"]], [[330, 430], -1],
+                    [tag("CHORDAE TENDINEAE", [0.3, "L2"], ["cords_r", "cords_l"], [540, 1060], CREAM),
+                     tag("PAPILLARY MUSCLES", ["L2@0.2", "END"], ["pap_r", "pap_l"], [540, 1060], GOLD_NOTE)],
+                    {"view": "strings", "lights": ["chordae", "papillary muscles"]})
+SEMI_SHOW = show([[0, "semilunar"]],
+                 [lit(SLV, [0, "L2"]), lit(["pulmonary valve"], ["L2", "L2@0.5"]), lit(["aortic valve"], ["L2@0.5", "L3"]),
+                  lit(SLV, ["L3", "END"])],
+                 [[0, "pulmonary"], ["L2@0.5", "aortic"]], [[620, 430], 1],
+                 [tag("3 HALF-MOON CUSPS", ["L1@0.35", "L2"], ["aov1", "aov2", "aov3"], [540, 1060], CREAM),
+                  tag("PULMONARY: RIGHT VENTRICLE", ["L2", "END"], ["pulmonary"], [520, 600], BLUE),
+                  tag("AORTIC: LEFT VENTRICLE", ["L2@0.5", "L3"], ["aortic"], [520, 1060], RED),
+                  tag("NO CHORDAE", ["L3", "END"], ["aortic"], [520, 1060], CREAM)],
+                 {"view": "semilunar", "lights": SLV})
+LUBDUB_SHOW = show([[0, "valves"]], [lit(AVV, [0, "E1"]), lit(SLV, ["L2", "END"])],
+                   [[0, "tricuspid"], ["L2", "aortic"]], [[330, 430], -1],
+                   [tag("LUB = AV VALVES CLOSE", [0.4, "E1"], ["tricuspid", "mitral"], [540, 1060], GOLD_NOTE),
+                    tag("DUB = SEMILUNAR CLOSE", ["L2+0.2", "END"], ["pulmonary", "aortic"], [540, 1060], GOLD_NOTE)],
+                   {"view": "valves", "lights": FOUR})
+TRAP_SHOW = show([[0, "valves"]], [lit(FOUR, [0, "END"])], [[0, "mitral"]], [[620, 430], 1],
+                 [tag("SOUNDS = VALVES CLOSING", [0.4, "END"], ["tricuspid", "mitral", "pulmonary", "aortic"],
+                      [540, 1060], GOLD_NOTE)],
+                 {"view": "valves", "lights": FOUR})
 
 VALVE_ITEM = value(study(
     "fmt-types-85", "heart_valves", 30, "Tricuspid", "Mitral",
     "Tricuspid versus mitral. You'll never mix them up again.",
     "Tricuspid vs mitral: the 4 heart valves in 7 parts you'll never mix up again",
     "4 valves and 2 heart sounds, in 7 parts.", [
-        ty("av", "ATRIOVENTRICULAR", ["AV valves", "atrium \u2192 ventricle"], "none",
+        ty("av", "ATRIOVENTRICULAR", ["AV valves", "atrium → ventricle"], "none",
            ["Atrioventricular valves. One door between each atrium and its ventricle."], AV_SHOW),
-        ty("tricuspid", "TRICUSPID", ["Tricuspid", "right side \u00b7 3 flaps"], "none",
+        ty("tricuspid", "TRICUSPID", ["Tricuspid", "right side · 3 flaps"], "none",
            ["Tricuspid. Right side, three flaps.",
             "Trick: try before you buy. Blood meets the tricuspid first, the bicuspid second."], TRI_SHOW),
-        ty("mitral", "MITRAL (BICUSPID)", ["Mitral (bicuspid)", "left side \u00b7 2 flaps"], "none",
+        ty("mitral", "MITRAL (BICUSPID)", ["Mitral (bicuspid)", "left side · 2 flaps"], "none",
            ["Mitral. Left side, two flaps, so it's also called bicuspid.",
             "It's named after a bishop's hat, a miter."], MIT_SHOW),
         ty("strings", "CHORDAE", ["Heart strings", "cords + muscles"], "none",
            ["Chordae tendineae. Thin cords, the heart strings.",
-            "Papillary muscles pull them tight, so the flaps can't flip backward."], STRINGS),
-        ty("semilunar", "SEMILUNAR VALVES", ["Semilunar", "pulmonary R \u00b7 aortic L"], "none",
+            "Papillary muscles pull them tight, so the flaps can't flip backward."], STRINGS_SHOW),
+        ty("semilunar", "SEMILUNAR VALVES", ["Semilunar", "exits: R pulm · L aortic"], "none",
            ["Semilunar valves. Half-moon cups at the two exits.",
-            "Pulmonary on the right, aortic on the left. No cords here."], SEMI),
+            "Pulmonary is the right ventricle's exit, aortic the left's.", "No cords here."], SEMI_SHOW),
         ty("lubdub", "LUB / DUB", ["Lub = AV close", "Dub = semilunar close"], "none",
            ["Lub, the first heart sound, is the two [AV](ˌeɪvˈiː) valves closing.",
-            "Dub, the second, is the two semilunar valves closing."], LUBDUB),
+            "Dub, the second, is the two semilunar valves closing."], LUBDUB_SHOW),
         ty("trap", "EXAM TRAP", ["Exam trap", "sounds = closing"], "none",
-           ["Exam trap: heart sounds come from valves closing, not opening."], TRAP),
+           ["Exam trap: heart sounds come from valves closing, not opening."], TRAP_SHOW),
     ], ["av", "tricuspid", "mitral", "strings", "semilunar", "lubdub"], "Which valve did you mix up?",
     "The four heart valves. The two atrioventricular (AV) valves lie between each atrium and its ventricle: the "
     "tricuspid (right AV) valve has three cusps and the mitral (bicuspid, left AV) valve has two. Mnemonic: blood "
@@ -385,8 +306,8 @@ VALVE_ITEM = value(study(
     "ventricle to pulmonary trunk) and the aortic valve (left ventricle to aorta); each has three half-moon "
     "cusps and no chordae tendineae. The first heart sound (S1, 'lub') is the closing of the AV valves and the "
     "second (S2, 'dub') is the closing of the semilunar valves. Heart sounds come from valves closing, not "
-    "opening. Mitral = 'miter' (a bishop's hat, with two points). In the video the cusps and papillary "
-    "muscles are drawn to show the idea; they are not scans.",
+    "opening. Mitral = 'miter' (a bishop's hat, with two points). The 3D heart is a drawn, cut-open model with its "
+    "front wall see-through; the valves open and shut with each beat.",
     ["https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
      "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
      "https://www.ncbi.nlm.nih.gov/books/NBK470256/",
@@ -397,7 +318,11 @@ VALVE_ITEM = value(study(
     "side and flap count for all four valves on one chart, the try-before-you-buy trick and the lub/dub rule); "
     "the closing chart is a study sheet.",
     send="Send this to the classmate who mixes up the valves \U0001F4DA"),
-    hook_title="TRICUSPID VS MITRAL", grid_title="TRICUSPID VS MITRAL", line_gap=0.25, type_tail=0.12,
+    hook_title="TRICUSPID VS MITRAL", grid_title="TRICUSPID VS MITRAL", line_gap=0.25, type_tail=0.12, scene="heart",
+    hook_beats=[0.29, 0.86, 1.79, 2.36, 3.29], credit="3D heart: made in Blender for Anatomy Ace",
+    hook_lights=[["tricuspid valve"], ["mitral valve"], ["pulmonary valve"], ["aortic valve"], FOUR],
+    hook_views=["wide", "valves"],
+    papillary=True, valve_glow=1.2, caption_clear=True,
     question="Tricuspid versus mitral. Which valve did you mix up?",
     outro=["Which valve did *you* mix up?",
            f"Save this for your exam, and follow for [#31](nˈʌmbɚ {PH[31]}).",
