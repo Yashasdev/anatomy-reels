@@ -327,8 +327,9 @@ def test_organ_shows_use_real_parts_and_well_formed_times(q):
         o = s.get("organ")
         if not o:
             continue
-        parts = set(s.get("parts") or PARTS[s["model"]])
-        assert set(o.get("tissue", {})) <= set(PARTS[s["model"]]) and set(o.get("alpha", {})) <= set(o.get("tissue", {}))
+        model = {"cells": CELLS, "skeleton": SKELETON, "skin": SKIN}.get(s["model"]) or PARTS[s["model"]]  # built in the scene
+        parts = set(s.get("parts") or model)
+        assert set(o.get("tissue", {})) <= set(model) and set(o.get("alpha", {})) <= set(o.get("tissue", {}))
         for sw in o.get("swell", []):
             assert sw["part"] in parts
         for r in o.get("regions", []):
@@ -455,6 +456,7 @@ HEART_ANCHORS = set(re.findall(r'"(\w+)": ', HEART_SCENE.split("ANCH = {")[1].sp
 HEART_ANCHORS |= {f"{v}{i}" for v, n in (("tri", 3), ("mit", 2), ("pulv", 3), ("aov", 3)) for i in range(1, n + 1)}
 HEART_PARTS = json.loads((ROOT / "assets" / "models" / "heart_cutaway.json").read_text())["parts"]
 HEART_NAMES = set(HEART_PARTS) | {"tricuspid valve", "pulmonary valve", "mitral valve", "aortic valve", "lungs"}
+OPT_IN_NAMES = {"chordae", "papillary muscles"}  # lit only with the item's "papillary": true (fmt-types-85 v2)
 HEART_TIME = re.compile(r"(END|[LE]\d+(@[\d.]+)?)([+-][\d.]+)?")
 
 
@@ -470,14 +472,17 @@ def test_heart_shows_name_what_the_scene_draws_and_fit_the_phone(q):
     """fmt-types-84 v2 (render/heart_path_scene.py): every lit structure, pin, view and time is one the scene knows,
     and every label and note sits in the phone's safe area."""
     assert (ROOT / "assets" / "models" / "heart_cutaway.npz").exists()
+    assert set(q.get("hook_views", [])) <= HEART_VIEWS and len(q.get("hook_views", [0, 0])) == 2
     for t in q["types"]:
         s, n = t["show"], len(t["lines"])
         assert {v for _, v in s["views"]} <= HEART_VIEWS and s["views"][0][0] == 0
         for L in s["lights"]:
-            assert set(L["what"]) <= HEART_NAMES and L.get("color", "gold") in ("gold", "blue", "red")
+            assert set(L["what"]) <= HEART_NAMES | (OPT_IN_NAMES if q.get("papillary") else set())
+            assert L.get("color", "gold") in ("gold", "blue", "red")
             assert all(heart_time(x, n) for x in L["when"])
         assert all(a in HEART_ANCHORS and heart_time(tm, n) for tm, a in s["pin"])
-        assert set(s["chart"]["lights"]) <= HEART_NAMES and s["chart"]["view"] in HEART_VIEWS
+        assert set(s["chart"]["lights"]) <= HEART_NAMES | (OPT_IN_NAMES if q.get("papillary") else set())
+        assert s["chart"]["view"] in HEART_VIEWS
         (x, y), side = s["place"]
         assert side in (1, -1) and types.LABEL_X[0] <= x <= types.LABEL_X[1] and 330 <= y <= 1100
         for nt in s["notes"]:
@@ -510,3 +515,44 @@ def test_the_heart_cutaway_asset_matches_its_builder():
     assert set(np.unique(z["part"]).tolist()) == set(ids.values())
     assert len(z["verts"]) == len(z["dA"]) == len(z["dV"]) == len(z["part"])
     assert len(z["shell_verts"]) == len(z["shell_dA"]) == len(z["shell_part"])
+
+
+# Dec 12: value videos keep the 3D subject clear of the caption band (its lowest pixel at least types.CLEAR_GAP above
+# the band's top). The value items posted or in another agent's hands before the fix keep their framing.
+CLEAR_EXEMPT = {"fmt-types-84": "redone by another agent (heart scene)", "fmt-types-86": "posted before the fix",
+                "fmt-types-88": "posted before the fix"}
+VALUE_ITEMS = [q for q in ITEMS if q.get("value")]
+
+
+@pytest.mark.parametrize("q", VALUE_ITEMS, ids=[q["id"] for q in VALUE_ITEMS])
+def test_value_videos_keep_the_subject_clear_of_the_captions(q):
+    """Every value video opts in to the "clear" framing, and its last measurement (python -m anatomy.types clearance
+    ID record: Blender projects every visible mesh, frame by frame, without rendering) is of the item as it is now and
+    found the subject's lowest pixel at or above the limit in every frame of the hook, intro, types and outro."""
+    if q["id"] in CLEAR_EXEMPT:
+        return
+    assert q.get("caption_clear"), "value videos keep the subject clear of the captions"
+    lines = [(Path("x"), 2.0)] * len(q["script"])
+    segs, cues, length = types.plan(q, lines)
+    _, spec = types.scene_for(q, segs, 10, Path("/tmp/x"), 1080, 1920, 32, cues, lines)
+    assert spec["clear"] == types.clear_spec(q)
+    assert spec["clear"]["bottom"] * 1920 == pytest.approx(types.caption_top(q) - types.CLEAR_GAP, abs=0.05)
+    rec = json.loads(types.CLEAR_RECORD.read_text()).get(q["id"])
+    assert rec, f"measure it: python -m anatomy.types clearance {q['id']} record"
+    assert rec["key"] == types.clear_key(q), f"the item changed since it was measured: clearance {q['id']} record"
+    assert rec["limit"] == types.caption_top(q) - types.CLEAR_GAP and rec["frames"] > 100
+    assert rec["lowest"] <= rec["limit"] + 0.5 and rec["overlapping"] == 0, rec
+
+
+def test_older_videos_render_without_the_clear_framing():
+    """Items that don't opt in get no "clear" in their spec, and build() leaves the block out of their cache key, so
+    every earlier video renders exactly as before."""
+    for q in PARTS_ITEMS + HEART_ITEMS:
+        if q.get("caption_clear"):
+            continue
+        lines = [(Path("x"), 2.0)] * len(q["script"])
+        segs, cues, length = types.plan(q, lines)
+        _, spec = types.scene_for(q, segs, 10, Path("/tmp/x"), 1080, 1920, 32, cues, lines)
+        assert "clear" not in spec and "measure" not in spec
+    src = (ROOT / "anatomy" / "types.py").read_text()
+    assert 'if not spec.get("clear"):\n        text = re.sub(r"# --- clear .*?# --- end clear' in src

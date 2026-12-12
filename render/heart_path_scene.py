@@ -23,6 +23,15 @@ Per type, its "show" (all optional):
   "notes": [{"text", "when", "pins": [anchor], "place", "color"}]   labels with leaders (drawn by anatomy/types.py)
   "lungs": true                      the lungs show in this shot
   "chart": {"view", "lights": [names], "color"}   its picture in the closing chart
+Opt-in for other videos (fmt-types-85 v2, Dec 12; fmt-types-84 sets none of these, so it renders exactly as before):
+  spec "hook_lights": [[names], ...]  what the hook lights up, in order (default: the blood's path)
+  spec "papillary": true              the papillary muscles get their own part, "papillary muscles", so they can be
+                                      lit; "chordae" lights the cords
+  spec "valve_glow": 0.35             how brightly a lit valve's cusps glow
+  spec "hook_views": [from, to]       the hook's push-in (default ["far", "hook"])
+  spec "clear": {"bottom", "top", "pin"}   keeps the subject clear of the caption band (as render/types_scene.py's
+                                      "clear": the picture moves up and, if needed, shrinks; see clear_fit below)
+  spec "measure": true                write bounds.json (the subject's top and bottom per frame) and render nothing
 Times are seconds after the type's event (0.45 s into its shot) or "L2", "E2" (line 2's start, end), "L2@0.5" (half
 way through line 2), "END" (the shot's end), each with an optional "+0.3" / "-0.3".
 The hook ("flash") pushes in fast on the beating heart while the blood rushes through and the path lights up in
@@ -57,6 +66,8 @@ TOTAL = spec.get("frames", 1)
 SHOWS = spec.get("shows", {})
 FR = json.loads((ROOT / "assets" / "models" / "heart_cutaway.json").read_text())
 PARTS = FR["parts"]
+if spec.get("papillary"):  # opt-in (fmt-types-85 v2): the papillary muscles become a part of their own
+    PARTS = {**PARTS, "papillary muscles": max(PARTS.values()) + 1}
 scene = bpy.context.scene
 CM = 0.01
 LIFT = 0.04  # aim this share of the distance below the target, so the subject sits higher on screen
@@ -388,7 +399,16 @@ def mesh_from(name, verts, faces, part):
 def load_heart(grp):
     d = np.load(ROOT / "assets" / "models" / "heart_cutaway.npz")
     verts, faces = d["verts"], d["faces"]
-    me = mesh_from("heart", verts, faces, d["part"])
+    part = d["part"]
+    if spec.get("papillary"):  # the cones scripts/build_heart_cutaway.py adds (0.42 cm wide at the wall, 0.16 at the tip)
+        part = part.copy()
+        for pp in FR["paps"].values():
+            a, b = np.array(pp["base"]), np.array(pp["tip"])
+            ab = b - a
+            u = np.clip((verts - a) @ ab / (ab @ ab), 0, 1.2)
+            r = np.linalg.norm(verts - (a + u[:, None] * ab), axis=1)
+            part[(u > 0.2) & (r < (0.0042 + (0.0016 - 0.0042) * np.minimum(u, 1.0)) + 0.0012)] = PARTS["papillary muscles"]
+    me = mesh_from("heart", verts, faces, part)
     me.polygons.foreach_set("material_index", d["mat"].astype(np.int32))
     for m in (tissue("epi", (0.34, 0.018, 0.024), grp, 0.3, 0.25, coat=0.8),                   # outer surface
               tissue("endo", (0.48, 0.05, 0.055), grp, 0.25, 0.3, coat=0.9, noise=700, bump=0.45),  # chambers
@@ -747,6 +767,9 @@ VIEWS = {
     "aortic": (tuple(A_ + V((0.0, 0.0, 0.0))), 20.0, -8.0, 45.0),
     "aorta": ((0.9, 1.8, 5.0), 50.0, -6.0, 6.0),
     "valves": ((0.4, 0.9, 2.4), 40.0, 0.0, 12.0),
+    # fmt-types-85 v2
+    "strings": ((0.3, 0.8, -0.4), 44.0, 0.0, 10.0),      # both ventricles, their cords and papillary muscles
+    "semilunar": ((1.0, 0.4, 2.9), 32.0, 0.0, 38.0),     # the two exits, from above and in front
 }
 
 
@@ -935,7 +958,11 @@ def main():
         "la": LA + V((0.4, 0.0, 0.3)), "lv": LV + V((0.6, 0.3, -1.0)), "lv_wall": cmv(FR["lv_wall"]),
         "aorta": AORTA[2] + V((0.0, -0.5, 0.0)), "arch": AORTA[4] + V((0.0, -0.4, 0.5)),
         "lung_r": V((-8.6, -1.0, 5.0)), "lung_l": V((8.4, -1.0, 4.0)),
+        # fmt-types-85 v2: a papillary muscle's tip on each side, and the middle of the cords running up from it
+        "pap_r": cmv(FR["paps"]["rv_ant"]["tip"]), "pap_l": cmv(FR["paps"]["lv_al"]["tip"]),
+        "cords_r": (T_ + cmv(FR["paps"]["rv_ant"]["tip"])) / 2, "cords_l": (M_ + cmv(FR["paps"]["lv_al"]["tip"])) / 2,
     }
+
 
     def anchor(name):
         if name[:-1] in ("tri", "mit", "pulv", "aov") and name[-1].isdigit():
@@ -950,8 +977,9 @@ def main():
     intro = next((sg for sg in segs if sg["kind"] == "intro"), None)
     grid = next((sg for sg in segs if sg["kind"] == "grid"), None)
     cam_keys = []  # (abs time, view vector, ease seconds)
-    if flash:
-        cam_keys += [(0.0, view_vec("far"), 0.01), (0.02, view_vec("hook"), 0.8)]
+    if flash:  # spec "hook_views" (opt-in): where the hook's push-in starts and ends (default far to hook)
+        hv = spec.get("hook_views") or ["far", "hook"]
+        cam_keys += [(0.0, view_vec(hv[0]), 0.01), (0.02, view_vec(hv[1]), 0.8)]
     if intro:
         cam_keys.append((intro["start"], view_vec("wide"), 1.2))
     for sg in types_:
@@ -988,9 +1016,10 @@ def main():
         out = {}
         if sg is None:
             return out
-        if sg["kind"] == "flash":  # the path lights up in order, fast
-            step = (sg["end"] - 0.35) / len(hook_order)
-            for i, names in enumerate(hook_order):
+        if sg["kind"] == "flash":  # the path lights up in order, fast (or the item's own "hook_lights")
+            order = spec.get("hook_lights") or hook_order
+            step = (sg["end"] - 0.35) / len(order)
+            for i, names in enumerate(order):
                 a = 0.1 + i * step
                 lv_ = span(t, a, a + 0.12) * (1 - span(t, a + step, a + step + 0.35))
                 for n in names:
@@ -1025,9 +1054,17 @@ def main():
         for v in VALVES:
             b = leaf_mats[v].node_tree.nodes["Principled BSDF"]
             lv_ = lit.get(v, (0.0,))[0]
-            b.inputs["Emission Strength"].default_value = 0.35 * lv_
+            b.inputs["Emission Strength"].default_value = spec.get("valve_glow", 0.35) * lv_
             b.inputs["Base Color"].default_value = (*[lerp(c, g, 0.8 * lv_) * (1 - 0.6 * top * (1 - lv_)) for c, g in zip(leaf_rgb, GOLD)], 1)
         HL["lungs"].default_value = lit.get("lungs", (0.0,))[0]
+        if spec.get("papillary"):  # the cords glow with the papillary muscles' colour when "chordae" is lit
+            lv_ = lit.get("chordae", (0.0,))[0]
+            col = lit.get("chordae", (0.0, GOLD))[1]
+            b = cord_m.node_tree.nodes["Principled BSDF"]
+            b.inputs["Emission Color"].default_value = (*col, 1)
+            b.inputs["Emission Strength"].default_value = 2.5 * lv_
+            b.inputs["Base Color"].default_value = (*[lerp(c, g, 0.85 * lv_) for c, g in zip((0.5, 0.2, 0.18), col)], 1)
+            chords.cu.bevel_depth = 0.00014 * (1 + 1.2 * lv_)  # a little thicker while lit, so they read on a phone
 
     def lungs_alpha(t):
         sg = seg_at(t)
@@ -1129,6 +1166,99 @@ def main():
             bpy.ops.render.render(write_still=True)
         scene.render.resolution_x, scene.render.resolution_y, scene.use_nodes = keep
 
+    # --- clear (opt-in, fmt-types-85 v2): where the subject sits on screen, frame by frame, and the move that keeps it
+    # clear of the caption band (render/types_scene.py's "clear" block does the same for the bone videos)
+    CLEAR, fits, bounds = spec.get("clear"), {}, {}
+    if CLEAR or spec.get("measure"):
+        co = np.empty(len(heart.data.vertices) * 3, np.float32)
+        heart.data.vertices.foreach_get("co", co)
+        heart_pts = co.reshape(-1, 3)[::40].astype(np.float64)
+        lung_pts = []
+        for lo in lungs:
+            c2 = np.empty(len(lo.data.vertices) * 3, np.float32)
+            lo.data.vertices.foreach_get("co", c2)
+            lung_pts.append(c2.reshape(-1, 3)[::20])
+        lung_pts = np.concatenate(lung_pts).astype(np.float64) if lung_pts else np.zeros((0, 3))
+        lens0 = cam_d.lens
+
+        def project(world):
+            m = np.array(cam.matrix_world.inverted(), np.float64)
+            c = world @ m[:3, :3].T + m[:3, 3]
+            z = -c[:, 2]
+            front = z > cam_d.clip_start
+            z = np.where(front, z, 1.0)
+            tan = cam_d.sensor_height / 2 / lens0
+            return (0.5 + c[:, 0] / z / (2 * tan * W / H)) * W, (0.5 - c[:, 1] / z / (2 * tan)) * H, front
+
+        shots_ = []  # (frames, segment) for the hook, intro, each type and the outro
+        for sg in segs:
+            if sg["kind"] != "grid":
+                shots_.append((range(int(round(sg["start"] * FPS)), min(TOTAL, int(round(sg["end"] * FPS)))), sg))
+        for frames_, sg in shots_:
+            raw = []
+            for k in frames_:
+                t = k / FPS
+                place_scene(t)
+                frame_camera(t)
+                bpy.context.view_layer.update()
+                pts = np.concatenate([heart_pts, lung_pts]) if lungs_alpha(t) > 0.3 else heart_pts
+                x, y, front = project(pts)
+                ok = front & (x > 0) & (x < W)
+                if sg["kind"] == "type" and t >= sg["start"] + 0.45:
+                    sh = SHOWS.get(sg["name"], {})
+                    pin = project(np.array([pin_at(sh, t - sg["start"] - 0.45)]))[1][0]
+                else:
+                    pin = H / 2
+                box = (float(y[ok].min()), float(y[ok].max()), float(pin)) if ok.any() else None
+                if box and box[0] < 0 and box[1] > H:  # a close-up: the heart fills the frame and is the backdrop;
+                    # the subject is what's lit (the valves' cusps), or the label's pin
+                    sub = [LEAF[n].me for n, (lv_, _) in lit_at(t).items() if lv_ > 0.3 and n in LEAF]
+                    if sub:
+                        c3 = np.concatenate([np.array([v.co[:] for v in me_.vertices]) for me_ in sub])
+                        sx, sy, sf = project(c3)
+                        m_ = sf & (sx > 0) & (sx < W)
+                        sy = sy[m_] if m_.any() else np.array([pin])
+                    else:
+                        sy = np.array([pin - 40.0, pin + 40.0])
+                    box = (float(sy.min()), float(sy.max()), float(pin), True)
+                bounds[k] = {"before": None if box is None else [round(box[0], 1), round(box[1], 1)]}
+                if box and len(box) == 4:
+                    bounds[k]["backdrop"] = True
+                raw.append((k, box))
+            if not CLEAR:
+                continue
+            L, cy = CLEAR["bottom"] * H, H / 2
+
+            def need(box):
+                if box is None or len(box) == 4:  # nothing, or a close-up (only moved up, below)
+                    return 1.0
+                top, bot, pin = box
+                if bot <= L:
+                    return 1.0
+                u, U = (top, min(top, CLEAR["top"] * H)) if top >= 0 else (pin, CLEAR["pin"] * H)
+                return max(0.4, min(1.0, (L - U) / max(1e-6, bot - u)))
+
+            def lift(box, f):
+                if box is None:
+                    return 0.0
+                return max(0.0, cy + (box[1] - cy) * f - L)
+
+            R = max(1, int(0.4 * FPS))
+            fs = [need(b) for _, b in raw]
+            fs = [min(fs[max(0, i - R): i + R + 1]) for i in range(len(fs))]
+            fs = [sum(fs[max(0, i - R // 2): i + R // 2 + 1]) / len(fs[max(0, i - R // 2): i + R // 2 + 1]) for i in range(len(fs))]
+            ds = [lift(b, f) for (_, b), f in zip(raw, fs)]
+            dm = [max(ds[max(0, i - R): i + R + 1]) for i in range(len(ds))]
+            dm = [sum(dm[max(0, i - R // 2): i + R // 2 + 1]) / len(dm[max(0, i - R // 2): i + R // 2 + 1]) for i in range(len(dm))]
+            for (k, b), f, d0, d1 in zip(raw, fs, ds, dm):
+                fits[k] = (f, max(d0, d1))
+                if b is not None:
+                    bounds[k]["after"] = [round(cy + (b[0] - cy) * f - max(d0, d1), 1), round(cy + (b[1] - cy) * f - max(d0, d1), 1)]
+                    bounds[k]["fit"] = [round(f, 3), round(max(d0, d1), 1)]
+        if spec.get("measure"):
+            (OUT / "bounds.json").write_text(json.dumps({"height": H, "frames": bounds}))
+            return
+
     # --- every frame
     anchors = {}
     blank = None
@@ -1158,6 +1288,10 @@ def main():
         lit = lit_at(t)
         apply_lights(lit)
         frame_camera(t)
+        if CLEAR:  # the picture moved up (and, if needed, shrunk) clear of the captions
+            f_c, d_c = fits.get(k, (1.0, 0.0))
+            cam_d.lens = 50 * f_c
+            cam_d.shift_y = -d_c / max(W, H)
         bpy.context.view_layer.update()
 
         def px(co):

@@ -468,53 +468,138 @@ def shot(model, parts, moves, orient, box, lit, pin, focus, zoom, chart_t, **ext
             "pin": pin, **({"focus": focus} if focus else {}), "zoom": zoom, "chart_t": chart_t, **extra}
 
 
+# --- fmt-types-87 v2 (Dec 12): the same six moves on the WHOLE SKELETON (model "skeleton"), so the kneecap, the toes
+# and the palm visibly turn in or out against the body: the midline (breastbone, spine, sacrum, the other leg) is
+# always on screen. The writer's own check called v1 the weakest of the batch: thin floating bones with nothing to
+# point at. The skeleton's pieces share the atlas's body coordinates, so the joint points above still hold.
+def mirrored(parts):
+    return [n[:-2] + ".l" if n.endswith(".r") else n for n in parts]
+
+
+SK_HEAD = ["Ethmoid bone", "Frontal bone", "Lacrimal bone.l", "Lacrimal bone.r", "Mandible", "Maxilla.l", "Maxilla.r",
+           "Nasal bone.l", "Nasal bone.r", "Occipital bone", "Palatine bone.l", "Palatine bone.r", "Parietal bone.l",
+           "Parietal bone.r", "Sphenoid bone", "Temporal bone.l", "Temporal bone.r", "Vomer", "Zygomatic bone.l",
+           "Zygomatic bone.r"]
+SK_SPINE = (["Atlas (C1)", "Axis (C2)"] + [f"Vertebra C{i}" for i in range(3, 8)] + [f"Vertebra T{i}" for i in range(1, 13)]
+            + [f"Vertebra L{i}" for i in range(1, 6)] + ["Sacrum", "Coccyx"])
+RIBS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth", "Eleventh", "Twelfth"]
+SK_CHEST = (["Manubrium of sternum", "Body of sternum", "Xiphoid process"]
+            + [f"{r} rib.{side}" for r in RIBS for side in "lr"]
+            + [f"Costal cartilage of {r.lower()} rib.{side}" for r in RIBS[:10] for side in "lr"])
+SK_HIPS = ["Hip bone.r", "Hip bone.l"]
+FOOT_R = ["Talus.r", "Calcaneus.r", "Navicular bone.r", "Cuboid bone.r", "Medial cuneiform bone.r",
+          "Intermediate cuneiform bone.r", "Lateral cuneiform bone.r"] + [
+    f"{w} metatarsal bone.r" for w in ("First", "Second", "Third", "Fourth", "Fifth")] + [
+    f"{p} phalanx of {f} finger of foot.r" for f in ("first", "second", "third", "fourth", "fifth")
+    for p in ("Proximal", "Middle", "Distal") if not (p == "Middle" and f in ("first", "fifth"))]
+SHIN_R = ["Tibia.r", "Fibula.r"] + FOOT_R
+LEG_R = ["Femur.r", "Patella.r"] + SHIN_R
+ARM_R = ["Humerus.r"] + HAND
+UPPER = SK_HEAD + SK_SPINE + SK_CHEST + SK_HIPS + ["Clavicle.r", "Scapula.r", "Clavicle.l", "Scapula.l"] + ARM_R + mirrored(ARM_R)
+LOWER = [f"Vertebra L{i}" for i in range(3, 6)] + ["Sacrum", "Coccyx"] + SK_HIPS + LEG_R + mirrored(LEG_R)
+UPPER_BOX = [[-0.36, -0.34, 0.86], [0.36, 0.2, 1.76]]  # the head to the hips, with room for a forearm held forward
+LOWER_BOX = [[-0.24, -0.2, 0.0], [0.24, 0.14, 1.02]]   # the lower back and hips to the toes
+SEAT_BOX = [[-0.26, -0.56, 0.0], [0.24, 0.14, 1.02]]   # the same, with the thigh lifted forward
+FRONT, FRONT_R = (0, 0, 0), (0, 0, 22)                 # facing us; turned a little to show the right side
+ABOVE = (20, 0, 32)                                    # a little from above and from the right: a forearm held
+#                                                        forward sweeps across the belly, not toward the lens
+
+
+def skel_shot(parts, moves, orient, box, lit, pin, focus, zoom, chart_t, notes=(), **extra):
+    s = {"model": "skeleton", "parts": parts, "orient": list(orient), "frame": box, "moves": moves, "lit": list(lit),
+         "pin": pin, "focus": focus, "zoom": zoom, "chart_t": chart_t, **extra}
+    if notes:
+        s["organ"] = {"notes": list(notes)}
+    return s
+
+
+def tag87(text, when, pin, place, color):
+    return {"text": text, "when": list(when), "pins": [pin], "place": list(place), "color": list(color)}
+
+
+IN_C, OUT_C = [255, 220, 120], [120, 200, 255]  # warm for "in", cool for "out", the same in every shot
+
+
 def build_rotation_shots():
     """The five shots with moving bones. Times are seconds after the type's event, set to its lines (names: lines
     start at -0.1 and 4.0; shoulder -0.1, 3.5, 7.6; hip -0.1, 2.1, 6.1; trick -0.1, 1.9; rotation -0.1, 3.0; pronation
     -0.1, 3.3, 6.0)."""
-    # 1. the two names: the whole leg turns in, then out (front view: the kneecap swings to the midline, then away)
+    # 1. the two names: the right leg turns in (kneecap and toes to the midline), then out
     names_spin = lambda t: track(t, [(0, 0), (0.3, 0), (1.6, 38), (3.8, 38), (5.4, -38), (7.0, -38), (8.0, 0)])
-    names = shot("thigh", RIGHT_LEG, straight_leg_moves(names_spin, 8.0), (0, 0, 0), LEG_BOX, ["Femur.r"],
-                 pt("Femur.r", [0.5, 0.5, 0.5]), None, 1.0, 0.5)
-    # 2. the shoulder: the elbow bends to 90, the hand swings in (internal), then out past the start (external)
+    names = skel_shot(LOWER, long_axis_moves("leg", [(LEG_R, "top")], 8.0, names_spin), FRONT, LOWER_BOX,
+                      ["Femur.r", "Patella.r"], pt("Patella.r", [0.5, 0.0, 0.5]), xyz((-0.06, -0.02, 0.5)), 0.95, 0.5,
+                      [tag87("KNEECAP: TO THE MIDLINE", ["L1+0.8", "L2"], pt("Patella.r", [0.5, 0.0, 0.5]), [510, 1060], IN_C),
+                       tag87("KNEECAP: AWAY", ["L2+0.8", "END"], pt("Patella.r", [0.5, 0.0, 0.5]), [560, 1060], OUT_C)])
+    # 2. the shoulder: the elbow bends to 90 at the side, the hand swings in to the belly (internal), then out (external)
     flex = lambda t: track(t, [(0, 0), (0.4, 0), (2.4, 90)])
     sh_spin = lambda t: track(t, [(0, 0), (3.8, 0), (5.0, 40), (7.7, 40), (9.2, -40), (10.0, -40), (10.9, 0)])
-    shoulder = shot("forearm", RIGHT_ARM, arm_moves(sh_spin, flex, 10.9), SHOULDER_VIEW, SHOULDER_BOX,
-                    ["Radius.r", "Ulna.r"], pt("Ulna.r", [0.5, 0.5, 0.8]), xyz((-0.2, -0.08, 1.2)), 1.15, 0.5)
-    # 3. the hip trap, seated (hip and knee at 90): the thigh bone turns in and the shin swings OUT, then the same again
-    # while the line says to watch the thigh bone, then out the other way
+    shoulder = skel_shot(UPPER, arm_moves(sh_spin, flex, 10.9), ABOVE, UPPER_BOX, ["Radius.r", "Ulna.r"],
+                         pt("Ulna.r", [0.5, 0.5, 0.8]), xyz((-0.12, -0.12, 1.12)), 0.7, 0.5,
+                         [tag87("HAND IN: TO YOUR BELLY", ["L2+1.0", "L3"], pt("Third metacarpal bone.r", [0.5, 0.5, 0.5]),
+                                [510, 1060], IN_C),
+                          tag87("HAND OUT: AWAY FROM YOU", ["L3+1.0", "END"], pt("Third metacarpal bone.r", [0.5, 0.5, 0.5]),
+                                [510, 1060], OUT_C)])
+    # 3. the hip trap, seated (hip and knee at 90): the thigh bone turns in and the foot swings OUT (held through the
+    # trap's line), back, then in again while the line says to watch the thigh bone
     bend = lambda t: track(t, [(0, 0), (0.1, 0), (1.5, 90)])
-    hp_spin = lambda t: track(t, [(0, 0), (2.3, 0), (3.5, 35), (4.1, 35), (5.4, -35), (6.2, 0), (7.0, 0), (8.2, 35),
-                                  (9.4, 35)])
-    hip = shot("thigh", RIGHT_LEG, seated_leg_moves(hp_spin, bend, bend, 9.4), HIP_VIEW, HIP_BOX,
-               ["Femur.r"], pt("Femur.r", [0.5, 0.5, 0.5]), None, 0.9, 0.5)
-    # 4. the trick: the kneecap is the front of the bone; toward the midline is internal
+    hp_spin = lambda t: track(t, [(0, 0), (2.3, 0), (3.5, 35), (5.4, 35), (6.2, 0), (7.0, 0), (8.2, 35), (9.4, 35)])
+    hip = skel_shot(LOWER, seated_leg_moves_v2(hp_spin, bend, bend, 9.4), (20, 0, 45), SEAT_BOX, ["Femur.r"],
+                    pt("Femur.r", [0.5, 0.5, 0.5]), xyz((-0.08, -0.2, 0.55)), 0.95, 0.5,
+                    [tag87("FOOT: OUT", ["L2+0.8", "L3"], pt("Calcaneus.r", [0.5, 0.5, 0.5]), [300, 1060], OUT_C),
+                     tag87("THIGH BONE FRONT: IN", ["L3+1.0", "END"], pt("Patella.r", [0.5, 0.0, 0.5]), [560, 1060], IN_C)])
+    # 4. the trick: the kneecap is the front of the thigh bone; toward the midline is internal
     tr_spin = lambda t: track(t, [(0, 0), (1.75, 0), (3.0, 38), (4.1, 38)])
-    trick = shot("thigh", RIGHT_LEG, straight_leg_moves(tr_spin, 4.1), (0, 0, 0), LEG_BOX, ["Patella.r"],
-                 pt("Patella.r", [0.5, 0.5, 0.5]), pt("Patella.r", [0.5, 0.5, 0.5]), 0.6, 0.5)
-    # 5. rotation (spin in place), then circumduction (the far end draws a circle)
+    trick = skel_shot(LOWER, long_axis_moves("leg", [(LEG_R, "top")], 4.1, tr_spin), FRONT, LOWER_BOX, ["Patella.r"],
+                      pt("Patella.r", [0.5, 0.0, 0.5]), xyz((-0.05, -0.03, 0.47)), 0.8, 0.5,
+                      [tag87("MIDLINE", ["L1+1.0", "END"], pt("Hip bone.r", [1.0, 0.0, 0.15]), [700, 520], [235, 235, 235])])
+    # 5. rotation (the arm spins in place: watch the palm turn), then circumduction (the hand draws a circle)
     top, low, z, f = limb("arm")
     rc_spin = lambda t: track(t, [(0, 0), (0.2, 0), (0.9, 60), (1.1, 60), (2.0, -60), (2.1, -60), (2.8, 0)])
     circ = circumduction(3.05, 5.9, 30)
     motion = lambda t: about(top, rot(z, rc_spin(t))) if t < 3.0 else circ(t)
     keys = keys_t(motion, 5.95, top, np.eye(3))
-    rotcirc = shot("forearm", RIGHT_ARM, [{"parts": RIGHT_ARM, "pivot": xyz(top), "keys": keys}],
-                   (0, 0, 0), ARM_BOX, ["Humerus.r"], pt("Humerus.r", [0.5, 0.5, 0.5]), None, 0.9, 0.5)
+    rotcirc = skel_shot(UPPER, [{"parts": ARM_R, "pivot": xyz(top), "keys": keys}], FRONT_R, UPPER_BOX, ["Humerus.r"],
+                        pt("Humerus.r", [0.5, 0.5, 0.5]), xyz((-0.12, -0.04, 1.2)), 0.95, 0.5)
     return names, shoulder, hip, trick, rotcirc
 
 
+def seated_leg_moves_v2(spin, hipflex, kneeflex, end):
+    """seated_leg_moves with the foot riding the shin."""
+    top, low, z, f = limb("leg")
+    out = []
+    for parts, share in ((["Femur.r"], None), (SHIN_R, 1.0), (["Patella.r"], 0.5)):
+        pivot = top if share is None else low
+
+        def motion_t(t, share=share):
+            m = about(top, rot(f[:, 0], -hipflex(t)) @ rot(z, spin(t)))
+            if share:
+                m = m @ about(low, rot(f[:, 0], share * kneeflex(t)))
+            return m
+        out.append({"parts": parts, "pivot": xyz(pivot), "axes": axes_json(pivot, f),
+                    "keys": keys_t(motion_t, end, pivot, f)})
+    return out
+
+
 def pronation_shot():
-    """The forearm turning palm up to palm down and back (the radius crosses the ulna), the arm bone not moving.
-    Same pivot, axes and parts as fmt-types-08's supination shot, with the arm bone added to stay still."""
-    turn = [[0, 0, 0, 0], [0.3, 0, 0, 0], [1.5, 85, 0, 0], [3.8, 85, 0, 0], [5.2, 0, 0, 0], [6.1, 0, 0, 0],
-            [7.5, 85, 0, 0], [9.6, 85, 0, 0]]
-    mv = {"parts": [p for p in HAND if p != "Ulna.r"],
-          "pivot": xyz([-0.2365, 0.0305, 1.0927]),
-          "axes": {"x": [xyz([-0.2481, -0.016, 0.8571]), xyz([-0.2365, 0.0305, 1.0927])],
-                   "z": [xyz([-0.3, 0.0, 0.95]), xyz([-0.2, 0.0, 0.95])]},
-          "keys": turn}
-    return {"model": "forearm", "parts": RIGHT_ARM, "orient": [10, 0, 0], "moves": [mv], "lit": ["Radius.r"],
-            "pin": pt("Radius.r", [0.4, 0.5, 0.3]), "zoom": 0.7, "chart_t": 0.75}
+    """Elbow bent to 90 at the side (palm up), then the forearm turns palm down and back: the radius crosses the
+    ulna, the arm bone stays still. The turn is about the forearm's own axis (from the radius's head to the ulna's
+    far end: fmt-types-08's supination axis), carried forward by the bent elbow."""
+    top, low, z, f = limb("arm")
+    head, far = np.array([-0.2365, 0.0305, 1.0927]), np.array([-0.2481, -0.016, 0.8571])
+    axis = (head - far) / np.linalg.norm(head - far)
+    flex = lambda t: track(t, [(0, 0), (0.1, 0), (1.0, 90)])
+    pron = lambda t: track(t, [(0, 0), (1.2, 0), (2.4, 85), (3.8, 85), (5.2, 0), (6.1, 0), (7.5, 85), (9.6, 85)])
+    bent = lambda t: about(low, rot(f[:, 0], -flex(t)))
+    ulna_m = bent
+    radius_m = lambda t: bent(t) @ about(head, rot(axis, pron(t)))
+    moves = [{"parts": ["Ulna.r"], "pivot": xyz(low), "axes": axes_json(low, f), "keys": keys_t(ulna_m, 9.6, low, f)},
+             {"parts": [p for p in HAND if p != "Ulna.r"], "pivot": xyz(low), "axes": axes_json(low, f),
+              "keys": keys_t(radius_m, 9.6, low, f)}]
+    return skel_shot(UPPER, moves, ABOVE, UPPER_BOX, ["Radius.r"], pt("Radius.r", [0.4, 0.5, 0.3]),
+                     xyz((-0.15, -0.14, 1.08)), 0.7, 0.75,
+                     [tag87("PALM DOWN", ["L1+1.6", "L2"], pt("Third metacarpal bone.r", [0.5, 0.5, 0.5]), [600, 1060], IN_C),
+                      tag87("ARM BONE: STILL", ["L3+1.0", "END"], pt("Humerus.r", [0.5, 0.5, 0.6]), [360, 600],
+                            [235, 235, 235])])
 
 
 NAMES, SHOULDER, HIP, TRICK, ROTCIRC = build_rotation_shots()
@@ -549,7 +634,8 @@ ITEMS.append(pair_title(study(
     ROT_WHY,
     ["https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements"],
     "lofi-2",
-    ROT_WHO, send="Send this to the lab partner who gets hip rotation backwards 📚", value=True, line_gap=0.32),
+    ROT_WHO, send="Send this to the lab partner who gets hip rotation backwards 📚", value=True, line_gap=0.32,
+    caption_clear=True),
     "INTERNAL VS EXTERNAL ROTATION"))
 
 def compact(text):

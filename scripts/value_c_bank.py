@@ -343,6 +343,7 @@ BONES = study(
     question="5 types of bone. Which one did you always mix up?",
     caption_first="The 5 types of bone, with the exam trap, for your A&P exam 🦴")
 
+BONES = (BONES[0], {**BONES[1], "caption_clear": True})  # Dec 12: the subject ends 50 px above the caption band (anatomy/types.py clear_spec)
 ITEMS = [HIP, BONES]
 
 if __name__ == "__main__":

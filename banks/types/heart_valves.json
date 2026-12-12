@@ -1,7 +1,7 @@
 [
  {
   "id": "fmt-types-85",
-  "scene": "parts",
+  "scene": "heart",
   "for": "Nursing, A&P and pre-med students before the heart exam, who mix up the tricuspid and the mitral (which side, how many flaps) and what makes the lub and dub. They send it to the classmate who mixes the valves up (help: side and flap count for all four valves on one chart, the try-before-you-buy trick and the lub/dub rule); the closing chart is a study sheet.",
   "title": "Tricuspid vs mitral: the 4 heart valves in 7 parts you'll never mix up again",
   "question": "Tricuspid versus mitral. Which valve did you mix up?",
@@ -29,250 +29,105 @@
      "Atrioventricular valves. One door between each atrium and its ventricle."
     ],
     "show": {
-     "model": "heart_vessels",
-     "parts": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle"
-     ],
-     "orient": [
-      0,
-      0,
-      0
-     ],
-     "frame": [
+     "views": [
       [
-       -0.05,
-       -0.085,
-       1.17
-      ],
+       0,
+       "valves"
+      ]
+     ],
+     "lights": [
+      {
+       "what": [
+        "tricuspid valve",
+        "mitral valve"
+       ],
+       "when": [
+        0,
+        "END"
+       ],
+       "color": "gold"
+      }
+     ],
+     "pin": [
       [
-       0.085,
-       0.04,
-       1.4
+       0,
+       "tricuspid"
       ]
      ],
-     "smooth": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle"
+     "place": [
+      [
+       330,
+       430
+      ],
+      -1
      ],
-     "organ": {
-      "tissue": {
-       "Right atrium": "myocardium",
-       "Right ventricle": "myocardium",
-       "Left atrium": "myocardium",
-       "Left ventricle": "myocardium"
+     "notes": [
+      {
+       "text": "ATRIUM",
+       "when": [
+        0.3,
+        "END"
+       ],
+       "pins": [
+        "ra",
+        "la"
+       ],
+       "place": [
+        540,
+        560
+       ],
+       "color": [
+        240,
+        228,
+        205
+       ]
       },
-      "alpha": {
-       "Right atrium": 0.22,
-       "Right ventricle": 0.22,
-       "Left atrium": 0.22,
-       "Left ventricle": 0.22
+      {
+       "text": "VENTRICLE",
+       "when": [
+        0.3,
+        "END"
+       ],
+       "pins": [
+        "rv",
+        "lv"
+       ],
+       "place": [
+        540,
+        1060
+       ],
+       "color": [
+        240,
+        228,
+        205
+       ]
       },
-      "glow": [
-       {
-        "parts": [
-         "Tricuspid flap 0",
-         "Tricuspid flap 1",
-         "Tricuspid flap 2"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          1.0,
-          0.0
-         ],
-         [
-          1.5,
-          1.3
-         ]
-        ]
-       },
-       {
-        "parts": [
-         "Mitral flap 0",
-         "Mitral flap 1"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          1.0,
-          0.0
-         ],
-         [
-          1.5,
-          1.3
-         ]
-        ]
-       }
-      ],
-      "flows": [],
-      "notes": [
-       {
-        "text": "ATRIUM",
-        "when": [
-         0.2,
-         "END"
-        ],
-        "pins": [
-         {
-          "part": "Left atrium",
-          "at": [
-           0.5,
-           0.5,
-           0.9
-          ]
-         }
-        ],
-        "place": [
-         780,
-         560
-        ],
-        "color": [
-         240,
-         228,
-         205
-        ]
-       },
-       {
-        "text": "VENTRICLE",
-        "when": [
-         0.2,
-         "END"
-        ],
-        "pins": [
-         {
-          "part": "Left ventricle",
-          "at": [
-           0.5,
-           0.5,
-           0.2
-          ]
-         }
-        ],
-        "place": [
-         740,
-         1160
-        ],
-        "color": [
-         240,
-         228,
-         205
-        ]
-       },
-       {
-        "text": "AV VALVE",
-        "when": [
-         2.0,
-         "END"
-        ],
-        "pins": [
-         {
-          "obj": "Tricuspid flap 0"
-         },
-         {
-          "obj": "Mitral flap 0"
-         }
-        ],
-        "place": [
-         270,
-         1160
-        ],
-        "color": [
-         255,
-         199,
-         56
-        ]
-       }
-      ],
-      "flaps": [
-       {
-        "name": "Tricuspid",
-        "at": [
-         -0.0076,
-         -0.039,
-         1.285
-        ],
-        "axis": [
-         0.7423390328862456,
-         -0.543174902111887,
-         -0.39229298485858205
-        ],
-        "open": [
-         [
-          0,
-          1.0
-         ],
-         [
-          1.2,
-          1.0
-         ],
-         [
-          1.8,
-          0.0
-         ]
-        ],
-        "r": 0.013,
-        "n": 3,
-        "phase": 30
-       },
-       {
-        "name": "Mitral",
-        "at": [
-         0.037,
-         -0.0105,
-         1.302
-        ],
-        "axis": [
-         0.47836487323493954,
-         -0.4305283859114456,
-         -0.765383797175904
-        ],
-        "open": [
-         [
-          0,
-          1.0
-         ],
-         [
-          1.2,
-          1.0
-         ],
-         [
-          1.8,
-          0.0
-         ]
-        ],
-        "r": 0.011,
-        "n": 2,
-        "phase": 20
-       }
-      ]
-     },
-     "focus": {
-      "xyz": [
-       0.02,
-       -0.03,
-       1.29
-      ]
-     },
-     "zoom": 0.6,
-     "chart_t": "END-0.6",
-     "pin": {
-      "xyz": [
-       0.02,
-       -0.03,
-       1.29
+      {
+       "text": "AV VALVE",
+       "when": [
+        0.9,
+        "END"
+       ],
+       "pins": [
+        "tricuspid",
+        "mitral"
+       ],
+       "place": [
+        300,
+        820
+       ],
+       "color": [
+        255,
+        199,
+        56
+       ]
+      }
+     ],
+     "chart": {
+      "view": "valves",
+      "lights": [
+       "tricuspid valve",
+       "mitral valve"
       ]
      }
     }
@@ -290,191 +145,116 @@
      "Trick: try before you buy. Blood meets the tricuspid first, the bicuspid second."
     ],
     "show": {
-     "model": "heart_vessels",
-     "parts": [
-      "Right atrium",
-      "Right ventricle"
-     ],
-     "orient": [
-      0,
-      0,
-      -54
-     ],
-     "frame": [
+     "views": [
       [
-       -0.05,
-       -0.085,
-       1.17
+       0,
+       "tricuspid"
       ],
       [
-       0.085,
-       0.04,
-       1.4
+       "L2",
+       "valves"
       ]
      ],
-     "smooth": [
-      "Right atrium",
-      "Right ventricle"
+     "lights": [
+      {
+       "what": [
+        "tricuspid valve"
+       ],
+       "when": [
+        0,
+        "END"
+       ],
+       "color": "gold"
+      },
+      {
+       "what": [
+        "mitral valve"
+       ],
+       "when": [
+        "L2@0.75",
+        "END"
+       ],
+       "color": "gold"
+      }
      ],
-     "organ": {
-      "tissue": {
-       "Right atrium": "myocardium",
-       "Right ventricle": "myocardium",
-       "Left atrium": "myocardium",
-       "Left ventricle": "myocardium"
-      },
-      "alpha": {
-       "Right atrium": 0.22,
-       "Right ventricle": 0.22,
-       "Left atrium": 0.22,
-       "Left ventricle": 0.22
-      },
-      "glow": [
-       {
-        "parts": [
-         "Tricuspid flap 0"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          0.3,
-          0.0
-         ],
-         [
-          0.8,
-          1.5
-         ]
-        ]
-       },
-       {
-        "parts": [
-         "Tricuspid flap 1"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          0.85,
-          0.0
-         ],
-         [
-          1.35,
-          1.5
-         ]
-        ]
-       },
-       {
-        "parts": [
-         "Tricuspid flap 2"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          1.4,
-          0.0
-         ],
-         [
-          1.9,
-          1.5
-         ]
-        ]
-       }
-      ],
-      "flows": [],
-      "notes": [
-       {
-        "text": "TRICUSPID: 3 FLAPS",
-        "when": [
-         0.3,
-         "L2"
-        ],
-        "pins": [
-         {
-          "obj": "Tricuspid flap 0"
-         }
-        ],
-        "place": [
-         560,
-         1160
-        ],
-        "color": [
-         240,
-         228,
-         205
-        ]
-       },
-       {
-        "text": "TRY BEFORE YOU BUY",
-        "when": [
-         "L2",
-         "END"
-        ],
-        "pins": [
-         {
-          "obj": "Tricuspid flap 1"
-         }
-        ],
-        "place": [
-         560,
-         1160
-        ],
-        "color": [
-         255,
-         199,
-         56
-        ]
-       }
-      ],
-      "flaps": [
-       {
-        "name": "Tricuspid",
-        "at": [
-         -0.0076,
-         -0.039,
-         1.285
-        ],
-        "axis": [
-         0.7423390328862456,
-         -0.543174902111887,
-         -0.39229298485858205
-        ],
-        "open": [
-         [
-          0,
-          0.0
-         ]
-        ],
-        "r": 0.013,
-        "n": 3,
-        "phase": 30
-       }
+     "pin": [
+      [
+       0,
+       "tricuspid"
       ]
-     },
-     "focus": {
-      "xyz": [
-       0.0,
-       -0.045,
-       1.282
-      ]
-     },
-     "zoom": 0.5,
-     "chart_t": "END-0.6",
-     "pin": {
-      "xyz": [
-       0.0,
-       -0.045,
-       1.282
+     ],
+     "place": [
+      [
+       620,
+       430
+      ],
+      1
+     ],
+     "notes": [
+      {
+       "text": "3 FLAPS (CUSPS)",
+       "when": [
+        "L1@0.35",
+        "L2"
+       ],
+       "pins": [
+        "tri1",
+        "tri2",
+        "tri3"
+       ],
+       "place": [
+        540,
+        1060
+       ],
+       "color": [
+        240,
+        228,
+        205
+       ]
+      },
+      {
+       "text": "1ST: TRICUSPID",
+       "when": [
+        "L2@0.55",
+        "END"
+       ],
+       "pins": [
+        "tricuspid"
+       ],
+       "place": [
+        300,
+        1000
+       ],
+       "color": [
+        255,
+        199,
+        56
+       ]
+      },
+      {
+       "text": "2ND: BICUSPID",
+       "when": [
+        "L2@0.8",
+        "END"
+       ],
+       "pins": [
+        "mitral"
+       ],
+       "place": [
+        740,
+        640
+       ],
+       "color": [
+        255,
+        199,
+        56
+       ]
+      }
+     ],
+     "chart": {
+      "view": "tricuspid",
+      "lights": [
+       "tricuspid valve"
       ]
      }
     }
@@ -492,171 +272,83 @@
      "It's named after a bishop's hat, a miter."
     ],
     "show": {
-     "model": "heart_vessels",
-     "parts": [
-      "Left atrium",
-      "Left ventricle"
-     ],
-     "orient": [
-      0,
-      0,
-      -75
-     ],
-     "frame": [
+     "views": [
       [
-       -0.05,
-       -0.085,
-       1.17
-      ],
+       0,
+       "mitral"
+      ]
+     ],
+     "lights": [
+      {
+       "what": [
+        "mitral valve"
+       ],
+       "when": [
+        0,
+        "END"
+       ],
+       "color": "gold"
+      }
+     ],
+     "pin": [
       [
-       0.085,
-       0.04,
-       1.4
+       0,
+       "mitral"
       ]
      ],
-     "smooth": [
-      "Left atrium",
-      "Left ventricle"
+     "place": [
+      [
+       330,
+       430
+      ],
+      -1
      ],
-     "organ": {
-      "tissue": {
-       "Right atrium": "myocardium",
-       "Right ventricle": "myocardium",
-       "Left atrium": "myocardium",
-       "Left ventricle": "myocardium"
+     "notes": [
+      {
+       "text": "2 FLAPS (CUSPS)",
+       "when": [
+        "L1@0.3",
+        "L2"
+       ],
+       "pins": [
+        "mit1",
+        "mit2"
+       ],
+       "place": [
+        540,
+        1060
+       ],
+       "color": [
+        240,
+        228,
+        205
+       ]
       },
-      "alpha": {
-       "Right atrium": 0.22,
-       "Right ventricle": 0.22,
-       "Left atrium": 0.22,
-       "Left ventricle": 0.22
-      },
-      "glow": [
-       {
-        "parts": [
-         "Mitral flap 0"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          0.3,
-          0.0
-         ],
-         [
-          0.8,
-          1.5
-         ]
-        ]
-       },
-       {
-        "parts": [
-         "Mitral flap 1"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          0.9,
-          0.0
-         ],
-         [
-          1.4,
-          1.5
-         ]
-        ]
-       }
-      ],
-      "flows": [],
-      "notes": [
-       {
-        "text": "MITRAL: 2 FLAPS",
-        "when": [
-         0.3,
-         "L2"
-        ],
-        "pins": [
-         {
-          "obj": "Mitral flap 0"
-         }
-        ],
-        "place": [
-         560,
-         1160
-        ],
-        "color": [
-         240,
-         228,
-         205
-        ]
-       },
-       {
-        "text": "A BISHOP'S MITER",
-        "when": [
-         "L2",
-         "END"
-        ],
-        "pins": [
-         {
-          "obj": "Mitral flap 1"
-         }
-        ],
-        "place": [
-         560,
-         1160
-        ],
-        "color": [
-         255,
-         199,
-         56
-        ]
-       }
-      ],
-      "flaps": [
-       {
-        "name": "Mitral",
-        "at": [
-         0.037,
-         -0.0105,
-         1.302
-        ],
-        "axis": [
-         0.47836487323493954,
-         -0.4305283859114456,
-         -0.765383797175904
-        ],
-        "open": [
-         [
-          0,
-          0.0
-         ]
-        ],
-        "r": 0.011,
-        "n": 2,
-        "phase": 20
-       }
-      ]
-     },
-     "focus": {
-      "xyz": [
-       0.035,
-       -0.012,
-       1.29
-      ]
-     },
-     "zoom": 0.5,
-     "chart_t": "END-0.6",
-     "pin": {
-      "xyz": [
-       0.035,
-       -0.012,
-       1.29
+      {
+       "text": "MITER: A BISHOP'S HAT",
+       "when": [
+        "L2@0.3",
+        "END"
+       ],
+       "pins": [
+        "mit1",
+        "mit2"
+       ],
+       "place": [
+        540,
+        1060
+       ],
+       "color": [
+        255,
+        199,
+        56
+       ]
+      }
+     ],
+     "chart": {
+      "view": "mitral",
+      "lights": [
+       "mitral valve"
       ]
      }
     }
@@ -674,368 +366,98 @@
      "Papillary muscles pull them tight, so the flaps can't flip backward."
     ],
     "show": {
-     "model": "heart_vessels",
-     "parts": [
-      "Right atrium",
-      "Right ventricle"
-     ],
-     "orient": [
-      0,
-      0,
-      18
-     ],
-     "frame": [
+     "views": [
       [
-       -0.05,
-       -0.085,
-       1.17
+       0,
+       "strings"
+      ]
+     ],
+     "lights": [
+      {
+       "what": [
+        "chordae"
+       ],
+       "when": [
+        0,
+        "END"
+       ],
+       "color": "gold"
+      },
+      {
+       "what": [
+        "papillary muscles"
+       ],
+       "when": [
+        "L2",
+        "END"
+       ],
+       "color": "gold"
+      }
+     ],
+     "pin": [
+      [
+       0,
+       "cords_r"
       ],
       [
-       0.085,
-       0.04,
-       1.4
+       "L2",
+       "pap_r"
       ]
      ],
-     "smooth": [
-      "Right atrium",
-      "Right ventricle"
+     "place": [
+      [
+       330,
+       430
+      ],
+      -1
      ],
-     "organ": {
-      "tissue": {
-       "Right atrium": "myocardium",
-       "Right ventricle": "myocardium",
-       "Left atrium": "myocardium",
-       "Left ventricle": "myocardium"
+     "notes": [
+      {
+       "text": "CHORDAE TENDINEAE",
+       "when": [
+        0.3,
+        "L2"
+       ],
+       "pins": [
+        "cords_r",
+        "cords_l"
+       ],
+       "place": [
+        540,
+        1060
+       ],
+       "color": [
+        240,
+        228,
+        205
+       ]
       },
-      "alpha": {
-       "Right atrium": 0.22,
-       "Right ventricle": 0.22,
-       "Left atrium": 0.22,
-       "Left ventricle": 0.22
-      },
-      "glow": [
-       {
-        "parts": [
-         "RV papillary 0 cord 0",
-         "RV papillary 0 cord 1",
-         "RV papillary 1 cord 0",
-         "RV papillary 1 cord 1",
-         "RV papillary 2 cord 0",
-         "RV papillary 2 cord 1"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          0.2,
-          0.0
-         ],
-         [
-          0.7,
-          1.4
-         ],
-         [
-          "L2",
-          1.4
-         ],
-         [
-          "L2+0.5",
-          0.25
-         ]
-        ]
-       },
-       {
-        "parts": [
-         "RV papillary 0",
-         "RV papillary 1",
-         "RV papillary 2"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          "L2",
-          0.0
-         ],
-         [
-          "L2+0.5",
-          1.5
-         ]
-        ]
-       }
-      ],
-      "flows": [],
-      "notes": [
-       {
-        "text": "CHORDAE TENDINEAE",
-        "when": [
-         0.3,
-         "L2"
-        ],
-        "pins": [
-         {
-          "obj": "RV papillary 0 cord 0"
-         }
-        ],
-        "place": [
-         560,
-         1160
-        ],
-        "color": [
-         240,
-         228,
-         205
-        ]
-       },
-       {
-        "text": "PAPILLARY MUSCLES",
-        "when": [
-         "L2",
-         "END"
-        ],
-        "pins": [
-         {
-          "obj": "RV papillary 0"
-         }
-        ],
-        "place": [
-         560,
-         1160
-        ],
-        "color": [
-         255,
-         199,
-         56
-        ]
-       }
-      ],
-      "flaps": [
-       {
-        "name": "Tricuspid",
-        "at": [
-         -0.0076,
-         -0.039,
-         1.285
-        ],
-        "axis": [
-         0.7423390328862456,
-         -0.543174902111887,
-         -0.39229298485858205
-        ],
-        "open": [
-         [
-          0,
-          0.0
-         ]
-        ],
-        "r": 0.013,
-        "n": 3,
-        "phase": 30
-       }
-      ],
-      "vessels": [
-       {
-        "name": "RV papillary 0",
-        "pts": [
-         [
-          0.012380590817510456,
-          -0.0625725200982015,
-          1.2585819231055115
-         ],
-         [
-          0.007602981869006938,
-          -0.055390354014638474,
-          1.2676369461912522
-         ]
-        ],
-        "r": [
-         0.0034,
-         0.0017
-        ],
-        "kind": "papillary"
-       },
-       {
-        "name": "RV papillary 0 cord 0",
-        "pts": [
-         [
-          0.007602981869006938,
-          -0.055390354014638474,
-          1.2676369461912522
-         ],
-         [
-          -0.0014687953299497795,
-          -0.04818106611519421,
-          1.2781994574273527
-         ]
-        ],
-        "r": [
-         0.0005,
-         0.0004
-        ],
-        "kind": "cord"
-       },
-       {
-        "name": "RV papillary 0 cord 1",
-        "pts": [
-         [
-          0.007602981869006938,
-          -0.055390354014638474,
-          1.2676369461912522
-         ],
-         [
-          0.0030059254128969306,
-          -0.04206561443330371,
-          1.2781994574273527
-         ]
-        ],
-        "r": [
-         0.0005,
-         0.0004
-        ],
-        "kind": "cord"
-       },
-       {
-        "name": "RV papillary 1",
-        "pts": [
-         [
-          0.02914175266852927,
-          -0.04797905807448739,
-          1.270092866575374
-         ],
-         [
-          0.017462488840194478,
-          -0.04680596458892429,
-          1.2744080894088181
-         ]
-        ],
-        "r": [
-         0.0034,
-         0.0017
-        ],
-        "kind": "papillary"
-       },
-       {
-        "name": "RV papillary 1 cord 0",
-        "pts": [
-         [
-          0.017462488840194478,
-          -0.04680596458892429,
-          1.2744080894088181
-         ],
-         [
-          0.0030059254128969306,
-          -0.04206561443330371,
-          1.2781994574273527
-         ]
-        ],
-        "r": [
-         0.0005,
-         0.0004
-        ],
-        "kind": "cord"
-       },
-       {
-        "name": "RV papillary 1 cord 1",
-        "pts": [
-         [
-          0.017462488840194478,
-          -0.04680596458892429,
-          1.2744080894088181
-         ],
-         [
-          0.002846202242036926,
-          -0.046643562616124574,
-          1.2842359095264004
-         ]
-        ],
-        "r": [
-         0.0005,
-         0.0004
-        ],
-        "kind": "cord"
-       },
-       {
-        "name": "RV papillary 2",
-        "pts": [
-         [
-          0.020304306262992268,
-          -0.06837036066806623,
-          1.281603810045236
-         ],
-         [
-          0.012263990954584476,
-          -0.05880084846750008,
-          1.2811792326263842
-         ]
-        ],
-        "r": [
-         0.0034,
-         0.0017
-        ],
-        "kind": "papillary"
-       },
-       {
-        "name": "RV papillary 2 cord 0",
-        "pts": [
-         [
-          0.012263990954584476,
-          -0.05880084846750008,
-          1.2811792326263842
-         ],
-         [
-          0.002846202242036926,
-          -0.046643562616124574,
-          1.2842359095264004
-         ]
-        ],
-        "r": [
-         0.0005,
-         0.0004
-        ],
-        "kind": "cord"
-       },
-       {
-        "name": "RV papillary 2 cord 1",
-        "pts": [
-         [
-          0.012263990954584476,
-          -0.05880084846750008,
-          1.2811792326263842
-         ],
-         [
-          -0.0014687953299497795,
-          -0.04818106611519421,
-          1.2781994574273527
-         ]
-        ],
-        "r": [
-         0.0005,
-         0.0004
-        ],
-        "kind": "cord"
-       }
-      ]
-     },
-     "focus": {
-      "xyz": [
-       0.0,
-       -0.05,
-       1.27
-      ]
-     },
-     "zoom": 0.45,
-     "chart_t": "END-0.6",
-     "pin": {
-      "xyz": [
-       0.0,
-       -0.05,
-       1.27
+      {
+       "text": "PAPILLARY MUSCLES",
+       "when": [
+        "L2@0.2",
+        "END"
+       ],
+       "pins": [
+        "pap_r",
+        "pap_l"
+       ],
+       "place": [
+        540,
+        1060
+       ],
+       "color": [
+        255,
+        199,
+        56
+       ]
+      }
+     ],
+     "chart": {
+      "view": "strings",
+      "lights": [
+       "chordae",
+       "papillary muscles"
       ]
      }
     }
@@ -1045,241 +467,167 @@
     "label": "SEMILUNAR VALVES",
     "chart": [
      "Semilunar",
-     "pulmonary R · aortic L"
+     "exits: R pulm · L aortic"
     ],
     "sound": "none",
     "lines": [
      "Semilunar valves. Half-moon cups at the two exits.",
-     "Pulmonary on the right, aortic on the left. No cords here."
+     "Pulmonary is the right ventricle's exit, aortic the left's.",
+     "No cords here."
     ],
     "show": {
-     "model": "heart_vessels",
-     "parts": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle",
-      "Pulmonary trunk",
-      "Ascending aorta"
-     ],
-     "orient": [
-      55,
-      0,
-      0
-     ],
-     "frame": [
+     "views": [
       [
-       -0.05,
-       -0.085,
-       1.17
+       0,
+       "semilunar"
+      ]
+     ],
+     "lights": [
+      {
+       "what": [
+        "pulmonary valve",
+        "aortic valve"
+       ],
+       "when": [
+        0,
+        "L2"
+       ],
+       "color": "gold"
+      },
+      {
+       "what": [
+        "pulmonary valve"
+       ],
+       "when": [
+        "L2",
+        "L2@0.5"
+       ],
+       "color": "gold"
+      },
+      {
+       "what": [
+        "aortic valve"
+       ],
+       "when": [
+        "L2@0.5",
+        "L3"
+       ],
+       "color": "gold"
+      },
+      {
+       "what": [
+        "pulmonary valve",
+        "aortic valve"
+       ],
+       "when": [
+        "L3",
+        "END"
+       ],
+       "color": "gold"
+      }
+     ],
+     "pin": [
+      [
+       0,
+       "pulmonary"
       ],
       [
-       0.085,
-       0.04,
-       1.4
+       "L2@0.5",
+       "aortic"
       ]
      ],
-     "smooth": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle"
+     "place": [
+      [
+       620,
+       430
+      ],
+      1
      ],
-     "organ": {
-      "tissue": {
-       "Right atrium": "myocardium",
-       "Right ventricle": "myocardium",
-       "Left atrium": "myocardium",
-       "Left ventricle": "myocardium",
-       "Ascending aorta": "aorta",
-       "Pulmonary trunk": "vein"
+     "notes": [
+      {
+       "text": "3 HALF-MOON CUSPS",
+       "when": [
+        "L1@0.35",
+        "L2"
+       ],
+       "pins": [
+        "aov1",
+        "aov2",
+        "aov3"
+       ],
+       "place": [
+        540,
+        1060
+       ],
+       "color": [
+        240,
+        228,
+        205
+       ]
       },
-      "alpha": {
-       "Right atrium": 0.22,
-       "Right ventricle": 0.22,
-       "Left atrium": 0.22,
-       "Left ventricle": 0.22,
-       "Ascending aorta": 0.45,
-       "Pulmonary trunk": 0.45
+      {
+       "text": "PULMONARY: RIGHT VENTRICLE",
+       "when": [
+        "L2",
+        "END"
+       ],
+       "pins": [
+        "pulmonary"
+       ],
+       "place": [
+        520,
+        600
+       ],
+       "color": [
+        120,
+        170,
+        255
+       ]
       },
-      "glow": [
-       {
-        "parts": [
-         "Pulmonary flap 0",
-         "Pulmonary flap 1",
-         "Pulmonary flap 2"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          0.8,
-          0.0
-         ],
-         [
-          1.3,
-          1.3
-         ],
-         [
-          "L2",
-          1.3
-         ],
-         [
-          "L2+0.5",
-          0.25
-         ]
-        ]
-       },
-       {
-        "parts": [
-         "Aortic flap 0",
-         "Aortic flap 1",
-         "Aortic flap 2"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          "L2",
-          0.0
-         ],
-         [
-          "L2+0.5",
-          1.3
-         ]
-        ]
-       }
-      ],
-      "flows": [],
-      "notes": [
-       {
-        "text": "PULMONARY: RIGHT",
-        "when": [
-         0.3,
-         "L2"
-        ],
-        "pins": [
-         {
-          "obj": "Pulmonary flap 0"
-         }
-        ],
-        "place": [
-         560,
-         1160
-        ],
-        "color": [
-         240,
-         228,
-         205
-        ]
-       },
-       {
-        "text": "AORTIC: LEFT",
-        "when": [
-         "L2",
-         "END"
-        ],
-        "pins": [
-         {
-          "obj": "Aortic flap 0"
-         }
-        ],
-        "place": [
-         560,
-         1160
-        ],
-        "color": [
-         240,
-         228,
-         205
-        ]
-       }
-      ],
-      "flaps": [
-       {
-        "name": "Pulmonary",
-        "at": [
-         0.028,
-         -0.051,
-         1.327
-        ],
-        "axis": [
-         -0.0872041440393891,
-         0.3924186481772503,
-         0.9156435124135903
-        ],
-        "open": [
-         [
-          0,
-          1.0
-         ],
-         [
-          0.5,
-          1.0
-         ],
-         [
-          1.1,
-          0.0
-         ]
-        ],
-        "r": 0.0085,
-        "n": 3,
-        "length": 1.0,
-        "phase": 0
-       },
-       {
-        "name": "Aortic",
-        "at": [
-         0.013,
-         -0.026,
-         1.314
-        ],
-        "axis": [
-         -0.04159451654038508,
-         0.041594516540385006,
-         0.9982683969692436
-        ],
-        "open": [
-         [
-          0,
-          1.0
-         ],
-         [
-          1.5,
-          1.0
-         ],
-         [
-          2.1,
-          0.0
-         ]
-        ],
-        "r": 0.0085,
-        "n": 3,
-        "length": 1.0,
-        "phase": 60
-       }
-      ]
-     },
-     "focus": {
-      "xyz": [
-       0.02,
-       -0.035,
-       1.32
-      ]
-     },
-     "zoom": 0.6,
-     "chart_t": "END-0.6",
-     "pin": {
-      "xyz": [
-       0.02,
-       -0.035,
-       1.32
+      {
+       "text": "AORTIC: LEFT VENTRICLE",
+       "when": [
+        "L2@0.5",
+        "L3"
+       ],
+       "pins": [
+        "aortic"
+       ],
+       "place": [
+        520,
+        1060
+       ],
+       "color": [
+        255,
+        120,
+        110
+       ]
+      },
+      {
+       "text": "NO CHORDAE",
+       "when": [
+        "L3",
+        "END"
+       ],
+       "pins": [
+        "aortic"
+       ],
+       "place": [
+        520,
+        1060
+       ],
+       "color": [
+        240,
+        228,
+        205
+       ]
+      }
+     ],
+     "chart": {
+      "view": "semilunar",
+      "lights": [
+       "pulmonary valve",
+       "aortic valve"
       ]
      }
     }
@@ -1297,304 +645,102 @@
      "Dub, the second, is the two semilunar valves closing."
     ],
     "show": {
-     "model": "heart_vessels",
-     "parts": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle",
-      "Pulmonary trunk",
-      "Ascending aorta"
-     ],
-     "orient": [
-      0,
-      0,
-      -20
-     ],
-     "frame": [
+     "views": [
       [
-       -0.05,
-       -0.085,
-       1.17
+       0,
+       "valves"
+      ]
+     ],
+     "lights": [
+      {
+       "what": [
+        "tricuspid valve",
+        "mitral valve"
+       ],
+       "when": [
+        0,
+        "E1"
+       ],
+       "color": "gold"
+      },
+      {
+       "what": [
+        "pulmonary valve",
+        "aortic valve"
+       ],
+       "when": [
+        "L2",
+        "END"
+       ],
+       "color": "gold"
+      }
+     ],
+     "pin": [
+      [
+       0,
+       "tricuspid"
       ],
       [
-       0.085,
-       0.04,
-       1.4
+       "L2",
+       "aortic"
       ]
      ],
-     "smooth": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle"
+     "place": [
+      [
+       330,
+       430
+      ],
+      -1
      ],
-     "organ": {
-      "tissue": {
-       "Right atrium": "myocardium",
-       "Right ventricle": "myocardium",
-       "Left atrium": "myocardium",
-       "Left ventricle": "myocardium",
-       "Ascending aorta": "aorta",
-       "Pulmonary trunk": "vein"
+     "notes": [
+      {
+       "text": "LUB = AV VALVES CLOSE",
+       "when": [
+        0.4,
+        "E1"
+       ],
+       "pins": [
+        "tricuspid",
+        "mitral"
+       ],
+       "place": [
+        540,
+        1060
+       ],
+       "color": [
+        255,
+        199,
+        56
+       ]
       },
-      "alpha": {
-       "Right atrium": 0.22,
-       "Right ventricle": 0.22,
-       "Left atrium": 0.22,
-       "Left ventricle": 0.22,
-       "Ascending aorta": 0.45,
-       "Pulmonary trunk": 0.45
-      },
-      "glow": [
-       {
-        "parts": [
-         "Tricuspid flap 0",
-         "Tricuspid flap 1",
-         "Tricuspid flap 2",
-         "Mitral flap 0",
-         "Mitral flap 1"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          0.7,
-          0.0
-         ],
-         [
-          1.2,
-          1.6
-         ],
-         [
-          "L2",
-          1.6
-         ],
-         [
-          "L2+0.5",
-          0.25
-         ]
-        ]
-       },
-       {
-        "parts": [
-         "Pulmonary flap 0",
-         "Pulmonary flap 1",
-         "Pulmonary flap 2",
-         "Aortic flap 0",
-         "Aortic flap 1",
-         "Aortic flap 2"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          "L2",
-          0.0
-         ],
-         [
-          "L2+0.5",
-          1.6
-         ]
-        ]
-       }
-      ],
-      "flows": [],
-      "notes": [
-       {
-        "text": "LUB:\nAV VALVES CLOSE",
-        "when": [
-         0.5,
-         "L2"
-        ],
-        "pins": [
-         {
-          "obj": "Tricuspid flap 0"
-         },
-         {
-          "obj": "Mitral flap 0"
-         }
-        ],
-        "place": [
-         560,
-         1160
-        ],
-        "color": [
-         255,
-         199,
-         56
-        ]
-       },
-       {
-        "text": "DUB:\nSEMILUNAR VALVES CLOSE",
-        "when": [
-         "L2+0.3",
-         "END"
-        ],
-        "pins": [
-         {
-          "obj": "Pulmonary flap 0"
-         },
-         {
-          "obj": "Aortic flap 0"
-         }
-        ],
-        "place": [
-         560,
-         1160
-        ],
-        "color": [
-         255,
-         199,
-         56
-        ]
-       }
-      ],
-      "flaps": [
-       {
-        "name": "Tricuspid",
-        "at": [
-         -0.0076,
-         -0.039,
-         1.285
-        ],
-        "axis": [
-         0.7423390328862456,
-         -0.543174902111887,
-         -0.39229298485858205
-        ],
-        "open": [
-         [
-          0,
-          1.0
-         ],
-         [
-          0.7,
-          1.0
-         ],
-         [
-          1.2,
-          0.0
-         ]
-        ],
-        "r": 0.013,
-        "n": 3,
-        "phase": 30
-       },
-       {
-        "name": "Mitral",
-        "at": [
-         0.037,
-         -0.0105,
-         1.302
-        ],
-        "axis": [
-         0.47836487323493954,
-         -0.4305283859114456,
-         -0.765383797175904
-        ],
-        "open": [
-         [
-          0,
-          1.0
-         ],
-         [
-          0.7,
-          1.0
-         ],
-         [
-          1.2,
-          0.0
-         ]
-        ],
-        "r": 0.011,
-        "n": 2,
-        "phase": 20
-       },
-       {
-        "name": "Pulmonary",
-        "at": [
-         0.028,
-         -0.051,
-         1.327
-        ],
-        "axis": [
-         -0.0872041440393891,
-         0.3924186481772503,
-         0.9156435124135903
-        ],
-        "open": [
-         [
-          0,
-          1.0
-         ],
-         [
-          "L2+0.3",
-          1.0
-         ],
-         [
-          "L2+0.8",
-          0.0
-         ]
-        ],
-        "r": 0.0085,
-        "n": 3,
-        "length": 1.0,
-        "phase": 0
-       },
-       {
-        "name": "Aortic",
-        "at": [
-         0.013,
-         -0.026,
-         1.314
-        ],
-        "axis": [
-         -0.04159451654038508,
-         0.041594516540385006,
-         0.9982683969692436
-        ],
-        "open": [
-         [
-          0,
-          1.0
-         ],
-         [
-          "L2+0.3",
-          1.0
-         ],
-         [
-          "L2+0.8",
-          0.0
-         ]
-        ],
-        "r": 0.0085,
-        "n": 3,
-        "length": 1.0,
-        "phase": 60
-       }
-      ]
-     },
-     "focus": {
-      "xyz": [
-       0.02,
-       -0.03,
-       1.3
-      ]
-     },
-     "zoom": 0.6,
-     "chart_t": "END-0.6",
-     "pin": {
-      "xyz": [
-       0.02,
-       -0.03,
-       1.3
+      {
+       "text": "DUB = SEMILUNAR CLOSE",
+       "when": [
+        "L2+0.2",
+        "END"
+       ],
+       "pins": [
+        "pulmonary",
+        "aortic"
+       ],
+       "place": [
+        540,
+        1060
+       ],
+       "color": [
+        255,
+        199,
+        56
+       ]
+      }
+     ],
+     "chart": {
+      "view": "valves",
+      "lights": [
+       "tricuspid valve",
+       "pulmonary valve",
+       "mitral valve",
+       "aortic valve"
       ]
      }
     }
@@ -1611,250 +757,71 @@
      "Exam trap: heart sounds come from valves closing, not opening."
     ],
     "show": {
-     "model": "heart_vessels",
-     "parts": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle",
-      "Pulmonary trunk",
-      "Ascending aorta"
-     ],
-     "orient": [
-      0,
-      0,
-      15
-     ],
-     "frame": [
+     "views": [
       [
-       -0.05,
-       -0.085,
-       1.17
-      ],
+       0,
+       "valves"
+      ]
+     ],
+     "lights": [
+      {
+       "what": [
+        "tricuspid valve",
+        "pulmonary valve",
+        "mitral valve",
+        "aortic valve"
+       ],
+       "when": [
+        0,
+        "END"
+       ],
+       "color": "gold"
+      }
+     ],
+     "pin": [
       [
-       0.085,
-       0.04,
-       1.4
+       0,
+       "mitral"
       ]
      ],
-     "smooth": [
-      "Right atrium",
-      "Right ventricle",
-      "Left atrium",
-      "Left ventricle"
+     "place": [
+      [
+       620,
+       430
+      ],
+      1
      ],
-     "organ": {
-      "tissue": {
-       "Right atrium": "myocardium",
-       "Right ventricle": "myocardium",
-       "Left atrium": "myocardium",
-       "Left ventricle": "myocardium",
-       "Ascending aorta": "aorta",
-       "Pulmonary trunk": "vein"
-      },
-      "alpha": {
-       "Right atrium": 0.22,
-       "Right ventricle": 0.22,
-       "Left atrium": 0.22,
-       "Left ventricle": 0.22,
-       "Ascending aorta": 0.45,
-       "Pulmonary trunk": 0.45
-      },
-      "glow": [
-       {
-        "parts": [
-         "Tricuspid flap 0",
-         "Tricuspid flap 1",
-         "Tricuspid flap 2",
-         "Mitral flap 0",
-         "Mitral flap 1",
-         "Pulmonary flap 0",
-         "Pulmonary flap 1",
-         "Pulmonary flap 2",
-         "Aortic flap 0",
-         "Aortic flap 1",
-         "Aortic flap 2"
-        ],
-        "color": [
-         1.0,
-         0.78,
-         0.22
-        ],
-        "keys": [
-         [
-          0.8,
-          0.0
-         ],
-         [
-          1.3,
-          1.6
-         ]
-        ]
-       }
-      ],
-      "flows": [],
-      "notes": [
-       {
-        "text": "HEART SOUNDS =\nVALVES CLOSING",
-        "when": [
-         0.5,
-         "END"
-        ],
-        "pins": [
-         {
-          "obj": "Tricuspid flap 0"
-         }
-        ],
-        "place": [
-         560,
-         1160
-        ],
-        "color": [
-         255,
-         199,
-         56
-        ]
-       }
-      ],
-      "flaps": [
-       {
-        "name": "Tricuspid",
-        "at": [
-         -0.0076,
-         -0.039,
-         1.285
-        ],
-        "axis": [
-         0.7423390328862456,
-         -0.543174902111887,
-         -0.39229298485858205
-        ],
-        "open": [
-         [
-          0,
-          1.0
-         ],
-         [
-          0.6,
-          1.0
-         ],
-         [
-          1.0,
-          0.0
-         ]
-        ],
-        "r": 0.013,
-        "n": 3,
-        "phase": 30
-       },
-       {
-        "name": "Mitral",
-        "at": [
-         0.037,
-         -0.0105,
-         1.302
-        ],
-        "axis": [
-         0.47836487323493954,
-         -0.4305283859114456,
-         -0.765383797175904
-        ],
-        "open": [
-         [
-          0,
-          1.0
-         ],
-         [
-          0.6,
-          1.0
-         ],
-         [
-          1.0,
-          0.0
-         ]
-        ],
-        "r": 0.011,
-        "n": 2,
-        "phase": 20
-       },
-       {
-        "name": "Pulmonary",
-        "at": [
-         0.028,
-         -0.051,
-         1.327
-        ],
-        "axis": [
-         -0.0872041440393891,
-         0.3924186481772503,
-         0.9156435124135903
-        ],
-        "open": [
-         [
-          0,
-          1.0
-         ],
-         [
-          0.6,
-          1.0
-         ],
-         [
-          1.0,
-          0.0
-         ]
-        ],
-        "r": 0.0085,
-        "n": 3,
-        "length": 1.0,
-        "phase": 0
-       },
-       {
-        "name": "Aortic",
-        "at": [
-         0.013,
-         -0.026,
-         1.314
-        ],
-        "axis": [
-         -0.04159451654038508,
-         0.041594516540385006,
-         0.9982683969692436
-        ],
-        "open": [
-         [
-          0,
-          1.0
-         ],
-         [
-          0.6,
-          1.0
-         ],
-         [
-          1.0,
-          0.0
-         ]
-        ],
-        "r": 0.0085,
-        "n": 3,
-        "length": 1.0,
-        "phase": 60
-       }
-      ]
-     },
-     "focus": {
-      "xyz": [
-       0.02,
-       -0.03,
-       1.3
-      ]
-     },
-     "zoom": 0.6,
-     "chart_t": "END-0.6",
-     "pin": {
-      "xyz": [
-       0.02,
-       -0.03,
-       1.3
+     "notes": [
+      {
+       "text": "SOUNDS = VALVES CLOSING",
+       "when": [
+        0.4,
+        "END"
+       ],
+       "pins": [
+        "tricuspid",
+        "mitral",
+        "pulmonary",
+        "aortic"
+       ],
+       "place": [
+        540,
+        1060
+       ],
+       "color": [
+        255,
+        199,
+        56
+       ]
+      }
+     ],
+     "chart": {
+      "view": "valves",
+      "lights": [
+       "tricuspid valve",
+       "pulmonary valve",
+       "mitral valve",
+       "aortic valve"
       ]
      }
     }
@@ -1866,7 +833,7 @@
    "Send this to the classmate who mixes up the valves."
   ],
   "grid_title": "TRICUSPID VS MITRAL",
-  "why": "The four heart valves. The two atrioventricular (AV) valves lie between each atrium and its ventricle: the tricuspid (right AV) valve has three cusps and the mitral (bicuspid, left AV) valve has two. Mnemonic: blood meets the tricuspid before the bicuspid ('you try before you buy'). Chordae tendineae are thin cords that attach the cusps of the AV valves to the papillary muscles, which contract to keep the cusps from everting (flipping back) into the atrium. The two semilunar valves guard the exits: the pulmonary valve (right ventricle to pulmonary trunk) and the aortic valve (left ventricle to aorta); each has three half-moon cusps and no chordae tendineae. The first heart sound (S1, 'lub') is the closing of the AV valves and the second (S2, 'dub') is the closing of the semilunar valves. Heart sounds come from valves closing, not opening. Mitral = 'miter' (a bishop's hat, with two points). In the video the cusps and papillary muscles are drawn to show the idea; they are not scans.",
+  "why": "The four heart valves. The two atrioventricular (AV) valves lie between each atrium and its ventricle: the tricuspid (right AV) valve has three cusps and the mitral (bicuspid, left AV) valve has two. Mnemonic: blood meets the tricuspid before the bicuspid ('you try before you buy'). Chordae tendineae are thin cords that attach the cusps of the AV valves to the papillary muscles, which contract to keep the cusps from everting (flipping back) into the atrium. The two semilunar valves guard the exits: the pulmonary valve (right ventricle to pulmonary trunk) and the aortic valve (left ventricle to aorta); each has three half-moon cusps and no chordae tendineae. The first heart sound (S1, 'lub') is the closing of the AV valves and the second (S2, 'dub') is the closing of the semilunar valves. Heart sounds come from valves closing, not opening. Mitral = 'miter' (a bishop's hat, with two points). The 3D heart is a drawn, cut-open model with its front wall see-through; the valves open and shut with each beat.",
   "hashtags": [
    "#anatomy",
    "#anatomyandphysiology",
@@ -1880,13 +847,47 @@
    "https://www.ncbi.nlm.nih.gov/books/NBK470256/",
    "https://teachmeanatomy.info/thorax/organs/heart/heart-valves/"
   ],
-  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "credit": "3D heart: made in Blender for Anatomy Ace",
   "send": "Send this to the classmate who mixes up the valves 📚",
   "music": "lofi-2",
   "caption_extra": "Never Mix Them Up Again #30. Follow for #31 👀",
   "goal": "study",
   "value": true,
   "line_gap": 0.25,
-  "type_tail": 0.12
+  "type_tail": 0.12,
+  "hook_beats": [
+   0.29,
+   0.86,
+   1.79,
+   2.36,
+   3.29
+  ],
+  "hook_lights": [
+   [
+    "tricuspid valve"
+   ],
+   [
+    "mitral valve"
+   ],
+   [
+    "pulmonary valve"
+   ],
+   [
+    "aortic valve"
+   ],
+   [
+    "tricuspid valve",
+    "pulmonary valve",
+    "mitral valve",
+    "aortic valve"
+   ]
+  ],
+  "hook_views": [
+   "wide",
+   "valves"
+  ],
+  "papillary": true,
+  "valve_glow": 1.2,
+  "caption_clear": true
  }
 ]

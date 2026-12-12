@@ -5,6 +5,7 @@ breakdowns that do well on Instagram. Rendered ahead on a Mac and posted in the 
     python -m anatomy.types preview ID DIR         # half size, quick: check the timing and labels
     python -m anatomy.types say ID                 # voice the script and print what whisper hears, line by line
     python -m anatomy.types stills ID DIR          # a few frames per type at half size, in minutes: check the framing
+    python -m anatomy.types clearance ID [off]     # how low the subject reaches, frame by frame, vs the captions (no render)
 
 The shot list, second by second (all timings come from the narration):
   0-3 s   the hook: the whole femur breaks a different way every half second, chips flying, tiny labels
@@ -793,6 +794,28 @@ def beats(q: dict, segs: list[dict], cues: list[dict] | None, lines: list | None
     return out
 
 
+CLEAR_GAP, HEADER_Y, PIN_TOP = 50, 245, 330  # px at 1080 x 1920: the gap above the captions, the app's header, a pin's highest
+
+
+def caption_rows(q: dict) -> int:
+    """The most rows any of the item's lines takes in the captions (CAPTION_W wide, as caption() wraps them)."""
+    d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    return max(len(wrap(d, shown(x), CAPTION(52), CAPTION_W)) for x in q["script"])
+
+
+def caption_top(q: dict) -> int:
+    """Where the caption band starts (px from the top, 1080 x 1920): its tallest caption, centred on CAPTION_Y."""
+    return CAPTION_Y - 62 * caption_rows(q) // 2
+
+
+def clear_spec(q: dict) -> dict:
+    """render/types_scene.py's "clear": the lowest the subject may reach (the band's top less CLEAR_GAP), the highest
+    its top may be pushed (the header) and, for a subject already cropped at the top, the highest its label's pin may go;
+    as shares of the frame's height."""
+    return {"bottom": round((caption_top(q) - CLEAR_GAP) / 1920, 5), "top": round(HEADER_Y / 1920, 5),
+            "pin": round(PIN_TOP / 1920, 5)}
+
+
 def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int, samples: int,
               cues: list[dict] | None = None, lines: list | None = None) -> tuple[Path, dict]:
     """The Blender script and its spec. The fracture item (no "scene") gets exactly what it always got."""
@@ -803,8 +826,15 @@ def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int,
     if q.get("scene") == "heart":  # fmt-types-84 v2: the cut-open translucent heart, its valves and the blood's path
         spec["shows"] = {t["name"]: {**t["show"], **beats(q, segs, cues, lines, every=True).get(t["name"], {})}
                          for t in q["types"]}
+        for k in ("hook_lights", "hook_views", "papillary", "valve_glow"):  # fmt-types-85 v2's opt-ins (84 sets none)
+            if q.get(k) is not None:
+                spec[k] = q[k]
+        if q.get("caption_clear"):
+            spec["clear"] = clear_spec(q)
         return ROOT / "render" / "heart_path_scene.py", spec
     if q.get("scene") == "parts":
+        if q.get("caption_clear"):  # Dec 12: the subject ends 50 px above the caption band (render/types_scene.py "clear")
+            spec["clear"] = clear_spec(q)
         spec["shows"] = {t["name"]: paired(t["show"], next((s.get("switch") for s in segs if s.get("name") == t["name"]), None))
                          for t in q["types"]}
         for n, b in beats(q, segs, cues, lines).items():  # an organ show's line times (only organ shows get them)
@@ -849,6 +879,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- loads .*?# --- end loads\n\n", "", text, flags=re.S)
     if not any(sh.get("blobs") or sh.get("chart_hide") or sh.get("ghost_alpha") or sh.get("chart_frame") or sh.get("model") in ("cells", "skeleton") or sh.get("pin", {}).get("group") for sh in shows):
         text = re.sub(r"# --- extras .*?# --- end extras\n\n", "", text, flags=re.S)
+    if not spec.get("clear"):
+        text = re.sub(r"# --- clear .*?# --- end clear\n\n", "", text, flags=re.S)
     key = hashlib.sha256((json.dumps({**spec, "out": ""}, sort_keys=True) + text).encode()).hexdigest()
     if cache:
         keep = Path(cache).expanduser() / q["id"]
@@ -1108,6 +1140,9 @@ def stills(q: dict, folder: Path, scale: float = 0.5) -> Path:
         if anchors.get(k, {}).get("xy"):
             x, y = anchors[k]["xy"]
             d.ellipse([x - 8, y - 8, x + 8, y + 8], outline=YELLOW, width=3)
+        cue = next((c for c in reversed(cues) if c["at"] - 0.05 <= k / FPS < c["at"] + 2.2 + 0.35), None)
+        if cue and k >= 60:  # the caption as it will sit (the stills' timing: 2.2 s a line)
+            caption(img, cue["text"], scale)
         d.text((10, H - 40), what, font=BOLD(26), fill=(255, 255, 0))
         tiles.append(img.resize((W // 2, H // 2)))
     thumbs = sorted((work / "frames").glob("thumb_*.png"))
@@ -1125,6 +1160,53 @@ def stills(q: dict, folder: Path, scale: float = 0.5) -> Path:
     sheet.save(out, quality=85)
     shutil.rmtree(work, ignore_errors=True)
     return out
+
+
+def clearance(q: dict, scale: float = 0.5, clear: bool | None = None) -> dict:
+    """The subject's top and bottom on screen, frame by frame, without rendering (render/types_scene.py "measure"), on
+    the stills' timeline (2.2 s a line). clear: None as the item says, False as it would render without the fix.
+    Returns {"limit": px, "frames": {k: {"before", "after", "fit"}}} in 1080 x 1920 pixels."""
+    lines = [(Path("x"), 2.2)] * len(q["script"])
+    segs, cues, length = plan(q, lines)
+    work = Path(tempfile.mkdtemp(prefix="clear-"))
+    W, H = int(1080 * scale), int(1920 * scale)
+    script, spec = scene_for({**q, "caption_clear": q.get("caption_clear") if clear is None else clear},
+                             [s for s in segs if s["kind"] != "grid"], int(round(length * FPS)), work / "frames", W, H, 4,
+                             cues, lines)
+    spec["measure"] = True
+    r = subprocess.run([blender(), "-b", "--factory-startup", "-t", os.environ.get("BLENDER_THREADS", "4"),
+                        "--python", str(script), "--", json.dumps(spec)], capture_output=True, text=True)
+    if not (work / "frames" / "bounds.json").exists():
+        print(r.stdout[-3000:], r.stderr[-3000:])
+        raise SystemExit("Blender failed")
+    b = json.loads((work / "frames" / "bounds.json").read_text())
+    shutil.rmtree(work, ignore_errors=True)
+    k = 1920 / b["height"]
+    scaled = lambda v: [round(x * k, 1) for x in v] if isinstance(v, list) else v  # noqa: E731
+    return {"limit": caption_top(q) - CLEAR_GAP,
+            "frames": {int(f): {n: (scaled(v) if n in ("before", "after", "pin") else v) for n, v in x.items()}
+                       for f, x in b["frames"].items()}}
+
+
+CLEAR_RECORD = ROOT / "tests" / "fixtures" / "caption_clear.json"  # what `clearance ID record` measured, per item
+
+
+def clear_key(q: dict) -> str:
+    """What a clearance measurement depends on: the item's shots, its lines (the timeline), the limit and the scene's
+    "clear" code. A change to any of them needs a new measurement (tests/test_types.py checks)."""
+    scene = ROOT / "render" / ("heart_path_scene.py" if q.get("scene") == "heart" else "types_scene.py")
+    text = scene.read_text()
+    block = re.search(r"# --- clear .*?# --- end clear\n", text, re.S) if q.get("scene") != "heart" else \
+        re.search(r"    # --- clear \(opt-in.*?    # --- every frame\n", text, re.S)
+    body = {"shows": [t["show"] for t in q["types"]], "script": q["script"], "clear": clear_spec(q),
+            "flash": q.get("flash"), "scene": q.get("scene"), "gaps": [q.get("line_gap"), q.get("type_tail")]}
+    return hashlib.sha256((json.dumps(body, sort_keys=True) + (block.group(0) if block else "")).encode()).hexdigest()[:16]
+
+
+def overlap(c: dict, key: str = "after") -> list[tuple[int, float]]:
+    """The frames whose subject reaches below the limit, with how far below (px)."""
+    return [(f, x[key][1] - c["limit"]) for f, x in sorted(c["frames"].items())
+            if x.get(key) and x[key][1] > c["limit"] + 0.5]
 
 
 WHISPER = Path.home() / "ysq" / "models" / "ggml-small.bin"
@@ -1208,6 +1290,20 @@ if __name__ == "__main__":
         release(Path(sys.argv[2]).expanduser(), sys.argv[3:])
     elif sys.argv[1:2] == ["stills"] and len(sys.argv) == 4:
         print(stills(next(q for q in items() if q["id"] == sys.argv[2]), Path(sys.argv[3]).expanduser()))
+    elif sys.argv[1:2] == ["clearance"] and len(sys.argv) >= 3:  # clearance ID [off]: how far the subject reaches down
+        c = clearance(next(q for q in items() if q["id"] == sys.argv[2]), clear=False if sys.argv[3:4] == ["off"] else None)
+        key = "before" if sys.argv[3:4] == ["off"] or not any(x.get("after") for x in c["frames"].values()) else "after"
+        bad = overlap(c, key)
+        worst = max([x[key][1] for x in c["frames"].values() if x.get(key)] or [0])
+        print(json.dumps({"id": sys.argv[2], "limit": c["limit"], "lowest": worst, "frames": len(c["frames"]),
+                          "overlapping": len(bad), "worst_px_below": max([d for _, d in bad] or [0]),
+                          "pins": [x["pin"] for x in c["frames"].values() if x.get("pin")][:6]}))
+        if sys.argv[3:4] == ["record"]:  # keep the measurement for the tests (tests/fixtures/caption_clear.json)
+            q = next(x for x in items() if x["id"] == sys.argv[2])
+            rec = json.loads(CLEAR_RECORD.read_text()) if CLEAR_RECORD.exists() else {}
+            rec[q["id"]] = {"key": clear_key(q), "limit": c["limit"], "lowest": worst, "frames": len(c["frames"]),
+                            "overlapping": len(bad)}
+            CLEAR_RECORD.write_text(json.dumps(rec, indent=1, sort_keys=True) + "\n")
     elif sys.argv[1:2] == ["preview"] and len(sys.argv) == 4:
         release(Path(sys.argv[3]).expanduser(), [sys.argv[2]], scale=0.5)
     else:

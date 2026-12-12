@@ -2235,6 +2235,7 @@
   "caption_extra": "Never Mix Them Up Again #38. Follow for #39 👀",
   "goal": "study",
   "caption_first": "Broca vs Wernicke, with the motor and sensory strips, for your brain exam 🧠",
-  "value": true
+  "value": true,
+  "caption_clear": true
  }
 ]

@@ -335,6 +335,10 @@ ITEMS2 = [
         question="Cranial nerves: sensory, motor or both? Which one do you mix up?"),
 ]
 
+# Dec 12: the subject ends 50 px above the caption band (anatomy/types.py clear_spec)
+ITEMS = [(f, {**q, "caption_clear": True}) for f, q in ITEMS]
+ITEMS2 = [(f, {**q, "caption_clear": True}) for f, q in ITEMS2]
+
 if __name__ == "__main__":
     for file, q in ITEMS + ITEMS2:
         path = BANK / f"{file}.json"
