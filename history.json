@@ -3544,33 +3544,39 @@
   {
     "slot": "2026-12-12T20:00:00-05:00",
     "day": 214,
-    "id": "chest-09",
-    "organ": "chest",
-    "title": "The Rib Cage",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-12-2000-chest-09.mp4",
-    "video_seconds": 21.81,
+    "id": "fmt-types-38",
+    "organ": null,
+    "title": "Every way you can hurt your hand: the 6 big ones",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-12-2000-fmt-types-38.mp4",
+    "video_seconds": 68.33,
     "buffer": {
       "instagram": "6b1cf439eb81417f37f4fba5",
       "tiktok": "6b1cf43abc9ba00e3250ede3",
       "youtube": "6b1cf43af30f22d706b02a13"
     },
-    "music": "ambient-2",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-1",
+    "promoted": "2026-12-12",
+    "replaced": "chest-09"
   },
   {
     "slot": "2026-12-13T09:30:00-05:00",
     "day": 215,
-    "id": "thigh-09",
-    "organ": "thigh",
-    "title": "Leg Muscles",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-0930-thigh-09.mp4",
-    "video_seconds": 21.98,
+    "id": "fmt-types-87",
+    "organ": null,
+    "title": "Internal vs external rotation: 6 things you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-0930-fmt-types-87.mp4",
+    "video_seconds": 72.23,
     "buffer": {
       "instagram": "6b1cf43c6424bceeb2020db9",
       "tiktok": "6b1cf43cbc9ba00e3250edf4"
     },
-    "music": "ambient-5",
-    "look": "studio"
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-2",
+    "promoted": "2026-12-12",
+    "replaced": "thigh-09"
   },
   {
     "slot": "2026-12-13T12:30:00-05:00",
@@ -3609,16 +3615,18 @@
   {
     "slot": "2026-12-13T18:00:00-05:00",
     "day": 218,
-    "id": "arm-12",
-    "organ": "arm",
-    "title": "The Arm",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-1800-arm-12.mp4",
-    "video_seconds": 22.53,
+    "id": "dd-onetake-shoulder",
+    "organ": null,
+    "title": "One dislocated shoulder. One take.",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-1800-dd-onetake-shoulder.mp4",
+    "video_seconds": 50.69,
     "buffer": {
       "instagram": "6b1cf442e4127730e1486a4b",
       "tiktok": "6b1cf443669944ad5fbd0648"
     },
-    "music": "science-1",
-    "look": "classic"
+    "kind": "deepdive",
+    "music": "drone-A",
+    "promoted": "2026-12-12",
+    "replaced": "arm-12"
   }
 ]
