@@ -1464,9 +1464,71 @@ spot = {
     **STUDY,
 }
 
+# --- 34: pain shooting from the lower back down one leg (a herniated disc on a nerve root: sciatica), a hamstring
+# strain the trap. Dec 12, a study partner to "Top 5 sports hardest on your lower back" (fmt-types-100). The answer and
+# send shots are the herniated disc of fmt-types-11 (back.json), which rendered well there.
+DISC_SHOT = type_shot("back", "disc")
+LEG_BACK = [[-0.19, -0.08, 0.0], [0.02, 0.13, 1.0]]  # the right leg from the hip bone to the heel, from behind
+GASTRO = "Lateral head of gastrocnemius muscle.r"
+SCIATIC_PATH = [pt("Hip bone.r", [0.45, 1.0, 0.3]), pt(BFL, [0.5, 1.0, 0.85]), pt(BFL, [0.5, 1.0, 0.55]),
+                pt(BFL, [0.5, 1.0, 0.25]), pt(GASTRO, [0.5, 1.0, 0.7]), pt(GASTRO, [0.5, 1.0, 0.3]),
+                pt("Calcaneus.r", [0.0, 0.8, 0.5])]  # buttock, back of the thigh, calf, outer heel
+sciatica = {
+    "id": "fmt-diagnose-34",
+    "subtitle": "Back pain that runs down the leg",
+    "for": "Adults with back pain (very common), lifters and desk workers, and nursing, PT and pre-med students "
+           "(sciatica from a herniated disc vs a hamstring strain is a classic case); they send it to the friend or "
+           "parent whose back pain shoots down their leg (help: it names where the problem really is, and the "
+           "warning signs that mean the ER).",
+    "hook_title": "PAIN SHOOTS FROM YOUR BACK DOWN YOUR LEG",
+    "lines": {
+        "case": ["Pain shoots from your lower back down the back of one leg, past the knee.",
+                 "Your foot tingles, and it's worse when you sit or bend."],
+        "ask": ["Where is the problem?", "Comment your answer."],
+        "reveal": ["It's D, the spinal disc. One in your lower back has herniated.",
+                   "It presses on a nerve root, and pain runs down the sciatic nerve.",
+                   "Numb around your bottom, or bladder trouble? Go to the ER."],
+        "trap": ["The hamstring muscle is the trap.",
+                 "A strain hurts in the back of the thigh, often after a sprint,",
+                 "and it usually won't make your foot tingle."],
+        "send": ["Send this to the friend whose back pain shoots down their leg."],
+        "close": CLOSE,
+    },
+    "question": "Where is the problem?",
+    "choices": ["Hamstring muscle", "Hip joint", "Sacroiliac joint", "Spinal disc"],
+    "answer": "D", "trap": "A",
+    "symptom_label": "PAIN DOWN THE BACK OF THE LEG",
+    "answer_label": "HERNIATED DISC ON A NERVE ROOT",
+    "trap_label": "TRAP: HAMSTRING STRAIN",
+    "shows": {
+        "case": show("hamstring", orient=[0, 0, 180], frame=LEG_BACK, pin={"part": "pain3", "at": [0.5, 0.5, 0.5]},
+                     focus=pt(BFL, [0.5, 1.0, 0.4]), zoom=0.95, **strip(SCIATIC_PATH, 0.011)),
+        "question": show("hamstring", orient=[0, 0, 160], frame=LEG_BACK, pin=pt(BFL, [0.5, 1.0, 0.6]), zoom=0.95),
+        "answer": DISC_SHOT,
+        "trap": show("hamstring", orient=[0, 0, 160], frame=THIGH_FRAME, lit=[BFL], hurt=[BFL],
+                     ghost=OTHER_MUSCLES(BFL), pin=pt(BFL, [0.5, 1.0, 0.6]), zoom=0.62),
+        "send": {**DISC_SHOT, "zoom": DISC_SHOT.get("zoom", 0.5) * 1.15},
+    },
+    "why": "Sciatica is pain along the path of the sciatic nerve: from the lower back through the buttock and down "
+           "the back of the leg, often below the knee, sometimes with numbness or tingling in the leg or foot. The "
+           "most common cause is a herniated disc in the lower back: the soft center of a disc pushes out through "
+           "its tough outer ring and presses on a nerve root that helps form the sciatic nerve. The pain is often "
+           "worse with sitting, bending or coughing. Numbness in the groin or around the buttocks, or new bladder or "
+           "bowel trouble, is an emergency (cauda equina syndrome): go to the ER. A hamstring strain (A) is the trap: "
+           "it hurts in the back of the thigh, often after a sprint or a sudden stretch, and usually doesn't "
+           "cause tingling in the foot.",
+    "hashtags": ["#sciatica", "#backpain", "#herniateddisc", "#anatomy", "#physicaltherapy"],
+    "sources": ["https://www.nhs.uk/conditions/sciatica/",
+                "https://www.orthoinfo.org/en/diseases--conditions/herniated-disk-in-the-lower-back/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK507908/",
+                "https://www.orthoinfo.org/en/diseases--conditions/hamstring-muscle-injuries/"],
+    "send": "Send this to the friend whose back pain shoots down their leg ⚡",
+    **STUDY,
+}
+
 items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles, runners_knee, shin,
          impingement, pop, groin, rolled, funny, itband,
-         scaphoid, locking, golfer, osgood, spot]
+         scaphoid, locking, golfer, osgood, spot, sciatica]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)
