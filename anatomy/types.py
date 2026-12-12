@@ -824,7 +824,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
     script, spec = scene_for(q, segs, frames, work / "frames", W, H, samples, cues, lines)
     cache = os.environ.get("TYPES_CACHE")  # keep the 3D frames (one set per video), so 2D-only fixes skip Blender
     text = script.read_text()  # opt-in blocks a video doesn't use stay out of its key, so older videos stay cached
-    shows = spec.get("shows", {}).values()
+    shows = spec.get("shows", {}).values() if script.name == "types_scene.py" else []  # its blocks; the heart's own script has none
     if not any(x.get("chips") for sh in shows for x in sh.get("tears", [])):
         text = re.sub(r"# --- chips .*?# --- end chips\n\n", "", text, flags=re.S)
     if not any(x.get("jagged") for sh in shows for x in sh.get("tears", [])):
