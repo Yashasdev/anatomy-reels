@@ -1,0 +1,1158 @@
+[
+ {
+  "id": "fmt-types-100",
+  "scene": "parts",
+  "for": "Athletes and ex-athletes in five sports that load the lower back (golfers, snowboarders, rowers, cricket fast bowlers, gymnasts) plus the many adults who've had back pain: each sees their own sport and argues the order in the comments, and learns which part of the back their sport strains. They send it to the friend who says golf isn't a sport, or to the teammate who's always stretching their back.",
+  "title": "Top 5 sports hardest on your lower back (our ranking)",
+  "question": "What's your sport?",
+  "hook": "Top 5 sports hardest on your lower back. [#1](nˈʌmbɚ wˈʌn) might surprise you.",
+  "hook_title": "TOP 5 SPORTS HARDEST ON YOUR LOWER BACK",
+  "intro": "Here's our ranking, from 5 to 1.",
+  "flash": [
+   "golf",
+   "snowboard",
+   "rowing",
+   "cricket"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "golf",
+    "label": "#5 GOLF",
+    "chart": [
+     "#5 Golf",
+     "a back muscle"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#5](nˈʌmbɚ fˈaɪv), golf. Every swing twists your lower back hard,",
+     "and a back muscle can get overstretched.",
+     "Low back pain is the most common complaint in golfers."
+    ],
+    "show": {
+     "model": "spine",
+     "parts": [
+      "Vertebra T11",
+      "Vertebra T12",
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5",
+      "Sacrum",
+      "Coccyx"
+     ],
+     "orient": [
+      0,
+      0,
+      215
+     ],
+     "frame": [
+      [
+       -0.07,
+       -0.03,
+       0.84
+      ],
+      [
+       0.07,
+       0.1,
+       1.19
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Vertebra T11",
+        "Vertebra T12",
+        "Vertebra L1",
+        "Vertebra L2",
+        "Vertebra L3",
+        "Vertebra L4"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0.0,
+         0.9958
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.3,
+         22,
+         0,
+         -5
+        ],
+        [
+         1.5,
+         22,
+         0,
+         -5
+        ],
+        [
+         2.6,
+         8,
+         0,
+         -2
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Back muscle L",
+       "from": {
+        "xyz": [
+         0.027,
+         0.08,
+         0.9
+        ]
+       },
+       "to": {
+        "xyz": [
+         0.027,
+         0.078,
+         1.17
+        ],
+        "group": 1
+       },
+       "width": 0.02,
+       "thick": 0.011,
+       "kind": "muscle"
+      },
+      {
+       "name": "Back muscle R",
+       "from": {
+        "xyz": [
+         -0.027,
+         0.08,
+         0.9
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.027,
+         0.078,
+         1.17
+        ],
+        "group": 1
+       },
+       "width": 0.02,
+       "thick": 0.011,
+       "kind": "muscle"
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Disc T12-L1",
+       "at": {
+        "xyz": [
+         0,
+         0.007,
+         1.135
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L1-L2",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         1.1007
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L2-L3",
+       "at": {
+        "xyz": [
+         0,
+         -0.0035,
+         1.066
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L3-L4",
+       "at": {
+        "xyz": [
+         0,
+         -0.004,
+         1.0308
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L4-L5",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         0.9958
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L5-S1",
+       "at": {
+        "xyz": [
+         0,
+         0.011,
+         0.9605
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      }
+     ],
+     "lit": [
+      "Back muscle L",
+      "Back muscle R"
+     ],
+     "hurt": [
+      "Back muscle L",
+      "Back muscle R"
+     ],
+     "pin": {
+      "xyz": [
+       -0.03,
+       0.095,
+       1.0
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0,
+       0.07,
+       1.0
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.2,
+     "chart_frame": [
+      [
+       -0.07,
+       -0.03,
+       0.88
+      ],
+      [
+       0.07,
+       0.1,
+       1.19
+      ]
+     ]
+    }
+   },
+   {
+    "name": "snowboard",
+    "label": "#4 SNOWBOARDING",
+    "chart": [
+     "#4 Snowboard",
+     "the tailbone"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[#4](nˈʌmbɚ fˈɔːɹ), snowboarding. Catch an edge and slam down on your butt,",
+     "and the tailbone at the bottom of your spine can crack."
+    ],
+    "show": {
+     "model": "pelvis",
+     "orient": [
+      0,
+      0,
+      150
+     ],
+     "frame": [
+      [
+       -0.135,
+       -0.056,
+       0.797
+      ],
+      [
+       0.135,
+       0.087,
+       1.012
+      ]
+     ],
+     "tears": [
+      {
+       "part": "Coccyx",
+       "at": {
+        "xyz": [
+         0.0,
+         0.077,
+         0.846
+        ]
+       },
+       "normal": [
+        0,
+        0.55,
+        0.83
+       ],
+       "jagged": 0.0018,
+       "seed": 6,
+       "gap": 0.004,
+       "delay": 0.05,
+       "chips": 14
+      }
+     ],
+     "lit": [
+      "Coccyx"
+     ],
+     "hurt": [
+      "Coccyx"
+     ],
+     "pin": {
+      "part": "Coccyx",
+      "at": [
+       0.5,
+       0.5,
+       0.2
+      ]
+     },
+     "zoom": 0.3,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "rowing",
+    "label": "#3 ROWING",
+    "chart": [
+     "#3 Rowing",
+     "a disc"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#3](nˈʌmbɚ θɹˈiː), rowing. Every stroke starts bent forward under load.",
+     "Over thousands of strokes, a disc can bulge out and press on a nerve.",
+     "Low back pain is the most common injury in rowers."
+    ],
+    "show": {
+     "model": "spine",
+     "parts": [
+      "Vertebra T11",
+      "Vertebra T12",
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5",
+      "Sacrum",
+      "Coccyx"
+     ],
+     "orient": [
+      0,
+      0,
+      95
+     ],
+     "frame": [
+      [
+       -0.07,
+       -0.03,
+       0.84
+      ],
+      [
+       0.07,
+       0.1,
+       1.19
+      ]
+     ],
+     "blobs": [
+      {
+       "name": "Disc T12-L1",
+       "at": {
+        "xyz": [
+         0,
+         0.007,
+         1.135
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L1-L2",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         1.1007
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L2-L3",
+       "at": {
+        "xyz": [
+         0,
+         -0.0035,
+         1.066
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L3-L4",
+       "at": {
+        "xyz": [
+         0,
+         -0.004,
+         1.0308
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L4-L5",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         0.9958
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L5-S1",
+       "at": {
+        "xyz": [
+         0,
+         0.011,
+         0.9605
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Bulge",
+       "at": {
+        "xyz": [
+         -0.016,
+         0.015,
+         0.9958
+        ]
+       },
+       "size": [
+        0.01,
+        0.009,
+        0.0052
+       ],
+       "kind": "nucleus",
+       "grow": [
+        0.0,
+        0.35
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Nerve root",
+       "from": {
+        "xyz": [
+         -0.015,
+         0.022,
+         1.0
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.036,
+         0.0,
+         0.94
+        ]
+       },
+       "width": 0.006,
+       "thick": 0.006,
+       "kind": "nerve"
+      },
+      {
+       "name": "Sciatic nerve",
+       "from": {
+        "xyz": [
+         -0.036,
+         0.0,
+         0.94
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.058,
+         0.012,
+         0.84
+        ]
+       },
+       "width": 0.008,
+       "thick": 0.008,
+       "kind": "nerve"
+      }
+     ],
+     "lit": [
+      "Bulge"
+     ],
+     "hurt": [
+      "Nerve root",
+      "Sciatic nerve"
+     ],
+     "pulse": 2.0,
+     "pin": {
+      "xyz": [
+       -0.02,
+       0.015,
+       0.9958
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.015,
+       0.015,
+       0.975
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.5,
+     "chart_frame": [
+      [
+       -0.07,
+       -0.03,
+       0.86
+      ],
+      [
+       0.07,
+       0.1,
+       1.08
+      ]
+     ]
+    }
+   },
+   {
+    "name": "cricket",
+    "label": "#2 CRICKET",
+    "chart": [
+     "#2 Cricket",
+     "a stress fracture"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[#2](nˈʌmbɚ tˈuː), cricket fast bowling.",
+     "Arch, twist and bend sideways at once, every ball,",
+     "and a thin bridge of bone at the back of a vertebra can crack.",
+     "No injury costs fast bowlers more matches."
+    ],
+    "show": {
+     "model": "spine",
+     "parts": [
+      "Vertebra T11",
+      "Vertebra T12",
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5",
+      "Sacrum",
+      "Coccyx"
+     ],
+     "orient": [
+      0,
+      0,
+      205
+     ],
+     "frame": [
+      [
+       -0.07,
+       -0.03,
+       0.84
+      ],
+      [
+       0.07,
+       0.1,
+       1.19
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Vertebra T11",
+        "Vertebra T12",
+        "Vertebra L1",
+        "Vertebra L2",
+        "Vertebra L3",
+        "Vertebra L4",
+        "Vertebra L5"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0.011,
+         0.9605
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         -7,
+         0,
+         0
+        ],
+        [
+         0.3,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         -7,
+         0,
+         0
+        ],
+        [
+         0.6,
+         0,
+         0,
+         0
+        ],
+        [
+         0.75,
+         -8,
+         0,
+         0
+        ],
+        [
+         0.95,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Disc T12-L1",
+       "at": {
+        "xyz": [
+         0,
+         0.007,
+         1.135
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L1-L2",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         1.1007
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L2-L3",
+       "at": {
+        "xyz": [
+         0,
+         -0.0035,
+         1.066
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L3-L4",
+       "at": {
+        "xyz": [
+         0,
+         -0.004,
+         1.0308
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L4-L5",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         0.9958
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L5-S1",
+       "at": {
+        "xyz": [
+         0,
+         0.011,
+         0.9605
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      }
+     ],
+     "tears": [
+      {
+       "part": "Vertebra L5",
+       "at": {
+        "part": "Vertebra L5",
+        "at": [
+         0.3,
+         0.62,
+         0.45
+        ]
+       },
+       "normal": [
+        0.2,
+        0.5,
+        0.85
+       ],
+       "groups": [
+        1,
+        1
+       ],
+       "gap": 0.0008,
+       "delay": 0.75,
+       "chips": 10
+      }
+     ],
+     "lit": [
+      "Vertebra L5"
+     ],
+     "hurt": [
+      "Vertebra L5"
+     ],
+     "pin": {
+      "part": "Vertebra L5",
+      "at": [
+       0.3,
+       0.65,
+       0.45
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.5,
+     "chart_frame": [
+      [
+       -0.07,
+       -0.03,
+       0.9
+      ],
+      [
+       0.07,
+       0.1,
+       1.06
+      ]
+     ]
+    }
+   },
+   {
+    "name": "gymnastics",
+    "label": "#1 GYMNASTICS",
+    "chart": [
+     "#1 Gymnastics",
+     "a slipped vertebra"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#1](nˈʌmbɚ wˈʌn), gymnastics. Bend over backward again and again,",
+     "and that same bridge can crack.",
+     "Crack both sides, and the vertebra can slide forward over the one below.",
+     "That's called [spondylolisthesis](spˌɑːndɪloʊlɪsθˈiːsɪs)."
+    ],
+    "show": {
+     "model": "spine",
+     "parts": [
+      "Vertebra T11",
+      "Vertebra T12",
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5",
+      "Sacrum",
+      "Coccyx"
+     ],
+     "orient": [
+      0,
+      0,
+      80
+     ],
+     "frame": [
+      [
+       -0.07,
+       -0.03,
+       0.84
+      ],
+      [
+       0.07,
+       0.1,
+       1.19
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Vertebra T11",
+        "Vertebra T12",
+        "Vertebra L1",
+        "Vertebra L2",
+        "Vertebra L3",
+        "Vertebra L4",
+        "Vertebra L5"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0.003,
+         0.977
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.35,
+         0,
+         0,
+         0,
+         0,
+         -0.016,
+         -0.003
+        ],
+        [
+         1.6,
+         0,
+         0,
+         0,
+         0,
+         -0.016,
+         -0.003
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Disc T12-L1",
+       "at": {
+        "xyz": [
+         0,
+         0.007,
+         1.135
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L1-L2",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         1.1007
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L2-L3",
+       "at": {
+        "xyz": [
+         0,
+         -0.0035,
+         1.066
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L3-L4",
+       "at": {
+        "xyz": [
+         0,
+         -0.004,
+         1.0308
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L4-L5",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         0.9958
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L5-S1",
+       "at": {
+        "xyz": [
+         0,
+         0.011,
+         0.9605
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      }
+     ],
+     "lit": [
+      "Vertebra L5"
+     ],
+     "pin": {
+      "part": "Vertebra L5",
+      "at": [
+       0.5,
+       0.1,
+       0.5
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0,
+       0.01,
+       0.97
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [
+       -0.07,
+       -0.03,
+       0.88
+      ],
+      [
+       0.07,
+       0.1,
+       1.06
+      ]
+     ]
+    }
+   }
+  ],
+  "outro": [
+   "What's *your* sport? Comment below.",
+   "Send this to the friend who says golf isn't a sport."
+  ],
+  "grid_title": "SPORTS HARDEST ON YOUR LOWER BACK",
+  "why": "The order is our opinion; the facts are sourced. Golf: the swing puts a high twisting force on the lumbar spine; low back pain is the most common complaint among golfers, and many cases are muscle strains. Snowboarding: falls backward onto the buttocks are common, and a hard fall onto the tailbone (coccyx), the bottom of the spine, can bruise or fracture it. Rowing: each stroke begins at the catch with the trunk flexed forward under load, which loads the lumbar discs, and over time a disc can bulge or herniate and press on a nerve root; low back pain is the most common injury in rowers. Cricket: fast bowling combines extension, rotation and side bending of the lumbar spine; lumbar stress fractures (of the pars interarticularis, a thin bridge of bone at the back of a vertebra) cost fast bowlers more matches than any other injury. Gymnastics: repeated hyperextension (backbends) can cause a stress fracture of the pars interarticularis (spondylolysis); when both sides crack, the vertebra can slip forward over the one below (spondylolisthesis), and both are more common in gymnasts than in the general population.",
+  "hashtags": [
+   "#backpain",
+   "#sportsinjury",
+   "#gymnastics",
+   "#athlete",
+   "#anatomy"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/low-back-pain/",
+   "https://www.orthoinfo.org/en/diseases--conditions/spondylolysis-and-spondylolisthesis/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK430767/",
+   "https://my.clevelandclinic.org/health/diseases/22012-broken-tailbone"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who says golf isn't a sport ⛳",
+  "music": "ambient-2",
+  "goal": "reach",
+  "sports": true
+ }
+]

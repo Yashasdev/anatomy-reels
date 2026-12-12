@@ -1231,7 +1231,7 @@ def word_check(q: dict) -> list[tuple[str, str]]:
             "humorous": "humerus", "sessamoid": "sesamoid", "osgoode": "osgood",  # exact homophones: whisper writes the common word
             "palmer": "palmar", "planter": "plantar", "parasagital": "parasagittal", "vs": "versus",
             "semitendinosis": "semitendinosus", "semimembranosis": "semimembranosus",
-            "milk": "milc", "maleoli": "malleoli", "bancart": "bankart",
+            "milk": "milc", "maleoli": "malleoli", "bancart": "bankart", "aduction": "adduction",
             "spondylolisis": "spondylolysis", "disk": "disc",
             "supraspinus": "supraspinous", "infraspinus": "infraspinous", "spinus": "spinous",
             "whole": "hole", "illium": "ilium", "ileum": "ilium", "eye": "i", "synthesis": "symphysis",

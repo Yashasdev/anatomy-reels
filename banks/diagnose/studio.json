@@ -11277,5 +11277,791 @@
   "caption_extra": "Save this for your clinicals 📌 Follow for tomorrow's case 👀",
   "title": "Diagnose this",
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
+ },
+ {
+  "id": "fmt-diagnose-34",
+  "subtitle": "Back pain that runs down the leg",
+  "for": "Adults with back pain (very common), lifters and desk workers, and nursing, PT and pre-med students (sciatica from a herniated disc vs a hamstring strain is a classic case); they send it to the friend or parent whose back pain shoots down their leg (help: it names where the problem really is, and the warning signs that mean the ER).",
+  "hook_title": "PAIN SHOOTS FROM YOUR BACK DOWN YOUR LEG",
+  "lines": {
+   "case": [
+    "Pain shoots from your lower back down the back of one leg, past the knee.",
+    "Your foot tingles, and it's worse when you sit or bend."
+   ],
+   "ask": [
+    "Where is the problem?",
+    "Comment your answer."
+   ],
+   "reveal": [
+    "It's D, the spinal disc. One in your lower back has herniated.",
+    "It presses on a nerve root, and pain runs down the sciatic nerve.",
+    "Numb around your bottom, or bladder trouble? Go to the ER."
+   ],
+   "trap": [
+    "The hamstring muscle is the trap.",
+    "A strain hurts in the back of the thigh, often after a sprint,",
+    "and it usually won't make your foot tingle."
+   ],
+   "send": [
+    "Send this to the friend whose back pain shoots down their leg."
+   ],
+   "close": [
+    "Save this for your clinicals.",
+    "Follow for tomorrow's case."
+   ]
+  },
+  "question": "Where is the problem?",
+  "choices": [
+   "Hamstring muscle",
+   "Hip joint",
+   "Sacroiliac joint",
+   "Spinal disc"
+  ],
+  "answer": "D",
+  "trap": "A",
+  "symptom_label": "PAIN DOWN THE BACK OF THE LEG",
+  "answer_label": "HERNIATED DISC ON A NERVE ROOT",
+  "trap_label": "TRAP: HAMSTRING STRAIN",
+  "shows": {
+   "case": {
+    "model": "hamstring",
+    "orient": [
+     0,
+     0,
+     180
+    ],
+    "frame": [
+     [
+      -0.19,
+      -0.08,
+      0.0
+     ],
+     [
+      0.02,
+      0.13,
+      1.0
+     ]
+    ],
+    "pin": {
+     "part": "pain3",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "part": "Long head of biceps femoris muscle.r",
+     "at": [
+      0.5,
+      1.0,
+      0.4
+     ]
+    },
+    "zoom": 0.95,
+    "blobs": [
+     {
+      "name": "pain0",
+      "at": {
+       "part": "Hip bone.r",
+       "at": [
+        0.45,
+        1.0,
+        0.3
+       ]
+      },
+      "size": [
+       0.011,
+       0.011,
+       0.011
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     },
+     {
+      "name": "pain1",
+      "at": {
+       "part": "Long head of biceps femoris muscle.r",
+       "at": [
+        0.5,
+        1.0,
+        0.85
+       ]
+      },
+      "size": [
+       0.011,
+       0.011,
+       0.011
+      ],
+      "kind": "disc",
+      "grow": [
+       0.08,
+       0.33
+      ]
+     },
+     {
+      "name": "pain2",
+      "at": {
+       "part": "Long head of biceps femoris muscle.r",
+       "at": [
+        0.5,
+        1.0,
+        0.55
+       ]
+      },
+      "size": [
+       0.011,
+       0.011,
+       0.011
+      ],
+      "kind": "disc",
+      "grow": [
+       0.16,
+       0.41000000000000003
+      ]
+     },
+     {
+      "name": "pain3",
+      "at": {
+       "part": "Long head of biceps femoris muscle.r",
+       "at": [
+        0.5,
+        1.0,
+        0.25
+       ]
+      },
+      "size": [
+       0.011,
+       0.011,
+       0.011
+      ],
+      "kind": "disc",
+      "grow": [
+       0.24,
+       0.49
+      ]
+     },
+     {
+      "name": "pain4",
+      "at": {
+       "part": "Lateral head of gastrocnemius muscle.r",
+       "at": [
+        0.5,
+        1.0,
+        0.7
+       ]
+      },
+      "size": [
+       0.011,
+       0.011,
+       0.011
+      ],
+      "kind": "disc",
+      "grow": [
+       0.32,
+       0.5700000000000001
+      ]
+     },
+     {
+      "name": "pain5",
+      "at": {
+       "part": "Lateral head of gastrocnemius muscle.r",
+       "at": [
+        0.5,
+        1.0,
+        0.3
+       ]
+      },
+      "size": [
+       0.011,
+       0.011,
+       0.011
+      ],
+      "kind": "disc",
+      "grow": [
+       0.4,
+       0.65
+      ]
+     },
+     {
+      "name": "pain6",
+      "at": {
+       "part": "Calcaneus.r",
+       "at": [
+        0.0,
+        0.8,
+        0.5
+       ]
+      },
+      "size": [
+       0.011,
+       0.011,
+       0.011
+      ],
+      "kind": "disc",
+      "grow": [
+       0.48,
+       0.73
+      ]
+     }
+    ],
+    "hurt": [
+     "pain0",
+     "pain1",
+     "pain2",
+     "pain3",
+     "pain4",
+     "pain5",
+     "pain6"
+    ],
+    "pulse": 1.4
+   },
+   "question": {
+    "model": "hamstring",
+    "orient": [
+     0,
+     0,
+     160
+    ],
+    "frame": [
+     [
+      -0.19,
+      -0.08,
+      0.0
+     ],
+     [
+      0.02,
+      0.13,
+      1.0
+     ]
+    ],
+    "pin": {
+     "part": "Long head of biceps femoris muscle.r",
+     "at": [
+      0.5,
+      1.0,
+      0.6
+     ]
+    },
+    "zoom": 0.95
+   },
+   "answer": {
+    "model": "spine",
+    "parts": [
+     "Vertebra T11",
+     "Vertebra T12",
+     "Vertebra L1",
+     "Vertebra L2",
+     "Vertebra L3",
+     "Vertebra L4",
+     "Vertebra L5",
+     "Sacrum",
+     "Coccyx"
+    ],
+    "orient": [
+     0,
+     0,
+     95
+    ],
+    "frame": [
+     [
+      -0.07,
+      -0.03,
+      0.84
+     ],
+     [
+      0.07,
+      0.1,
+      1.19
+     ]
+    ],
+    "blobs": [
+     {
+      "name": "Disc T12-L1",
+      "at": {
+       "xyz": [
+        0,
+        0.007,
+        1.135
+       ],
+       "group": 0
+      },
+      "size": [
+       0.021,
+       0.014,
+       0.0042
+      ],
+      "kind": "disc",
+      "square": 0.6
+     },
+     {
+      "name": "Disc L1-L2",
+      "at": {
+       "xyz": [
+        0,
+        0.0,
+        1.1007
+       ],
+       "group": 0
+      },
+      "size": [
+       0.021,
+       0.014,
+       0.0042
+      ],
+      "kind": "disc",
+      "square": 0.6
+     },
+     {
+      "name": "Disc L2-L3",
+      "at": {
+       "xyz": [
+        0,
+        -0.0035,
+        1.066
+       ],
+       "group": 0
+      },
+      "size": [
+       0.021,
+       0.014,
+       0.0042
+      ],
+      "kind": "disc",
+      "square": 0.6
+     },
+     {
+      "name": "Disc L3-L4",
+      "at": {
+       "xyz": [
+        0,
+        -0.004,
+        1.0308
+       ],
+       "group": 0
+      },
+      "size": [
+       0.021,
+       0.014,
+       0.0042
+      ],
+      "kind": "disc",
+      "square": 0.6
+     },
+     {
+      "name": "Disc L4-L5",
+      "at": {
+       "xyz": [
+        0,
+        0.0,
+        0.9958
+       ],
+       "group": 0
+      },
+      "size": [
+       0.021,
+       0.014,
+       0.0042
+      ],
+      "kind": "disc",
+      "square": 0.6
+     },
+     {
+      "name": "Disc L5-S1",
+      "at": {
+       "xyz": [
+        0,
+        0.011,
+        0.9605
+       ],
+       "group": 0
+      },
+      "size": [
+       0.021,
+       0.014,
+       0.0042
+      ],
+      "kind": "disc",
+      "square": 0.6
+     },
+     {
+      "name": "Bulge",
+      "at": {
+       "xyz": [
+        -0.016,
+        0.015,
+        0.9958
+       ]
+      },
+      "size": [
+       0.01,
+       0.009,
+       0.0052
+      ],
+      "kind": "nucleus",
+      "grow": [
+       0.0,
+       0.35
+      ]
+     }
+    ],
+    "bands": [
+     {
+      "name": "Nerve root",
+      "from": {
+       "xyz": [
+        -0.015,
+        0.022,
+        1.0
+       ]
+      },
+      "to": {
+       "xyz": [
+        -0.036,
+        0.0,
+        0.94
+       ]
+      },
+      "width": 0.006,
+      "thick": 0.006,
+      "kind": "nerve"
+     },
+     {
+      "name": "Sciatic nerve",
+      "from": {
+       "xyz": [
+        -0.036,
+        0.0,
+        0.94
+       ]
+      },
+      "to": {
+       "xyz": [
+        -0.058,
+        0.012,
+        0.84
+       ]
+      },
+      "width": 0.008,
+      "thick": 0.008,
+      "kind": "nerve"
+     }
+    ],
+    "lit": [
+     "Bulge"
+    ],
+    "hurt": [
+     "Nerve root",
+     "Sciatic nerve"
+    ],
+    "pulse": 2.0,
+    "pin": {
+     "xyz": [
+      -0.02,
+      0.015,
+      0.9958
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.015,
+      0.015,
+      0.975
+     ]
+    },
+    "zoom": 0.45
+   },
+   "trap": {
+    "model": "hamstring",
+    "orient": [
+     0,
+     0,
+     160
+    ],
+    "frame": [
+     [
+      -0.16,
+      -0.06,
+      0.4
+     ],
+     [
+      0.0,
+      0.1,
+      0.92
+     ]
+    ],
+    "lit": [
+     "Long head of biceps femoris muscle.r"
+    ],
+    "hurt": [
+     "Long head of biceps femoris muscle.r"
+    ],
+    "ghost": [
+     "Lateral head of gastrocnemius muscle.r",
+     "Medial head of gastrocnemius muscle.r",
+     "Rectus femoris muscle.r",
+     "Semimembranosus muscle.r",
+     "Semitendinosus muscle.r",
+     "Short head of biceps femoris muscle.r"
+    ],
+    "pin": {
+     "part": "Long head of biceps femoris muscle.r",
+     "at": [
+      0.5,
+      1.0,
+      0.6
+     ]
+    },
+    "zoom": 0.62
+   },
+   "send": {
+    "model": "spine",
+    "parts": [
+     "Vertebra T11",
+     "Vertebra T12",
+     "Vertebra L1",
+     "Vertebra L2",
+     "Vertebra L3",
+     "Vertebra L4",
+     "Vertebra L5",
+     "Sacrum",
+     "Coccyx"
+    ],
+    "orient": [
+     0,
+     0,
+     95
+    ],
+    "frame": [
+     [
+      -0.07,
+      -0.03,
+      0.84
+     ],
+     [
+      0.07,
+      0.1,
+      1.19
+     ]
+    ],
+    "blobs": [
+     {
+      "name": "Disc T12-L1",
+      "at": {
+       "xyz": [
+        0,
+        0.007,
+        1.135
+       ],
+       "group": 0
+      },
+      "size": [
+       0.021,
+       0.014,
+       0.0042
+      ],
+      "kind": "disc",
+      "square": 0.6
+     },
+     {
+      "name": "Disc L1-L2",
+      "at": {
+       "xyz": [
+        0,
+        0.0,
+        1.1007
+       ],
+       "group": 0
+      },
+      "size": [
+       0.021,
+       0.014,
+       0.0042
+      ],
+      "kind": "disc",
+      "square": 0.6
+     },
+     {
+      "name": "Disc L2-L3",
+      "at": {
+       "xyz": [
+        0,
+        -0.0035,
+        1.066
+       ],
+       "group": 0
+      },
+      "size": [
+       0.021,
+       0.014,
+       0.0042
+      ],
+      "kind": "disc",
+      "square": 0.6
+     },
+     {
+      "name": "Disc L3-L4",
+      "at": {
+       "xyz": [
+        0,
+        -0.004,
+        1.0308
+       ],
+       "group": 0
+      },
+      "size": [
+       0.021,
+       0.014,
+       0.0042
+      ],
+      "kind": "disc",
+      "square": 0.6
+     },
+     {
+      "name": "Disc L4-L5",
+      "at": {
+       "xyz": [
+        0,
+        0.0,
+        0.9958
+       ],
+       "group": 0
+      },
+      "size": [
+       0.021,
+       0.014,
+       0.0042
+      ],
+      "kind": "disc",
+      "square": 0.6
+     },
+     {
+      "name": "Disc L5-S1",
+      "at": {
+       "xyz": [
+        0,
+        0.011,
+        0.9605
+       ],
+       "group": 0
+      },
+      "size": [
+       0.021,
+       0.014,
+       0.0042
+      ],
+      "kind": "disc",
+      "square": 0.6
+     },
+     {
+      "name": "Bulge",
+      "at": {
+       "xyz": [
+        -0.016,
+        0.015,
+        0.9958
+       ]
+      },
+      "size": [
+       0.01,
+       0.009,
+       0.0052
+      ],
+      "kind": "nucleus",
+      "grow": [
+       0.0,
+       0.35
+      ]
+     }
+    ],
+    "bands": [
+     {
+      "name": "Nerve root",
+      "from": {
+       "xyz": [
+        -0.015,
+        0.022,
+        1.0
+       ]
+      },
+      "to": {
+       "xyz": [
+        -0.036,
+        0.0,
+        0.94
+       ]
+      },
+      "width": 0.006,
+      "thick": 0.006,
+      "kind": "nerve"
+     },
+     {
+      "name": "Sciatic nerve",
+      "from": {
+       "xyz": [
+        -0.036,
+        0.0,
+        0.94
+       ]
+      },
+      "to": {
+       "xyz": [
+        -0.058,
+        0.012,
+        0.84
+       ]
+      },
+      "width": 0.008,
+      "thick": 0.008,
+      "kind": "nerve"
+     }
+    ],
+    "lit": [
+     "Bulge"
+    ],
+    "hurt": [
+     "Nerve root",
+     "Sciatic nerve"
+    ],
+    "pulse": 2.0,
+    "pin": {
+     "xyz": [
+      -0.02,
+      0.015,
+      0.9958
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.015,
+      0.015,
+      0.975
+     ]
+    },
+    "zoom": 0.5175
+   }
+  },
+  "why": "Sciatica is pain along the path of the sciatic nerve: from the lower back through the buttock and down the back of the leg, often below the knee, sometimes with numbness or tingling in the leg or foot. The most common cause is a herniated disc in the lower back: the soft center of a disc pushes out through its tough outer ring and presses on a nerve root that helps form the sciatic nerve. The pain is often worse with sitting, bending or coughing. Numbness in the groin or around the buttocks, or new bladder or bowel trouble, is an emergency (cauda equina syndrome): go to the ER. A hamstring strain (A) is the trap: it hurts in the back of the thigh, often after a sprint or a sudden stretch, and usually doesn't cause tingling in the foot.",
+  "hashtags": [
+   "#sciatica",
+   "#backpain",
+   "#herniateddisc",
+   "#anatomy",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://www.nhs.uk/conditions/sciatica/",
+   "https://www.orthoinfo.org/en/diseases--conditions/herniated-disk-in-the-lower-back/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK507908/",
+   "https://www.orthoinfo.org/en/diseases--conditions/hamstring-muscle-injuries/"
+  ],
+  "send": "Send this to the friend whose back pain shoots down their leg ⚡",
+  "goal": "study",
+  "caption_extra": "Save this for your clinicals 📌 Follow for tomorrow's case 👀",
+  "title": "Diagnose this",
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
  }
 ]
