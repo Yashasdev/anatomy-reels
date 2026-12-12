@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-12T07:14:19+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48942122343",
+ "generated_at": "2026-12-12T07:18:59+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/48946231373",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 57,
- "total": 275,
+ "unused": 60,
+ "total": 278,
  "posted": 218,
  "ramp": [
   [
@@ -29,7 +29,7 @@
    ],
    "from": "2026-11-07",
    "cycle": null,
-   "posted": 33
+   "posted": 34
   },
   "formats": {
    "slots": [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 92
+   "posted": 94
   }
  },
  "banks": {
@@ -59,15 +59,15 @@
   },
   "chest": {
    "total": 14,
-   "unused": 5
+   "unused": 6
   },
   "thigh": {
    "total": 15,
-   "unused": 6
+   "unused": 7
   },
   "arm": {
    "total": 16,
-   "unused": 4
+   "unused": 5
   },
   "spine": {
    "total": 14,
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-11",
    "until": "2026-12-15",
-   "left": 36,
+   "left": 34,
    "make_more": false
   },
   {
@@ -116,7 +116,7 @@
    ],
    "date": "2026-12-09",
    "until": "2026-12-13",
-   "left": 2,
+   "left": 1,
    "make_more": true
   }
  ],
@@ -530,10 +530,10 @@
   {
    "slot": "2026-12-12T20:00:00-05:00",
    "day": 214,
-   "id": "chest-09",
-   "organ": "chest",
-   "title": "The Rib Cage",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-12-2000-chest-09.mp4",
+   "id": "fmt-types-38",
+   "organ": null,
+   "title": "Every way you can hurt your hand: the 6 big ones",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-12-2000-fmt-types-38.mp4",
    "platforms": [
     "instagram",
     "tiktok",
@@ -544,10 +544,10 @@
   {
    "slot": "2026-12-13T09:30:00-05:00",
    "day": 215,
-   "id": "thigh-09",
-   "organ": "thigh",
-   "title": "Leg Muscles",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-0930-thigh-09.mp4",
+   "id": "fmt-types-87",
+   "organ": null,
+   "title": "Internal vs external rotation: 6 things you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-0930-fmt-types-87.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -584,10 +584,10 @@
   {
    "slot": "2026-12-13T18:00:00-05:00",
    "day": 218,
-   "id": "arm-12",
-   "organ": "arm",
-   "title": "The Arm",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-1800-arm-12.mp4",
+   "id": "dd-onetake-shoulder",
+   "organ": null,
+   "title": "One dislocated shoulder. One take.",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-1800-dd-onetake-shoulder.mp4",
    "platforms": [
     "instagram",
     "tiktok"
