@@ -332,6 +332,14 @@ def retry_failed(hist: list[dict], channels: list[dict]) -> int:
                 comment = h.get("first_comment") if service == "instagram" and h.get("notify") != service else None
                 new, _ = queue_post(ch, q, h["video_url"], due, int((h["video_seconds"] - 0.25) * 1000), comment=comment)
             except Exception as e:
+                if service == "youtube" and any(k in str(e) for k in ("maximum number of posts YouTube allows",
+                                                                    "daily posting limit")):
+                    # Buffer allows 2 YouTube posts a day and that day's are taken: a retry can never fit, so skip
+                    # that Short quietly instead of failing (and emailing) on every run (Dec 12, 2026; act-reels #134)
+                    h.setdefault("gave_up", []).append(service)
+                    print(f"  YouTube is full that day (2 a day); Day {h['day']}'s Short is skipped.")
+                    changed = True
+                    continue
                 print(f"::error::Retry on {service} failed: {e}", file=sys.stderr)
                 failures += 1
                 continue
