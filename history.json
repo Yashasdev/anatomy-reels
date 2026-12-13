@@ -3639,50 +3639,57 @@
   {
     "slot": "2026-12-13T20:00:00-05:00",
     "day": 219,
-    "id": "chest-09",
-    "organ": "chest",
-    "title": "The Rib Cage",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-2000-chest-09.mp4",
-    "video_seconds": 21.81,
+    "id": "fmt-types-33",
+    "organ": null,
+    "title": "Every way you can break your leg: the 6 big ones",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-2000-fmt-types-33.mp4",
+    "video_seconds": 66.27,
     "buffer": {
       "instagram": "6b1e31cf2efac0defcfb42f6",
       "tiktok": "6b1e31d057640054285b47dc",
       "youtube": "6b1e31d04e5641fbcca30bbf"
     },
+    "kind": "formats",
+    "format": "types",
     "music": "ambient-2",
-    "look": "classic"
+    "promoted": "2026-12-13",
+    "replaced": "chest-09"
   },
   {
     "slot": "2026-12-14T09:30:00-05:00",
     "day": 220,
-    "id": "thigh-09",
-    "organ": "thigh",
-    "title": "Leg Muscles",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-14-0930-thigh-09.mp4",
-    "video_seconds": 21.98,
+    "id": "fmt-types-38",
+    "organ": null,
+    "title": "Every way you can hurt your hand: the 6 big ones",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-14-0930-fmt-types-38.mp4",
+    "video_seconds": 68.33,
     "buffer": {
       "instagram": "6b1e31d174fb133409344bd5",
       "tiktok": "6b1e31d274fb133409344bd6"
     },
-    "music": "lofi-1",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-1",
+    "promoted": "2026-12-13",
+    "replaced": "thigh-09"
   },
   {
     "slot": "2026-12-14T12:30:00-05:00",
     "day": 221,
-    "id": "fmt-types-71",
+    "id": "fmt-types-92",
     "organ": null,
-    "title": "Pitcher's elbow vs tennis elbow: 6 elbow facts you'll never mix up again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-14-1230-fmt-types-71.mp4",
-    "video_seconds": 65.37,
+    "title": "Cranial nerves: sensory, motor or both? 6 steps you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-14-1230-fmt-types-92.mp4",
+    "video_seconds": 76.9,
     "buffer": {
       "instagram": "6b1e31d3bee0e9daaec09500",
       "tiktok": "6b1e31d4bee0e9daaec09501"
     },
     "kind": "formats",
     "format": "types",
-    "music": "ambient-1",
-    "hot": "never-mix-sports"
+    "music": "lofi-3",
+    "promoted": "2026-12-13",
+    "replaced": "fmt-types-71"
   },
   {
     "slot": "2026-12-14T16:00:00-05:00",
