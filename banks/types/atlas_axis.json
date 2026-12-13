@@ -1,0 +1,771 @@
+[
+ {
+  "id": "fmt-types-102",
+  "scene": "parts",
+  "for": "A&P, nursing, PT, chiropractic and kinesiology students before a bone practical (atlas vs axis and the dens are classic practical swaps), plus anyone curious how their head nods and turns. They send it to the lab partner who mixes up atlas and axis (help: each joint is shown moving on real bones, with a trick and the exam trap), and the closing chart is a study sheet worth saving.",
+  "title": "Atlas vs axis: 6 neck facts you'll never mix up again",
+  "question": "Atlas vs axis. Which one did you have backwards?",
+  "hook": "Atlas versus axis. You'll never mix them up again.",
+  "hook_title": "ATLAS VS AXIS",
+  "intro": "6 neck facts, and 1 exam trap.",
+  "flash": [
+   "yes",
+   "no",
+   "dens",
+   "c7"
+  ],
+  "types": [
+   {
+    "name": "atlas",
+    "label": "ATLAS (C1)",
+    "chart": [
+     "Atlas",
+     "C1, holds the skull"
+    ],
+    "sound": "none",
+    "lines": [
+     "Atlas. The top bone of your neck, [C1](sˈiː wˈʌn).",
+     "It holds up your skull, like the Titan Atlas held up the sky."
+    ],
+    "show": {
+     "model": "neck",
+     "parts": [
+      "Ethmoid bone",
+      "Frontal bone",
+      "Lacrimal bone.l",
+      "Lacrimal bone.r",
+      "Mandible",
+      "Maxilla.l",
+      "Maxilla.r",
+      "Nasal bone.l",
+      "Nasal bone.r",
+      "Occipital bone",
+      "Palatine bone.l",
+      "Palatine bone.r",
+      "Parietal bone.l",
+      "Parietal bone.r",
+      "Sphenoid bone",
+      "Temporal bone.l",
+      "Temporal bone.r",
+      "Vomer",
+      "Zygomatic bone.l",
+      "Zygomatic bone.r",
+      "Atlas (C1)",
+      "Axis (C2)",
+      "Vertebra C3",
+      "Vertebra C4",
+      "Vertebra C5",
+      "Vertebra C6",
+      "Vertebra C7",
+      "Vertebra T1",
+      "Vertebra T2"
+     ],
+     "orient": [0, 0, 180],
+     "frame": [
+      [-0.075, -0.09, 1.42],
+      [0.075, 0.105, 1.71]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Ethmoid bone",
+        "Frontal bone",
+        "Lacrimal bone.l",
+        "Lacrimal bone.r",
+        "Mandible",
+        "Maxilla.l",
+        "Maxilla.r",
+        "Nasal bone.l",
+        "Nasal bone.r",
+        "Occipital bone",
+        "Palatine bone.l",
+        "Palatine bone.r",
+        "Parietal bone.l",
+        "Parietal bone.r",
+        "Sphenoid bone",
+        "Temporal bone.l",
+        "Temporal bone.r",
+        "Vomer",
+        "Zygomatic bone.l",
+        "Zygomatic bone.r"
+       ],
+       "pivot": {
+        "xyz": [0.0, 0.0265, 1.556]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0.4, 0, 0, 0, 0, 0, 0],
+        [1.2, 0, 0, 0, 0, 0, 0.03],
+        [2.4, 0, 0, 0, 0, 0, 0.03],
+        [3.4, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Atlas (C1)"
+     ],
+     "pin": {
+      "part": "Atlas (C1)",
+      "at": [0.5, 1.0, 0.5]
+     },
+     "focus": {
+      "xyz": [0.0, 0.0265, 1.556]
+     },
+     "zoom": 0.8,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": [
+       {
+        "text": "ATLAS = C1",
+        "when": [
+         "L0+0.5",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Atlas (C1)",
+          "at": [0.5, 1.0, 0.5]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "axis",
+    "label": "AXIS (C2)",
+    "chart": [
+     "Axis",
+     "C2, the pivot"
+    ],
+    "sound": "none",
+    "lines": [
+     "Axis. The bone just under the atlas, [C2](sˈiː tˈuː).",
+     "Memory trick: atlas comes before axis, like the alphabet."
+    ],
+    "show": {
+     "model": "neck",
+     "parts": [
+      "Ethmoid bone",
+      "Frontal bone",
+      "Lacrimal bone.l",
+      "Lacrimal bone.r",
+      "Mandible",
+      "Maxilla.l",
+      "Maxilla.r",
+      "Nasal bone.l",
+      "Nasal bone.r",
+      "Occipital bone",
+      "Palatine bone.l",
+      "Palatine bone.r",
+      "Parietal bone.l",
+      "Parietal bone.r",
+      "Sphenoid bone",
+      "Temporal bone.l",
+      "Temporal bone.r",
+      "Vomer",
+      "Zygomatic bone.l",
+      "Zygomatic bone.r",
+      "Atlas (C1)",
+      "Axis (C2)",
+      "Vertebra C3",
+      "Vertebra C4",
+      "Vertebra C5",
+      "Vertebra C6",
+      "Vertebra C7",
+      "Vertebra T1",
+      "Vertebra T2"
+     ],
+     "orient": [0, 0, 180],
+     "frame": [
+      [-0.075, -0.09, 1.42],
+      [0.075, 0.105, 1.71]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Ethmoid bone",
+        "Frontal bone",
+        "Lacrimal bone.l",
+        "Lacrimal bone.r",
+        "Mandible",
+        "Maxilla.l",
+        "Maxilla.r",
+        "Nasal bone.l",
+        "Nasal bone.r",
+        "Occipital bone",
+        "Palatine bone.l",
+        "Palatine bone.r",
+        "Parietal bone.l",
+        "Parietal bone.r",
+        "Sphenoid bone",
+        "Temporal bone.l",
+        "Temporal bone.r",
+        "Vomer",
+        "Zygomatic bone.l",
+        "Zygomatic bone.r",
+        "Atlas (C1)"
+       ],
+       "pivot": {
+        "xyz": [0.0, 0.0082, 1.5456]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [1.6, 0, 0, 0],
+        [2.6, 0, 0, 25],
+        [3.6, 0, 0, 25],
+        [4.6, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Axis (C2)"
+     ],
+     "pin": {
+      "part": "Axis (C2)",
+      "at": [0.5, 1.0, 0.4]
+     },
+     "focus": {
+      "xyz": [0.0, 0.0082, 1.5456]
+     },
+     "zoom": 0.8,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": [
+       {
+        "text": "AXIS = C2",
+        "when": [
+         "L0+0.5",
+         "L1"
+        ],
+        "pins": [
+         {
+          "part": "Axis (C2)",
+          "at": [0.5, 1.0, 0.4]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "A BEFORE X: C1, C2",
+        "when": [
+         "L1+0.5",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Axis (C2)",
+          "at": [0.5, 1.0, 0.4]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [235, 235, 235]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "yes",
+    "label": "YES JOINT",
+    "chart": [
+     "Yes joint",
+     "skull nods on C1"
+    ],
+    "sound": "none",
+    "lines": [
+     "Yes joint. Your skull nods on the atlas.",
+     "Real name: the [atlanto-occipital](ˌætlæntoʊ ɑːksˈɪpɪɾəl) joint."
+    ],
+    "show": {
+     "model": "neck",
+     "parts": [
+      "Ethmoid bone",
+      "Frontal bone",
+      "Lacrimal bone.l",
+      "Lacrimal bone.r",
+      "Mandible",
+      "Maxilla.l",
+      "Maxilla.r",
+      "Nasal bone.l",
+      "Nasal bone.r",
+      "Occipital bone",
+      "Palatine bone.l",
+      "Palatine bone.r",
+      "Parietal bone.l",
+      "Parietal bone.r",
+      "Sphenoid bone",
+      "Temporal bone.l",
+      "Temporal bone.r",
+      "Vomer",
+      "Zygomatic bone.l",
+      "Zygomatic bone.r",
+      "Atlas (C1)",
+      "Axis (C2)",
+      "Vertebra C3",
+      "Vertebra C4",
+      "Vertebra C5",
+      "Vertebra C6",
+      "Vertebra C7",
+      "Vertebra T1",
+      "Vertebra T2"
+     ],
+     "orient": [0, 0, 90],
+     "frame": [
+      [-0.075, -0.09, 1.42],
+      [0.075, 0.105, 1.71]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Ethmoid bone",
+        "Frontal bone",
+        "Lacrimal bone.l",
+        "Lacrimal bone.r",
+        "Mandible",
+        "Maxilla.l",
+        "Maxilla.r",
+        "Nasal bone.l",
+        "Nasal bone.r",
+        "Occipital bone",
+        "Palatine bone.l",
+        "Palatine bone.r",
+        "Parietal bone.l",
+        "Parietal bone.r",
+        "Sphenoid bone",
+        "Temporal bone.l",
+        "Temporal bone.r",
+        "Vomer",
+        "Zygomatic bone.l",
+        "Zygomatic bone.r"
+       ],
+       "pivot": {
+        "xyz": [0.0, 0.0265, 1.556]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.4, 0, 0, 0],
+        [1.0, 18, 0, 0],
+        [1.6, -8, 0, 0],
+        [2.2, 18, 0, 0],
+        [2.8, -8, 0, 0],
+        [3.4, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Atlas (C1)",
+      "Occipital bone"
+     ],
+     "pin": {
+      "part": "Occipital bone",
+      "at": [0.5, 1.0, 0.2]
+     },
+     "focus": {
+      "xyz": [0.0, 0.0265, 1.556]
+     },
+     "zoom": 0.85,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": [
+       {
+        "text": "SKULL ON C1",
+        "when": [
+         "L0+0.5",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Atlas (C1)",
+          "at": [0.5, 1.0, 0.5]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "no",
+    "label": "NO JOINT",
+    "chart": [
+     "No joint",
+     "C1 turns on C2"
+    ],
+    "sound": "none",
+    "lines": [
+     "No joint. Your skull and atlas turn together on the axis.",
+     "About half of the turning in your neck happens right here.",
+     "Real name: the [atlantoaxial](ˌætlæntoʊˈæksiəl) joint."
+    ],
+    "show": {
+     "model": "neck",
+     "parts": [
+      "Ethmoid bone",
+      "Frontal bone",
+      "Lacrimal bone.l",
+      "Lacrimal bone.r",
+      "Mandible",
+      "Maxilla.l",
+      "Maxilla.r",
+      "Nasal bone.l",
+      "Nasal bone.r",
+      "Occipital bone",
+      "Palatine bone.l",
+      "Palatine bone.r",
+      "Parietal bone.l",
+      "Parietal bone.r",
+      "Sphenoid bone",
+      "Temporal bone.l",
+      "Temporal bone.r",
+      "Vomer",
+      "Zygomatic bone.l",
+      "Zygomatic bone.r",
+      "Atlas (C1)",
+      "Axis (C2)",
+      "Vertebra C3",
+      "Vertebra C4",
+      "Vertebra C5",
+      "Vertebra C6",
+      "Vertebra C7",
+      "Vertebra T1",
+      "Vertebra T2"
+     ],
+     "orient": [25, 0, 160],
+     "frame": [
+      [-0.075, -0.09, 1.42],
+      [0.075, 0.105, 1.71]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Ethmoid bone",
+        "Frontal bone",
+        "Lacrimal bone.l",
+        "Lacrimal bone.r",
+        "Mandible",
+        "Maxilla.l",
+        "Maxilla.r",
+        "Nasal bone.l",
+        "Nasal bone.r",
+        "Occipital bone",
+        "Palatine bone.l",
+        "Palatine bone.r",
+        "Parietal bone.l",
+        "Parietal bone.r",
+        "Sphenoid bone",
+        "Temporal bone.l",
+        "Temporal bone.r",
+        "Vomer",
+        "Zygomatic bone.l",
+        "Zygomatic bone.r",
+        "Atlas (C1)"
+       ],
+       "pivot": {
+        "xyz": [0.0, 0.0082, 1.5456]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.4, 0, 0, 0],
+        [1.3, 0, 0, 35],
+        [2.0, 0, 0, 35],
+        [3.2, 0, 0, -35],
+        [3.9, 0, 0, -35],
+        [5.0, 0, 0, 0],
+        [6.0, 0, 0, 0],
+        [6.8, 0, 0, 30],
+        [7.8, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Atlas (C1)",
+      "Axis (C2)"
+     ],
+     "pin": {
+      "part": "Axis (C2)",
+      "at": [0.5, 1.0, 0.4]
+     },
+     "focus": {
+      "xyz": [0.0, 0.0082, 1.5456]
+     },
+     "zoom": 0.85,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": [
+       {
+        "text": "C1 TURNS ON C2",
+        "when": [
+         "L0+0.5",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Atlas (C1)",
+          "at": [0.5, 1.0, 0.5]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [120, 200, 255]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "dens",
+    "label": "DENS",
+    "chart": [
+     "Dens",
+     "C2's peg"
+    ],
+    "sound": "none",
+    "lines": [
+     "Dens. The peg sticking up from the axis. The atlas turns around it.",
+     "Exam trap: the dens belongs to C2, not C1.",
+     "The atlas is just a ring, with no body."
+    ],
+    "show": {
+     "model": "neck",
+     "parts": [
+      "Atlas (C1)",
+      "Axis (C2)",
+      "Vertebra C3"
+     ],
+     "orient": [55, 0, 180],
+     "frame": [
+      [-0.045, -0.005, 1.49],
+      [0.045, 0.055, 1.556]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Atlas (C1)"
+       ],
+       "pivot": {
+        "xyz": [0.0, 0.0082, 1.5456]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.6, 0, 0, 0],
+        [1.6, 0, 0, 35],
+        [2.6, 0, 0, -35],
+        [3.6, 0, 0, 0],
+        [5.0, 0, 0, 0],
+        [6.0, 0, 0, 30],
+        [7.0, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Axis (C2)"
+     ],
+     "pin": {
+      "part": "Axis (C2)",
+      "at": [0.5, 0.16, 0.95]
+     },
+     "focus": {
+      "xyz": [0.0, 0.0082, 1.5456]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": [
+       {
+        "text": "DENS (C2)",
+        "when": [
+         "L0+0.5",
+         "L1"
+        ],
+        "pins": [
+         {
+          "part": "Axis (C2)",
+          "at": [0.5, 0.16, 0.95]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "NO BODY: A RING",
+        "when": [
+         "L1+0.5",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Atlas (C1)",
+          "at": [0.5, 1.0, 0.5]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "c7",
+    "label": "C7 BUMP",
+    "chart": [
+     "C7",
+     "usually the bump"
+    ],
+    "sound": "none",
+    "lines": [
+     "[C7](sˈiː sˈɛvən). Usually the bump you can feel at the base of your neck.",
+     "Tip your head forward, and it stands out more."
+    ],
+    "show": {
+     "model": "neck",
+     "parts": [
+      "Ethmoid bone",
+      "Frontal bone",
+      "Lacrimal bone.l",
+      "Lacrimal bone.r",
+      "Mandible",
+      "Maxilla.l",
+      "Maxilla.r",
+      "Nasal bone.l",
+      "Nasal bone.r",
+      "Occipital bone",
+      "Palatine bone.l",
+      "Palatine bone.r",
+      "Parietal bone.l",
+      "Parietal bone.r",
+      "Sphenoid bone",
+      "Temporal bone.l",
+      "Temporal bone.r",
+      "Vomer",
+      "Zygomatic bone.l",
+      "Zygomatic bone.r",
+      "Atlas (C1)",
+      "Axis (C2)",
+      "Vertebra C3",
+      "Vertebra C4",
+      "Vertebra C5",
+      "Vertebra C6",
+      "Vertebra C7",
+      "Vertebra T1",
+      "Vertebra T2"
+     ],
+     "orient": [0, 0, 90],
+     "frame": [
+      [-0.075, -0.09, 1.42],
+      [0.075, 0.105, 1.71]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Ethmoid bone",
+        "Frontal bone",
+        "Lacrimal bone.l",
+        "Lacrimal bone.r",
+        "Mandible",
+        "Maxilla.l",
+        "Maxilla.r",
+        "Nasal bone.l",
+        "Nasal bone.r",
+        "Occipital bone",
+        "Palatine bone.l",
+        "Palatine bone.r",
+        "Parietal bone.l",
+        "Parietal bone.r",
+        "Sphenoid bone",
+        "Temporal bone.l",
+        "Temporal bone.r",
+        "Vomer",
+        "Zygomatic bone.l",
+        "Zygomatic bone.r",
+        "Atlas (C1)",
+        "Axis (C2)",
+        "Vertebra C3",
+        "Vertebra C4",
+        "Vertebra C5",
+        "Vertebra C6"
+       ],
+       "pivot": {
+        "xyz": [0.0, 0.012, 1.466]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [1.8, 0, 0, 0],
+        [3.0, 30, 0, 0],
+        [5.0, 30, 0, 0],
+        [6.0, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Vertebra C7"
+     ],
+     "pin": {
+      "part": "Vertebra C7",
+      "at": [0.5, 1.0, 0.5]
+     },
+     "focus": {
+      "part": "Vertebra C7",
+      "at": [0.5, 0.8, 0.5]
+     },
+     "zoom": 0.85,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": [
+       {
+        "text": "THE BUMP: USUALLY C7",
+        "when": [
+         "L0+0.5",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Vertebra C7",
+          "at": [0.5, 1.0, 0.5]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [255, 200, 90]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Which one did *you* have backwards?",
+   "Save this for your practical, and follow for [#43](nˈʌmbɚ fˈɔːɹɾi θɹˈiː).",
+   "Send this to the lab partner who mixes up atlas and axis."
+  ],
+  "grid_title": "ATLAS VS AXIS",
+  "why": "The atlas (C1) is the first cervical vertebra; it supports the skull and is named after the Titan Atlas, who held up the sky in Greek myth. The axis (C2) is the second cervical vertebra. The atlanto-occipital joint, between the occipital condyles of the skull and the atlas, mainly allows nodding (flexion and extension: the 'yes' joint). The atlantoaxial joint, between the atlas and the axis, mainly allows rotation (the 'no' joint) and accounts for about half of the rotation of the neck. The dens (odontoid process) is a tooth-like peg that projects up from the body of the axis; the atlas pivots around it. The atlas has no vertebral body and no spinous process: it is a ring of two arches and two lateral masses, and the dens sits in the front of that ring. C7, the vertebra prominens, has a long spinous process that is usually the bump you can feel at the base of the neck; bending the head forward makes it stand out.",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column",
+   "https://teachmeanatomy.info/neck/bones/cervical-spine/",
+   "https://www.kenhub.com/en/library/anatomy/atlantoaxial-joint"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the lab partner who mixes up atlas and axis 📚",
+  "music": "lofi-2",
+  "caption_extra": "Never Mix Them Up Again #42. Follow for #43 👀",
+  "goal": "study",
+  "caption_first": "Atlas vs axis and 4 more neck facts, shown moving on real bones, for your exam 🦴",
+  "line_gap": 0.32,
+  "flash_close": true,
+  "caption_clear": true,
+  "value": true
+ }
+]
