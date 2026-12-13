@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-13T05:49:24+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/49070473942",
+ "generated_at": "2026-12-13T06:14:42+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/49075609517",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 58,
- "total": 281,
+ "unused": 60,
+ "total": 283,
  "posted": 223,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 96
+   "posted": 98
   }
  },
  "banks": {
@@ -59,11 +59,11 @@
   },
   "chest": {
    "total": 14,
-   "unused": 5
+   "unused": 6
   },
   "thigh": {
    "total": 15,
-   "unused": 6
+   "unused": 7
   },
   "arm": {
    "total": 16,
@@ -103,7 +103,7 @@
    ],
    "date": "2026-12-12",
    "until": "2026-12-16",
-   "left": 0,
+   "left": 1,
    "make_more": true
   },
   {
@@ -131,7 +131,7 @@
    ],
    "date": "2026-12-12",
    "until": "2026-12-16",
-   "left": 36,
+   "left": 33,
    "make_more": false
   },
   {
@@ -558,10 +558,10 @@
   {
    "slot": "2026-12-13T20:00:00-05:00",
    "day": 219,
-   "id": "chest-09",
-   "organ": "chest",
-   "title": "The Rib Cage",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-2000-chest-09.mp4",
+   "id": "fmt-types-33",
+   "organ": null,
+   "title": "Every way you can break your leg: the 6 big ones",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-2000-fmt-types-33.mp4",
    "platforms": [
     "instagram",
     "tiktok",
@@ -572,10 +572,10 @@
   {
    "slot": "2026-12-14T09:30:00-05:00",
    "day": 220,
-   "id": "thigh-09",
-   "organ": "thigh",
-   "title": "Leg Muscles",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-14-0930-thigh-09.mp4",
+   "id": "fmt-types-38",
+   "organ": null,
+   "title": "Every way you can hurt your hand: the 6 big ones",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-14-0930-fmt-types-38.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -585,10 +585,10 @@
   {
    "slot": "2026-12-14T12:30:00-05:00",
    "day": 221,
-   "id": "fmt-types-71",
+   "id": "fmt-types-92",
    "organ": null,
-   "title": "Pitcher's elbow vs tennis elbow: 6 elbow facts you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-14-1230-fmt-types-71.mp4",
+   "title": "Cranial nerves: sensory, motor or both? 6 steps you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-14-1230-fmt-types-92.mp4",
    "platforms": [
     "instagram",
     "tiktok"
