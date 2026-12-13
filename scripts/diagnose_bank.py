@@ -1526,9 +1526,82 @@ sciatica = {
     **STUDY,
 }
 
+# --- 35: the kneecap that slid out (lateral patellar dislocation), the ACL the trap. Dec 13 --------------------------
+# A sequel to fmt-diagnose-23 ("The pop", the ACL), a hit on TikTok: the same twist and pop, a different answer.
+# Shots: the slipped kneecap from the knee hit (fmt-types-17, banks/types/hurt_knee.json), plus a drawn MPFL (the
+# ligament on the kneecap's inner side, which the atlas lacks) that tears as the kneecap slides out to the lateral
+# side (-x on this right knee; +x is medial). The trap shot is fmt-diagnose-23's torn ACL.
+SLIP = type_shot("hurt_knee", "dislocation")
+MPFL = "MPFL"
+MPFL_BAND = {"name": MPFL, "from": {"xyz": [-0.064, -0.02, 0.452]}, "to": {"xyz": [-0.043, 0.012, 0.468]},
+             "width": 0.016, "thick": 0.004}  # forward of the trochlea (the first try, at y -0.006, was buried in it)
+# torn near the thigh bone, so the long stub rides out with the kneecap and shows beside it (the first stills had
+# the tear in the middle: the kneecap's stub hid behind the kneecap)
+MPFL_TEAR = {"part": MPFL, "at": pt(MPFL, [0.7, 0.5, 0.5]), "normal": [1, 0.4, 0], "groups": [1, 0], "gap": 0.006,
+             "delay": 0.18}
+SLIP_TORN = {**SLIP, "bands": SLIP["bands"] + [MPFL_BAND], "tears": [MPFL_TEAR], "lit": ["Patella.r"],
+             "hurt": [MPFL], "pin": pt("Patella.r", [0.0, 0.0, 0.5]), "orient": [0, 0, 10], "zoom": 0.6}
+CAP_SIDE = pt("Patella.r", [0.0, 0.2, 0.5])  # the kneecap's outer edge, where it ends up
+kneecap = {
+    "id": "fmt-diagnose-35",
+    "subtitle": "The kneecap that slid out",
+    "for": "Teen athletes (basketball, soccer, dance, gymnastics), their parents and coaches (a dislocated kneecap is "
+           "most common in teens), and PT, athletic-training and nursing students (patellar dislocation vs an ACL "
+           "tear is a classic twist-and-pop case); they send it to the teammate whose kneecap slipped out and back "
+           "(protect: it still needs a doctor after it slides back, and the trap shows why it isn't the ACL).",
+    "hook_title": "YOU TWISTED AND YOUR KNEE LOOKED WRONG",
+    "lines": {
+        "case": ["You twist on a bent knee and feel a pop.",
+                 "Your knee looks out of shape, then clunks back as you straighten it."],
+        "ask": ["Which structure is it?", "Comment your answer."],
+        "reveal": ["It's C, the kneecap, pushed out of its groove on the thigh bone.",
+                   "It almost always goes outward, tearing a ligament on its inner side.",
+                   "Get it checked by a doctor, even after it slides back."],
+        "trap": ["The [ACL](ˌeɪsˌiːˈɛl) is the trap.", "A twist and a pop fit it too,",
+                 "but an ACL tear is deep inside the knee, and the kneecap stays in place."],
+        "send": ["Send this to the teammate whose kneecap slipped out and back."],
+        "close": CLOSE,
+    },
+    "question": "Which structure is it?",
+    "choices": ["MCL", "ACL", "Kneecap (patella)", "Meniscus"],
+    "answer": "C", "trap": "B",
+    "symptom_label": "A POP, THEN A KNEE OUT OF SHAPE",
+    "answer_label": "KNEECAP (PATELLA) DISLOCATED",
+    "trap_label": "TRAP: ACL",
+    "shows": {
+        # the twist only (the kneecap stays put until the answer, so the case doesn't give it away)
+        "case": show("knee", parts=KNEE_PARTS, orient=[0, 0, 10], frame=KNEE_FRAME,
+                     moves=[{**TWIST[0], "parts": ["Tibia.r", "Fibula.r"]}],
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=CAP_FRONT, zoom=0.6,
+                     **pain(CAP_FRONT, 0.014)),
+        "question": show("knee", parts=KNEE_PARTS, orient=[0, 0, 25], frame=KNEE_FRAME, bands=SLIP["bands"],
+                         pin=CAP_FRONT, zoom=0.75),
+        "answer": SLIP_TORN,
+        "trap": show("knee", parts=ACL_PARTS, smooth=[MM, LM], ghost=["Femur.r"], orient=[0, 0, -25],
+                     frame=ACL_FRAME, moves=TWIST, spans=ACL_SPANS, tears=ACL_TEAR, lit=[ACL], hurt=[ACL],
+                     pin=ACL_PIN, zoom=0.4),
+        "send": {**SLIP_TORN, "orient": [0, 0, 25], "zoom": 0.7},
+    },
+    "why": "A twist on a bent knee (often with the foot planted) can push the kneecap (patella) out of its groove at "
+           "the end of the thigh bone (femur). A dislocated kneecap almost always slides to the outside (laterally), "
+           "and the knee looks deformed; it often slips back into place by itself as the leg is straightened. In "
+           "most first-time dislocations the medial patellofemoral ligament (MPFL), on the kneecap's inner side, "
+           "tears. It is most common in teenagers and young adults. Even if it goes back in, it should be checked by a doctor (the "
+           "joint surfaces can be damaged). The ACL (B) is the trap: a non-contact twist with a pop is also the "
+           "classic ACL story, but the ACL is a ligament deep inside the knee joint, and the kneecap stays in its "
+           "groove.",
+    "hashtags": ["#kneecap", "#patellardislocation", "#kneeinjury", "#anatomy", "#physicaltherapy"],
+    "sources": ["https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/patellar-dislocations",
+                "https://www.nhs.uk/conditions/dislocated-kneecap/",
+                "https://www.orthoinfo.org/diseases--conditions/unstable-kneecap/",
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC7747126"],
+    "send": "Send this to the teammate whose kneecap slipped out and back 🦵",
+    **STUDY,
+}
+
 items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles, runners_knee, shin,
          impingement, pop, groin, rolled, funny, itband,
-         scaphoid, locking, golfer, osgood, spot, sciatica]
+         scaphoid, locking, golfer, osgood, spot, sciatica, kneecap]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)
