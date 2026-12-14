@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-14T05:02:31+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/49211923596",
+ "generated_at": "2026-12-14T05:32:29+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/49220105845",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 57,
- "total": 285,
+ "unused": 60,
+ "total": 288,
  "posted": 228,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 100
+   "posted": 103
   }
  },
  "banks": {
@@ -59,15 +59,15 @@
   },
   "chest": {
    "total": 14,
-   "unused": 5
+   "unused": 6
   },
   "thigh": {
    "total": 15,
-   "unused": 6
+   "unused": 7
   },
   "arm": {
    "total": 16,
-   "unused": 4
+   "unused": 5
   },
   "spine": {
    "total": 14,
@@ -103,7 +103,7 @@
    ],
    "date": "2026-12-13",
    "until": "2026-12-17",
-   "left": 33,
+   "left": 30,
    "make_more": false
   },
   {
@@ -545,10 +545,10 @@
   {
    "slot": "2026-12-14T20:00:00-05:00",
    "day": 224,
-   "id": "chest-09",
-   "organ": "chest",
-   "title": "The Rib Cage",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-14-2000-chest-09.mp4",
+   "id": "fmt-types-34",
+   "organ": null,
+   "title": "Every way you can hurt your thigh: the 5 big ones",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-14-2000-fmt-types-34.mp4",
    "platforms": [
     "instagram",
     "tiktok",
@@ -559,10 +559,10 @@
   {
    "slot": "2026-12-15T09:30:00-05:00",
    "day": 225,
-   "id": "thigh-09",
-   "organ": "thigh",
-   "title": "Leg Muscles",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-15-0930-thigh-09.mp4",
+   "id": "fmt-types-89",
+   "organ": null,
+   "title": "The 5 types of bone and 1 exam trap, in 6 steps you'll never mix up",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-15-0930-fmt-types-89.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -599,10 +599,10 @@
   {
    "slot": "2026-12-15T18:00:00-05:00",
    "day": 228,
-   "id": "arm-12",
-   "organ": "arm",
-   "title": "The Arm",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-15-1800-arm-12.mp4",
+   "id": "fmt-types-90",
+   "organ": null,
+   "title": "Varus vs valgus: 7 parts you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-15-1800-fmt-types-90.mp4",
    "platforms": [
     "instagram",
     "tiktok"
