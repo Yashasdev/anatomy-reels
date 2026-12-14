@@ -3437,6 +3437,7 @@
     "format": "diagnose",
     "music": "ambient-1",
     "gave_up": [
+      "youtube",
       "youtube"
     ]
   },
@@ -3563,6 +3564,7 @@
     "promoted": "2026-12-12",
     "replaced": "fmt-types-38",
     "gave_up": [
+      "youtube",
       "youtube"
     ]
   },
@@ -3723,5 +3725,86 @@
     },
     "kind": "deepdive",
     "music": "drone-A"
+  },
+  {
+    "slot": "2026-12-14T20:00:00-05:00",
+    "day": 224,
+    "id": "chest-09",
+    "organ": "chest",
+    "title": "The Rib Cage",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-14-2000-chest-09.mp4",
+    "video_seconds": 21.81,
+    "buffer": {
+      "instagram": "6b1f784a5f81751efe4c2537",
+      "tiktok": "6b1f784c4e5641fbcc0488d0",
+      "youtube": "6b1f784cbee0e9daae221594"
+    },
+    "music": "ambient-2",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-15T09:30:00-05:00",
+    "day": 225,
+    "id": "thigh-09",
+    "organ": "thigh",
+    "title": "Leg Muscles",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-15-0930-thigh-09.mp4",
+    "video_seconds": 21.98,
+    "buffer": {
+      "instagram": "6b1f784ecc218f1d97e98f53",
+      "tiktok": "6b1f784f5f81751efe4c290b"
+    },
+    "music": "ambient-4",
+    "look": "studio"
+  },
+  {
+    "slot": "2026-12-15T12:30:00-05:00",
+    "day": 226,
+    "id": "fmt-types-47",
+    "organ": null,
+    "title": "Cervical, thoracic, lumbar: 7 spine parts you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-15-1230-fmt-types-47.mp4",
+    "video_seconds": 77.1,
+    "buffer": {
+      "instagram": "6b1f7851cc218f1d97e98f8d",
+      "tiktok": "6b1f78525764005428bdc261"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-5",
+    "hot": "types"
+  },
+  {
+    "slot": "2026-12-15T16:00:00-05:00",
+    "day": 227,
+    "id": "fmt-types-71",
+    "organ": null,
+    "title": "Pitcher's elbow vs tennis elbow: 6 elbow facts you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-15-1600-fmt-types-71.mp4",
+    "video_seconds": 65.37,
+    "buffer": {
+      "instagram": "6b1f78545764005428bdc264",
+      "tiktok": "6b1f7855bee0e9daae2217ad",
+      "youtube": "6b1f78554e5641fbcc048c8c"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-1",
+    "hot": "never-mix-sports"
+  },
+  {
+    "slot": "2026-12-15T18:00:00-05:00",
+    "day": 228,
+    "id": "arm-12",
+    "organ": "arm",
+    "title": "The Arm",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-15-1800-arm-12.mp4",
+    "video_seconds": 22.53,
+    "buffer": {
+      "instagram": "6b1f7857bee0e9daae221906",
+      "tiktok": "6b1f7857409ff95798b0fd34"
+    },
+    "music": "lofi-1",
+    "look": "classic"
   }
 ]
