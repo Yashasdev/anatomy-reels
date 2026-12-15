@@ -3565,6 +3565,7 @@
     "replaced": "fmt-types-38",
     "gave_up": [
       "youtube",
+      "youtube",
       "youtube"
     ]
   },
@@ -3815,5 +3816,85 @@
     "music": "lofi-4",
     "promoted": "2026-12-14",
     "replaced": "arm-12"
+  },
+  {
+    "slot": "2026-12-15T20:00:00-05:00",
+    "day": 229,
+    "id": "chest-09",
+    "organ": "chest",
+    "title": "The Rib Cage",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-15-2000-chest-09.mp4",
+    "video_seconds": 21.81,
+    "buffer": {
+      "instagram": "6b21207dbc6befd01e34b87c",
+      "tiktok": "6b21207ebc6befd01e34b87f"
+    },
+    "music": "ambient-2",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-16T09:30:00-05:00",
+    "day": 230,
+    "id": "thigh-09",
+    "organ": "thigh",
+    "title": "Leg Muscles",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-16-0930-thigh-09.mp4",
+    "video_seconds": 21.98,
+    "buffer": {
+      "instagram": "6b21207fe5b7d3c7aa635d0a",
+      "tiktok": "6b212080314c0cecc5dea689"
+    },
+    "music": "pop-3",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-16T12:30:00-05:00",
+    "day": 231,
+    "id": "fmt-types-49",
+    "organ": null,
+    "title": "True vs false ribs: 7 rib cage parts you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-16-1230-fmt-types-49.mp4",
+    "video_seconds": 68.33,
+    "buffer": {
+      "instagram": "6b212083bc6befd01e34b8a2",
+      "tiktok": "6b212083cd457ad548a37034"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-7",
+    "hot": "types"
+  },
+  {
+    "slot": "2026-12-16T16:00:00-05:00",
+    "day": 232,
+    "id": "fmt-diagnose-27",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-16-1600-fmt-diagnose-27.mp4",
+    "video_seconds": 35.13,
+    "buffer": {
+      "instagram": "6b212085bc6befd01e34b8ae",
+      "tiktok": "6b2120869bb8b8b7a6aa0c40",
+      "youtube": "6b212086bc6befd01e34b8b8"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "ambient-1",
+    "hot": "diagnose"
+  },
+  {
+    "slot": "2026-12-16T18:00:00-05:00",
+    "day": 233,
+    "id": "dd-onetake-achilles",
+    "organ": null,
+    "title": "One snapped Achilles tendon. One take.",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-16-1800-dd-onetake-achilles.mp4",
+    "video_seconds": 65.43,
+    "buffer": {
+      "instagram": "6b212088cd457ad548a3712d",
+      "tiktok": "6b2120899bb8b8b7a6aa0d66"
+    },
+    "kind": "deepdive",
+    "music": "drone-A"
   }
 ]
