@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-15T11:12:19+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/49522446817",
+ "generated_at": "2026-12-15T11:15:41+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/49527252404",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 58,
- "total": 291,
+ "unused": 59,
+ "total": 292,
  "posted": 233,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 105
+   "posted": 106
   }
  },
  "banks": {
@@ -59,7 +59,7 @@
   },
   "chest": {
    "total": 14,
-   "unused": 5
+   "unused": 6
   },
   "thigh": {
    "total": 15,
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-15",
    "until": "2026-12-19",
-   "left": 29,
+   "left": 28,
    "make_more": false
   },
   {
@@ -544,10 +544,10 @@
   {
    "slot": "2026-12-15T20:00:00-05:00",
    "day": 229,
-   "id": "chest-09",
-   "organ": "chest",
-   "title": "The Rib Cage",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-15-2000-chest-09.mp4",
+   "id": "fmt-types-100",
+   "organ": null,
+   "title": "Top 5 sports hardest on your lower back (our ranking)",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-15-2000-fmt-types-100.mp4",
    "platforms": [
     "instagram",
     "tiktok"
