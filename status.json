@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-16T07:04:38+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/49735823587",
+ "generated_at": "2026-12-16T07:28:05+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/49743912277",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 56,
- "total": 294,
+ "unused": 58,
+ "total": 296,
  "posted": 238,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 108
+   "posted": 110
   }
  },
  "banks": {
@@ -71,11 +71,11 @@
   },
   "spine": {
    "total": 14,
-   "unused": 4
+   "unused": 5
   },
   "hand": {
    "total": 16,
-   "unused": 6
+   "unused": 7
   },
   "shoulder": {
    "total": 7,
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-15",
    "until": "2026-12-19",
-   "left": 27,
+   "left": 25,
    "make_more": false
   },
   {
@@ -555,10 +555,10 @@
   {
    "slot": "2026-12-17T09:30:00-05:00",
    "day": 235,
-   "id": "spine-10",
-   "organ": "spine",
-   "title": "The Spine",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-0930-spine-10.mp4",
+   "id": "fmt-types-93",
+   "organ": null,
+   "title": "Broca vs Wernicke: 6 brain parts you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-0930-fmt-types-93.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -595,10 +595,10 @@
   {
    "slot": "2026-12-17T18:00:00-05:00",
    "day": 238,
-   "id": "hand-10",
-   "organ": "hand",
-   "title": "The Hand",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-1800-hand-10.mp4",
+   "id": "fmt-types-96",
+   "organ": null,
+   "title": "Top 5 most painful tendons to tear (our ranking)",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-1800-fmt-types-96.mp4",
    "platforms": [
     "instagram",
     "tiktok"
