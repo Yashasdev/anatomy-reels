@@ -1260,7 +1260,7 @@ def word_check(q: dict) -> list[tuple[str, str]]:
             "palmer": "palmar", "planter": "plantar", "parasagital": "parasagittal", "vs": "versus",
             "semitendinosis": "semitendinosus", "semimembranosis": "semimembranosus",
             "milk": "milc", "maleoli": "malleoli", "bancart": "bankart", "aduction": "adduction",
-            "spondylolisis": "spondylolysis", "disk": "disc",
+            "spondylolisis": "spondylolysis", "disk": "disc", "disks": "discs",  # disc's (fmt-types-110) is heard "disk's"
             "supraspinus": "supraspinous", "infraspinus": "infraspinous", "spinus": "spinous",
             "whole": "hole", "illium": "ilium", "ileum": "ilium", "eye": "i", "synthesis": "symphysis",
             "optirator": "obturator", "upturator": "obturator", "4amen": "foramen", "halex": "hallux",
@@ -1307,6 +1307,8 @@ def word_check(q: dict) -> list[tuple[str, str]]:
         got = heard(wav)
         # a countdown number voiced bare ("[#5](fˈaɪv)": "Five, choking") is heard as the number alone
         bare = re.sub(r"\[#(\d+)\]\((\S+?)\)", lambda m: m.group(1) if NUMBER_PH.get(int(m.group(1))) == m.group(2) else m.group(0), line)
+        # and a list count shown as "1/5" but voiced as the number ("[1/5](wˈʌn)", fmt-types-109 and 110) as that number
+        bare = re.sub(r"\[(\d+)/\d+\]\((\S+?)\)", lambda m: m.group(1) if NUMBER_PH.get(int(m.group(1))) == m.group(2) else m.group(0), bare)
         ok = norm(shown(bare)) == norm(got)
         print(f"{'ok ' if ok else 'XX '} {sec:4.1f}s  {shown(line)}\n          heard: {got}", flush=True)
         if not ok:

@@ -1,0 +1,754 @@
+[
+ {
+  "id": "fmt-types-109",
+  "scene": "parts",
+  "experiment": "5 habits",
+  "for": "Gym-goers, athletes, people in heels and PT, nursing and A&P students: five things nearly everyone does, each shown as the load it puts on a real 3D knee (the MCL and ACL, the meniscus, the kneecap, the inner side). They send it to the gym partner whose knees cave in on squats (here is what that does), and the closing grid of all five is the screenshot.",
+  "title": "5 everyday habits your knees hate",
+  "question": "Which one do you do every day?",
+  "hook": "Your knees hate these 5 everyday habits.",
+  "hook_title": "5 HABITS YOUR KNEES HATE",
+  "intro": "5 habits, and what each one loads.",
+  "skip_intro": true,
+  "flash": [
+   "cave",
+   "twist",
+   "stairs",
+   "heels",
+   "weight"
+  ],
+  "types": [
+   {
+    "name": "cave",
+    "label": "1/5 CAVING IN",
+    "chart": [
+     "Knees caving in",
+     "MCL and ACL"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[1/5](wˈʌn), caving in. When you land or squat, your knees drop inward.",
+     "That stretches the MCL, the ligament on the inner side.",
+     "And it can put extra strain on the ACL inside the knee."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r",
+      "Superficial part of tibial collateral ligament.r",
+      "Anterior cruciate ligament.r"
+     ],
+     "orient": [0, 0, -15],
+     "frame": [
+      [-0.15, -0.03, 0.33],
+      [-0.02, 0.08, 0.55]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [-0.088, 0.028, 0.455]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0.2, 0, 0, 0, 0, 0, 0],
+        [0.65, 12, 9, 0, 0, 0, 0],
+        [1.35, 12, 9, 0, 0, 0, 0],
+        [1.9000000000000001, 0, 0, 0, 0, 0, 0],
+        [2.6, 0, 0, 0, 0, 0, 0],
+        [3.0500000000000003, 12, 9, 0, 0, 0, 0],
+        [3.75, 12, 9, 0, 0, 0, 0],
+        [4.3, 0, 0, 0, 0, 0, 0],
+        [5.0, 0, 0, 0, 0, 0, 0],
+        [5.45, 12, 9, 0, 0, 0, 0],
+        [6.15, 12, 9, 0, 0, 0, 0],
+        [6.7, 0, 0, 0, 0, 0, 0],
+        [7.4, 0, 0, 0, 0, 0, 0],
+        [7.8500000000000005, 12, 9, 0, 0, 0, 0],
+        [8.55, 12, 9, 0, 0, 0, 0],
+        [9.100000000000001, 0, 0, 0, 0, 0, 0],
+        [9.8, 0, 0, 0, 0, 0, 0],
+        [10.25, 12, 9, 0, 0, 0, 0],
+        [10.95, 12, 9, 0, 0, 0, 0],
+        [11.5, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Superficial part of tibial collateral ligament.r",
+      "Anterior cruciate ligament.r"
+     ],
+     "pin": {
+      "part": "Superficial part of tibial collateral ligament.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "focus": {
+      "xyz": [-0.088, 0.028, 0.455]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.2,
+     "organ": {
+      "notes": [
+       {
+        "text": "MCL STRETCHED",
+        "when": [
+         "L2",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Superficial part of tibial collateral ligament.r",
+          "at": [0.5, 0.5, 0.5]
+         }
+        ],
+        "place": [540, 1040],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "ACL UNDER STRAIN",
+        "when": [
+         "L3",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Anterior cruciate ligament.r",
+          "at": [0.5, 0.5, 0.5]
+         }
+        ],
+        "place": [380, 1150],
+        "color": [120, 200, 255]
+       }
+      ]
+     },
+     "chart_frame": [
+      [-0.155, -0.02, 0.38],
+      [-0.055, 0.07, 0.5]
+     ],
+     "spans": [
+      {
+       "part": "Superficial part of tibial collateral ligament.r",
+       "from": {
+        "part": "Superficial part of tibial collateral ligament.r",
+        "at": [0.5, 0.5, 1.0]
+       },
+       "to": {
+        "part": "Superficial part of tibial collateral ligament.r",
+        "at": [0.5, 0.5, 0.0],
+        "group": 1
+       }
+      },
+      {
+       "part": "Anterior cruciate ligament.r",
+       "from": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [0.2, 0.9, 1.0]
+       },
+       "to": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [0.6, 0.1, 0.0],
+        "group": 1
+       }
+      }
+     ],
+     "ghost": [
+      "Femur.r"
+     ],
+     "ghost_alpha": 0.35,
+     "impacts": [0.2],
+     "clear_parts": [
+      "Superficial part of tibial collateral ligament.r",
+      "Anterior cruciate ligament.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ]
+    }
+   },
+   {
+    "name": "twist",
+    "label": "2/5 PLANTED TWIST",
+    "chart": [
+     "Planted twist",
+     "the meniscus"
+    ],
+    "sound": "none",
+    "lines": [
+     "[2/5](tˈuː), twisting on a planted foot. Your foot stays put, your body turns.",
+     "The [meniscus](mənˈɪskəs), the knee's cushion, gets squeezed and twisted.",
+     "Pivoting like this is a common way it [tears](tˈɛɹz)."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [28, 0, -25],
+     "frame": [
+      [-0.14, -0.02, 0.36],
+      [-0.02, 0.08, 0.52]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Femur.r"
+       ],
+       "pivot": {
+        "xyz": [-0.078, 0.035, 0.43]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0.3, 0, 0, 0, 0, 0, 0],
+        [0.8, 0, 0, 16, 0, 0, -0.0015],
+        [1.4, 0, 0, 16, 0, 0, -0.0015],
+        [2.0, 0, 0, 0, 0, 0, 0],
+        [2.4, 0, 0, 0, 0, 0, 0],
+        [2.9, 0, 0, 16, 0, 0, -0.0015],
+        [3.5, 0, 0, 16, 0, 0, -0.0015],
+        [4.1, 0, 0, 0, 0, 0, 0],
+        [4.5, 0, 0, 0, 0, 0, 0],
+        [5.0, 0, 0, 16, 0, 0, -0.0015],
+        [5.6, 0, 0, 16, 0, 0, -0.0015],
+        [6.199999999999999, 0, 0, 0, 0, 0, 0],
+        [6.6, 0, 0, 0, 0, 0, 0],
+        [7.1, 0, 0, 16, 0, 0, -0.0015],
+        [7.699999999999999, 0, 0, 16, 0, 0, -0.0015],
+        [8.299999999999999, 0, 0, 0, 0, 0, 0],
+        [8.7, 0, 0, 0, 0, 0, 0],
+        [9.2, 0, 0, 16, 0, 0, -0.0015],
+        [9.799999999999999, 0, 0, 16, 0, 0, -0.0015],
+        [10.399999999999999, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "pin": {
+      "part": "Medial meniscus.r",
+      "at": [1.0, 0.5, 0.8]
+     },
+     "focus": {
+      "xyz": [-0.078, 0.035, 0.43]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.2,
+     "organ": {
+      "notes": [
+       {
+        "text": "MENISCUS SQUEEZED",
+        "when": [
+         "L2",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Medial meniscus.r",
+          "at": [0.8, 0.3, 0.8]
+         }
+        ],
+        "place": [560, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     },
+     "chart_frame": [
+      [-0.13, -0.02, 0.38],
+      [-0.03, 0.07, 0.5]
+     ],
+     "ghost": [
+      "Femur.r"
+     ],
+     "ghost_alpha": 0.3,
+     "hurt": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "pulse": 0.9,
+     "clear_parts": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ]
+    }
+   },
+   {
+    "name": "stairs",
+    "label": "3/5 DOWN STAIRS",
+    "chart": [
+     "Down stairs",
+     "more knee force"
+    ],
+    "sound": "none",
+    "lines": [
+     "[3/5](θɹˈiː), going downstairs. Your thigh muscle works hard to control each step.",
+     "Knee forces are higher going downstairs than walking on flat ground."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [0, 0, 70],
+     "frame": [
+      [-0.14, -0.03, 0.32],
+      [-0.03, 0.08, 0.57]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [-0.088, 0.028, 0.455]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0.2, 0, 0, 0, 0, 0, 0],
+        [1.1, 45, 0, 0, 0, 0, 0],
+        [1.2000000000000002, 45, 0, 0, 0, 0, 0],
+        [1.6500000000000001, 0, 0, 0, 0, 0, 0],
+        [1.8, 0, 0, 0, 0, 0, 0],
+        [2.7, 45, 0, 0, 0, 0, 0],
+        [2.8000000000000003, 45, 0, 0, 0, 0, 0],
+        [3.2500000000000004, 0, 0, 0, 0, 0, 0],
+        [3.4, 0, 0, 0, 0, 0, 0],
+        [4.3, 45, 0, 0, 0, 0, 0],
+        [4.3999999999999995, 45, 0, 0, 0, 0, 0],
+        [4.85, 0, 0, 0, 0, 0, 0],
+        [5.0, 0, 0, 0, 0, 0, 0],
+        [5.9, 45, 0, 0, 0, 0, 0],
+        [6.0, 45, 0, 0, 0, 0, 0],
+        [6.45, 0, 0, 0, 0, 0, 0],
+        [6.6, 0, 0, 0, 0, 0, 0],
+        [7.5, 45, 0, 0, 0, 0, 0],
+        [7.6, 45, 0, 0, 0, 0, 0],
+        [8.049999999999999, 0, 0, 0, 0, 0, 0],
+        [8.2, 0, 0, 0, 0, 0, 0],
+        [9.1, 45, 0, 0, 0, 0, 0],
+        [9.2, 45, 0, 0, 0, 0, 0],
+        [9.649999999999999, 0, 0, 0, 0, 0, 0]
+       ]
+      },
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [-0.088, 0.028, 0.455]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0.2, 0, 0, 0, 0, 0, 0],
+        [1.1, 32, 0, 0, 0, 0, 0],
+        [1.2000000000000002, 32, 0, 0, 0, 0, 0],
+        [1.6500000000000001, 0, 0, 0, 0, 0, 0],
+        [1.8, 0, 0, 0, 0, 0, 0],
+        [2.7, 32, 0, 0, 0, 0, 0],
+        [2.8000000000000003, 32, 0, 0, 0, 0, 0],
+        [3.2500000000000004, 0, 0, 0, 0, 0, 0],
+        [3.4, 0, 0, 0, 0, 0, 0],
+        [4.3, 32, 0, 0, 0, 0, 0],
+        [4.3999999999999995, 32, 0, 0, 0, 0, 0],
+        [4.85, 0, 0, 0, 0, 0, 0],
+        [5.0, 0, 0, 0, 0, 0, 0],
+        [5.9, 32, 0, 0, 0, 0, 0],
+        [6.0, 32, 0, 0, 0, 0, 0],
+        [6.45, 0, 0, 0, 0, 0, 0],
+        [6.6, 0, 0, 0, 0, 0, 0],
+        [7.5, 32, 0, 0, 0, 0, 0],
+        [7.6, 32, 0, 0, 0, 0, 0],
+        [8.049999999999999, 0, 0, 0, 0, 0, 0],
+        [8.2, 0, 0, 0, 0, 0, 0],
+        [9.1, 32, 0, 0, 0, 0, 0],
+        [9.2, 32, 0, 0, 0, 0, 0],
+        [9.649999999999999, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "pin": {
+      "part": "Lateral meniscus.r",
+      "at": [0.1, 0.5, 0.5]
+     },
+     "focus": {
+      "xyz": [-0.078, 0.035, 0.43]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.2,
+     "organ": {
+      "notes": [
+       {
+        "text": "KNEE FORCE UP",
+        "when": [
+         "L2",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Lateral meniscus.r",
+          "at": [0.1, 0.5, 0.5]
+         }
+        ],
+        "place": [560, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     },
+     "chart_frame": [
+      [-0.13, -0.02, 0.38],
+      [-0.03, 0.07, 0.5]
+     ],
+     "bands": [
+      {
+       "name": "Thigh tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [0.5, 0.1, 0.95]
+       },
+       "to": {
+        "part": "Femur.r",
+        "at": [0.5, 0.0, 0.24]
+       },
+       "width": 0.022,
+       "thick": 0.0045,
+       "kind": "ligament"
+      },
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [0.5, 0.1, 0.05]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [0.42, 0.0, 0.86]
+       },
+       "width": 0.022,
+       "thick": 0.0045,
+       "kind": "ligament"
+      }
+     ],
+     "hurt": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "pulse": 1.2,
+     "ghost": [
+      "Femur.r"
+     ],
+     "ghost_alpha": 0.35,
+     "clear_parts": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r",
+      "Patella.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ]
+    }
+   },
+   {
+    "name": "heels",
+    "label": "4/5 HIGH HEELS",
+    "chart": [
+     "High heels",
+     "inner knee load"
+    ],
+    "sound": "none",
+    "lines": [
+     "[4/5](fˈɔːɹ), high heels.",
+     "In one study, they put more force on the inner side of the knee.",
+     "That's the side where arthritis in the knee most often shows up."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [0, 0, -40],
+     "frame": [
+      [-0.14, -0.03, 0.34],
+      [-0.02, 0.08, 0.54]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [-0.088, 0.028, 0.455]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.3, 0, 0, 0],
+        [1.3, 10, -3, 0],
+        [9, 10, -3, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Medial meniscus.r"
+     ],
+     "pin": {
+      "part": "Medial meniscus.r",
+      "at": [0.9, 0.5, 0.5]
+     },
+     "focus": {
+      "part": "Medial meniscus.r",
+      "at": [0.7, 0.5, 0.5]
+     },
+     "zoom": 0.4,
+     "chart_t": 1.2,
+     "organ": {
+      "notes": [
+       {
+        "text": "INNER SIDE: MORE LOAD",
+        "when": [
+         "L1+1.0",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Medial meniscus.r",
+          "at": [0.9, 0.5, 0.5]
+         }
+        ],
+        "place": [540, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     },
+     "chart_frame": [
+      [-0.13, -0.02, 0.38],
+      [-0.03, 0.07, 0.5]
+     ],
+     "hurt": [
+      "Medial meniscus.r"
+     ],
+     "pulse": 1.0,
+     "clear_parts": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ]
+    }
+   },
+   {
+    "name": "weight",
+    "label": "5/5 EXTRA WEIGHT",
+    "chart": [
+     "Extra weight",
+     "1 lb lost = ~4 lb"
+    ],
+    "sound": "none",
+    "lines": [
+     "[5/5](fˈaɪv), extra body weight. It loads your knee with every step.",
+     "In one study of people with arthritis in the knee,",
+     "each pound lost took about four pounds of load off the knee per step."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [0, 0, -10],
+     "frame": [
+      [-0.15, -0.03, 0.32],
+      [-0.02, 0.08, 0.56]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Femur.r",
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [-0.088, 0.028, 0.455]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0.25, 0, 0, 0, 0, 0, 0],
+        [0.38, 0, 0, 0, 0, 0, -0.0025],
+        [0.6, 0, 0, 0, 0, 0, 0],
+        [0.95, 0, 0, 0, 0, 0, 0],
+        [1.08, 0, 0, 0, 0, 0, -0.0025],
+        [1.3, 0, 0, 0, 0, 0, 0],
+        [1.65, 0, 0, 0, 0, 0, 0],
+        [1.78, 0, 0, 0, 0, 0, -0.0025],
+        [2.0, 0, 0, 0, 0, 0, 0],
+        [2.35, 0, 0, 0, 0, 0, 0],
+        [2.48, 0, 0, 0, 0, 0, -0.0025],
+        [2.6999999999999997, 0, 0, 0, 0, 0, 0],
+        [3.0500000000000003, 0, 0, 0, 0, 0, 0],
+        [3.18, 0, 0, 0, 0, 0, -0.0025],
+        [3.4, 0, 0, 0, 0, 0, 0],
+        [3.75, 0, 0, 0, 0, 0, 0],
+        [3.88, 0, 0, 0, 0, 0, -0.0025],
+        [4.1, 0, 0, 0, 0, 0, 0],
+        [4.45, 0, 0, 0, 0, 0, 0],
+        [4.58, 0, 0, 0, 0, 0, -0.0025],
+        [4.8, 0, 0, 0, 0, 0, 0],
+        [5.15, 0, 0, 0, 0, 0, 0],
+        [5.28, 0, 0, 0, 0, 0, -0.0025],
+        [5.5, 0, 0, 0, 0, 0, 0],
+        [5.8500000000000005, 0, 0, 0, 0, 0, 0],
+        [5.98, 0, 0, 0, 0, 0, -0.0025],
+        [6.2, 0, 0, 0, 0, 0, 0],
+        [6.55, 0, 0, 0, 0, 0, 0],
+        [6.68, 0, 0, 0, 0, 0, -0.0025],
+        [6.8999999999999995, 0, 0, 0, 0, 0, 0],
+        [7.25, 0, 0, 0, 0, 0, 0],
+        [7.38, 0, 0, 0, 0, 0, -0.0025],
+        [7.6, 0, 0, 0, 0, 0, 0],
+        [7.95, 0, 0, 0, 0, 0, 0],
+        [8.08, 0, 0, 0, 0, 0, -0.0025],
+        [8.3, 0, 0, 0, 0, 0, 0],
+        [8.649999999999999, 0, 0, 0, 0, 0, 0],
+        [8.78, 0, 0, 0, 0, 0, -0.0025],
+        [9.0, 0, 0, 0, 0, 0, 0],
+        [9.35, 0, 0, 0, 0, 0, 0],
+        [9.48, 0, 0, 0, 0, 0, -0.0025],
+        [9.700000000000001, 0, 0, 0, 0, 0, 0],
+        [10.049999999999999, 0, 0, 0, 0, 0, 0],
+        [10.18, 0, 0, 0, 0, 0, -0.0025],
+        [10.4, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "pin": {
+      "part": "Medial meniscus.r",
+      "at": [0.9, 0.2, 0.5]
+     },
+     "focus": {
+      "xyz": [-0.078, 0.035, 0.43]
+     },
+     "zoom": 0.6,
+     "chart_t": 1.2,
+     "organ": {
+      "notes": [
+       {
+        "text": "EACH POUND LOST:\n~4 LB LESS PER STEP",
+        "when": [
+         "L2",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Lateral meniscus.r",
+          "at": [0.2, 0.2, 0.5]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [255, 200, 90]
+       }
+      ]
+     },
+     "chart_frame": [
+      [-0.13, -0.02, 0.38],
+      [-0.03, 0.07, 0.5]
+     ],
+     "impacts": [0.3],
+     "ghost": [
+      "Femur.r"
+     ],
+     "ghost_alpha": 0.35,
+     "clear_parts": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ]
+    }
+   }
+  ],
+  "outro": [
+   "Which one do *you* do every day?",
+   "Save this, and follow for the next one.",
+   "Send this to the gym partner whose knees cave in on squats."
+  ],
+  "grid_title": "5 HABITS YOUR KNEES HATE",
+  "why": "What each habit loads. Knees caving in (knee valgus) when landing or squatting stretches the medial collateral ligament (MCL) on the inner side and can put extra strain on the ACL. Twisting on a planted foot squeezes and twists the meniscus between the thigh bone and the shin bone; pivoting is a common way it tears. Going downstairs, the thigh muscles work hard to control each step, and knee forces measured with instrumented knee implants are higher than in level walking. In one study (Kerrigan 1998), high-heeled shoes put more force on the inner (medial) side of the knee, the side where knee osteoarthritis most often shows up. In one study of older adults with knee osteoarthritis (Messier 2005), each pound of weight lost went with about four pounds less load on the knee per step.",
+  "hashtags": [
+   "#knees",
+   "#kneepain",
+   "#anatomy",
+   "#physicaltherapy",
+   "#acl"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/collateral-ligament-injuries/",
+   "https://www.orthoinfo.org/en/diseases--conditions/anterior-cruciate-ligament-acl-injuries/",
+   "https://www.orthoinfo.org/en/diseases--conditions/meniscus-tears/",
+   "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0086035",
+   "https://strathprints.strath.ac.uk/id/eprint/37368",
+   "https://europepmc.org/article/MED/9593411",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6594508",
+   "https://europepmc.org/article/MED/15986358"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the gym partner whose knees cave in on squats 🦵",
+  "music": "lofi-3",
+  "caption_first": "5 everyday habits your knees hate, and what each one loads inside the knee 🦵",
+  "caption_extra": "Follow for the next one 👀",
+  "goal": "study",
+  "value": true,
+  "line_gap": 0.32,
+  "flash_close": true,
+  "caption_clear": true
+ }
+]
