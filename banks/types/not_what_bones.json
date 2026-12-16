@@ -1,0 +1,499 @@
+[
+ {
+  "id": "fmt-types-108",
+  "scene": "parts",
+  "for": "Anyone who assumes every bone is joined to another bone, plus A&P and nursing students who are tested on these exceptions. They send it to the friend who points at their kneecap (help: each bone shown on the 3D body with its surprise), and the closing grid is a screenshot of all five.",
+  "experiment": "not where you think",
+  "title": "5 bones that are not what you think",
+  "question": "Which bone surprised you most?",
+  "hook": "Your kneecap isn't attached to any other bone.",
+  "hook_title": "NOT WHAT YOU THINK",
+  "intro": "5 bones, and what they really are.",
+  "flash": [
+   "kneecap",
+   "hyoid",
+   "collarbone",
+   "blade"
+  ],
+  "types": [
+   {
+    "name": "kneecap",
+    "label": "KNEECAP",
+    "chart": [
+     "Kneecap",
+     "inside a tendon"
+    ],
+    "sound": "none",
+    "lines": [
+     "Kneecap. People think it's attached to the knee bones.",
+     "No bone attaches to it. It sits inside the tendon of your thigh muscle.",
+     "That makes it a sesamoid bone."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [0, 0, 25],
+     "frame": [
+      [-0.14, -0.02, 0.32],
+      [-0.03, 0.07, 0.57]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [-0.088, 0.028, 0.455]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [1.0, 0, 0, 0],
+        [2.4, 50, 0, 0],
+        [3.6, 0, 0, 0],
+        [4.8, 50, 0, 0],
+        [6.0, 0, 0, 0]
+       ]
+      },
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [-0.088, 0.028, 0.455]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [1.0, 0, 0, 0],
+        [2.4, 35, 0, 0],
+        [3.6, 0, 0, 0],
+        [4.8, 35, 0, 0],
+        [6.0, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Patella.r"
+     ],
+     "pin": {
+      "part": "Patella.r",
+      "at": [0.5, 0.0, 0.5]
+     },
+     "focus": {
+      "part": "Patella.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": [
+       {
+        "text": "INSIDE THE QUAD TENDON",
+        "when": [
+         "L1+0.4",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Patella.r",
+          "at": [0.5, 0.0, 0.5]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [255, 220, 120]
+       }
+      ]
+     },
+     "bands": [
+      {
+       "name": "Thigh tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [0.5, 0.1, 0.95]
+       },
+       "to": {
+        "part": "Femur.r",
+        "at": [0.5, 0.0, 0.24]
+       },
+       "width": 0.022,
+       "thick": 0.0045,
+       "kind": "ligament"
+      },
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [0.5, 0.1, 0.05]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [0.42, 0.0, 0.86]
+       },
+       "width": 0.022,
+       "thick": 0.0045,
+       "kind": "ligament"
+      }
+     ]
+    }
+   },
+   {
+    "name": "hyoid",
+    "label": "HYOID",
+    "chart": [
+     "Hyoid",
+     "joins no bone"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Hyoid](hˈaɪˌɔɪd). Most people think every bone joins another.",
+     "This one forms no joint. Muscles and ligaments hang it in your neck.",
+     "It lifts when you swallow."
+    ],
+    "show": {
+     "model": "airway",
+     "parts": [
+      "Mandible",
+      "Hyoid bone",
+      "Thyroid cartilage",
+      "Cricoid cartilage",
+      "Trachea",
+      "Vertebra C3",
+      "Vertebra C4",
+      "Vertebra C5",
+      "Vertebra C6",
+      "Vertebra C7"
+     ],
+     "orient": [0, 0, 90],
+     "frame": [
+      [-0.06, -0.09, 1.4],
+      [0.06, 0.04, 1.6]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Hyoid bone",
+        "Thyroid cartilage",
+        "Cricoid cartilage",
+        "Trachea"
+       ],
+       "pivot": {
+        "xyz": [0.0, -0.02, 1.5]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [2.0, 0, 0, 0, 0, 0, 0],
+        [2.6, 0, 0, 0, 0, 0, 0.012],
+        [3.6, 0, 0, 0, 0, 0, 0.012],
+        [4.2, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Hyoid bone"
+     ],
+     "pin": {
+      "part": "Hyoid bone",
+      "at": [0.5, 0.0, 0.5]
+     },
+     "focus": {
+      "part": "Hyoid bone",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.6,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": [
+       {
+        "text": "JOINS NO OTHER BONE",
+        "when": [
+         "L1+0.4",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Hyoid bone",
+          "at": [0.5, 0.0, 0.5]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [120, 200, 255]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "collarbone",
+    "label": "COLLARBONE",
+    "chart": [
+     "Collarbone",
+     "S-shaped"
+    ],
+    "sound": "none",
+    "lines": [
+     "Collarbone. People think it's straight.",
+     "It's curved like an S.",
+     "It's the only bony link between your arm and your body."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Manubrium of sternum",
+      "First rib.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [-90, 0, 0],
+     "frame": [
+      [-0.26, -0.12, 1.28],
+      [0.04, 0.12, 1.46]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Clavicle.r",
+        "Scapula.r",
+        "Humerus.r"
+       ],
+       "pivot": {
+        "xyz": [-0.022, -0.03, 1.41]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [1.0, 0, 0, 0],
+        [2.2, 0, 0, 10],
+        [3.4, 0, 0, -8],
+        [4.6, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Clavicle.r"
+     ],
+     "pin": {
+      "part": "Clavicle.r",
+      "at": [0.5, 0.5, 0.9]
+     },
+     "focus": {
+      "part": "Clavicle.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.6,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": [
+       {
+        "text": "S-SHAPED, NOT STRAIGHT",
+        "when": [
+         "L1+0.4",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Clavicle.r",
+          "at": [0.5, 0.5, 0.9]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [255, 200, 90]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "blade",
+    "label": "SHOULDER BLADE",
+    "chart": [
+     "Shoulder blade",
+     "glides on muscle"
+    ],
+    "sound": "none",
+    "lines": [
+     "Shoulder blade. People think it's attached to the ribs.",
+     "It has no bony joint with them.",
+     "It glides over your ribs on muscle."
+    ],
+    "show": {
+     "model": "skeleton",
+     "parts": [
+      "First rib.r",
+      "Second rib.r",
+      "Third rib.r",
+      "Fourth rib.r",
+      "Fifth rib.r",
+      "Sixth rib.r",
+      "Seventh rib.r",
+      "Eighth rib.r",
+      "Vertebra T1",
+      "Vertebra T2",
+      "Vertebra T3",
+      "Vertebra T4",
+      "Vertebra T5",
+      "Vertebra T6",
+      "Vertebra T7",
+      "Vertebra T8",
+      "Vertebra T9",
+      "Scapula.r",
+      "Clavicle.r",
+      "Humerus.r"
+     ],
+     "orient": [0, 0, 180],
+     "frame": [
+      [-0.2, -0.02, 1.15],
+      [0.04, 0.14, 1.46]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Scapula.r",
+        "Clavicle.r",
+        "Humerus.r"
+       ],
+       "pivot": {
+        "xyz": [-0.11, 0.06, 1.33]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [1.2, 0, 0, 0, 0, 0, 0],
+        [2.2, 0, 0, 0, -0.01, 0.006, 0.03],
+        [3.4, 0, 0, 0, 0, 0, 0],
+        [4.4, 0, 0, 0, -0.01, 0.006, -0.02],
+        [5.6, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Scapula.r"
+     ],
+     "pin": {
+      "part": "Scapula.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "focus": {
+      "part": "Scapula.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.6,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": [
+       {
+        "text": "GLIDES ON MUSCLE",
+        "when": [
+         "L1+0.4",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Scapula.r",
+          "at": [0.5, 0.5, 0.5]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "tailbone",
+    "label": "TAILBONE",
+    "chart": [
+     "Tailbone",
+     "usually 4 vertebrae"
+    ],
+    "sound": "none",
+    "lines": [
+     "Tailbone. People think it's one solid bone.",
+     "It's a stack of small vertebrae, usually four, often fused.",
+     "It's a remnant of the [tail](tˈeɪl) our ancestors had."
+    ],
+    "show": {
+     "model": "pelvis",
+     "parts": [
+      "Coccyx",
+      "Sacrum",
+      "Vertebra L5"
+     ],
+     "orient": [0, 0, 90],
+     "frame": [
+      [-0.08, -0.02, 0.78],
+      [0.08, 0.12, 1.0]
+     ],
+     "moves": [],
+     "lit": [
+      "Coccyx"
+     ],
+     "pin": {
+      "part": "Coccyx",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "focus": {
+      "part": "Coccyx",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.85,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": [
+       {
+        "text": "USUALLY 4 TINY VERTEBRAE",
+        "when": [
+         "L1+0.4",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Coccyx",
+          "at": [0.5, 0.5, 0.5]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [120, 200, 255]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Which bone surprised *you* most?",
+   "Save this for your anatomy exam, and follow for the next one.",
+   "Send this to the friend who points at their kneecap."
+  ],
+  "grid_title": "NOT WHAT YOU THINK",
+  "why": "The patella (kneecap) is a sesamoid bone: it develops inside the quadriceps tendon and articulates with the femur, but no other bone holds it in place. The hyoid bone, in the neck below the mandible, is the only bone that does not articulate with any other bone; it is suspended by muscles and ligaments and rises when you swallow. The clavicle is S-shaped and is the only bony link (the only bone connection) between the upper limb and the axial skeleton. The scapula has no bony articulation with the ribs; it glides over the rib cage on muscle. The coccyx is usually four (three to five) small vertebrae, often fused, a remnant of the tail of our ancestors.",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK513242/",
+   "https://teachmeanatomy.info/neck/bones/hyoid-bone/",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-1-the-pectoral-girdle",
+   "https://teachmeanatomy.info/upper-limb/bones/scapula/",
+   "https://teachmeanatomy.info/pelvis/bones/coccyx/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who points at their kneecap 🦴",
+  "music": "lofi-2",
+  "caption_extra": "Follow for the next one 👀",
+  "goal": "study",
+  "value": true,
+  "caption_first": "5 bones, and what they really are on the 3D body 🦴",
+  "line_gap": 0.32,
+  "flash_close": true,
+  "caption_clear": true
+ }
+]
