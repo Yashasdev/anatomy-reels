@@ -264,3 +264,11 @@ def test_a_promotion_that_fails_twice_is_not_retried():
     assert studio.gave_up_pairs([d("08")], [], NOW) == set()
     assert studio.gave_up_pairs([d("08"), d("10")], [], NOW) == {("S", "fmt-types-77")}
     assert studio.gave_up_pairs([d("08"), d("10")], [{"slot": "S", "id": "fmt-types-77"}], NOW) == set()
+
+
+def test_value_order_sets_render_and_post_order(monkeypatch):
+    monkeypatch.setattr(studio, "decisions", lambda: {"value_order": ["fmt-types-105", "fmt-types-103"]})
+    waiting = [{"id": f"fmt-types-{n}", "kind": "types", "value": True} for n in (103, 104, 105)]
+    assert studio.next_job(waiting, 5.0, {"deepdive": 9.0})["id"] == "fmt-types-105"
+    idx = {"formats": [{"id": f"fmt-types-{n}", "format": "types", "value": True} for n in (103, 104, 105)], "deepdive": []}
+    assert [v["id"] for v in studio.promotable(idx, [], set(), {})] == ["fmt-types-105", "fmt-types-103", "fmt-types-104"]
