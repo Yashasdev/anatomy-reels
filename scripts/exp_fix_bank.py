@@ -171,7 +171,93 @@ ACL = {
     "scene": "parts", "flash_close": True, "line_gap": 0.32, "caption_clear": True,
 }
 
-ITEMS = {"fix_acl": ACL}
+# =================================================================== fmt-types-104: a broken thigh bone, nailed
+R_TOP, R_BOT = (-0.1120, 0.0080, 0.8600), (-0.0795, 0.0125, 0.4800)  # the rod's axis, down the middle of the shaft
+UP = unit(tuple(a - b for a, b in zip(R_TOP, R_BOT)))
+FOCUS_F = xyz(-0.095, 0.010, 0.68)
+FEMUR = ["Femur.r"]
+
+
+def femur_show(props=(), tears=True, gap=0.005, lit=(), hurt=True, pin=(-0.095, 0.010, 0.70), zoom=0.5, chart_t=3.0,
+               ghost=True, arrows=None, **kw):
+    s = old("break_leg", "femur")
+    s.pop("hurt", None)
+    s.update({"parts": FEMUR, "orient": [0, 0, 25], "frame": [[-0.16, -0.06, 0.42], [0.0, 0.09, 1.02]],
+              "lit": list(lit), "pin": xyz(*pin), "focus": FOCUS_F, "zoom": zoom, "chart_t": chart_t,
+              "props": list(props), "clear_parts": FEMUR})
+    if tears:
+        s["tears"][0]["gap"] = gap
+        if hurt:
+            s["hurt"] = ["Femur.r"]
+    else:
+        s.pop("tears")
+    if ghost:
+        s.update({"ghost": ["Femur.r"], "ghost_alpha": 0.35})
+    if arrows:
+        s["arrows"] = arrows
+    s.update(kw)
+    return s
+
+
+ROD = rod("Rod", R_TOP, R_BOT, 0.0052, 0.6, 1.8, mul(UP, 0.30))
+ROD_IN = ROD | {"at": 0.0, "dur": 0.01, "slide": [0, 0, 0]}
+SCREWS = [rod(f"Lock screw {i + 1}", (-0.1140, 0.0115, z), (-0.0560, 0.0115, z), 0.0019, at, 0.5, (-0.035, 0, 0), head=0.0036)
+          for i, (z, at) in enumerate(((0.76, 0.5), (0.565, 1.5), (0.525, 2.3)))]
+SCREWS_IN = [x | {"at": 0.0, "dur": 0.01, "slide": [0, 0, 0]} for x in SCREWS]
+LOCK_NAMES = [x["name"] for x in SCREWS]
+
+B_BROKEN = femur_show(gap=0.014, chart_t=1.0, ghost=False)
+B_ALIGN = femur_show(gap=0.0012, chart_t=1.0, ghost=False)
+B_ROD = femur_show([ROD], gap=0.0012, hurt=False, lit=["Rod"], pin=(-0.1, 0.01, 0.80), chart_t=3.0)
+B_LOCK = femur_show([ROD_IN] + SCREWS, gap=0.0012, hurt=False, lit=LOCK_NAMES, pin=(-0.1, 0.0115, 0.76), chart_t=3.2)
+B_LOAD = femur_show([ROD_IN] + SCREWS_IN, gap=0.0012, lit=["Rod"], pin=(-0.1, 0.01, 0.80), chart_t=1.8, hurt=False)
+B_HEAL = femur_show([ROD_IN] + SCREWS_IN, tears=False, lit=[], pin=(-0.1, 0.01, 0.80), chart_t=4.0, hurt=False)
+
+FEMUR_ITEM = {
+    "id": "fmt-types-104",
+    "title": "How doctors fix a broken thigh bone in 6 steps",
+    "question": "Do you know anyone with a rod in their leg?",
+    "hook": "This is how doctors fix a broken thigh bone.",
+    "hook_title": "HOW DOCTORS FIX A BROKEN FEMUR",
+    "intro": "6 steps.",
+    "types": [
+        ty("broken", "BROKEN FEMUR", ["Broken femur", "strongest bone"],
+           ["Broken thigh bone. The femur is your strongest bone,", "so a break through its shaft is a big injury."],
+           B_BROKEN, "snap"),
+        ty("align", "LINE IT UP", ["Line it up", "ends realigned"],
+           ["Line it up. The surgeon lines the two broken ends back up."], B_ALIGN),
+        ty("rod", "SLIDE IN A ROD", ["Slide in a rod", "down the middle"],
+           ["Slide in a rod. A long metal rod goes down the hollow middle of the bone,", "across the break."], B_ROD),
+        ty("lock", "LOCK IT", ["Lock it", "above and below"],
+           ["Lock it. Screws above and below hold the rod,", "which helps stop the bone twisting or shortening."], B_LOCK),
+        ty("load", "LOAD IT", ["Load it", "rod shares the weight"],
+           ["Load it. The rod shares the weight with the bone,", "so people can often start putting weight on the leg early."], B_LOAD),
+        ty("heal", "HEALING", ["Healing", "bone grows around it"],
+           ["Healing. New bone grows around the break over the months,", "and the rod is often left in place."], B_HEAL),
+    ],
+    "flash": ["broken", "align", "rod", "lock", "load"],
+    "outro": ["Do you know anyone with a rod in their leg?",
+              "Save this for your ortho unit, and follow for the next one.",
+              "Send this to the friend who keeps breaking things."],
+    "grid_title": "FIXING A BROKEN FEMUR",
+    "send": "Send this to the friend who keeps breaking things 🦴",
+    "credit": CREDIT, "hashtags": ["#femur", "#brokenbone", "#anatomy", "#orthopedics", "#surgery"],
+    "music": "ambient-3",
+    "for": "Ortho, PT, EMT and pre-med students, and anyone who knows someone with metal in their leg: the thigh bone "
+           "rod is the best-known fracture surgery. They send it to the friend who is always injured or has a rod "
+           "(here is what is inside it), and the closing chart is a six-step study sheet.",
+    "why": "The femur is the strongest bone in the body, so a break through its shaft is a serious injury. Surgeons "
+           "line the broken ends up, slide a long metal rod (an intramedullary nail) down the hollow marrow canal "
+           "across the break, and lock it with screws above and below which helps stop the bone twisting or shortening. The rod "
+           "shares the load with the bone, so people can often begin putting weight on the leg early. New bone grows "
+           "around the break over the months, and the rod is often left in place. This video shows what doctors do; it is "
+           "not medical advice.",
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/femur-shaft-fractures-broken-thighbone/"],
+    "caption_extra": "Follow for the next one 👀", "experiment": EXPERIMENT, "value": True, "goal": "study",
+    "scene": "parts", "flash_close": True, "line_gap": 0.32, "caption_clear": True,
+}
+
+ITEMS = {"fix_acl": ACL, "fix_femur": FEMUR_ITEM}
 
 
 def main():
