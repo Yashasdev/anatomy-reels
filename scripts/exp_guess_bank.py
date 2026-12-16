@@ -66,10 +66,15 @@ def jolt_keys(times, d=(0, 0, -0.003), base=(0, 0, 0)):
 
 # ====================================================================== fmt-types-111: guess the sport
 # 1. boxer's fracture: the fifth metacarpal snaps at its neck (fmt-types-38's shot)
-BOXER = clue_answer(old("hurt_hand", "boxer"), "5TH METACARPAL\nnear the knuckle", "CLOSED-FIST PUNCH",
+BOXER = old("hurt_hand", "boxer")
+# what must clear the captions: the hand around the break, not the whole curled hand (it shrank under the title)
+BOXER["clear_parts"] = ["Fourth metacarpal bone.r", "Proximal phalanx of fifth finger of hand.r"]
+BOXER = clue_answer(BOXER, "5TH METACARPAL\nnear the knuckle", "CLOSED-FIST PUNCH",
                     pt("Fifth metacarpal bone.r", [0.5, 0.5, 0.2]))
 # 2. skier's thumb: the thumb's ulnar collateral ligament tears; at the reveal the thumb is levered out again
 SKIER = old("hurt_hand", "skier")
+SKIER["clear_parts"] = ["First metacarpal bone.r", "Proximal phalanx of first finger of hand.r",
+                        "Distal phalanx of first finger of hand.r"]
 SKIER["moves"][0]["keys2"] = [[0, 0, 12, 0], [0.35, 0, 35, 0], [1.3, 0, 35, 0], [2.2, 0, 12, 0]]
 SKIER = clue_answer(SKIER, "ULNAR COLLATERAL\nLIGAMENT", "FALL GRIPPING\nA SKI POLE",
                     pt("Proximal phalanx of first finger of hand.r", [0.5, 0.5, 0.0]))
@@ -77,6 +82,7 @@ SKIER = clue_answer(SKIER, "ULNAR COLLATERAL\nLIGAMENT", "FALL GRIPPING\nA SKI P
 JUMPER = old("hurt_knee", "jumpers")
 for mv in JUMPER["moves"]:
     mv["keys2"], mv["keys"] = mv["keys"], [[0, 0, 0, 0]]
+JUMPER.update({"frame": [[-0.13, -0.03, 0.37], [-0.04, 0.06, 0.52]], "clear_parts": ["Patella.r", "Patellar tendon"]})
 JUMPER = clue_answer(JUMPER, "PATELLAR TENDON\nbelow the kneecap", "JUMP LANDINGS,\nagain and again",
                      pt("Patella.r", [0.5, 0.2, 0.0]))
 # 4. turf toe: the big toe bent back, the plantar plate under its joint torn; replayed at the reveal
@@ -85,7 +91,9 @@ TURF["moves"][0]["keys2"] = [[0, -12, 0, 0], [0.35, -50, 0, 0], [1.3, -50, 0, 0]
 TURF = clue_answer(TURF, "PLANTAR PLATE\nunder the big toe joint", "TOE FORCED BACK\nfoot planted",
                    pt("First metatarsal bone.r", [0.5, 0.03, 0.08]))
 # 5. tennis elbow: the tendon of the wrist extensor (ECRB) at the outer bump of the elbow
-TENNIS = clue_answer(old("hurt_elbow", "tennis"), "LATERAL EPICONDYLE\nouter elbow bump", "REPEATED GRIPPING\nand wrist motions",
+TENNIS = old("hurt_elbow", "tennis")
+TENNIS["clear_parts"] = ["Humerus.r"]  # the elbow; the forearm muscles may run down behind the captions
+TENNIS = clue_answer(TENNIS, "LATERAL EPICONDYLE\nouter elbow bump", "REPEATED GRIPPING\nand wrist motions",
                      pt("Humerus.r", [0.0, 0.8, 0.08]))
 
 SEND111 = "Send this to the teammate who has had one of these 🏆"
@@ -160,16 +168,19 @@ SPORT = ("guess_sport", {
 # ====================================================================== fmt-types-112: guess the job
 KNEE_AXIS = {"xyz": [-0.088, 0.028, 0.455]}
 KNEE4 = ["Femur.r", "Tibia.r", "Fibula.r", "Patella.r"]
+KNEE_FRAME = [[-0.13, -0.03, 0.37], [-0.04, 0.06, 0.52]]  # the knee itself, not the whole shin (it sat under the title)
 # 1. housemaid's knee: the bursa in front of the kneecap (fmt-types-39's), pressed from the front at the reveal
 MAID = old("hurt_knee_2", "bursa")
 MAID["moves"][0]["keys"] = [[0, 0, 0, 0, 0, 0, 0]]
 MAID["moves"][0]["keys2"] = jolt_keys([0.4, 1.1, 1.8], d=(0, 0.003, 0))
 MAID.pop("impacts", None)
+MAID.update({"frame": KNEE_FRAME, "clear_parts": ["Patella.r", "Bursa"]})
 MAID = clue_answer(MAID, "PREPATELLAR BURSA\nin front of the kneecap", "KNEELING\nto scrub floors",
                    pt("Patella.r", [0.5, 0.0, 0.5]))
 # 2. clergyman's knee: the bursa below the kneecap (fmt-types-77's), pressed lower down at the reveal
 CLERGY = old("hybrid_wrestling", "clergy")
 CLERGY["blobs"][0]["at"]["group"] = 1
+CLERGY.update({"frame": KNEE_FRAME, "clear_parts": ["Patella.r", "Lower bursa"]})
 CLERGY["moves"] = [{"parts": KNEE4, "pivot": KNEE_AXIS, "keys": [[0, 0, 0, 0, 0, 0, 0]],
                     "keys2": jolt_keys([0.4, 1.1, 1.8], d=(0, 0.003, 0))}]
 CLERGY = clue_answer(CLERGY, "INFRAPATELLAR BURSA\nbelow the kneecap", "KNEELING UPRIGHT",
@@ -177,7 +188,7 @@ CLERGY = clue_answer(CLERGY, "INFRAPATELLAR BURSA\nbelow the kneecap", "KNEELING
 # 3. weaver's bottom: the bursa between the sit bone (ischial tuberosity) and gluteus maximus, seen from behind
 SIT = [-0.047, 0.052, 0.800]
 WEAVER = {"model": "thigh", "parts": ["Hip bone.r", "Femur.r", "Gluteus maximus muscle.r"], "orient": [0, 0, 150],
-          "frame": [[-0.13, -0.02, 0.74], [0.0, 0.11, 0.92]],
+          "frame": [[-0.12, -0.02, 0.76], [0.0, 0.11, 0.92]], "clear_parts": ["Hip bone.r", "Sit bone bursa"],
           "moves": [{"parts": ["Hip bone.r", "Femur.r"], "pivot": {"xyz": SIT}, "keys": [[0, 0, 0, 0, 0, 0, 0]],
                      "keys2": jolt_keys([0.4, 1.1, 1.8])}],
           "blobs": [{"name": "Sit bone bursa", "at": {"xyz": SIT, "group": 1}, "size": [0.013, 0.008, 0.009],
@@ -204,7 +215,7 @@ ARM = ["Humerus.r", "Ulna.r", "Radius.r"]
 HAND = ["Capitate bone.r", "Hamate bone.r", "Lunate bone.r", "Pisiform bone.r", "Scaphoid bone.r", "Trapezium bone.r",
         "Trapezoid bone.r", "Triquetrum bone.r"] + [f"{o} metacarpal bone.r" for o in ("First", "Second", "Third", "Fourth", "Fifth")]
 ELBOW_AXIS = {"xyz": [-0.216, 0.034, 1.097]}
-OLE = [-0.2138, 0.0668, 1.094]
+OLE = [-0.2138, 0.0632, 1.094]  # just behind the ulna's back surface (0.0604 at z 1.0966), so the bursa touches it
 FOREARM = ["Ulna.r", "Radius.r"] + HAND
 STUDENT = {"model": "forearm", "parts": ARM + HAND, "orient": [0, 0, 90],
            "frame": [[-0.28, -0.2, 0.98], [-0.15, 0.09, 1.25]],
@@ -212,7 +223,7 @@ STUDENT = {"model": "forearm", "parts": ARM + HAND, "orient": [0, 0, 90],
                       "keys2": jolt_keys([0.4, 1.1, 1.8], d=(0, 0, 0.003), base=(-90, 0, 0))},
                      {"parts": ["Humerus.r"], "pivot": ELBOW_AXIS, "keys": [[0, 0, 0, 0, 0, 0, 0]],
                       "keys2": jolt_keys([0.4, 1.1, 1.8], d=(0, 0, 0.003))}],
-           "blobs": [{"name": "Elbow bursa", "at": {"xyz": OLE, "group": 1}, "size": [0.013, 0.006, 0.015],
+           "blobs": [{"name": "Elbow bursa", "at": {"xyz": OLE, "group": 1}, "size": [0.013, 0.007, 0.016],
                       "kind": "disc", "grow": [0.2, 1.4]}],
            "hurt": ["Elbow bursa"], "pulse": 1.2, "pin": {"xyz": OLE, "group": 1}, "focus": {"xyz": OLE},
            "zoom": 0.5, "chart_t": 1.6}

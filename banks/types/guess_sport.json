@@ -115,6 +115,10 @@
      },
      "zoom": 0.45,
      "chart_t": 1.0,
+     "clear_parts": [
+      "Fourth metacarpal bone.r",
+      "Proximal phalanx of fifth finger of hand.r"
+     ],
      "organ": {
       "notes": [
        {
@@ -242,6 +246,11 @@
      },
      "zoom": 0.4,
      "chart_t": 1.0,
+     "clear_parts": [
+      "First metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r"
+     ],
      "organ": {
       "notes": [
        {
@@ -305,8 +314,8 @@
      ],
      "orient": [0, 0, 55],
      "frame": [
-      [-0.14, -0.03, 0.3],
-      [-0.03, 0.07, 0.58]
+      [-0.13, -0.03, 0.37],
+      [-0.04, 0.06, 0.52]
      ],
      "moves": [
       {
@@ -382,6 +391,10 @@
      },
      "zoom": 0.55,
      "chart_t": 0.2,
+     "clear_parts": [
+      "Patella.r",
+      "Patellar tendon"
+     ],
      "organ": {
       "notes": [
        {
@@ -615,6 +628,9 @@
       "Extensor carpi radialis brevis muscle.r"
      ],
      "pulse": 1.2,
+     "clear_parts": [
+      "Humerus.r"
+     ],
      "organ": {
       "notes": [
        {
