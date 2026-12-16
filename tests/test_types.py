@@ -19,6 +19,7 @@ BUILT = set(re.findall(r'"(\w+)": \w+', re.search(r"BUILDERS = \{(.*?)\}", (ROOT
 REMAKE_BUILT = set(re.findall(r'"(\w+)": \w+', re.search(r"BUILDERS = \{(.*?)\}", (ROOT / "render" / "fracture_remake_scene.py")
                                                                   .read_text(), re.S).group(1)))
 PARTS = json.loads((ROOT / "assets" / "models" / "parts.json").read_text())
+PARTS.update({f"{m}@world": p for m, p in list(PARTS.items())})  # "abdomen@world": the same parts, placed by their own transforms
 ITEMS = types.items()
 FRACTURE = next(q for q in ITEMS if q["id"] == "fmt-types-01")
 PARTS_ITEMS = [q for q in ITEMS if q.get("scene") == "parts"]
@@ -107,7 +108,7 @@ def test_parts_items_name_real_parts(q):
     for t in q["types"]:
         s = t["show"]
         model = {"cells": CELLS, "skeleton": SKELETON, "skin": SKIN}.get(s["model"]) or PARTS[s["model"]]  # built in the scene
-        assert s["model"] in ("cells", "skeleton", "skin") or (ROOT / "assets" / "models" / f"{s['model']}.blend").exists()
+        assert s["model"] in ("cells", "skeleton", "skin") or (ROOT / "assets" / "models" / f"{s['model'].removesuffix('@world')}.blend").exists()
         parts = set(s.get("parts") or model)
         assert parts <= set(model), t["name"]
         bands = {b["name"] for b in s.get("bands", [])} | {b["name"] for b in s.get("blobs", [])}
@@ -556,3 +557,12 @@ def test_older_videos_render_without_the_clear_framing():
         assert "clear" not in spec and "measure" not in spec
     src = (ROOT / "anatomy" / "types.py").read_text()
     assert 'if not spec.get("clear"):\n        text = re.sub(r"# --- clear .*?# --- end clear' in src
+
+
+def test_world_models_only_rename_a_real_model():
+    """"X@world" (render/types_scene.py) is the model X with its own placement; nothing else may use the suffix."""
+    for q in PARTS_ITEMS:
+        for t in q["types"]:
+            for m in [t["show"]["model"]] + [a["model"] for a in t["show"].get("organ", {}).get("also", [])]:
+                if m.endswith("@world"):
+                    assert m.removesuffix("@world") in ("abdomen", "heart", "lungs")
