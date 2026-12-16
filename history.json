@@ -4009,33 +4009,37 @@
   {
     "slot": "2026-12-18T09:30:00-05:00",
     "day": 240,
-    "id": "hand-10",
-    "organ": "hand",
-    "title": "The Hand",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-0930-hand-10.mp4",
-    "video_seconds": 21.2,
+    "id": "fmt-diagnose-29",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-0930-fmt-diagnose-29.mp4",
+    "video_seconds": 38.93,
     "buffer": {
       "instagram": "6b230dd19cdc00899a5bb278",
       "tiktok": "6b230dd2b6be098f593952ca"
     },
-    "music": "science-3",
-    "look": "classic"
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "lofi-5",
+    "promoted": "2026-12-16",
+    "replaced": "hand-10"
   },
   {
     "slot": "2026-12-18T12:30:00-05:00",
     "day": 241,
-    "id": "fmt-types-57",
+    "id": "fmt-types-105",
     "organ": null,
-    "title": "Foot and ankle moves: 7 ideas you'll never mix up again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-1230-fmt-types-57.mp4",
-    "video_seconds": 76.17,
+    "title": "That crack in your knuckles is not your bones: 5 steps inside the joint",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-1230-fmt-types-105.mp4",
+    "video_seconds": 50.87,
     "buffer": {
       "instagram": "6b230dd45124c03760e57f25",
       "tiktok": "6b230dd5ee13432a33917d71"
     },
     "kind": "formats",
     "format": "types",
-    "music": "lofi-3",
-    "hot": "types"
+    "music": "ambient-1",
+    "promoted": "2026-12-16",
+    "replaced": "fmt-types-57"
   }
 ]
