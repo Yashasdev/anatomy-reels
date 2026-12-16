@@ -125,7 +125,122 @@ ITEM_107 = ("where_organs", {
     "goal": "study", "value": True, "caption_first": "5 organs, and where they really are on the 3D body 🫀",
     "line_gap": 0.32, "flash_close": True, "caption_clear": True})
 
-ITEMS = [ITEM_107]
+# --- fmt-types-108: 5 bones that are not what you think -----------------------------------------------------------------
+# Each reveal on its own model (knee, airway, shoulder, skeleton, pelvis), the bone lit, the camera closing in. Boxes
+# measured in Blender on Dec 16 (/tmp/wr107/measure.py).
+from value_b_bank import xyz  # noqa: E402
+
+
+def bone_shot(model, parts, orient, frame, lit, pin, focus, zoom, notes, moves=(), bands=(), chart_t=1.6, **extra):
+    s = {"model": model, "parts": parts, "orient": list(orient), "frame": frame, "moves": list(moves),
+         "lit": list(lit), "pin": pin, "focus": focus, "zoom": zoom, "chart_t": chart_t,
+         "organ": {"notes": list(notes)}, **extra}
+    if bands:
+        s["bands"] = list(bands)
+    return s
+
+
+# 1. kneecap: inside the thigh tendon (quadriceps tendon above, patellar tendon below); the knee bends and it rides along
+KNEE_AXIS = xyz([-0.088, 0.028, 0.455])
+KNEE_PARTS = ["Femur.r", "Tibia.r", "Fibula.r", "Patella.r"]
+QUAD = {"name": "Thigh tendon", "from": pt("Patella.r", [0.5, 0.1, 0.95]), "to": pt("Femur.r", [0.5, 0.0, 0.24]),
+        "width": 0.022, "thick": 0.0045, "kind": "ligament"}
+PATELLAR = {"name": "Patellar tendon", "from": pt("Patella.r", [0.5, 0.1, 0.05]), "to": pt("Tibia.r", [0.42, 0.0, 0.86]),
+            "width": 0.022, "thick": 0.0045, "kind": "ligament"}
+KNEECAP = bone_shot(
+    "knee", KNEE_PARTS, (0, 0, 25), [[-0.14, -0.02, 0.32], [-0.03, 0.07, 0.57]], ["Patella.r"],
+    pt("Patella.r", [0.5, 0.0, 0.5]), pt("Patella.r", [0.5, 0.5, 0.5]), 0.55,
+    [note("INSIDE THE QUAD TENDON", ["L1+0.4", "END"], pt("Patella.r", [0.5, 0.0, 0.5]), CREAM)],
+    moves=[{"parts": ["Tibia.r", "Fibula.r"], "pivot": KNEE_AXIS,
+            "keys": [[0, 0, 0, 0], [1.0, 0, 0, 0], [2.4, 50, 0, 0], [3.6, 0, 0, 0], [4.8, 50, 0, 0], [6.0, 0, 0, 0]]},
+           {"parts": ["Patella.r"], "pivot": KNEE_AXIS,
+            "keys": [[0, 0, 0, 0], [1.0, 0, 0, 0], [2.4, 35, 0, 0], [3.6, 0, 0, 0], [4.8, 35, 0, 0], [6.0, 0, 0, 0]]}],
+    bands=[QUAD, PATELLAR])
+# 2. hyoid: the U-shaped bone floating in the neck; it lifts with the voice box when you swallow
+HY = "Hyoid bone"
+NECKB = ["Mandible", HY, "Thyroid cartilage", "Cricoid cartilage", "Trachea", "Vertebra C3", "Vertebra C4", "Vertebra C5",
+         "Vertebra C6", "Vertebra C7"]
+HYOID = bone_shot(
+    "airway", NECKB, (0, 0, 90), [[-0.06, -0.09, 1.40], [0.06, 0.04, 1.60]], [HY],
+    pt(HY, [0.5, 0.0, 0.5]), pt(HY, [0.5, 0.5, 0.5]), 0.6,
+    [note("JOINS NO OTHER BONE", ["L1+0.4", "END"], pt(HY, [0.5, 0.0, 0.5]), BLUE)],
+    moves=[{"parts": [HY, "Thyroid cartilage", "Cricoid cartilage", "Trachea"], "pivot": xyz([0, -0.02, 1.5]),
+            "keys": [[0, 0, 0, 0, 0, 0, 0], [2.0, 0, 0, 0, 0, 0, 0], [2.6, 0, 0, 0, 0, 0, 0.012],
+                     [3.6, 0, 0, 0, 0, 0, 0.012], [4.2, 0, 0, 0, 0, 0, 0]]}])
+# 3. collarbone: S-shaped from above, the only bony link between the arm and the trunk (the arm swings on it)
+SC = xyz([-0.022, -0.03, 1.41])
+COLLAR = bone_shot(
+    "shoulder", ["Clavicle.r", "Manubrium of sternum", "First rib.r", "Scapula.r", "Humerus.r"], (-90, 0, 0),
+    [[-0.26, -0.12, 1.28], [0.04, 0.12, 1.46]], ["Clavicle.r"],
+    pt("Clavicle.r", [0.5, 0.5, 0.9]), pt("Clavicle.r", [0.5, 0.5, 0.5]), 0.6,
+    [note("S-SHAPED, NOT STRAIGHT", ["L1+0.4", "END"], pt("Clavicle.r", [0.5, 0.5, 0.9]), GOLD)],
+    moves=[{"parts": ["Clavicle.r", "Scapula.r", "Humerus.r"], "pivot": SC,
+            "keys": [[0, 0, 0, 0], [1.0, 0, 0, 0], [2.2, 0, 0, 10], [3.4, 0, 0, -8], [4.6, 0, 0, 0]]}])
+# 4. shoulder blade: seen from behind on the ribs; it glides up and down on muscle, no bony joint
+SKEL_BACK = [f"{n} rib.r" for n in ("First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth")] + [
+    f"Vertebra T{i}" for i in range(1, 10)] + ["Scapula.r", "Clavicle.r", "Humerus.r"]
+BLADE = bone_shot(
+    "skeleton", SKEL_BACK, (0, 0, 180), [[-0.2, -0.02, 1.15], [0.04, 0.14, 1.46]], ["Scapula.r"],
+    pt("Scapula.r", [0.5, 0.5, 0.5]), pt("Scapula.r", [0.5, 0.5, 0.5]), 0.6,
+    [note("GLIDES ON MUSCLE", ["L1+0.4", "END"], pt("Scapula.r", [0.5, 0.5, 0.5]), CREAM)],
+    moves=[{"parts": ["Scapula.r", "Clavicle.r", "Humerus.r"], "pivot": xyz([-0.11, 0.06, 1.33]),
+            "keys": [[0, 0, 0, 0, 0, 0, 0], [1.2, 0, 0, 0, 0, 0, 0], [2.2, 0, 0, 0, -0.01, 0.006, 0.03],
+                     [3.4, 0, 0, 0, 0, 0, 0], [4.4, 0, 0, 0, -0.01, 0.006, -0.02], [5.6, 0, 0, 0, 0, 0, 0]]}])
+# 5. tailbone: several small vertebrae fused (the coccyx), seen from the side, joined to the sacrum
+TAIL = bone_shot(
+    "pelvis", ["Coccyx", "Sacrum", "Vertebra L5"], (0, 0, 90),
+    [[-0.08, -0.02, 0.78], [0.08, 0.12, 1.0]], ["Coccyx"],
+    pt("Coccyx", [0.5, 0.5, 0.5]), pt("Coccyx", [0.5, 0.5, 0.5]), 0.85,
+    [note("USUALLY 4 TINY VERTEBRAE", ["L1+0.4", "END"], pt("Coccyx", [0.5, 0.5, 0.5]), BLUE)])
+
+SEND108 = "Send this to the friend who points at their kneecap 🦴"
+WHY108 = ("The patella (kneecap) is a sesamoid bone: it develops inside the quadriceps tendon and articulates with the "
+          "femur, but no other bone holds it in place. The hyoid bone, in the neck below the mandible, is the only bone "
+          "that does not articulate with any other bone; it is suspended by muscles and ligaments and rises when you "
+          "swallow. The clavicle is S-shaped and is the only bony link (the only bone connection) between the upper "
+          "limb and the axial skeleton. The scapula has no bony articulation with the ribs; it glides over the rib "
+          "cage on muscle. The coccyx is usually four (three to five) small vertebrae, often fused, a remnant of the tail of our ancestors.")
+WHO108 = ("Anyone who assumes every bone is joined to another bone, plus A&P and nursing students who are tested on "
+          "these exceptions. They send it to the friend who points at their kneecap (help: each bone shown on "
+          "the 3D body with its surprise), and the closing grid is a screenshot of all five.")
+
+ITEM_108 = ("not_what_bones", {
+    "id": "fmt-types-108", "scene": "parts", "for": WHO108, "experiment": "not where you think",
+    "title": "5 bones that are not what you think", "question": "Which bone surprised you most?",
+    "hook": "Your kneecap isn't attached to any other bone.", "hook_title": "NOT WHAT YOU THINK",
+    "intro": "5 bones, and what they really are.",
+    "flash": ["kneecap", "hyoid", "collarbone", "blade"],
+    "types": [
+        ty("kneecap", "KNEECAP", ["Kneecap", "inside a tendon"], "none",
+           ["Kneecap. People think it's attached to the knee bones.", "No bone attaches to it. It sits inside the tendon of your thigh muscle.",
+            "That makes it a sesamoid bone."], KNEECAP),
+        ty("hyoid", "HYOID", ["Hyoid", "joins no bone"], "none",
+           ["[Hyoid](hˈaɪˌɔɪd). Most people think every bone joins another.", "This one forms no joint. Muscles and ligaments hang it in your neck.",
+            "It lifts when you swallow."], HYOID),
+        ty("collarbone", "COLLARBONE", ["Collarbone", "S-shaped"], "none",
+           ["Collarbone. People think it's straight.", "It's curved like an S.",
+            "It's the only bony link between your arm and your body."], COLLAR),
+        ty("blade", "SHOULDER BLADE", ["Shoulder blade", "glides on muscle"], "none",
+           ["Shoulder blade. People think it's attached to the ribs.", "It has no bony joint with them.",
+            "It glides over your ribs on muscle."], BLADE),
+        ty("tailbone", "TAILBONE", ["Tailbone", "usually 4 vertebrae"], "none",
+           ["Tailbone. People think it's one solid bone.", "It's a stack of small vertebrae, usually four, often fused.",
+            "It's a remnant of the [tail](tˈeɪl) our ancestors had."], TAIL),
+    ],
+    "outro": ["Which bone surprised *you* most?", "Save this for your anatomy exam, and follow for the next one.",
+              SEND108.rsplit(" ", 1)[0] + "."],
+    "grid_title": "NOT WHAT YOU THINK", "why": WHY108, "hashtags": TAGS,
+    "sources": ["https://www.ncbi.nlm.nih.gov/books/NBK513242/",
+                "https://teachmeanatomy.info/neck/bones/hyoid-bone/",
+                "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-1-the-pectoral-girdle",
+                "https://teachmeanatomy.info/upper-limb/bones/scapula/",
+                "https://teachmeanatomy.info/pelvis/bones/coccyx/"],
+    "credit": CREDIT, "send": SEND108, "music": "lofi-2",
+    "caption_extra": "Follow for the next one 👀",
+    "goal": "study", "value": True, "caption_first": "5 bones, and what they really are on the 3D body 🦴",
+    "line_gap": 0.32, "flash_close": True, "caption_clear": True})
+
+ITEMS = [ITEM_107, ITEM_108]
 
 if __name__ == "__main__":
     for file, q in ITEMS:
