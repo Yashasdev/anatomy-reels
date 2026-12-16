@@ -26,6 +26,9 @@ plain pills before the body shots); "flash" can name them.
 "skip_intro": true (Dec 16, 2026, the outlier tests fmt-types-104 to 108) drops the intro: no "intro" line, no intro
 shot. The hook is said from 0 s over the montage with the big title (hook_title) on screen from frame 0, and the first
 type follows the montage. Items without it render exactly as before (tests/fixtures/types_timelines.json).
+A type's "guess_pause": seconds (Dec 16, 2026, the "guess the cause" tests fmt-types-111 and 112) adds that much quiet
+after the line before its "switch_line", so a viewer can guess before the answer (label2) is said and shown. Types
+without it are timed exactly as before.
 """
 
 from __future__ import annotations
@@ -250,9 +253,12 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
     for i, ty in enumerate(q["types"]):
         at = t + SAY_AT
         starts = []
-        for _ in ty["lines"]:
+        pause = ty.get("guess_pause")  # fmt-types-111: seconds of quiet to guess in, before the answer's line (opt-in)
+        for j, _ in enumerate(ty["lines"]):
             starts.append(at)
             at = say(at) + gap
+            if pause and j + 1 == ty.get("switch_line", 1):
+                at += pause
         seg_end = max(t + TYPE_MIN, at - gap + ty.get("tail", tail) + WHIP)  # a type can hold longer (fmt-types-50's #1)
         segs.append({"kind": "type", "name": ty["name"], "label": ty["label"], "start": t, "end": seg_end,
                      "whip_in": i > 0})
@@ -1263,7 +1269,8 @@ def word_check(q: dict) -> list[tuple[str, str]]:
             "verniky": "wernicke", "vernikys": "wernickes",  # fmt-types-93: Wernicke is said VER-nih-kee, whisper writes Vernicke
             "site": "sight", "vegas": "vagus", "ponds": "pons", "vestibulococlear": "vestibulocochlear", "o": "oh",
             "nemanic": "mnemonic", "medallion": "medulla", "pneumonic": "mnemonic",
-            "oxipital": "occipital", "tale": "tail"}  # fmt-types-108: tail and tale are homophones  # fmt-types-102: occipital (said right, "ox-") is written "oxipital"  # (fmt-types-85: cords/chords and miter/mitre are exact homophones; fmt-types-90: halex/hallux; fmt-types-91: cranial nerves, vagus is said right)
+            "oxipital": "occipital", "tale": "tail",
+            "taylors": "tailors", "bunyan": "bunion"}  # fmt-types-112: Tailor/Taylor and bunion/Bunyan are homophones  # fmt-types-108: tail and tale are homophones  # fmt-types-102: occipital (said right, "ox-") is written "oxipital"  # (fmt-types-85: cords/chords and miter/mitre are exact homophones; fmt-types-90: halex/hallux; fmt-types-91: cranial nerves, vagus is said right)
     # (fmt-diagnose-26; the surname Osgood, fmt-diagnose-31; palmar, plantar and parasagittal, fmt-types-60 and 61;
     # whisper writes "versus" as "vs.", fmt-types-74; it spells the hamstrings' -osus as the commoner -osis whatever
     # the vowel Kokoro is given (-səs, -sʌs, -sʊs, -sɐs all came back "tendinosis"), fmt-types-73)
