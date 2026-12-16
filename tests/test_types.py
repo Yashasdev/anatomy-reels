@@ -119,7 +119,7 @@ def test_parts_items_name_real_parts(q):
         for x in s.get("tint", []):
             assert set(x["parts"]) <= known and len(x["to"]) == 3, (t["name"], "tint")
         for x in s.get("props", []):
-            assert x["shape"] in ("rod", "plate", "tube") and x.get("kind", "metal") in ("metal", "cast", "cartilage")
+            assert x["shape"] in ("rod", "plate", "tube") and x.get("kind", "metal") in ("metal", "cast", "cartilage", "ligament")
         for x in s.get("cuts", []):
             assert x["part"] in parts and x["planes"]
         for mv in s.get("moves", []):
