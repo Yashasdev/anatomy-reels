@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T06:33:25+00:00",
+ "generated_at": "2026-12-16T07:04:38+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/49735823587",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -9,9 +9,9 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 59,
- "total": 292,
- "posted": 233,
+ "unused": 56,
+ "total": 294,
+ "posted": 238,
  "ramp": [
   [
    0,
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 106
+   "posted": 108
   }
  },
  "banks": {
@@ -67,15 +67,15 @@
   },
   "arm": {
    "total": 16,
-   "unused": 5
+   "unused": 4
   },
   "spine": {
    "total": 14,
-   "unused": 5
+   "unused": 4
   },
   "hand": {
    "total": 16,
-   "unused": 7
+   "unused": 6
   },
   "shoulder": {
    "total": 7,
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-15",
    "until": "2026-12-19",
-   "left": 28,
+   "left": 27,
    "make_more": false
   },
   {
@@ -116,7 +116,7 @@
    ],
    "date": "2026-12-15",
    "until": "2026-12-19",
-   "left": 8,
+   "left": 7,
    "make_more": false
   },
   {
@@ -136,89 +136,6 @@
   }
  ],
  "posts": [
-  {
-   "slot": "2026-12-10T20:00:00-05:00",
-   "day": 204,
-   "id": "fmt-types-53",
-   "organ": null,
-   "title": "Top 5 most anatomically challenging sports, re-ranked (our ranking)",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-10-2000-fmt-types-53.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-12-11T09:30:00-05:00",
-   "day": 205,
-   "id": "dd-onetake-ear",
-   "organ": null,
-   "title": "One sound. One take.",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-0930-dd-onetake-ear.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-11T12:30:00-05:00",
-   "day": 206,
-   "id": "fmt-types-77",
-   "organ": null,
-   "title": "Kneecap bursitis vs a torn meniscus: 6 wrestling knee facts you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-1230-fmt-types-77.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-11T16:00:00-05:00",
-   "day": 207,
-   "id": "fmt-diagnose-23",
-   "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-1600-fmt-diagnose-23.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-11T18:00:00-05:00",
-   "day": 208,
-   "id": "dd-onetake-eye",
-   "organ": null,
-   "title": "One ray of light. One take.",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-1800-dd-onetake-eye.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
   {
    "slot": "2026-12-11T20:00:00-05:00",
    "day": 209,
@@ -616,6 +533,72 @@
    "organ": null,
    "title": "One snapped Achilles tendon. One take.",
    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-16-1800-dd-onetake-achilles.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-16T20:00:00-05:00",
+   "day": 234,
+   "id": "arm-12",
+   "organ": "arm",
+   "title": "The Arm",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-16-2000-arm-12.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-17T09:30:00-05:00",
+   "day": 235,
+   "id": "spine-10",
+   "organ": "spine",
+   "title": "The Spine",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-0930-spine-10.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-17T12:30:00-05:00",
+   "day": 236,
+   "id": "fmt-types-57",
+   "organ": null,
+   "title": "Foot and ankle moves: 7 ideas you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-1230-fmt-types-57.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-17T16:00:00-05:00",
+   "day": 237,
+   "id": "fmt-diagnose-28",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-1600-fmt-diagnose-28.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-17T18:00:00-05:00",
+   "day": 238,
+   "id": "hand-10",
+   "organ": "hand",
+   "title": "The Hand",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-1800-hand-10.mp4",
    "platforms": [
     "instagram",
     "tiktok"
