@@ -679,6 +679,16 @@ def library(model):
                     out[n[:-2] + ".l"] = m
             LIB[model] = out
         return LIB[model]
+    if model.endswith("@world"):  # "abdomen@world": the model placed by its own transforms (matrix_basis). The abdomen,
+        # heart and lungs models keep their body-coordinate placement there, which an unlinked object's matrix_world
+        # doesn't show, so they load on their side, and only a show that asks for this name gets the fix.
+        if model not in LIB:
+            LIB[model] = {}
+            for n, o in _library(model[: -len("@world")]).items():
+                m = bpy.data.objects.new(n, o.data)
+                m.matrix_world = o.matrix_basis.copy()
+                LIB[model][n] = m
+        return LIB[model]
     return _library(model)
 
 

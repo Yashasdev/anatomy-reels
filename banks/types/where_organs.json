@@ -1,0 +1,745 @@
+[
+ {
+  "id": "fmt-types-107",
+  "scene": "parts",
+  "for": "Anyone who has pointed at the wrong place for an organ (nearly everyone), plus A&P and nursing students who need real positions for an exam. They send it to the friend who points at their belly button when you say stomach (help: each organ shown in place on the 3D body with the rib cage over it), and the closing grid is a screenshot of all five.",
+  "experiment": "not where you think",
+  "title": "5 organs that are not where you point",
+  "question": "Which organ did you point to wrong?",
+  "hook": "Your stomach is not where you point.",
+  "hook_title": "NOT WHERE YOU THINK",
+  "intro": "5 organs, and where they really are.",
+  "flash": [
+   "stomach",
+   "liver",
+   "heart",
+   "lungs"
+  ],
+  "types": [
+   {
+    "name": "stomach",
+    "label": "STOMACH",
+    "chart": [
+     "Stomach",
+     "high, under left ribs"
+    ],
+    "sound": "none",
+    "lines": [
+     "Stomach. People point at the belly button.",
+     "It's really higher up, on your left, under your ribs.",
+     "It stretches to hold a quart or more."
+    ],
+    "show": {
+     "model": "abdomen@world",
+     "parts": [
+      "Stomach"
+     ],
+     "orient": [0, 0, 0],
+     "frame": [
+      [-0.17, -0.14, 1.02],
+      [0.17, 0.1, 1.47]
+     ],
+     "moves": [],
+     "pin": {
+      "part": "Stomach",
+      "at": [0.5, 0.1, 0.5]
+     },
+     "focus": {
+      "part": "Stomach",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.8,
+     "chart_t": 1.6,
+     "organ": {
+      "tissue": {
+       "Stomach": "tongue"
+      },
+      "also": [
+       {
+        "model": "chest",
+        "parts": [
+         "First rib.l",
+         "First rib.r",
+         "Second rib.l",
+         "Second rib.r",
+         "Third rib.l",
+         "Third rib.r",
+         "Fourth rib.l",
+         "Fourth rib.r",
+         "Fifth rib.l",
+         "Fifth rib.r",
+         "Sixth rib.l",
+         "Sixth rib.r",
+         "Seventh rib.l",
+         "Seventh rib.r",
+         "Eighth rib.l",
+         "Eighth rib.r",
+         "Ninth rib.l",
+         "Ninth rib.r",
+         "Tenth rib.l",
+         "Tenth rib.r",
+         "Eleventh rib.l",
+         "Eleventh rib.r",
+         "Body of sternum",
+         "Manubrium of sternum",
+         "Xiphoid process",
+         "Costal cartilage of first rib.l",
+         "Costal cartilage of first rib.r",
+         "Costal cartilage of second rib.l",
+         "Costal cartilage of second rib.r",
+         "Costal cartilage of third rib.l",
+         "Costal cartilage of third rib.r",
+         "Costal cartilage of fourth rib.l",
+         "Costal cartilage of fourth rib.r",
+         "Costal cartilage of fifth rib.l",
+         "Costal cartilage of fifth rib.r",
+         "Costal cartilage of sixth rib.l",
+         "Costal cartilage of sixth rib.r",
+         "Costal cartilage of seventh rib.l",
+         "Costal cartilage of seventh rib.r",
+         "Costal cartilage of eighth rib.l",
+         "Costal cartilage of eighth rib.r",
+         "Costal cartilage of ninth rib.l",
+         "Costal cartilage of ninth rib.r",
+         "Costal cartilage of tenth rib.l",
+         "Costal cartilage of tenth rib.r"
+        ],
+        "kind": "bone",
+        "alpha": 0.3
+       }
+      ],
+      "glow": [
+       {
+        "parts": [
+         "Stomach"
+        ],
+        "color": [1.0, 0.8, 0.25],
+        "keys": [
+         [
+          "L1",
+          0.0
+         ],
+         [
+          "L1+0.6",
+          0.9
+         ],
+         [
+          "END",
+          0.9
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "UNDER THE LEFT RIBS",
+        "when": [
+         "L1+0.4",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Stomach",
+          "at": [0.5, 0.1, 0.5]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "liver",
+    "label": "LIVER",
+    "chart": [
+     "Liver",
+     "big, mostly right"
+    ],
+    "sound": "none",
+    "lines": [
+     "Liver. Much bigger than people think.",
+     "Most of it sits on your right, under your ribs.",
+     "It's the biggest organ inside your body."
+    ],
+    "show": {
+     "model": "abdomen@world",
+     "parts": [
+      "Liver"
+     ],
+     "orient": [0, 0, 0],
+     "frame": [
+      [-0.17, -0.14, 1.02],
+      [0.17, 0.1, 1.47]
+     ],
+     "moves": [],
+     "pin": {
+      "part": "Liver",
+      "at": [0.3, 0.1, 0.6]
+     },
+     "focus": {
+      "part": "Liver",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.85,
+     "chart_t": 1.6,
+     "organ": {
+      "tissue": {
+       "Liver": "myocardium"
+      },
+      "also": [
+       {
+        "model": "chest",
+        "parts": [
+         "First rib.l",
+         "First rib.r",
+         "Second rib.l",
+         "Second rib.r",
+         "Third rib.l",
+         "Third rib.r",
+         "Fourth rib.l",
+         "Fourth rib.r",
+         "Fifth rib.l",
+         "Fifth rib.r",
+         "Sixth rib.l",
+         "Sixth rib.r",
+         "Seventh rib.l",
+         "Seventh rib.r",
+         "Eighth rib.l",
+         "Eighth rib.r",
+         "Ninth rib.l",
+         "Ninth rib.r",
+         "Tenth rib.l",
+         "Tenth rib.r",
+         "Eleventh rib.l",
+         "Eleventh rib.r",
+         "Body of sternum",
+         "Manubrium of sternum",
+         "Xiphoid process",
+         "Costal cartilage of first rib.l",
+         "Costal cartilage of first rib.r",
+         "Costal cartilage of second rib.l",
+         "Costal cartilage of second rib.r",
+         "Costal cartilage of third rib.l",
+         "Costal cartilage of third rib.r",
+         "Costal cartilage of fourth rib.l",
+         "Costal cartilage of fourth rib.r",
+         "Costal cartilage of fifth rib.l",
+         "Costal cartilage of fifth rib.r",
+         "Costal cartilage of sixth rib.l",
+         "Costal cartilage of sixth rib.r",
+         "Costal cartilage of seventh rib.l",
+         "Costal cartilage of seventh rib.r",
+         "Costal cartilage of eighth rib.l",
+         "Costal cartilage of eighth rib.r",
+         "Costal cartilage of ninth rib.l",
+         "Costal cartilage of ninth rib.r",
+         "Costal cartilage of tenth rib.l",
+         "Costal cartilage of tenth rib.r"
+        ],
+        "kind": "bone",
+        "alpha": 0.3
+       }
+      ],
+      "glow": [
+       {
+        "parts": [
+         "Liver"
+        ],
+        "color": [1.0, 0.8, 0.25],
+        "keys": [
+         [
+          "L1",
+          0.0
+         ],
+         [
+          "L1+0.6",
+          0.9
+         ],
+         [
+          "END",
+          0.9
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "MOSTLY ON THE RIGHT",
+        "when": [
+         "L1+0.4",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Liver",
+          "at": [0.3, 0.1, 0.6]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [120, 200, 255]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "heart",
+    "label": "HEART",
+    "chart": [
+     "Heart",
+     "middle, tip left"
+    ],
+    "sound": "none",
+    "lines": [
+     "Heart. People say it's on the left.",
+     "It's in the middle, a bit left of center, behind your breastbone.",
+     "The tip points left. It's about the size of your fist."
+    ],
+    "show": {
+     "model": "heart@world",
+     "parts": [
+      "Left ventricle",
+      "Right ventricle",
+      "Left atrium",
+      "Right atrium"
+     ],
+     "orient": [0, 0, 0],
+     "frame": [
+      [-0.17, -0.14, 1.02],
+      [0.17, 0.1, 1.47]
+     ],
+     "moves": [],
+     "pin": {
+      "part": "Left ventricle",
+      "at": [0.8, 0.1, 0.2]
+     },
+     "focus": {
+      "part": "Left ventricle",
+      "at": [0.0, 0.5, 0.5]
+     },
+     "zoom": 0.8,
+     "chart_t": 1.6,
+     "organ": {
+      "tissue": {
+       "Left ventricle": "myocardium",
+       "Right ventricle": "myocardium",
+       "Left atrium": "myocardium",
+       "Right atrium": "myocardium"
+      },
+      "also": [
+       {
+        "model": "chest",
+        "parts": [
+         "First rib.l",
+         "First rib.r",
+         "Second rib.l",
+         "Second rib.r",
+         "Third rib.l",
+         "Third rib.r",
+         "Fourth rib.l",
+         "Fourth rib.r",
+         "Fifth rib.l",
+         "Fifth rib.r",
+         "Sixth rib.l",
+         "Sixth rib.r",
+         "Seventh rib.l",
+         "Seventh rib.r",
+         "Eighth rib.l",
+         "Eighth rib.r",
+         "Ninth rib.l",
+         "Ninth rib.r",
+         "Tenth rib.l",
+         "Tenth rib.r",
+         "Eleventh rib.l",
+         "Eleventh rib.r",
+         "Body of sternum",
+         "Manubrium of sternum",
+         "Xiphoid process",
+         "Costal cartilage of first rib.l",
+         "Costal cartilage of first rib.r",
+         "Costal cartilage of second rib.l",
+         "Costal cartilage of second rib.r",
+         "Costal cartilage of third rib.l",
+         "Costal cartilage of third rib.r",
+         "Costal cartilage of fourth rib.l",
+         "Costal cartilage of fourth rib.r",
+         "Costal cartilage of fifth rib.l",
+         "Costal cartilage of fifth rib.r",
+         "Costal cartilage of sixth rib.l",
+         "Costal cartilage of sixth rib.r",
+         "Costal cartilage of seventh rib.l",
+         "Costal cartilage of seventh rib.r",
+         "Costal cartilage of eighth rib.l",
+         "Costal cartilage of eighth rib.r",
+         "Costal cartilage of ninth rib.l",
+         "Costal cartilage of ninth rib.r",
+         "Costal cartilage of tenth rib.l",
+         "Costal cartilage of tenth rib.r"
+        ],
+        "kind": "bone",
+        "alpha": 0.3
+       }
+      ],
+      "glow": [
+       {
+        "parts": [
+         "Left ventricle",
+         "Right ventricle",
+         "Left atrium",
+         "Right atrium"
+        ],
+        "color": [1.0, 0.8, 0.25],
+        "keys": [
+         [
+          "L1",
+          0.0
+         ],
+         [
+          "L1+0.6",
+          0.9
+         ],
+         [
+          "END",
+          0.9
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "MIDDLE, TIP POINTS LEFT",
+        "when": [
+         "L1+0.4",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Left ventricle",
+          "at": [0.8, 0.1, 0.2]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [255, 200, 90]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "lungs",
+    "label": "LUNGS",
+    "chart": [
+     "Lungs",
+     "tops reach neck"
+    ],
+    "sound": "none",
+    "lines": [
+     "Lungs. People think they sit low in the chest.",
+     "Their tops rise right past your first rib, into the base of your neck.",
+     "Their bottoms rest on your diaphragm."
+    ],
+    "show": {
+     "model": "lungs@world",
+     "parts": [
+      "Superior lobe of right lung",
+      "Superior lobe of left lung",
+      "Middle lobe of right lung",
+      "Inferior lobe of right lung",
+      "Inferior lobe of left lung"
+     ],
+     "orient": [0, 0, 0],
+     "frame": [
+      [-0.17, -0.14, 1.02],
+      [0.17, 0.1, 1.47]
+     ],
+     "moves": [],
+     "pin": {
+      "part": "Superior lobe of right lung",
+      "at": [0.4, 0.2, 0.98]
+     },
+     "focus": {
+      "part": "Superior lobe of right lung",
+      "at": [0.5, 0.5, 0.9]
+     },
+     "zoom": 0.8,
+     "chart_t": 1.6,
+     "organ": {
+      "tissue": {
+       "Superior lobe of right lung": "cartilage",
+       "Superior lobe of left lung": "cartilage",
+       "Middle lobe of right lung": "cartilage",
+       "Inferior lobe of right lung": "cartilage",
+       "Inferior lobe of left lung": "cartilage"
+      },
+      "also": [
+       {
+        "model": "chest",
+        "parts": [
+         "First rib.l",
+         "First rib.r",
+         "Second rib.l",
+         "Second rib.r",
+         "Third rib.l",
+         "Third rib.r",
+         "Fourth rib.l",
+         "Fourth rib.r",
+         "Fifth rib.l",
+         "Fifth rib.r",
+         "Sixth rib.l",
+         "Sixth rib.r",
+         "Seventh rib.l",
+         "Seventh rib.r",
+         "Eighth rib.l",
+         "Eighth rib.r",
+         "Ninth rib.l",
+         "Ninth rib.r",
+         "Tenth rib.l",
+         "Tenth rib.r",
+         "Eleventh rib.l",
+         "Eleventh rib.r",
+         "Body of sternum",
+         "Manubrium of sternum",
+         "Xiphoid process",
+         "Costal cartilage of first rib.l",
+         "Costal cartilage of first rib.r",
+         "Costal cartilage of second rib.l",
+         "Costal cartilage of second rib.r",
+         "Costal cartilage of third rib.l",
+         "Costal cartilage of third rib.r",
+         "Costal cartilage of fourth rib.l",
+         "Costal cartilage of fourth rib.r",
+         "Costal cartilage of fifth rib.l",
+         "Costal cartilage of fifth rib.r",
+         "Costal cartilage of sixth rib.l",
+         "Costal cartilage of sixth rib.r",
+         "Costal cartilage of seventh rib.l",
+         "Costal cartilage of seventh rib.r",
+         "Costal cartilage of eighth rib.l",
+         "Costal cartilage of eighth rib.r",
+         "Costal cartilage of ninth rib.l",
+         "Costal cartilage of ninth rib.r",
+         "Costal cartilage of tenth rib.l",
+         "Costal cartilage of tenth rib.r"
+        ],
+        "kind": "bone",
+        "alpha": 0.3
+       }
+      ],
+      "glow": [
+       {
+        "parts": [
+         "Superior lobe of right lung",
+         "Superior lobe of left lung"
+        ],
+        "color": [1.0, 0.8, 0.25],
+        "keys": [
+         [
+          "L1",
+          0.0
+         ],
+         [
+          "L1+0.6",
+          0.9
+         ],
+         [
+          "END",
+          0.9
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "TOPS PAST THE FIRST RIB",
+        "when": [
+         "L1+0.4",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Superior lobe of right lung",
+          "at": [0.4, 0.2, 0.98]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [120, 200, 255]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "spleen",
+    "label": "SPLEEN",
+    "chart": [
+     "Spleen",
+     "behind stomach"
+    ],
+    "sound": "none",
+    "lines": [
+     "Spleen. Most people can't point to it.",
+     "It's at the back on your left, behind the stomach.",
+     "Ribs nine to eleven protect it."
+    ],
+    "show": {
+     "model": "abdomen@world",
+     "parts": [
+      "Stomach",
+      "Spleen"
+     ],
+     "orient": [0, 0, 180],
+     "frame": [
+      [-0.17, -0.14, 1.02],
+      [0.17, 0.1, 1.47]
+     ],
+     "moves": [],
+     "pin": {
+      "part": "Spleen",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "focus": {
+      "part": "Spleen",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.8,
+     "chart_t": 1.6,
+     "organ": {
+      "tissue": {
+       "Stomach": "tongue",
+       "Spleen": "artery"
+      },
+      "also": [
+       {
+        "model": "chest",
+        "parts": [
+         "First rib.l",
+         "First rib.r",
+         "Second rib.l",
+         "Second rib.r",
+         "Third rib.l",
+         "Third rib.r",
+         "Fourth rib.l",
+         "Fourth rib.r",
+         "Fifth rib.l",
+         "Fifth rib.r",
+         "Sixth rib.l",
+         "Sixth rib.r",
+         "Seventh rib.l",
+         "Seventh rib.r",
+         "Eighth rib.l",
+         "Eighth rib.r",
+         "Ninth rib.l",
+         "Ninth rib.r",
+         "Tenth rib.l",
+         "Tenth rib.r",
+         "Eleventh rib.l",
+         "Eleventh rib.r",
+         "Body of sternum",
+         "Manubrium of sternum",
+         "Xiphoid process",
+         "Costal cartilage of first rib.l",
+         "Costal cartilage of first rib.r",
+         "Costal cartilage of second rib.l",
+         "Costal cartilage of second rib.r",
+         "Costal cartilage of third rib.l",
+         "Costal cartilage of third rib.r",
+         "Costal cartilage of fourth rib.l",
+         "Costal cartilage of fourth rib.r",
+         "Costal cartilage of fifth rib.l",
+         "Costal cartilage of fifth rib.r",
+         "Costal cartilage of sixth rib.l",
+         "Costal cartilage of sixth rib.r",
+         "Costal cartilage of seventh rib.l",
+         "Costal cartilage of seventh rib.r",
+         "Costal cartilage of eighth rib.l",
+         "Costal cartilage of eighth rib.r",
+         "Costal cartilage of ninth rib.l",
+         "Costal cartilage of ninth rib.r",
+         "Costal cartilage of tenth rib.l",
+         "Costal cartilage of tenth rib.r"
+        ],
+        "kind": "bone",
+        "alpha": 0.3
+       }
+      ],
+      "glow": [
+       {
+        "parts": [
+         "Spleen"
+        ],
+        "color": [1.0, 0.8, 0.25],
+        "keys": [
+         [
+          "L1",
+          0.0
+         ],
+         [
+          "L1+0.6",
+          0.9
+         ],
+         [
+          "END",
+          0.9
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "BACK VIEW: BEHIND STOMACH",
+        "when": [
+         "L1+0.4",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Spleen",
+          "at": [0.5, 0.5, 0.5]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [255, 220, 120]
+       }
+      ],
+      "alpha": {
+       "Stomach": 0.35
+      }
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Which one did *you* point to wrong?",
+   "Save this for your anatomy exam, and follow for the next one.",
+   "Send this to the friend who points at their belly button."
+  ],
+  "grid_title": "NOT WHERE YOU THINK",
+  "why": "The stomach lies in the left upper quadrant of the abdomen, under the left ribs, not down at the belly button. The liver is the largest internal organ; most of it sits in the right upper quadrant, under the right ribs and diaphragm. The heart lies in the middle of the chest, a bit left of center (the mediastinum), behind the breastbone, with its pointed tip (apex) directed toward the left. The apex of each lung rises above the first rib, into the root of the neck. The spleen lies in the upper left abdomen, behind the stomach, protected by the ninth to eleventh ribs.",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system",
+   "https://www.ncbi.nlm.nih.gov/books/NBK470578/",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system",
+   "https://www.ncbi.nlm.nih.gov/books/NBK537307/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who points at their belly button 😂",
+  "music": "lofi-2",
+  "caption_extra": "Follow for the next one 👀",
+  "goal": "study",
+  "value": true,
+  "caption_first": "5 organs, and where they really are on the 3D body 🫀",
+  "line_gap": 0.32,
+  "flash_close": true,
+  "caption_clear": true
+ }
+]
