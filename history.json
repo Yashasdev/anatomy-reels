@@ -3797,7 +3797,10 @@
     "kind": "formats",
     "format": "types",
     "music": "ambient-1",
-    "hot": "never-mix-sports"
+    "hot": "never-mix-sports",
+    "gave_up": [
+      "youtube"
+    ]
   },
   {
     "slot": "2026-12-15T18:00:00-05:00",
@@ -3899,5 +3902,85 @@
     },
     "kind": "deepdive",
     "music": "drone-A"
+  },
+  {
+    "slot": "2026-12-16T20:00:00-05:00",
+    "day": 234,
+    "id": "arm-12",
+    "organ": "arm",
+    "title": "The Arm",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-16-2000-arm-12.mp4",
+    "video_seconds": 22.53,
+    "buffer": {
+      "instagram": "6b2237f13bd148c2c9b620d1",
+      "tiktok": "6b2237f2ade794bd06ae3829"
+    },
+    "music": "ambient-2",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-17T09:30:00-05:00",
+    "day": 235,
+    "id": "spine-10",
+    "organ": "spine",
+    "title": "The Spine",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-0930-spine-10.mp4",
+    "video_seconds": 23.01,
+    "buffer": {
+      "instagram": "6b2237f43bd148c2c9b6221b",
+      "tiktok": "6b2237f4ade794bd06ae3833"
+    },
+    "music": "house-5",
+    "look": "studio"
+  },
+  {
+    "slot": "2026-12-17T12:30:00-05:00",
+    "day": 236,
+    "id": "fmt-types-57",
+    "organ": null,
+    "title": "Foot and ankle moves: 7 ideas you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-1230-fmt-types-57.mp4",
+    "video_seconds": 76.17,
+    "buffer": {
+      "instagram": "6b2237f63bd148c2c9b62322",
+      "tiktok": "6b2237f7ff6a69206476e7e2"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-3",
+    "hot": "types"
+  },
+  {
+    "slot": "2026-12-17T16:00:00-05:00",
+    "day": 237,
+    "id": "fmt-diagnose-28",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-1600-fmt-diagnose-28.mp4",
+    "video_seconds": 41.5,
+    "buffer": {
+      "instagram": "6b2237f985f64a73a3a592b5",
+      "tiktok": "6b2237f985f64a73a3a592c7",
+      "youtube": "6b2237fa15fab30c3c617a68"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "ambient-1",
+    "hot": "diagnose"
+  },
+  {
+    "slot": "2026-12-17T18:00:00-05:00",
+    "day": 238,
+    "id": "hand-10",
+    "organ": "hand",
+    "title": "The Hand",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-1800-hand-10.mp4",
+    "video_seconds": 21.2,
+    "buffer": {
+      "instagram": "6b2237fb3bd148c2c9b623a1",
+      "tiktok": "6b2237fc39263067904ae46d"
+    },
+    "music": "lofi-4",
+    "look": "classic"
   }
 ]
