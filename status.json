@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T21:43:14+00:00",
+ "generated_at": "2026-12-16T22:17:09+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/49912165094",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -9,9 +9,9 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 58,
- "total": 296,
- "posted": 238,
+ "unused": 56,
+ "total": 297,
+ "posted": 241,
  "ramp": [
   [
    0,
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 110
+   "posted": 111
   }
  },
  "banks": {
@@ -71,11 +71,11 @@
   },
   "spine": {
    "total": 14,
-   "unused": 5
+   "unused": 4
   },
   "hand": {
    "total": 16,
-   "unused": 7
+   "unused": 6
   },
   "shoulder": {
    "total": 7,
@@ -136,56 +136,6 @@
   }
  ],
  "posts": [
-  {
-   "slot": "2026-12-11T20:00:00-05:00",
-   "day": 209,
-   "id": "fmt-types-88",
-   "organ": null,
-   "title": "Ilium vs ischium vs pubis: the hip bone is 3 bones, in 7 steps you'll never mix up",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-11-2000-fmt-types-88.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-12-12T09:30:00-05:00",
-   "day": 210,
-   "id": "fmt-types-86",
-   "organ": null,
-   "title": "Protraction vs retraction: 6 shoulder blade moves you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-12-0930-fmt-types-86.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-12T12:30:00-05:00",
-   "day": 211,
-   "id": "fmt-types-56",
-   "organ": null,
-   "title": "Top 5 sports that build the strongest bones (our ranking)",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-12-1230-fmt-types-56.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
   {
    "slot": "2026-12-12T16:00:00-05:00",
    "day": 212,
@@ -605,6 +555,45 @@
    "organ": null,
    "title": "Top 5 most painful tendons to tear (our ranking)",
    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-1800-fmt-types-96.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-17T20:00:00-05:00",
+   "day": 239,
+   "id": "spine-10",
+   "organ": "spine",
+   "title": "The Spine",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-2000-spine-10.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-18T09:30:00-05:00",
+   "day": 240,
+   "id": "hand-10",
+   "organ": "hand",
+   "title": "The Hand",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-0930-hand-10.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-18T12:30:00-05:00",
+   "day": 241,
+   "id": "fmt-types-57",
+   "organ": null,
+   "title": "Foot and ankle moves: 7 ideas you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-1230-fmt-types-57.mp4",
    "platforms": [
     "instagram",
     "tiktok"
