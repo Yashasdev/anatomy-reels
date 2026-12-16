@@ -635,3 +635,42 @@ def test_skip_intro_opens_straight_on_the_hook(q):
         assert a["text"] == b["text"] and a["at"] == pytest.approx(b["at"] - shift)
     assert length == pytest.approx(length2 - shift)
     assert types.backdrops(segs)[1:] == types.backdrops(segs2)[2:], "the types keep their light and dark studios"
+
+
+GUESSED = [q for q in ITEMS if any(t.get("guess_pause") for t in q["types"])]
+
+
+@pytest.mark.parametrize("q", GUESSED, ids=[q["id"] for q in GUESSED])
+def test_guess_pause_only_delays_the_answer(q):
+    """"guess_pause" (fmt-types-111, a "guess the cause" round): the same timeline as without the key, except that
+    from each round's answer line (its "switch_line", where label2 shows) everything starts that much later. The answer
+    is never said before its line, nor named in the hook or the montage. (Items without the key are covered by
+    test_items_without_skip_intro_render_as_before: plan() is unchanged for them.)"""
+    lines = [(Path("x"), 1.0 + 0.137 * (i % 7)) for i in range(len(q["script"]))]
+    segs, cues, length = types.plan(q, lines)
+    plain = {**q, "types": [{k: v for k, v in t.items() if k != "guess_pause"} for t in q["types"]]}
+    segs2, cues2, length2 = types.plan(plain, lines)
+    first = len(q["script"]) - sum(len(t["lines"]) for t in q["types"]) - len(q["outro"])
+    answer_at, shift, k = {}, [0.0] * len(q["script"]), first
+    for t in q["types"]:
+        if t.get("guess_pause"):
+            assert t.get("label2") and 0 < t["guess_pause"] <= 2.0
+            answer_at[t["name"]] = k + t.get("switch_line", 1)
+            for i in range(answer_at[t["name"]], len(shift)):
+                shift[i] += t["guess_pause"]
+        k += len(t["lines"])
+    for a, b in zip(cues, cues2):
+        assert a["text"] == b["text"] and a["at"] == pytest.approx(b["at"] + shift[a["line"]])
+    assert length == pytest.approx(length2 + sum(t.get("guess_pause", 0) for t in q["types"]))
+    for t in q["types"]:
+        if t["name"] in answer_at:
+            sg = next(s for s in segs if s.get("name") == t["name"])
+            said = next(c["at"] for c in cues if c["line"] == answer_at[t["name"]])
+            asked = next(c for c in cues if c["line"] == answer_at[t["name"]] - 1)
+            assert sg["start"] + 0.45 + sg["switch"] == pytest.approx(said, abs=1e-3), "label2 shows as the answer is said"
+            assert said - (asked["at"] + lines[asked["line"]][1]) >= t["guess_pause"], "a quiet beat to guess in"
+            word = t["label2"].split()[0].lower().replace("'s", "")
+            before = [types.shown(x).lower() for x in q["script"][:answer_at[t["name"]]]] + [q["title"].lower(),
+                                                                                              q["hook_title"].lower()]
+            assert not any(word in x for x in before), f"{word} is named before its reveal"
+            assert t["name"] not in q["flash"] or t["name"] in q.get("flash_mystery", []), "the montage shows '?'"

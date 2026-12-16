@@ -1,0 +1,755 @@
+[
+ {
+  "id": "fmt-types-112",
+  "scene": "parts",
+  "experiment": "guess the cause",
+  "sports": false,
+  "for": "A&P, nursing, PT and pre-med students (and anyone who kneels or leans on their elbows a lot): each round is a guessing game about a bursa, a small fluid cushion, named after a job, shown swelling on the 3D body. The last one is the student's elbow, so they send it to the study partner who always leans on the desk, and the closing chart is a screenshot of all five bursae.",
+  "title": "Guess the job from the swelling: 5 rounds",
+  "question": "How many did you get? Comment your score.",
+  "hook": "Guess the job from the swelling. Five rounds.",
+  "hook_title": "GUESS THE JOB",
+  "intro": "5 swellings, 5 jobs.",
+  "skip_intro": true,
+  "flash": [
+   "maid",
+   "clergy",
+   "weaver",
+   "tailor"
+  ],
+  "flash_mystery": [
+   "maid",
+   "clergy",
+   "weaver",
+   "tailor"
+  ],
+  "types": [
+   {
+    "name": "maid",
+    "label": "FRONT OF KNEECAP",
+    "label2": "HOUSEMAID'S KNEE",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Housemaid's",
+     "knee, over kneecap"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Front of the kneecap. A [bursa](bˈɜːsə), a small fluid cushion, has swollen.",
+     "Which job?",
+     "Housemaid's knee. Kneeling to scrub floors",
+     "presses it between kneecap and floor."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [0, 0, 60],
+     "frame": [
+      [-0.14, -0.03, 0.3],
+      [-0.03, 0.07, 0.58]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Femur.r",
+        "Tibia.r",
+        "Fibula.r",
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [-0.088, 0.028, 0.455]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0]
+       ],
+       "keys2": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0.35, 0, 0, 0, 0, 0, 0],
+        [0.4, 0, 0, 0, 0, 0.003, 0],
+        [0.54, 0, 0, 0, 0, 0, 0],
+        [1.05, 0, 0, 0, 0, 0, 0],
+        [1.1, 0, 0, 0, 0, 0.003, 0],
+        [1.24, 0, 0, 0, 0, 0, 0],
+        [1.75, 0, 0, 0, 0, 0, 0],
+        [1.8, 0, 0, 0, 0, 0.003, 0],
+        [1.94, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Bursa",
+       "at": {
+        "xyz": [-0.086, -0.0215, 0.447],
+        "group": 1
+       },
+       "size": [0.016, 0.006, 0.019],
+       "kind": "disc",
+       "grow": [0.2, 1.6]
+      }
+     ],
+     "hurt": [
+      "Bursa"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "xyz": [-0.086, -0.027, 0.447]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.8,
+     "organ": {
+      "notes": [
+       {
+        "text": "PREPATELLAR BURSA\nin front of the kneecap",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Patella.r",
+          "at": [0.5, 0.0, 0.5]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "KNEELING\nto scrub floors",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Patella.r",
+          "at": [0.5, 0.0, 0.5]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "clergy",
+    "label": "BELOW KNEECAP",
+    "label2": "CLERGYMAN'S KNEE",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Clergyman's",
+     "knee, below kneecap"
+    ],
+    "sound": "none",
+    "lines": [
+     "Below the kneecap. A different [bursa](bˈɜːsə) swells.",
+     "Which job?",
+     "Clergyman's knee. Kneeling upright to pray",
+     "puts the pressure lower, below the kneecap."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [0, 0, 60],
+     "frame": [
+      [-0.14, -0.03, 0.3],
+      [-0.03, 0.07, 0.58]
+     ],
+     "bands": [
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [0.5, 0.2, 0.0]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [0.42, 0.0, 0.86]
+       },
+       "width": 0.022,
+       "thick": 0.0045
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Lower bursa",
+       "at": {
+        "xyz": [-0.0855, -0.0135, 0.402],
+        "group": 1
+       },
+       "size": [0.011, 0.005, 0.012],
+       "kind": "disc",
+       "grow": [0.2, 1.4]
+      }
+     ],
+     "hurt": [
+      "Lower bursa"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "xyz": [-0.0855, -0.019, 0.402]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.6,
+     "moves": [
+      {
+       "parts": [
+        "Femur.r",
+        "Tibia.r",
+        "Fibula.r",
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [-0.088, 0.028, 0.455]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0]
+       ],
+       "keys2": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0.35, 0, 0, 0, 0, 0, 0],
+        [0.4, 0, 0, 0, 0, 0.003, 0],
+        [0.54, 0, 0, 0, 0, 0, 0],
+        [1.05, 0, 0, 0, 0, 0, 0],
+        [1.1, 0, 0, 0, 0, 0.003, 0],
+        [1.24, 0, 0, 0, 0, 0, 0],
+        [1.75, 0, 0, 0, 0, 0, 0],
+        [1.8, 0, 0, 0, 0, 0.003, 0],
+        [1.94, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "INFRAPATELLAR BURSA\nbelow the kneecap",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Tibia.r",
+          "at": [0.42, 0.0, 0.88]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "KNEELING UPRIGHT",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Tibia.r",
+          "at": [0.42, 0.0, 0.88]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "weaver",
+    "label": "SIT BONE",
+    "label2": "WEAVER'S BOTTOM",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Weaver's",
+     "bottom, sit bone"
+    ],
+    "sound": "none",
+    "lines": [
+     "Sit bone. The [bursa](bˈɜːsə) over it is swollen.",
+     "Which job?",
+     "Weaver's bottom. Sitting for hours on hard seats",
+     "presses it against the bone."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Gluteus maximus muscle.r"
+     ],
+     "orient": [0, 0, 150],
+     "frame": [
+      [-0.13, -0.02, 0.74],
+      [0.0, 0.11, 0.92]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Hip bone.r",
+        "Femur.r"
+       ],
+       "pivot": {
+        "xyz": [-0.047, 0.052, 0.8]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0]
+       ],
+       "keys2": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0.35, 0, 0, 0, 0, 0, 0],
+        [0.4, 0, 0, 0, 0, 0, -0.003],
+        [0.54, 0, 0, 0, 0, 0, 0],
+        [1.05, 0, 0, 0, 0, 0, 0],
+        [1.1, 0, 0, 0, 0, 0, -0.003],
+        [1.24, 0, 0, 0, 0, 0, 0],
+        [1.75, 0, 0, 0, 0, 0, 0],
+        [1.8, 0, 0, 0, 0, 0, -0.003],
+        [1.94, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Sit bone bursa",
+       "at": {
+        "xyz": [-0.047, 0.052, 0.8],
+        "group": 1
+       },
+       "size": [0.013, 0.008, 0.009],
+       "kind": "disc",
+       "grow": [0.2, 1.4]
+      }
+     ],
+     "ghost": [
+      "Gluteus maximus muscle.r"
+     ],
+     "ghost_alpha": 0.25,
+     "hurt": [
+      "Sit bone bursa"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "xyz": [-0.047, 0.052, 0.8],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [-0.047, 0.052, 0.8]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": [
+       {
+        "text": "ISCHIAL BURSA\nover the sit bone",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Hip bone.r",
+          "at": [0.695, 0.633, 0.0]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "HOURS ON\nA HARD SEAT",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Hip bone.r",
+          "at": [0.695, 0.633, 0.0]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "tailor",
+    "label": "LITTLE TOE BUMP",
+    "label2": "TAILOR'S BUNION",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Tailor's bunion",
+     "5th metatarsal head"
+    ],
+    "sound": "none",
+    "lines": [
+     "Little toe bump. The fifth foot bone's head juts out, and can swell.",
+     "Which job?",
+     "Tailor's bunion. The name comes from tailors",
+     "who sat cross-legged, the outer edge of each foot on the floor."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Calcaneus.r",
+      "Cuboid bone.r",
+      "Distal phalanx of fifth finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Fifth metatarsal bone.r",
+      "First metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Medial cuneiform bone.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Navicular bone.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Second metatarsal bone.r",
+      "Talus.r",
+      "Third metatarsal bone.r"
+     ],
+     "orient": [0, 0, 70],
+     "frame": [
+      [-0.15, -0.12, 0.0],
+      [-0.06, 0.0, 0.06]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Calcaneus.r",
+        "Cuboid bone.r",
+        "Distal phalanx of fifth finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Fifth metatarsal bone.r",
+        "First metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "Medial cuneiform bone.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Navicular bone.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Second metatarsal bone.r",
+        "Talus.r",
+        "Third metatarsal bone.r"
+       ],
+       "pivot": {
+        "xyz": [-0.1395, -0.053, 0.0179]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0]
+       ],
+       "keys2": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0.35, 0, 0, 0, 0, 0, 0],
+        [0.4, 0, 0, 0, 0.003, 0, 0],
+        [0.54, 0, 0, 0, 0, 0, 0],
+        [1.05, 0, 0, 0, 0, 0, 0],
+        [1.1, 0, 0, 0, 0.003, 0, 0],
+        [1.24, 0, 0, 0, 0, 0, 0],
+        [1.75, 0, 0, 0, 0, 0, 0],
+        [1.8, 0, 0, 0, 0.003, 0, 0],
+        [1.94, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Little toe bump",
+       "at": {
+        "xyz": [-0.1395, -0.053, 0.0179],
+        "group": 1
+       },
+       "size": [0.005, 0.009, 0.007],
+       "kind": "disc",
+       "grow": [0.2, 1.4]
+      }
+     ],
+     "lit": [
+      "Fifth metatarsal bone.r"
+     ],
+     "hurt": [
+      "Little toe bump"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "xyz": [-0.1395, -0.053, 0.0179],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [-0.1395, -0.053, 0.0179]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": [
+       {
+        "text": "5TH METATARSAL HEAD\nouter edge of the foot",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Fifth metatarsal bone.r",
+          "at": [0.0, 0.09, 0.26]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "SITTING\nCROSS-LEGGED",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Fifth metatarsal bone.r",
+          "at": [0.0, 0.09, 0.26]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "student",
+    "label": "POINT OF ELBOW",
+    "label2": "STUDENT'S ELBOW",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Student's elbow",
+     "point of the elbow"
+    ],
+    "sound": "none",
+    "lines": [
+     "Point of the elbow. The [bursa](bˈɜːsə) over its tip has swollen.",
+     "Last one. Which job?",
+     "Student's elbow. Leaning on your elbows at a desk",
+     "presses it against the bone. Sound familiar?"
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Humerus.r",
+      "Ulna.r",
+      "Radius.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r"
+     ],
+     "orient": [0, 0, 90],
+     "frame": [
+      [-0.28, -0.2, 0.98],
+      [-0.15, 0.09, 1.25]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Ulna.r",
+        "Radius.r",
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r"
+       ],
+       "pivot": {
+        "xyz": [-0.216, 0.034, 1.097]
+       },
+       "keys": [
+        [0, -90, 0, 0, 0, 0, 0]
+       ],
+       "keys2": [
+        [0, -90, 0, 0, 0, 0, 0],
+        [0.35, -90, 0, 0, 0, 0, 0],
+        [0.4, -90, 0, 0, 0, 0, 0.003],
+        [0.54, -90, 0, 0, 0, 0, 0],
+        [1.05, -90, 0, 0, 0, 0, 0],
+        [1.1, -90, 0, 0, 0, 0, 0.003],
+        [1.24, -90, 0, 0, 0, 0, 0],
+        [1.75, -90, 0, 0, 0, 0, 0],
+        [1.8, -90, 0, 0, 0, 0, 0.003],
+        [1.94, -90, 0, 0, 0, 0, 0]
+       ]
+      },
+      {
+       "parts": [
+        "Humerus.r"
+       ],
+       "pivot": {
+        "xyz": [-0.216, 0.034, 1.097]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0]
+       ],
+       "keys2": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0.35, 0, 0, 0, 0, 0, 0],
+        [0.4, 0, 0, 0, 0, 0, 0.003],
+        [0.54, 0, 0, 0, 0, 0, 0],
+        [1.05, 0, 0, 0, 0, 0, 0],
+        [1.1, 0, 0, 0, 0, 0, 0.003],
+        [1.24, 0, 0, 0, 0, 0, 0],
+        [1.75, 0, 0, 0, 0, 0, 0],
+        [1.8, 0, 0, 0, 0, 0, 0.003],
+        [1.94, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Elbow bursa",
+       "at": {
+        "xyz": [-0.2138, 0.0668, 1.094],
+        "group": 1
+       },
+       "size": [0.013, 0.006, 0.015],
+       "kind": "disc",
+       "grow": [0.2, 1.4]
+      }
+     ],
+     "hurt": [
+      "Elbow bursa"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "xyz": [-0.2138, 0.0668, 1.094],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [-0.2138, 0.0668, 1.094]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": [
+       {
+        "text": "OLECRANON BURSA\nover the elbow's tip",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Ulna.r",
+          "at": [0.5, 1.0, 1.0]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "LEANING ON A DESK",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Ulna.r",
+          "at": [0.5, 1.0, 1.0]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "outro": [
+   "How many did you get? Comment your score.",
+   "Save this, and follow for the next one.",
+   "Send this to the study partner who always leans on the desk."
+  ],
+  "grid_title": "GUESS THE JOB",
+  "why": "A bursa is a small sac of fluid that lets skin, tendon or muscle glide over bone; pressure or friction again and again can make it swell (bursitis). Housemaid's knee: prepatellar bursitis, the bursa in front of the kneecap, from kneeling (housemaids scrubbing floors). Clergyman's knee: superficial infrapatellar bursitis, the bursa in front of the top of the shin below the kneecap, from kneeling more upright (as in prayer), so the pressure lands lower, below the kneecap. Weaver's bottom: ischial (ischiogluteal) bursitis, the bursa between the ischial tuberosity (sit bone) and gluteus maximus, from sitting for hours on hard seats (the name is from weavers). Tailor's bunion: a bunionette, the head of the fifth metatarsal prominent on the outer edge of the foot, which can become red and swollen; the name is said to come from tailors who sat cross-legged with the outer edge of the foot on the floor. Student's elbow: olecranon bursitis, the bursa over the tip of the elbow, from leaning on the elbows.",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://patient.info/doctor/orthopaedics/prepatellar-bursitis",
+   "https://gpnotebook.com/en-GB/pages/musculoskeletal-medicine/clergymans-knee",
+   "https://my.clevelandclinic.org/health/diseases/ischial-bursitis",
+   "https://www.foothealthfacts.org/conditions/tailor-s-bunion-(bunionette)",
+   "https://www.orthoinfo.org/en/diseases--conditions/elbow-olecranon-bursitis/",
+   "https://patient.info/bones-joints-muscles/olecranon-bursitis-students-elbow"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the study partner who always leans on the desk 📚",
+  "music": "lofi-3",
+  "caption_first": "Guess the job from the swelling: 5 rounds, each shown on the 3D body. Comment your score 📚",
+  "caption_extra": "Follow for the next one",
+  "line_gap": 0.32,
+  "flash_close": true,
+  "caption_clear": true,
+  "value": true,
+  "goal": "study"
+ }
+]
