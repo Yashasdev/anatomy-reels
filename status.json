@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-16T07:28:05+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/49743912277",
+ "generated_at": "2026-12-16T19:03:07+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/49879360261",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-15",
    "until": "2026-12-19",
-   "left": 25,
+   "left": 31,
    "make_more": false
   },
   {
@@ -568,10 +568,10 @@
   {
    "slot": "2026-12-17T12:30:00-05:00",
    "day": 236,
-   "id": "fmt-types-57",
+   "id": "fmt-types-103",
    "organ": null,
-   "title": "Foot and ankle moves: 7 ideas you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-1230-fmt-types-57.mp4",
+   "title": "How doctors rebuild a torn ACL in 6 steps",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-1230-fmt-types-103.mp4",
    "platforms": [
     "instagram",
     "tiktok"
