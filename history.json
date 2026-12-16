@@ -3939,19 +3939,20 @@
   {
     "slot": "2026-12-17T12:30:00-05:00",
     "day": 236,
-    "id": "fmt-types-57",
+    "id": "fmt-types-103",
     "organ": null,
-    "title": "Foot and ankle moves: 7 ideas you'll never mix up again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-1230-fmt-types-57.mp4",
-    "video_seconds": 76.17,
+    "title": "How doctors rebuild a torn ACL in 6 steps",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-1230-fmt-types-103.mp4",
+    "video_seconds": 60.9,
     "buffer": {
       "instagram": "6b2237f63bd148c2c9b62322",
       "tiktok": "6b2237f7ff6a69206476e7e2"
     },
     "kind": "formats",
     "format": "types",
-    "music": "lofi-3",
-    "hot": "types"
+    "music": "ambient-2",
+    "promoted": "2026-12-16",
+    "replaced": "fmt-types-57"
   },
   {
     "slot": "2026-12-17T16:00:00-05:00",
