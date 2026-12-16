@@ -1,0 +1,725 @@
+[
+ {
+  "id": "fmt-types-105",
+  "scene": "parts",
+  "for": "Everyone who cracks their knuckles (or lives with someone who does), and A&P, nursing and PT students: the claim 'that crack is not your bones' is odd enough to send to the friend who cracks theirs all day, and the mechanism (sealed capsule, fluid, a bubble) is shown on real 3D hand bones.",
+  "title": "That crack in your knuckles is not your bones: 5 steps inside the joint",
+  "question": "Do you crack your knuckles? Which finger first?",
+  "hook": "That crack in your knuckles is not your bones.",
+  "hook_title": "THAT CRACK IS NOT BONE",
+  "intro": "5 steps, inside the joint.",
+  "flash": [
+   "sealed",
+   "apart",
+   "bubble",
+   "arthritis"
+  ],
+  "types": [
+   {
+    "name": "sealed",
+    "label": "SEALED",
+    "chart": [
+     "Sealed",
+     "capsule of fluid"
+    ],
+    "sound": "none",
+    "lines": [
+     "Sealed. Each knuckle is a joint inside a closed capsule.",
+     "The capsule is filled with slippery fluid."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Third metacarpal bone.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r"
+     ],
+     "orient": [0, 0, -70],
+     "frame": [
+      [-0.295, -0.07, 0.735],
+      [-0.255, -0.01, 0.81]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [-0.2745, -0.0395, 0.771]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.5, 0, 0, 0],
+        [2.0, -6, 0, 0],
+        [4.0, 0, 0, 0]
+       ],
+       "axes": {
+        "x": [
+         {
+          "xyz": [-0.3, -0.038, 0.768]
+         },
+         {
+          "xyz": [-0.2384, -0.041, 0.782]
+         }
+        ],
+        "z": [
+         {
+          "xyz": [-0.2851, -0.0809, 0.7099]
+         },
+         {
+          "xyz": [-0.2745, -0.0395, 0.771]
+         }
+        ]
+       }
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Capsule",
+       "at": {
+        "xyz": [-0.2749, -0.0409, 0.769]
+       },
+       "size": [0.0145, 0.0125, 0.0125],
+       "kind": "slab"
+      }
+     ],
+     "lit": [],
+     "pin": {
+      "part": "Capsule",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "focus": {
+      "xyz": [-0.2747, -0.0403, 0.7698]
+     },
+     "zoom": 0.3,
+     "chart_t": 1.0,
+     "organ": {
+      "notes": [
+       {
+        "text": "Joint capsule\nfull of fluid",
+        "when": [
+         "L1+0.2",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Proximal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 1.0]
+         }
+        ],
+        "place": [420, 1050],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "apart",
+    "label": "PULLED APART",
+    "chart": [
+     "Pulled apart",
+     "pressure drops"
+    ],
+    "sound": "none",
+    "lines": [
+     "Pulled apart. Stretch the finger, and the two bones move apart.",
+     "The pressure inside the capsule drops."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Third metacarpal bone.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r"
+     ],
+     "orient": [0, 0, -70],
+     "frame": [
+      [-0.295, -0.07, 0.735],
+      [-0.255, -0.01, 0.81]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [-0.2745, -0.0395, 0.771]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0.4, 0, 0, 0, 0, 0, 0],
+        [1.3, 0, 0, 0, 0, 0, -0.005]
+       ],
+       "axes": {
+        "x": [
+         {
+          "xyz": [-0.3, -0.038, 0.768]
+         },
+         {
+          "xyz": [-0.2384, -0.041, 0.782]
+         }
+        ],
+        "z": [
+         {
+          "xyz": [-0.2851, -0.0809, 0.7099]
+         },
+         {
+          "xyz": [-0.2745, -0.0395, 0.771]
+         }
+        ]
+       }
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Capsule",
+       "at": {
+        "xyz": [-0.2749, -0.0409, 0.769]
+       },
+       "size": [0.0145, 0.0125, 0.0125],
+       "kind": "slab"
+      }
+     ],
+     "lit": [],
+     "pin": {
+      "part": "Capsule",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "focus": {
+      "xyz": [-0.2747, -0.0403, 0.7698]
+     },
+     "zoom": 0.3,
+     "chart_t": 1.0,
+     "organ": {
+      "notes": [
+       {
+        "text": "Bone ends apart",
+        "when": [
+         "L1+0.8",
+         "L2"
+        ],
+        "pins": [
+         {
+          "part": "Proximal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 1.0]
+         }
+        ],
+        "place": [420, 1050],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Pressure drops",
+        "when": [
+         "L2",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Proximal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 1.0]
+         }
+        ],
+        "place": [420, 1050],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "bubble",
+    "label": "BUBBLE",
+    "chart": [
+     "Bubble",
+     "gas in the fluid"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Bubble. Then gas forms a bubble in the fluid.",
+     "Live scans caught a gas pocket opening right as it cracked."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Third metacarpal bone.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r"
+     ],
+     "orient": [0, 0, -70],
+     "frame": [
+      [-0.295, -0.07, 0.735],
+      [-0.255, -0.01, 0.81]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [-0.2745, -0.0395, 0.771]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0.01, 0, 0, 0, 0, 0, -0.005],
+        [9.0, 0, 0, 0, 0, 0, -0.005]
+       ],
+       "axes": {
+        "x": [
+         {
+          "xyz": [-0.3, -0.038, 0.768]
+         },
+         {
+          "xyz": [-0.2384, -0.041, 0.782]
+         }
+        ],
+        "z": [
+         {
+          "xyz": [-0.2851, -0.0809, 0.7099]
+         },
+         {
+          "xyz": [-0.2745, -0.0395, 0.771]
+         }
+        ]
+       }
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Capsule",
+       "at": {
+        "xyz": [-0.2749, -0.0409, 0.769]
+       },
+       "size": [0.0145, 0.0125, 0.0125],
+       "kind": "slab"
+      },
+      {
+       "name": "Gas bubble",
+       "at": {
+        "xyz": [-0.2749, -0.0409, 0.769]
+       },
+       "size": [0.0026, 0.0026, 0.0026],
+       "kind": "nucleus",
+       "grow": [0.0, 0.3]
+      }
+     ],
+     "lit": [
+      "Gas bubble"
+     ],
+     "pin": {
+      "part": "Gas bubble",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "focus": {
+      "xyz": [-0.2747, -0.0403, 0.7698]
+     },
+     "zoom": 0.26,
+     "chart_t": 1.0,
+     "organ": {
+      "notes": [
+       {
+        "text": "Gas pocket\nforms",
+        "when": [
+         "L1+0.1",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Proximal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 1.0]
+         }
+        ],
+        "place": [420, 1050],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "wait",
+    "label": "WAIT",
+    "chart": [
+     "Wait",
+     "about 20 minutes"
+    ],
+    "sound": "none",
+    "lines": [
+     "Wait. You can't crack the same knuckle again for about twenty minutes.",
+     "The gas is thought to dissolve back into the fluid by then."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Third metacarpal bone.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r"
+     ],
+     "orient": [0, 0, -70],
+     "frame": [
+      [-0.295, -0.07, 0.735],
+      [-0.255, -0.01, 0.81]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [-0.2745, -0.0395, 0.771]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, -0.005],
+        [0.8, 0, 0, 0, 0, 0, 0],
+        [2.0, 0, 0, 0, 0, 0, 0],
+        [3.0, -8, 0, 0],
+        [4.0, 0, 0, 0],
+        [6.0, 0, 0, 0]
+       ],
+       "axes": {
+        "x": [
+         {
+          "xyz": [-0.3, -0.038, 0.768]
+         },
+         {
+          "xyz": [-0.2384, -0.041, 0.782]
+         }
+        ],
+        "z": [
+         {
+          "xyz": [-0.2851, -0.0809, 0.7099]
+         },
+         {
+          "xyz": [-0.2745, -0.0395, 0.771]
+         }
+        ]
+       }
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Capsule",
+       "at": {
+        "xyz": [-0.2749, -0.0409, 0.769]
+       },
+       "size": [0.0145, 0.0125, 0.0125],
+       "kind": "slab"
+      }
+     ],
+     "lit": [],
+     "pin": {
+      "part": "Capsule",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "focus": {
+      "xyz": [-0.2747, -0.0403, 0.7698]
+     },
+     "zoom": 0.3,
+     "chart_t": 1.0,
+     "organ": {
+      "notes": [
+       {
+        "text": "About 20 minutes",
+        "when": [
+         "L1",
+         "L2"
+        ],
+        "pins": [
+         {
+          "part": "Proximal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 1.0]
+         }
+        ],
+        "place": [420, 1050],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Gas thought to dissolve\nback into the fluid",
+        "when": [
+         "L2",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Proximal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 1.0]
+         }
+        ],
+        "place": [420, 1050],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "arthritis",
+    "label": "ARTHRITIS",
+    "chart": [
+     "Arthritis",
+     "no link found"
+    ],
+    "sound": "none",
+    "lines": [
+     "Arthritis. Studies that looked have not found a link to cracking."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [15, -25, -15],
+     "frame": [
+      [-0.3, -0.1, 0.7],
+      [-0.22, -0.01, 0.86]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [-0.3, -0.038, 0.768]
+       },
+       "axes": {
+        "x": [
+         {
+          "xyz": [-0.3, -0.038, 0.768]
+         },
+         {
+          "xyz": [-0.2384, -0.041, 0.782]
+         }
+        ],
+        "z": [
+         {
+          "xyz": [-0.2851, -0.0809, 0.7099]
+         },
+         {
+          "xyz": [-0.2745, -0.0395, 0.771]
+         }
+        ]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.2, 0, 0, 0],
+        [0.7, -35, 0, 0],
+        [1.5999999999999999, 0, 0, 0],
+        [9, 0, 0, 0]
+       ]
+      },
+      {
+       "parts": [
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [-0.2745, -0.0395, 0.771]
+       },
+       "axes": {
+        "x": [
+         {
+          "xyz": [-0.3, -0.038, 0.768]
+         },
+         {
+          "xyz": [-0.2384, -0.041, 0.782]
+         }
+        ],
+        "z": [
+         {
+          "xyz": [-0.2851, -0.0809, 0.7099]
+         },
+         {
+          "xyz": [-0.2745, -0.0395, 0.771]
+         }
+        ]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.8999999999999999, 0, 0, 0],
+        [1.4, -35, 0, 0],
+        [2.3, 0, 0, 0],
+        [9, 0, 0, 0]
+       ]
+      },
+      {
+       "parts": [
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [-0.2565, -0.0395, 0.7758]
+       },
+       "axes": {
+        "x": [
+         {
+          "xyz": [-0.3, -0.038, 0.768]
+         },
+         {
+          "xyz": [-0.2384, -0.041, 0.782]
+         }
+        ],
+        "z": [
+         {
+          "xyz": [-0.2851, -0.0809, 0.7099]
+         },
+         {
+          "xyz": [-0.2745, -0.0395, 0.771]
+         }
+        ]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [1.5999999999999999, 0, 0, 0],
+        [2.0999999999999996, -35, 0, 0],
+        [3.0, 0, 0, 0],
+        [9, 0, 0, 0]
+       ]
+      },
+      {
+       "parts": [
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [-0.2384, -0.041, 0.782]
+       },
+       "axes": {
+        "x": [
+         {
+          "xyz": [-0.3, -0.038, 0.768]
+         },
+         {
+          "xyz": [-0.2384, -0.041, 0.782]
+         }
+        ],
+        "z": [
+         {
+          "xyz": [-0.2851, -0.0809, 0.7099]
+         },
+         {
+          "xyz": [-0.2745, -0.0395, 0.771]
+         }
+        ]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [2.3, 0, 0, 0],
+        [2.8, -35, 0, 0],
+        [3.6999999999999997, 0, 0, 0],
+        [9, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Proximal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r"
+     ],
+     "pin": {
+      "part": "Proximal phalanx of third finger of hand.r",
+      "at": [0.5, 0.2, 0.5]
+     },
+     "focus": {
+      "xyz": [-0.2738, -0.0367, 0.7751]
+     },
+     "zoom": 0.7,
+     "chart_t": 1.0,
+     "organ": {
+      "notes": [
+       {
+        "text": "No link to arthritis\nfound in studies",
+        "when": [
+         "L1+0.6",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Proximal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 1.0]
+         }
+        ],
+        "place": [440, 1050],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "outro": [
+   "So the pop is gas in the joint fluid, not bone.",
+   "Do you crack yours? Which finger goes first?",
+   "Save this for your exam, and follow for the next one.",
+   "Send this to the friend who cracks their knuckles all day."
+  ],
+  "grid_title": "THAT CRACK IS NOT BONE",
+  "why": "A knuckle (metacarpophalangeal joint) is a synovial joint: the ends of a metacarpal and a proximal phalanx sit inside a joint capsule filled with synovial fluid. Pulling or bending the finger separates the bone ends and lowers the pressure in the capsule, and a gas-filled cavity opens in the synovial fluid: that cavitation is thought to be the 'crack' (how the sound is made is still debated). A real-time MRI study (Kawchuk et al., 2015) showed a cavity forming during the crack. The joint can't be cracked again for roughly twenty minutes while the gas goes back into solution. Studies of habitual knuckle crackers have not found a link between cracking and arthritis.",
+  "hashtags": [
+   "#anatomy",
+   "#knucklecracking",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0119470",
+   "https://www.ncbi.nlm.nih.gov/books/NBK544356/",
+   "https://www.health.harvard.edu/blog/knuckle-cracking-and-arthritis-2020051519716"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who cracks their knuckles all day 🤚",
+  "music": "ambient-1",
+  "caption_first": "That crack in your knuckles is not your bones. Here's what it is, illustrated inside the joint 🤚",
+  "caption_extra": "Follow for the next one",
+  "line_gap": 0.32,
+  "flash_close": true,
+  "caption_clear": true,
+  "experiment": "everyday claim",
+  "value": true,
+  "goal": "study"
+ }
+]
