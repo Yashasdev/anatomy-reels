@@ -9,6 +9,7 @@
   "hook": "Your kneecap isn't attached to any other bone.",
   "hook_title": "NOT WHAT YOU THINK",
   "intro": "5 bones, and what they really are.",
+  "skip_intro": true,
   "flash": [
    "kneecap",
    "hyoid",

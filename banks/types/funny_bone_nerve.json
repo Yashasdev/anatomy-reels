@@ -1097,6 +1097,7 @@
   "caption_clear": true,
   "experiment": "everyday claim",
   "value": true,
-  "goal": "study"
+  "goal": "study",
+  "skip_intro": true
  }
 ]

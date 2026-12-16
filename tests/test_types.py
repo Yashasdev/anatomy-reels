@@ -49,7 +49,9 @@ def test_item(q):
         q["id"] == "fmt-types-12" and len(q["flash"]) == 3 or \
         q.get("flash_single") and len(q["flash"]) == 1 and q["flash"][0] in names  # one shot (fmt-types-15)
     assert len(names) <= 11, "the closing chart has 11 places (rows of 4, 4 and 3)"
-    assert str(len(names)) in q["intro"] and str(len(names)) in q["title"]
+    assert str(len(names)) in q["title"]
+    if not q.get("skip_intro"):  # "skip_intro" items open straight on the hook: no intro line to name the count
+        assert str(len(names)) in q["intro"]
     for t in q["types"]:
         assert types.shown(t["lines"][0]).split(".")[0].split(",")[0].upper().startswith(t["label"].split()[0]), \
             "say the name first"
@@ -235,7 +237,8 @@ def test_the_caption_has_no_answer_key_and_credits_the_model():
 def test_the_timeline_follows_the_narration(q):
     lines = [(Path("x"), 2.0)] * len(q["script"])
     segs, cues, length = types.plan(q, lines)
-    assert [s["kind"] for s in segs[:2]] == ["flash", "intro"] and segs[-1]["kind"] == "grid"
+    lead = ["flash", "type"] if q.get("skip_intro") else ["flash", "intro"]
+    assert [s["kind"] for s in segs[:2]] == lead and segs[-1]["kind"] == "grid"
     assert [s["name"] for s in segs if s["kind"] == "type"] == [t["name"] for t in q["types"]]
     assert all(a["end"] == b["start"] for a, b in zip(segs, segs[1:])), "no gaps between shots"
     for c, nxt in zip(cues, cues[1:]):
@@ -566,3 +569,69 @@ def test_world_models_only_rename_a_real_model():
             for m in [t["show"]["model"]] + [a["model"] for a in t["show"].get("organ", {}).get("also", [])]:
                 if m.endswith("@world"):
                     assert m.removesuffix("@world") in ("abdomen", "heart", "lungs")
+
+
+TIMELINES = ROOT / "tests" / "fixtures" / "types_timelines.json"  # recorded Dec 16, 2026, before "skip_intro" existed
+
+
+def digests(q: dict) -> dict:
+    """What a video's render is made from, short of the voice and Blender: its script, timeline, narration cues and
+    Blender spec (at uneven made-up line lengths), the studio behind each segment and when the hook's title fades;
+    and the item itself (minus the script items() builds from it)."""
+    lines = [(Path("x"), 1.0 + 0.137 * (i % 7)) for i in range(len(q["script"]))]
+    segs, cues, length = types.plan(q, lines)
+    _, spec = types.scene_for(q, segs, int(round(length * types.FPS)), Path("/tmp/x"), 1080, 1920, 32, cues, lines)
+    spec = {k: v for k, v in spec.items() if k not in ("root", "out")}  # the checkout's path
+    body = [q["script"], segs, cues, length, spec, types.backdrops(segs), types.hook_end(segs)]
+    item = {k: v for k, v in q.items() if k != "script"}
+    return {"item": hashlib.sha256(json.dumps(item, sort_keys=True).encode()).hexdigest()[:16],
+            "timeline": hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()[:16]}
+
+
+def test_items_without_skip_intro_render_as_before():
+    """Every item recorded before "skip_intro" existed (93 of them), still as it was then and without the key, gets
+    exactly the script, timeline, Blender spec, backdrops and title fade it got before the option was added. (An item
+    edited since then is no longer compared: its own content changed, not the engine.)"""
+    rec = json.loads(TIMELINES.read_text())
+    compared = 0
+    for q in ITEMS:
+        if q.get("skip_intro") or q["id"] not in rec:
+            continue
+        got = digests(q)
+        if got["item"] != rec[q["id"]]["item"]:
+            continue
+        assert got["timeline"] == rec[q["id"]]["timeline"], f"{q['id']} would render differently"
+        compared += 1
+    assert compared >= 80, "the recording should still cover most items"
+
+
+SKIPPED = [q for q in ITEMS if q.get("skip_intro")]
+
+
+@pytest.mark.parametrize("q", SKIPPED, ids=[q["id"] for q in SKIPPED])
+def test_skip_intro_opens_straight_on_the_hook(q):
+    """No intro line or shot: the hook is said from 0 s over the montage, which lasts until it's said, the first type
+    follows the montage, and the title is up from frame 0. Everything after the hook is what the item would get with
+    its intro, shifted earlier by the intro's length."""
+    assert q.get("hook_title") and not q.get("hook_lines")
+    assert q["script"] == [q["hook"]] + [x for t in q["types"] for x in t["lines"]] + q["outro"]
+    lines = [(Path("x"), 1.0 + 0.137 * (i % 7)) for i in range(len(q["script"]))]
+    segs, cues, length = types.plan(q, lines)
+    assert "intro" not in [s["kind"] for s in segs]
+    assert cues[0] == {"line": 0, "at": 0.0, "text": types.shown(q["hook"])}
+    assert segs[0]["kind"] == "flash" and segs[0]["end"] >= lines[0][1] + 0.25 and segs[1]["kind"] == "type"
+    assert types.hook_end(segs) == segs[0]["end"] and types.backdrops(segs)[1] == "light"
+    with_intro = {k: v for k, v in q.items() if k != "skip_intro"}
+    with_intro["script"] = [q["hook"], q["intro"]] + q["script"][1:]
+    lines2 = lines[:1] + [(Path("x"), 2.0)] + lines[1:]
+    segs2, cues2, length2 = types.plan(with_intro, lines2)
+    shift = segs2[2]["start"] - segs[1]["start"]
+    assert shift > 2.5, "the intro took about 3 s"
+    assert [{k: v for k, v in s.items() if k not in ("start", "end")} for s in segs[1:]] == \
+        [{k: v for k, v in s.items() if k not in ("start", "end")} for s in segs2[2:]]
+    for a, b in zip(segs[1:], segs2[2:]):
+        assert a["start"] == pytest.approx(b["start"] - shift) and a["end"] == pytest.approx(b["end"] - shift)
+    for a, b in zip(cues[1:], cues2[2:]):
+        assert a["text"] == b["text"] and a["at"] == pytest.approx(b["at"] - shift)
+    assert length == pytest.approx(length2 - shift)
+    assert types.backdrops(segs)[1:] == types.backdrops(segs2)[2:], "the types keep their light and dark studios"

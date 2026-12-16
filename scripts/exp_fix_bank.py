@@ -255,6 +255,7 @@ FEMUR_ITEM = {
     "sources": ["https://www.orthoinfo.org/en/diseases--conditions/femur-shaft-fractures-broken-thighbone/"],
     "caption_extra": "Follow for the next one 👀", "experiment": EXPERIMENT, "value": True, "goal": "study",
     "scene": "parts", "flash_close": True, "line_gap": 0.32, "caption_clear": True,
+    "skip_intro": True,  # Dec 16: opens straight on the claim (103 keeps its intro as the baseline; docs/EXPERIMENTS.md)
 }
 
 ITEMS = {"fix_acl": ACL, "fix_femur": FEMUR_ITEM}
@@ -265,7 +266,8 @@ def main():
     for name, item in ITEMS.items():
         item = {k: item[k] for k in ("id", "scene", "for", "experiment", "title", "question", "hook", "hook_title", "intro",
                                      "flash", "flash_close", "types", "outro", "grid_title", "why", "hashtags", "sources",
-                                     "credit", "send", "music", "caption_extra", "goal", "value", "line_gap", "caption_clear") if k in item}
+                                     "credit", "send", "music", "caption_extra", "goal", "value", "line_gap", "caption_clear",
+                                     "skip_intro") if k in item}
         item["hook_shows"] = ITEMS[name].get("hook_shows", {})
         if not item["hook_shows"]:
             del item["hook_shows"]
