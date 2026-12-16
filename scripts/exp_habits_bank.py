@@ -45,12 +45,13 @@ MCL, ACL = "Superficial part of tibial collateral ligament.r", "Anterior cruciat
 MENISCI = [MED_M, LAT_M]
 KNEE_C = [-0.088, 0.028, 0.455]     # the knee's turning point (fmt-types-72's runner's knee, fmt-types-108's kneecap)
 PLATEAU = [-0.078, 0.035, 0.43]     # the middle of the shin bone's top, between the menisci (fmt-types-17)
+KNEE_CHART = [[-0.13, -0.02, 0.38], [-0.03, 0.07, 0.5]]  # the closing chart's picture: the joint, not the whole shin
 
 
 def knee(parts, orient, frame, lit, pin, focus, zoom, notes, moves=(), chart_t=1.2, **extra):
     s = {"model": "knee", "parts": parts, "orient": list(orient), "frame": frame, "moves": list(moves),
          "lit": list(lit), "pin": pin, "focus": focus, "zoom": zoom, "chart_t": chart_t,
-         "organ": {"notes": list(notes)}, **extra}
+         "organ": {"notes": list(notes)}, "chart_frame": KNEE_CHART, **extra}
     if any(m in parts for m in MENISCI):
         s["smooth"] = [m for m in MENISCI if m in parts]
     return s
@@ -75,7 +76,8 @@ CAVE = knee(
             "keys": cycle([12, 9, 0, 0, 0, 0], [0.2, 2.6, 5.0, 7.4, 9.8])}],
     spans=[{"part": MCL, "from": pt(MCL, [0.5, 0.5, 1.0]), "to": pt(MCL, [0.5, 0.5, 0.0], group=1)},
            {"part": ACL, "from": pt(ACL, [0.2, 0.9, 1.0]), "to": pt(ACL, [0.6, 0.1, 0.0], group=1)}],
-    ghost=[FEMUR], ghost_alpha=0.35, impacts=[0.2], clear_parts=[MCL, ACL, MED_M, LAT_M])
+    ghost=[FEMUR], ghost_alpha=0.35, impacts=[0.2], clear_parts=[MCL, ACL, MED_M, LAT_M],
+    chart_frame=[[-0.155, -0.02, 0.38], [-0.055, 0.07, 0.5]])  # its chart picture sat left of centre with KNEE_CHART
 
 # 2. twisting on a planted foot: the shin bone stays put, the thigh bone turns on it and presses down; the menisci
 #    between them lit and throbbing red at each turn
@@ -229,7 +231,7 @@ def muscles():
 def spine(orient, stops, lit, pin, focus, zoom, notes, blobs=(), bands=(), chart_t=1.2, frame=SPINE_BOX, **extra):
     s = {"model": "spine", "parts": SPINE_PARTS, "orient": list(orient), "frame": frame, "moves": spine_moves(stops),
          "blobs": disc_blobs() + list(blobs), "lit": list(lit), "pin": pin, "focus": focus, "zoom": zoom,
-         "chart_t": chart_t, "organ": {"notes": list(notes)}, "chart_frame": [[-0.07, -0.03, 0.88], [0.07, 0.1, 1.16]],
+         "chart_t": chart_t, "organ": {"notes": list(notes)}, "chart_frame": [[-0.07, -0.08, 0.88], [0.07, 0.1, 1.16]],
          **extra}
     if bands:
         s["bands"] = list(bands)
@@ -237,7 +239,7 @@ def spine(orient, stops, lit, pin, focus, zoom, notes, blobs=(), bands=(), chart
 
 
 L45 = DISCS[1][1]
-BACK_BULGE = {"name": "Disc center", "at": {"xyz": [0, 0.012, L45[2]], "group": 2}, "size": [0.009, 0.008, 0.0048],
+BACK_BULGE = {"name": "Disc center", "at": {"xyz": [0, 0.015, L45[2]], "group": 2}, "size": [0.012, 0.010, 0.0058],
               "kind": "nucleus", "grow": [0.5, 1.4]}
 
 # 1. lifting with a rounded back: seen from the side, the lower back rounds forward (twice); the soft centre of the
@@ -246,7 +248,7 @@ LIFT = spine(
     (0, 0, 90), [(0.0, {}), (0.3, {}), (1.3, {"f": 45}), (2.6, {"f": 45}), (3.4, {}), (4.0, {}), (5.0, {"f": 45}), (9, {"f": 45})],
     ["Disc center"], {"xyz": [0, 0.014, L45[2]], "group": 2}, {"xyz": [0, 0.0, 1.0]}, 0.5,
     [note("SOFT CENTER\nPUSHED BACK", ["L2", "END"], pt("Vertebra L4", [0.5, 0.95, 0.3]), [560, 1060], CREAM)],
-    blobs=[BACK_BULGE])
+    blobs=[BACK_BULGE], hurt=["Disc center"])
 
 # 2. bending and twisting at once: from behind and to one side, the lower back bends forward and turns; the L4-L5
 #    disc lit and throbbing red, its jelly bulging out at the back corner
