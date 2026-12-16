@@ -187,3 +187,39 @@ videos. From Dec 11 the hit check runs per platform: a post that does 3x its own
 platform and its series gets sequels, even if it flopped on the other one. **New formats are judged per platform**:
 the 1-day columns get a TikTok and an Instagram number each. TikTok's Creator Rewards only pays for videos over 1 minute,
 so TikTok-aimed sequels run 60 s or more.
+
+## Dec 16, 2026: outlier formats and the skip-intro variable
+
+Three formats copied from outlier videos (notes in ~/virality-research/anatomy-outliers/notes/), two videos each, all
+study items ("value": true, "goal": "study", each item's "experiment" names its format). Every one says its claim in
+the first second. One at 12:30 a day, Dec 17-22:
+
+| Posts | id | Format | Video | Opening |
+| --- | --- | --- | --- | --- |
+| Dec 17 12:30 | fmt-types-103 | how doctors fix it | How doctors rebuild a torn ACL in 6 steps | with the intro (baseline) |
+| Dec 18 12:30 | fmt-types-105 | everyday claim | That crack in your knuckles is not your bones | straight on the claim |
+| Dec 19 12:30 | fmt-types-107 | not where you think | 5 organs that are not where you point | straight on the claim |
+| Dec 20 12:30 | fmt-types-104 | how doctors fix it | How doctors fix a broken thigh bone in 6 steps | straight on the claim |
+| Dec 21 12:30 | fmt-types-106 | everyday claim | Your funny bone is not a bone | straight on the claim |
+| Dec 22 12:30 | fmt-types-108 | not where you think | 5 bones that are not what you think | straight on the claim |
+
+**The second variable: skip the intro.** The types engine used to put a ~3 s intro after the hook ("6 steps.", "5
+organs, and where they really are.") over a pull-back shot. An item with `"skip_intro": true` (anatomy/types.py, Dec 16)
+drops that line and shot: the hook is said from 0 s over the montage, the big title is on screen from frame 0, and the
+first step follows the montage, about 3-4 s sooner. fmt-types-103 already rendered with its intro and keeps it as the
+baseline; 104-108 open straight on the claim. Only 104 vs 103 (same format) compares the intro directly; the rest
+compare formats, all without the intro.
+
+**Judge** each post at 1 day and 3 days old, **per platform** (Instagram and TikTok separately): views against that
+platform's own median for the channel, shares per reach, and follows per 1K views (Business Suite on Instagram).
+**The winning format gets 3 sequels within 48 hours** from the value-writer tab. 104 vs 103 is the evidence for whether
+`skip_intro` should become the default for new types items.
+
+| id | Format | Intro | IG views 1d (x median) | IG views 3d | IG shares/reach | IG follows/1K | TT views 1d (x median) | TT views 3d | TT shares/reach | TT follows/1K |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| fmt-types-103 | how doctors fix it | yes | | | | | | | | |
+| fmt-types-105 | everyday claim | no | | | | | | | | |
+| fmt-types-107 | not where you think | no | | | | | | | | |
+| fmt-types-104 | how doctors fix it | no | | | | | | | | |
+| fmt-types-106 | everyday claim | no | | | | | | | | |
+| fmt-types-108 | not where you think | no | | | | | | | | |

@@ -23,6 +23,9 @@ where the label pins; see that file), an optional "chart" (the lines under it in
 ("pop", "thud" or "none" at its event). The fracture item has no "scene" and renders exactly as before.
 An item's "hook_shows" ({name: {"label", "show", "sound"}}) are extra shots only the hook montage uses (fmt-types-16's
 plain pills before the body shots); "flash" can name them.
+"skip_intro": true (Dec 16, 2026, the outlier tests fmt-types-104 to 108) drops the intro: no "intro" line, no intro
+shot. The hook is said from 0 s over the montage with the big title (hook_title) on screen from frame 0, and the first
+type follows the montage. Items without it render exactly as before (tests/fixtures/types_timelines.json).
 """
 
 from __future__ import annotations
@@ -83,14 +86,16 @@ def ask_the_ace(q: dict) -> dict:
 
 
 def items() -> list[dict]:
-    """Every video in banks/types/, with its script in speaking order: hook, intro, each type's lines, outro."""
+    """Every video in banks/types/, with its script in speaking order: hook, intro (unless "skip_intro"), each type's
+    lines, outro."""
     out = []
     for p in sorted((ROOT / "banks" / "types").glob("*.json")):
         for q in json.loads(p.read_text()):
             if q.get("ask"):
                 q = ask_the_ace(q)
             hook = q.get("hook_lines") or ([q["opener"]] if q.get("opener") else []) + [q["hook"]]  # fmt-types-12: phrase by phrase
-            out.append({**q, "script": hook + [q["intro"]] + [x for t in q["types"] for x in t["lines"]] + q["outro"]})
+            intro = [] if q.get("skip_intro") else [q["intro"]]
+            out.append({**q, "script": hook + intro + [x for t in q["types"] for x in t["lines"]] + q["outro"]})
     return out
 
 
@@ -200,8 +205,11 @@ def speak(texts: list[str], out: Path, voice: str = VOICE, speed: float = SPEED)
 def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[list[dict], list[dict], float]:
     """Segments for Blender and the narration cues (line index, start, text), from how long each line takes. An item
     can tighten its pace (fmt-types-16): "line_gap" (seconds between lines, default 0.42), "type_tail" (after a type's
-    last line, before its whip out; default 0.25) and "outro_seconds" (the pull back; default OUTRO)."""
+    last line, before its whip out; default 0.25) and "outro_seconds" (the pull back; default OUTRO). "skip_intro":
+    the hook starts at 0 s, the montage lasts at least until it's said, and the first type follows the montage."""
     gap = q.get("line_gap", gap)
+    skip = bool(q.get("skip_intro"))
+    first_at = 0.0 if skip else 0.12
     tail, outro = q.get("type_tail", 0.25), q.get("outro_seconds", OUTRO)
     k = 0
     cues, segs = [], []
@@ -214,7 +222,7 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
         return end
 
     if q.get("hook_lines"):  # fmt-types-12: a phrase per montage shot, a beat between phrases, then the rest
-        starts, t = [], 0.12
+        starts, t = [], first_at
         for _ in q["hook_lines"]:
             starts.append(t)
             t = say(t) + HOOK_BEAT
@@ -222,19 +230,22 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
         flash = starts[n] - 0.05 if len(starts) > n else t
         segs.append({"kind": "flash", "start": 0.0, "end": flash, "types": q["flash"],
                      "cuts": [0.0] + [round(x - 0.05, 3) for x in starts[1:n]]})
-        end = say(t - HOOK_BEAT + 0.35)
+        end = t - HOOK_BEAT if skip else say(t - HOOK_BEAT + 0.35)
     else:
-        t = say(0.12)
+        t = say(first_at)
         if q.get("opener"):  # Ask the Ace: the series' opener, then the hook, both over the one-shot hook visual
             t = say(t + 0.2)
         flash = max(q.get("flash_seconds", FLASH), t + 0.1 if q.get("opener") else 0)  # fmt-types-14: 0.5 s cuts
+        if skip:  # no intro line to finish the hook over: the montage runs until the hook has been said
+            flash = max(flash, t + 0.25)
         segs.append({"kind": "flash", "start": 0.0, "end": flash, "types": q["flash"]})
         if q.get("flash_close"):
             segs[-1]["close"] = True
         if q.get("flash_single"):  # fmt-types-15: one shot, played at its own pace (the crack creeping across a bone)
             segs[-1]["single"] = True
-        end = say(max(flash + 0.15, t + 0.25))  # a hook longer than the montage finishes before the intro line
-    segs.append({"kind": "intro", "start": flash, "end": max(flash + INTRO_MIN, end + 0.35)})
+        end = t if skip else say(max(flash + 0.15, t + 0.25))  # a hook longer than the montage finishes before the intro line
+    if not skip:
+        segs.append({"kind": "intro", "start": flash, "end": max(flash + INTRO_MIN, end + 0.35)})
     t = segs[-1]["end"]
     for i, ty in enumerate(q["types"]):
         at = t + SAY_AT
@@ -845,6 +856,19 @@ def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int,
     return ROOT / "render" / "fracture_scene.py", spec
 
 
+def backdrops(segs: list[dict]) -> list[str]:
+    """The studio behind each segment: light for the hook and intro, light and dark alternating per type (counted as if
+    an intro were there, so a "skip_intro" video's types keep their shades), black for the chart."""
+    shift = 0 if any(sg["kind"] == "intro" for sg in segs) else 1
+    return ["black" if sg["kind"] == "grid" else "light" if sg["kind"] != "type" else ("light", "dark")[(i + shift) % 2]
+            for i, sg in enumerate(segs)]
+
+
+def hook_end(segs: list[dict]) -> float:
+    """When the hook's title and series tag finish fading out: the end of the intro, or of the montage without one."""
+    return max(sg["end"] for sg in segs if sg["kind"] in ("flash", "intro"))
+
+
 def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
     W, H = int(1080 * scale), int(1920 * scale)
     work = Path(tempfile.mkdtemp(prefix="types-"))
@@ -910,9 +934,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
               if q.get("scene") in PARTS_LIKE]
 
     backs = {"light": studio(W, H, True), "dark": studio(W, H, False), "black": studio(W, H, False, black=True)}
-    which = []
-    for i, sg in enumerate(segs):  # alternate light and dark studio per type, black for the chart
-        which.append("black" if sg["kind"] == "grid" else "light" if sg["kind"] != "type" else ("light", "dark")[i % 2])
+    which = backdrops(segs)  # alternate light and dark studio per type, black for the chart
 
     def seg_at(t: float) -> int:
         return next((i for i, sg in enumerate(segs) if sg["start"] <= t < sg["end"]), len(segs) - 1)
@@ -985,12 +1007,12 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             for n in a.get("notes", []):  # fmt-types-50: a label for everything else that appears
                 note(img, n, scale)
         if q.get("hook_title") and sg["kind"] in ("flash", "intro"):  # the title over the hook (fmt-types-14)
-            banner(img, q["hook_title"], min(1.0, max(0.0, (segs[1]["end"] - t) / 0.3)), scale)
+            banner(img, q["hook_title"], min(1.0, max(0.0, (hook_end(segs) - t) / 0.3)), scale)
         if q.get("ask") and sg["kind"] == "flash":  # Ask the Ace's title card, until the opener has been said
             ends = cues[0]["at"] + lines[cues[0]["line"]][1] + 0.4
             ace_card(img, q["ask"], min(1.0, max(0.0, (ends - t) / 0.3)), scale)
         if q.get("series_tag") and sg["kind"] in ("flash", "intro"):  # the series' name over the hook (fmt-types-15)
-            series_tag(img, q["series_tag"], min(1.0, max(0.0, (segs[1]["end"] - t) / 0.3)), scale)
+            series_tag(img, q["series_tag"], min(1.0, max(0.0, (hook_end(segs) - t) / 0.3)), scale)
         cue = next((c for c in reversed(cues) if c["at"] - 0.05 <= t < c["at"] + lines[c["line"]][1] + 0.35), None)
         if cue:
             grid_y = CHART_CAPTION_Y if q.get("scene") in PARTS_LIKE else 1480

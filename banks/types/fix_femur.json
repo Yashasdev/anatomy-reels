@@ -1115,6 +1115,7 @@
   "goal": "study",
   "value": true,
   "line_gap": 0.32,
-  "caption_clear": true
+  "caption_clear": true,
+  "skip_intro": true
  }
 ]

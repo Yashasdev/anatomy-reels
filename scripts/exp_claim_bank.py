@@ -191,6 +191,7 @@ KNUCKLE = {
     "caption_extra": "Follow for the next one",
     "line_gap": 0.32, "flash_close": True, "caption_clear": True,
     "experiment": "everyday claim", "value": True, "goal": "study",
+    "skip_intro": True,  # Dec 16: opens straight on the claim, no intro line (docs/EXPERIMENTS.md)
 }
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -321,6 +322,7 @@ FUNNY = {
     "caption_extra": "Follow for the next one",
     "line_gap": 0.32, "flash_close": True, "caption_clear": True,
     "experiment": "everyday claim", "value": True, "goal": "study",
+    "skip_intro": True,  # Dec 16: opens straight on the claim, no intro line (docs/EXPERIMENTS.md)
 }
 
 ITEMS = [("knuckle_crack", KNUCKLE), ("funny_bone_nerve", FUNNY)]

@@ -9,6 +9,7 @@
   "hook": "Your stomach is not where you point.",
   "hook_title": "NOT WHERE YOU THINK",
   "intro": "5 organs, and where they really are.",
+  "skip_intro": true,
   "flash": [
    "stomach",
    "liver",

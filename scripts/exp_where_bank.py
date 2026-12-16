@@ -97,7 +97,7 @@ ITEM_107 = ("where_organs", {
     "id": "fmt-types-107", "scene": "parts", "for": WHO, "experiment": "not where you think",
     "title": "5 organs that are not where you point", "question": "Which organ did you point to wrong?",
     "hook": "Your stomach is not where you point.", "hook_title": "NOT WHERE YOU THINK",
-    "intro": "5 organs, and where they really are.",
+    "intro": "5 organs, and where they really are.", "skip_intro": True,  # Dec 16: opens straight on the claim
     "flash": ["stomach", "liver", "heart", "lungs"],
     "types": [
         ty("stomach", "STOMACH", ["Stomach", "high, under left ribs"], "none",
@@ -208,7 +208,7 @@ ITEM_108 = ("not_what_bones", {
     "id": "fmt-types-108", "scene": "parts", "for": WHO108, "experiment": "not where you think",
     "title": "5 bones that are not what you think", "question": "Which bone surprised you most?",
     "hook": "Your kneecap isn't attached to any other bone.", "hook_title": "NOT WHAT YOU THINK",
-    "intro": "5 bones, and what they really are.",
+    "intro": "5 bones, and what they really are.", "skip_intro": True,  # Dec 16: opens straight on the claim
     "flash": ["kneecap", "hyoid", "collarbone", "blade"],
     "types": [
         ty("kneecap", "KNEECAP", ["Kneecap", "inside a tendon"], "none",
