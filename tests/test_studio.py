@@ -282,3 +282,13 @@ def test_trial_reels_never_take_a_slot_or_count_as_stock(monkeypatch):
     assert stock.count([], idx, [], NOW, approved={"fmt-types-114"})["types"]["ready"] == ["fmt-types-60"]
     monkeypatch.setattr(series, "index", lambda name: idx["formats"] if name == "formats" else [])
     assert series.left("formats", []) == {"types": 1}
+
+
+def test_no_quiz_is_left_while_studio_videos_are_ready():
+    hist = [quiz("2026-12-16T20:00:00-05:00", "arm-12"), vid("2026-12-16T16:00:00-05:00", "fmt-types-49")]
+    vids = [{"id": "fmt-types-59", "_fmt": "types", "_goal": "study"}]
+    # the mix allows no more study videos that day, but a quiz must still be replaced
+    assert studio.pick_slots(vids, hist, NOW, {}, False, mix={"from": "2026-12-01", "study": 1, "reach": 2},
+                             goals={"fmt-types-49": "study"}) == []
+    assert studio.quiz_fallback(vids, hist, NOW, set()) == [("2026-12-16T20:00:00-05:00", "fmt-types-59")]
+    assert studio.quiz_fallback(vids, hist, NOW, {"2026-12-16T20:00:00-05:00"}) == []

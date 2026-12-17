@@ -107,7 +107,20 @@ def ledger(event: str, **kw) -> None:
 def ledger_lines() -> list[dict]:
     if not LEDGER.exists():
         return []
-    return [json.loads(x) for x in LEDGER.read_text().splitlines() if x.strip()]
+    out = []
+    for x in LEDGER.read_text().splitlines():
+        try:
+            line = json.loads(x)
+        except json.JSONDecodeError:
+            continue
+        slot = line.get("slot")
+        if slot is not None:  # a hand-written line with a bad slot (Dec 16) crashed a whole promote pass
+            try:
+                datetime.fromisoformat(slot)
+            except (TypeError, ValueError):
+                continue
+        out.append(line)
+    return out
 
 
 # --- the queue ------------------------------------------------------------------------------------------------
@@ -557,6 +570,23 @@ def is_sports(v: dict) -> bool:
     return t.startswith("top 5") and bool(re.search(r"\bsports?\b|athlete", t))
 
 
+def quiz_fallback(vids: list[dict], hist: list[dict], now: datetime, taken: set[str]) -> list[tuple[str, str]]:
+    """Every queued quiz slot 2+ hours away that nothing else filled gets the next ready studio video (vids is already
+    in priority order: hot, value, release), whatever the day's mix: a quiz is the one format that never wins.
+    Pinned slots whose pick isn't ready yet are left for the pin; on the slot's last pass they fall back too."""
+    out, used = [], set()
+    for h in sorted(hist, key=lambda x: x["slot"]):
+        at = datetime.fromisoformat(h["slot"])
+        if h.get("kind") in series.SERIES or h.get("notify") or h["slot"] in taken or at <= now + PROMOTE_LEAD:
+            continue
+        v = next((v for v in vids if v["id"] not in used), None)
+        if not v:
+            break
+        used.add(v["id"])
+        out.append((h["slot"], v["id"]))
+    return out
+
+
 def pick_slots(videos: list[dict], hist: list[dict], now: datetime, pending: dict[str, str],
                deepdive_coming: bool, avoid: set[str] = frozenset(), experiments: set[str] = frozenset(),
                mix: dict | None = None, goals: dict[str, str] | None = None) -> list[tuple[str, str]]:
@@ -741,9 +771,16 @@ def promote_pass(state: dict, now: datetime | None = None) -> None:
     vids = [v for v in vids if v["id"] not in {vid for _, vid in pinned}]
     coming = any(j["kind"] == "deepdive" and j["status"] in ("waiting", "rendering") for j in jobs())
     experiments = {v["id"] for n in indexes for v in indexes[n] if v.get("experiment")} | set(decisions().get("experiments", []))
-    pairs = pinned + pick_slots(vids, hist, now, pending, coming,
-                                set(decisions().get("avoid_slots", [])) | set(decisions().get("pins", {})), experiments,
-                                decisions().get("mix"), goals)
+    avoid = set(decisions().get("avoid_slots", [])) | set(decisions().get("pins", {}))
+    pairs = pinned + pick_slots(vids, hist, now, pending, coming, avoid, experiments, decisions().get("mix"), goals)
+    # never leave a quiz while studio videos are ready (Dec 16, 2026: two quizzes posted with 26 videos ready, because
+    # the day's study quota was full and no reach video was ready). Fill what the mix left, ignoring the mix caps.
+    taken = {s for s, _ in pairs} | set(pending)
+    left = [v for v in vids if v["id"] not in {i for _, i in pairs}]
+    # a pin whose videos are all held, vetoed or used (none ready, none rendering) protects nothing: fill its slot too
+    alive = {v["id"] for v in pinnable} | rendering
+    dead = {slot for slot, ids in decisions().get("pins", {}).items() if not any(i in alive for i in ids)}
+    pairs += quiz_fallback(left, hist, now, taken | (avoid - dead))
     if not pairs:
         log(f"promote: nothing to do ({len(vids)} ready, no free quiz slot for them)" if vids else "promote: no ready studio video")
         return
