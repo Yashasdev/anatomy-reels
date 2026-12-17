@@ -66,8 +66,16 @@ RAY = [meta("third")] + FINGER3  # just the middle finger's bones: nothing else 
 KFRAME = [[-0.295, -0.07, 0.735], [-0.255, -0.01, 0.81]]
 ORIENT = [0, 0, -70]  # from the little-finger side: the gap in the knuckle is side-on, as fmt-types-05's boxer shows it
 J = toward_tip(2.5)  # the joint's centre: between the metacarpal's head and the finger bone's base
-HALF = 0.0025  # metres each bone is drawn out of the joint (half the gap)
-CREEP = 0.0015  # how far each has crept apart when the bubble suddenly forms
+GAP = toward_tip(1.2)  # where the gap opens (the first stills put a bubble at J half inside the finger bone's base)
+# the screen's left, in body coordinates, for this view (orient z -70: screen x = Rz(-70) @ body x)
+LEFT = [-0.342, -0.940, 0.0]
+
+
+def beside(p, mm, side=1):
+    """A point mm millimetres to the screen's left (side 1) or right (side -1) of p, to pin a note on a sac's rim."""
+    return {"xyz": [round(p[i] + side * LEFT[i] * mm / 1000, 4) for i in range(3)]}
+HALF = 0.0035  # metres each bone is drawn out of the joint (half the gap; exaggerated so the gap reads)
+CREEP = 0.002  # how far each has crept apart when the bubble suddenly forms
 
 
 def apart(t_from, t_to, a, b, sign):
@@ -103,21 +111,22 @@ SACS = [
      "keys": stretch(["L1+0.2", "L1+1.3"], 0.22)},
     {"name": "Synovial fluid", "at": {"xyz": J}, "axis": AXIS, "size": [0.0088, 0.0088, 0.0100], "kind": "fluid",
      "keys": stretch(["L2+0.1", "L2+1.1"], 0.25)},
-    {"name": "Gas bubble", "at": {"xyz": J}, "axis": AXIS, "size": [0.0052, 0.0052, 0.0032], "kind": "gas",
+    {"name": "Gas bubble", "at": {"xyz": GAP}, "axis": AXIS, "size": [0.0052, 0.0052, 0.0032], "kind": "gas",
      "keys": [[0, 0], ["L5+0.45", 0], ["L5+0.62", 1.25], ["L5+0.9", 1.0], ["L9+0.3", 1.0], ["L9+1.3", 0],
               ["L9+2.6", 0], ["L9+2.77", 1.25], ["L9+3.05", 1.0]],
      "wobble": [["L5+0.6", 0.14], ["L9+2.75", 0.14]]},
 ]
 SEEDS = [[0.0022, 0.0012, 0.0], [-0.0018, 0.0019, 0.0], [0.0004, -0.0024, 0.0]]  # tiny bubbles just before the big one
 for i, off in enumerate(SEEDS):
-    SACS.append({"name": f"Seed bubble {i + 1}", "at": {"xyz": [round(J[j] + off[j], 4) for j in range(3)]},
+    SACS.append({"name": f"Seed bubble {i + 1}", "at": {"xyz": [round(GAP[j] + off[j], 4) for j in range(3)]},
                  "axis": AXIS, "size": [0.0012] * 3, "kind": "gas",
                  "keys": [[0, 0], [f"L5+{0.2 + 0.06 * i:.2f}", 0], [f"L5+{0.34 + 0.06 * i:.2f}", 1], ["L5+0.58", 0.6],
                           ["L5+0.66", 0]]})
 
 
 def note(text, when, pin, place, color=(255, 220, 120)):
-    return {"text": text, "when": when, "pins": [pin], "place": place, "color": list(color)}
+    """A note; pin [] for one with no leader."""
+    return {"text": text, "when": when, "pins": [pin] if pin else [], "place": place, "color": list(color)}
 
 
 WHITE = (255, 255, 255)
@@ -134,20 +143,20 @@ CRACK = {
             ["END+4", 0.46, -16, J]],
     "sounds": [["L5+0.5", "pop"], ["L9+2.65", "pop"]],
     "flash_window": ["L5+0.1", "L5+1.5"],
-    "organ": {"notes": [
-        note("Joint capsule", ["L1+0.9", "E2"], pt(ph("Proximal", "third"), [0.5, 0.5, 1.0]), GOLD_PLACE),
-        note("Synovial fluid", ["L2+0.7", "E3"], AT_J, LOW_PLACE, WHITE),
-        note("Bone ends\npulled apart", ["L3+1.0", "E3+0.3"], pt(ph("Proximal", "third"), [0.5, 0.5, 1.0]),
-             GOLD_PLACE),
-        note("Pressure drops", ["L4", "L5+0.4"], AT_J, GOLD_PLACE),
-        note("Gas bubble", ["L5+0.6", "E7"], AT_J, GOLD_PLACE),
-        note("Seen on live MRI", ["L7+0.3", "E7+0.3"], AT_J, LOW_PLACE, WHITE),
-        note("Left hand: cracked\ndaily for 50 years", ["L9+0.6", "E9+0.2"], AT_J, GOLD_PLACE),
-        note("No arthritis\nin either hand", ["L10+0.4", "E10+0.2"], AT_J, GOLD_PLACE),
-        note("No link found\nin larger studies", ["L11+0.4", "E11+0.2"], AT_J, GOLD_PLACE),
-        note("One study: swelling,\nweaker grip", ["L12+0.3", "E12+0.2"], AT_J, GOLD_PLACE, WHITE),
-        note("No arthritis link", ["L13+0.3", "END"], AT_J, GOLD_PLACE),
-    ]},
+    "organ": {"notes": [  # structure notes pin the sac's rim on the left or right, so no leader crosses the bubble;
+        # the evidence notes have no pin (they're about people, not a part)
+        note("Joint capsule", ["L1+0.9", "E2"], beside(J, 10.5), [300, 1080]),
+        note("Synovial fluid", ["L2+0.7", "E3"], beside(J, 8, -1), [690, 1150], WHITE),
+        note("Bone ends\npulled apart", ["L3+1.0", "E3+0.3"], pt(ph("Proximal", "third"), [0.5, 0.5, 1.0]), [300, 1080]),
+        note("Pressure drops", ["L4", "L5+0.4"], beside(J, 8, -1), [690, 1150]),
+        note("Gas bubble", ["L5+0.6", "E7"], beside(GAP, 5), [300, 1080]),
+        note("Seen on live MRI", ["L7+0.3", "E7+0.3"], [], [690, 1150], WHITE),
+        note("Left hand: cracked\ndaily for 50 years", ["L9+0.6", "E9+0.2"], [], [540, 1120]),
+        note("No arthritis\nin either hand", ["L10+0.4", "E10+0.2"], [], [540, 1120]),
+        note("No link found\nin larger studies", ["L11+0.4", "E11+0.2"], [], [540, 1120]),
+        note("One study: swelling,\nweaker grip", ["L12+0.3", "E12+0.2"], [], [540, 1120], WHITE),
+        note("No arthritis link", ["L13+0.3", "END"], [], [540, 1120]),
+]},
 }
 
 KNUCKLE = {
@@ -264,7 +273,7 @@ FUNNY_SHOW = {
     "model": "forearm", "parts": ARM_ALL, "orient": VIEW_BACK, "frame": ARM_BOX, "bands": BANDS, "lit": NERVE,
     "flares": FLARES, "pin": ELBOW, "focus": ELBOW, "zoom": 0.3, "chart_t": 1.0,
     "clear_parts": GROOVE,  # the groove (the funny bone itself) stays above the captions in every frame
-    "cam": [[-0.45, 1.0, -10, ARM_MID], ["E2", 0.92, -2, ARM_MID], ["E3", 0.32, 6, NP[3]], ["E4", 0.27, 12, NP[3]],
+    "cam": [[-0.45, 0.82, -10, ARM_MID], ["E2", 0.76, -2, ARM_MID], ["E3", 0.32, 6, NP[3]], ["E4", 0.27, 12, NP[3]],
             ["L5+1.0", 0.25, 14, NP[3]], ["L5+1.12", 0.22, 14, NP[3]], ["L5+1.5", 0.26, 14, NP[3]],
             ["E6", 0.5, 8, NP[6]], ["E8", 0.42, 2, HAND_AT], ["E9", 0.62, -4, HUM_MID], ["E10", 0.55, -10, HUM_MID],
             ["END+4", 0.6, -16, HUM_MID]],
@@ -272,8 +281,8 @@ FUNNY_SHOW = {
     "flash_window": ["L5+0.6", "L6+1.4"],
     "organ": {"notes": [
         note("Ulnar nerve", ["L1+0.5", "E2"], {"xyz": NP[5]}, [420, 1090]),
-        note("Medial epicondyle\n(the inner bump)", ["L3+1.0", "E4"], EPI, [430, 1080]),
-        note("Ulnar nerve,\njust under the skin", ["L4+0.3", "E5"], ELBOW, [560, 1170], WHITE),
+        note("Medial epicondyle\n(the inner bump)", ["L3+1.0", "E4"], EPI, [345, 1010]),
+        note("Ulnar nerve,\njust under the skin", ["L4+0.3", "E5"], ELBOW, [650, 1150], WHITE),
         note("Little finger", ["L7+0.4", "E8"], pt(ph("Distal", "fifth"), [0.5, 0.5, 0.5]), [400, 1060]),
         note("Half of the ring finger", ["L7+1.2", "E8"], pt(RING[0], [0.5, 0.5, 0.5]), [520, 1160]),
         note("Humerus\n(upper arm bone)", ["L10+0.4", "END"], pt("Humerus.r", [0.5, 0.5, 0.5]), [430, 1080]),
