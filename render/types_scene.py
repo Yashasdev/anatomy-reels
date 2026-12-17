@@ -3512,6 +3512,171 @@ def _bone_cells_init(self, sh, o, tag, name):
 Organ.__init__ = _bone_cells_init
 # --- end vessels
 
+# --- sacs (Dec 17, fmt-types-105 and 106: one-shot stories). All opt-in; times are seconds after the event
+# (anatomy/types.py turns "L2"-style times into seconds before the spec gets here):
+#   "sacs": [{"name", "at": P, "axis": [P, P], "size": [rx, ry, rz], "kind", "keys": [[t, f] or [t, fx, fy, fz]],
+#             "wobble": [[t0, amp], ...]}]   a see-through membrane drawn as an ellipsoid centred on P (in P's group), its z
+#                                   along "axis": a joint's capsule ("capsule": its wall shows at the rim, with fibres),
+#                                   the fluid inside it ("fluid") or a gas bubble ("gas": a bright rim, clear middle).
+#                                   "keys" scale it over time (0: gone), "wobble" jiggles it from each t0 (a bubble's pop)
+#   "flares": [{"parts", "color": [r, g, b] 0-1, "strength", "keys": [[t, f]]}]   the parts' own glow turns toward
+#                                   "color" at "strength" by f (0-1): a nerve firing, the fingers it reaches
+# anatomy/types.py leaves this block out of the 3D cache key when no show uses it.
+SAC = {  # base colour, alpha in the middle, alpha at the rim, emission at the rim, roughness
+    "capsule": ((0.86, 0.64, 0.56), 0.07, 0.80, 0.25, 0.35),
+    "fluid": ((0.98, 0.84, 0.40), 0.20, 0.42, 0.55, 0.10),
+    "gas": ((0.82, 0.94, 1.00), 0.10, 0.95, 1.60, 0.04),
+}
+
+
+def sac_mesh(name, size, seg=64, rings=32):
+    """An ellipsoid of half-sizes `size` about its own origin."""
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=rings, radius=1.0)
+    for v in bm.verts:
+        v.co = Vector((v.co.x * size[0], v.co.y * size[1], v.co.z * size[2]))
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    scene.collection.objects.link(o)
+    for f in o.data.polygons:
+        f.use_smooth = True
+    o.visible_shadow = False
+    return o
+
+
+def _sac_curve(keys, t):
+    """[[t, v...], ...] at t, eased between keys, held before the first and after the last."""
+    if t <= keys[0][0]:
+        return list(keys[0][1:])
+    for a, b in zip(keys, keys[1:]):
+        if t <= b[0]:
+            f = smooth((t - a[0]) / max(1e-6, b[0] - a[0]))
+            return [x + (y - x) * f for x, y in zip(a[1:], b[1:])]
+    return list(keys[-1][1:])
+
+
+def sac_mat(tag, kind):
+    rgb, a_mid, a_rim, emit, rough = SAC[kind]
+    m = bpy.data.materials.new(tag)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*rgb, 1)
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Coat Weight"].default_value = 0.6
+    b.inputs["Coat Roughness"].default_value = 0.08
+    b.inputs["Emission Color"].default_value = (*rgb, 1)
+    lw = nt.nodes.new("ShaderNodeLayerWeight")  # facing: 0 where the surface faces the camera, 1 at its outline
+    lw.inputs["Blend"].default_value = 0.35
+    rim = nt.nodes.new("ShaderNodeMapRange")
+    rim.inputs["To Min"].default_value, rim.inputs["To Max"].default_value = a_mid, a_rim
+    nt.links.new(lw.outputs["Facing"], rim.inputs["Value"])
+    nt.links.new(rim.outputs["Result"], b.inputs["Alpha"])
+    glow = nt.nodes.new("ShaderNodeMath")
+    glow.operation = "MULTIPLY"
+    glow.inputs[1].default_value = emit
+    nt.links.new(lw.outputs["Facing"], glow.inputs[0])
+    nt.links.new(glow.outputs[0], b.inputs["Emission Strength"])
+    if kind == "capsule":  # fibres running along the joint: noise stretched along the sac's z
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (60.0, 60.0, 6.0)
+        nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
+        nz = nt.nodes.new("ShaderNodeTexNoise")
+        nz.inputs["Scale"].default_value = 4.0
+        nz.inputs["Detail"].default_value = 6.0
+        nt.links.new(mp.outputs[0], nz.inputs["Vector"])
+        bump = nt.nodes.new("ShaderNodeBump")
+        bump.inputs["Strength"].default_value = 0.35
+        nt.links.new(nz.outputs["Fac"], bump.inputs["Height"])
+        nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    m.surface_render_method = "BLENDED"
+    m.use_transparency_overlap = False
+    m.use_backface_culling = kind != "fluid"
+    return m
+
+
+def flare_hook(m, rgb):
+    """Put a "flare" mix in front of the material's emission colour (whatever drives it now), returning the mix."""
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    old = next((ln for ln in nt.links if ln.to_socket == b.inputs["Emission Color"]), None)
+    if old is not None:
+        src = old.from_socket
+        nt.links.remove(old)
+        nt.links.new(src, mix.inputs["A"])
+    else:
+        mix.inputs["A"].default_value = tuple(b.inputs["Emission Color"].default_value)
+    mix.inputs["B"].default_value = (*rgb, 1)
+    mix.inputs["Factor"].default_value = 0.0
+    nt.links.new(mix.outputs["Result"], b.inputs["Emission Color"])
+    return mix
+
+
+_sacs_init, _sacs_pose = Show.__init__, Show.pose
+
+
+def _sinit(self, name, s, tag):
+    _sacs_init(self, name, s, tag)
+    self.sacs, self.flares = [], []
+    for sc in s.get("sacs", []):
+        p, g = self.point(sc["at"])
+        n = sc["name"]
+        o = sac_mesh(f"{tag}:{n}", sc["size"])
+        o.data.materials.append(sac_mat(f"{tag}:{n}", sc.get("kind", "capsule")))
+        holder = bpy.data.objects.new(f"{tag}:{n}:sac", None)
+        scene.collection.objects.link(holder)
+        holder.parent = self.groups[g]
+        holder.matrix_parent_inverse = self.inverse(g)
+        holder.location = p
+        if sc.get("axis"):
+            d = self.point(sc["axis"][1])[0] - self.point(sc["axis"][0])[0]
+            holder.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+        o.parent = holder
+        self.parts[n] = o
+        self.mats[n] = o.data.materials[0]
+        self.group_of[n] = g
+        self.objs.append(o)
+        self.sacs.append((holder, sc))
+    for fl in s.get("flares", []):
+        mixes = []
+        for n in fl["parts"]:
+            m = self.mats[n]
+            b = m.node_tree.nodes["Principled BSDF"]
+            mixes.append((flare_hook(m, fl["color"]), b, b.inputs["Emission Strength"].default_value))
+        self.flares.append((mixes, fl))
+
+
+def _spose(self, t_event, k=None):
+    _sacs_pose(self, t_event, k)
+    for holder, sc in getattr(self, "sacs", []):
+        v = _sac_curve(sc["keys"], t_event)
+        f = v * 3 if len(v) == 1 else v
+        for t0, amp in sc.get("wobble", []):  # each pop jiggles it, dying away
+            if t_event > t0:
+                u = t_event - t0
+                w = amp * math.exp(-3.5 * u) * math.sin(2 * math.pi * 7.0 * u)
+                f = [f[0] * (1 + w), f[1] * (1 + w), f[2] * (1 - w)]
+        holder.scale = [max(1e-4, x) for x in f]
+        if k is not None:
+            holder.keyframe_insert("scale", frame=k)
+    for mixes, fl in getattr(self, "flares", []):
+        f = min(1.0, max(0.0, _sac_curve(fl["keys"], t_event)[0]))
+        for mix, b, base in mixes:
+            mix.inputs["Factor"].default_value = f
+            b.inputs["Emission Strength"].default_value = base * (1 - f) + fl.get("strength", 2.0) * f
+            if k is not None:
+                mix.inputs["Factor"].keyframe_insert("default_value", frame=k)
+                b.inputs["Emission Strength"].keyframe_insert("default_value", frame=k)
+
+
+Show.__init__, Show.pose = _sinit, _spose
+# --- end sacs
+
 SHOWN = {n: Show(n, s, n) for n, s in SHOWS.items()}
 
 
@@ -3677,6 +3842,38 @@ for seg in TL:
             t = smooth((k - a) / max(1, b - a))
             cams[k] = look(Vector((0, 0, 0)), WIDE_D * (1 + 3.5 * t)) if t > 0 else last
             pivots[k] = lastp
+
+# --- cam path (Dec 17, fmt-types-105 and 106: one-shot stories): a type whose show has "cam": [[t, zoom, turn,
+# [x, y, z]], ...] gets this camera for its whole shot instead of the push-in with a whip in and out: at each key (t:
+# seconds after the event) the camera is `zoom` times the wide shot's distance from the body point [x, y, z], the
+# assembly turned `turn` degrees about the vertical, eased from key to key; held before the first and after the last.
+# anatomy/types.py leaves this block out of the 3D cache key when no show has "cam".
+def _cam_at(keys, te):
+    if te <= keys[0][0]:
+        return keys[0][1:]
+    for a, b in zip(keys, keys[1:]):
+        if te <= b[0]:
+            f = smooth((te - a[0]) / max(1e-6, b[0] - a[0]))
+            return [a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f, Vector(a[3]).lerp(Vector(b[3]), f)]
+    return keys[-1][1:]
+
+
+for seg in TL:
+    if seg["kind"] != "type" or not SHOWN[seg["name"]].s.get("cam"):
+        continue
+    sh = SHOWN[seg["name"]]
+    a, b = F(seg["start"]), F(seg["end"])
+    nxt = TL[TL.index(seg) + 1] if TL.index(seg) + 1 < len(TL) else None
+    if nxt and nxt["kind"] == "outro":  # the outro carries on with the story's camera (its last pose holds)
+        b = F(nxt["end"])
+    event = a + F(seg.get("crack", 0.45))
+    for k in range(a, b):
+        zoom, turn, p = _cam_at(sh.s["cam"], (k - event) / FPS)
+        ang = math.radians(turn)
+        d = WIDE_D * zoom
+        cams[k] = look(aim(Matrix.Rotation(ang, 4, "Z") @ (sh.root_rest @ Vector(p)), d), d)
+        pivots[k] = ang
+# --- end cam path
 
 # the closing chart: anatomy/types.py lays it out in 2D from one still per type (thumb_<name>.png: a second copy of
 # the type after its event, alone, in its wide shot), so long bones are cropped the way the wide shot crops them
