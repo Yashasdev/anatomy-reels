@@ -257,7 +257,8 @@ def test_the_timeline_follows_the_narration(q):
     lines = [(Path("x"), 2.0)] * len(q["script"])
     segs, cues, length = types.plan(q, lines)
     lead = ["flash", "type"] if q.get("skip_intro") else ["flash", "intro"]
-    assert [s["kind"] for s in segs[:2]] == lead and segs[-1]["kind"] == "grid"
+    last = "type" if q.get("end_on_shot") else "grid"  # "end_on_shot": the outro is said over the last type's shot
+    assert [s["kind"] for s in segs[:2]] == lead and segs[-1]["kind"] == last
     assert [s["name"] for s in segs if s["kind"] == "type"] == [t["name"] for t in q["types"]]
     assert all(a["end"] == b["start"] for a, b in zip(segs, segs[1:])), "no gaps between shots"
     for c, nxt in zip(cues, cues[1:]):

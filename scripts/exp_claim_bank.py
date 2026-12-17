@@ -84,17 +84,17 @@ def pull_keys(sign, flex=True):
     if flex:  # only the finger bends (about the line across the knuckles)
         k += [["L2+0.3", 0, 0, 0, 0, 0, 0], ["L2+1.2", -14, 0, 0, 0, 0, 0], ["L2+2.2", 0, 0, 0, 0, 0, 0]]
     k += apart("L3+0.5", "E4", 0, CREEP, sign) + apart("L5+0.45", "L5+0.6", CREEP, HALF, sign)
-    k += apart("L8+0.3", "L8+1.3", HALF, 0, sign) + apart("L8+1.5", "L8+2.55", 0, CREEP, sign)
-    k += apart("L8+2.6", "L8+2.75", CREEP, HALF, sign)
+    k += apart("L9+0.3", "L9+1.3", HALF, 0, sign) + apart("L9+1.5", "L9+2.55", 0, CREEP, sign)
+    k += apart("L9+2.6", "L9+2.75", CREEP, HALF, sign)
     return k
 
 
 def stretch(rest, open_):
     """Scale keys for a sac that swells in on the capsule's line and stretches along the finger as the joint opens."""
     return [[0, 0, 0, 0], [rest[0], 0, 0, 0], [rest[1], 1, 1, 1], ["L3+0.5", 1, 1, 1], ["E4", 1, 1, 1 + open_ * 0.6],
-            ["L5+0.45", 1, 1, 1 + open_ * 0.6], ["L5+0.6", 0.97, 0.97, 1 + open_], ["L8+0.3", 0.97, 0.97, 1 + open_],
-            ["L8+1.3", 1, 1, 1], ["L8+1.5", 1, 1, 1], ["L8+2.55", 1, 1, 1 + open_ * 0.6],
-            ["L8+2.75", 0.97, 0.97, 1 + open_]]
+            ["L5+0.45", 1, 1, 1 + open_ * 0.6], ["L5+0.6", 0.97, 0.97, 1 + open_], ["L9+0.3", 0.97, 0.97, 1 + open_],
+            ["L9+1.3", 1, 1, 1], ["L9+1.5", 1, 1, 1], ["L9+2.55", 1, 1, 1 + open_ * 0.6],
+            ["L9+2.75", 0.97, 0.97, 1 + open_]]
 
 
 AXIS = [{"xyz": DIP3}, {"xyz": MCP["third"]}]  # the sacs' long axis: along the finger
@@ -104,9 +104,9 @@ SACS = [
     {"name": "Synovial fluid", "at": {"xyz": J}, "axis": AXIS, "size": [0.0074, 0.0074, 0.0090], "kind": "fluid",
      "keys": stretch(["L2+0.1", "L2+1.1"], 0.25)},
     {"name": "Gas bubble", "at": {"xyz": J}, "axis": AXIS, "size": [0.0040, 0.0040, 0.0027], "kind": "gas",
-     "keys": [[0, 0], ["L5+0.45", 0], ["L5+0.62", 1.25], ["L5+0.9", 1.0], ["L8+0.3", 1.0], ["L8+1.3", 0],
-              ["L8+2.6", 0], ["L8+2.77", 1.25], ["L8+3.05", 1.0]],
-     "wobble": [["L5+0.6", 0.14], ["L8+2.75", 0.14]]},
+     "keys": [[0, 0], ["L5+0.45", 0], ["L5+0.62", 1.25], ["L5+0.9", 1.0], ["L9+0.3", 1.0], ["L9+1.3", 0],
+              ["L9+2.6", 0], ["L9+2.77", 1.25], ["L9+3.05", 1.0]],
+     "wobble": [["L5+0.6", 0.14], ["L9+2.75", 0.14]]},
 ]
 SEEDS = [[0.0022, 0.0012, 0.0], [-0.0018, 0.0019, 0.0], [0.0004, -0.0024, 0.0]]  # tiny bubbles just before the big one
 for i, off in enumerate(SEEDS):
@@ -130,9 +130,9 @@ CRACK = {
     "sacs": SACS, "pin": AT_J, "focus": AT_J, "zoom": 0.3, "chart_t": 1.0,
     "clear_parts": ["Gas bubble"],  # the joint's centre (the bubble's spot) stays above the captions in every frame
     "cam": [[-0.45, 0.9, -20, J], ["L1+1.6", 0.52, -12, J], ["E2", 0.4, -4, J], ["E4", 0.31, 4, J],
-            ["L5+0.9", 0.25, 9, J], ["E6", 0.24, 15, J], ["E7", 0.48, 9, J], ["E9", 0.4, -2, J], ["E11", 0.34, -10, J],
+            ["L5+0.9", 0.25, 9, J], ["E7", 0.24, 15, J], ["E8", 0.48, 9, J], ["E10", 0.4, -2, J], ["E12", 0.34, -10, J],
             ["END+4", 0.31, -16, J]],
-    "sounds": [["L5+0.5", "pop"], ["L8+2.65", "pop"]],
+    "sounds": [["L5+0.5", "pop"], ["L9+2.65", "pop"]],
     "flash_window": ["L5+0.1", "L5+1.5"],
     "organ": {"notes": [
         note("Joint capsule", ["L1+0.9", "E2"], pt(ph("Proximal", "third"), [0.5, 0.5, 1.0]), GOLD_PLACE),
@@ -140,13 +140,13 @@ CRACK = {
         note("Bone ends\npulled apart", ["L3+1.0", "E3+0.3"], pt(ph("Proximal", "third"), [0.5, 0.5, 1.0]),
              GOLD_PLACE),
         note("Pressure drops", ["L4", "L5+0.4"], AT_J, GOLD_PLACE),
-        note("Gas bubble", ["L5+0.6", "E6"], AT_J, GOLD_PLACE),
-        note("Seen on live MRI", ["L6+0.3", "E6+0.3"], AT_J, LOW_PLACE, WHITE),
-        note("Cracked daily\nfor 60 years", ["L8+0.6", "E8+0.2"], AT_J, GOLD_PLACE),
-        note("No arthritis\nin either hand", ["L9+0.4", "E9+0.2"], AT_J, GOLD_PLACE),
-        note("No link found\nin larger studies", ["L10+0.4", "E10+0.2"], AT_J, GOLD_PLACE),
-        note("One study: swelling,\nweaker grip", ["L11+0.3", "E11+0.2"], AT_J, GOLD_PLACE, WHITE),
-        note("No arthritis link", ["L12+0.3", "END"], AT_J, GOLD_PLACE),
+        note("Gas bubble", ["L5+0.6", "E7"], AT_J, GOLD_PLACE),
+        note("Seen on live MRI", ["L7+0.3", "E7+0.3"], AT_J, LOW_PLACE, WHITE),
+        note("Cracked daily\nfor 50 years", ["L9+0.6", "E9+0.2"], AT_J, GOLD_PLACE),
+        note("No arthritis\nin either hand", ["L10+0.4", "E10+0.2"], AT_J, GOLD_PLACE),
+        note("No link found\nin larger studies", ["L11+0.4", "E11+0.2"], AT_J, GOLD_PLACE),
+        note("One study: swelling,\nweaker grip", ["L12+0.3", "E12+0.2"], AT_J, GOLD_PLACE, WHITE),
+        note("No arthritis link", ["L13+0.3", "END"], AT_J, GOLD_PLACE),
     ]},
 }
 
@@ -168,10 +168,11 @@ KNUCKLE = {
             "Inside, a slippery fluid lets the bone ends glide.",
             "When you pull on your finger, the bone ends move apart.",
             "The pressure in the fluid drops.",
-            "Then, suddenly, a gas bubble forms. That's the pop you hear.",
+            "Then, suddenly, a gas bubble forms in the fluid.",
+            "Researchers think the bubble forming is what makes the pop.",
             "MRI scans have filmed this bubble forming as a knuckle cracks.",
             "So, is cracking your knuckles bad for you?",
-            "One doctor cracked only his left hand's knuckles, every day, for sixty years.",
+            "One doctor cracked only his left hand's knuckles, every day, for fifty years.",
             "Then he compared his hands. Neither one had arthritis.",
             "Larger studies of knuckle crackers found no link to arthritis either.",
             "One older study did link it to hand swelling and a weaker grip.",
@@ -294,15 +295,15 @@ FUNNY = {
         ty("funny", "", ["Ulnar nerve"], "none",
            ["Your funny bone is a nerve: the ulnar nerve.",
             "The ulnar nerve runs down the inside of your arm, into your hand.",
-            "At your elbow, the nerve passes behind the bony bump on the inner side.",
-            "There, the nerve sits in a shallow groove, with very little padding over it.",
+            "At your elbow, the nerve passes behind the end of your upper arm bone.",
+            "The nerve sits in a groove behind the inner bump, with little padding over it.",
             "So when you bump that spot, the nerve gets pressed against the bone.",
             "The nerve fires, and a jolt of tingling shoots down your arm.",
             "You feel the tingling in your little finger and half of your ring finger.",
             "Those are the fingers this nerve carries feeling from.",
             "So why call this nerve the funny bone?",
             "The nerve runs along your upper arm bone, called the humerus.",
-            "And humerus sounds like humorous. That's likely the joke in the name."], FUNNY_SHOW),
+            "And humerus sounds like humorous, the usual explanation for the name."], FUNNY_SHOW),
     ],
     "outro": ["Send this to someone who always hits their funny bone."],
     "end_on_shot": True,
