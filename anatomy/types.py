@@ -1158,7 +1158,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         add(event_sound("thud", 30 + j), at, 0.55 if j % 2 == 0 else 0.4)
     if q.get("ask"):  # Ask the Ace's signature sound on frame 0
         add(ace_sting(), 0.0, 0.85)
-    shows = {t["name"]: t.get("show", {}) for t in q["types"]}
+    shows = {t["name"]: story.get(t["name"]) or t.get("show", {}) for t in q["types"]}  # a story's times in seconds
     for sg in segs:
         if sg["kind"] == "flash" and sg.get("single"):  # one shot: its event, then each impact as it lands
             name = sg["types"][0]
