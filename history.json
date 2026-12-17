@@ -3800,6 +3800,7 @@
     "hot": "never-mix-sports",
     "gave_up": [
       "youtube",
+      "youtube",
       "youtube"
     ]
   },
@@ -4044,5 +4045,68 @@
     "music": "lofi-3",
     "promoted": "2026-12-17",
     "replaced": "fmt-types-59"
+  },
+  {
+    "slot": "2026-12-18T16:00:00-05:00",
+    "day": 242,
+    "id": "fmt-diagnose-30",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-1600-fmt-diagnose-30.mp4",
+    "video_seconds": 34.27,
+    "buffer": {
+      "instagram": "6b242ffbadff9e63dda45274",
+      "tiktok": "6b242ffc580079a4c63d3167",
+      "youtube": "6b242ffcb5fafaab5ff4e4ba"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "pop-2"
+  },
+  {
+    "slot": "2026-12-18T18:00:00-05:00",
+    "day": 243,
+    "id": "fmt-types-63",
+    "organ": null,
+    "title": "Trapezium vs trapezoid: all 8 wrist bones you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-1800-fmt-types-63.mp4",
+    "video_seconds": 72.27,
+    "buffer": {
+      "instagram": "6b242fffadff9e63dda452b5",
+      "tiktok": "6b242fffadff9e63dda452b6"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-5"
+  },
+  {
+    "slot": "2026-12-18T20:00:00-05:00",
+    "day": 244,
+    "id": "spine-10",
+    "organ": "spine",
+    "title": "The Spine",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-2000-spine-10.mp4",
+    "video_seconds": 23.01,
+    "buffer": {
+      "instagram": "6b243002b5fafaab5ff4e612",
+      "tiktok": "6b243002311b9dd075de750c"
+    },
+    "music": "ambient-2",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-19T09:30:00-05:00",
+    "day": 245,
+    "id": "hand-10",
+    "organ": "hand",
+    "title": "The Hand",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-0930-hand-10.mp4",
+    "video_seconds": 21.2,
+    "buffer": {
+      "instagram": "6b243004580079a4c63d3229",
+      "tiktok": "6b243005311b9dd075de7510"
+    },
+    "music": "house-5",
+    "look": "studio"
   }
 ]
