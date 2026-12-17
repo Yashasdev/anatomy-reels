@@ -33,7 +33,7 @@
      "Researchers think the bubble forming is what makes the pop.",
      "MRI scans have filmed this bubble forming as a knuckle cracks.",
      "So, is cracking your knuckles bad for you?",
-     "One doctor cracked only his left hand's knuckles, every day, for fifty years.",
+     "One doctor cracked his left knuckles daily for fifty years, but rarely his right.",
      "Then he compared his hands. Neither one had arthritis.",
      "Larger studies of knuckle crackers found no link to arthritis either.",
      "One older study did link it to hand swelling and a weaker grip.",
@@ -335,7 +335,7 @@
          "xyz": [-0.2745, -0.0395, 0.771]
         }
        ],
-       "size": [0.0088, 0.0088, 0.0112],
+       "size": [0.0105, 0.0105, 0.0125],
        "kind": "capsule",
        "keys": [
         [0, 0, 0, 0],
@@ -420,7 +420,7 @@
          "xyz": [-0.2745, -0.0395, 0.771]
         }
        ],
-       "size": [0.0074, 0.0074, 0.009],
+       "size": [0.0088, 0.0088, 0.01],
        "kind": "fluid",
        "keys": [
         [0, 0, 0, 0],
@@ -505,7 +505,7 @@
          "xyz": [-0.2745, -0.0395, 0.771]
         }
        ],
-       "size": [0.004, 0.004, 0.0027],
+       "size": [0.0052, 0.0052, 0.0032],
        "kind": "gas",
        "keys": [
         [0, 0],
@@ -566,7 +566,7 @@
          "xyz": [-0.2745, -0.0395, 0.771]
         }
        ],
-       "size": [0.0009, 0.0009, 0.0009],
+       "size": [0.0012, 0.0012, 0.0012],
        "kind": "gas",
        "keys": [
         [0, 0],
@@ -601,7 +601,7 @@
          "xyz": [-0.2745, -0.0395, 0.771]
         }
        ],
-       "size": [0.0009, 0.0009, 0.0009],
+       "size": [0.0012, 0.0012, 0.0012],
        "kind": "gas",
        "keys": [
         [0, 0],
@@ -636,7 +636,7 @@
          "xyz": [-0.2745, -0.0395, 0.771]
         }
        ],
-       "size": [0.0009, 0.0009, 0.0009],
+       "size": [0.0012, 0.0012, 0.0012],
        "kind": "gas",
        "keys": [
         [0, 0],
@@ -665,7 +665,7 @@
      "focus": {
       "xyz": [-0.2749, -0.0409, 0.769]
      },
-     "zoom": 0.3,
+     "zoom": 0.42,
      "chart_t": 1.0,
      "clear_parts": [
       "Gas bubble"
@@ -673,61 +673,61 @@
      "cam": [
       [
        -0.45,
-       0.9,
+       1.1,
        -20,
        [-0.2749, -0.0409, 0.769]
       ],
       [
        "L1+1.6",
-       0.52,
+       0.66,
        -12,
        [-0.2749, -0.0409, 0.769]
       ],
       [
        "E2",
-       0.4,
+       0.55,
        -4,
        [-0.2749, -0.0409, 0.769]
       ],
       [
        "E4",
-       0.31,
+       0.46,
        4,
        [-0.2749, -0.0409, 0.769]
       ],
       [
        "L5+0.9",
-       0.25,
+       0.38,
        9,
        [-0.2749, -0.0409, 0.769]
       ],
       [
        "E7",
-       0.24,
+       0.36,
        15,
        [-0.2749, -0.0409, 0.769]
       ],
       [
        "E8",
-       0.48,
+       0.62,
        9,
        [-0.2749, -0.0409, 0.769]
       ],
       [
        "E10",
-       0.4,
+       0.55,
        -2,
        [-0.2749, -0.0409, 0.769]
       ],
       [
        "E12",
-       0.34,
+       0.5,
        -10,
        [-0.2749, -0.0409, 0.769]
       ],
       [
        "END+4",
-       0.31,
+       0.46,
        -16,
        [-0.2749, -0.0409, 0.769]
       ]
@@ -835,7 +835,7 @@
         "color": [255, 255, 255]
        },
        {
-        "text": "Cracked daily\nfor 50 years",
+        "text": "Left hand: cracked\ndaily for 50 years",
         "when": [
          "L9+0.6",
          "E9+0.2"
@@ -914,7 +914,7 @@
   ],
   "end_on_shot": true,
   "grid_title": "IS CRACKING YOUR KNUCKLES BAD?",
-  "why": "A knuckle (metacarpophalangeal joint) is a synovial joint: the ends of a metacarpal and a proximal phalanx sit inside a joint capsule filled with synovial fluid. Pulling the finger separates the bone ends and lowers the pressure in the capsule, and a gas-filled cavity suddenly forms in the fluid: that cavity forming is linked to the crack (real-time MRI, Kawchuk et al., 2015; how the sound is made is still debated). Donald Unger cracked the knuckles of his left hand, and not his right, for decades and found no arthritis in either hand (1998); larger studies of habitual crackers have not found a link to hand arthritis (Castellanos and Axelrod 1990, deWeber et al. 2011), though the 1990 study reported more hand swelling and lower grip strength in habitual crackers.",
+  "why": "A knuckle (metacarpophalangeal joint) is a synovial joint: the ends of a metacarpal and a proximal phalanx sit inside a joint capsule filled with synovial fluid. Pulling the finger separates the bone ends and lowers the pressure in the capsule, and a gas-filled cavity suddenly forms in the fluid: that cavity forming is linked to the crack (real-time MRI, Kawchuk et al., 2015; how the sound is made is still debated). Donald Unger cracked the knuckles of his left hand at least twice a day for 50 years, and rarely his right, and found no arthritis in either hand (1998); larger studies of habitual crackers have not found a link to hand arthritis (Castellanos and Axelrod 1990, deWeber et al. 2011), though the 1990 study reported more hand swelling and lower grip strength in habitual crackers.",
   "hashtags": [
    "#anatomy",
    "#knucklecracking",

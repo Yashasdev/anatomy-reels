@@ -3522,10 +3522,11 @@ Organ.__init__ = _bone_cells_init
 #   "flares": [{"parts", "color": [r, g, b] 0-1, "strength", "keys": [[t, f]]}]   the parts' own glow turns toward
 #                                   "color" at "strength" by f (0-1): a nerve firing, the fingers it reaches
 # anatomy/types.py leaves this block out of the 3D cache key when no show uses it.
-SAC = {  # base colour, alpha in the middle, alpha at the rim, emission at the rim, roughness
-    "capsule": ((0.86, 0.64, 0.56), 0.07, 0.80, 0.25, 0.35),
-    "fluid": ((0.98, 0.84, 0.40), 0.20, 0.42, 0.55, 0.10),
-    "gas": ((0.82, 0.94, 1.00), 0.10, 0.95, 1.60, 0.04),
+SAC = {  # base colour, alpha in the middle, alpha at the rim, emission at the rim, roughness (bright and saturated, so
+    # a see-through sac reads against the gray studio and the white bone)
+    "capsule": ((0.92, 0.36, 0.30), 0.10, 0.92, 0.9, 0.35),
+    "fluid": ((1.00, 0.72, 0.12), 0.30, 0.60, 1.4, 0.10),
+    "gas": ((0.45, 0.88, 1.00), 0.22, 1.00, 4.0, 0.04),
 }
 
 
@@ -3593,8 +3594,8 @@ def sac_mat(tag, kind):
         nt.links.new(nz.outputs["Fac"], bump.inputs["Height"])
         nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
     m.surface_render_method = "BLENDED"
-    m.use_transparency_overlap = False
-    m.use_backface_culling = kind != "fluid"
+    m.use_transparency_overlap = True  # no depth prepass: a sac nested inside another still shows through it
+    m.use_backface_culling = True  # each sac draws its near side only
     return m
 
 

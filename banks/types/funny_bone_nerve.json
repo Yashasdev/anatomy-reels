@@ -25,14 +25,14 @@
      "Your funny bone is a nerve: the ulnar nerve.",
      "The ulnar nerve runs down the inside of your arm, into your hand.",
      "At your elbow, the nerve passes behind the end of your upper arm bone.",
-     "The nerve sits in a groove behind the inner bump, with little padding over it.",
+     "The nerve lies in a groove behind the inner bump, just under the skin.",
      "So when you bump that spot, the nerve gets pressed against the bone.",
      "The nerve fires, and a jolt of tingling shoots down your arm.",
      "You feel the tingling in your little finger and half of your ring finger.",
      "Those are the fingers this nerve carries feeling from.",
      "So why call this nerve the funny bone?",
-     "The nerve runs along your upper arm bone, called the humerus.",
-     "And humerus sounds like humorous, the usual explanation for the name."
+     "The upper arm bone this nerve passes is called the humerus.",
+     "A popular explanation for the name: humerus sounds like humorous."
     ],
     "show": {
      "model": "forearm",
@@ -200,7 +200,7 @@
         "Ulnar nerve 1"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -222,7 +222,7 @@
         "Ulnar nerve 2"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -244,7 +244,7 @@
         "Ulnar nerve 3"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -266,7 +266,7 @@
         "Ulnar nerve 4"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -288,7 +288,7 @@
         "Ulnar nerve 5"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -310,7 +310,7 @@
         "Ulnar nerve 6"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -332,7 +332,7 @@
         "Ulnar nerve 7"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -354,7 +354,7 @@
         "Ulnar nerve 8"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -376,7 +376,7 @@
         "Ulnar nerve 9"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -398,7 +398,7 @@
         "Ulnar nerve 1"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -420,7 +420,7 @@
         "Ulnar nerve 2"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -442,7 +442,7 @@
         "Ulnar nerve 3"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -464,7 +464,7 @@
         "Ulnar nerve 4"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -486,7 +486,7 @@
         "Ulnar nerve 5"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -508,7 +508,7 @@
         "Ulnar nerve 6"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -530,7 +530,7 @@
         "Ulnar nerve 7"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -552,7 +552,7 @@
         "Ulnar nerve 8"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -574,7 +574,7 @@
         "Ulnar nerve 9"
        ],
        "color": [1.0, 0.97, 0.8],
-       "strength": 5.0,
+       "strength": 7.0,
        "keys": [
         [0, 0],
         [
@@ -596,7 +596,7 @@
         "Ulnar nerve 4"
        ],
        "color": [1.0, 0.18, 0.05],
-       "strength": 4.0,
+       "strength": 8.0,
        "keys": [
         [0, 0],
         [
@@ -618,7 +618,7 @@
         "Ulnar nerve 5"
        ],
        "color": [1.0, 0.18, 0.05],
-       "strength": 4.0,
+       "strength": 8.0,
        "keys": [
         [0, 0],
         [
@@ -640,7 +640,7 @@
         "Ulnar nerve 6"
        ],
        "color": [1.0, 0.18, 0.05],
-       "strength": 4.0,
+       "strength": 8.0,
        "keys": [
         [0, 0],
         [
@@ -662,7 +662,7 @@
         "Ulnar nerve 7"
        ],
        "color": [1.0, 0.18, 0.05],
-       "strength": 4.0,
+       "strength": 8.0,
        "keys": [
         [0, 0],
         [
@@ -684,7 +684,7 @@
         "Ulnar nerve 8"
        ],
        "color": [1.0, 0.18, 0.05],
-       "strength": 4.0,
+       "strength": 8.0,
        "keys": [
         [0, 0],
         [
@@ -706,7 +706,7 @@
         "Ulnar nerve 9"
        ],
        "color": [1.0, 0.18, 0.05],
-       "strength": 4.0,
+       "strength": 8.0,
        "keys": [
         [0, 0],
         [
@@ -729,7 +729,7 @@
         "Ulnar nerve 4"
        ],
        "color": [1.0, 0.18, 0.05],
-       "strength": 4.0,
+       "strength": 8.0,
        "keys": [
         [0, 0],
         [
@@ -758,7 +758,7 @@
         "Distal phalanx of fifth finger of hand.r"
        ],
        "color": [1.0, 0.32, 0.08],
-       "strength": 2.2,
+       "strength": 5.0,
        "keys": [
         [0, 0],
         [
@@ -786,7 +786,7 @@
         "Distal phalanx of fourth finger of hand.r"
        ],
        "color": [1.0, 0.32, 0.08],
-       "strength": 1.1,
+       "strength": 2.5,
        "keys": [
         [0, 0],
         [
@@ -812,7 +812,7 @@
         "Humerus.r"
        ],
        "color": [1.0, 0.78, 0.2],
-       "strength": 1.2,
+       "strength": 2.5,
        "keys": [
         [0, 0],
         [
@@ -954,7 +954,7 @@
         "color": [255, 220, 120]
        },
        {
-        "text": "Ulnar nerve,\nin its groove",
+        "text": "Ulnar nerve,\njust under the skin",
         "when": [
          "L4+0.3",
          "E5"
@@ -1022,7 +1022,7 @@
   ],
   "end_on_shot": true,
   "grid_title": "YOUR FUNNY BONE ISN'T A BONE",
-  "why": "The 'funny bone' is not a bone: it is the ulnar nerve, which runs down the medial (inner) side of the arm and passes through a groove behind the medial epicondyle of the humerus (the cubital tunnel), where it lies close to the skin with little soft tissue over it. A knock there compresses the nerve against the bone, and the tingling is felt where the nerve supplies the skin: the little finger and the medial half of the ring finger. The name is usually explained as a pun on 'humerus', the upper arm bone, sounding like 'humorous'.",
+  "why": "The 'funny bone' is not a bone: it is the ulnar nerve, which runs down the medial (inner) side of the arm and passes through a groove behind the medial epicondyle of the humerus (the cubital tunnel), where it lies close to the skin with little soft tissue over it. A knock there compresses the nerve against the bone, and the tingling is felt where the nerve supplies the skin: the little finger and the medial half of the ring finger. A popular explanation for the name is a pun: 'humerus', the upper arm bone, sounds like 'humorous'.",
   "hashtags": [
    "#anatomy",
    "#funnybone",
