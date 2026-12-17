@@ -1126,13 +1126,13 @@
    "title": "Top 5 sports hardest on your lower back (our ranking)",
    "kind": "formats",
    "format": "types",
-   "age_hours": 19.4,
-   "views": 27979,
+   "age_hours": 40.3,
+   "views": 32306,
    "baseline": 2467,
-   "shares": 126,
-   "reach": 24130,
-   "share_rate": 0.0052,
-   "share_baseline": 0.0031,
+   "shares": 134,
+   "reach": 27538,
+   "share_rate": 0.0049,
+   "share_baseline": 0.0036,
    "compared_with": "types (30 posts)",
    "factor": 3,
    "by": [
@@ -1150,9 +1150,9 @@
    "title": "Top 5 sports hardest on your lower back (our ranking)",
    "kind": "formats",
    "format": "types",
-   "age_hours": 19.4,
+   "age_hours": 40.3,
    "views": 19431,
-   "baseline": 683,
+   "baseline": 652,
    "shares": 68,
    "reach": 0,
    "share_rate": null,
@@ -1167,5 +1167,5 @@
    "until": "2026-12-20"
   }
  ],
- "updated_at": "2026-12-16T20:26:08Z"
+ "updated_at": "2026-12-17T17:21:12Z"
 }
