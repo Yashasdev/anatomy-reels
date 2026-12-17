@@ -1,0 +1,1111 @@
+[
+ {
+  "id": "fmt-types-113",
+  "scene": "parts",
+  "experiment": "5 habits",
+  "for": "Gym-goers, runners, anyone whose knees ache on stairs, and PT, nursing and A&P students: five widely recommended knee-strengthening moves, each shown as the muscle it works on a real 3D leg (the quadriceps, hamstrings, gluteus medius, calf and glutes). The sibling of '5 everyday habits your knees hate'. They send it to the gym partner who skips leg day, and the closing grid of all five is the screenshot.",
+  "title": "5 moves your knees love",
+  "question": "Which one do you skip?",
+  "hook": "Your knees love these 5 moves.",
+  "hook_title": "5 MOVES YOUR KNEES LOVE",
+  "intro": "5 moves, and the muscle each one works.",
+  "skip_intro": true,
+  "flash": [
+   "slr",
+   "curl",
+   "side",
+   "calf",
+   "squat"
+  ],
+  "types": [
+   {
+    "name": "slr",
+    "label": "1/5 STRAIGHT LEG",
+    "chart": [
+     "Straight leg",
+     "quadriceps"
+    ],
+    "sound": "none",
+    "lines": [
+     "[1/5](wˈʌn), straight-leg raises. The leg lifts with the knee kept straight.",
+     "That works your [quadriceps](kwˈɑːdɹɪsˌɛps), on the front of your thigh.",
+     "They straighten your knee and help support it."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Patella.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Rectus femoris muscle.r",
+      "Vastus lateralis muscle.r",
+      "Vastus medialis muscle.r"
+     ],
+     "orient": [-90, 0, 90],
+     "frame": [
+      [-0.17, -0.32, 0.36],
+      [-0.02, 0.12, 1.0]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Femur.r",
+        "Patella.r",
+        "Tibia.r",
+        "Fibula.r",
+        "Vastus lateralis muscle.r",
+        "Vastus medialis muscle.r"
+       ],
+       "pivot": {
+        "fit": "Femur.r",
+        "at": [0.85, 0.4, 0.97],
+        "r": 0.022
+       },
+       "keys": [
+        [0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [0.3, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.3, -35.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.9, -35.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [2.9, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [3.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [4.0, -35.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [4.6, -35.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [5.6, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [5.7, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [6.7, -35.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [7.3, -35.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [8.3, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [8.4, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [9.4, -35.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [10.0, -35.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [11.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+       ]
+      }
+     ],
+     "pin": {
+      "part": "Rectus femoris muscle.r",
+      "at": [0.5, 0.0, 0.55]
+     },
+     "focus": {
+      "part": "Vastus lateralis muscle.r",
+      "at": [0.5, 0.0, 0.55]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.2,
+     "organ": {
+      "tissue": {
+       "Rectus femoris muscle.r": "myocardium",
+       "Vastus lateralis muscle.r": "myocardium",
+       "Vastus medialis muscle.r": "myocardium"
+      },
+      "glow": [
+       {
+        "parts": [
+         "Rectus femoris muscle.r",
+         "Vastus lateralis muscle.r",
+         "Vastus medialis muscle.r"
+        ],
+        "color": [1.0, 0.3, 0.1],
+        "keys": [
+         [0.0, 0.2],
+         [0.3, 0.2],
+         [1.3, 0.9],
+         [1.9, 0.9],
+         [2.9, 0.2],
+         [3.0, 0.2],
+         [4.0, 0.9],
+         [4.6, 0.9],
+         [5.6, 0.2],
+         [5.7, 0.2],
+         [6.7, 0.9],
+         [7.3, 0.9],
+         [8.3, 0.2],
+         [8.4, 0.2],
+         [9.4, 0.9],
+         [10.0, 0.9],
+         [11.0, 0.2]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "QUADRICEPS",
+        "when": [
+         "L2",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Vastus lateralis muscle.r",
+          "at": [0.5, 0.0, 0.5]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [255, 220, 120]
+       }
+      ]
+     },
+     "spans": [
+      {
+       "part": "Rectus femoris muscle.r",
+       "from": {
+        "part": "Rectus femoris muscle.r",
+        "at": [0.5, 0.5, 1.0],
+        "group": 0
+       },
+       "to": {
+        "part": "Rectus femoris muscle.r",
+        "at": [0.5, 0.5, 0.86],
+        "group": 1
+       }
+      }
+     ],
+     "clear_parts": [
+      "Rectus femoris muscle.r",
+      "Vastus lateralis muscle.r",
+      "Vastus medialis muscle.r",
+      "Patella.r"
+     ],
+     "chart_frame": [
+      [-0.17, -0.3, 0.4],
+      [-0.02, 0.1, 1.0]
+     ]
+    }
+   },
+   {
+    "name": "curl",
+    "label": "2/5 LEG CURL",
+    "chart": [
+     "Hamstring curl",
+     "hamstrings"
+    ],
+    "sound": "none",
+    "lines": [
+     "[2/5](tˈuː), hamstring curls. Your knee bends and your heel comes up behind you.",
+     "That works your hamstrings, on the back of your thigh.",
+     "They bend your knee and pull your shin bone back,",
+     "which can reduce strain on your ACL."
+    ],
+    "show": {
+     "model": "hamstring",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Patella.r",
+      "Long head of biceps femoris muscle.r",
+      "Short head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r",
+      "Lateral head of gastrocnemius muscle.r",
+      "Medial head of gastrocnemius muscle.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Middle phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [0, 0, 130],
+     "frame": [
+      [-0.16, -0.12, 0.0],
+      [-0.0, 0.42, 0.95]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Middle phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r",
+        "Lateral head of gastrocnemius muscle.r",
+        "Medial head of gastrocnemius muscle.r"
+       ],
+       "pivot": {
+        "xyz": [-0.088, 0.028, 0.455]
+       },
+       "keys": [
+        [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.2, 75.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.7, 75.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [2.6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [2.9, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [3.8, 75.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [4.3, 75.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [5.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [5.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [6.4, 75.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [6.9, 75.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [7.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [8.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [9.0, 75.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [9.5, 75.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [10.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+       ]
+      }
+     ],
+     "pin": {
+      "part": "Long head of biceps femoris muscle.r",
+      "at": [0.5, 1.0, 0.6]
+     },
+     "focus": {
+      "part": "Long head of biceps femoris muscle.r",
+      "at": [0.5, 1.0, 0.45]
+     },
+     "zoom": 0.6,
+     "chart_t": 1.2,
+     "organ": {
+      "tissue": {
+       "Long head of biceps femoris muscle.r": "myocardium",
+       "Short head of biceps femoris muscle.r": "myocardium",
+       "Semitendinosus muscle.r": "myocardium",
+       "Semimembranosus muscle.r": "myocardium",
+       "Lateral head of gastrocnemius muscle.r": "myocardium",
+       "Medial head of gastrocnemius muscle.r": "myocardium"
+      },
+      "glow": [
+       {
+        "parts": [
+         "Long head of biceps femoris muscle.r",
+         "Short head of biceps femoris muscle.r",
+         "Semitendinosus muscle.r",
+         "Semimembranosus muscle.r"
+        ],
+        "color": [1.0, 0.3, 0.1],
+        "keys": [
+         [0.0, 0.2],
+         [0.3, 0.2],
+         [1.2, 0.9],
+         [1.7, 0.9],
+         [2.6, 0.2],
+         [2.9, 0.2],
+         [3.8, 0.9],
+         [4.3, 0.9],
+         [5.2, 0.2],
+         [5.5, 0.2],
+         [6.4, 0.9],
+         [6.9, 0.9],
+         [7.8, 0.2],
+         [8.1, 0.2],
+         [9.0, 0.9],
+         [9.5, 0.9],
+         [10.4, 0.2]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "HAMSTRINGS",
+        "when": [
+         "L2",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Long head of biceps femoris muscle.r",
+          "at": [0.5, 1.0, 0.6]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [255, 220, 120]
+       }
+      ],
+      "alpha": {
+       "Lateral head of gastrocnemius muscle.r": 0.3,
+       "Medial head of gastrocnemius muscle.r": 0.3
+      }
+     },
+     "spans": [
+      {
+       "part": "Long head of biceps femoris muscle.r",
+       "from": {
+        "part": "Long head of biceps femoris muscle.r",
+        "at": [0.5, 0.5, 0.4],
+        "group": 0
+       },
+       "to": {
+        "part": "Long head of biceps femoris muscle.r",
+        "at": [0.5, 0.5, 0.0],
+        "group": 1
+       }
+      },
+      {
+       "part": "Short head of biceps femoris muscle.r",
+       "from": {
+        "part": "Short head of biceps femoris muscle.r",
+        "at": [0.5, 0.5, 0.4],
+        "group": 0
+       },
+       "to": {
+        "part": "Short head of biceps femoris muscle.r",
+        "at": [0.5, 0.5, 0.0],
+        "group": 1
+       }
+      },
+      {
+       "part": "Semitendinosus muscle.r",
+       "from": {
+        "part": "Semitendinosus muscle.r",
+        "at": [0.5, 0.5, 0.4],
+        "group": 0
+       },
+       "to": {
+        "part": "Semitendinosus muscle.r",
+        "at": [0.5, 0.5, 0.0],
+        "group": 1
+       }
+      },
+      {
+       "part": "Semimembranosus muscle.r",
+       "from": {
+        "part": "Semimembranosus muscle.r",
+        "at": [0.5, 0.5, 0.4],
+        "group": 0
+       },
+       "to": {
+        "part": "Semimembranosus muscle.r",
+        "at": [0.5, 0.5, 0.0],
+        "group": 1
+       }
+      },
+      {
+       "part": "Lateral head of gastrocnemius muscle.r",
+       "from": {
+        "part": "Lateral head of gastrocnemius muscle.r",
+        "at": [0.5, 0.5, 1.0],
+        "group": 0
+       },
+       "to": {
+        "part": "Lateral head of gastrocnemius muscle.r",
+        "at": [0.5, 0.5, 0.7],
+        "group": 1
+       }
+      },
+      {
+       "part": "Medial head of gastrocnemius muscle.r",
+       "from": {
+        "part": "Medial head of gastrocnemius muscle.r",
+        "at": [0.5, 0.5, 1.0],
+        "group": 0
+       },
+       "to": {
+        "part": "Medial head of gastrocnemius muscle.r",
+        "at": [0.5, 0.5, 0.7],
+        "group": 1
+       }
+      }
+     ],
+     "clear_parts": [
+      "Long head of biceps femoris muscle.r",
+      "Short head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r"
+     ],
+     "chart_frame": [
+      [-0.16, -0.05, 0.3],
+      [-0.0, 0.35, 0.95]
+     ]
+    }
+   },
+   {
+    "name": "side",
+    "label": "3/5 SIDE LEG RAISE",
+    "chart": [
+     "Side leg raise",
+     "gluteus medius"
+    ],
+    "sound": "none",
+    "lines": [
+     "[3/5](θɹˈiː), side-lying leg raises. Your top leg lifts out to the side.",
+     "That works your [gluteus medius](ɡlˈuːtiəs mˈiːdiəs), on the side of your hip.",
+     "It helps control your knee's position, especially on one leg.",
+     "Weak hips may let the knee drift inward."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Gluteus medius muscle.r",
+      "Femur.r",
+      "Patella.r",
+      "Tibia.r",
+      "Fibula.r"
+     ],
+     "orient": [0, 90, 180],
+     "frame": [
+      [-0.22, -0.06, 0.55],
+      [0.0, 0.1, 1.02]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Femur.r",
+        "Patella.r",
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "fit": "Femur.r",
+        "at": [0.85, 0.4, 0.97],
+        "r": 0.022
+       },
+       "keys": [
+        [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.3, 0.0, 28.0, 0.0, 0.0, 0.0, 0.0],
+        [1.9, 0.0, 28.0, 0.0, 0.0, 0.0, 0.0],
+        [2.9, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [3.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [4.0, 0.0, 28.0, 0.0, 0.0, 0.0, 0.0],
+        [4.6, 0.0, 28.0, 0.0, 0.0, 0.0, 0.0],
+        [5.6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [5.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [6.7, 0.0, 28.0, 0.0, 0.0, 0.0, 0.0],
+        [7.3, 0.0, 28.0, 0.0, 0.0, 0.0, 0.0],
+        [8.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [8.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [9.4, 0.0, 28.0, 0.0, 0.0, 0.0, 0.0],
+        [10.0, 0.0, 28.0, 0.0, 0.0, 0.0, 0.0],
+        [11.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+       ]
+      }
+     ],
+     "pin": {
+      "part": "Gluteus medius muscle.r",
+      "at": [0.3, 0.7, 0.7]
+     },
+     "focus": {
+      "part": "Gluteus medius muscle.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.2,
+     "organ": {
+      "tissue": {
+       "Gluteus medius muscle.r": "myocardium"
+      },
+      "glow": [
+       {
+        "parts": [
+         "Gluteus medius muscle.r"
+        ],
+        "color": [1.0, 0.3, 0.1],
+        "keys": [
+         [0.0, 0.2],
+         [0.3, 0.2],
+         [1.3, 0.9],
+         [1.9, 0.9],
+         [2.9, 0.2],
+         [3.0, 0.2],
+         [4.0, 0.9],
+         [4.6, 0.9],
+         [5.6, 0.2],
+         [5.7, 0.2],
+         [6.7, 0.9],
+         [7.3, 0.9],
+         [8.3, 0.2],
+         [8.4, 0.2],
+         [9.4, 0.9],
+         [10.0, 0.9],
+         [11.0, 0.2]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "GLUTEUS MEDIUS",
+        "when": [
+         "L2",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Gluteus medius muscle.r",
+          "at": [0.3, 0.7, 0.7]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [255, 220, 120]
+       }
+      ]
+     },
+     "spans": [
+      {
+       "part": "Gluteus medius muscle.r",
+       "from": {
+        "part": "Gluteus medius muscle.r",
+        "at": [0.5, 0.5, 1.0],
+        "group": 0
+       },
+       "to": {
+        "part": "Gluteus medius muscle.r",
+        "at": [0.05, 0.5, 0.0],
+        "group": 1
+       }
+      }
+     ],
+     "clear_parts": [
+      "Gluteus medius muscle.r",
+      "Hip bone.r"
+     ],
+     "chart_frame": [
+      [-0.3, -0.06, 0.5],
+      [0.0, 0.1, 1.02]
+     ]
+    }
+   },
+   {
+    "name": "calf",
+    "label": "4/5 CALF RAISE",
+    "chart": [
+     "Calf raise",
+     "gastrocnemius"
+    ],
+    "sound": "none",
+    "lines": [
+     "[4/5](fˈɔːɹ), calf raises. Up onto your toes, then slowly back down.",
+     "That works your calf, like the [gastrocnemius](ɡˌæstɹəknˈiːmiəs).",
+     "It starts on your thigh bone, just above the knee,",
+     "so it crosses the back of your knee too."
+    ],
+    "show": {
+     "model": "hamstring",
+     "parts": [
+      "Femur.r",
+      "Patella.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Lateral head of gastrocnemius muscle.r",
+      "Medial head of gastrocnemius muscle.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Middle phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [0, 0, 90],
+     "frame": [
+      [-0.15, -0.16, 0.0],
+      [-0.03, 0.12, 0.6]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r"
+       ],
+       "pivot": {
+        "xyz": [-0.1, -0.072, 0.019]
+       },
+       "keys": [
+        [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.1, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.7, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [2.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [2.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [3.6, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [4.2, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [5.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [5.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [6.1, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [6.7, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [7.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [7.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [8.6, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [9.2, 24.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [10.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+       ]
+      },
+      {
+       "parts": [
+        "Femur.r",
+        "Patella.r",
+        "Tibia.r",
+        "Fibula.r",
+        "Lateral head of gastrocnemius muscle.r",
+        "Medial head of gastrocnemius muscle.r"
+       ],
+       "pivot": {
+        "xyz": [-0.075, 0.037, 0.075]
+       },
+       "keys": [
+        [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.1, 0.0, 0.0, 0.0, 0.0, -0.0322, 0.0395],
+        [1.7, 0.0, 0.0, 0.0, 0.0, -0.0322, 0.0395],
+        [2.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [2.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [3.6, 0.0, 0.0, 0.0, 0.0, -0.0322, 0.0395],
+        [4.2, 0.0, 0.0, 0.0, 0.0, -0.0322, 0.0395],
+        [5.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [5.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [6.1, 0.0, 0.0, 0.0, 0.0, -0.0322, 0.0395],
+        [6.7, 0.0, 0.0, 0.0, 0.0, -0.0322, 0.0395],
+        [7.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [7.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [8.6, 0.0, 0.0, 0.0, 0.0, -0.0322, 0.0395],
+        [9.2, 0.0, 0.0, 0.0, 0.0, -0.0322, 0.0395],
+        [10.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+       ]
+      }
+     ],
+     "pin": {
+      "part": "Lateral head of gastrocnemius muscle.r",
+      "at": [0.5, 1.0, 0.6]
+     },
+     "focus": {
+      "part": "Lateral head of gastrocnemius muscle.r",
+      "at": [0.5, 0.7, 0.55]
+     },
+     "zoom": 0.8,
+     "chart_t": 1.2,
+     "organ": {
+      "tissue": {
+       "Lateral head of gastrocnemius muscle.r": "myocardium",
+       "Medial head of gastrocnemius muscle.r": "myocardium"
+      },
+      "glow": [
+       {
+        "parts": [
+         "Lateral head of gastrocnemius muscle.r",
+         "Medial head of gastrocnemius muscle.r"
+        ],
+        "color": [1.0, 0.3, 0.1],
+        "keys": [
+         [0.0, 0.2],
+         [0.3, 0.2],
+         [1.1, 0.9],
+         [1.7, 0.9],
+         [2.7, 0.2],
+         [2.8, 0.2],
+         [3.6, 0.9],
+         [4.2, 0.9],
+         [5.2, 0.2],
+         [5.3, 0.2],
+         [6.1, 0.9],
+         [6.7, 0.9],
+         [7.7, 0.2],
+         [7.8, 0.2],
+         [8.6, 0.9],
+         [9.2, 0.9],
+         [10.2, 0.2]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "GASTROCNEMIUS",
+        "when": [
+         "L2",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Lateral head of gastrocnemius muscle.r",
+          "at": [0.5, 1.0, 0.6]
+         }
+        ],
+        "place": [540, 1060],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "STARTS ON THE\nTHIGH BONE",
+        "when": [
+         "L3",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Femur.r",
+          "at": [0.5, 1.0, 0.05]
+         }
+        ],
+        "place": [560, 820],
+        "color": [120, 200, 255]
+       }
+      ]
+     },
+     "clear_parts": [
+      "Lateral head of gastrocnemius muscle.r",
+      "Medial head of gastrocnemius muscle.r",
+      "Calcaneus.r"
+     ],
+     "chart_frame": [
+      [-0.15, -0.16, 0.0],
+      [-0.03, 0.12, 0.6]
+     ]
+    }
+   },
+   {
+    "name": "squat",
+    "label": "5/5 HALF SQUAT",
+    "chart": [
+     "Half squat",
+     "quads, glutes, hams"
+    ],
+    "sound": "none",
+    "lines": [
+     "[5/5](fˈaɪv), half squats.",
+     "You lower partway, as if sitting into a chair, then stand back up.",
+     "That works your quads, glutes and hamstrings."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Gluteus maximus muscle.r",
+      "Rectus femoris muscle.r",
+      "Femur.r",
+      "Patella.r",
+      "Vastus lateralis muscle.r",
+      "Vastus medialis muscle.r",
+      "Tibia.r",
+      "Fibula.r"
+     ],
+     "orient": [0, 0, 125],
+     "frame": [
+      [-0.17, -0.2, 0.25],
+      [-0.0, 0.3, 1.02]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [-0.075, 0.037, 0.075]
+       },
+       "keys": [
+        [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.4, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.8, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [2.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [3.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [4.1, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [4.5, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [5.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [5.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [6.8, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [7.2, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [8.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [8.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [9.5, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [9.9, 20.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [10.9, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+       ]
+      },
+      {
+       "parts": [
+        "Femur.r",
+        "Patella.r",
+        "Vastus lateralis muscle.r",
+        "Vastus medialis muscle.r"
+       ],
+       "pivot": {
+        "xyz": [-0.088, 0.028, 0.455]
+       },
+       "keys": [
+        [0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [0.3, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.4, -45.0, 0.0, 0.0, 0.0, -0.1294, -0.026],
+        [1.8, -45.0, 0.0, 0.0, 0.0, -0.1294, -0.026],
+        [2.8, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [3.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [4.1, -45.0, 0.0, 0.0, 0.0, -0.1294, -0.026],
+        [4.5, -45.0, 0.0, 0.0, 0.0, -0.1294, -0.026],
+        [5.5, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [5.7, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [6.8, -45.0, 0.0, 0.0, 0.0, -0.1294, -0.026],
+        [7.2, -45.0, 0.0, 0.0, 0.0, -0.1294, -0.026],
+        [8.2, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [8.4, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [9.5, -45.0, 0.0, 0.0, 0.0, -0.1294, -0.026],
+        [9.9, -45.0, 0.0, 0.0, 0.0, -0.1294, -0.026],
+        [10.9, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+       ]
+      },
+      {
+       "parts": [
+        "Hip bone.r"
+       ],
+       "pivot": {
+        "xyz": [-0.0795, 0.0085, 0.862]
+       },
+       "keys": [
+        [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [1.4, 12.0, 0.0, 0.0, 0.0, 0.1641, -0.1314],
+        [1.8, 12.0, 0.0, 0.0, 0.0, 0.1641, -0.1314],
+        [2.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [3.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [4.1, 12.0, 0.0, 0.0, 0.0, 0.1641, -0.1314],
+        [4.5, 12.0, 0.0, 0.0, 0.0, 0.1641, -0.1314],
+        [5.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [5.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [6.8, 12.0, 0.0, 0.0, 0.0, 0.1641, -0.1314],
+        [7.2, 12.0, 0.0, 0.0, 0.0, 0.1641, -0.1314],
+        [8.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [8.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        [9.5, 12.0, 0.0, 0.0, 0.0, 0.1641, -0.1314],
+        [9.9, 12.0, 0.0, 0.0, 0.0, 0.1641, -0.1314],
+        [10.9, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+       ]
+      }
+     ],
+     "pin": {
+      "part": "Vastus lateralis muscle.r",
+      "at": [0.5, 0.0, 0.5]
+     },
+     "focus": {
+      "part": "Vastus lateralis muscle.r",
+      "at": [0.5, 0.3, 0.6]
+     },
+     "zoom": 0.75,
+     "chart_t": 1.2,
+     "organ": {
+      "tissue": {
+       "Rectus femoris muscle.r": "myocardium",
+       "Vastus lateralis muscle.r": "myocardium",
+       "Vastus medialis muscle.r": "myocardium",
+       "Gluteus maximus muscle.r": "myocardium"
+      },
+      "glow": [
+       {
+        "parts": [
+         "Rectus femoris muscle.r",
+         "Vastus lateralis muscle.r",
+         "Vastus medialis muscle.r",
+         "Gluteus maximus muscle.r"
+        ],
+        "color": [1.0, 0.3, 0.1],
+        "keys": [
+         [0.0, 0.2],
+         [0.3, 0.2],
+         [1.4, 0.9],
+         [1.8, 0.9],
+         [2.8, 0.2],
+         [3.0, 0.2],
+         [4.1, 0.9],
+         [4.5, 0.9],
+         [5.5, 0.2],
+         [5.7, 0.2],
+         [6.8, 0.9],
+         [7.2, 0.9],
+         [8.2, 0.2],
+         [8.4, 0.2],
+         [9.5, 0.9],
+         [9.9, 0.9],
+         [10.9, 0.2]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "QUADS",
+        "when": [
+         "L2",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Vastus lateralis muscle.r",
+          "at": [0.5, 0.0, 0.45]
+         }
+        ],
+        "place": [600, 1080],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "GLUTES",
+        "when": [
+         "L2",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Hip bone.r",
+          "at": [0.5, 1.0, 0.7]
+         }
+        ],
+        "place": [600, 700],
+        "color": [255, 220, 120]
+       }
+      ]
+     },
+     "spans": [
+      {
+       "part": "Rectus femoris muscle.r",
+       "from": {
+        "part": "Rectus femoris muscle.r",
+        "at": [0.5, 0.5, 1.0],
+        "group": 3
+       },
+       "to": {
+        "part": "Rectus femoris muscle.r",
+        "at": [0.5, 0.5, 0.85],
+        "group": 2
+       }
+      },
+      {
+       "part": "Gluteus maximus muscle.r",
+       "from": {
+        "part": "Gluteus maximus muscle.r",
+        "at": [0.5, 0.5, 0.45],
+        "group": 3
+       },
+       "to": {
+        "part": "Gluteus maximus muscle.r",
+        "at": [0.4, 0.3, 0.0],
+        "group": 2
+       }
+      }
+     ],
+     "bands": [
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [0.5, 0.1, 0.05]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [0.42, 0.0, 0.86]
+       },
+       "width": 0.022,
+       "thick": 0.0045,
+       "kind": "ligament"
+      }
+     ],
+     "clear_parts": [
+      "Rectus femoris muscle.r",
+      "Vastus lateralis muscle.r",
+      "Vastus medialis muscle.r",
+      "Gluteus maximus muscle.r",
+      "Patella.r"
+     ],
+     "chart_frame": [
+      [-0.17, -0.2, 0.06],
+      [-0.0, 0.3, 1.02]
+     ]
+    }
+   }
+  ],
+  "outro": [
+   "Send this to the gym partner who skips leg day."
+  ],
+  "grid_title": "5 MOVES YOUR KNEES LOVE",
+  "why": "The muscle each move works. All five are in the AAOS (OrthoInfo) knee conditioning program, which also has leg extensions, leg presses and more. Straight-leg raises work the quadriceps on the front of the thigh, which straighten and help support the knee, with the knee kept straight. Hamstring curls work the hamstrings on the back of the thigh; they bend the knee and pull the shin bone back, which research suggests can reduce strain on the ACL. Side-lying leg raises (hip abduction) work the hip abductors, mainly the gluteus medius on the side of the hip; hip muscles help control the knee's position, especially on one leg, and weak hips may let the knee drift inward (the evidence is mixed). Calf raises work the calf muscles; the gastrocnemius starts on the thigh bone just above the knee, so it crosses the back of the knee. Half squats work the quadriceps, glutes and hamstrings. If you have knee pain, talk to a doctor or physical therapist.",
+  "hashtags": [
+   "#knees",
+   "#kneepain",
+   "#anatomy",
+   "#physicaltherapy",
+   "#legday"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/recovery/knee-conditioning-program/",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+   "https://teachmeanatomy.info/lower-limb/muscles/thigh/hamstrings/",
+   "https://teachmeanatomy.info/encyclopaedia/g/gastrocnemius/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325827",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4556293",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8304771/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the gym partner who skips leg day 🦵",
+  "music": "lofi-3",
+  "caption_first": "5 moves from the AAOS knee conditioning program, and the muscles each one works 🦵",
+  "caption_second": "General education, not a personal plan: if you have knee pain, talk to a doctor or physical therapist about which exercises suit you.",
+  "caption_extra": "Follow for the next one 👀",
+  "goal": "study",
+  "value": true,
+  "flash_close": true,
+  "caption_clear": true,
+  "speed": 1.19,
+  "line_gap": 0.26,
+  "type_tail": 0.2,
+  "end_seconds": 1.2
+ }
+]
