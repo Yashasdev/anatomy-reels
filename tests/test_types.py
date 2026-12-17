@@ -329,7 +329,9 @@ def test_fixed_label_places_fit_the_phone_and_clear_the_notes():
 def test_hook_copies_only_change_what_clears_the_captions():
     """Dec 16 (fmt-types-110): a hook show "of" a type is that type's shot, label and sound, except its "clear_parts"
     (what the caption framing keeps clear: the lumbar spine, not the sacrum below it, so the montage's pins and yellow
-    labels sit under the big title) and no notes (the montage draws none). The type itself is untouched."""
+    labels sit under the big title) and no notes (the montage draws none). The type itself is untouched. Dec 17
+    (fmt-types-108's shoulder blade): a copy marked "still" may also hold still ("moves": []) and pull back ("zoom" at
+    least the type's), because its glide, played fast in the montage, lifted the bone and its label behind the title."""
     for q in ITEMS:
         by = {t["name"]: t for t in q["types"]}
         for n, h in q.get("hook_shows", {}).items():
@@ -339,8 +341,11 @@ def test_hook_copies_only_change_what_clears_the_captions():
             assert h["label"] == t["label"] and h["sound"] == t["sound"]
             assert h["show"]["organ"] == {"notes": []} and set(h["show"]["clear_parts"]) <= set(h["show"]["parts"]) | {
                 b["name"] for b in h["show"].get("blobs", [])}
-            same = {k: v for k, v in h["show"].items() if k not in ("clear_parts", "organ")}
-            assert same == {k: v for k, v in t["show"].items() if k not in ("clear_parts", "organ")}
+            own = ("clear_parts", "organ") + (("moves", "zoom") if h.get("still") else ())
+            if h.get("still"):
+                assert h["show"]["moves"] == [] and h["show"]["zoom"] >= t["show"]["zoom"]
+            same = {k: v for k, v in h["show"].items() if k not in own}
+            assert same == {k: v for k, v in t["show"].items() if k not in own}
             assert "clear_parts" not in t["show"] or t["show"]["clear_parts"] != h["show"]["clear_parts"]
 
 
