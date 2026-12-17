@@ -869,6 +869,17 @@ def clear_spec(q: dict) -> dict:
             "pin": round(PIN_TOP / 1920, 5)}
 
 
+SURGERY_SHAPES, SURGERY_KINDS = ("drill", "screw"), ("chrome", "titanium", "graft", "tunnel", "suture")
+SURGERY_KEYS = ("spin", "grow", "leave", "sweep")
+
+
+def uses_surgery(shows) -> bool:
+    """Whether any show's props use render/types_scene.py's "surgery" block (Dec 17, fmt-types-103 and 104): a drill or
+    threaded screw, a spin, grow, leave or sweep, or one of its materials. Other videos keep their 3D cache keys."""
+    return any(p.get("shape") in SURGERY_SHAPES or p.get("kind") in SURGERY_KINDS or any(k in p for k in SURGERY_KEYS)
+               for sh in shows for p in sh.get("props", []))
+
+
 def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int, samples: int,
               cues: list[dict] | None = None, lines: list | None = None) -> tuple[Path, dict]:
     """The Blender script and its spec. The fracture item (no "scene") gets exactly what it always got."""
@@ -935,6 +946,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- pills .*?# --- end pills\n\n", "", text, flags=re.S)
     if not any(sh.get("props") or sh.get("tint") or sh.get("cuts") or sh.get("model") == "skin" for sh in shows):
         text = re.sub(r"# --- props .*?# --- end props\n\n", "", text, flags=re.S)
+    if not uses_surgery(shows):
+        text = re.sub(r"# --- surgery .*?# --- end surgery\n\n", "", text, flags=re.S)
     if not any(sh.get("calm") for sh in shows):
         text = re.sub(r"# --- calm .*?# --- end calm\n\n", "", text, flags=re.S)
     if not any(sh.get("organ") for sh in shows):
