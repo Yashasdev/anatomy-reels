@@ -40,19 +40,19 @@ def note(text, when, pin, color, place=NOTE_AT):
     return {"text": text, "when": list(when), "pins": [pin], "place": list(place), "color": list(color)}
 
 
-def clue_answer(show, clue, answer, pin, place=NOTE_AT):
+def clue_answer(show, clue, answer, pin, place=NOTE_AT, answer_place=None):
     """The clue's note from the first line until the reveal, then the answer's note from the reveal line (L3)."""
     s = copy.deepcopy(show)
     s["organ"] = {**s.get("organ", {}), "notes": [note(clue, ["L1+0.5", "L3-0.05"], pin, CLUE, place),
-                                                  note(answer, ["L3+0.25", "END"], pin, ANSWER, place)]}
+                                                  note(answer, ["L3+0.25", "END"], pin, ANSWER, answer_place or place)]}
     return s
 
 
-def guess(name, label, label2, chart, sound, lines, show):
+def guess(name, label, label2, chart, sound, lines, show, **extra):
     """A round: lines[0] the clue (starts with the label's first word), lines[1] the question, lines[2] the answer
     (starts with label2's first word), lines[3] the mechanism."""
     return {"name": name, "label": label, "label2": label2, "switch_line": 2, "guess_pause": PAUSE, "chart": chart,
-            "sound": sound, "lines": lines, "show": show}
+            "sound": sound, "lines": lines, "show": show, **extra}
 
 
 def jolt_keys(times, d=(0, 0, -0.003), base=(0, 0, 0)):
@@ -78,10 +78,17 @@ SKIER["clear_parts"] = ["First metacarpal bone.r", "Proximal phalanx of first fi
 SKIER["moves"][0]["keys2"] = [[0, 0, 12, 0], [0.35, 0, 35, 0], [1.3, 0, 35, 0], [2.2, 0, 12, 0]]
 SKIER = clue_answer(SKIER, "ULNAR COLLATERAL\nLIGAMENT", "FALL GRIPPING\nA SKI POLE",
                     pt("Proximal phalanx of first finger of hand.r", [0.5, 0.5, 0.0]))
-# 3. jumper's knee: the patellar tendon lit and sore, the knee still; at the reveal it bends as in landings
+# 3. jumper's knee: the patellar tendon lit and sore, the knee still; at the reveal the kneecap is tugged up four
+#    times, as the thigh muscle pulls on each landing, and the tendon stretches between kneecap and shin. (Dec 16
+#    review: fmt-types-17's landing bends, replayed here, swung the shin 55 degrees and the kneecap 38 about one point;
+#    in this tight frame the shin left the picture and the tendon looked torn off the bone, lying flat.)
 JUMPER = old("hurt_knee", "jumpers")
 for mv in JUMPER["moves"]:
-    mv["keys2"], mv["keys"] = mv["keys"], [[0, 0, 0, 0]]
+    mv["keys"] = [[0, 0, 0, 0, 0, 0, 0]]
+    if mv["parts"] == ["Patella.r"]:
+        mv["keys2"] = [[0, 0, 0, 0, 0, 0, 0]] + [k for t in (0.5, 1.3, 2.1, 2.9) for k in (
+            [t - 0.2, 0, 0, 0, 0, 0, 0], [t, 0, 0, 0, 0, 0, 0.005], [t + 0.2, 0, 0, 0, 0, 0, 0.005],
+            [t + 0.55, 0, 0, 0, 0, 0, 0])]
 JUMPER.update({"frame": [[-0.13, -0.03, 0.37], [-0.04, 0.06, 0.52]], "clear_parts": ["Patella.r", "Patellar tendon"]})
 JUMPER = clue_answer(JUMPER, "PATELLAR TENDON\nbelow the kneecap", "JUMP LANDINGS,\nagain and again",
                      pt("Patella.r", [0.5, 0.2, 0.0]))
@@ -188,16 +195,24 @@ CLERGY = clue_answer(CLERGY, "INFRAPATELLAR BURSA\nbelow the kneecap", "KNEELING
 # 3. weaver's bottom: the bursa between the sit bone (ischial tuberosity) and gluteus maximus, seen from behind
 SIT = [-0.047, 0.052, 0.800]
 WEAVER = {"model": "thigh", "parts": ["Hip bone.r", "Femur.r", "Gluteus maximus muscle.r"], "orient": [0, 0, 150],
-          "frame": [[-0.12, -0.02, 0.76], [0.0, 0.11, 0.92]], "clear_parts": ["Hip bone.r", "Sit bone bursa"],
+          "frame": [[-0.1, 0.0, 0.765], [-0.0, 0.1, 0.865]], "chart_frame": [[-0.12, -0.02, 0.76], [0.0, 0.11, 0.92]],
+          "clear_parts": ["Hip bone.r", "Sit bone bursa"],
           "moves": [{"parts": ["Hip bone.r", "Femur.r"], "pivot": {"xyz": SIT}, "keys": [[0, 0, 0, 0, 0, 0, 0]],
                      "keys2": jolt_keys([0.4, 1.1, 1.8])}],
           "blobs": [{"name": "Sit bone bursa", "at": {"xyz": SIT, "group": 1}, "size": [0.013, 0.008, 0.009],
                      "kind": "disc", "grow": [0.2, 1.4]}],
-          "ghost": ["Gluteus maximus muscle.r"], "ghost_alpha": 0.25,
+          "ghost": ["Gluteus maximus muscle.r"], "ghost_alpha": 0.18,
           "hurt": ["Sit bone bursa"], "pulse": 1.2, "pin": {"xyz": SIT, "group": 1}, "focus": {"xyz": SIT},
-          "zoom": 0.5, "chart_t": 1.6}
+          "zoom": 0.55, "chart_t": 1.6}
+# Dec 16 review: with the notes at NOTE_AT the clue's box sat right on the swollen bursa (the caption framing puts the
+# sit bone, the subject's lowest point, just above the captions), and with the whole hip framed, through a 0.25 muscle,
+# it read as nothing. So the shot frames the sit bone (the chart keeps the old box) and the muscle is fainter. The
+# camera's push-in moves the bursa up the screen (measured in the preview: x 440-590, y 990-1090 during the clue and
+# "Which job?", x 360-602, y 760-1030 after the reveal), so the clue's note sits above-left of where it is then, the
+# answer's note right of it, and the yellow label (WEAVER_LABEL, the type's "label_place") above its whole path.
 WEAVER = clue_answer(WEAVER, "ISCHIAL BURSA\nover the sit bone", "HOURS ON\nA HARD SEAT",
-                     pt("Hip bone.r", [0.695, 0.633, 0.0]))
+                     pt("Hip bone.r", [0.695, 0.633, 0.0]), place=[330, 820], answer_place=[754, 880])
+WEAVER_LABEL = [[600, 720], -1]  # the elbow; the name runs left of it, about x 123-594 and y 650-718
 # 4. tailor's bunion: the bump at the fifth metatarsal's head, on the outer edge of the foot
 FOOT = [p for p in old("ankle", "rolled")["parts"] if p not in ("Tibia.r", "Fibula.r")]
 M5 = [-0.1395, -0.053, 0.0179]
@@ -258,7 +273,7 @@ JOB = ("guess_job", {
               [f"Sit bone. The {BURSA} over it is swollen.",
                "Which job?",
                "Weaver's bottom. Sitting for hours on hard seats",
-               "presses it against the bone."], WEAVER),
+               "presses it against the bone."], WEAVER, label_place=WEAVER_LABEL),
         guess("tailor", "LITTLE TOE BUMP", "TAILOR'S BUNION", ["Tailor's bunion", "5th metatarsal head"], "none",
               ["Little toe bump. The fifth foot bone's head juts out, and can swell.",
                "Which job?",
