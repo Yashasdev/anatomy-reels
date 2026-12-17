@@ -142,6 +142,8 @@ def test_parts_items_name_real_parts(q):
             assert x["shape"] in ("rod", "plate", "tube") + types.SURGERY_SHAPES
             assert x.get("kind", "metal") in ("metal", "cast", "cartilage", "ligament") + types.SURGERY_KINDS
             assert_surgery_keys(x, t["name"])
+        if "ghost_tint" in s:  # the surgery block's dark X-ray bone (Dec 17, fmt-types-104): a 0-1 colour on ghost parts
+            assert s.get("ghost") and len(s["ghost_tint"]) == 3 and all(0 <= c <= 1 for c in s["ghost_tint"]), t["name"]
         for x in s.get("cuts", []):
             assert x["part"] in parts and x["planes"]
         timed = story_shows(q).get(t["name"], s)  # a story's "L3"-style times, in seconds (estimated lines)
@@ -351,7 +353,9 @@ def test_hook_copies_only_change_what_clears_the_captions():
     (what the caption framing keeps clear: the lumbar spine, not the sacrum below it, so the montage's pins and yellow
     labels sit under the big title) and no notes (the montage draws none). The type itself is untouched. Dec 17
     (fmt-types-108's shoulder blade): a copy marked "still" may also hold still ("moves": []) and pull back ("zoom" at
-    least the type's), because its glide, played fast in the montage, lifted the bone and its label behind the title."""
+    least the type's), because its glide, played fast in the montage, lifted the bone and its label behind the title.
+    Dec 17 (fmt-types-104's femur): a copy marked "repin" moves only its label's pin, lower on the bone (the camera aims
+    at the show's "focus", so the framing is the type's), because the close-ups put the pins behind the title."""
     for q in ITEMS:
         by = {t["name"]: t for t in q["types"]}
         for n, h in q.get("hook_shows", {}).items():
@@ -359,15 +363,20 @@ def test_hook_copies_only_change_what_clears_the_captions():
                 continue
             t = by[h["of"]]
             assert h["label"] == t["label"] and h["sound"] == t["sound"]
-            assert h["show"]["organ"] == {"notes": []}
+            # no notes in the montage; a copy of a type without an organ block stays without one (fmt-types-104's
+            # femur: an empty organ block would still run the organ code on the bone)
+            assert h["show"].get("organ") == {"notes": []} or ("organ" not in h["show"] and "organ" not in t["show"])
             if "parts" in h["show"]:  # (a show without "parts" draws its model's own, which clear_parts may name)
                 assert set(h["show"]["clear_parts"]) <= set(h["show"]["parts"]) | {b["name"] for b in h["show"].get("blobs", [])}
-            own = ("clear_parts", "organ") + (("moves", "zoom") if h.get("still") else ())
+            own = ("clear_parts", "organ") + (("moves", "zoom") if h.get("still") else ()) + (("pin",) if h.get("repin") else ())
+            if h.get("repin"):  # Dec 17 (fmt-types-104): only the label's pin moves, lower on the subject, under the title
+                assert "xyz" in h["show"]["pin"] and "xyz" in t["show"]["pin"] and "focus" in t["show"]
+                assert h["show"]["pin"]["xyz"][2] < t["show"]["pin"]["xyz"][2]
             if h.get("still"):
                 assert h["show"]["moves"] == [] and h["show"]["zoom"] >= t["show"]["zoom"]
             same = {k: v for k, v in h["show"].items() if k not in own}
             assert same == {k: v for k, v in t["show"].items() if k not in own}
-            assert "clear_parts" not in t["show"] or t["show"]["clear_parts"] != h["show"]["clear_parts"]
+            assert "clear_parts" not in t["show"] or t["show"]["clear_parts"] != h["show"]["clear_parts"] or h.get("repin")
 
 
 def test_new_scene_blocks_stay_out_of_older_videos_keys():
@@ -391,6 +400,8 @@ def assert_surgery_keys(x: dict, where: str) -> None:
         assert x["shape"] != "plate" and x["sweep"][1] > 0, where
     if x["shape"] in types.SURGERY_SHAPES:
         assert x.get("radius", 0) > 0, where
+    if "glow" in x:
+        assert x.get("kind") in ("chrome", "titanium") and 0 < x["glow"] <= 3, where
 
 
 SURGERY_ITEMS = {"fmt-types-103", "fmt-types-104"}
@@ -409,8 +420,8 @@ def test_only_the_surgery_videos_use_the_surgery_block():
     src = (ROOT / "anatomy" / "types.py").read_text()
     assert 'if not uses_surgery(shows):\n        text = re.sub(r"# --- surgery .*?# --- end surgery' in src
     # the block's names match the engine's list
-    assert re.search(r'SURGERY_SHAPES, SURGERY_KEYS = \("drill", "screw"\), \("spin", "grow", "leave", "sweep"\)', text)
-    assert tuple(types.SURGERY_KEYS) == ("spin", "grow", "leave", "sweep")
+    assert re.search(r'SURGERY_SHAPES, SURGERY_KEYS = \("drill", "screw"\), \("spin", "grow", "leave", "sweep", "glow"\)', text)
+    assert tuple(types.SURGERY_KEYS) == ("spin", "grow", "leave", "sweep", "glow")
     for k in types.SURGERY_KINDS:
         assert f'"{k}": ((' in re.search(r"# --- surgery .*?# --- end surgery", text, re.S).group(0), k
 

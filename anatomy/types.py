@@ -921,14 +921,15 @@ def clear_spec(q: dict) -> dict:
 
 
 SURGERY_SHAPES, SURGERY_KINDS = ("drill", "screw"), ("chrome", "titanium", "graft", "tunnel", "suture")
-SURGERY_KEYS = ("spin", "grow", "leave", "sweep")
+SURGERY_KEYS = ("spin", "grow", "leave", "sweep", "glow")
 
 
 def uses_surgery(shows) -> bool:
     """Whether any show's props use render/types_scene.py's "surgery" block (Dec 17, fmt-types-103 and 104): a drill or
-    threaded screw, a spin, grow, leave or sweep, or one of its materials. Other videos keep their 3D cache keys."""
+    threaded screw, a spin, grow, leave, sweep or glow, one of its materials, or a show's "ghost_tint". Other videos keep
+    their 3D cache keys."""
     return any(p.get("shape") in SURGERY_SHAPES or p.get("kind") in SURGERY_KINDS or any(k in p for k in SURGERY_KEYS)
-               for sh in shows for p in sh.get("props", []))
+               for sh in shows for p in sh.get("props", [])) or any(sh.get("ghost_tint") for sh in shows)
 
 
 def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int, samples: int,

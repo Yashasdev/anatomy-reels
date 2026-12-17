@@ -254,23 +254,25 @@ REAMER["shape"], REAMER["shank"], REAMER["turns"], REAMER["shank_r"] = "drill", 
 CANAL = rod("Canal", R_TOP, REAM_TIP, 0.0052, 0.3, 0.01, (0, 0, 0), kind="tunnel", grow=[0.3, 3.5])
 CANAL["dur"] = 3.2  # grows with the reamer's head (the same ease as its slide)
 
-ROD = rod("Rod", R_TOP, R_BOT, 0.0060, 0.5, 2.2, mul(UP, 0.30), kind="chrome", sweep=[2.9, 1.3])
+ROD = rod("Rod", R_TOP, R_BOT, 0.0060, 0.5, 2.2, mul(UP, 0.30), kind="chrome", sweep=[2.9, 1.3], glow=2.4)
 ROD_IN = still(ROD) | {"sweep": [1.2, 1.3]}
 SCREWS = [rod(f"Lock screw {i + 1}", (-0.1150, 0.0115, z), (-0.0560, 0.0115, z), 0.0019, at, 0.6, (-0.035, 0, 0),
-              head=0.0040, kind="titanium", spin=2.0)
+              head=0.0040, kind="titanium", spin=2.0, glow=1.4)
           for i, (z, at) in enumerate(((0.76, 0.5), (0.565, 1.6), (0.525, 2.4)))]
 for x in SCREWS:
     x["shape"], x["thread"], x["pitch"] = "screw", 0.0009, 0.0028
 SCREWS_IN = [still(x) for x in SCREWS]
 LOCK_NAMES = [x["name"] for x in SCREWS]
 
+XRAY_F = {"ghost_tint": [0.08, 0.10, 0.15]}  # Dec 17 (review of the render): a dark X-ray bone (alpha 0.45) behind the metal, so the
+# chrome rod is the brightest thing on screen (light-gray see-through bone made gray chrome low-contrast on a phone)
 B_BROKEN = femur_show(gap=0.014, chart_t=1.0, ghost=False)
 B_ALIGN = femur_show(gap=0.0012, chart_t=1.0, ghost=False)
-B_REAM = femur_show([CANAL, REAMER], gap=0.0012, hurt=False, pin=(-0.1, 0.01, 0.80), chart_t=2.6)
-B_ROD = femur_show([ROD], gap=0.0012, hurt=False, pin=(-0.1, 0.01, 0.80), chart_t=3.0)
-B_LOCK = femur_show([ROD_IN | {"sweep": [3.2, 1.2]}] + SCREWS, gap=0.0012, hurt=False, pin=(-0.1, 0.0115, 0.76), chart_t=3.2)
-B_LOAD = femur_show([ROD_IN] + SCREWS_IN, gap=0.0012, pin=(-0.1, 0.01, 0.80), chart_t=1.8, hurt=False)
-B_HEAL = femur_show([ROD_IN] + SCREWS_IN, tears=False, pin=(-0.1, 0.01, 0.80), chart_t=4.0, hurt=False)
+B_REAM = femur_show([CANAL, REAMER], gap=0.0012, hurt=False, pin=(-0.1, 0.01, 0.80), chart_t=2.6, alpha=0.45, **XRAY_F)
+B_ROD = femur_show([ROD], gap=0.0012, hurt=False, pin=(-0.1, 0.01, 0.80), chart_t=3.0, alpha=0.45, **XRAY_F)
+B_LOCK = femur_show([ROD_IN | {"sweep": [3.2, 1.2]}] + SCREWS, gap=0.0012, hurt=False, pin=(-0.1, 0.0115, 0.76), chart_t=3.2, alpha=0.45, **XRAY_F)
+B_LOAD = femur_show([ROD_IN] + SCREWS_IN, gap=0.0012, pin=(-0.1, 0.01, 0.80), chart_t=1.8, hurt=False, alpha=0.45, **XRAY_F)
+B_HEAL = femur_show([ROD_IN] + SCREWS_IN, tears=False, pin=(-0.1, 0.01, 0.80), chart_t=4.0, hurt=False, alpha=0.45, **XRAY_F)
 
 FEMUR_ITEM = {
     "id": "fmt-types-104",
@@ -320,6 +322,23 @@ FEMUR_ITEM = {
     "skip_intro": True,  # Dec 16: opens straight on the claim (103 keeps its intro as the baseline; docs/EXPERIMENTS.md)
 }
 
+
+
+def hook_copies(q, pin):
+    """Dec 17 review fix (fmt-types-104): the hook montage plays copies of its type shots ("hook_shows", each "of" its
+    type) whose label pin sits at the break, lower on the bone, so the yellow labels land below the big title instead
+    of behind it (the close-ups pinned them high on the shaft, at y ~330). Only the pin moves; the camera aims at
+    "focus", so the shots are framed as before. The types themselves keep their pins."""
+    out = {}
+    for t in q["types"]:
+        if t["name"] in q["flash"]:
+            out[t["name"] + "_hook"] = {"of": t["name"], "label": t["label"], "sound": t["sound"], "repin": True,
+                                        "show": {**t["show"], "pin": xyz(*pin)}}
+    q["hook_shows"] = out
+    q["flash"] = [n + "_hook" for n in q["flash"]]
+
+
+hook_copies(FEMUR_ITEM, (-0.0855, 0.0117, 0.55))  # on the rod's line, below the break (the "clear" framing lifts the bone)
 ITEMS = {"fix_acl": ACL, "fix_femur": FEMUR_ITEM}
 
 
