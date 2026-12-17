@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-17T18:55:12+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50125829019",
+ "generated_at": "2026-12-17T19:20:39+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50136808860",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 56,
- "total": 301,
+ "unused": 58,
+ "total": 303,
  "posted": 245,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 115
+   "posted": 117
   }
  },
  "banks": {
@@ -71,11 +71,11 @@
   },
   "spine": {
    "total": 14,
-   "unused": 4
+   "unused": 5
   },
   "hand": {
    "total": 16,
-   "unused": 6
+   "unused": 7
   },
   "shoulder": {
    "total": 7,
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-16",
    "until": "2026-12-20",
-   "left": 42,
+   "left": 41,
    "make_more": false
   },
   {
@@ -561,10 +561,10 @@
   {
    "slot": "2026-12-18T20:00:00-05:00",
    "day": 244,
-   "id": "spine-10",
-   "organ": "spine",
-   "title": "The Spine",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-2000-spine-10.mp4",
+   "id": "fmt-types-110",
+   "organ": null,
+   "title": "5 everyday habits your lower back hates",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-2000-fmt-types-110.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -574,10 +574,10 @@
   {
    "slot": "2026-12-19T09:30:00-05:00",
    "day": 245,
-   "id": "hand-10",
-   "organ": "hand",
-   "title": "The Hand",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-0930-hand-10.mp4",
+   "id": "fmt-types-111",
+   "organ": null,
+   "title": "Guess the sport from the injury: 5 rounds",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-0930-fmt-types-111.mp4",
    "platforms": [
     "instagram",
     "tiktok"
