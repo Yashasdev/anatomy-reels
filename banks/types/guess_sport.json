@@ -666,8 +666,6 @@
    }
   ],
   "outro": [
-   "How many did you get? Comment your score.",
-   "Save this, and follow for the next one.",
    "Send this to the teammate who has had one of these."
   ],
   "grid_title": "GUESS THE SPORT",
@@ -697,6 +695,7 @@
   "flash_close": true,
   "caption_clear": true,
   "value": true,
-  "goal": "study"
+  "goal": "study",
+  "end_seconds": 1.0
  }
 ]
