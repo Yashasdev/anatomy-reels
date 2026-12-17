@@ -73,7 +73,7 @@ def count(hist: list[dict], indexes: dict[str, list[dict]], jobs: list[dict] = (
     out = {}
     for fmt, need in per_day().items():
         name = series_of(fmt)
-        vids = [v for v in indexes.get(name, []) if format_of(name, v) == fmt]
+        vids = [v for v in indexes.get(name, []) if format_of(name, v) == fmt and not series.is_trial(v)]
         ready = [v["id"] for v in vids if v["id"] not in used and (not v.get("hold") or v["id"] in approved)]
         held = [v["id"] for v in vids if v["id"] not in used and v.get("hold") and v["id"] not in approved]
         queued = [h["id"] for h in hist if datetime.fromisoformat(h["slot"]) > now
