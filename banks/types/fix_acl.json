@@ -868,11 +868,11 @@
     "label": "FIX BOTH ENDS",
     "chart": [
      "Fix both ends",
-     "often screw or button"
+     "often a screw each"
     ],
     "sound": "none",
     "lines": [
-     "Fix both ends. Each end is held in place, often by a small button or a screw."
+     "Fix both ends. Often, a screw wedges each end tight in its tunnel."
     ],
     "show": {
      "model": "knee",
@@ -1048,38 +1048,35 @@
        ]
       },
       {
-       "name": "Thigh button",
-       "shape": "plate",
-       "kind": "chrome",
+       "name": "Thigh screw",
+       "shape": "screw",
+       "kind": "titanium",
        "from": {
         "xyz": [
-         -0.1052,
-         0.0357,
-         0.4737
+         -0.0784,
+         0.044,
+         0.4586
         ]
        },
        "to": {
         "xyz": [
-         -0.1052,
-         0.0487,
-         0.4737
+         -0.0994,
+         0.0424,
+         0.4755
         ]
        },
-       "width": 0.012,
-       "thick": 0.0032,
-       "screws": 0,
-       "facing": [
-        -0.778,
-        -0.057,
-        0.626
-       ],
+       "radius": 0.0024,
+       "head": 0.0,
        "at": 0.5,
-       "dur": 0.9,
+       "dur": 1.5,
        "slide": [
-        -0.0233,
-        -0.0017,
-        0.0188
-       ]
+        0.0233,
+        0.0017,
+        -0.0188
+       ],
+       "spin": 2.5,
+       "thread": 0.0012,
+       "pitch": 0.003
       },
       {
        "name": "Shin screw",
@@ -1087,26 +1084,26 @@
        "kind": "titanium",
        "from": {
         "xyz": [
-         -0.0714,
-         0.0058,
-         0.3867
+         -0.0809,
+         0.0255,
+         0.4284
         ]
        },
        "to": {
         "xyz": [
-         -0.0775,
-         0.0184,
-         0.4133
+         -0.0755,
+         0.0142,
+         0.4044
         ]
        },
        "radius": 0.0024,
        "head": 0.0,
-       "at": 2.0,
-       "dur": 1.6,
+       "at": 2.2,
+       "dur": 1.5,
        "slide": [
-        0.006,
-        -0.0125,
-        -0.0266
+        -0.006,
+        0.0125,
+        0.0266
        ],
        "spin": 2.5,
        "thread": 0.0012,
@@ -1116,9 +1113,9 @@
      "lit": [],
      "pin": {
       "xyz": [
-       -0.0674,
-       0.0075,
-       0.3914
+       -0.0796,
+       0.034,
+       0.4417
       ]
      },
      "focus": {
@@ -1328,38 +1325,34 @@
        ]
       },
       {
-       "name": "Thigh button",
-       "shape": "plate",
-       "kind": "chrome",
+       "name": "Thigh screw",
+       "shape": "screw",
+       "kind": "titanium",
        "from": {
         "xyz": [
-         -0.1052,
-         0.0357,
-         0.4737
+         -0.0784,
+         0.044,
+         0.4586
         ]
        },
        "to": {
         "xyz": [
-         -0.1052,
-         0.0487,
-         0.4737
+         -0.0994,
+         0.0424,
+         0.4755
         ]
        },
-       "width": 0.012,
-       "thick": 0.0032,
-       "screws": 0,
-       "facing": [
-        -0.778,
-        -0.057,
-        0.626
-       ],
+       "radius": 0.0024,
+       "head": 0.0,
        "at": 0.0,
        "dur": 0.01,
        "slide": [
         0,
         0,
         0
-       ]
+       ],
+       "thread": 0.0012,
+       "pitch": 0.003
       },
       {
        "name": "Shin screw",
@@ -1367,16 +1360,16 @@
        "kind": "titanium",
        "from": {
         "xyz": [
-         -0.0714,
-         0.0058,
-         0.3867
+         -0.0809,
+         0.0255,
+         0.4284
         ]
        },
        "to": {
         "xyz": [
-         -0.0775,
-         0.0184,
-         0.4133
+         -0.0755,
+         0.0142,
+         0.4044
         ]
        },
        "radius": 0.0024,
@@ -1443,7 +1436,7 @@
    "Send this to the friend who tore their ACL."
   ],
   "grid_title": "REBUILDING AN ACL",
-  "why": "A full ACL tear usually can't heal on its own, so it is usually replaced with a graft instead of being stitched. The surgeon takes a graft: a strip of the patient's own patellar tendon (below the kneecap) or a hamstring tendon. Tunnels are drilled in the shin bone and the thigh bone where the old ligament was attached, a stitch pulls the graft through them across the joint, and each end is held in place, often by a small button or a screw. Over the following months the graft remodels into living ligament, which is why getting back to sport usually takes six to twelve months. This video shows what doctors do; it is not medical advice.",
+  "why": "A full ACL tear usually can't heal on its own, so it is usually replaced with a graft instead of being stitched. The surgeon takes a graft: a strip of the patient's own patellar tendon (below the kneecap) or a hamstring tendon. Tunnels are drilled in the shin bone and the thigh bone where the old ligament was attached, a stitch pulls the graft through them across the joint, and each end is held in place, often by a screw wedged into its tunnel. Over the following months the graft remodels into living ligament, which is why getting back to sport usually takes six to twelve months. This video shows what doctors do; it is not medical advice.",
   "hashtags": [
    "#acl",
    "#aclsurgery",

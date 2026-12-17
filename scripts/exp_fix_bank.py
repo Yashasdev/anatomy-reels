@@ -6,10 +6,13 @@ Edit this file and rerun it rather than the JSON.
 
 fmt-types-103: how doctors rebuild a torn ACL (banks/types/fix_acl.json), on the knee model: the torn ligament, a graft
 taken from the tendon below the kneecap, two tunnels drilled, the graft pulled through, fixed at both ends, healing.
-fmt-types-104: how doctors fix a broken thigh bone (banks/types/fix_femur.json), added after 103 shipped.
+fmt-types-104: how orthopedic surgeons fix a broken thigh bone (banks/types/fix_femur.json), added after 103 shipped.
 
 The procedure's metal and graft are the opt-in "props" block of render/types_scene.py (rods that slide into place,
-plates). Nothing in the renderer changes, so no earlier video's frames change.
+plates). Dec 17 (Yashas's review fixes): the instruments and implants use the opt-in "surgery" block there (fluted drill
+bits and a reamer that spin, threaded screws, tunnels and a graft that grow, props that back out, polished chrome and
+titanium, a light sweep); it is in no other video's 3D cache key, so no earlier video's frames change. Each video ends
+on ONE closing line with a 1.5 s end screen ("end_seconds", anatomy/types.py).
 """
 import copy
 import json
@@ -87,7 +90,7 @@ TORN.pop("impacts", None)
 # Dec 17 (Yashas's review): the surgery must read at phone size, as one procedure with a visible change every 2-4 s:
 # a fluted chrome drill bit that spins (render/types_scene.py "surgery" block), the tunnels growing behind its point
 # inside see-through bones (dark red: raw bone), a blue stitch that leads the graft through, then the pink graft
-# filling the tunnels, a spinning threaded screw and a chrome button.
+# filling the tunnels, and a spinning threaded screw wedged into each tunnel.
 R_TUN, R_GRAFT, R_BIT = 0.0045, 0.0049, 0.0042  # tunnel, graft (a touch wider, so it covers the tunnel it fills), bit
 SPIN = 4.0
 
@@ -142,21 +145,25 @@ TUNS = [still(T_TUN, **TUN_SEE), still(F_TUN, **TUN_SEE)]
 PULL = knee_show(JOINT, TUNS + [S1, S2, S3, G1, G2, G3], pin=mul(add(ACL_T, ACL_F), 0.5), chart_t=6.0, zoom=0.36)
 GRAFTS = [still(G1), still(G2), still(G3)]
 
-# 5. fixed at both ends: a chrome button on the outside of the thigh bone, a threaded screw turned into the shin tunnel
-# beside the graft
-B_AT = add(F_MOUTH, mul(F_DIR, 0.0006))  # on the outer surface of the thigh bone, over the tunnel
-BUTTON = {"name": "Thigh button", "shape": "plate", "kind": "chrome", "from": xyz(*add(B_AT, (0.0, -0.0065, 0.0))),
-          "to": xyz(*add(B_AT, (0.0, 0.0065, 0.0))), "width": 0.0120, "thick": 0.0032, "screws": 0,
-          "facing": [round(v, 3) for v in F_DIR], "at": 0.5, "dur": 0.9, "slide": [round(v, 4) for v in mul(F_DIR, 0.03)]}
-NUDGE = unit((T_DIR[2], 0.0, -T_DIR[0]))  # across the tunnel: the screw sits beside the graft, pressing it to the wall
-SCREW = rod("Shin screw", add(add(T_MOUTH, mul(T_DIR, 0.004)), mul(NUDGE, 0.0050)),
-            add(add(T_MOUTH, mul(T_DIR, -0.026)), mul(NUDGE, 0.0050)), 0.0024, 2.0, 1.6, mul(T_DIR, 0.03),
+# 5. fixed at both ends: a threaded screw is turned into each tunnel at its joint end, beside the graft, wedging it tight
+# (interference screws, the usual fixation for a kneecap-tendon graft, put in from inside the joint; Dec 17 blind
+# check: a femoral button is less typical with this graft, and a femoral screw goes in at the tunnel's joint end)
+def wedge(name, aperture, into, at):
+    """An interference screw turned into a tunnel from its opening in the joint, beside the graft."""
+    nudge = unit((into[2], 0.0, -into[0]))  # across the tunnel
+    x = rod(name, add(add(aperture, mul(into, -0.003)), mul(nudge, 0.0050)),
+            add(add(aperture, mul(into, 0.024)), mul(nudge, 0.0050)), 0.0024, at, 1.5, mul(into, -0.03),
             kind="titanium", spin=2.5)
-SCREW["shape"], SCREW["thread"], SCREW["pitch"] = "screw", 0.0012, 0.0030
-FIXED = knee_show(JOINT, TUNS + GRAFTS + [BUTTON, SCREW], pin=T_MOUTH, chart_t=4.0, zoom=0.36)
+    x["shape"], x["thread"], x["pitch"] = "screw", 0.0012, 0.0030
+    return x
+
+
+F_SCREW = wedge("Thigh screw", ACL_F, F_DIR, 0.5)
+SCREW = wedge("Shin screw", ACL_T, T_DIR, 2.2)
+FIXED = knee_show(JOINT, TUNS + GRAFTS + [F_SCREW, SCREW], pin=mul(add(ACL_T, ACL_F), 0.5), chart_t=4.0, zoom=0.36)
 
 # 6. months later: the graft remodels into living ligament, the knee whole again
-HEAL = knee_show(JOINT + ["Patella.r"], TUNS + GRAFTS + [still(BUTTON), still(SCREW)], pin=ACL_T, chart_t=5.0,
+HEAL = knee_show(JOINT + ["Patella.r"], TUNS + GRAFTS + [still(F_SCREW), still(SCREW)], pin=ACL_T, chart_t=5.0,
                  tint=[{"parts": ["Graft", "Graft across", "Graft top"], "to": [0.86, 0.80, 0.66], "at": [0.8, 5.0]}])
 
 ACL = {
@@ -179,8 +186,8 @@ ACL = {
         ty("pull", "PULL IT THROUGH", ["Pull it through", "where the old one ran"],
            ["Pull it through. A stitch pulls the graft up the shin tunnel,",
             "across the joint, and into the thigh tunnel."], PULL),
-        ty("fixed", "FIX BOTH ENDS", ["Fix both ends", "often screw or button"],
-           ["Fix both ends. Each end is held in place, often by a small button or a screw."], FIXED),
+        ty("fixed", "FIX BOTH ENDS", ["Fix both ends", "often a screw each"],
+           ["Fix both ends. Often, a screw wedges each end tight in its tunnel."], FIXED),
         ty("heal", "HEALING", ["Months to heal", "living ligament"],
            ["Healing. Over the months, the body turns the graft into living ligament.",
             "That's why getting back to sport usually takes six to twelve months."], HEAL),
@@ -198,8 +205,8 @@ ACL = {
     "why": "A full ACL tear usually can't heal on its own, so it is usually replaced with a graft instead of being stitched. "
            "The surgeon takes a graft: a strip of the patient's own patellar tendon (below the kneecap) or a hamstring "
            "tendon. Tunnels are drilled in the shin bone and the thigh bone where the old ligament was attached, a stitch "
-           "pulls the graft through them across the joint, and each end is held in place, often by a small button or a "
-           "screw. Over the following months the graft remodels into living ligament, which is why getting back to sport "
+           "pulls the graft through them across the joint, and each end is held in place, often by a screw wedged into "
+           "its tunnel. Over the following months the graft remodels into living ligament, which is why getting back to sport "
            "usually takes six to twelve months. This video shows what doctors do; it is not medical advice.",
     "sources": ["https://www.orthoinfo.org/en/diseases--conditions/anterior-cruciate-ligament-acl-injuries/", "https://www.orthoinfo.org/en/treatment/acl-injury-does-it-require-surgery/", "https://pubmed.ncbi.nlm.nih.gov/38296430/"],
     "caption_extra": "Save this for your ortho unit, and follow for the next one 👀", "experiment": EXPERIMENT,
@@ -278,8 +285,8 @@ FEMUR_ITEM = {
            B_BROKEN, "snap"),
         ty("align", "LINE IT UP", ["Line it up", "ends realigned"],
            ["Line it up. The surgeon lines the two broken ends back up."], B_ALIGN),
-        ty("ream", "REAM IT", ["Ream it", "widen the canal"],
-           ["Ream it. A spinning reamer often widens", "the hollow middle of the bone, so the rod fits."], B_REAM),
+        ty("ream", "REAM IT OUT", ["Ream it out", "widen the canal"],  # "Ream it." is heard "Remit"
+           ["Ream it out. A spinning reamer often widens", "the hollow middle of the bone, so the rod fits."], B_REAM),
         ty("rod", "SLIDE IN A ROD", ["Slide in a rod", "down the middle"],
            ["Slide in a rod. A long metal rod goes down the hollow middle of the bone,", "across the break."], B_ROD),
         ty("lock", "LOCK IT", ["Lock it", "above and below"],

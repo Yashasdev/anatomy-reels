@@ -259,14 +259,14 @@
    },
    {
     "name": "ream",
-    "label": "REAM IT",
+    "label": "REAM IT OUT",
     "chart": [
-     "Ream it",
+     "Ream it out",
      "widen the canal"
     ],
     "sound": "none",
     "lines": [
-     "Ream it. A spinning reamer often widens",
+     "Ream it out. A spinning reamer often widens",
      "the hollow middle of the bone, so the rod fits."
     ],
     "show": {
