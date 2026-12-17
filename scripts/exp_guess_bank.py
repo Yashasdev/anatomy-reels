@@ -40,19 +40,19 @@ def note(text, when, pin, color, place=NOTE_AT):
     return {"text": text, "when": list(when), "pins": [pin], "place": list(place), "color": list(color)}
 
 
-def clue_answer(show, clue, answer, pin, place=NOTE_AT):
+def clue_answer(show, clue, answer, pin, place=NOTE_AT, answer_place=None):
     """The clue's note from the first line until the reveal, then the answer's note from the reveal line (L3)."""
     s = copy.deepcopy(show)
     s["organ"] = {**s.get("organ", {}), "notes": [note(clue, ["L1+0.5", "L3-0.05"], pin, CLUE, place),
-                                                  note(answer, ["L3+0.25", "END"], pin, ANSWER, place)]}
+                                                  note(answer, ["L3+0.25", "END"], pin, ANSWER, answer_place or place)]}
     return s
 
 
-def guess(name, label, label2, chart, sound, lines, show):
+def guess(name, label, label2, chart, sound, lines, show, **extra):
     """A round: lines[0] the clue (starts with the label's first word), lines[1] the question, lines[2] the answer
     (starts with label2's first word), lines[3] the mechanism."""
     return {"name": name, "label": label, "label2": label2, "switch_line": 2, "guess_pause": PAUSE, "chart": chart,
-            "sound": sound, "lines": lines, "show": show}
+            "sound": sound, "lines": lines, "show": show, **extra}
 
 
 def jolt_keys(times, d=(0, 0, -0.003), base=(0, 0, 0)):
@@ -206,10 +206,13 @@ WEAVER = {"model": "thigh", "parts": ["Hip bone.r", "Femur.r", "Gluteus maximus 
           "zoom": 0.55, "chart_t": 1.6}
 # Dec 16 review: with the notes at NOTE_AT the clue's box sat right on the swollen bursa (the caption framing puts the
 # sit bone, the subject's lowest point, just above the captions), and with the whole hip framed, through a 0.25 muscle,
-# it read as nothing. So the notes sit up and to the left, the shot frames the sit bone (the chart keeps the old box)
-# and the muscle is fainter.
+# it read as nothing. So the shot frames the sit bone (the chart keeps the old box) and the muscle is fainter. The
+# camera's push-in moves the bursa up the screen (measured in the preview: x 440-590, y 990-1090 during the clue and
+# "Which job?", x 360-602, y 760-1030 after the reveal), so the clue's note sits above-left of where it is then, the
+# answer's note right of it, and the yellow label (WEAVER_LABEL, the type's "label_place") above its whole path.
 WEAVER = clue_answer(WEAVER, "ISCHIAL BURSA\nover the sit bone", "HOURS ON\nA HARD SEAT",
-                     pt("Hip bone.r", [0.695, 0.633, 0.0]), place=[330, 800])
+                     pt("Hip bone.r", [0.695, 0.633, 0.0]), place=[330, 820], answer_place=[754, 880])
+WEAVER_LABEL = [[600, 720], -1]  # the elbow; the name runs left of it, about x 123-594 and y 650-718
 # 4. tailor's bunion: the bump at the fifth metatarsal's head, on the outer edge of the foot
 FOOT = [p for p in old("ankle", "rolled")["parts"] if p not in ("Tibia.r", "Fibula.r")]
 M5 = [-0.1395, -0.053, 0.0179]
@@ -270,7 +273,7 @@ JOB = ("guess_job", {
               [f"Sit bone. The {BURSA} over it is swollen.",
                "Which job?",
                "Weaver's bottom. Sitting for hours on hard seats",
-               "presses it against the bone."], WEAVER),
+               "presses it against the bone."], WEAVER, label_place=WEAVER_LABEL),
         guess("tailor", "LITTLE TOE BUMP", "TAILOR'S BUNION", ["Tailor's bunion", "5th metatarsal head"], "none",
               ["Little toe bump. The fifth foot bone's head juts out, and can swell.",
                "Which job?",

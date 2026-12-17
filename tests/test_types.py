@@ -294,6 +294,36 @@ def test_hook_shows_are_pills_with_labels_that_fit():
             assert d.textlength(h["label"], font=types.LABEL(70)) < 480
 
 
+def test_fixed_label_places_fit_the_phone_and_clear_the_notes():
+    """Dec 16 (fmt-types-112's weaver): a type's "label_place" fixes its yellow label's elbow for the shot. Both names
+    (label, label2) must sit inside the safe area place_label itself keeps to (x LABEL_X, elbow y 330 to CAPTION_Y -
+    150) and clear every note box of the shot. Types without the key keep place_label's pick (the build() code path
+    only changes when it is set)."""
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    used = 0
+    for q in ITEMS:
+        for t in q["types"]:
+            if not t.get("label_place"):
+                continue
+            used += 1
+            (ex, ey), side = t["label_place"]
+            assert side in (1, -1) and 330 <= ey <= types.CAPTION_Y - 150
+            for text in filter(None, (t["label"], t.get("label2"))):
+                w = d.textlength(text, font=types.LABEL(74))
+                x0 = ex + 6 if side > 0 else ex - 6 - w
+                assert types.LABEL_X[0] <= x0 and x0 + w <= types.LABEL_X[1], (t["name"], text)
+                for n in (t["show"].get("organ") or {}).get("notes", []):
+                    rows = n["text"].split("\n")
+                    nw = max(d.textlength(r, font=types.BOLD(40 if i == 0 else 34)) for i, r in enumerate(rows)) + 44
+                    nh = 52 + 44 * (len(rows) - 1) + 26
+                    nx, ny = n["place"]
+                    apart = x0 + w < nx - nw / 2 or x0 > nx + nw / 2 or ey - 6 < ny - nh / 2 or ey - 80 > ny + nh / 2
+                    assert apart, (t["name"], text, n["text"])
+    assert used >= 1
+    src = (ROOT / "anatomy" / "types.py").read_text()
+    assert 'if i not in places and fixed:' in src
+
+
 def test_hook_copies_only_change_what_clears_the_captions():
     """Dec 16 (fmt-types-110): a hook show "of" a type is that type's shot, label and sound, except its "clear_parts"
     (what the caption framing keeps clear: the lumbar spine, not the sacrum below it, so the montage's pins and yellow

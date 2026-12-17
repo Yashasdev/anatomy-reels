@@ -29,6 +29,10 @@ type follows the montage. Items without it render exactly as before (tests/fixtu
 A type's "guess_pause": seconds (Dec 16, 2026, the "guess the cause" tests fmt-types-111 and 112) adds that much quiet
 after the line before its "switch_line", so a viewer can guess before the answer (label2) is said and shown. Types
 without it are timed exactly as before.
+A type's "label_place": [[x, y], side] (Dec 16, 2026, fmt-types-112's weaver) fixes where its yellow label's elbow sits
+(1080 x 1920 units; side 1 writes the name to the right of it, -1 to the left) for the whole shot, instead of the spot
+place_label picks from the rendered frames: there the pick, fixed for the shot, sat on the swollen bursa as the camera's
+push-in moved it up the screen. Types without it are placed exactly as before.
 """
 
 from __future__ import annotations
@@ -997,6 +1001,9 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             if q.get("scene") in PARTS_LIKE:
                 if i not in places and a.get("place"):  # the heart scene places its own labels
                     places[i] = (tuple(a["place"][0]), a["place"][1])
+                fixed = next((t.get("label_place") for t in q["types"] if t["name"] == a["label"]), None)
+                if i not in places and fixed:  # a type's own spot (Dec 16, fmt-types-112), not place_label's pick
+                    places[i] = (tuple(fixed[0]), fixed[1])
                 if i not in places:
                     widest = max(labels[a["label"]], labels2.get(a["label"], ""), key=lambda x: ImageDraw.Draw(img).textlength(x, font=LABEL(74)))
                     cover = coverage(work / "frames", int((crack + 0.1) * FPS), int(sg["end"] * FPS))
