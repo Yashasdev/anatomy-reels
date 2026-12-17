@@ -1644,6 +1644,257 @@ def _props_pose(self, t_event, k=None):
 Show.__init__, Show.visible, Show.pose = _props_init, _props_visible, _props_pose
 # --- end props
 
+# --- surgery (Dec 17, fmt-types-103 and 104): instruments and implants that read at phone size. All opt-in, per prop;
+# anatomy/types.py leaves this block out of the 3D cache key of every video whose props use none of it, and a prop
+# without these keys is built and moved by the props block exactly as before.
+#   "shape": "drill"   a fluted twist-drill bit from "from" (its smooth shank) to "to" (its point); "radius", "flutes"
+#                      (default 2), "turns" (twists along the fluted part, default 3), "shank" (share of the length, 0.3),
+#                      "shank_r" (the shank's radius as a share of "radius", default 0.92; a reamer's thin shaft)
+#   "shape": "screw"   a threaded screw from "from" (its head, if "head" > 0) to "to"; "radius" is the core, "thread"
+#                      the thread's depth (default radius * 0.45), "pitch" (default 4 * radius)
+#   "spin": rps        turns about its own axis this many times a second (a drill bit at work)
+#   "grow": [t0, t1]   appears growing from "from" to "to" between event + t0 and + t1 (a tunnel as it is drilled,
+#                      a graft being pulled in)
+#   "leave": [t, dur]  backs out the way it came in ("slide") from event + t, over dur seconds, then is gone (plates too);
+#                      [t, dur, true]: stays where it ends up (a graft strip lifted out of its tendon)
+#   "sweep": [t, dur]  a band of light runs from "from" to "to" (polished metal catching the light; not on plates)
+#   kinds "chrome" (polished steel, a studio reflection of its own and a cool rim, so it reads on any backdrop),
+#   "titanium" (the same, blue-grey), "graft" (pink-white tendon with fibres along it), "tunnel" (a bone tunnel's
+#   raw inside, dark red) and "suture" (a blue stitch)
+# Such a prop is rebuilt in its own frame (z along from -> to) under two empties: "orient" and "spin", so a spin is
+# one rising angle (motion blur stays clean) and "grow" is a scale along z.
+SURGERY_SHAPES, SURGERY_KEYS = ("drill", "screw"), ("spin", "grow", "leave", "sweep")
+KINDS.update({
+    "chrome": ((0.93, 0.94, 0.96), 0.12, 0.0),
+    "titanium": ((0.62, 0.70, 0.82), 0.16, 0.0),
+    "graft": ((0.93, 0.48, 0.44), 0.32, 0.25),
+    "tunnel": ((0.22, 0.025, 0.025), 0.55, 0.0),
+    "suture": ((0.10, 0.25, 0.85), 0.35, 0.0),
+})
+_material_surgery = part_material
+_init_surgery, _visible_surgery, _pose_surgery = Show.__init__, Show.visible, Show.pose
+
+
+def part_material(tag, kind, lit=False, hurt=False):
+    m = _material_surgery(tag, kind, lit, hurt)
+    if kind not in ("chrome", "titanium", "graft", "tunnel", "suture"):
+        return m
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    if kind in ("chrome", "titanium"):
+        b.inputs["Metallic"].default_value = 1.0
+        b.inputs["Coat Weight"].default_value = 0.6
+        b.inputs["Coat Roughness"].default_value = 0.05
+        # polished-metal banding of its own, from how squarely each spot faces the camera (the same on a rod at any
+        # angle; the scene's world is a flat gray, so true reflections alone read as dull pewter): a white core
+        # highlight, dark bands, a mid band, a cool rim at the outline
+        lw = nt.nodes.new("ShaderNodeLayerWeight")
+        lw.inputs["Blend"].default_value = 0.5
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        cool = (0.70, 0.85, 1.0) if kind == "titanium" else (0.60, 0.85, 1.0)
+        stops = [(0.0, (1.0, 1.0, 1.0)), (0.10, (0.92, 0.95, 1.0)), (0.20, (0.05, 0.055, 0.065)),
+                 (0.45, (0.42, 0.45, 0.50)), (0.68, (0.06, 0.065, 0.08)), (0.86, cool), (1.0, (0.25, 0.32, 0.40))]
+        if kind == "titanium":
+            stops = [(x, (c[0] * 0.85, c[1] * 0.92, c[2])) for x, c in stops]
+        els = ramp.color_ramp.elements
+        els[0].position, els[0].color = stops[0][0], (*stops[0][1], 1)
+        els[1].position, els[1].color = stops[-1][0], (*stops[-1][1], 1)
+        for x, c in stops[1:-1]:
+            e = els.new(x)
+            e.color = (*c, 1)
+        nt.links.new(lw.outputs["Facing"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], b.inputs["Emission Color"])
+        b.inputs["Base Color"].default_value = (0.55, 0.57, 0.60, 1) if not b.inputs["Base Color"].links else \
+            b.inputs["Base Color"].default_value
+        b.inputs["Emission Strength"].default_value = 0.9
+        m["glow"] = 0.9
+    elif kind == "graft":
+        fib = nt.nodes.new("ShaderNodeTexWave")
+        fib.wave_type, fib.bands_direction = "BANDS", "X"
+        fib.inputs["Scale"].default_value = 2600
+        fib.inputs["Distortion"].default_value = 3.0
+        fib.inputs["Detail"].default_value = 3.0
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        nt.links.new(tc.outputs["Object"], fib.inputs["Vector"])
+        if not b.inputs["Base Color"].links:  # a lit graft keeps the yellow highlight
+            _colour(m, fib.outputs["Fac"], (0.78, 0.24, 0.24), (0.98, 0.52, 0.48))
+        _skin_bump(m, fib.outputs["Fac"], 0.25, 0.0002)
+        if not lit:
+            b.inputs["Emission Color"].default_value = (0.95, 0.35, 0.32, 1)
+            b.inputs["Emission Strength"].default_value = 0.4
+    elif kind == "tunnel":
+        b.inputs["Emission Color"].default_value = (0.40, 0.02, 0.02, 1)
+        b.inputs["Emission Strength"].default_value = 0.3  # a dark hole that still reads through the see-through bone
+    elif kind == "suture":
+        b.inputs["Emission Color"].default_value = (0.15, 0.35, 1.0, 1)
+        b.inputs["Emission Strength"].default_value = 0.5
+    return m
+
+
+def drill_mesh(name, length, r, flutes=2, turns=3.0, shank=0.3, shank_r=0.92):
+    """A twist drill along +z from 0 (shank end) to length (point): a smooth shank, then helical flutes, then a cone."""
+    m, rings = 48, 160
+    z_sh, z_tip = length * shank, length * (1 - min(0.12, 2.5 * r / length))
+    verts, faces = [], []
+    for i in range(rings + 1):
+        z = length * i / rings
+        for j in range(m):
+            th = 2 * math.pi * j / m
+            if z <= z_sh:
+                rr = r * shank_r if z < z_sh - r else r * (shank_r + (0.92 - shank_r) * (z - z_sh + r) / r)
+            else:
+                ph = th - 2 * math.pi * turns * (z - z_sh) / max(1e-6, z_tip - z_sh)
+                groove = max(0.0, math.cos(flutes * ph / 2) ** 2 - 0.35) / 0.65  # land, then a deep flute
+                rr = r * (1 - 0.45 * groove)
+                if z > z_tip:
+                    rr *= max(0.04, (length - z) / (length - z_tip))
+            verts.append((rr * math.cos(th), rr * math.sin(th), z))
+    for i in range(rings):
+        faces += [(i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j) for j in range(m)]
+    faces += [tuple(range(m))[::-1], tuple(rings * m + j for j in range(m))]
+    return _mesh(name, verts, faces)
+
+
+def screw_mesh(name, length, r, thread, pitch, head=0.0):
+    """A threaded screw along +z from 0 (the head end) to length (a blunt point)."""
+    m = 40
+    rings = max(40, int(length / pitch * 14))
+    verts, faces, lead = [], [], []
+    if head:  # a domed head just behind z 0
+        for z, rr in ((-head * 0.8, head * 0.7), (-head * 0.65, head), (0.0, head)):
+            lead.append((z, lambda th, rr=rr: rr))
+    prof = lead + [(length * i / rings, None) for i in range(rings + 1)]
+    for z, f in prof:
+        for j in range(m):
+            th = 2 * math.pi * j / m
+            if f is not None:
+                rr = f(th)
+            else:
+                u = (z / pitch - th / (2 * math.pi)) % 1.0
+                rr = r + thread * (1 - abs(2 * u - 1))
+                rr *= min(1.0, 0.45 + 0.55 * (length - z) / (2 * pitch))  # tapered last turns
+            verts.append((rr * math.cos(th), rr * math.sin(th), z))
+    n = len(prof)
+    for i in range(n - 1):
+        faces += [(i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j) for j in range(m)]
+    faces += [tuple(range(m))[::-1], tuple((n - 1) * m + j for j in range(m))]
+    return _mesh(name, verts, faces)
+
+
+def _surgery_init(self, name, s, tag):
+    props = s.get("props", [])
+    plain = [{**p, "shape": "rod"} if p.get("shape") in SURGERY_SHAPES else p for p in props]
+    _init_surgery(self, name, {**s, "props": plain} if props else s, tag)
+    for pr, entry in zip(props, self.props):
+        new = pr.get("shape") in SURGERY_SHAPES or any(k in pr for k in SURGERY_KEYS)
+        entry["surgery"] = new
+        entry["leave"] = pr.get("leave")
+        if not new or pr["shape"] == "plate":
+            continue
+        pa = entry["base"]  # the rod's ends, as the props block placed them
+        pb = self.point(pr["to"])[0] + Vector(pr.get("shift", (0, 0, 0)))
+        length = (pb - pa).length
+        n = pr["name"]
+        orient = bpy.data.objects.new(f"{tag}:{n}:orient", None)
+        spin = bpy.data.objects.new(f"{tag}:{n}:spin", None)
+        for e in (orient, spin):
+            scene.collection.objects.link(e)
+        orient.parent, spin.parent = entry["carrier"], orient
+        orient.matrix_basis = Matrix.Translation(pa) @ entry["axis"].to_track_quat("Z", "Y").to_matrix().to_4x4()
+        r = pr.get("radius", 0.003)
+        if pr["shape"] == "drill":
+            o = drill_mesh(f"{tag}:{n}", length, r, pr.get("flutes", 2), pr.get("turns", 3.0), pr.get("shank", 0.3),
+                           pr.get("shank_r", 0.92))
+            scene.collection.objects.link(o)
+        elif pr["shape"] == "screw":
+            o = screw_mesh(f"{tag}:{n}", length, r, pr.get("thread", r * 0.45), pr.get("pitch", 4 * r), pr.get("head", 0.0))
+            scene.collection.objects.link(o)
+        else:
+            o = prop_tube(f"{tag}:{n}", Vector((0, 0, 0)), Vector((0, 0, length)), r, head=pr.get("head", 0.0),
+                          open_ends=pr["shape"] == "tube")
+        for p in o.data.polygons:
+            p.use_smooth = True
+        o.data.materials.clear()
+        o.data.materials.append(self.mats[n])
+        o.parent = spin
+        for old in entry["objs"]:
+            self.objs.remove(old)
+            bpy.data.objects.remove(old)
+        entry["objs"] = [o]
+        self.objs.append(o)
+        entry.update({"spin_obj": spin, "spin": pr.get("spin", 0.0), "grow": pr.get("grow"), "leave": pr.get("leave"),
+                      "sweep": pr.get("sweep"), "length": length})
+        if pr.get("sweep"):  # a bright band along z, at a keyed position
+            nt = self.mats[n].node_tree
+            b = nt.nodes["Principled BSDF"]
+            tc = nt.nodes.new("ShaderNodeTexCoord")
+            sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+            nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
+            pos = nt.nodes.new("ShaderNodeValue")
+            pos.outputs[0].default_value = -1.0
+            d = nt.nodes.new("ShaderNodeMath")
+            d.operation = "SUBTRACT"
+            nt.links.new(sep.outputs["Z"], d.inputs[0])
+            nt.links.new(pos.outputs[0], d.inputs[1])
+            band = nt.nodes.new("ShaderNodeMapRange")  # 1 at the band's centre, 0 a tenth of the length away
+            band.inputs["From Min"].default_value, band.inputs["From Max"].default_value = 0.0, length * 0.1
+            band.inputs["To Min"].default_value, band.inputs["To Max"].default_value = 1.0, 0.0
+            ab = nt.nodes.new("ShaderNodeMath")
+            ab.operation = "ABSOLUTE"
+            nt.links.new(d.outputs[0], ab.inputs[0])
+            nt.links.new(ab.outputs[0], band.inputs["Value"])
+            boost = nt.nodes.new("ShaderNodeMath")
+            boost.operation = "MULTIPLY_ADD"
+            boost.inputs[1].default_value, boost.inputs[2].default_value = 4.0, self.mats[n].get("glow", 0.5)
+            nt.links.new(band.outputs["Result"], boost.inputs[0])
+            nt.links.new(boost.outputs[0], b.inputs["Emission Strength"])
+            entry["sweep_node"] = pos
+
+
+def _surgery_visible(self, t_event):
+    out = _visible_surgery(self, t_event)
+    for pr in self.props:
+        if pr.get("leave") and t_event >= pr["leave"][0] + pr["leave"][1] and not pr["leave"][2:3] == [True]:
+            out = [o for o in out if o not in pr["objs"]]
+    return out
+
+
+def _surgery_pose(self, t_event, k=None):
+    _pose_surgery(self, t_event, k)
+    for pr in self.props:
+        if not pr.get("surgery"):
+            continue
+        c = pr["carrier"]
+        if pr["leave"]:
+            t0, dur = pr["leave"][:2]
+            if t_event > t0:
+                c.location = pr["slide"] * smooth((t_event - t0) / max(1e-3, dur))
+                if k is not None:
+                    c.keyframe_insert("location", frame=k)
+        if "spin_obj" not in pr:
+            continue
+        sp = pr["spin_obj"]
+        sp.rotation_euler = (0, 0, 2 * math.pi * pr["spin"] * max(0.0, t_event - pr["at"]))
+        g = 1.0
+        if pr["grow"]:
+            t0, t1 = pr["grow"]
+            g = max(1e-3, ease((t_event - t0) / max(1e-3, t1 - t0)))  # the slide's ease: keeps pace with a drill
+        sp.scale = (1, 1, g)
+        if k is not None:
+            sp.keyframe_insert("rotation_euler", frame=k)
+            sp.keyframe_insert("scale", frame=k)
+        if pr.get("sweep_node") is not None:
+            t0, dur = pr["sweep"]
+            f = (t_event - t0) / max(1e-3, dur)
+            pos = pr["sweep_node"].outputs[0]
+            pos.default_value = -1.0 if not 0 <= f <= 1 else pr["length"] * (1.2 * smooth(f) - 0.1)
+            if k is not None:
+                pos.keyframe_insert("default_value", frame=k)
+
+
+Show.__init__, Show.visible, Show.pose = _surgery_init, _surgery_visible, _surgery_pose
+# --- end surgery
+
 # --- organs (fmt-types-50 on): real soft-tissue organs and what happens to them in an emergency. A show with an
 # "organ" block gets wet, living tissue instead of the bone-white kinds, and can animate:
 #   "tissue": {part: kind}          materials (TISSUE below); "alpha": {part: a} see-through; "smooth" works as before

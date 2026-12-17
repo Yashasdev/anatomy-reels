@@ -231,74 +231,103 @@
      "props": [
       {
        "name": "Graft strip",
-       "shape": "rod",
-       "kind": "ligament",
-       "radius": 0.0034,
-       "head": 0.0,
-       "at": 1.4,
-       "dur": 1.2,
+       "shape": "plate",
+       "kind": "graft",
        "from": {
         "xyz": [
-         -0.0118,
-         -0.0612,
-         0.4525
+         -0.0871,
+         -0.0107,
+         0.4228
         ]
        },
        "to": {
         "xyz": [
-         -0.0082,
-         -0.0605,
-         0.4235
+         -0.0822,
+         -0.01,
+         0.39
         ]
        },
+       "width": 0.0072,
+       "thick": 0.0036,
+       "screws": 0,
+       "facing": [
+        0,
+        -1,
+        0
+       ],
+       "at": 0.0,
+       "dur": 0.01,
        "slide": [
-        -0.075,
-        0.05,
-        -0.03
+        0.034,
+        -0.022,
+        0.006
+       ],
+       "leave": [
+        2.2,
+        1.6,
+        true
        ]
       }
      ],
-     "lit": [
-      "Graft strip"
-     ],
+     "lit": [],
      "pin": {
       "xyz": [
-       -0.0118,
-       -0.0612,
-       0.4525
+       -0.0871,
+       -0.0125,
+       0.4118
       ]
      },
      "focus": {
       "xyz": [
-       -0.078,
-       0.034,
-       0.43
+       -0.085,
+       -0.008,
+       0.41
       ]
      },
-     "zoom": 0.42,
-     "chart_t": 3.4,
+     "zoom": 0.36,
+     "chart_t": 4.2,
      "clear_parts": [
       "Medial meniscus.r",
       "Lateral meniscus.r"
      ],
      "bands": [
       {
-       "name": "Patellar tendon",
+       "name": "Patellar tendon inner",
        "from": {
         "xyz": [
-         -0.0871,
+         -0.0797,
          -0.0085,
          0.4238
         ]
        },
        "to": {
         "xyz": [
-         -0.0822,
+         -0.0748,
          -0.0078,
          0.389
         ]
        },
-       "width": 0.022,
+       "width": 0.0072,
+       "thick": 0.0042,
+       "kind": "ligament"
+      },
+      {
+       "name": "Patellar tendon outer",
+       "from": {
+        "xyz": [
+         -0.0945,
+         -0.0085,
+         0.4238
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0896,
+         -0.0078,
+         0.389
+        ]
+       },
+       "width": 0.0072,
        "thick": 0.0042,
        "kind": "ligament"
       }
@@ -307,15 +336,16 @@
    },
    {
     "name": "tunnels",
-    "label": "TUNNELS",
+    "label": "DRILL TUNNELS",
     "chart": [
      "Drill tunnels",
-     "thigh bone and shin"
+     "shin and thigh bone"
     ],
     "sound": "none",
     "lines": [
-     "Tunnels. Small ones are drilled into the thigh bone and the shin bone,",
-     "at the spot where the old ligament attached."
+     "Drill tunnels. One goes up through the shin bone,",
+     "another into the thigh bone,",
+     "right where the old ligament attached."
     ],
     "show": {
      "model": "knee",
@@ -349,14 +379,14 @@
      ],
      "props": [
       {
-       "name": "Shin drill",
+       "name": "Shin tunnel",
        "shape": "rod",
-       "kind": "metal",
+       "kind": "tunnel",
        "from": {
         "xyz": [
-         -0.058,
-         -0.012,
-         0.35
+         -0.0674,
+         0.0075,
+         0.3914
         ]
        },
        "to": {
@@ -366,29 +396,64 @@
          0.4268
         ]
        },
-       "radius": 0.0022,
+       "radius": 0.0045,
        "head": 0.0,
-       "at": 0.7,
-       "dur": 1.0,
+       "at": 0.4,
+       "dur": 0.01,
        "slide": [
-        0.01,
-        -0.0209,
-        -0.0443
+        0,
+        0,
+        0
        ],
-       "squash": [
-        3.2,
-        0.03
+       "grow": [
+        0.4,
+        2.4
        ]
       },
       {
-       "name": "Thigh drill",
-       "shape": "rod",
-       "kind": "metal",
+       "name": "Shin drill",
+       "shape": "drill",
+       "kind": "chrome",
        "from": {
         "xyz": [
-         -0.136,
-         0.04,
-         0.4985
+         -0.0523,
+         -0.0238,
+         0.3249
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0754,
+         0.0242,
+         0.4268
+        ]
+       },
+       "radius": 0.0042,
+       "head": 0.0,
+       "at": 0.4,
+       "dur": 2.0,
+       "slide": [
+        0.008,
+        -0.0167,
+        -0.0354
+       ],
+       "spin": 4.0,
+       "leave": [
+        2.7,
+        0.7
+       ],
+       "shank": 0.22,
+       "turns": 4.5
+      },
+      {
+       "name": "Thigh tunnel",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.1048,
+         0.0423,
+         0.4734
         ]
        },
        "to": {
@@ -398,25 +463,57 @@
          0.4566
         ]
        },
-       "radius": 0.0022,
+       "radius": 0.0045,
        "head": 0.0,
-       "at": 1.9,
-       "dur": 1.0,
+       "at": 3.4,
+       "dur": 0.01,
        "slide": [
-        -0.0389,
-        -0.0028,
-        0.0313
+        0,
+        0,
+        0
        ],
-       "squash": [
-        4.3,
-        0.03
+       "grow": [
+        3.4,
+        5.2
        ]
+      },
+      {
+       "name": "Thigh drill",
+       "shape": "drill",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.1631,
+         0.038,
+         0.5203
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0839,
+         0.0438,
+         0.4566
+        ]
+       },
+       "radius": 0.0042,
+       "head": 0.0,
+       "at": 3.4,
+       "dur": 1.8,
+       "slide": [
+        -0.0209,
+        -0.0015,
+        0.0168
+       ],
+       "spin": 4.0,
+       "leave": [
+        5.5,
+        0.7
+       ],
+       "shank": 0.22,
+       "turns": 4.5
       }
      ],
-     "lit": [
-      "Shin drill",
-      "Thigh drill"
-     ],
+     "lit": [],
      "pin": {
       "xyz": [
        -0.0714,
@@ -431,8 +528,8 @@
        0.43
       ]
      },
-     "zoom": 0.42,
-     "chart_t": 2.8,
+     "zoom": 0.36,
+     "chart_t": 6.4,
      "clear_parts": [
       "Medial meniscus.r",
       "Lateral meniscus.r"
@@ -441,7 +538,7 @@
       "Femur.r",
       "Tibia.r"
      ],
-     "ghost_alpha": 0.35
+     "ghost_alpha": 0.24
     }
    },
    {
@@ -453,7 +550,7 @@
     ],
     "sound": "none",
     "lines": [
-     "Pull it through. The graft is threaded up the shin tunnel,",
+     "Pull it through. A stitch pulls the graft up the shin tunnel,",
      "across the joint, and into the thigh tunnel."
     ],
     "show": {
@@ -488,9 +585,67 @@
      ],
      "props": [
       {
-       "name": "Graft",
+       "name": "Shin tunnel",
        "shape": "rod",
-       "kind": "ligament",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.0674,
+         0.0075,
+         0.3914
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0754,
+         0.0242,
+         0.4268
+        ]
+       },
+       "radius": 0.0045,
+       "head": 0.0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "alpha": 0.55
+      },
+      {
+       "name": "Thigh tunnel",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.1048,
+         0.0423,
+         0.4734
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0839,
+         0.0438,
+         0.4566
+        ]
+       },
+       "radius": 0.0045,
+       "head": 0.0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "alpha": 0.55
+      },
+      {
+       "name": "Stitch 1",
+       "shape": "rod",
+       "kind": "suture",
        "from": {
         "xyz": [
          -0.058,
@@ -500,25 +655,61 @@
        },
        "to": {
         "xyz": [
+         -0.0754,
+         0.0242,
+         0.4268
+        ]
+       },
+       "radius": 0.0009,
+       "head": 0.0,
+       "at": 0.3,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        0.3,
+        1.1
+       ]
+      },
+      {
+       "name": "Stitch 2",
+       "shape": "rod",
+       "kind": "suture",
+       "from": {
+        "xyz": [
+         -0.0754,
+         0.0242,
+         0.4268
+        ]
+       },
+       "to": {
+        "xyz": [
          -0.0839,
          0.0438,
          0.4566
         ]
        },
-       "radius": 0.0034,
+       "radius": 0.0009,
        "head": 0.0,
-       "at": 0.6,
-       "dur": 1.5,
+       "at": 1.1,
+       "dur": 0.01,
        "slide": [
-        0.0126,
-        -0.0272,
-        -0.052
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        1.1,
+        1.6
        ]
       },
       {
-       "name": "Graft end",
+       "name": "Stitch 3",
        "shape": "rod",
-       "kind": "ligament",
+       "kind": "suture",
        "from": {
         "xyz": [
          -0.0839,
@@ -528,31 +719,128 @@
        },
        "to": {
         "xyz": [
-         -0.1088,
-         0.042,
-         0.4766
+         -0.136,
+         0.04,
+         0.4985
         ]
        },
-       "radius": 0.0034,
+       "radius": 0.0009,
        "head": 0.0,
-       "at": 2.2,
-       "dur": 0.6,
+       "at": 1.6,
+       "dur": 0.01,
        "slide": [
-        -0.0233,
-        -0.0017,
-        0.0188
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        1.6,
+        2.3
+       ]
+      },
+      {
+       "name": "Graft",
+       "shape": "rod",
+       "kind": "graft",
+       "from": {
+        "xyz": [
+         -0.0666,
+         0.0058,
+         0.3878
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0754,
+         0.0242,
+         0.4268
+        ]
+       },
+       "radius": 0.0049,
+       "head": 0.0,
+       "at": 2.4,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        2.4,
+        3.4
+       ]
+      },
+      {
+       "name": "Graft across",
+       "shape": "rod",
+       "kind": "graft",
+       "from": {
+        "xyz": [
+         -0.0754,
+         0.0242,
+         0.4268
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0839,
+         0.0438,
+         0.4566
+        ]
+       },
+       "radius": 0.0049,
+       "head": 0.0,
+       "at": 3.4,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        3.4,
+        4.2
+       ]
+      },
+      {
+       "name": "Graft top",
+       "shape": "rod",
+       "kind": "graft",
+       "from": {
+        "xyz": [
+         -0.0839,
+         0.0438,
+         0.4566
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.1032,
+         0.0424,
+         0.4721
+        ]
+       },
+       "radius": 0.0049,
+       "head": 0.0,
+       "at": 4.2,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        4.2,
+        5.0
        ]
       }
      ],
-     "lit": [
-      "Graft",
-      "Graft end"
-     ],
+     "lit": [],
      "pin": {
       "xyz": [
-       -0.0754,
-       0.0242,
-       0.4268
+       -0.0796,
+       0.034,
+       0.4417
       ]
      },
      "focus": {
@@ -562,8 +850,8 @@
        0.43
       ]
      },
-     "zoom": 0.42,
-     "chart_t": 3.4,
+     "zoom": 0.36,
+     "chart_t": 6.0,
      "clear_parts": [
       "Medial meniscus.r",
       "Lateral meniscus.r"
@@ -572,19 +860,19 @@
       "Femur.r",
       "Tibia.r"
      ],
-     "ghost_alpha": 0.35
+     "ghost_alpha": 0.24
     }
    },
    {
     "name": "fixed",
-    "label": "FIXED",
+    "label": "FIX BOTH ENDS",
     "chart": [
      "Fix both ends",
      "often screw or button"
     ],
     "sound": "none",
     "lines": [
-     "Fixed. Each end is held in place, often by a screw or a small button."
+     "Fix both ends. Each end is held in place, often by a small button or a screw."
     ],
     "show": {
      "model": "knee",
@@ -618,24 +906,82 @@
      ],
      "props": [
       {
+       "name": "Shin tunnel",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.0674,
+         0.0075,
+         0.3914
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0754,
+         0.0242,
+         0.4268
+        ]
+       },
+       "radius": 0.0045,
+       "head": 0.0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "alpha": 0.55
+      },
+      {
+       "name": "Thigh tunnel",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.1048,
+         0.0423,
+         0.4734
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0839,
+         0.0438,
+         0.4566
+        ]
+       },
+       "radius": 0.0045,
+       "head": 0.0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "alpha": 0.55
+      },
+      {
        "name": "Graft",
        "shape": "rod",
-       "kind": "ligament",
+       "kind": "graft",
        "from": {
         "xyz": [
-         -0.058,
-         -0.012,
-         0.35
+         -0.0666,
+         0.0058,
+         0.3878
         ]
        },
        "to": {
         "xyz": [
-         -0.0839,
-         0.0438,
-         0.4566
+         -0.0754,
+         0.0242,
+         0.4268
         ]
        },
-       "radius": 0.0034,
+       "radius": 0.0049,
        "head": 0.0,
        "at": 0.0,
        "dur": 0.01,
@@ -646,24 +992,24 @@
        ]
       },
       {
-       "name": "Graft end",
+       "name": "Graft across",
        "shape": "rod",
-       "kind": "ligament",
+       "kind": "graft",
        "from": {
+        "xyz": [
+         -0.0754,
+         0.0242,
+         0.4268
+        ]
+       },
+       "to": {
         "xyz": [
          -0.0839,
          0.0438,
          0.4566
         ]
        },
-       "to": {
-        "xyz": [
-         -0.1088,
-         0.042,
-         0.4766
-        ]
-       },
-       "radius": 0.0034,
+       "radius": 0.0049,
        "head": 0.0,
        "at": 0.0,
        "dur": 0.01,
@@ -674,52 +1020,52 @@
        ]
       },
       {
-       "name": "Shin screw",
+       "name": "Graft top",
        "shape": "rod",
-       "kind": "metal",
+       "kind": "graft",
        "from": {
         "xyz": [
-         -0.066,
-         0.0046,
-         0.3852
+         -0.0839,
+         0.0438,
+         0.4566
         ]
        },
        "to": {
         "xyz": [
-         -0.0688,
-         0.0104,
-         0.3976
+         -0.1032,
+         0.0424,
+         0.4721
         ]
        },
-       "radius": 0.0036,
-       "head": 0.0058,
-       "at": 0.5,
-       "dur": 0.8,
+       "radius": 0.0049,
+       "head": 0.0,
+       "at": 0.0,
+       "dur": 0.01,
        "slide": [
-        0.008,
-        -0.0167,
-        -0.0354
+        0,
+        0,
+        0
        ]
       },
       {
        "name": "Thigh button",
        "shape": "plate",
-       "kind": "metal",
+       "kind": "chrome",
        "from": {
         "xyz": [
-         -0.1084,
-         0.0374,
-         0.4779
+         -0.1052,
+         0.0357,
+         0.4737
         ]
        },
        "to": {
         "xyz": [
-         -0.1084,
-         0.0464,
-         0.4779
+         -0.1052,
+         0.0487,
+         0.4737
         ]
        },
-       "width": 0.0095,
+       "width": 0.012,
        "thick": 0.0032,
        "screws": 0,
        "facing": [
@@ -727,24 +1073,52 @@
         -0.057,
         0.626
        ],
-       "at": 1.8,
-       "dur": 0.7,
+       "at": 0.5,
+       "dur": 0.9,
        "slide": [
-        -0.0311,
-        -0.0023,
-        0.025
+        -0.0233,
+        -0.0017,
+        0.0188
        ]
+      },
+      {
+       "name": "Shin screw",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.0714,
+         0.0058,
+         0.3867
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0775,
+         0.0184,
+         0.4133
+        ]
+       },
+       "radius": 0.0024,
+       "head": 0.0,
+       "at": 2.0,
+       "dur": 1.6,
+       "slide": [
+        0.006,
+        -0.0125,
+        -0.0266
+       ],
+       "spin": 2.5,
+       "thread": 0.0012,
+       "pitch": 0.003
       }
      ],
-     "lit": [
-      "Shin screw",
-      "Thigh button"
-     ],
+     "lit": [],
      "pin": {
       "xyz": [
-       -0.066,
-       0.0046,
-       0.3852
+       -0.0674,
+       0.0075,
+       0.3914
       ]
      },
      "focus": {
@@ -754,8 +1128,8 @@
        0.43
       ]
      },
-     "zoom": 0.42,
-     "chart_t": 3.0,
+     "zoom": 0.36,
+     "chart_t": 4.0,
      "clear_parts": [
       "Medial meniscus.r",
       "Lateral meniscus.r"
@@ -764,7 +1138,7 @@
       "Femur.r",
       "Tibia.r"
      ],
-     "ghost_alpha": 0.35
+     "ghost_alpha": 0.24
     }
    },
    {
@@ -812,24 +1186,82 @@
      ],
      "props": [
       {
+       "name": "Shin tunnel",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.0674,
+         0.0075,
+         0.3914
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0754,
+         0.0242,
+         0.4268
+        ]
+       },
+       "radius": 0.0045,
+       "head": 0.0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "alpha": 0.55
+      },
+      {
+       "name": "Thigh tunnel",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.1048,
+         0.0423,
+         0.4734
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0839,
+         0.0438,
+         0.4566
+        ]
+       },
+       "radius": 0.0045,
+       "head": 0.0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "alpha": 0.55
+      },
+      {
        "name": "Graft",
        "shape": "rod",
-       "kind": "ligament",
+       "kind": "graft",
        "from": {
         "xyz": [
-         -0.058,
-         -0.012,
-         0.35
+         -0.0666,
+         0.0058,
+         0.3878
         ]
        },
        "to": {
         "xyz": [
-         -0.0839,
-         0.0438,
-         0.4566
+         -0.0754,
+         0.0242,
+         0.4268
         ]
        },
-       "radius": 0.0034,
+       "radius": 0.0049,
        "head": 0.0,
        "at": 0.0,
        "dur": 0.01,
@@ -840,24 +1272,24 @@
        ]
       },
       {
-       "name": "Graft end",
+       "name": "Graft across",
        "shape": "rod",
-       "kind": "ligament",
+       "kind": "graft",
        "from": {
+        "xyz": [
+         -0.0754,
+         0.0242,
+         0.4268
+        ]
+       },
+       "to": {
         "xyz": [
          -0.0839,
          0.0438,
          0.4566
         ]
        },
-       "to": {
-        "xyz": [
-         -0.1088,
-         0.042,
-         0.4766
-        ]
-       },
-       "radius": 0.0034,
+       "radius": 0.0049,
        "head": 0.0,
        "at": 0.0,
        "dur": 0.01,
@@ -868,25 +1300,25 @@
        ]
       },
       {
-       "name": "Shin screw",
+       "name": "Graft top",
        "shape": "rod",
-       "kind": "metal",
+       "kind": "graft",
        "from": {
         "xyz": [
-         -0.066,
-         0.0046,
-         0.3852
+         -0.0839,
+         0.0438,
+         0.4566
         ]
        },
        "to": {
         "xyz": [
-         -0.0688,
-         0.0104,
-         0.3976
+         -0.1032,
+         0.0424,
+         0.4721
         ]
        },
-       "radius": 0.0036,
-       "head": 0.0058,
+       "radius": 0.0049,
+       "head": 0.0,
        "at": 0.0,
        "dur": 0.01,
        "slide": [
@@ -898,22 +1330,22 @@
       {
        "name": "Thigh button",
        "shape": "plate",
-       "kind": "metal",
+       "kind": "chrome",
        "from": {
         "xyz": [
-         -0.1084,
-         0.0374,
-         0.4779
+         -0.1052,
+         0.0357,
+         0.4737
         ]
        },
        "to": {
         "xyz": [
-         -0.1084,
-         0.0464,
-         0.4779
+         -0.1052,
+         0.0487,
+         0.4737
         ]
        },
-       "width": 0.0095,
+       "width": 0.012,
        "thick": 0.0032,
        "screws": 0,
        "facing": [
@@ -928,14 +1360,39 @@
         0,
         0
        ]
+      },
+      {
+       "name": "Shin screw",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.0714,
+         0.0058,
+         0.3867
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0775,
+         0.0184,
+         0.4133
+        ]
+       },
+       "radius": 0.0024,
+       "head": 0.0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "thread": 0.0012,
+       "pitch": 0.003
       }
      ],
-     "lit": [
-      "Graft",
-      "Graft end",
-      "Shin screw",
-      "Thigh button"
-     ],
+     "lit": [],
      "pin": {
       "xyz": [
        -0.0754,
@@ -960,21 +1417,22 @@
       "Femur.r",
       "Tibia.r"
      ],
-     "ghost_alpha": 0.35,
+     "ghost_alpha": 0.24,
      "tint": [
       {
        "parts": [
         "Graft",
-        "Graft end"
+        "Graft across",
+        "Graft top"
        ],
        "to": [
-        0.78,
-        0.5,
-        0.46
+        0.86,
+        0.8,
+        0.66
        ],
        "at": [
         0.8,
-        6.0
+        5.0
        ]
       }
      ]
@@ -982,12 +1440,10 @@
    }
   ],
   "outro": [
-   "Have you or a teammate had this done?",
-   "Save this for your ortho unit, and follow for the next one.",
    "Send this to the friend who tore their ACL."
   ],
   "grid_title": "REBUILDING AN ACL",
-  "why": "A full ACL tear usually can't heal on its own, so it is usually replaced with a graft instead of being stitched. The surgeon takes a graft: a strip of the patient's own patellar tendon (below the kneecap) or a hamstring tendon. Tunnels are drilled in the thigh bone and the shin bone where the old ligament was attached, the graft is pulled through them across the joint, and each end is held in place, often by a screw or a small button. Over the following months the graft remodels into living ligament, which is why getting back to sport usually takes six to twelve months. This video shows what doctors do; it is not medical advice.",
+  "why": "A full ACL tear usually can't heal on its own, so it is usually replaced with a graft instead of being stitched. The surgeon takes a graft: a strip of the patient's own patellar tendon (below the kneecap) or a hamstring tendon. Tunnels are drilled in the shin bone and the thigh bone where the old ligament was attached, a stitch pulls the graft through them across the joint, and each end is held in place, often by a small button or a screw. Over the following months the graft remodels into living ligament, which is why getting back to sport usually takes six to twelve months. This video shows what doctors do; it is not medical advice.",
   "hashtags": [
    "#acl",
    "#aclsurgery",
@@ -1003,10 +1459,11 @@
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
   "send": "Send this to the friend who tore their ACL 🦵",
   "music": "ambient-2",
-  "caption_extra": "Follow for the next one 👀",
+  "caption_extra": "Save this for your ortho unit, and follow for the next one 👀",
   "goal": "study",
   "value": true,
   "line_gap": 0.32,
-  "caption_clear": true
+  "caption_clear": true,
+  "end_seconds": 1.5
  }
 ]

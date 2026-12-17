@@ -55,14 +55,14 @@ T_OUT = (-0.0580, -0.0120, 0.3500)  # the shin tunnel's outer end, on the front-
 T_DIR = unit((T_OUT[0] - ACL_T[0], T_OUT[1] - ACL_T[1], T_OUT[2] - ACL_T[2]))
 F_OUT = (-0.1360, 0.0400, 0.4985)   # the thigh tunnel's outer end, off the outer side of the femur
 F_DIR = unit((F_OUT[0] - ACL_F[0], F_OUT[1] - ACL_F[1], F_OUT[2] - ACL_F[2]))
-T_MOUTH = add(ACL_T, mul(T_DIR, 0.047))  # where the shin tunnel opens on the bone
-F_MOUTH = add(ACL_F, mul(F_DIR, 0.034))  # where the thigh tunnel opens on the bone
+T_MOUTH = add(ACL_T, mul(T_DIR, 0.0400))  # where the shin tunnel opens on the bone (ray-cast on Tibia.r: 0.0406)
+F_MOUTH = add(ACL_F, mul(F_DIR, 0.0268))  # where the thigh tunnel opens on the bone (ray-cast on Femur.r: 0.0273)
 FOCUS = xyz(-0.078, 0.034, 0.43)
 JOINT = ["Femur.r", "Tibia.r", "Fibula.r", "Medial meniscus.r", "Lateral meniscus.r"]
 KNEE = {"model": "knee", "orient": [0, 0, -25], "frame": [[-0.14, -0.03, 0.34], [-0.03, 0.07, 0.53]],
         "smooth": ["Medial meniscus.r", "Lateral meniscus.r"]}
 MENISCI = ["Medial meniscus.r", "Lateral meniscus.r"]
-XRAY = {"ghost": ["Femur.r", "Tibia.r"], "ghost_alpha": 0.35}
+XRAY = {"ghost": ["Femur.r", "Tibia.r"], "ghost_alpha": 0.24}
 
 
 def rod(name, a, b, radius, at, dur, slide, kind="metal", head=0.0, **kw):
@@ -84,44 +84,80 @@ TORN = old("top_knees", "basketball")
 TORN.update({"orient": [0, 0, -25], "chart_t": 1.4, "clear_parts": ["Anterior cruciate ligament.r"]})
 TORN.pop("impacts", None)
 
-# 2. the graft: a strip taken from the patellar tendon, below the kneecap, and laid aside
-TENDON = {"name": "Patellar tendon", "from": xyz(-0.0871, -0.0085, 0.4238), "to": xyz(-0.0822, -0.0078, 0.3890),
-          "width": 0.022, "thick": 0.0042, "kind": "ligament"}
-G_ON = (-0.0868, -0.0112, 0.4225), (-0.0832, -0.0105, 0.3935)   # the strip, lying along the tendon's middle
-G_OFF = tuple(mul((0.075, -0.05, 0.03), 1))                        # where it ends up: lifted away to the side
-GRAFT_OUT = {"name": "Graft strip", "shape": "rod", "kind": "ligament", "radius": 0.0034, "head": 0.0, "at": 1.4, "dur": 1.2,
-             "from": xyz(*add(G_ON[0], G_OFF)), "to": xyz(*add(G_ON[1], G_OFF)), "slide": [round(-v, 4) for v in G_OFF]}
-GRAFT = knee_show(["Femur.r", "Tibia.r", "Fibula.r", "Patella.r", "Medial meniscus.r", "Lateral meniscus.r"], [GRAFT_OUT],
-                  bands=[TENDON], lit=["Graft strip"], pin=add(G_ON[0], G_OFF), ghost=False, chart_t=3.4,
-                  frame=[[-0.14, -0.04, 0.34], [-0.0, 0.07, 0.5]])
+# Dec 17 (Yashas's review): the surgery must read at phone size, as one procedure with a visible change every 2-4 s:
+# a fluted chrome drill bit that spins (render/types_scene.py "surgery" block), the tunnels growing behind its point
+# inside see-through bones (dark red: raw bone), a blue stitch that leads the graft through, then the pink graft
+# filling the tunnels, a spinning threaded screw and a chrome button.
+R_TUN, R_GRAFT, R_BIT = 0.0045, 0.0049, 0.0042  # tunnel, graft (a touch wider, so it covers the tunnel it fills), bit
+SPIN = 4.0
 
-# 3. two small tunnels, drilled where the old ligament was attached (a thin drill pin goes in, then backs out)
-DRILL_T = rod("Shin drill", T_OUT, ACL_T, 0.0022, 0.7, 1.0, mul(T_DIR, 0.05), squash=[3.2, 0.03])
-DRILL_F = rod("Thigh drill", F_OUT, ACL_F, 0.0022, 1.9, 1.0, mul(F_DIR, 0.05), squash=[4.3, 0.03])
-TUNNELS = knee_show(JOINT, [DRILL_T, DRILL_F], lit=["Shin drill", "Thigh drill"], pin=add(ACL_T, mul(T_DIR, 0.02)),
-                    chart_t=2.8)
 
-# 4. the graft is pulled up through the shin tunnel, across the joint, and into the thigh tunnel
-GRAFT_A = rod("Graft", T_OUT, ACL_F, 0.0034, 0.6, 1.5, mul(unit(add(ACL_F, mul(T_OUT, -1))), -0.06), kind="ligament")
-GRAFT_B = rod("Graft end", ACL_F, add(F_MOUTH, mul(F_DIR, -0.002)), 0.0034, 2.2, 0.6, mul(F_DIR, 0.03), kind="ligament")
-PULL = knee_show(JOINT, [GRAFT_A, GRAFT_B], lit=["Graft", "Graft end"], pin=add(ACL_T, mul(T_DIR, 0.0)), chart_t=3.4)
+def still(p, **kw):
+    """A prop already in place for the whole shot."""
+    q = {k: v for k, v in p.items() if k not in ("grow", "leave", "sweep", "spin")}
+    return q | {"at": 0.0, "dur": 0.01, "slide": [0, 0, 0]} | kw
 
-# 5. fixed at both ends: a screw in the shin tunnel, a small button on the outside of the thigh bone
-SCREW = rod("Shin screw", T_MOUTH, add(T_MOUTH, mul(T_DIR, -0.014)), 0.0036, 0.5, 0.8, mul(T_DIR, 0.04), head=0.0058)
-BUTTON = {"name": "Thigh button", "shape": "plate", "kind": "metal", "from": xyz(*add(F_MOUTH, (0.002, -0.0045, 0.0))),
-          "to": xyz(*add(F_MOUTH, (0.002, 0.0045, 0.0))), "width": 0.0095, "thick": 0.0032, "screws": 0,
-          "facing": [round(v, 3) for v in F_DIR], "at": 1.8, "dur": 0.7, "slide": [round(v, 4) for v in mul(F_DIR, 0.04)]}
-FIXED = knee_show(JOINT, [GRAFT_A | {"at": 0.0, "dur": 0.01, "slide": [0, 0, 0]},
-                          GRAFT_B | {"at": 0.0, "dur": 0.01, "slide": [0, 0, 0]}, SCREW, BUTTON],
-                  lit=["Shin screw", "Thigh button"], pin=T_MOUTH, chart_t=3.0)
 
-# 6. months later: the graft remodels into living ligament, the knee closed up and whole
-HEAL = knee_show(JOINT + ["Patella.r"], [GRAFT_A | {"at": 0.0, "dur": 0.01, "slide": [0, 0, 0]},
-                                         GRAFT_B | {"at": 0.0, "dur": 0.01, "slide": [0, 0, 0]},
-                                         SCREW | {"at": 0.0, "dur": 0.01, "slide": [0, 0, 0]},
-                                         BUTTON | {"at": 0.0, "dur": 0.01, "slide": [0, 0, 0]}],
-                 lit=["Graft", "Graft end", "Shin screw", "Thigh button"], pin=ACL_T, chart_t=5.0,
-                 tint=[{"parts": ["Graft", "Graft end"], "to": [0.78, 0.50, 0.46], "at": [0.8, 6.0]}])
+def seg(name, a, b, radius, kind, t0, t1, **kw):
+    """A piece that grows from a to b between t0 and t1 (a tunnel being drilled, a stitch or graft pulled along)."""
+    return rod(name, a, b, radius, t0, 0.01, (0, 0, 0), kind=kind, grow=[t0, t1], **kw)
+
+
+# 2. the graft: the middle third of the patellar tendon, below the kneecap, lifts out; the two side strips stay
+TEN_TOP, TEN_BOT = (-0.0871, -0.0085, 0.4238), (-0.0822, -0.0078, 0.3890)
+SIDE = 0.0074
+SIDES = [{"name": f"Patellar tendon {k}", "from": xyz(*add(TEN_TOP, (dx, 0, 0))), "to": xyz(*add(TEN_BOT, (dx, 0, 0))),
+          "width": 0.0072, "thick": 0.0042, "kind": "ligament"} for k, dx in (("inner", SIDE), ("outer", -SIDE))]
+LIFT = (0.034, -0.022, 0.006)  # to the side and toward the camera: the strip comes away from the knee
+STRIP = {"name": "Graft strip", "shape": "plate", "kind": "graft", "from": xyz(*add(TEN_TOP, (0, -0.0022, -0.001))),
+         "to": xyz(*add(TEN_BOT, (0, -0.0022, 0.001))), "width": 0.0072, "thick": 0.0036, "screws": 0,
+         "facing": [0, -1, 0], "at": 0.0, "dur": 0.01, "slide": list(LIFT), "leave": [2.2, 1.6, True]}
+GRAFT = knee_show(["Femur.r", "Tibia.r", "Fibula.r", "Patella.r", "Medial meniscus.r", "Lateral meniscus.r"], [STRIP],
+                  bands=SIDES, pin=add(TEN_TOP, (0, -0.004, -0.012)), ghost=False, chart_t=4.2, zoom=0.36,
+                  focus=xyz(-0.085, -0.008, 0.41), frame=[[-0.14, -0.04, 0.34], [-0.0, 0.07, 0.5]])
+
+# 3. two tunnels: a spinning bit bores up through the shin bone to where the ACL attached, backs out; another bores
+# into the thigh bone from its outer side to the ACL's other attachment (an outside-in femoral tunnel), backs out
+T_TUN = seg("Shin tunnel", T_MOUTH, ACL_T, R_TUN, "tunnel", 0.4, 2.4)
+F_TUN = seg("Thigh tunnel", F_MOUTH, ACL_F, R_TUN, "tunnel", 3.4, 5.2)
+BIT_T = rod("Shin drill", add(T_MOUTH, mul(T_DIR, 0.075)), ACL_T, R_BIT, 0.4, 2.0, mul(T_DIR, 0.040), kind="chrome",
+            spin=SPIN, leave=[2.7, 0.7])
+BIT_F = rod("Thigh drill", add(F_MOUTH, mul(F_DIR, 0.075)), ACL_F, R_BIT, 3.4, 1.8, mul(F_DIR, 0.0268), kind="chrome",
+            spin=SPIN, leave=[5.5, 0.7])
+for b in (BIT_T, BIT_F):
+    b["shape"], b["shank"], b["turns"] = "drill", 0.22, 4.5
+TUNNELS = knee_show(JOINT, [T_TUN, BIT_T, F_TUN, BIT_F], pin=add(ACL_T, mul(T_DIR, 0.02)), chart_t=6.4, zoom=0.36)
+
+# 4. a blue stitch is passed up the shin tunnel, across the joint and out through the thigh tunnel; it pulls the graft
+# in behind it until the graft fills both tunnels and runs where the old ACL ran
+TUN_SEE = {"alpha": 0.55}  # the tunnels stay, see-through, so the stitch inside them shows
+S1 = seg("Stitch 1", T_OUT, ACL_T, 0.0009, "suture", 0.3, 1.1)
+S2 = seg("Stitch 2", ACL_T, ACL_F, 0.0009, "suture", 1.1, 1.6)
+S3 = seg("Stitch 3", ACL_F, F_OUT, 0.0009, "suture", 1.6, 2.3)
+G_LOW = add(T_MOUTH, mul(T_DIR, 0.004))  # the graft's lower end, at the shin tunnel's mouth
+G1 = seg("Graft", G_LOW, ACL_T, R_GRAFT, "graft", 2.4, 3.4)
+G2 = seg("Graft across", ACL_T, ACL_F, R_GRAFT, "graft", 3.4, 4.2)
+G3 = seg("Graft top", ACL_F, add(F_MOUTH, mul(F_DIR, -0.002)), R_GRAFT, "graft", 4.2, 5.0)
+TUNS = [still(T_TUN, **TUN_SEE), still(F_TUN, **TUN_SEE)]
+PULL = knee_show(JOINT, TUNS + [S1, S2, S3, G1, G2, G3], pin=mul(add(ACL_T, ACL_F), 0.5), chart_t=6.0, zoom=0.36)
+GRAFTS = [still(G1), still(G2), still(G3)]
+
+# 5. fixed at both ends: a chrome button on the outside of the thigh bone, a threaded screw turned into the shin tunnel
+# beside the graft
+B_AT = add(F_MOUTH, mul(F_DIR, 0.0006))  # on the outer surface of the thigh bone, over the tunnel
+BUTTON = {"name": "Thigh button", "shape": "plate", "kind": "chrome", "from": xyz(*add(B_AT, (0.0, -0.0065, 0.0))),
+          "to": xyz(*add(B_AT, (0.0, 0.0065, 0.0))), "width": 0.0120, "thick": 0.0032, "screws": 0,
+          "facing": [round(v, 3) for v in F_DIR], "at": 0.5, "dur": 0.9, "slide": [round(v, 4) for v in mul(F_DIR, 0.03)]}
+NUDGE = unit((T_DIR[2], 0.0, -T_DIR[0]))  # across the tunnel: the screw sits beside the graft, pressing it to the wall
+SCREW = rod("Shin screw", add(add(T_MOUTH, mul(T_DIR, 0.004)), mul(NUDGE, 0.0050)),
+            add(add(T_MOUTH, mul(T_DIR, -0.026)), mul(NUDGE, 0.0050)), 0.0024, 2.0, 1.6, mul(T_DIR, 0.03),
+            kind="titanium", spin=2.5)
+SCREW["shape"], SCREW["thread"], SCREW["pitch"] = "screw", 0.0012, 0.0030
+FIXED = knee_show(JOINT, TUNS + GRAFTS + [BUTTON, SCREW], pin=T_MOUTH, chart_t=4.0, zoom=0.36)
+
+# 6. months later: the graft remodels into living ligament, the knee whole again
+HEAL = knee_show(JOINT + ["Patella.r"], TUNS + GRAFTS + [still(BUTTON), still(SCREW)], pin=ACL_T, chart_t=5.0,
+                 tint=[{"parts": ["Graft", "Graft across", "Graft top"], "to": [0.86, 0.80, 0.66], "at": [0.8, 5.0]}])
 
 ACL = {
     "id": "fmt-types-103",
@@ -137,22 +173,21 @@ ACL = {
         ty("graft", "TAKE A GRAFT", ["Take a graft", "your own tendon"],
            ["Take a graft. The surgeon removes a strip of the patient's own tendon,",
             "often from just below the kneecap, or from the hamstring."], GRAFT),
-        ty("tunnels", "TUNNELS", ["Drill tunnels", "thigh bone and shin"],
-           ["Tunnels. Small ones are drilled into the thigh bone and the shin bone,",
-            "at the spot where the old ligament attached."], TUNNELS),
+        ty("tunnels", "DRILL TUNNELS", ["Drill tunnels", "shin and thigh bone"],
+           ["Drill tunnels. One goes up through the shin bone,", "another into the thigh bone,",
+            "right where the old ligament attached."], TUNNELS),
         ty("pull", "PULL IT THROUGH", ["Pull it through", "where the old one ran"],
-           ["Pull it through. The graft is threaded up the shin tunnel,",
+           ["Pull it through. A stitch pulls the graft up the shin tunnel,",
             "across the joint, and into the thigh tunnel."], PULL),
-        ty("fixed", "FIXED", ["Fix both ends", "often screw or button"],
-           ["Fixed. Each end is held in place, often by a screw or a small button."], FIXED),
+        ty("fixed", "FIX BOTH ENDS", ["Fix both ends", "often screw or button"],
+           ["Fix both ends. Each end is held in place, often by a small button or a screw."], FIXED),
         ty("heal", "HEALING", ["Months to heal", "living ligament"],
            ["Healing. Over the months, the body turns the graft into living ligament.",
             "That's why getting back to sport usually takes six to twelve months."], HEAL),
     ],
     "flash": ["torn", "graft", "tunnels", "pull", "fixed"],
-    "outro": ["Have you or a teammate had this done?",
-              "Save this for your ortho unit, and follow for the next one.",
-              "Send this to the friend who tore their ACL."],
+    "outro": ["Send this to the friend who tore their ACL."],
+    "end_seconds": 1.5,
     "grid_title": "REBUILDING AN ACL",
     "send": "Send this to the friend who tore their ACL 🦵",
     "credit": CREDIT, "hashtags": ["#acl", "#aclsurgery", "#anatomy", "#kneeinjury", "#orthopedics"],
@@ -162,24 +197,29 @@ ACL = {
            "surgery (here is what they did to your knee), and the closing chart is a six-step study sheet.",
     "why": "A full ACL tear usually can't heal on its own, so it is usually replaced with a graft instead of being stitched. "
            "The surgeon takes a graft: a strip of the patient's own patellar tendon (below the kneecap) or a hamstring "
-           "tendon. Tunnels are drilled in the thigh bone and the shin bone where the old ligament was attached, the "
-           "graft is pulled through them across the joint, and each end is held in place, often by a screw or a small button. Over "
-           "the following months the graft remodels into living ligament, which is why getting back to sport usually takes six to twelve "
-           "months. This video shows what doctors do; it is not medical advice.",
+           "tendon. Tunnels are drilled in the shin bone and the thigh bone where the old ligament was attached, a stitch "
+           "pulls the graft through them across the joint, and each end is held in place, often by a small button or a "
+           "screw. Over the following months the graft remodels into living ligament, which is why getting back to sport "
+           "usually takes six to twelve months. This video shows what doctors do; it is not medical advice.",
     "sources": ["https://www.orthoinfo.org/en/diseases--conditions/anterior-cruciate-ligament-acl-injuries/", "https://www.orthoinfo.org/en/treatment/acl-injury-does-it-require-surgery/", "https://pubmed.ncbi.nlm.nih.gov/38296430/"],
-    "caption_extra": "Follow for the next one 👀", "experiment": EXPERIMENT, "value": True, "goal": "study",
+    "caption_extra": "Save this for your ortho unit, and follow for the next one 👀", "experiment": EXPERIMENT,
+    "value": True, "goal": "study",
     "scene": "parts", "flash_close": True, "line_gap": 0.32, "caption_clear": True,
 }
 
 # =================================================================== fmt-types-104: a broken thigh bone, nailed
+# Dec 17 (Yashas's review): the rod must POP: polished chrome with its own studio reflection, a cool rim and a light
+# sweep (render/types_scene.py "surgery" block) against the see-through bone, never the flat yellow "lit"; a reaming
+# step with a spinning fluted reamer; an orthopedic-surgeon hook; ONE closing line and a short end screen.
 R_TOP, R_BOT = (-0.1120, 0.0080, 0.8600), (-0.0795, 0.0125, 0.4800)  # the rod's axis, down the middle of the shaft
 UP = unit(tuple(a - b for a, b in zip(R_TOP, R_BOT)))
+R_LEN = math.dist(R_TOP, R_BOT)
 FOCUS_F = xyz(-0.095, 0.010, 0.68)
 FEMUR = ["Femur.r"]
 
 
 def femur_show(props=(), tears=True, gap=0.005, lit=(), hurt=True, pin=(-0.095, 0.010, 0.70), zoom=0.5, chart_t=3.0,
-               ghost=True, arrows=None, **kw):
+               ghost=True, alpha=0.22, **kw):
     s = old("break_leg", "femur")
     s.pop("hurt", None)
     s.update({"parts": FEMUR, "orient": [0, 0, 25], "frame": [[-0.16, -0.06, 0.42], [0.0, 0.09, 1.02]],
@@ -192,68 +232,83 @@ def femur_show(props=(), tears=True, gap=0.005, lit=(), hurt=True, pin=(-0.095, 
     else:
         s.pop("tears")
     if ghost:
-        s.update({"ghost": ["Femur.r"], "ghost_alpha": 0.35})
-    if arrows:
-        s["arrows"] = arrows
+        s.update({"ghost": ["Femur.r"], "ghost_alpha": alpha})
     s.update(kw)
     return s
 
 
-ROD = rod("Rod", R_TOP, R_BOT, 0.0052, 0.6, 1.8, mul(UP, 0.30))
-ROD_IN = ROD | {"at": 0.0, "dur": 0.01, "slide": [0, 0, 0]}
-SCREWS = [rod(f"Lock screw {i + 1}", (-0.1140, 0.0115, z), (-0.0560, 0.0115, z), 0.0019, at, 0.5, (-0.035, 0, 0), head=0.0036)
-          for i, (z, at) in enumerate(((0.76, 0.5), (0.565, 1.5), (0.525, 2.3)))]
-SCREWS_IN = [x | {"at": 0.0, "dur": 0.01, "slide": [0, 0, 0]} for x in SCREWS]
+# the reamer: a long smooth shaft with a fluted head, spinning down the canal from the top of the bone; the widened
+# canal (dark red) grows behind its head; then it backs out
+REAM_TIP = add(R_BOT, mul(UP, 0.03))
+REAM_LEN = R_LEN - 0.03
+REAMER = rod("Reamer", add(R_TOP, mul(UP, 0.16)), REAM_TIP, 0.0068, 0.3, 3.2, mul(UP, REAM_LEN), kind="chrome",
+             spin=3.5, leave=[4.6, 1.0])
+REAMER["shape"], REAMER["shank"], REAMER["turns"], REAMER["shank_r"] = "drill", 0.84, 3.0, 0.35
+CANAL = rod("Canal", R_TOP, REAM_TIP, 0.0052, 0.3, 0.01, (0, 0, 0), kind="tunnel", grow=[0.3, 3.5])
+CANAL["dur"] = 3.2  # grows with the reamer's head (the same ease as its slide)
+
+ROD = rod("Rod", R_TOP, R_BOT, 0.0060, 0.5, 2.2, mul(UP, 0.30), kind="chrome", sweep=[2.9, 1.3])
+ROD_IN = still(ROD) | {"sweep": [1.2, 1.3]}
+SCREWS = [rod(f"Lock screw {i + 1}", (-0.1150, 0.0115, z), (-0.0560, 0.0115, z), 0.0019, at, 0.6, (-0.035, 0, 0),
+              head=0.0040, kind="titanium", spin=2.0)
+          for i, (z, at) in enumerate(((0.76, 0.5), (0.565, 1.6), (0.525, 2.4)))]
+for x in SCREWS:
+    x["shape"], x["thread"], x["pitch"] = "screw", 0.0009, 0.0028
+SCREWS_IN = [still(x) for x in SCREWS]
 LOCK_NAMES = [x["name"] for x in SCREWS]
 
 B_BROKEN = femur_show(gap=0.014, chart_t=1.0, ghost=False)
 B_ALIGN = femur_show(gap=0.0012, chart_t=1.0, ghost=False)
-B_ROD = femur_show([ROD], gap=0.0012, hurt=False, lit=["Rod"], pin=(-0.1, 0.01, 0.80), chart_t=3.0)
-B_LOCK = femur_show([ROD_IN] + SCREWS, gap=0.0012, hurt=False, lit=LOCK_NAMES, pin=(-0.1, 0.0115, 0.76), chart_t=3.2)
-B_LOAD = femur_show([ROD_IN] + SCREWS_IN, gap=0.0012, lit=["Rod"], pin=(-0.1, 0.01, 0.80), chart_t=1.8, hurt=False)
-B_HEAL = femur_show([ROD_IN] + SCREWS_IN, tears=False, lit=[], pin=(-0.1, 0.01, 0.80), chart_t=4.0, hurt=False)
+B_REAM = femur_show([CANAL, REAMER], gap=0.0012, hurt=False, pin=(-0.1, 0.01, 0.80), chart_t=2.6)
+B_ROD = femur_show([ROD], gap=0.0012, hurt=False, pin=(-0.1, 0.01, 0.80), chart_t=3.0)
+B_LOCK = femur_show([ROD_IN | {"sweep": [3.2, 1.2]}] + SCREWS, gap=0.0012, hurt=False, pin=(-0.1, 0.0115, 0.76), chart_t=3.2)
+B_LOAD = femur_show([ROD_IN] + SCREWS_IN, gap=0.0012, pin=(-0.1, 0.01, 0.80), chart_t=1.8, hurt=False)
+B_HEAL = femur_show([ROD_IN] + SCREWS_IN, tears=False, pin=(-0.1, 0.01, 0.80), chart_t=4.0, hurt=False)
 
 FEMUR_ITEM = {
     "id": "fmt-types-104",
-    "title": "How doctors fix a broken thigh bone in 6 steps",
+    "title": "How orthopedic surgeons fix a snapped thigh bone in 7 steps",
     "question": "Do you know anyone with a rod in their leg?",
-    "hook": "This is how doctors fix a broken thigh bone.",
-    "hook_title": "HOW DOCTORS FIX A BROKEN FEMUR",
-    "intro": "6 steps.",
+    "hook": "This is how [orthopedic](ˌɔːɹθəpˈiːdɪk) surgeons fix a snapped thigh bone.",
+    "hook_title": "HOW SURGEONS FIX A SNAPPED FEMUR",
+    "intro": "7 steps.",
     "types": [
         ty("broken", "BROKEN FEMUR", ["Broken femur", "strongest bone"],
            ["Broken thigh bone. The femur is your strongest bone,", "so a break through its shaft is a big injury."],
            B_BROKEN, "snap"),
         ty("align", "LINE IT UP", ["Line it up", "ends realigned"],
            ["Line it up. The surgeon lines the two broken ends back up."], B_ALIGN),
+        ty("ream", "REAM IT", ["Ream it", "widen the canal"],
+           ["Ream it. A spinning reamer often widens", "the hollow middle of the bone, so the rod fits."], B_REAM),
         ty("rod", "SLIDE IN A ROD", ["Slide in a rod", "down the middle"],
            ["Slide in a rod. A long metal rod goes down the hollow middle of the bone,", "across the break."], B_ROD),
         ty("lock", "LOCK IT", ["Lock it", "above and below"],
            ["Lock it. Screws above and below hold the rod,", "which helps stop the bone twisting or shortening."], B_LOCK),
-        ty("load", "LOAD IT", ["Load it", "rod shares the weight"],
+        ty("load", "LOAD IT", ["Load it", "rod shares weight"],
            ["Load it. The rod shares the weight with the bone,", "so people can often start putting weight on the leg early."], B_LOAD),
         ty("heal", "HEALING", ["Healing", "bone grows around it"],
            ["Healing. New bone grows around the break over the months,", "and the rod is often left in place."], B_HEAL),
     ],
-    "flash": ["broken", "align", "rod", "lock", "load"],
-    "outro": ["Do you know anyone with a rod in their leg?",
-              "Save this for your ortho unit, and follow for the next one.",
-              "Send this to the friend who keeps breaking things."],
+    "flash": ["broken", "ream", "rod", "lock", "load"],
+    "outro": ["Send this to a friend who wants to be a bone surgeon."],
+    "end_seconds": 1.5,
     "grid_title": "FIXING A BROKEN FEMUR",
-    "send": "Send this to the friend who keeps breaking things 🦴",
-    "credit": CREDIT, "hashtags": ["#femur", "#brokenbone", "#anatomy", "#orthopedics", "#surgery"],
+    "send": "Send this to a friend who wants to be a bone surgeon 🦴",
+    "credit": CREDIT, "hashtags": ["#femur", "#orthopedics", "#anatomy", "#brokenbone", "#surgery"],
     "music": "ambient-3",
-    "for": "Ortho, PT, EMT and pre-med students, and anyone who knows someone with metal in their leg: the thigh bone "
-           "rod is the best-known fracture surgery. They send it to the friend who is always injured or has a rod "
-           "(here is what is inside it), and the closing chart is a six-step study sheet.",
-    "why": "The femur is the strongest bone in the body, so a break through its shaft is a serious injury. Surgeons "
-           "line the broken ends up, slide a long metal rod (an intramedullary nail) down the hollow marrow canal "
-           "across the break, and lock it with screws above and below which helps stop the bone twisting or shortening. The rod "
-           "shares the load with the bone, so people can often begin putting weight on the leg early. New bone grows "
-           "around the break over the months, and the rod is often left in place. This video shows what doctors do; it is "
-           "not medical advice.",
+    "for": "Pre-med, PT, EMT and ortho-curious students, and anyone who knows someone with metal in their leg: the "
+           "thigh-bone rod is the best-known fracture surgery, shown the way an orthopedic surgeon does it. They send it "
+           "to the friend who wants to be a bone surgeon (or the one with a rod in their leg), and the closing chart is "
+           "a seven-step study sheet.",
+    "why": "The femur is the strongest bone in the body, so a break through its shaft is a serious injury. Orthopedic "
+           "surgeons line the broken ends up, often widen the hollow marrow canal with a spinning reamer, slide a long "
+           "metal rod (an intramedullary nail) down the canal across the break, and lock it with screws above and below, "
+           "which helps stop the bone twisting or shortening. The rod shares the load with the bone, so people can often "
+           "begin putting weight on the leg early. New bone grows around the break over the months, and the rod is often "
+           "left in place. This video shows what surgeons do; it is not medical advice.",
     "sources": ["https://www.orthoinfo.org/en/diseases--conditions/femur-shaft-fractures-broken-thighbone/"],
-    "caption_extra": "Follow for the next one 👀", "experiment": EXPERIMENT, "value": True, "goal": "study",
+    "caption_extra": "Save this for your ortho exam, and follow for the next one 👀", "experiment": EXPERIMENT,
+    "value": True, "goal": "study",
     "scene": "parts", "flash_close": True, "line_gap": 0.32, "caption_clear": True,
     "skip_intro": True,  # Dec 16: opens straight on the claim (103 keeps its intro as the baseline; docs/EXPERIMENTS.md)
 }
@@ -267,7 +322,7 @@ def main():
         item = {k: item[k] for k in ("id", "scene", "for", "experiment", "title", "question", "hook", "hook_title", "intro",
                                      "flash", "flash_close", "types", "outro", "grid_title", "why", "hashtags", "sources",
                                      "credit", "send", "music", "caption_extra", "goal", "value", "line_gap", "caption_clear",
-                                     "skip_intro") if k in item}
+                                     "skip_intro", "end_seconds", "end_on_shot") if k in item}
         item["hook_shows"] = ITEMS[name].get("hook_shows", {})
         if not item["hook_shows"]:
             del item["hook_shows"]

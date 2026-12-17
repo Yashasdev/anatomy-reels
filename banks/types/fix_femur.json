@@ -2,16 +2,16 @@
  {
   "id": "fmt-types-104",
   "scene": "parts",
-  "for": "Ortho, PT, EMT and pre-med students, and anyone who knows someone with metal in their leg: the thigh bone rod is the best-known fracture surgery. They send it to the friend who is always injured or has a rod (here is what is inside it), and the closing chart is a six-step study sheet.",
+  "for": "Pre-med, PT, EMT and ortho-curious students, and anyone who knows someone with metal in their leg: the thigh-bone rod is the best-known fracture surgery, shown the way an orthopedic surgeon does it. They send it to the friend who wants to be a bone surgeon (or the one with a rod in their leg), and the closing chart is a seven-step study sheet.",
   "experiment": "how doctors fix it",
-  "title": "How doctors fix a broken thigh bone in 6 steps",
+  "title": "How orthopedic surgeons fix a snapped thigh bone in 7 steps",
   "question": "Do you know anyone with a rod in their leg?",
-  "hook": "This is how doctors fix a broken thigh bone.",
-  "hook_title": "HOW DOCTORS FIX A BROKEN FEMUR",
-  "intro": "6 steps.",
+  "hook": "This is how [orthopedic](ˌɔːɹθəpˈiːdɪk) surgeons fix a snapped thigh bone.",
+  "hook_title": "HOW SURGEONS FIX A SNAPPED FEMUR",
+  "intro": "7 steps.",
   "flash": [
    "broken",
-   "align",
+   "ream",
    "rod",
    "lock",
    "load"
@@ -258,6 +258,196 @@
     }
    },
    {
+    "name": "ream",
+    "label": "REAM IT",
+    "chart": [
+     "Ream it",
+     "widen the canal"
+    ],
+    "sound": "none",
+    "lines": [
+     "Ream it. A spinning reamer often widens",
+     "the hollow middle of the bone, so the rod fits."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Femur.r"
+     ],
+     "orient": [
+      0,
+      0,
+      25
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.42
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         10,
+         -6
+        ],
+        [
+         1.8,
+         0,
+         10,
+         -6
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Femur.r",
+       "at": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0.2,
+        0.3,
+        1
+       ],
+       "jagged": 0.0024,
+       "seed": 11,
+       "gap": 0.0012,
+       "delay": 0.05,
+       "chips": 24,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "lit": [],
+     "pin": {
+      "xyz": [
+       -0.1,
+       0.01,
+       0.8
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 2.6,
+     "focus": {
+      "xyz": [
+       -0.095,
+       0.01,
+       0.68
+      ]
+     },
+     "props": [
+      {
+       "name": "Canal",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.112,
+         0.008,
+         0.86
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0821,
+         0.0121,
+         0.5099
+        ]
+       },
+       "radius": 0.0052,
+       "head": 0.0,
+       "at": 0.3,
+       "dur": 3.2,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        0.3,
+        3.5
+       ]
+      },
+      {
+       "name": "Reamer",
+       "shape": "drill",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.1256,
+         0.0061,
+         1.0194
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0821,
+         0.0121,
+         0.5099
+        ]
+       },
+       "radius": 0.0068,
+       "head": 0.0,
+       "at": 0.3,
+       "dur": 3.2,
+       "slide": [
+        -0.0299,
+        -0.0041,
+        0.3501
+       ],
+       "spin": 3.5,
+       "leave": [
+        4.6,
+        1.0
+       ],
+       "shank": 0.84,
+       "turns": 3.0,
+       "shank_r": 0.35
+      }
+     ],
+     "clear_parts": [
+      "Femur.r"
+     ],
+     "ghost": [
+      "Femur.r"
+     ],
+     "ghost_alpha": 0.22
+    }
+   },
+   {
     "name": "rod",
     "label": "SLIDE IN A ROD",
     "chart": [
@@ -351,9 +541,7 @@
        ]
       }
      ],
-     "lit": [
-      "Rod"
-     ],
+     "lit": [],
      "pin": {
       "xyz": [
        -0.1,
@@ -374,7 +562,7 @@
       {
        "name": "Rod",
        "shape": "rod",
-       "kind": "metal",
+       "kind": "chrome",
        "from": {
         "xyz": [
          -0.112,
@@ -389,14 +577,18 @@
          0.48
         ]
        },
-       "radius": 0.0052,
+       "radius": 0.006,
        "head": 0.0,
-       "at": 0.6,
-       "dur": 1.8,
+       "at": 0.5,
+       "dur": 2.2,
        "slide": [
         -0.0256,
         -0.0035,
         0.2989
+       ],
+       "sweep": [
+        2.9,
+        1.3
        ]
       }
      ],
@@ -406,7 +598,7 @@
      "ghost": [
       "Femur.r"
      ],
-     "ghost_alpha": 0.35
+     "ghost_alpha": 0.22
     }
    },
    {
@@ -503,11 +695,7 @@
        ]
       }
      ],
-     "lit": [
-      "Lock screw 1",
-      "Lock screw 2",
-      "Lock screw 3"
-     ],
+     "lit": [],
      "pin": {
       "xyz": [
        -0.1,
@@ -528,7 +716,7 @@
       {
        "name": "Rod",
        "shape": "rod",
-       "kind": "metal",
+       "kind": "chrome",
        "from": {
         "xyz": [
          -0.112,
@@ -543,7 +731,7 @@
          0.48
         ]
        },
-       "radius": 0.0052,
+       "radius": 0.006,
        "head": 0.0,
        "at": 0.0,
        "dur": 0.01,
@@ -551,15 +739,19 @@
         0,
         0,
         0
+       ],
+       "sweep": [
+        3.2,
+        1.2
        ]
       },
       {
        "name": "Lock screw 1",
-       "shape": "rod",
-       "kind": "metal",
+       "shape": "screw",
+       "kind": "titanium",
        "from": {
         "xyz": [
-         -0.114,
+         -0.115,
          0.0115,
          0.76
         ]
@@ -572,22 +764,25 @@
         ]
        },
        "radius": 0.0019,
-       "head": 0.0036,
+       "head": 0.004,
        "at": 0.5,
-       "dur": 0.5,
+       "dur": 0.6,
        "slide": [
         -0.035,
         0,
         0
-       ]
+       ],
+       "spin": 2.0,
+       "thread": 0.0009,
+       "pitch": 0.0028
       },
       {
        "name": "Lock screw 2",
-       "shape": "rod",
-       "kind": "metal",
+       "shape": "screw",
+       "kind": "titanium",
        "from": {
         "xyz": [
-         -0.114,
+         -0.115,
          0.0115,
          0.565
         ]
@@ -600,22 +795,25 @@
         ]
        },
        "radius": 0.0019,
-       "head": 0.0036,
-       "at": 1.5,
-       "dur": 0.5,
+       "head": 0.004,
+       "at": 1.6,
+       "dur": 0.6,
        "slide": [
         -0.035,
         0,
         0
-       ]
+       ],
+       "spin": 2.0,
+       "thread": 0.0009,
+       "pitch": 0.0028
       },
       {
        "name": "Lock screw 3",
-       "shape": "rod",
-       "kind": "metal",
+       "shape": "screw",
+       "kind": "titanium",
        "from": {
         "xyz": [
-         -0.114,
+         -0.115,
          0.0115,
          0.525
         ]
@@ -628,14 +826,17 @@
         ]
        },
        "radius": 0.0019,
-       "head": 0.0036,
-       "at": 2.3,
-       "dur": 0.5,
+       "head": 0.004,
+       "at": 2.4,
+       "dur": 0.6,
        "slide": [
         -0.035,
         0,
         0
-       ]
+       ],
+       "spin": 2.0,
+       "thread": 0.0009,
+       "pitch": 0.0028
       }
      ],
      "clear_parts": [
@@ -644,7 +845,7 @@
      "ghost": [
       "Femur.r"
      ],
-     "ghost_alpha": 0.35
+     "ghost_alpha": 0.22
     }
    },
    {
@@ -652,7 +853,7 @@
     "label": "LOAD IT",
     "chart": [
      "Load it",
-     "rod shares the weight"
+     "rod shares weight"
     ],
     "sound": "none",
     "lines": [
@@ -741,9 +942,7 @@
        ]
       }
      ],
-     "lit": [
-      "Rod"
-     ],
+     "lit": [],
      "pin": {
       "xyz": [
        -0.1,
@@ -764,7 +963,7 @@
       {
        "name": "Rod",
        "shape": "rod",
-       "kind": "metal",
+       "kind": "chrome",
        "from": {
         "xyz": [
          -0.112,
@@ -779,7 +978,7 @@
          0.48
         ]
        },
-       "radius": 0.0052,
+       "radius": 0.006,
        "head": 0.0,
        "at": 0.0,
        "dur": 0.01,
@@ -787,15 +986,19 @@
         0,
         0,
         0
+       ],
+       "sweep": [
+        1.2,
+        1.3
        ]
       },
       {
        "name": "Lock screw 1",
-       "shape": "rod",
-       "kind": "metal",
+       "shape": "screw",
+       "kind": "titanium",
        "from": {
         "xyz": [
-         -0.114,
+         -0.115,
          0.0115,
          0.76
         ]
@@ -808,22 +1011,24 @@
         ]
        },
        "radius": 0.0019,
-       "head": 0.0036,
+       "head": 0.004,
        "at": 0.0,
        "dur": 0.01,
        "slide": [
         0,
         0,
         0
-       ]
+       ],
+       "thread": 0.0009,
+       "pitch": 0.0028
       },
       {
        "name": "Lock screw 2",
-       "shape": "rod",
-       "kind": "metal",
+       "shape": "screw",
+       "kind": "titanium",
        "from": {
         "xyz": [
-         -0.114,
+         -0.115,
          0.0115,
          0.565
         ]
@@ -836,22 +1041,24 @@
         ]
        },
        "radius": 0.0019,
-       "head": 0.0036,
+       "head": 0.004,
        "at": 0.0,
        "dur": 0.01,
        "slide": [
         0,
         0,
         0
-       ]
+       ],
+       "thread": 0.0009,
+       "pitch": 0.0028
       },
       {
        "name": "Lock screw 3",
-       "shape": "rod",
-       "kind": "metal",
+       "shape": "screw",
+       "kind": "titanium",
        "from": {
         "xyz": [
-         -0.114,
+         -0.115,
          0.0115,
          0.525
         ]
@@ -864,14 +1071,16 @@
         ]
        },
        "radius": 0.0019,
-       "head": 0.0036,
+       "head": 0.004,
        "at": 0.0,
        "dur": 0.01,
        "slide": [
         0,
         0,
         0
-       ]
+       ],
+       "thread": 0.0009,
+       "pitch": 0.0028
       }
      ],
      "clear_parts": [
@@ -880,7 +1089,7 @@
      "ghost": [
       "Femur.r"
      ],
-     "ghost_alpha": 0.35
+     "ghost_alpha": 0.22
     }
    },
    {
@@ -971,7 +1180,7 @@
       {
        "name": "Rod",
        "shape": "rod",
-       "kind": "metal",
+       "kind": "chrome",
        "from": {
         "xyz": [
          -0.112,
@@ -986,7 +1195,7 @@
          0.48
         ]
        },
-       "radius": 0.0052,
+       "radius": 0.006,
        "head": 0.0,
        "at": 0.0,
        "dur": 0.01,
@@ -994,15 +1203,19 @@
         0,
         0,
         0
+       ],
+       "sweep": [
+        1.2,
+        1.3
        ]
       },
       {
        "name": "Lock screw 1",
-       "shape": "rod",
-       "kind": "metal",
+       "shape": "screw",
+       "kind": "titanium",
        "from": {
         "xyz": [
-         -0.114,
+         -0.115,
          0.0115,
          0.76
         ]
@@ -1015,22 +1228,24 @@
         ]
        },
        "radius": 0.0019,
-       "head": 0.0036,
+       "head": 0.004,
        "at": 0.0,
        "dur": 0.01,
        "slide": [
         0,
         0,
         0
-       ]
+       ],
+       "thread": 0.0009,
+       "pitch": 0.0028
       },
       {
        "name": "Lock screw 2",
-       "shape": "rod",
-       "kind": "metal",
+       "shape": "screw",
+       "kind": "titanium",
        "from": {
         "xyz": [
-         -0.114,
+         -0.115,
          0.0115,
          0.565
         ]
@@ -1043,22 +1258,24 @@
         ]
        },
        "radius": 0.0019,
-       "head": 0.0036,
+       "head": 0.004,
        "at": 0.0,
        "dur": 0.01,
        "slide": [
         0,
         0,
         0
-       ]
+       ],
+       "thread": 0.0009,
+       "pitch": 0.0028
       },
       {
        "name": "Lock screw 3",
-       "shape": "rod",
-       "kind": "metal",
+       "shape": "screw",
+       "kind": "titanium",
        "from": {
         "xyz": [
-         -0.114,
+         -0.115,
          0.0115,
          0.525
         ]
@@ -1071,14 +1288,16 @@
         ]
        },
        "radius": 0.0019,
-       "head": 0.0036,
+       "head": 0.004,
        "at": 0.0,
        "dur": 0.01,
        "slide": [
         0,
         0,
         0
-       ]
+       ],
+       "thread": 0.0009,
+       "pitch": 0.0028
       }
      ],
      "clear_parts": [
@@ -1087,35 +1306,34 @@
      "ghost": [
       "Femur.r"
      ],
-     "ghost_alpha": 0.35
+     "ghost_alpha": 0.22
     }
    }
   ],
   "outro": [
-   "Do you know anyone with a rod in their leg?",
-   "Save this for your ortho unit, and follow for the next one.",
-   "Send this to the friend who keeps breaking things."
+   "Send this to a friend who wants to be a bone surgeon."
   ],
   "grid_title": "FIXING A BROKEN FEMUR",
-  "why": "The femur is the strongest bone in the body, so a break through its shaft is a serious injury. Surgeons line the broken ends up, slide a long metal rod (an intramedullary nail) down the hollow marrow canal across the break, and lock it with screws above and below which helps stop the bone twisting or shortening. The rod shares the load with the bone, so people can often begin putting weight on the leg early. New bone grows around the break over the months, and the rod is often left in place. This video shows what doctors do; it is not medical advice.",
+  "why": "The femur is the strongest bone in the body, so a break through its shaft is a serious injury. Orthopedic surgeons line the broken ends up, often widen the hollow marrow canal with a spinning reamer, slide a long metal rod (an intramedullary nail) down the canal across the break, and lock it with screws above and below, which helps stop the bone twisting or shortening. The rod shares the load with the bone, so people can often begin putting weight on the leg early. New bone grows around the break over the months, and the rod is often left in place. This video shows what surgeons do; it is not medical advice.",
   "hashtags": [
    "#femur",
-   "#brokenbone",
-   "#anatomy",
    "#orthopedics",
+   "#anatomy",
+   "#brokenbone",
    "#surgery"
   ],
   "sources": [
    "https://www.orthoinfo.org/en/diseases--conditions/femur-shaft-fractures-broken-thighbone/"
   ],
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
-  "send": "Send this to the friend who keeps breaking things 🦴",
+  "send": "Send this to a friend who wants to be a bone surgeon 🦴",
   "music": "ambient-3",
-  "caption_extra": "Follow for the next one 👀",
+  "caption_extra": "Save this for your ortho exam, and follow for the next one 👀",
   "goal": "study",
   "value": true,
   "line_gap": 0.32,
   "caption_clear": true,
-  "skip_intro": true
+  "skip_intro": true,
+  "end_seconds": 1.5
  }
 ]
