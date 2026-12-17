@@ -288,8 +288,28 @@ def test_hook_shows_are_pills_with_labels_that_fit():
     for q in ITEMS:
         for n, h in q.get("hook_shows", {}).items():
             assert n in q["flash"] and n not in {t["name"] for t in q["types"]}
+            if "of" in h:
+                continue  # a copy of a type's shot (test_hook_copies_only_change_what_clears_the_captions)
             assert h["show"]["model"] == "pills" and h["show"]["pin"]["part"] in ("Bottle I", "Bottle A")
             assert d.textlength(h["label"], font=types.LABEL(70)) < 480
+
+
+def test_hook_copies_only_change_what_clears_the_captions():
+    """Dec 16 (fmt-types-110): a hook show "of" a type is that type's shot, label and sound, except its "clear_parts"
+    (what the caption framing keeps clear: the lumbar spine, not the sacrum below it, so the montage's pins and yellow
+    labels sit under the big title) and no notes (the montage draws none). The type itself is untouched."""
+    for q in ITEMS:
+        by = {t["name"]: t for t in q["types"]}
+        for n, h in q.get("hook_shows", {}).items():
+            if "of" not in h:
+                continue
+            t = by[h["of"]]
+            assert h["label"] == t["label"] and h["sound"] == t["sound"]
+            assert h["show"]["organ"] == {"notes": []} and set(h["show"]["clear_parts"]) <= set(h["show"]["parts"]) | {
+                b["name"] for b in h["show"].get("blobs", [])}
+            same = {k: v for k, v in h["show"].items() if k not in ("clear_parts", "organ")}
+            assert same == {k: v for k, v in t["show"].items() if k not in ("clear_parts", "organ")}
+            assert "clear_parts" not in t["show"] or t["show"]["clear_parts"] != h["show"]["clear_parts"]
 
 
 def test_new_scene_blocks_stay_out_of_older_videos_keys():

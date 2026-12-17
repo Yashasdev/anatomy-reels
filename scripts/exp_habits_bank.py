@@ -359,6 +359,24 @@ SOURCES = {  # what the blind fact-check opened and confirmed (~/.anatomy-studio
                       "https://europepmc.org/article/MED/3589804",
                       "https://chiro.org/Graphics_Box_PEDS/ABSTRACTS/Effect_of_Backpacks_on_the_Lumbar_Spine.shtml"],
 }
+
+
+def hook_copies(q, subject):
+    """Dec 16 review fix (fmt-types-110): the hook montage plays copies of the type shots ("hook_shows", each "of" its
+    type) that count only `subject` (and the shot's own blobs) as what must clear the captions. With the whole column
+    counted, the sacrum and tailbone made the "clear" framing push each picture up until the pin, and its yellow
+    "1/5 ..." label, sat behind the big title. The types themselves keep their framing."""
+    out = {}
+    for t in q["types"]:
+        s = t["show"]
+        out[t["name"] + "_hook"] = {"of": t["name"], "label": t["label"], "sound": t["sound"],
+                                    "show": {**s, "clear_parts": subject + [b["name"] for b in s.get("blobs", [])],
+                                             "organ": {"notes": []}}}
+    q["hook_shows"] = out
+    q["flash"] = [n + "_hook" for n in q["flash"]]
+
+
+hook_copies(BACK[1], ["Vertebra L1", "Vertebra L2", "Vertebra L3", "Vertebra L4", "Vertebra L5"])
 ITEMS = [KNEES, BACK]
 
 if __name__ == "__main__":
