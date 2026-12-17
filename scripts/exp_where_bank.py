@@ -264,9 +264,10 @@ def hook_copies(q, still):
             continue
         s = t["show"]
         show = {**s, "clear_parts": list(s["lit"]), "organ": {"notes": []}}
+        out[t["name"] + "_hook"] = {"of": t["name"], "label": t["label"], "sound": t["sound"], "show": show}
         if t["name"] in still:
             show.update(moves=[], zoom=still[t["name"]])
-        out[t["name"] + "_hook"] = {"of": t["name"], "label": t["label"], "sound": t["sound"], "show": show}
+            out[t["name"] + "_hook"]["still"] = True
     q["hook_shows"] = out
     q["flash"] = [n + "_hook" for n in q["flash"]]
 
