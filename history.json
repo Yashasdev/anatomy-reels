@@ -3994,17 +3994,20 @@
   {
     "slot": "2026-12-17T20:00:00-05:00",
     "day": 239,
-    "id": "spine-10",
-    "organ": "spine",
-    "title": "The Spine",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-2000-spine-10.mp4",
-    "video_seconds": 23.01,
+    "id": "fmt-types-64",
+    "organ": null,
+    "title": "Sphenoid vs ethmoid: 8 skull bone names you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-2000-fmt-types-64.mp4",
+    "video_seconds": 75.2,
     "buffer": {
       "instagram": "6b230dcf55ab2eb5f0239369",
       "tiktok": "6b230dcfb6be098f593952c6"
     },
-    "music": "ambient-2",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-5",
+    "promoted": "2026-12-17",
+    "replaced": "spine-10"
   },
   {
     "slot": "2026-12-18T09:30:00-05:00",
