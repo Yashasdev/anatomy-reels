@@ -4082,31 +4082,37 @@
   {
     "slot": "2026-12-18T20:00:00-05:00",
     "day": 244,
-    "id": "spine-10",
-    "organ": "spine",
-    "title": "The Spine",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-2000-spine-10.mp4",
-    "video_seconds": 23.01,
+    "id": "fmt-types-110",
+    "organ": null,
+    "title": "5 everyday habits your lower back hates",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-2000-fmt-types-110.mp4",
+    "video_seconds": 64.97,
     "buffer": {
       "instagram": "6b243002b5fafaab5ff4e612",
       "tiktok": "6b243002311b9dd075de750c"
     },
-    "music": "ambient-2",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-1",
+    "promoted": "2026-12-17",
+    "replaced": "spine-10"
   },
   {
     "slot": "2026-12-19T09:30:00-05:00",
     "day": 245,
-    "id": "hand-10",
-    "organ": "hand",
-    "title": "The Hand",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-0930-hand-10.mp4",
-    "video_seconds": 21.2,
+    "id": "fmt-types-111",
+    "organ": null,
+    "title": "Guess the sport from the injury: 5 rounds",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-0930-fmt-types-111.mp4",
+    "video_seconds": 67.9,
     "buffer": {
       "instagram": "6b243004580079a4c63d3229",
       "tiktok": "6b243005311b9dd075de7510"
     },
-    "music": "house-5",
-    "look": "studio"
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-5",
+    "promoted": "2026-12-17",
+    "replaced": "hand-10"
   }
 ]
