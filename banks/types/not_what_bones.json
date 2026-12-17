@@ -12,10 +12,10 @@
   "intro": "5 bones, and what they really are.",
   "skip_intro": true,
   "flash": [
-   "kneecap",
-   "hyoid",
-   "collarbone",
-   "blade"
+   "kneecap_hook",
+   "hyoid_hook",
+   "collarbone_hook",
+   "blade_hook"
   ],
   "types": [
    {
@@ -28,7 +28,7 @@
     "sound": "none",
     "lines": [
      "Kneecap. People think it's attached to the knee bones.",
-     "No bone attaches to it. It sits inside the tendon of your thigh muscle.",
+     "It isn't fixed to any other bone. It sits inside your thigh tendon.",
      "That makes it a sesamoid bone."
     ],
     "show": {
@@ -495,6 +495,288 @@
   "line_gap": 0.32,
   "flash_close": true,
   "caption_clear": true,
-  "end_seconds": 1.0
+  "end_seconds": 1.0,
+  "hook_shows": {
+   "kneecap_hook": {
+    "of": "kneecap",
+    "label": "KNEECAP",
+    "sound": "none",
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [0, 0, 25],
+     "frame": [
+      [-0.14, -0.02, 0.32],
+      [-0.03, 0.07, 0.57]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [-0.088, 0.028, 0.455]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [1.0, 0, 0, 0],
+        [2.4, 50, 0, 0],
+        [3.6, 0, 0, 0],
+        [4.8, 50, 0, 0],
+        [6.0, 0, 0, 0]
+       ]
+      },
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [-0.088, 0.028, 0.455]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [1.0, 0, 0, 0],
+        [2.4, 35, 0, 0],
+        [3.6, 0, 0, 0],
+        [4.8, 35, 0, 0],
+        [6.0, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Patella.r"
+     ],
+     "pin": {
+      "part": "Patella.r",
+      "at": [0.5, 0.0, 0.5]
+     },
+     "focus": {
+      "part": "Patella.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": []
+     },
+     "bands": [
+      {
+       "name": "Thigh tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [0.5, 0.1, 0.95]
+       },
+       "to": {
+        "part": "Femur.r",
+        "at": [0.5, 0.0, 0.24]
+       },
+       "width": 0.022,
+       "thick": 0.0045,
+       "kind": "ligament"
+      },
+      {
+       "name": "Patellar tendon",
+       "from": {
+        "part": "Patella.r",
+        "at": [0.5, 0.1, 0.05]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [0.42, 0.0, 0.86]
+       },
+       "width": 0.022,
+       "thick": 0.0045,
+       "kind": "ligament"
+      }
+     ],
+     "clear_parts": [
+      "Patella.r"
+     ]
+    }
+   },
+   "hyoid_hook": {
+    "of": "hyoid",
+    "label": "HYOID",
+    "sound": "none",
+    "show": {
+     "model": "airway",
+     "parts": [
+      "Mandible",
+      "Hyoid bone",
+      "Thyroid cartilage",
+      "Cricoid cartilage",
+      "Trachea",
+      "Vertebra C3",
+      "Vertebra C4",
+      "Vertebra C5",
+      "Vertebra C6",
+      "Vertebra C7"
+     ],
+     "orient": [0, 0, 90],
+     "frame": [
+      [-0.06, -0.09, 1.4],
+      [0.06, 0.04, 1.6]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Hyoid bone",
+        "Thyroid cartilage",
+        "Cricoid cartilage",
+        "Trachea"
+       ],
+       "pivot": {
+        "xyz": [0.0, -0.02, 1.5]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [2.0, 0, 0, 0, 0, 0, 0],
+        [2.6, 0, 0, 0, 0, 0, 0.012],
+        [3.6, 0, 0, 0, 0, 0, 0.012],
+        [4.2, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Hyoid bone"
+     ],
+     "pin": {
+      "part": "Hyoid bone",
+      "at": [0.5, 0.0, 0.5]
+     },
+     "focus": {
+      "part": "Hyoid bone",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.6,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": []
+     },
+     "clear_parts": [
+      "Hyoid bone"
+     ]
+    }
+   },
+   "collarbone_hook": {
+    "of": "collarbone",
+    "label": "COLLARBONE",
+    "sound": "none",
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Manubrium of sternum",
+      "First rib.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [-90, 0, 0],
+     "frame": [
+      [-0.26, -0.12, 1.28],
+      [0.04, 0.12, 1.46]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Clavicle.r",
+        "Scapula.r",
+        "Humerus.r"
+       ],
+       "pivot": {
+        "xyz": [-0.022, -0.03, 1.41]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [1.0, 0, 0, 0],
+        [2.2, 0, 0, 10],
+        [3.4, 0, 0, -8],
+        [4.6, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Clavicle.r"
+     ],
+     "pin": {
+      "part": "Clavicle.r",
+      "at": [0.5, 0.5, 0.9]
+     },
+     "focus": {
+      "part": "Clavicle.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.6,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": []
+     },
+     "clear_parts": [
+      "Clavicle.r"
+     ]
+    }
+   },
+   "blade_hook": {
+    "of": "blade",
+    "label": "SHOULDER BLADE",
+    "sound": "none",
+    "show": {
+     "model": "skeleton",
+     "parts": [
+      "First rib.r",
+      "Second rib.r",
+      "Third rib.r",
+      "Fourth rib.r",
+      "Fifth rib.r",
+      "Sixth rib.r",
+      "Seventh rib.r",
+      "Eighth rib.r",
+      "Vertebra T1",
+      "Vertebra T2",
+      "Vertebra T3",
+      "Vertebra T4",
+      "Vertebra T5",
+      "Vertebra T6",
+      "Vertebra T7",
+      "Vertebra T8",
+      "Vertebra T9",
+      "Scapula.r",
+      "Clavicle.r",
+      "Humerus.r"
+     ],
+     "orient": [0, 0, 180],
+     "frame": [
+      [-0.2, -0.02, 1.15],
+      [0.04, 0.14, 1.46]
+     ],
+     "moves": [],
+     "lit": [
+      "Scapula.r"
+     ],
+     "pin": {
+      "part": "Scapula.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "focus": {
+      "part": "Scapula.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.75,
+     "chart_t": 1.6,
+     "organ": {
+      "notes": []
+     },
+     "clear_parts": [
+      "Scapula.r"
+     ]
+    }
+   }
+  }
  }
 ]

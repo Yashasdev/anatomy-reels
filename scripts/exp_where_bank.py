@@ -221,7 +221,9 @@ ITEM_108 = ("not_what_bones", {
     "flash": ["kneecap", "hyoid", "collarbone", "blade"],
     "types": [
         ty("kneecap", "KNEECAP", ["Kneecap", "inside a tendon"], "none",
-           ["Kneecap. People think it's attached to the knee bones.", "No bone attaches to it. It sits inside the tendon of your thigh muscle.",
+           ["Kneecap. People think it's attached to the knee bones.",
+            # Dec 17: was "No bone attaches to it." (it does form a joint with the thigh bone; it just isn't fixed to one)
+            "It isn't fixed to any other bone. It sits inside your thigh tendon.",
             "That makes it a sesamoid bone."], KNEECAP),
         ty("hyoid", "HYOID", ["Hyoid", "joins no bone"], "none",
            ["[Hyoid](hˈaɪˌɔɪd). Most people think every bone joins another.", "This one forms no joint. Muscles and ligaments hang it in your neck.",
@@ -248,6 +250,28 @@ ITEM_108 = ("not_what_bones", {
     "goal": "study", "value": True, "caption_first": "5 bones, and what they really are on the 3D body 🦴",
     "line_gap": 0.32, "flash_close": True, "caption_clear": True, "end_seconds": 1.0})
 
+
+
+def hook_copies(q, still):
+    """Dec 17 review fix (fmt-types-108, as PR #148 did for 110): the hook montage plays copies of the type shots
+    ("hook_shows", each "of" its type) that count only the lit bone as what must clear the captions. With every shown
+    bone counted (the whole leg, neck or rib cage), the "clear" framing pushed each picture up until the pin, and its
+    yellow label, sat behind the big title. The types themselves keep their framing. `still`: shots whose glide, played
+    fast in the montage, lifts the bone (and its label) toward the title, so their hook copy stays at rest a bit wider."""
+    out = {}
+    for t in q["types"]:
+        if t["name"] not in q["flash"]:
+            continue
+        s = t["show"]
+        show = {**s, "clear_parts": list(s["lit"]), "organ": {"notes": []}}
+        if t["name"] in still:
+            show.update(moves=[], zoom=still[t["name"]])
+        out[t["name"] + "_hook"] = {"of": t["name"], "label": t["label"], "sound": t["sound"], "show": show}
+    q["hook_shows"] = out
+    q["flash"] = [n + "_hook" for n in q["flash"]]
+
+
+hook_copies(ITEM_108[1], {"blade": 0.75})  # the shoulder blade glides up 3 cm by 2.2 s
 ITEMS = [ITEM_107, ITEM_108]
 
 if __name__ == "__main__":
