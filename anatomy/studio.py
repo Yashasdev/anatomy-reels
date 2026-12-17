@@ -533,7 +533,7 @@ def promotable(indexes: dict[str, list[dict]], hist: list[dict], approved: set[s
             fmt = stock.format_of(name, v)
             run = series.series_name(name, v, indexes.get(name, []))
             free = not v.get("hold") or v["id"] in approved or (v.get("release_on_hit") and v["release_on_hit"] in hot)
-            if fmt in want and v["id"] not in used and free:
+            if fmt in want and v["id"] not in used and free and not series.is_trial(v):
                 out.append({**v, "_fmt": fmt, "_hot": run in hot})
     return sorted(out, key=lambda v: (not v["_hot"], not is_value(v), order_key(v)))  # hot, value (value_order), release
 
@@ -732,7 +732,7 @@ def promote_pass(state: dict, now: datetime | None = None) -> None:
     rendering = {j["id"] for j in jobs() if j["status"] in ("waiting", "rendering")}
     pin_ids = {i for ids in decisions().get("pins", {}).values() for i in ids}
     pinnable = vids + [{**v, "_fmt": stock.format_of(n, v)} for n in indexes for v in indexes[n]
-                       if v.get("hold") and v["id"] in pin_ids and v["id"] not in used_ids]
+                       if v.get("hold") and v["id"] in pin_ids and v["id"] not in used_ids and not series.is_trial(v)]
     pinnable = [v for v in pinnable if v["id"] not in rendering]
     pinned = pin_pairs(decisions(), pinnable, hist, now, pending)
     pinned += sports_cap_pairs(decisions(), vids, hist, now, {**pending, **dict(pinned)}, {i for _, i in pinned})

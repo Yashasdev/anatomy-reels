@@ -140,7 +140,8 @@ def next_video(name: str, at: datetime, used: list[str], today: tuple[str, ...] 
     (unless nothing else is ready). `hot`: series with a recent hit (anatomy/hits.py), best first; the first one
     with a video in stock goes before the usual pick (formats: the caller passes only formats not used that day)."""
     videos = index(name)
-    fresh = [v for v in videos if v["id"] not in used and not v.get("hold")]  # "hold": waiting for Yashas's OK
+    # "hold": waiting for Yashas's OK; "trial": an Instagram trial reel, posted by hand, never in a normal slot
+    fresh = [v for v in videos if v["id"] not in used and not v.get("hold") and not is_trial(v)]
     cycle_now = settings(name).get("cycle")
     for s in hot:
         mine = [v for v in videos if series_name(name, v, videos) == s]
@@ -164,11 +165,17 @@ def next_video(name: str, at: datetime, used: list[str], today: tuple[str, ...] 
     return None
 
 
+def is_trial(v: dict) -> bool:
+    """A trial-reel variant of a hit (Dec 17, 2026): posted by hand as an Instagram trial reel, so it never takes a
+    normal slot, never counts as its format's stock and never drives the hit / sequel logic."""
+    return bool(v.get("trial") or v.get("trial_reel") or v.get("trial_of"))
+
+
 def left(name: str, used: list[str]) -> dict[str, int]:
     """Videos not posted yet, per format (or under the series' name)."""
     out: dict[str, int] = {}
     for v in index(name):
-        if v["id"] not in used:
+        if v["id"] not in used and not is_trial(v):
             key = v.get("format", name)
             out[key] = out.get(key, 0) + 1
     return out
