@@ -748,6 +748,139 @@ def test_guess_pause_only_delays_the_answer(q):
             assert t["name"] not in q["flash"] or t["name"] in q.get("flash_mystery", []), "the montage shows '?'"
 
 
+# --- Dec 17, 2026: the opt-in voice and ending keys ("speed", "hook_speed", "end_seconds", "end_on_shot") ----------
+BASE = next(q for q in ITEMS if q["id"] == "fmt-types-109")  # a parts item with "skip_intro" (the keys' first user)
+
+
+def _plain(q: dict) -> dict:
+    return {k: v for k, v in q.items() if k not in ("speed", "hook_speed", "end_seconds", "end_on_shot")}
+
+
+def _lines(q: dict) -> list:
+    return [(Path("x"), 1.0 + 0.137 * (i % 7)) for i in range(len(q["script"]))]
+
+
+def test_line_speeds():
+    """Every line at SPEED without the keys; "speed" for every line; "hook_speed" for the hook line(s) only (each
+    "hook_lines" phrase; not an Ask the Ace opener)."""
+    q = _plain(BASE)
+    n = len(q["script"])
+    assert types.line_speeds(q) == [types.SPEED] * n
+    assert types.line_speeds({**q, "speed": 1.19}) == [1.19] * n
+    assert types.line_speeds({**q, "hook_speed": 1.1}) == [1.1] + [types.SPEED] * (n - 1)
+    assert types.line_speeds({**q, "speed": 1.2, "hook_speed": 1.1}) == [1.1] + [1.2] * (n - 1)
+    phrased = next(x for x in ITEMS if x.get("hook_lines"))
+    m = len(phrased["hook_lines"])
+    assert types.line_speeds({**phrased, "hook_speed": 1.1}) == [1.1] * m + [types.SPEED] * (len(phrased["script"]) - m)
+    ace = next((x for x in ITEMS if x.get("opener") and not x.get("hook_lines")), None)
+    if ace:
+        assert types.line_speeds({**ace, "hook_speed": 1.1})[:3] == [types.SPEED, 1.1, types.SPEED]
+
+
+def test_items_without_the_keys_keep_speed():
+    """No item uses a speed it didn't ask for (the default stays the Deep Dives pace)."""
+    assert types.SPEED == 0.95
+    for q in ITEMS:
+        if "speed" not in q and "hook_speed" not in q:
+            assert set(types.line_speeds(q)) == {types.SPEED}, q["id"]
+
+
+def test_speak_uses_each_lines_speed(monkeypatch, tmp_path):
+    """speak() hands Kokoro each line's own speed (a list), or the one speed for every line."""
+    got = []
+
+    class Fake:
+        tokenizer = None
+
+        def __init__(self, *a):
+            pass
+
+        def create(self, ph, voice, speed, lang, is_phonemes):
+            got.append(speed)
+            return np.ones(2400, np.float32) * 0.5, 24000
+
+    import numpy as np
+    monkeypatch.setitem(sys.modules, "kokoro_onnx", type(sys)("kokoro_onnx"))
+    sys.modules["kokoro_onnx"].Kokoro = Fake
+    monkeypatch.setattr(types, "KOKORO", tmp_path)
+    for name in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
+        (tmp_path / name).write_bytes(b"")
+    monkeypatch.setattr(types, "phonemes", lambda k, t: t)
+    monkeypatch.setattr(types, "respell", lambda *a, **kw: None)
+    types.speak(["a", "b", "c"], tmp_path / "v", speed=[1.1, 1.2, 1.3])
+    types.speak(["a", "b"], tmp_path / "v")
+    assert got == [1.1, 1.2, 1.3, types.SPEED, types.SPEED]
+
+
+class _Stop(Exception):
+    pass
+
+
+def test_build_and_say_voice_at_the_items_speeds(monkeypatch, tmp_path):
+    """The render (build, so `preview` and `release`) and the whisper check (`say`) voice the same speeds."""
+    seen = []
+
+    def fake(texts, out, voice=types.VOICE, speed=types.SPEED):
+        seen.append(speed)
+        raise _Stop
+
+    monkeypatch.setattr(types, "speak", fake)
+    q = {**BASE, "speed": 1.19, "hook_speed": 1.1}
+    for run in (lambda: types.build(q, tmp_path / "x.mp4"), lambda: types.word_check(q)):
+        with pytest.raises(_Stop):
+            run()
+    assert seen == [types.line_speeds(q)] * 2 and seen[0][:2] == [1.1, 1.19]
+
+
+def test_end_seconds_sets_the_end_screen():
+    """"end_seconds": the closing chart ends that long after the outro's last line (no 4 s minimum, no 1.6 s pad);
+    everything before the chart's end is timed as without the key."""
+    q = _plain(BASE)
+    lines = _lines(q)
+    segs, cues, length = types.plan(q, lines)
+    segs2, cues2, length2 = types.plan({**q, "end_seconds": 1.2}, lines)
+    assert cues2 == cues and segs2[:-1] == segs[:-1]
+    said = cues[-1]["at"] + lines[cues[-1]["line"]][1]
+    assert segs2[-1]["kind"] == "grid" and segs2[-1]["end"] == pytest.approx(said + 1.2) and length2 == segs2[-1]["end"]
+    assert length == max(segs[-1]["start"] + 4.0, said + 1.6)
+
+
+def test_end_on_shot_ends_on_the_last_shot(tmp_path):
+    """"end_on_shot": no pull back and no chart: the outro is said over the last type's shot (gap after its own lines),
+    which holds without a whip out until "end_seconds" after the last line, so the last frame (the cover and the cover
+    tail) is that shot. Every earlier segment and cue is as without the key."""
+    q = {**_plain(BASE), "end_on_shot": True, "end_seconds": 1.1}
+    lines = _lines(q)
+    segs, cues, length = types.plan(q, lines)
+    segs0, cues0, _ = types.plan(_plain(BASE), lines)
+    kinds = [s["kind"] for s in segs]
+    assert "grid" not in kinds and "outro" not in kinds and "black" not in types.backdrops(segs)
+    last = segs[-1]
+    assert last["kind"] == "type" and last["hold"] and last["name"] == q["types"][-1]["name"]
+    assert segs[:-1] == segs0[:len(segs) - 1] and not any(s.get("hold") for s in segs[:-1])
+    n_out = len(q["outro"])
+    assert cues[:-n_out] == cues0[:-n_out]
+    gap = q.get("line_gap", 0.42)
+    prev = cues[-n_out - 1]
+    assert cues[-n_out]["at"] == pytest.approx(prev["at"] + lines[prev["line"]][1] + gap)
+    said = cues[-1]["at"] + lines[cues[-1]["line"]][1]
+    assert last["start"] < cues[-n_out]["at"] and length == last["end"] == pytest.approx(said + 1.1)
+    assert [c["text"] for c in cues[-n_out:]] == [types.shown(x) for x in q["outro"]]
+    # the Blender scene gets the held shot (and the hold block), nothing for a chart; other scenes refuse the key
+    _, spec = types.scene_for(q, segs, int(round(length * types.FPS)), tmp_path, 1080, 1920, 8, cues, lines)
+    assert spec["timeline"][-1].get("hold")
+    scene = (ROOT / "render" / "types_scene.py").read_text()
+    assert re.search(r"# --- hold .*?# --- end hold\n\n", scene, re.S), "build() strips the block when nothing holds"
+    with pytest.raises(ValueError):
+        types.scene_for({**FRACTURE, "end_on_shot": True}, segs, 10, tmp_path, 1080, 1920, 8, cues, lines)
+
+
+def test_clear_key_only_changes_with_end_on_shot():
+    q = _plain(BASE)
+    assert types.clear_key({**q, "speed": 1.2, "hook_speed": 1.1, "end_seconds": 1.0}) == types.clear_key(q)
+    assert types.clear_key({**q, "end_on_shot": True}) != types.clear_key(q)
+
+
 STORIES = [q for q in ITEMS if is_story(q)]
 
 
