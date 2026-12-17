@@ -256,7 +256,7 @@ KNEES_LOVE = ("knees_love", {
                       "therapist about which exercises suit you.",
     "caption_extra": "Follow for the next one 👀",
     "goal": "study", "value": True, "flash_close": True, "caption_clear": True,
-    "speed": 1.19, "line_gap": 0.26, "type_tail": 0.2, "end_seconds": 1.2})
+    "speed": 1.19, "line_gap": 0.26, "type_tail": 0.2, "outro_seconds": 0.64, "end_seconds": 1.0})
 
 SOURCES = [  # what the blind fact-check opened and confirmed (~/.anatomy-studio/checks/fmt-types-113-facts.json)
     "https://www.orthoinfo.org/en/recovery/knee-conditioning-program/",
