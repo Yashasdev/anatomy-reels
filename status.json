@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-16T22:21:42+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/49919648195",
+ "generated_at": "2026-12-17T00:04:14+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/49937604887",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-16",
    "until": "2026-12-20",
-   "left": 32,
+   "left": 34,
    "make_more": false
   },
   {
@@ -524,10 +524,10 @@
   {
    "slot": "2026-12-17T12:30:00-05:00",
    "day": 236,
-   "id": "fmt-types-103",
+   "id": "fmt-types-57",
    "organ": null,
-   "title": "How doctors rebuild a torn ACL in 6 steps",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-1230-fmt-types-103.mp4",
+   "title": "Foot and ankle moves: 7 ideas you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-1230-fmt-types-57.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -590,10 +590,10 @@
   {
    "slot": "2026-12-18T12:30:00-05:00",
    "day": 241,
-   "id": "fmt-types-105",
+   "id": "fmt-types-59",
    "organ": null,
-   "title": "That crack in your knuckles is not your bones: 5 steps inside the joint",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-1230-fmt-types-105.mp4",
+   "title": "Flexion vs extension: 7 moves you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-1230-fmt-types-59.mp4",
    "platforms": [
     "instagram",
     "tiktok"
