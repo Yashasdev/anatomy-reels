@@ -8,11 +8,10 @@
   "hook": "Your thumb base is a saddle joint. Learn the 6 types of moving joint.",
   "intro": "Here are the 6 types of synovial joint.",
   "flash": [
-   "saddle",
-   "ball",
-   "hinge",
-   "pivot",
-   "condyloid"
+   "saddle_hook",
+   "condyloid_hook",
+   "plane_hook",
+   "pivot_hook"
   ],
   "types": [
    {
@@ -443,13 +442,310 @@
   "music": "ambient-3",
   "trial": true,
   "trial_of": "fmt-types-03",
-  "variant": "new hook + title, saddle opens, voice speed 1.2 (same order)",
+  "variant": "new hook + title, saddle opens, voice speed 1.1 (same order)",
   "hook_title": "THUMB BASE: SADDLE JOINT",
   "skip_intro": true,
+  "caption_clear": true,
   "flash_close": true,
   "end_seconds": 1.5,
   "caption_first": "Your thumb base is a saddle joint. Learn the 6 types of moving joint. 🦴",
   "caption_extra": "Follow for the next one 👀",
+  "hook_shows": {
+   "pivot_hook": {
+    "of": "pivot",
+    "label": "PIVOT",
+    "sound": "thud",
+    "show": {
+     "model": "spine",
+     "parts": [
+      "Atlas (C1)",
+      "Axis (C2)",
+      "Vertebra C3"
+     ],
+     "orient": [32, 0, 0],
+     "moves": [
+      {
+       "parts": [
+        "Atlas (C1)"
+       ],
+       "pivot": {
+        "part": "Axis (C2)",
+        "at": [0.5, 0.25, 1.0]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.5, 0, 0, 32],
+        [1.2, 0, 0, -32],
+        [1.9, 0, 0, 32],
+        [2.6, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Atlas (C1)"
+     ],
+     "pin": {
+      "part": "Atlas (C1)",
+      "at": [0.9, 0.3, 0.6]
+     },
+     "zoom": 0.75,
+     "chart_t": 0.5,
+     "clear_parts": [
+      "Atlas (C1)"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   },
+   "saddle_hook": {
+    "of": "saddle",
+    "label": "SADDLE",
+    "sound": "thud",
+    "show": {
+     "model": "hand",
+     "orient": [30, -25, -10],
+     "moves": [
+      {
+       "parts": [
+        "First metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r"
+       ],
+       "pivot": {
+        "part": "First metacarpal bone.r",
+        "at": [0.75, 0.5, 0.92],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.5, 0, 0, 35],
+        [1.0, 0, 0, 0],
+        [1.5, 0, 25, 0],
+        [2.0, 0, 0, 0],
+        [2.5, -20, 0, 20],
+        [3.0, 0, 0, 0]
+       ],
+       "axes": {
+        "x": [
+         {
+          "part": "Second metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Fifth metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         }
+        ],
+        "z": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Capitate bone.r",
+          "at": [0.5, 0.5, 0.5],
+          "snap": false
+         }
+        ]
+       }
+      }
+     ],
+     "lit": [
+      "First metacarpal bone.r",
+      "Trapezium bone.r"
+     ],
+     "pin": {
+      "part": "Trapezium bone.r",
+      "at": [0.2, 0.3, 0.5]
+     },
+     "focus": {
+      "part": "First metacarpal bone.r",
+      "at": [0.5, 0.5, 0.6]
+     },
+     "zoom": 0.38,
+     "chart_t": 0.5,
+     "clear_parts": [
+      "First metacarpal bone.r",
+      "Trapezium bone.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   },
+   "condyloid_hook": {
+    "of": "condyloid",
+    "label": "CONDYLOID",
+    "sound": "pop",
+    "show": {
+     "model": "hand",
+     "orient": [15, -25, -15],
+     "moves": [
+      {
+       "parts": [
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r"
+       ],
+       "pivot": {
+        "part": "Second metacarpal bone.r",
+        "at": [0.5, 0.5, 0.06],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.5, -60, 0, 0],
+        [1.0, 0, 0, 0],
+        [1.4, 0, 18, 0],
+        [1.9, 0, -18, 0],
+        [2.3, 0, 0, 0],
+        [2.8, -60, 0, 0],
+        [3.3, 0, 0, 0]
+       ],
+       "axes": {
+        "x": [
+         {
+          "part": "Second metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Fifth metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         }
+        ],
+        "z": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Capitate bone.r",
+          "at": [0.5, 0.5, 0.5],
+          "snap": false
+         }
+        ]
+       }
+      }
+     ],
+     "lit": [
+      "Proximal phalanx of second finger of hand.r",
+      "Second metacarpal bone.r"
+     ],
+     "pin": {
+      "part": "Second metacarpal bone.r",
+      "at": [0.6, 0.3, 0.05]
+     },
+     "zoom": 0.4,
+     "chart_t": 0.5,
+     "clear_parts": [
+      "Proximal phalanx of second finger of hand.r",
+      "Second metacarpal bone.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   },
+   "plane_hook": {
+    "of": "plane",
+    "label": "PLANE",
+    "sound": "thud",
+    "show": {
+     "model": "hand",
+     "orient": [30, -25, -10],
+     "moves": [
+      {
+       "parts": [
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Capitate bone.r",
+        "Hamate bone.r"
+       ],
+       "pivot": {
+        "part": "Capitate bone.r",
+        "at": [0.5, 0.5, 0.5],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.4, 0, 0, 0, 0.0025, -0.002, 0],
+        [0.8, 0, 0, 0],
+        [1.2, 0, 0, 0, -0.0025, 0.002, 0],
+        [1.6, 0, 0, 0],
+        [2.0, 0, 0, 0, 0.0025, -0.002, 0],
+        [2.4, 0, 0, 0]
+       ],
+       "axes": {
+        "x": [
+         {
+          "part": "Second metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Fifth metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         }
+        ],
+        "z": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Capitate bone.r",
+          "at": [0.5, 0.5, 0.5],
+          "snap": false
+         }
+        ]
+       }
+      }
+     ],
+     "lit": [
+      "Scaphoid bone.r",
+      "Lunate bone.r",
+      "Triquetrum bone.r",
+      "Pisiform bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Capitate bone.r",
+      "Hamate bone.r"
+     ],
+     "pin": {
+      "part": "Capitate bone.r",
+      "at": [0.5, 0.0, 0.5]
+     },
+     "focus": {
+      "part": "Capitate bone.r",
+      "at": [0.5, 0.5, 0.6]
+     },
+     "zoom": 0.32,
+     "chart_t": 0.5,
+     "clear_parts": [
+      "Scaphoid bone.r",
+      "Lunate bone.r",
+      "Triquetrum bone.r",
+      "Pisiform bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Capitate bone.r",
+      "Hamate bone.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   }
+  },
   "speed": 1.1
  },
  {
@@ -461,11 +757,10 @@
   "hook": "Learn the 6 types of moving joint in your body.",
   "intro": "Here are the 6 types of synovial joint.",
   "flash": [
-   "pivot",
-   "plane",
-   "condyloid",
-   "hinge",
-   "ball"
+   "pivot_hook",
+   "plane_hook",
+   "condyloid_hook",
+   "saddle_hook"
   ],
   "types": [
    {
@@ -899,9 +1194,306 @@
   "variant": "new hook + title, pivot opens, neck-down order (source pace)",
   "hook_title": "6 MOVING JOINT TYPES",
   "skip_intro": true,
+  "caption_clear": true,
   "flash_close": true,
   "end_seconds": 1.0,
   "caption_first": "Learn the 6 types of moving joint in your body. 🦴",
-  "caption_extra": "Follow for the next one 👀"
+  "caption_extra": "Follow for the next one 👀",
+  "hook_shows": {
+   "pivot_hook": {
+    "of": "pivot",
+    "label": "PIVOT",
+    "sound": "thud",
+    "show": {
+     "model": "spine",
+     "parts": [
+      "Atlas (C1)",
+      "Axis (C2)",
+      "Vertebra C3"
+     ],
+     "orient": [32, 0, 0],
+     "moves": [
+      {
+       "parts": [
+        "Atlas (C1)"
+       ],
+       "pivot": {
+        "part": "Axis (C2)",
+        "at": [0.5, 0.25, 1.0]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.5, 0, 0, 32],
+        [1.2, 0, 0, -32],
+        [1.9, 0, 0, 32],
+        [2.6, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Atlas (C1)"
+     ],
+     "pin": {
+      "part": "Atlas (C1)",
+      "at": [0.9, 0.3, 0.6]
+     },
+     "zoom": 0.75,
+     "chart_t": 0.5,
+     "clear_parts": [
+      "Atlas (C1)"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   },
+   "saddle_hook": {
+    "of": "saddle",
+    "label": "SADDLE",
+    "sound": "thud",
+    "show": {
+     "model": "hand",
+     "orient": [30, -25, -10],
+     "moves": [
+      {
+       "parts": [
+        "First metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r"
+       ],
+       "pivot": {
+        "part": "First metacarpal bone.r",
+        "at": [0.75, 0.5, 0.92],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.5, 0, 0, 35],
+        [1.0, 0, 0, 0],
+        [1.5, 0, 25, 0],
+        [2.0, 0, 0, 0],
+        [2.5, -20, 0, 20],
+        [3.0, 0, 0, 0]
+       ],
+       "axes": {
+        "x": [
+         {
+          "part": "Second metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Fifth metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         }
+        ],
+        "z": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Capitate bone.r",
+          "at": [0.5, 0.5, 0.5],
+          "snap": false
+         }
+        ]
+       }
+      }
+     ],
+     "lit": [
+      "First metacarpal bone.r",
+      "Trapezium bone.r"
+     ],
+     "pin": {
+      "part": "Trapezium bone.r",
+      "at": [0.2, 0.3, 0.5]
+     },
+     "focus": {
+      "part": "First metacarpal bone.r",
+      "at": [0.5, 0.5, 0.6]
+     },
+     "zoom": 0.38,
+     "chart_t": 0.5,
+     "clear_parts": [
+      "First metacarpal bone.r",
+      "Trapezium bone.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   },
+   "condyloid_hook": {
+    "of": "condyloid",
+    "label": "CONDYLOID",
+    "sound": "pop",
+    "show": {
+     "model": "hand",
+     "orient": [15, -25, -15],
+     "moves": [
+      {
+       "parts": [
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r"
+       ],
+       "pivot": {
+        "part": "Second metacarpal bone.r",
+        "at": [0.5, 0.5, 0.06],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.5, -60, 0, 0],
+        [1.0, 0, 0, 0],
+        [1.4, 0, 18, 0],
+        [1.9, 0, -18, 0],
+        [2.3, 0, 0, 0],
+        [2.8, -60, 0, 0],
+        [3.3, 0, 0, 0]
+       ],
+       "axes": {
+        "x": [
+         {
+          "part": "Second metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Fifth metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         }
+        ],
+        "z": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Capitate bone.r",
+          "at": [0.5, 0.5, 0.5],
+          "snap": false
+         }
+        ]
+       }
+      }
+     ],
+     "lit": [
+      "Proximal phalanx of second finger of hand.r",
+      "Second metacarpal bone.r"
+     ],
+     "pin": {
+      "part": "Second metacarpal bone.r",
+      "at": [0.6, 0.3, 0.05]
+     },
+     "zoom": 0.4,
+     "chart_t": 0.5,
+     "clear_parts": [
+      "Proximal phalanx of second finger of hand.r",
+      "Second metacarpal bone.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   },
+   "plane_hook": {
+    "of": "plane",
+    "label": "PLANE",
+    "sound": "thud",
+    "show": {
+     "model": "hand",
+     "orient": [30, -25, -10],
+     "moves": [
+      {
+       "parts": [
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Capitate bone.r",
+        "Hamate bone.r"
+       ],
+       "pivot": {
+        "part": "Capitate bone.r",
+        "at": [0.5, 0.5, 0.5],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.4, 0, 0, 0, 0.0025, -0.002, 0],
+        [0.8, 0, 0, 0],
+        [1.2, 0, 0, 0, -0.0025, 0.002, 0],
+        [1.6, 0, 0, 0],
+        [2.0, 0, 0, 0, 0.0025, -0.002, 0],
+        [2.4, 0, 0, 0]
+       ],
+       "axes": {
+        "x": [
+         {
+          "part": "Second metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Fifth metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         }
+        ],
+        "z": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Capitate bone.r",
+          "at": [0.5, 0.5, 0.5],
+          "snap": false
+         }
+        ]
+       }
+      }
+     ],
+     "lit": [
+      "Scaphoid bone.r",
+      "Lunate bone.r",
+      "Triquetrum bone.r",
+      "Pisiform bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Capitate bone.r",
+      "Hamate bone.r"
+     ],
+     "pin": {
+      "part": "Capitate bone.r",
+      "at": [0.5, 0.0, 0.5]
+     },
+     "focus": {
+      "part": "Capitate bone.r",
+      "at": [0.5, 0.5, 0.6]
+     },
+     "zoom": 0.32,
+     "chart_t": 0.5,
+     "clear_parts": [
+      "Scaphoid bone.r",
+      "Lunate bone.r",
+      "Triquetrum bone.r",
+      "Pisiform bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Capitate bone.r",
+      "Hamate bone.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   }
+  }
  }
 ]
