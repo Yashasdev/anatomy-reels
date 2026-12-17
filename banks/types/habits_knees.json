@@ -717,8 +717,6 @@
    }
   ],
   "outro": [
-   "Which one do *you* do every day?",
-   "Save this, and follow for the next one.",
    "Send this to the gym partner whose knees cave in on squats."
   ],
   "grid_title": "5 HABITS YOUR KNEES HATE",
@@ -747,8 +745,12 @@
   "caption_extra": "Follow for the next one 👀",
   "goal": "study",
   "value": true,
-  "line_gap": 0.32,
   "flash_close": true,
-  "caption_clear": true
+  "caption_clear": true,
+  "speed": 1.19,
+  "line_gap": 0.26,
+  "type_tail": 0.2,
+  "outro_seconds": 0.64,
+  "end_seconds": 1.0
  }
 ]

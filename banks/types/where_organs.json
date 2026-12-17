@@ -6,7 +6,8 @@
   "experiment": "not where you think",
   "title": "5 organs that are not where you point",
   "question": "Which organ did you point to wrong?",
-  "hook": "Your stomach is not where you point.",
+  "hook": "Learn where your organs really are! Many people miss at least one.",
+  "hook_speed": 1.15,
   "hook_title": "NOT WHERE YOU THINK",
   "intro": "5 organs, and where they really are.",
   "skip_intro": true,
@@ -712,8 +713,6 @@
    }
   ],
   "outro": [
-   "Which one did *you* point to wrong?",
-   "Save this for your anatomy exam, and follow for the next one.",
    "Send this to the friend who points at their belly button."
   ],
   "grid_title": "NOT WHERE YOU THINK",
@@ -741,6 +740,7 @@
   "caption_first": "5 organs, and where they really are on the 3D body 🫀",
   "line_gap": 0.32,
   "flash_close": true,
-  "caption_clear": true
+  "caption_clear": true,
+  "end_seconds": 1.0
  }
 ]

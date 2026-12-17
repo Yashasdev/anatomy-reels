@@ -159,8 +159,8 @@ KNEES = ("habits_knees", {
             "In one study of people with arthritis in the knee,",
             "each pound lost took about four pounds of load off the knee per step."], WEIGHT),
     ],
-    "outro": ["Which one do *you* do every day?", "Save this, and follow for the next one.",
-              KNEE_SEND.rsplit(" ", 1)[0] + "."],
+    # Dec 17 review (Yashas): one closing line, the send line (the caption keeps the save/follow lines)
+    "outro": [KNEE_SEND.rsplit(" ", 1)[0] + "."],
     "grid_title": "5 HABITS YOUR KNEES HATE",
     "why": "What each habit loads. Knees caving in (knee valgus) when landing or squatting stretches the medial "
            "collateral ligament (MCL) on the inner side and can put extra strain on the ACL. Twisting on a planted foot "
@@ -175,7 +175,10 @@ KNEES = ("habits_knees", {
     "credit": CREDIT, "send": KNEE_SEND, "music": "lofi-3",
     "caption_first": "5 everyday habits your knees hate, and what each one loads inside the knee 🦵",
     "caption_extra": "Follow for the next one 👀",
-    "goal": "study", "value": True, "line_gap": 0.32, "flash_close": True, "caption_clear": True})
+    "goal": "study", "value": True, "flash_close": True, "caption_clear": True,
+    # Dec 17 review: about 1.25x faster through a faster voice and tighter pacing (not a sped-up video): speed 1.19 vs
+    # 0.95, line_gap 0.26 vs 0.32, type_tail 0.2 vs 0.25, outro_seconds 0.64 vs 0.8; a 1.5 s end screen (1.0 + the tail)
+    "speed": 1.19, "line_gap": 0.26, "type_tail": 0.2, "outro_seconds": 0.64, "end_seconds": 1.0})
 
 
 # ===================================================================================== fmt-types-110: the lower back
@@ -322,8 +325,7 @@ BACK = ("habits_back", {
             "In one small MRI study of kids,",
             "their lower back discs got flatter with a backpack on."], PACK),
     ],
-    "outro": ["Which one did *you* do today?", "Save this, and follow for the next one.",
-              BACK_SEND.rsplit(" ", 1)[0] + "."],
+    "outro": [BACK_SEND.rsplit(" ", 1)[0] + "."],  # Dec 17 review: one closing line, a 1.5 s end screen
     "grid_title": "5 HABITS YOUR LOWER BACK HATES",
     "why": "What each habit loads. Bending forward tends to push the soft center of each disc (the nucleus "
            "pulposus) toward the back, the direction lower back disc herniations bulge, toward the nerves (MRI study, "
@@ -338,7 +340,7 @@ BACK = ("habits_back", {
     "credit": CREDIT, "send": BACK_SEND, "music": "lofi-1",
     "caption_first": "5 everyday habits your lower back hates, and what each one loads in the spine 🎒",
     "caption_extra": "Follow for the next one 👀",
-    "goal": "study", "value": True, "line_gap": 0.32, "flash_close": True, "caption_clear": True})
+    "goal": "study", "value": True, "line_gap": 0.32, "flash_close": True, "caption_clear": True, "end_seconds": 1.0})
 
 SOURCES = {  # what the blind fact-check opened and confirmed (~/.anatomy-studio/checks/<id>-facts.json)
     "fmt-types-109": ["https://www.orthoinfo.org/en/diseases--conditions/collateral-ligament-injuries/",

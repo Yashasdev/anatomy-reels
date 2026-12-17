@@ -139,7 +139,9 @@ def test_parts_items_name_real_parts(q):
         for x in s.get("tint", []):
             assert set(x["parts"]) <= known and len(x["to"]) == 3, (t["name"], "tint")
         for x in s.get("props", []):
-            assert x["shape"] in ("rod", "plate", "tube") and x.get("kind", "metal") in ("metal", "cast", "cartilage", "ligament")
+            assert x["shape"] in ("rod", "plate", "tube") + types.SURGERY_SHAPES
+            assert x.get("kind", "metal") in ("metal", "cast", "cartilage", "ligament") + types.SURGERY_KINDS
+            assert_surgery_keys(x, t["name"])
         for x in s.get("cuts", []):
             assert x["part"] in parts and x["planes"]
         timed = story_shows(q).get(t["name"], s)  # a story's "L3"-style times, in seconds (estimated lines)
@@ -347,7 +349,9 @@ def test_fixed_label_places_fit_the_phone_and_clear_the_notes():
 def test_hook_copies_only_change_what_clears_the_captions():
     """Dec 16 (fmt-types-110): a hook show "of" a type is that type's shot, label and sound, except its "clear_parts"
     (what the caption framing keeps clear: the lumbar spine, not the sacrum below it, so the montage's pins and yellow
-    labels sit under the big title) and no notes (the montage draws none). The type itself is untouched."""
+    labels sit under the big title) and no notes (the montage draws none). The type itself is untouched. Dec 17
+    (fmt-types-108's shoulder blade): a copy marked "still" may also hold still ("moves": []) and pull back ("zoom" at
+    least the type's), because its glide, played fast in the montage, lifted the bone and its label behind the title."""
     for q in ITEMS:
         by = {t["name"]: t for t in q["types"]}
         for n, h in q.get("hook_shows", {}).items():
@@ -357,15 +361,57 @@ def test_hook_copies_only_change_what_clears_the_captions():
             assert h["label"] == t["label"] and h["sound"] == t["sound"]
             assert h["show"]["organ"] == {"notes": []} and set(h["show"]["clear_parts"]) <= set(h["show"]["parts"]) | {
                 b["name"] for b in h["show"].get("blobs", [])}
-            same = {k: v for k, v in h["show"].items() if k not in ("clear_parts", "organ")}
-            assert same == {k: v for k, v in t["show"].items() if k not in ("clear_parts", "organ")}
+            own = ("clear_parts", "organ") + (("moves", "zoom") if h.get("still") else ())
+            if h.get("still"):
+                assert h["show"]["moves"] == [] and h["show"]["zoom"] >= t["show"]["zoom"]
+            same = {k: v for k, v in h["show"].items() if k not in own}
+            assert same == {k: v for k, v in t["show"].items() if k not in own}
             assert "clear_parts" not in t["show"] or t["show"]["clear_parts"] != h["show"]["clear_parts"]
 
 
 def test_new_scene_blocks_stay_out_of_older_videos_keys():
     text = (ROOT / "render" / "types_scene.py").read_text()
-    for block in ("pills", "calm", "props", "organs", "loads", "vessels", "sacs", "cam path"):
+    for block in ("pills", "calm", "props", "surgery", "organs", "loads", "vessels", "sacs", "cam path"):
         assert re.search(rf"# --- {block} .*?# --- end {block}\n\n", text, re.S)
+
+
+def assert_surgery_keys(x: dict, where: str) -> None:
+    """The "surgery" block's prop keys (Dec 17, render/types_scene.py) are well formed: a spin is turns a second, grow,
+    leave and sweep are times in order, a drill or screw is a rod-like prop with a radius."""
+    if "spin" in x:
+        assert isinstance(x["spin"], (int, float)) and 0 < x["spin"] <= 10, where
+    if "grow" in x:
+        t0, t1 = x["grow"]
+        assert 0 <= t0 < t1 and x.get("at", 0.0) <= t0, (where, "a growing prop shows from its start")
+    if "leave" in x:
+        assert len(x["leave"]) in (2, 3) and x["leave"][0] >= x.get("at", 0.0) and x["leave"][1] > 0, where
+        assert x["leave"][2:] in ([], [True]) and any(x.get("slide", [0])), (where, "it backs out the way it came")
+    if "sweep" in x:
+        assert x["shape"] != "plate" and x["sweep"][1] > 0, where
+    if x["shape"] in types.SURGERY_SHAPES:
+        assert x.get("radius", 0) > 0, where
+
+
+SURGERY_ITEMS = {"fmt-types-103", "fmt-types-104"}
+
+
+def test_only_the_surgery_videos_use_the_surgery_block():
+    """render/types_scene.py's "surgery" block (drills, threaded screws, spin, grow, leave, sweep, polished metal) is in
+    the 3D cache key only of the videos that use it, and build() strips it from every other video's key, so no earlier
+    video re-renders or changes."""
+    for q in PARTS_ITEMS:
+        shows = [t["show"] for t in q["types"]] + [h["show"] for h in q.get("hook_shows", {}).values()]
+        assert types.uses_surgery(shows) == (q["id"] in SURGERY_ITEMS), q["id"]
+    text = (ROOT / "render" / "types_scene.py").read_text()
+    stripped = re.sub(r"# --- surgery .*?# --- end surgery\n\n", "", text, flags=re.S)
+    assert "SURGERY_SHAPES" in text and "SURGERY_SHAPES" not in stripped and "_surgery_" not in stripped
+    src = (ROOT / "anatomy" / "types.py").read_text()
+    assert 'if not uses_surgery(shows):\n        text = re.sub(r"# --- surgery .*?# --- end surgery' in src
+    # the block's names match the engine's list
+    assert re.search(r'SURGERY_SHAPES, SURGERY_KEYS = \("drill", "screw"\), \("spin", "grow", "leave", "sweep"\)', text)
+    assert tuple(types.SURGERY_KEYS) == ("spin", "grow", "leave", "sweep")
+    for k in types.SURGERY_KINDS:
+        assert f'"{k}": ((' in re.search(r"# --- surgery .*?# --- end surgery", text, re.S).group(0), k
 
 
 def test_ask_the_ace_episodes_share_the_series_look():
