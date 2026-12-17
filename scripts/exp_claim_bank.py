@@ -152,7 +152,7 @@ CRACK = {
         note("Gas bubble", ["L5+0.6", "E7"], beside(GAP, 5), [300, 1080]),
         note("Seen on live MRI", ["L7+0.3", "E7+0.3"], [], [690, 1150], WHITE),
         note("Left hand: cracked\ndaily for 50 years", ["L9+0.6", "E9+0.2"], [], [540, 1120]),
-        note("No arthritis\nin either hand", ["L10+0.4", "E10+0.2"], [], [540, 1120]),
+        note("No arthritis found\nin either hand", ["L10+0.4", "E10+0.2"], [], [540, 1120]),
         note("No link found\nin larger studies", ["L11+0.4", "E11+0.2"], [], [540, 1120]),
         note("One study: swelling,\nweaker grip", ["L12+0.3", "E12+0.2"], [], [540, 1120], WHITE),
         note("No arthritis link", ["L13+0.3", "END"], [], [540, 1120]),
@@ -182,7 +182,7 @@ KNUCKLE = {
             "MRI scans have filmed this bubble forming as a knuckle cracks.",
             "So, is cracking your knuckles bad for you?",
             "One doctor cracked his left knuckles daily for fifty years, but rarely his right.",
-            "Then he compared his hands. Neither one had arthritis.",
+            "Then he compared his hands. He reported no arthritis in either one.",
             "Larger studies of knuckle crackers found no link to arthritis either.",
             "One older study did link it to hand swelling and a weaker grip.",
             "But as far as studies show, it won't give you arthritis."], CRACK),
@@ -194,7 +194,7 @@ KNUCKLE = {
            "inside a joint capsule filled with synovial fluid. Pulling the finger separates the bone ends and lowers "
            "the pressure in the capsule, and a gas-filled cavity suddenly forms in the fluid: that cavity forming is "
            "linked to the crack (real-time MRI, Kawchuk et al., 2015; how the sound is made is still debated). "
-           "Donald Unger cracked the knuckles of his left hand at least twice a day for 50 years, and rarely his right, and found no arthritis "
+           "Donald Unger cracked the knuckles of his left hand at least twice a day for 50 years, and rarely his right, and reported no arthritis "
            "in either hand (1998); larger studies of habitual crackers have not found a link to hand arthritis "
            "(Castellanos and Axelrod 1990, deWeber et al. 2011), though the 1990 study reported more hand swelling "
            "and lower grip strength in habitual crackers.",
