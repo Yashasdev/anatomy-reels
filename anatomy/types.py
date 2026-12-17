@@ -1241,7 +1241,7 @@ def info(q: dict, seconds: float) -> dict:
             "choices": [], "answer": "", "why": q["why"], "seconds": round(seconds, 2), "music": q["music"],
             "hashtags": q["hashtags"][:5], "sources": q["sources"], "credit": q["credit"], "send": q["send"],
             **{k: q[k] for k in ("caption_first", "caption_second", "caption_extra", "youtube_title", "first_comment", "hold",
-                                 "experiment", "goal", "series_name", "trial_reel") if q.get(k)},
+                                 "experiment", "goal", "series_name", "trial_reel", "trial", "trial_of") if q.get(k)},
             **({"sports": q["sports"]} if "sports" in q else {})}  # "hold": waits for Yashas's OK (series.next_video)
 
 
