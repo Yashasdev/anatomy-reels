@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-17T00:05:09+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/49937759694",
+ "generated_at": "2026-12-17T08:56:14+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50015020849",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -118,21 +118,6 @@
    "until": "2026-12-19",
    "left": 6,
    "make_more": false
-  },
-  {
-   "series": "never-mix-sports",
-   "kind": "formats",
-   "post": "fmt-types-77",
-   "views": 58532,
-   "baseline": 920,
-   "by": [
-    "shares",
-    "views"
-   ],
-   "date": "2026-12-12",
-   "until": "2026-12-16",
-   "left": 0,
-   "make_more": true
   }
  ],
  "posts": [
@@ -590,10 +575,10 @@
   {
    "slot": "2026-12-18T12:30:00-05:00",
    "day": 241,
-   "id": "fmt-types-59",
+   "id": "fmt-types-109",
    "organ": null,
-   "title": "Flexion vs extension: 7 moves you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-1230-fmt-types-59.mp4",
+   "title": "5 everyday habits your knees hate",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-1230-fmt-types-109.mp4",
    "platforms": [
     "instagram",
     "tiktok"
