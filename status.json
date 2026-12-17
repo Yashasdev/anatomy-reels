@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-17T00:04:14+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/49937604887",
+ "generated_at": "2026-12-17T00:05:09+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/49937759694",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 57,
- "total": 298,
+ "unused": 58,
+ "total": 299,
  "posted": 241,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 112
+   "posted": 113
   }
  },
  "banks": {
@@ -71,7 +71,7 @@
   },
   "spine": {
    "total": 14,
-   "unused": 4
+   "unused": 5
   },
   "hand": {
    "total": 16,
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-16",
    "until": "2026-12-20",
-   "left": 34,
+   "left": 33,
    "make_more": false
   },
   {
@@ -564,10 +564,10 @@
   {
    "slot": "2026-12-17T20:00:00-05:00",
    "day": 239,
-   "id": "spine-10",
-   "organ": "spine",
-   "title": "The Spine",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-2000-spine-10.mp4",
+   "id": "fmt-types-64",
+   "organ": null,
+   "title": "Sphenoid vs ethmoid: 8 skull bone names you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-2000-fmt-types-64.mp4",
    "platforms": [
     "instagram",
     "tiktok"
