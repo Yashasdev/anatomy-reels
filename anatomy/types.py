@@ -45,6 +45,14 @@ as before, tests/fixtures/types_timelines.json):
   "end_on_shot": true = no closing chart (parts scene only): the outro lines are said over the last type's shot, which
            holds (no whip out, its label stays up) for "end_seconds" (default 1.0) after the last line; the cover tail
            repeats that shot's last frame, which is also the cover.
+A one-shot story (Dec 17, 2026, fmt-types-105 and 106; Yashas: no step labels, one continuous story, the camera keeps
+moving on the same subject): one type whose show carries any of STORY_KEYS. "cam" keys replace the push-in and the
+whips for the whole shot (render/types_scene.py "cam path"; the outro carries on with it), "sacs" draw a joint's
+capsule, fluid and gas bubble, "flares" make parts glow in turn (render/types_scene.py "sacs"), "sounds" play pops and
+thuds, and every time in them, in the moves and in "flash_window" may be "L3+0.5" (the type's line 3 starts, plus
+0.5 s), "E3" (it ends) or "END", turned into seconds by timed() from the narration. A type with "label": "" gets no
+yellow name (its notes label each thing as the story reaches it); stills() samples the long shot every 2.5 s. Shows
+without these keys get exactly the spec they got before (tests/fixtures/types_timelines.json).
 """
 
 from __future__ import annotations
@@ -847,6 +855,49 @@ def beats(q: dict, segs: list[dict], cues: list[dict] | None, lines: list | None
     return out
 
 
+STORY_KEYS = ("cam", "sacs", "flares", "sounds")  # a one-shot story's keys (Dec 17, fmt-types-105 and 106)
+
+
+def story_time(x, beat: dict | None) -> float:
+    """Seconds after the event for a time spec, as render/types_scene.py's Organ.T reads it: a number, "L2" (the
+    type's line 2 starts), "E2" (it ends), "END" (the shot's end), each with an optional "+0.5" / "-0.4"."""
+    if isinstance(x, (int, float)):
+        return float(x)
+    m = re.fullmatch(r"\s*(?:(L|E)(\d+)|(END))\s*([+-]\d+(?:\.\d+)?)?\s*", x)
+    if not m:
+        raise ValueError(f"not a time: {x!r}")
+    off = float(m.group(4) or 0)
+    if m.group(3):
+        return round((beat or {}).get("end", 9.0) + off, 3)
+    i = int(m.group(2)) - 1
+    bs = (beat or {}).get("beats") or []
+    b = bs[min(i, len(bs) - 1)] if bs else [2.0 * i, 2.0 * i + 2.0]
+    return round((b[0] if m.group(1) == "L" else b[1]) + off, 3)
+
+
+def timed(show: dict, beat: dict | None) -> dict:
+    """A story show (one with any of STORY_KEYS) with every time in its moves, "cam", "sacs", "flares", "sounds" and
+    "flash_window" turned into seconds after the event, from the type's line times, so one long shot can time each
+    move to the line that names it. Shows without those keys are never passed here."""
+    s = json.loads(json.dumps(show))
+    T = lambda x: story_time(x, beat)  # noqa: E731
+    for mv in s.get("moves", []):
+        for key in ("keys", "keys2"):
+            if key in mv:
+                mv[key] = [[T(k[0])] + k[1:] for k in mv[key]]
+    if "cam" in s:
+        s["cam"] = [[T(k[0])] + k[1:] for k in s["cam"]]
+    for x in s.get("sacs", []) + s.get("flares", []):
+        x["keys"] = [[T(k[0])] + k[1:] for k in x["keys"]]
+        if "wobble" in x:
+            x["wobble"] = [[T(w[0])] + w[1:] for w in x["wobble"]]
+    if "sounds" in s:
+        s["sounds"] = [[T(k[0])] + k[1:] for k in s["sounds"]]
+    if "flash_window" in s:
+        s["flash_window"] = [T(x) for x in s["flash_window"]]
+    return s
+
+
 CLEAR_GAP, HEADER_Y, PIN_TOP = 50, 245, 330  # px at 1080 x 1920: the gap above the captions, the app's header, a pin's highest
 
 
@@ -905,6 +956,11 @@ def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int,
                          for t in q["types"]}
         for n, b in beats(q, segs, cues, lines).items():  # an organ show's line times (only organ shows get them)
             spec["shows"][n] = {**spec["shows"][n], "organ": {**spec["shows"][n]["organ"], **b}}
+        story = [t["name"] for t in q["types"] if any(k in t["show"] for k in STORY_KEYS)]
+        if story:  # Dec 17: a one-shot story's times, in seconds (opt-in: only shows with STORY_KEYS)
+            every = beats(q, segs, cues, lines, every=True)
+            for n in story:
+                spec["shows"][n] = timed(spec["shows"][n], every.get(n))
         for n, h in q.get("hook_shows", {}).items():  # shots only the hook uses (fmt-types-16's pills)
             spec["shows"][n] = h["show"]
         return ROOT / "render" / "types_scene.py", spec
@@ -931,7 +987,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
     segs, cues, length = plan(q, lines)
     frames = int(round(length * FPS))
     script, spec = scene_for(q, segs, frames, work / "frames", W, H, samples, cues, lines)
-    cache = os.environ.get("TYPES_CACHE")  # keep the 3D frames (one set per video), so 2D-only fixes skip Blender
+    story = {n: sh for n, sh in spec.get("shows", {}).items() if any(k in sh for k in STORY_KEYS)}  # times in seconds
+    cache =os.environ.get("TYPES_CACHE")  # keep the 3D frames (one set per video), so 2D-only fixes skip Blender
     text = script.read_text()  # opt-in blocks a video doesn't use stay out of its key, so older videos stay cached
     shows = spec.get("shows", {}).values() if script.name == "types_scene.py" else []  # its blocks; the heart's own script has none
     if not any(x.get("chips") for sh in shows for x in sh.get("tears", [])):
@@ -962,6 +1019,10 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- extras .*?# --- end extras\n\n", "", text, flags=re.S)
     if not spec.get("clear"):
         text = re.sub(r"# --- clear .*?# --- end clear\n\n", "", text, flags=re.S)
+    if not any(sh.get("sacs") or sh.get("flares") for sh in shows):
+        text = re.sub(r"# --- sacs .*?# --- end sacs\n\n", "", text, flags=re.S)
+    if not any(sh.get("cam") for sh in shows):
+        text = re.sub(r"# --- cam path .*?# --- end cam path\n\n", "", text, flags=re.S)
     if not any(sg.get("hold") for sg in segs):
         text = re.sub(r"# --- hold .*?# --- end hold\n\n", "", text, flags=re.S)
     key = hashlib.sha256((json.dumps({**spec, "out": ""}, sort_keys=True) + text).encode()).hexdigest()
@@ -1040,6 +1101,9 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             pass
         elif a and "label" not in a:  # the remake's force arrows before its label
             pass
+        elif a and not a.get("small") and not labels[a["label"]]:  # a one-shot story's type (Dec 17): no yellow
+            for n in a.get("notes", []):  # name, its notes label each thing as the story reaches it
+                note(img, n, scale)
         elif a and a.get("small"):
             mystery = a["label"] in q.get("flash_mystery", [])  # the hook asks about it: no answer in second 1
             small_label(img, a["xy"], "?" if mystery else labels[a["label"]], scale, big=q.get("scene") in PARTS_LIKE)
@@ -1107,7 +1171,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         add(event_sound("thud", 30 + j), at, 0.55 if j % 2 == 0 else 0.4)
     if q.get("ask"):  # Ask the Ace's signature sound on frame 0
         add(ace_sting(), 0.0, 0.85)
-    shows = {t["name"]: t.get("show", {}) for t in q["types"]}
+    shows = {t["name"]: story.get(t["name"]) or t.get("show", {}) for t in q["types"]}  # a story's times in seconds
     for sg in segs:
         if sg["kind"] == "flash" and sg.get("single"):  # one shot: its event, then each impact as it lands
             name = sg["types"][0]
@@ -1120,6 +1184,13 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
                 add(event_sound("thud", 20 + j), 1 / FPS + at / speed, 0.6)
             for j, tr in enumerate(x for x in sh.get("tears", []) if x.get("jagged")):  # the bone snapping
                 add(snap(60 + j), 1 / FPS + tr.get("delay", 0.0) / speed, 0.9)
+            st = story.get(name, {})
+            if st.get("sounds") and st.get("flash_window"):  # a story's sounds inside the hook's window (Dec 17)
+                w0, w1 = st["flash_window"]
+                fast = (w1 - w0) / max(1e-3, (round(sg["end"] * FPS) - round(sg["start"] * FPS)) / FPS)
+                for j, (at, kind) in enumerate(st["sounds"]):
+                    if w0 <= at <= w1:
+                        add(event_sound(kind, 140 + j), sg["start"] + (at - w0) / fast, 0.6)
             continue
         if sg["kind"] == "type":
             for j, at in enumerate(shows[sg["name"]].get("impacts", [])):  # each impact that grows a crack
@@ -1141,7 +1212,10 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
                 add(snap(zlib.crc32(sg["name"].encode())), sg["start"] + sg.get("crack", 0.45), gain)
                 for j, h in enumerate(sg.get("hits", [])[:-1]):  # each load before the one that breaks it
                     add(event_sound("thud", 90 + j), sg["start"] + h, 0.7)
-            if not sg.get("hold"):  # a held last shot ("end_on_shot") doesn't whip out
+            for j, (at, kind) in enumerate(story.get(sg["name"], {}).get("sounds", [])):  # a story's sounds (Dec 17)
+                add(event_sound(kind, 120 + j), sg["start"] + 0.45 + at, 0.75)
+            # a held last shot ("end_on_shot") doesn't whip out, nor does a story's camera
+            if not sg.get("hold") and not story.get(sg["name"], {}).get("cam"):
                 add(whoosh(), sg["end"] - WHIP - 0.05, 0.7)
         if sg["kind"] == "intro":
             add(whoosh(0.6), sg["start"], 0.4)
@@ -1198,8 +1272,12 @@ def stills(q: dict, folder: Path, scale: float = 0.5) -> Path:
     segs, cues, length = plan(q, lines)
     W, H = int(1080 * scale), int(1920 * scale)
     picks = {0: "hook 0.0 s", 10: "hook 0.3 s", 30: "hook 1.0 s"}
+    story = {t["name"] for t in q["types"] if any(k in t["show"] for k in STORY_KEYS)}
     for sg in segs:
-        if sg["kind"] == "type":
+        if sg["kind"] == "type" and sg["name"] in story:  # a one-shot story: a frame every 2.5 s of its long shot
+            for dt in [0.6 + 2.5 * i for i in range(int((sg["end"] - sg["start"] - 1.0) / 2.5) + 1)]:
+                picks[int((sg["start"] + dt) * FPS)] = f"{sg['name']} +{dt:.1f} s"
+        elif sg["kind"] == "type":
             for dt in (0.6, 1.6, sg["end"] - sg["start"] - 0.4) if "crack" not in sg else \
                     (sg["cause"] + 0.5, sg["crack"] - 0.1, sg["crack"] + 0.5, sg["end"] - sg["start"] - 0.4):
                 picks[int((sg["start"] + dt) * FPS)] = f"{sg['name']} +{dt:.1f} s"
@@ -1314,7 +1392,8 @@ def word_check(q: dict) -> list[tuple[str, str]]:
     """Voice every line and list the ones whisper hears differently (words only, ignoring case and punctuation)."""
     work = Path(tempfile.mkdtemp(prefix="say-"))
     same = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight",
-            "9": "nine", "10": "ten", "11": "eleven", "12": "twelve", "13": "thirteen", "20": "twenty", "tendonitis": "tendinitis",
+            "9": "nine", "10": "ten", "11": "eleven", "12": "twelve", "13": "thirteen", "20": "twenty", "50": "fifty",  # fmt-types-105: "fifty years" is written "50"
+            "tendonitis": "tendinitis",
             "humorous": "humerus", "sessamoid": "sesamoid", "osgoode": "osgood",  # exact homophones: whisper writes the common word
             "palmer": "palmar", "planter": "plantar", "parasagital": "parasagittal", "vs": "versus",
             "semitendinosis": "semitendinosus", "semimembranosis": "semimembranosus",

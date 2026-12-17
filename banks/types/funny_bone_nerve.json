@@ -2,30 +2,37 @@
  {
   "id": "fmt-types-106",
   "scene": "parts",
-  "for": "Everyone who has banged their funny bone, and A&P, nursing and PT students: the claim 'your funny bone is not a bone, it's a nerve' is the kind of fact people send to whoever just hit their elbow, and the nerve's path, the groove and the finger it tingles in are exam material.",
-  "title": "Your funny bone is not a bone: 6 steps down the arm",
-  "question": "Which arm do you always bang?",
-  "hook": "Your funny bone is not a bone. It's a nerve.",
-  "hook_title": "YOUR FUNNY BONE IS A NERVE",
-  "intro": "6 steps, down the arm.",
+  "for": "Everyone who has banged their funny bone, and A&P, nursing and PT students: 'your funny bone isn't a bone' is the kind of fact people send to whoever just hit their elbow, and the ulnar nerve's path, the groove behind the medial epicondyle and the fingers it tingles in are exam material.",
+  "title": "Your funny bone isn't a bone: it's a nerve",
+  "question": "Which elbow do you always hit?",
+  "hook": "Your funny bone isn't a bone.",
+  "hook_title": "YOUR FUNNY BONE ISN'T A BONE",
+  "intro": "Here's what you're really hitting.",
   "flash": [
-   "nerve",
-   "groove",
-   "knock",
-   "tingle"
+   "funny"
   ],
+  "flash_single": true,
+  "flash_close": true,
   "types": [
    {
-    "name": "nerve",
-    "label": "ULNAR NERVE",
+    "name": "funny",
+    "label": "",
     "chart": [
-     "Ulnar nerve",
-     "down the inner arm"
+     "Ulnar nerve"
     ],
     "sound": "none",
     "lines": [
-     "Ulnar nerve. It runs along the inner side of your arm.",
-     "It passes the elbow and reaches your hand."
+     "Your funny bone is a nerve: the ulnar nerve.",
+     "The ulnar nerve runs down the inside of your arm, into your hand.",
+     "At your elbow, the nerve passes behind the end of your upper arm bone.",
+     "The nerve lies in a groove behind the inner bump, just under the skin.",
+     "So when you bump that spot, the nerve gets pressed against the bone.",
+     "The nerve fires, and a jolt of tingling shoots down your arm.",
+     "You feel the tingling in your little finger and half of your ring finger.",
+     "Those are the fingers this nerve carries feeling from.",
+     "So why call this nerve the funny bone?",
+     "The upper arm bone this nerve passes is called the humerus.",
+     "A popular explanation for the name: humerus sounds like humorous."
     ],
     "show": {
      "model": "forearm",
@@ -187,188 +194,755 @@
       "Ulnar nerve 8",
       "Ulnar nerve 9"
      ],
+     "flares": [
+      {
+       "parts": [
+        "Ulnar nerve 1"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L1+0.70",
+         0
+        ],
+        [
+         "L1+0.82",
+         1
+        ],
+        [
+         "L1+1.25",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 2"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L1+0.84",
+         0
+        ],
+        [
+         "L1+0.96",
+         1
+        ],
+        [
+         "L1+1.39",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 3"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L1+0.98",
+         0
+        ],
+        [
+         "L1+1.10",
+         1
+        ],
+        [
+         "L1+1.53",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 4"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L1+1.12",
+         0
+        ],
+        [
+         "L1+1.24",
+         1
+        ],
+        [
+         "L1+1.67",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 5"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L1+1.26",
+         0
+        ],
+        [
+         "L1+1.38",
+         1
+        ],
+        [
+         "L1+1.81",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 6"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L1+1.40",
+         0
+        ],
+        [
+         "L1+1.52",
+         1
+        ],
+        [
+         "L1+1.95",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 7"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L1+1.54",
+         0
+        ],
+        [
+         "L1+1.66",
+         1
+        ],
+        [
+         "L1+2.09",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 8"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L1+1.68",
+         0
+        ],
+        [
+         "L1+1.80",
+         1
+        ],
+        [
+         "L1+2.23",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 9"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L1+1.82",
+         0
+        ],
+        [
+         "L1+1.94",
+         1
+        ],
+        [
+         "L1+2.37",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 1"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L2+0.40",
+         0
+        ],
+        [
+         "L2+0.52",
+         1
+        ],
+        [
+         "L2+0.95",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 2"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L2+0.54",
+         0
+        ],
+        [
+         "L2+0.66",
+         1
+        ],
+        [
+         "L2+1.09",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 3"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L2+0.68",
+         0
+        ],
+        [
+         "L2+0.80",
+         1
+        ],
+        [
+         "L2+1.23",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 4"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L2+0.82",
+         0
+        ],
+        [
+         "L2+0.94",
+         1
+        ],
+        [
+         "L2+1.37",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 5"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L2+0.96",
+         0
+        ],
+        [
+         "L2+1.08",
+         1
+        ],
+        [
+         "L2+1.51",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 6"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L2+1.10",
+         0
+        ],
+        [
+         "L2+1.22",
+         1
+        ],
+        [
+         "L2+1.65",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 7"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L2+1.24",
+         0
+        ],
+        [
+         "L2+1.36",
+         1
+        ],
+        [
+         "L2+1.79",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 8"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L2+1.38",
+         0
+        ],
+        [
+         "L2+1.50",
+         1
+        ],
+        [
+         "L2+1.93",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 9"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.5,
+       "keys": [
+        [0, 0],
+        [
+         "L2+1.52",
+         0
+        ],
+        [
+         "L2+1.64",
+         1
+        ],
+        [
+         "L2+2.07",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 4"
+       ],
+       "color": [0.95, 0.04, 0.02],
+       "strength": 1.6,
+       "keys": [
+        [0, 0],
+        [
+         "L6+0.20",
+         0
+        ],
+        [
+         "L6+0.32",
+         1
+        ],
+        [
+         "L6+0.75",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 5"
+       ],
+       "color": [0.95, 0.04, 0.02],
+       "strength": 1.6,
+       "keys": [
+        [0, 0],
+        [
+         "L6+0.34",
+         0
+        ],
+        [
+         "L6+0.46",
+         1
+        ],
+        [
+         "L6+0.89",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 6"
+       ],
+       "color": [0.95, 0.04, 0.02],
+       "strength": 1.6,
+       "keys": [
+        [0, 0],
+        [
+         "L6+0.48",
+         0
+        ],
+        [
+         "L6+0.60",
+         1
+        ],
+        [
+         "L6+1.03",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 7"
+       ],
+       "color": [0.95, 0.04, 0.02],
+       "strength": 1.6,
+       "keys": [
+        [0, 0],
+        [
+         "L6+0.62",
+         0
+        ],
+        [
+         "L6+0.74",
+         1
+        ],
+        [
+         "L6+1.17",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 8"
+       ],
+       "color": [0.95, 0.04, 0.02],
+       "strength": 1.6,
+       "keys": [
+        [0, 0],
+        [
+         "L6+0.76",
+         0
+        ],
+        [
+         "L6+0.88",
+         1
+        ],
+        [
+         "L6+1.31",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 9"
+       ],
+       "color": [0.95, 0.04, 0.02],
+       "strength": 1.6,
+       "keys": [
+        [0, 0],
+        [
+         "L6+0.90",
+         0
+        ],
+        [
+         "L6+1.02",
+         1
+        ],
+        [
+         "L6+1.45",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Ulnar nerve 3",
+        "Ulnar nerve 4"
+       ],
+       "color": [0.95, 0.04, 0.02],
+       "strength": 1.6,
+       "keys": [
+        [0, 0],
+        [
+         "L5+1.0",
+         0
+        ],
+        [
+         "L5+1.1",
+         1
+        ],
+        [
+         "E6",
+         0.7
+        ],
+        [
+         "E8",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "color": [0.95, 0.12, 0.03],
+       "strength": 1.2,
+       "keys": [
+        [0, 0],
+        [
+         "L7+0.2",
+         0
+        ],
+        [
+         "L7+0.7",
+         1
+        ],
+        [
+         "E8",
+         1
+        ],
+        [
+         "E8+0.6",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r"
+       ],
+       "color": [0.95, 0.12, 0.03],
+       "strength": 1.2,
+       "keys": [
+        [0, 0],
+        [
+         "L7+0.9",
+         0
+        ],
+        [
+         "L7+1.4",
+         0.55
+        ],
+        [
+         "E8",
+         0.55
+        ],
+        [
+         "E8+0.6",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Humerus.r"
+       ],
+       "color": [0.95, 0.62, 0.05],
+       "strength": 0.5,
+       "keys": [
+        [0, 0],
+        [
+         "L10+0.2",
+         0
+        ],
+        [
+         "L10+0.9",
+         1
+        ]
+       ]
+      }
+     ],
      "pin": {
-      "xyz": [-0.226, 0.012, 0.95]
+      "xyz": [-0.195, 0.046, 1.105]
      },
      "focus": {
-      "xyz": [-0.214, 0.04, 1.04]
+      "xyz": [-0.195, 0.046, 1.105]
      },
-     "zoom": 0.7,
+     "zoom": 0.3,
      "chart_t": 1.0,
+     "clear_parts": [
+      "Ulnar nerve 3",
+      "Ulnar nerve 4"
+     ],
+     "cam": [
+      [
+       -0.45,
+       0.82,
+       -10,
+       [-0.22, -0.01, 1.07]
+      ],
+      [
+       "E2",
+       0.76,
+       -2,
+       [-0.22, -0.01, 1.07]
+      ],
+      [
+       "E3",
+       0.32,
+       6,
+       [-0.195, 0.046, 1.105]
+      ],
+      [
+       "E4",
+       0.27,
+       12,
+       [-0.195, 0.046, 1.105]
+      ],
+      [
+       "L5+1.0",
+       0.25,
+       14,
+       [-0.195, 0.046, 1.105]
+      ],
+      [
+       "L5+1.12",
+       0.22,
+       14,
+       [-0.195, 0.046, 1.105]
+      ],
+      [
+       "L5+1.5",
+       0.26,
+       14,
+       [-0.195, 0.046, 1.105]
+      ],
+      [
+       "E6",
+       0.5,
+       8,
+       [-0.234, -0.012, 0.865]
+      ],
+      [
+       "E8",
+       0.42,
+       2,
+       [-0.244, -0.075, 0.74]
+      ],
+      [
+       "E9",
+       0.62,
+       -4,
+       [-0.205, 0.03, 1.2]
+      ],
+      [
+       "E10",
+       0.55,
+       -10,
+       [-0.205, 0.03, 1.2]
+      ],
+      [
+       "END+4",
+       0.6,
+       -16,
+       [-0.205, 0.03, 1.2]
+      ]
+     ],
+     "sounds": [
+      [
+       "L5+1.0",
+       "thud"
+      ]
+     ],
+     "flash_window": [
+      "L5+0.6",
+      "L6+1.4"
+     ],
      "organ": {
       "notes": [
        {
         "text": "Ulnar nerve",
-        "when": [
-         "L1+0.2",
-         "END"
-        ],
-        "pins": [
-         {
-          "part": "Ulna.r",
-          "at": [0.5, 0.5, 0.45]
-         }
-        ],
-        "place": [400, 1050],
-        "color": [255, 220, 120]
-       }
-      ]
-     }
-    }
-   },
-   {
-    "name": "groove",
-    "label": "GROOVE",
-    "chart": [
-     "Groove",
-     "behind inner bump"
-    ],
-    "sound": "none",
-    "lines": [
-     "Groove. At the elbow, it runs in a groove behind the inner bump.",
-     "That bump is the [medial epicondyle](mˈiːdiəl ˌɛpɪkˈɑːndɪl)."
-    ],
-    "show": {
-     "model": "forearm",
-     "parts": [
-      "Humerus.r",
-      "Ulna.r",
-      "Radius.r"
-     ],
-     "orient": [0, 0, -105],
-     "frame": [
-      [-0.27, -0.02, 1.03],
-      [-0.15, 0.08, 1.17]
-     ],
-     "bands": [
-      {
-       "name": "Ulnar nerve 1",
-       "from": {
-        "xyz": [-0.172, 0.03, 1.33]
-       },
-       "to": {
-        "xyz": [-0.1895, 0.043, 1.25]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 2",
-       "from": {
-        "xyz": [-0.1895, 0.043, 1.25]
-       },
-       "to": {
-        "xyz": [-0.196, 0.049, 1.17]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 3",
-       "from": {
-        "xyz": [-0.196, 0.049, 1.17]
-       },
-       "to": {
-        "xyz": [-0.195, 0.046, 1.105]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 4",
-       "from": {
-        "xyz": [-0.195, 0.046, 1.105]
-       },
-       "to": {
-        "xyz": [-0.214, 0.04, 1.04]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 5",
-       "from": {
-        "xyz": [-0.214, 0.04, 1.04]
-       },
-       "to": {
-        "xyz": [-0.226, 0.012, 0.95]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 6",
-       "from": {
-        "xyz": [-0.226, 0.012, 0.95]
-       },
-       "to": {
-        "xyz": [-0.234, -0.012, 0.865]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 7",
-       "from": {
-        "xyz": [-0.234, -0.012, 0.865]
-       },
-       "to": {
-        "xyz": [-0.2395, -0.044, 0.8]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 8",
-       "from": {
-        "xyz": [-0.2395, -0.044, 0.8]
-       },
-       "to": {
-        "xyz": [-0.2365, -0.066, 0.757]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 9",
-       "from": {
-        "xyz": [-0.2365, -0.066, 0.757]
-       },
-       "to": {
-        "xyz": [-0.231, -0.0865, 0.728]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      }
-     ],
-     "lit": [
-      "Ulnar nerve 3",
-      "Ulnar nerve 4"
-     ],
-     "pin": {
-      "xyz": [-0.195, 0.046, 1.105]
-     },
-     "focus": {
-      "xyz": [-0.195, 0.046, 1.105]
-     },
-     "zoom": 0.22,
-     "chart_t": 1.0,
-     "organ": {
-      "notes": [
-       {
-        "text": "Medial epicondyle",
         "when": [
          "L1+0.5",
-         "END"
+         "E2"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.226, 0.012, 0.95]
+         }
+        ],
+        "place": [420, 1090],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Medial epicondyle\n(the inner bump)",
+        "when": [
+         "L3+1.0",
+         "E4"
         ],
         "pins": [
          {
@@ -376,610 +950,28 @@
           "at": [0.63, 0.66, 0.06]
          }
         ],
-        "place": [400, 1050],
+        "place": [345, 1010],
         "color": [255, 220, 120]
        },
        {
-        "text": "Ulnar nerve",
+        "text": "Ulnar nerve,\njust under the skin",
         "when": [
-         "L1+1.5",
-         "END"
+         "L4+0.3",
+         "E5"
         ],
         "pins": [
          {
-          "part": "Ulna.r",
-          "at": [0.5, 0.5, 0.45]
+          "xyz": [-0.195, 0.046, 1.105]
          }
         ],
-        "place": [560, 1150],
-        "color": [255, 220, 120]
-       }
-      ]
-     }
-    }
-   },
-   {
-    "name": "exposed",
-    "label": "EXPOSED",
-    "chart": [
-     "Exposed",
-     "little padding"
-    ],
-    "sound": "none",
-    "lines": [
-     "Exposed. There's very little padding over it, so it sits close to the skin."
-    ],
-    "show": {
-     "model": "forearm",
-     "parts": [
-      "Humerus.r",
-      "Ulna.r",
-      "Radius.r"
-     ],
-     "orient": [0, 0, -105],
-     "frame": [
-      [-0.27, -0.02, 1.03],
-      [-0.15, 0.08, 1.17]
-     ],
-     "bands": [
-      {
-       "name": "Ulnar nerve 1",
-       "from": {
-        "xyz": [-0.172, 0.03, 1.33]
+        "place": [650, 1150],
+        "color": [255, 255, 255]
        },
-       "to": {
-        "xyz": [-0.1895, 0.043, 1.25]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 2",
-       "from": {
-        "xyz": [-0.1895, 0.043, 1.25]
-       },
-       "to": {
-        "xyz": [-0.196, 0.049, 1.17]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 3",
-       "from": {
-        "xyz": [-0.196, 0.049, 1.17]
-       },
-       "to": {
-        "xyz": [-0.195, 0.046, 1.105]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 4",
-       "from": {
-        "xyz": [-0.195, 0.046, 1.105]
-       },
-       "to": {
-        "xyz": [-0.214, 0.04, 1.04]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 5",
-       "from": {
-        "xyz": [-0.214, 0.04, 1.04]
-       },
-       "to": {
-        "xyz": [-0.226, 0.012, 0.95]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 6",
-       "from": {
-        "xyz": [-0.226, 0.012, 0.95]
-       },
-       "to": {
-        "xyz": [-0.234, -0.012, 0.865]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 7",
-       "from": {
-        "xyz": [-0.234, -0.012, 0.865]
-       },
-       "to": {
-        "xyz": [-0.2395, -0.044, 0.8]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 8",
-       "from": {
-        "xyz": [-0.2395, -0.044, 0.8]
-       },
-       "to": {
-        "xyz": [-0.2365, -0.066, 0.757]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 9",
-       "from": {
-        "xyz": [-0.2365, -0.066, 0.757]
-       },
-       "to": {
-        "xyz": [-0.231, -0.0865, 0.728]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      }
-     ],
-     "lit": [
-      "Ulnar nerve 3",
-      "Ulnar nerve 4"
-     ],
-     "pin": {
-      "xyz": [-0.195, 0.046, 1.105]
-     },
-     "focus": {
-      "xyz": [-0.195, 0.046, 1.105]
-     },
-     "zoom": 0.2,
-     "chart_t": 1.0,
-     "moves": [
-      {
-       "parts": [
-        "Humerus.r",
-        "Ulna.r",
-        "Radius.r"
-       ],
-       "pivot": {
-        "part": "Ulna.r",
-        "at": [0.5, 0.5, 0.9],
-        "snap": false
-       },
-       "keys": [
-        [0, 0, 0, 0],
-        [1.0, 0, 0, 0],
-        [3.0, 0, 8, 0],
-        [5.0, 0, 0, 0]
-       ]
-      }
-     ],
-     "organ": {
-      "notes": [
-       {
-        "text": "Little padding",
-        "when": [
-         "L1+0.2",
-         "END"
-        ],
-        "pins": [
-         {
-          "part": "Humerus.r",
-          "at": [0.63, 0.66, 0.06]
-         }
-        ],
-        "place": [400, 1050],
-        "color": [255, 220, 120]
-       }
-      ]
-     }
-    }
-   },
-   {
-    "name": "knock",
-    "label": "KNOCK",
-    "chart": [
-     "Knock",
-     "nerve near bone"
-    ],
-    "sound": "thud",
-    "lines": [
-     "Knock. A knock hits the nerve right where it sits close to the bone.",
-     "The nerve fires, and you feel a jolt."
-    ],
-    "show": {
-     "model": "forearm",
-     "parts": [
-      "Humerus.r",
-      "Ulna.r",
-      "Radius.r"
-     ],
-     "orient": [0, 0, -105],
-     "frame": [
-      [-0.27, -0.02, 1.03],
-      [-0.15, 0.08, 1.17]
-     ],
-     "bands": [
-      {
-       "name": "Ulnar nerve 1",
-       "from": {
-        "xyz": [-0.172, 0.03, 1.33]
-       },
-       "to": {
-        "xyz": [-0.1895, 0.043, 1.25]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 2",
-       "from": {
-        "xyz": [-0.1895, 0.043, 1.25]
-       },
-       "to": {
-        "xyz": [-0.196, 0.049, 1.17]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 3",
-       "from": {
-        "xyz": [-0.196, 0.049, 1.17]
-       },
-       "to": {
-        "xyz": [-0.195, 0.046, 1.105]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 4",
-       "from": {
-        "xyz": [-0.195, 0.046, 1.105]
-       },
-       "to": {
-        "xyz": [-0.214, 0.04, 1.04]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 5",
-       "from": {
-        "xyz": [-0.214, 0.04, 1.04]
-       },
-       "to": {
-        "xyz": [-0.226, 0.012, 0.95]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 6",
-       "from": {
-        "xyz": [-0.226, 0.012, 0.95]
-       },
-       "to": {
-        "xyz": [-0.234, -0.012, 0.865]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 7",
-       "from": {
-        "xyz": [-0.234, -0.012, 0.865]
-       },
-       "to": {
-        "xyz": [-0.2395, -0.044, 0.8]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 8",
-       "from": {
-        "xyz": [-0.2395, -0.044, 0.8]
-       },
-       "to": {
-        "xyz": [-0.2365, -0.066, 0.757]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 9",
-       "from": {
-        "xyz": [-0.2365, -0.066, 0.757]
-       },
-       "to": {
-        "xyz": [-0.231, -0.0865, 0.728]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      }
-     ],
-     "lit": [
-      "Ulnar nerve 1",
-      "Ulnar nerve 2",
-      "Ulnar nerve 3",
-      "Ulnar nerve 4",
-      "Ulnar nerve 5",
-      "Ulnar nerve 6",
-      "Ulnar nerve 7",
-      "Ulnar nerve 8",
-      "Ulnar nerve 9"
-     ],
-     "pin": {
-      "xyz": [-0.195, 0.046, 1.105]
-     },
-     "focus": {
-      "xyz": [-0.195, 0.046, 1.105]
-     },
-     "zoom": 0.22,
-     "chart_t": 1.0,
-     "hurt": [
-      "Ulnar nerve 3",
-      "Ulnar nerve 4"
-     ],
-     "impacts": [0.1],
-     "pulse": 1.0,
-     "moves": [
-      {
-       "parts": [
-        "Humerus.r",
-        "Ulna.r",
-        "Radius.r"
-       ],
-       "pivot": {
-        "part": "Ulna.r",
-        "at": [0.5, 0.5, 0.9],
-        "snap": false
-       },
-       "keys": [
-        [0, 0, 0, 0, 0, 0, 0],
-        [0.05, 0, 0, 0, 0, 0, 0],
-        [0.1, 0, 0, 0, 0, 0, -0.003],
-        [0.24000000000000002, 0, 0, 0, 0, 0, 0]
-       ]
-      }
-     ],
-     "organ": {
-      "notes": [
-       {
-        "text": "Nerve hit\nnear bone",
-        "when": [
-         "L1",
-         "END"
-        ],
-        "pins": [
-         {
-          "part": "Humerus.r",
-          "at": [0.63, 0.66, 0.06]
-         }
-        ],
-        "place": [400, 1050],
-        "color": [255, 220, 120]
-       }
-      ]
-     }
-    }
-   },
-   {
-    "name": "tingle",
-    "label": "TINGLE",
-    "chart": [
-     "Tingle",
-     "little finger"
-    ],
-    "sound": "none",
-    "lines": [
-     "Tingle. It carries feeling from your little finger.",
-     "And from the inner half of your ring finger.",
-     "So that's where the tingle shoots."
-    ],
-    "show": {
-     "model": "forearm",
-     "parts": [
-      "Humerus.r",
-      "Ulna.r",
-      "Radius.r",
-      "Capitate bone.r",
-      "Hamate bone.r",
-      "Lunate bone.r",
-      "Pisiform bone.r",
-      "Scaphoid bone.r",
-      "Trapezium bone.r",
-      "Trapezoid bone.r",
-      "Triquetrum bone.r",
-      "First metacarpal bone.r",
-      "Second metacarpal bone.r",
-      "Third metacarpal bone.r",
-      "Fourth metacarpal bone.r",
-      "Fifth metacarpal bone.r",
-      "Proximal phalanx of first finger of hand.r",
-      "Distal phalanx of first finger of hand.r",
-      "Proximal phalanx of second finger of hand.r",
-      "Middle phalanx of second finger of hand.r",
-      "Distal phalanx of second finger of hand.r",
-      "Proximal phalanx of third finger of hand.r",
-      "Middle phalanx of third finger of hand.r",
-      "Distal phalanx of third finger of hand.r",
-      "Proximal phalanx of fourth finger of hand.r",
-      "Middle phalanx of fourth finger of hand.r",
-      "Distal phalanx of fourth finger of hand.r",
-      "Proximal phalanx of fifth finger of hand.r",
-      "Middle phalanx of fifth finger of hand.r",
-      "Distal phalanx of fifth finger of hand.r"
-     ],
-     "orient": [0, 0, -105],
-     "frame": [
-      [-0.3, -0.09, 0.72],
-      [-0.14, 0.07, 1.42]
-     ],
-     "bands": [
-      {
-       "name": "Ulnar nerve 1",
-       "from": {
-        "xyz": [-0.172, 0.03, 1.33]
-       },
-       "to": {
-        "xyz": [-0.1895, 0.043, 1.25]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 2",
-       "from": {
-        "xyz": [-0.1895, 0.043, 1.25]
-       },
-       "to": {
-        "xyz": [-0.196, 0.049, 1.17]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 3",
-       "from": {
-        "xyz": [-0.196, 0.049, 1.17]
-       },
-       "to": {
-        "xyz": [-0.195, 0.046, 1.105]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 4",
-       "from": {
-        "xyz": [-0.195, 0.046, 1.105]
-       },
-       "to": {
-        "xyz": [-0.214, 0.04, 1.04]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 5",
-       "from": {
-        "xyz": [-0.214, 0.04, 1.04]
-       },
-       "to": {
-        "xyz": [-0.226, 0.012, 0.95]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 6",
-       "from": {
-        "xyz": [-0.226, 0.012, 0.95]
-       },
-       "to": {
-        "xyz": [-0.234, -0.012, 0.865]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 7",
-       "from": {
-        "xyz": [-0.234, -0.012, 0.865]
-       },
-       "to": {
-        "xyz": [-0.2395, -0.044, 0.8]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 8",
-       "from": {
-        "xyz": [-0.2395, -0.044, 0.8]
-       },
-       "to": {
-        "xyz": [-0.2365, -0.066, 0.757]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      },
-      {
-       "name": "Ulnar nerve 9",
-       "from": {
-        "xyz": [-0.2365, -0.066, 0.757]
-       },
-       "to": {
-        "xyz": [-0.231, -0.0865, 0.728]
-       },
-       "width": 0.0075,
-       "thick": 0.006,
-       "kind": "nerve"
-      }
-     ],
-     "lit": [
-      "Fifth metacarpal bone.r",
-      "Proximal phalanx of fifth finger of hand.r",
-      "Middle phalanx of fifth finger of hand.r",
-      "Distal phalanx of fifth finger of hand.r",
-      "Proximal phalanx of fourth finger of hand.r"
-     ],
-     "pin": {
-      "xyz": [-0.195, 0.046, 1.105]
-     },
-     "focus": {
-      "xyz": [-0.2395, -0.044, 0.8]
-     },
-     "zoom": 0.65,
-     "chart_t": 1.0,
-     "hurt": [
-      "Ulnar nerve 1",
-      "Ulnar nerve 2",
-      "Ulnar nerve 3",
-      "Ulnar nerve 4",
-      "Ulnar nerve 5",
-      "Ulnar nerve 6",
-      "Ulnar nerve 7",
-      "Ulnar nerve 8",
-      "Ulnar nerve 9"
-     ],
-     "pulse": 1.0,
-     "organ": {
-      "notes": [
        {
         "text": "Little finger",
         "when": [
-         "L1+0.2",
-         "END"
+         "L7+0.4",
+         "E8"
         ],
         "pins": [
          {
@@ -987,14 +979,14 @@
           "at": [0.5, 0.5, 0.5]
          }
         ],
-        "place": [400, 1050],
+        "place": [400, 1060],
         "color": [255, 220, 120]
        },
        {
-        "text": "Inner half of ring finger",
+        "text": "Half of the ring finger",
         "when": [
-         "L1+1.6",
-         "END"
+         "L7+1.2",
+         "E8"
         ],
         "pins": [
          {
@@ -1002,55 +994,13 @@
           "at": [0.5, 0.5, 0.5]
          }
         ],
-        "place": [560, 1150],
+        "place": [520, 1160],
         "color": [255, 220, 120]
-       }
-      ]
-     }
-    }
-   },
-   {
-    "name": "name",
-    "label": "NAME",
-    "chart": [
-     "Name",
-     "humerus / humorous"
-    ],
-    "sound": "none",
-    "lines": [
-     "Name. Humerus sounds like humorous: one common explanation."
-    ],
-    "show": {
-     "model": "forearm",
-     "parts": [
-      "Humerus.r",
-      "Ulna.r",
-      "Radius.r"
-     ],
-     "orient": [0, 0, -105],
-     "frame": [
-      [-0.3, -0.09, 0.72],
-      [-0.14, 0.07, 1.42]
-     ],
-     "bands": [],
-     "lit": [
-      "Humerus.r"
-     ],
-     "pin": {
-      "part": "Humerus.r",
-      "at": [0.5, 0.5, 0.5]
-     },
-     "focus": {
-      "xyz": [-0.1895, 0.043, 1.25]
-     },
-     "zoom": 0.7,
-     "chart_t": 1.0,
-     "organ": {
-      "notes": [
+       },
        {
-        "text": "Humerus",
+        "text": "Humerus\n(upper arm bone)",
         "when": [
-         "L1+0.2",
+         "L10+0.4",
          "END"
         ],
         "pins": [
@@ -1059,7 +1009,7 @@
           "at": [0.5, 0.5, 0.5]
          }
         ],
-        "place": [400, 1050],
+        "place": [430, 1080],
         "color": [255, 220, 120]
        }
       ]
@@ -1068,13 +1018,11 @@
    }
   ],
   "outro": [
-   "So your funny bone is a nerve, hit close to the bone.",
-   "Which arm do you always bang?",
-   "Save this for your exam, and follow for the next one.",
-   "Send this to the friend who just hit their funny bone."
+   "Send this to someone who always hits their funny bone."
   ],
-  "grid_title": "YOUR FUNNY BONE IS A NERVE",
-  "why": "The 'funny bone' is not a bone: it is the ulnar nerve, which runs down the medial (inner) side of the arm and passes through a groove behind the medial epicondyle of the humerus (the cubital tunnel), where it lies close to the skin with little soft tissue over it. A knock there compresses the nerve against the bone, and the tingling is felt where the nerve supplies the skin: the little finger and the medial half of the ring finger. 'Humerus' sounding like 'humorous' is one popular explanation for the name.",
+  "end_on_shot": true,
+  "grid_title": "YOUR FUNNY BONE ISN'T A BONE",
+  "why": "The 'funny bone' is not a bone: it is the ulnar nerve, which runs down the medial (inner) side of the arm and passes through a groove behind the medial epicondyle of the humerus (the cubital tunnel), where it lies close to the skin with little soft tissue over it. A knock there compresses the nerve against the bone, and the tingling is felt where the nerve supplies the skin: the little finger and the medial half of the ring finger. A popular explanation for the name is a pun: 'humerus', the upper arm bone, sounds like 'humorous'.",
   "hashtags": [
    "#anatomy",
    "#funnybone",
@@ -1088,12 +1036,11 @@
    "https://www.orthoinfo.org/en/diseases--conditions/ulnar-nerve-entrapment-at-the-elbow-cubital-tunnel-syndrome/"
   ],
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
-  "send": "Send this to the friend who just hit their funny bone 💥",
+  "send": "Send this to someone who always hits their funny bone 💥",
   "music": "ambient-1",
-  "caption_first": "Your funny bone is not a bone. It's a nerve. Here's the path, illustrated down the arm 💥",
+  "caption_first": "Your funny bone isn't a bone. It's a nerve, and the name is a pun 💥",
   "caption_extra": "Follow for the next one",
   "line_gap": 0.32,
-  "flash_close": true,
   "caption_clear": true,
   "experiment": "everyday claim",
   "value": true,

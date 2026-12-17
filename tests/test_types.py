@@ -37,6 +37,11 @@ d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
 Vector3 = lambda v: len(v) == 3 and any(v)  # noqa: E731  a direction: three numbers, not all zero
 
 
+def is_story(q: dict) -> bool:
+    """A one-shot story (Dec 17, fmt-types-105 and 106): a type whose show has any of types.STORY_KEYS."""
+    return any(k in t.get("show", {}) for t in q["types"] for k in types.STORY_KEYS)
+
+
 @pytest.mark.parametrize("q", ITEMS, ids=[q["id"] for q in ITEMS])
 def test_item(q):
     names = [t["name"] for t in q["types"]]
@@ -49,11 +54,12 @@ def test_item(q):
         q["id"] == "fmt-types-12" and len(q["flash"]) == 3 or \
         q.get("flash_single") and len(q["flash"]) == 1 and q["flash"][0] in names  # one shot (fmt-types-15)
     assert len(names) <= 11, "the closing chart has 11 places (rows of 4, 4 and 3)"
-    assert str(len(names)) in q["title"]
+    story = is_story(q)  # a one-shot story (Dec 17): one type, no count to name, no yellow name to say first
+    assert story or str(len(names)) in q["title"]
     if not q.get("skip_intro"):  # "skip_intro" items open straight on the hook: no intro line to name the count
         assert str(len(names)) in q["intro"]
     for t in q["types"]:
-        assert types.shown(t["lines"][0]).split(".")[0].split(",")[0].upper().startswith(t["label"].split()[0]), \
+        assert story or types.shown(t["lines"][0]).split(".")[0].split(",")[0].upper().startswith(t["label"].split()[0]), \
             "say the name first"
         for label in (t["label"], t.get("label2", "")):  # parts items' labels are placed inside x 120-960 (840 wide)
             assert d.textlength(label, font=types.LABEL(70)) < (480 if q.get("scene") in types.PARTS_LIKE else 400)
@@ -68,12 +74,24 @@ def test_item(q):
     if q.get("credit_card"):  # the follower series ends on how to design the next one, the card on screen
         card = q["credit_card"]
         assert card["handle"].startswith("@") and "comment" in types.shown(q["outro"][card["from_line"]]).lower()
+    elif story:  # Dec 17 (Yashas): a story ends on ONE line, its call to action or comment question
+        assert len(q["outro"]) == 1
     else:
         assert types.shown(q["outro"][-1]).startswith("Send this to")
     assert re.fullmatch(r"fmt-types-\d{2,3}", q["id"])  # ids passed 99 on Dec 12
     assert set(q.get("flash_mystery", [])) <= set(q["flash"])
     if "?" in types.shown(q["hook"]) or "guess" in q["hook"].lower():  # a hook that asks never shows the answer
         assert q.get("flash_mystery"), "name the asked-about type in flash_mystery so the montage shows '?'"
+
+
+def story_shows(q: dict) -> dict:
+    """A story item's shows as the scene gets them (types.timed), with each line voiced at about 0.3 s a word."""
+    if not is_story(q):
+        return {}
+    lines = [(Path("x"), 0.3 + 0.3 * len(types.shown(x).split())) for x in q["script"]]
+    segs, cues, length = types.plan(q, lines)
+    _, spec = types.scene_for(q, segs, int(round(length * types.FPS)), Path("/tmp/x"), 1080, 1920, 32, cues, lines)
+    return spec["shows"]
 
 
 def points(show: dict):
@@ -126,9 +144,10 @@ def test_parts_items_name_real_parts(q):
             assert_surgery_keys(x, t["name"])
         for x in s.get("cuts", []):
             assert x["part"] in parts and x["planes"]
-        for mv in s.get("moves", []):
+        timed = story_shows(q).get(t["name"], s)  # a story's "L3"-style times, in seconds (estimated lines)
+        for mv, mt in zip(s.get("moves", []), timed.get("moves", [])):
             assert set(mv["parts"]) <= parts and all(len(k) in (4, 7) for k in mv["keys"])
-            assert [k[0] for k in mv["keys"]] == sorted(k[0] for k in mv["keys"]), "keys in time order"
+            assert [k[0] for k in mt["keys"]] == sorted(k[0] for k in mt["keys"]), "keys in time order"
         for x in s.get("spans", []):
             assert x["part"] in parts
         assert set(s.get("fill", {}).get("parts", [])) <= parts, t["name"]
@@ -240,7 +259,8 @@ def test_the_timeline_follows_the_narration(q):
     lines = [(Path("x"), 2.0)] * len(q["script"])
     segs, cues, length = types.plan(q, lines)
     lead = ["flash", "type"] if q.get("skip_intro") else ["flash", "intro"]
-    assert [s["kind"] for s in segs[:2]] == lead and segs[-1]["kind"] == "grid"
+    last = "type" if q.get("end_on_shot") else "grid"  # "end_on_shot": the outro is said over the last type's shot
+    assert [s["kind"] for s in segs[:2]] == lead and segs[-1]["kind"] == last
     assert [s["name"] for s in segs if s["kind"] == "type"] == [t["name"] for t in q["types"]]
     assert all(a["end"] == b["start"] for a, b in zip(segs, segs[1:])), "no gaps between shots"
     for c, nxt in zip(cues, cues[1:]):
@@ -351,7 +371,7 @@ def test_hook_copies_only_change_what_clears_the_captions():
 
 def test_new_scene_blocks_stay_out_of_older_videos_keys():
     text = (ROOT / "render" / "types_scene.py").read_text()
-    for block in ("pills", "calm", "props", "surgery", "organs", "loads", "vessels"):
+    for block in ("pills", "calm", "props", "surgery", "organs", "loads", "vessels", "sacs", "cam path"):
         assert re.search(rf"# --- {block} .*?# --- end {block}\n\n", text, re.S)
 
 
@@ -509,6 +529,9 @@ def test_organ_notes_fit_the_phone_and_pin_real_things(q):
             # fmt-types-85's render after 50 minutes of Blender, twice)
             assert all(isinstance(c, int) and 0 <= c <= 255 for c in n.get("color", (255, 255, 255))), n["text"]
             for p in n["pins"]:
+                if "xyz" in p:  # a body point (Dec 17's stories: the joint's centre, the nerve's groove)
+                    assert len(p["xyz"]) == 3, (n["text"], p)
+                    continue
                 assert p["obj"] in built if "obj" in p else p["part"] in parts, (n["text"], p)
 
 
@@ -903,3 +926,72 @@ def test_clear_key_only_changes_with_end_on_shot():
     q = _plain(BASE)
     assert types.clear_key({**q, "speed": 1.2, "hook_speed": 1.1, "end_seconds": 1.0}) == types.clear_key(q)
     assert types.clear_key({**q, "end_on_shot": True}) != types.clear_key(q)
+
+
+STORIES = [q for q in ITEMS if is_story(q)]
+
+
+def test_story_times_read_like_the_organ_blocks():
+    """types.story_time (Dec 17) reads a time the way render/types_scene.py's Organ.T does: line starts and ends,
+    the shot's end, an offset; with no line times, line i spans 2(i-1) to 2i seconds."""
+    beat = {"beats": [[0.32, 2.5], [2.8, 5.0]], "end": 7.25}
+    assert types.story_time(1.5, beat) == 1.5
+    assert types.story_time("L2", beat) == 2.8 and types.story_time("E1+0.25", beat) == 2.75
+    assert types.story_time("L2-0.3", beat) == 2.5 and types.story_time("END+4", beat) == 11.25
+    assert types.story_time("L3", beat) == 2.8, "past the last line: the last line's times, as Organ.T"
+    assert types.story_time("L3", None) == 4.0 and types.story_time("E3", None) == 6.0
+    with pytest.raises(ValueError):
+        types.story_time("L2+", beat)
+
+
+@pytest.mark.parametrize("q", STORIES, ids=[q["id"] for q in STORIES])
+def test_a_story_is_one_shot_with_well_formed_keys(q):
+    """A one-shot story (fmt-types-105, 106): one type, its label empty (notes name things instead), opening straight
+    on the hook with the same shot's key moment; every time is a number or a line reference to one of its own lines,
+    and in seconds (in order) once the scene gets it; the camera keys hold a zoom, a turn and a body point; the sacs
+    and flares are things the renderer draws, on parts the show has."""
+    assert len(q["types"]) == 1 and q["skip_intro"] and q["flash_single"] and q["flash"] == [q["types"][0]["name"]]
+    t = q["types"][0]
+    s, got = t["show"], story_shows(q)[t["name"]]
+    assert t["label"] == "" and t["sound"] == "none"
+    n = len(t["lines"])
+    refs = [k[0] for mv in s.get("moves", []) for k in mv["keys"]] + [k[0] for k in s.get("cam", [])] + \
+        [k[0] for x in s.get("sacs", []) + s.get("flares", []) for k in x["keys"]] + \
+        [w[0] for x in s.get("sacs", []) for w in x.get("wobble", [])] + [k[0] for k in s.get("sounds", [])] + \
+        s.get("flash_window", [])
+    for x in refs:
+        if isinstance(x, str):
+            assert TIME.fullmatch(x), x
+            m = re.match(r"[LE](\d+)", x)
+            assert not m or 1 <= int(m.group(1)) <= n, x
+        else:
+            assert isinstance(x, (int, float)), x
+    for key in ("cam", "sounds"):
+        ts = [k[0] for k in got.get(key, [])]
+        assert all(isinstance(x, float) for x in ts) and ts == sorted(ts), key
+    for x in got.get("sacs", []) + got.get("flares", []):
+        ts = [k[0] for k in x["keys"]]
+        assert ts == sorted(ts), x.get("name", x.get("parts"))
+    assert got["flash_window"][0] < got["flash_window"][1]
+    for k in s["cam"]:
+        assert len(k) == 4 and 0.1 <= k[1] <= 1.5 and -45 <= k[2] <= 45 and len(k[3]) == 3
+    known = set(s.get("parts") or PARTS[s["model"]]) | {b["name"] for b in s.get("bands", [])}
+    for x in s.get("sacs", []):
+        assert x["kind"] in ("capsule", "fluid", "gas") and len(x["size"]) == 3 and "xyz" in x["at"]
+        assert all(len(k) in (2, 4) for k in x["keys"])
+    for x in s.get("flares", []):
+        assert set(x["parts"]) <= known and all(0 <= c <= 1 for c in x["color"]), x["parts"]
+    assert all(k[1] in ("pop", "thud", "snap") for k in s.get("sounds", []))
+    assert set(s["clear_parts"]) <= known | {x["name"] for x in s.get("sacs", [])}
+
+
+def test_only_stories_get_story_keys_and_empty_labels():
+    """The opt-in keys stay off every other video: no other show carries STORY_KEYS or an empty label, and the scene
+    gets exactly what it got before for them (tests/fixtures/types_timelines.json covers the specs)."""
+    for q in ITEMS:
+        if is_story(q):
+            continue
+        for t in q["types"]:
+            assert t["label"], (q["id"], t["name"])
+    src = (ROOT / "anatomy" / "types.py").read_text()
+    assert 'text = re.sub(r"# --- sacs .*?# --- end sacs' in src and 'text = re.sub(r"# --- cam path .*?# --- end cam path' in src

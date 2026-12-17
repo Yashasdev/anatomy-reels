@@ -6,14 +6,22 @@ The format (notes 5 to 9 in ~/virality-research/anatomy-outliers/notes/): the FI
 something everyone has done, spoken in the first second (no title-card pause); then the mechanism shown close up in 3D,
 one step per shot; then one plain takeaway. Marked "experiment": "everyday claim".
 
-fmt-types-105: "That crack in your knuckles is not your bones." Model "forearm" (the atlas hand), the middle finger's
-knuckle (the joint between the third metacarpal and its proximal phalanx). Landmarks measured Dec 16 from the .blend
-(Blender, under the studio lock): the joints of the third finger's knuckle at (-0.2745, -0.0395, 0.771), and for the
-four-finger shot the knuckles of the second, fourth and fifth fingers at (-0.300, -0.038, 0.768), (-0.2565, -0.0395,
-0.7758) and (-0.2384, -0.041, 0.782). The renderer has no capsule, fluid or bubble, so the "blobs" block draws them:
-a see-through glowing sphere (kind "slab") is the capsule and its fluid, a small pale sphere that swells fast
-(kind "disc", "grow") is the gas bubble. The finger is pulled along its own length (the "axes" block, as fmt-types-05's
-boxer's fracture bends it about the line across the knuckles).
+Dec 17 rewrite (Yashas's review: no step labels, ONE continuous story, the camera keeps moving on the same subject):
+each video is now a single type, a "one-shot story" (anatomy/types.py STORY_KEYS): one long shot whose camera follows
+"cam" keys, and whose moves, capsule, fluid and bubble ("sacs"), glows ("flares") and sounds are timed to the line
+that names them ("L3+0.5": half a second after the type's line 3 starts), with "label": "" (no yellow name: notes
+label each thing as the story reaches it) and "end_on_shot" (no closing chart). The hook is the same shot's key moment
+("flash_single" with a "flash_window").
+
+fmt-types-105: "Is cracking your knuckles actually bad for you?" Model "forearm" (the atlas hand), the middle
+finger's knuckle (the joint between the third metacarpal and its proximal phalanx). Landmarks measured Dec 16 from
+the .blend (Blender, under the studio lock): the third finger's knuckle at (-0.2745, -0.0395, 0.771), its far joint
+at (-0.2851, -0.0809, 0.7099); the knuckles of the second and fifth fingers at (-0.300, -0.038, 0.768) and
+(-0.2384, -0.041, 0.782) (the line across the knuckles). The finger and the metacarpal are drawn apart along the
+finger's own length, half each way, so the joint's centre stays put under the camera.
+
+fmt-types-106: "Your funny bone isn't a bone." The ulnar nerve drawn as nine straps (below): the whole arm, then the
+elbow's groove, the hit, the tingle running to the little and ring fingers, and the humerus.
 """
 import json
 import math
@@ -22,7 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from value_b_bank import compact  # noqa: E402
-from writer_bank import BANK, CREDIT, jolts, old, pt, ty  # noqa: E402
+from writer_bank import BANK, CREDIT, pt, ty  # noqa: E402
 
 MCP = {"second": [-0.300, -0.038, 0.768], "third": [-0.2745, -0.0395, 0.771], "fourth": [-0.2565, -0.0395, 0.7758],
        "fifth": [-0.2384, -0.041, 0.782]}
@@ -45,7 +53,6 @@ HAND = ["Capitate bone.r", "Hamate bone.r", "Lunate bone.r", "Pisiform bone.r", 
         "Trapezoid bone.r", "Triquetrum bone.r"] + [f"{o} metacarpal bone.r" for o in ("First", "Second", "Third", "Fourth", "Fifth")] + \
        [f"{k} phalanx of {f} finger of hand.r" for f in ("first", "second", "third", "fourth", "fifth")
         for k in ("Proximal", "Middle", "Distal") if not (f == "first" and k == "Middle")]
-NEAR = [meta("third"), ph("Proximal", "third")]  # the two bones that meet at the knuckle
 
 
 def toward_tip(mm):
@@ -55,153 +62,166 @@ def toward_tip(mm):
     return [round(MCP["third"][i] + d[i] / n * mm / 1000, 4) for i in range(3)]
 
 
-PULL = 0.005  # metres the finger is drawn out of the joint
-FRAME = [[-0.3, -0.1, 0.7], [-0.22, -0.01, 0.86]]
+RAY = [meta("third")] + FINGER3  # just the middle finger's bones: nothing else in the way of the knuckle
+KFRAME = [[-0.295, -0.07, 0.735], [-0.255, -0.01, 0.81]]
 ORIENT = [0, 0, -70]  # from the little-finger side: the gap in the knuckle is side-on, as fmt-types-05's boxer shows it
-CAPSULE = {"name": "Capsule", "at": {"xyz": toward_tip(2.5)}, "size": [0.0145, 0.0125, 0.0125], "kind": "slab"}
-BUBBLE = {"name": "Gas bubble", "at": {"xyz": toward_tip(PULL * 1000 / 2)}, "size": [0.0026] * 3, "kind": "nucleus",
-          "grow": [0.0, 0.3]}
+J = toward_tip(2.5)  # the joint's centre: between the metacarpal's head and the finger bone's base
+GAP = toward_tip(1.2)  # where the gap opens (the first stills put a bubble at J half inside the finger bone's base)
+# the screen's left, in body coordinates, for this view (orient z -70: screen x = Rz(-70) @ body x)
+LEFT = [-0.342, -0.940, 0.0]
 
 
-def pull_keys(hold_from=0.0, ret=None):
-    """Keys for the finger drawn out by PULL along its length (tz < 0 is away from the wrist), then held."""
+def beside(p, mm, side=1):
+    """A point mm millimetres to the screen's left (side 1) or right (side -1) of p, to pin a note on a sac's rim."""
+    return {"xyz": [round(p[i] + side * LEFT[i] * mm / 1000, 4) for i in range(3)]}
+HALF = 0.0035  # metres each bone is drawn out of the joint (half the gap; exaggerated so the gap reads)
+CREEP = 0.002  # how far each has crept apart when the bubble suddenly forms
+
+
+def apart(t_from, t_to, a, b, sign):
+    """Two keys of a slide along the finger: from a to b (metres of HALF, signed: -1 the finger toward its tip, +1 the
+    metacarpal toward the wrist)."""
+    return [[t_from, 0, 0, 0, 0, 0, sign * a], [t_to, 0, 0, 0, 0, 0, sign * b]]
+
+
+def pull_keys(sign, flex=True):
+    """The knuckle's whole story for one bone: a little glide (the finger bends and straightens while the fluid is
+    named), a slow pull, the sudden snap apart as the bubble forms, held; then, on the doctor's line, let go and
+    cracked once more."""
     k = [[0, 0, 0, 0, 0, 0, 0]]
-    if hold_from == 0:
-        return k + [[0.01, 0, 0, 0, 0, 0, -PULL], [9.0, 0, 0, 0, 0, 0, -PULL]]
-    k += [[hold_from, 0, 0, 0, 0, 0, 0], [hold_from + 0.9, 0, 0, 0, 0, 0, -PULL]]
-    if ret:
-        k += [[ret, 0, 0, 0, 0, 0, -PULL], [ret + 0.8, 0, 0, 0, 0, 0, 0]]
+    if flex:  # only the finger bends (about the line across the knuckles)
+        k += [["L2+0.3", 0, 0, 0, 0, 0, 0], ["L2+1.2", -14, 0, 0, 0, 0, 0], ["L2+2.2", 0, 0, 0, 0, 0, 0]]
+    k += apart("L3+0.5", "E4", 0, CREEP, sign) + apart("L5+0.45", "L5+0.6", CREEP, HALF, sign)
+    k += apart("L9+0.3", "L9+1.3", HALF, 0, sign) + apart("L9+1.5", "L9+2.55", 0, CREEP, sign)
+    k += apart("L9+2.6", "L9+2.75", CREEP, HALF, sign)
     return k
 
 
-RAY = [meta("third")] + FINGER3  # just the middle finger's bones: nothing else in the way of the knuckle
-KFRAME = [[-0.295, -0.07, 0.735], [-0.255, -0.01, 0.81]]
+def stretch(rest, open_):
+    """Scale keys for a sac that swells in on the capsule's line and stretches along the finger as the joint opens."""
+    return [[0, 0, 0, 0], [rest[0], 0, 0, 0], [rest[1], 1, 1, 1], ["L3+0.5", 1, 1, 1], ["E4", 1, 1, 1 + open_ * 0.6],
+            ["L5+0.45", 1, 1, 1 + open_ * 0.6], ["L5+0.6", 0.97, 0.97, 1 + open_], ["L9+0.3", 0.97, 0.97, 1 + open_],
+            ["L9+1.3", 1, 1, 1], ["L9+1.5", 1, 1, 1], ["L9+2.55", 1, 1, 1 + open_ * 0.6],
+            ["L9+2.75", 0.97, 0.97, 1 + open_]]
 
 
-def shot(moves=(), blobs=(), lit=(), pin=None, zoom=0.34, notes=(), frame=KFRAME, focus=None, parts=RAY, **extra):
-    s = {"model": "forearm", "parts": parts, "orient": ORIENT, "frame": frame, "moves": list(moves),
-         "blobs": list(blobs), "lit": list(lit), "pin": pin or pt(ph("Proximal", "third"), [0.5, 0.2, 0.5]),
-         "focus": {"xyz": focus or toward_tip(1.5)}, "zoom": zoom, "chart_t": 1.0, **extra}
-    if not s["blobs"]:
-        del s["blobs"]
-    if not s["moves"]:
-        del s["moves"]
-    if notes:
-        s["organ"] = {"notes": list(notes)}
-    return s
-
-
-def finger_move(keys, parts=FINGER3):
-    return {"parts": parts, "pivot": {"xyz": MCP["third"]}, "keys": keys, "axes": AX}
-
-
-JOINT = pt(ph("Proximal", "third"), [0.5, 0.5, 1.0])  # the base of the finger bone, at the knuckle
+AXIS = [{"xyz": DIP3}, {"xyz": MCP["third"]}]  # the sacs' long axis: along the finger
+SACS = [
+    {"name": "Joint capsule", "at": {"xyz": J}, "axis": AXIS, "size": [0.0105, 0.0105, 0.0125], "kind": "capsule",
+     "keys": stretch(["L1+0.2", "L1+1.3"], 0.22)},
+    {"name": "Synovial fluid", "at": {"xyz": J}, "axis": AXIS, "size": [0.0088, 0.0088, 0.0100], "kind": "fluid",
+     "keys": stretch(["L2+0.1", "L2+1.1"], 0.25)},
+    {"name": "Gas bubble", "at": {"xyz": GAP}, "axis": AXIS, "size": [0.0052, 0.0052, 0.0032], "kind": "gas",
+     "keys": [[0, 0], ["L5+0.45", 0], ["L5+0.62", 1.25], ["L5+0.9", 1.0], ["L9+0.3", 1.0], ["L9+1.3", 0],
+              ["L9+2.6", 0], ["L9+2.77", 1.25], ["L9+3.05", 1.0]],
+     "wobble": [["L5+0.6", 0.14], ["L9+2.75", 0.14]]},
+]
+SEEDS = [[0.0022, 0.0012, 0.0], [-0.0018, 0.0019, 0.0], [0.0004, -0.0024, 0.0]]  # tiny bubbles just before the big one
+for i, off in enumerate(SEEDS):
+    SACS.append({"name": f"Seed bubble {i + 1}", "at": {"xyz": [round(GAP[j] + off[j], 4) for j in range(3)]},
+                 "axis": AXIS, "size": [0.0012] * 3, "kind": "gas",
+                 "keys": [[0, 0], [f"L5+{0.2 + 0.06 * i:.2f}", 0], [f"L5+{0.34 + 0.06 * i:.2f}", 1], ["L5+0.58", 0.6],
+                          ["L5+0.66", 0]]})
 
 
 def note(text, when, pin, place, color=(255, 220, 120)):
-    return {"text": text, "when": when, "pins": [pin], "place": place, "color": list(color)}
+    """A note; pin [] for one with no leader."""
+    return {"text": text, "when": when, "pins": [pin] if pin else [], "place": place, "color": list(color)}
 
 
-# 1. the sealed capsule, the fluid in it, the two bone ends
-SEALED = shot(blobs=[CAPSULE], pin=pt("Capsule", [0.5, 0.5, 0.5]), zoom=0.3,
-              moves=[finger_move([[0, 0, 0, 0], [0.5, 0, 0, 0], [2.0, -6, 0, 0], [4.0, 0, 0, 0]])],
-              notes=[note("Joint capsule\nfull of fluid", ["L1+0.2", "END"], JOINT, [420, 1050])])
-# 2. the bone ends move apart: the pressure inside drops
-APART = shot(blobs=[CAPSULE], pin=pt("Capsule", [0.5, 0.5, 0.5]), zoom=0.3,
-             moves=[finger_move(pull_keys(0.4))],
-             notes=[note("Bone ends apart", ["L1+0.8", "L2"], JOINT, [420, 1050]),
-                    note("Pressure drops", ["L2", "END"], JOINT, [420, 1050])])
-# 3. the gas bubble forms in the gap: the pop
-BUBBLE_SHOT = shot(blobs=[CAPSULE, BUBBLE], pin=pt("Gas bubble", [0.5, 0.5, 0.5]), zoom=0.26, lit=["Gas bubble"],
-                   moves=[finger_move(pull_keys(0.0))],
-                   notes=[note("Gas pocket\nforms", ["L1+0.1", "END"], JOINT, [420, 1050])])
-# 4. the finger back in place: wait for the gas to go back into the fluid
-WAIT = shot(blobs=[CAPSULE], pin=pt("Capsule", [0.5, 0.5, 0.5]), zoom=0.3,
-            moves=[finger_move([[0, 0, 0, 0, 0, 0, -PULL], [0.8, 0, 0, 0, 0, 0, 0], [2.0, 0, 0, 0, 0, 0, 0], [3.0, -8, 0, 0],
-                                [4.0, 0, 0, 0], [6.0, 0, 0, 0]])],
-            notes=[note("About 20 minutes", ["L1", "L2"], JOINT, [420, 1050]),
-                   note("Gas thought to dissolve\nback into the fluid", ["L2", "END"], JOINT, [420, 1050])])
-# 5. every knuckle of the hand, bending in turn: no link to arthritis found
-KNUCKLES = [ph("Proximal", f) for f in ("second", "third", "fourth", "fifth")]
-
-
-def knuckle_bends():
-    out = []
-    for i, f in enumerate(("second", "third", "fourth", "fifth")):
-        parts = [ph(k, f) for k in ("Proximal", "Middle", "Distal")]
-        t0 = 0.2 + 0.7 * i
-        out.append({"parts": parts, "pivot": {"xyz": MCP[f]}, "axes": AX,
-                    "keys": [[0, 0, 0, 0], [t0, 0, 0, 0], [t0 + 0.5, -35, 0, 0], [t0 + 1.4, 0, 0, 0], [9, 0, 0, 0]]})
-    return out
-
-
-ARTHRITIS = shot(moves=knuckle_bends(), lit=KNUCKLES, zoom=0.7, orient=None, focus=toward_tip(-5), parts=HAND, frame=FRAME,
-                 pin=pt(ph("Proximal", "third"), [0.5, 0.2, 0.5]),
-                 notes=[note("No link to arthritis\nfound in studies", ["L1+0.6", "END"], JOINT,
-                             [440, 1050])])
-ARTHRITIS["orient"] = [15, -25, -15]  # the whole back of the hand, as fmt-types-06's finger shot sees it
+WHITE = (255, 255, 255)
+AT_J = {"xyz": J}
+GOLD_PLACE, LOW_PLACE = [430, 1095], [520, 1170]
+CRACK = {
+    "model": "forearm", "parts": RAY, "orient": ORIENT, "frame": KFRAME,
+    "moves": [{"parts": FINGER3, "pivot": {"xyz": MCP["third"]}, "axes": AX, "keys": pull_keys(-1)},
+              {"parts": [meta("third")], "pivot": {"xyz": MCP["third"]}, "axes": AX, "keys": pull_keys(1, flex=False)}],
+    "sacs": SACS, "pin": AT_J, "focus": AT_J, "zoom": 0.42, "chart_t": 1.0,
+    "clear_parts": ["Gas bubble"],  # the joint's centre (the bubble's spot) stays above the captions in every frame
+    "cam": [[-0.45, 1.1, -20, J], ["L1+1.6", 0.66, -12, J], ["E2", 0.55, -4, J], ["E4", 0.46, 4, J],
+            ["L5+0.9", 0.38, 9, J], ["E7", 0.36, 15, J], ["E8", 0.62, 9, J], ["E10", 0.55, -2, J], ["E12", 0.5, -10, J],
+            ["END+4", 0.46, -16, J]],
+    "sounds": [["L5+0.5", "pop"], ["L9+2.65", "pop"]],
+    "flash_window": ["L5+0.1", "L5+1.5"],
+    "organ": {"notes": [  # structure notes pin the sac's rim on the left or right, so no leader crosses the bubble;
+        # the evidence notes have no pin (they're about people, not a part)
+        note("Joint capsule", ["L1+0.9", "E2"], beside(J, 10.5), [300, 1080]),
+        note("Synovial fluid", ["L2+0.7", "E3"], beside(J, 8, -1), [690, 1150], WHITE),
+        note("Bone ends\npulled apart", ["L3+1.0", "E3+0.3"], pt(ph("Proximal", "third"), [0.5, 0.5, 1.0]), [300, 1080]),
+        note("Pressure drops", ["L4", "L5+0.4"], beside(J, 8, -1), [690, 1150]),
+        note("Gas bubble", ["L5+0.6", "E7"], beside(GAP, 5), [300, 1080]),
+        note("Seen on live MRI", ["L7+0.3", "E7+0.3"], [], [690, 1150], WHITE),
+        note("Left hand: cracked\ndaily for 50 years", ["L9+0.6", "E9+0.2"], [], [540, 1120]),
+        note("No arthritis found\nin either hand", ["L10+0.4", "E10+0.2"], [], [540, 1120]),
+        note("No link found\nin larger studies", ["L11+0.4", "E11+0.2"], [], [540, 1120]),
+        note("One study: swelling,\nweaker grip", ["L12+0.3", "E12+0.2"], [], [540, 1120], WHITE),
+        note("No arthritis link", ["L13+0.3", "END"], [], [540, 1120]),
+]},
+}
 
 KNUCKLE = {
     "id": "fmt-types-105", "scene": "parts",
     "for": "Everyone who cracks their knuckles (or lives with someone who does), and A&P, nursing and PT students: "
-           "the claim 'that crack is not your bones' is odd enough to send to the friend who cracks theirs all day, "
-           "and the mechanism (sealed capsule, fluid, a bubble) is shown on real 3D hand bones.",
-    "title": "That crack in your knuckles is not your bones: 5 steps inside the joint",
-    "question": "Do you crack your knuckles? Which finger first?",
-    "hook": "That crack in your knuckles is not your bones.",
-    "hook_title": "THAT CRACK IS NOT BONE",
-    "intro": "5 steps, inside the joint.",
-    "flash": ["sealed", "apart", "bubble", "arthritis"],
+           "'is it actually bad for you?' is the question every knuckle cracker has been told off about, so it gets "
+           "sent to the friend who cracks theirs all day, and the mechanism (capsule, synovial fluid, the gas bubble) "
+           "plays out on real 3D hand bones in one continuous shot.",
+    "title": "Is cracking your knuckles actually bad for you?",
+    "question": "Do you crack yours?",
+    "hook": "Is cracking your knuckles actually bad for you?",
+    "hook_title": "IS CRACKING YOUR KNUCKLES BAD FOR YOU?",
+    "intro": "Here's what happens inside the joint.",  # not said ("skip_intro")
+    "flash": ["crack"], "flash_single": True, "flash_close": True, "flash_mystery": ["crack"],
     "types": [
-        ty("sealed", "SEALED", ["Sealed", "capsule of fluid"], "none",
-           ["Sealed. Each knuckle is a joint inside a closed capsule.",
-            "The capsule is filled with slippery fluid."], SEALED),
-        ty("apart", "PULLED APART", ["Pulled apart", "pressure drops"], "none",
-           ["Pulled apart. Stretch the finger, and the two bones move apart.",
-            "The pressure inside the capsule drops."], APART),
-        ty("bubble", "BUBBLE", ["Bubble", "gas in the fluid"], "pop",
-           ["Bubble. Then gas forms a bubble in the fluid.",
-            "Live scans caught a gas pocket opening right as it cracked."], BUBBLE_SHOT),
-        ty("wait", "WAIT", ["Wait", "about 20 minutes"], "none",
-           ["Wait. You can't crack the same knuckle again for about twenty minutes.",
-            "The gas is thought to dissolve back into the fluid by then."], WAIT),
-        ty("arthritis", "ARTHRITIS", ["Arthritis", "no link found"], "none",
-           ["Arthritis. Studies that looked have not found a link to cracking."],
-           ARTHRITIS),
+        ty("crack", "", ["Knuckle crack"], "none",
+           ["Every knuckle is a joint, wrapped in a sealed capsule.",
+            "Inside, a slippery fluid lets the bone ends glide.",
+            "When you pull on your finger, the bone ends move apart.",
+            "The pressure in the fluid drops.",
+            "Then, suddenly, a gas bubble forms in the fluid.",
+            "Researchers think the bubble forming is what makes the pop.",
+            "MRI scans have filmed this bubble forming as a knuckle cracks.",
+            "So, is cracking your knuckles bad for you?",
+            "One doctor cracked his left knuckles daily for fifty years, but rarely his right.",
+            "Then he compared his hands. He reported no arthritis in either one.",
+            "Larger studies of knuckle crackers found no link to arthritis either.",
+            "One older study did link it to hand swelling and a weaker grip.",
+            "But as far as studies show, it won't give you arthritis."], CRACK),
     ],
-    "outro": ["So the pop is gas in the joint fluid, not bone.",
-              "Do you crack yours? Which finger goes first?",
-              "Save this for your exam, and follow for the next one.",
-              "Send this to the friend who cracks their knuckles all day."],
-    "grid_title": "THAT CRACK IS NOT BONE",
+    "outro": ["Do you crack yours?"],
+    "end_on_shot": True,
+    "grid_title": "IS CRACKING YOUR KNUCKLES BAD?",
     "why": "A knuckle (metacarpophalangeal joint) is a synovial joint: the ends of a metacarpal and a proximal phalanx sit "
-           "inside a joint capsule filled with synovial fluid. Pulling or bending the finger separates the bone ends "
-           "and lowers the pressure in the capsule, and a gas-filled cavity opens in the synovial fluid: that "
-           "cavitation is thought to be the 'crack' (how the sound is made is still debated). A real-time MRI study (Kawchuk et al., 2015) showed a cavity forming during "
-           "the crack. The joint can't be cracked again for roughly twenty minutes while the gas goes back into "
-           "solution. Studies of habitual knuckle crackers have not found a link between cracking and arthritis.",
+           "inside a joint capsule filled with synovial fluid. Pulling the finger separates the bone ends and lowers "
+           "the pressure in the capsule, and a gas-filled cavity suddenly forms in the fluid: that cavity forming is "
+           "linked to the crack (real-time MRI, Kawchuk et al., 2015; how the sound is made is still debated). "
+           "Donald Unger cracked the knuckles of his left hand at least twice a day for 50 years, and rarely his right, and reported no arthritis "
+           "in either hand (1998); larger studies of habitual crackers have not found a link to hand arthritis "
+           "(Castellanos and Axelrod 1990, deWeber et al. 2011), though the 1990 study reported more hand swelling "
+           "and lower grip strength in habitual crackers.",
     "hashtags": ["#anatomy", "#knucklecracking", "#anatomyandphysiology", "#nursingstudent", "#physicaltherapy"],
     "sources": ["https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0119470",
-                "https://www.ncbi.nlm.nih.gov/books/NBK544356/",
-                "https://www.health.harvard.edu/blog/knuckle-cracking-and-arthritis-2020051519716"],
+                "https://pubmed.ncbi.nlm.nih.gov/9588739/",
+                "https://pubmed.ncbi.nlm.nih.gov/21385947/",
+                "https://pubmed.ncbi.nlm.nih.gov/2337269/"],
     "credit": CREDIT,
     "send": "Send this to the friend who cracks their knuckles all day 🤚",
     "music": "ambient-1",
-    "caption_first": "That crack in your knuckles is not your bones. Here's what it is, illustrated inside the joint 🤚",
+    "caption_first": "Is cracking your knuckles actually bad for you? Here's what happens inside the joint, and what "
+                     "the studies found 🤚",
     "caption_extra": "Follow for the next one",
-    "line_gap": 0.32, "flash_close": True, "caption_clear": True,
+    "line_gap": 0.32, "caption_clear": True,
     "experiment": "everyday claim", "value": True, "goal": "study",
     "skip_intro": True,  # Dec 16: opens straight on the claim, no intro line (docs/EXPERIMENTS.md)
 }
 
 # ---------------------------------------------------------------------------------------------------------------
-# fmt-types-106: "Your funny bone is not a bone. It's a nerve." Model "forearm" (the whole arm bone, forearm and hand
-# of the RIGHT arm in anatomical position). There is no nerve mesh, so the ulnar nerve is drawn as ten straight strap
-# segments (the "bands" block, kind "nerve": the atlas yellow) joined end to end. Medial is toward the body's midline:
-# for the right arm that is +x (lateral -x; front -y, back +y), checked on the meshes Dec 16: the ulna lies medial
-# to the radius at every level (ulna x -0.2328, radius x -0.2532 at z 1.0), the little finger's metacarpal medial to
-# the index finger's (x -0.2534..-0.2325 against -0.3024..-0.2703), the medial epicondyle's tip at x -0.1835 against
-# the lateral one's -0.2488, and the olecranon (the point of the elbow) behind it (y 0.0476, epicondyle 0.0356).
+# fmt-types-106: "Your funny bone isn't a bone." Model "forearm" (the whole arm bone, forearm and hand of the RIGHT arm
+# in anatomical position). There is no nerve mesh, so the ulnar nerve is drawn as nine straight strap segments (the
+# "bands" block, kind "nerve": the atlas yellow) joined end to end. Medial is toward the body's midline: for the right
+# arm that is +x (lateral -x; front -y, back +y), checked on the meshes Dec 16: the ulna lies medial to the radius at
+# every level (ulna x -0.2328, radius x -0.2532 at z 1.0), the little finger's metacarpal medial to the index finger's
+# (x -0.2534..-0.2325 against -0.3024..-0.2703), the medial epicondyle's tip at x -0.1835 against the lateral one's
+# -0.2488, and the olecranon (the point of the elbow) behind it (y 0.0476, epicondyle 0.0356).
 NP = [[-0.172, 0.030, 1.33], [-0.1895, 0.043, 1.25], [-0.196, 0.049, 1.17], [-0.195, 0.046, 1.105],
       [-0.214, 0.040, 1.04], [-0.226, 0.012, 0.95], [-0.234, -0.012, 0.865], [-0.2395, -0.044, 0.80],
       [-0.2365, -0.066, 0.757], [-0.231, -0.0865, 0.728]]  # the ulnar nerve's path, shoulder end first
@@ -217,110 +237,101 @@ BANDS = [{"name": NERVE[i], "from": {"xyz": NP[i]}, "to": {"xyz": NP[i + 1]}, "w
           "kind": "nerve"} for i in range(len(NP) - 1)]
 EPI = pt("Humerus.r", [0.63, 0.66, 0.06])  # the medial epicondyle's tip (-0.1835, 0.0356, 1.107)
 ARM_BOX = [[-0.30, -0.09, 0.72], [-0.14, 0.07, 1.42]]
-ELBOW_BOX = [[-0.27, -0.02, 1.03], [-0.15, 0.08, 1.17]]
-GROOVE_AT = {"xyz": NP[3]}
-
-
-def jolt(times, drop=0.003, parts=ARM):
-    return [{"parts": parts, "pivot": pt("Ulna.r", [0.5, 0.5, 0.9], snap=False), "keys": jolts(times, drop)}]
-
-
-def arm_shot(orient, frame=ARM_BOX, parts=ARM_ALL, bands=BANDS, lit=tuple(NERVE), focus=None, zoom=0.9, pin=None,
-             notes=(), moves=(), **extra):
-    s = {"model": "forearm", "parts": parts, "orient": orient, "frame": frame, "bands": bands, "lit": list(lit),
-         "pin": pin or {"xyz": NP[3]}, "focus": {"xyz": focus or NP[3]}, "zoom": zoom, "chart_t": 1.0, **extra}
-    if moves:
-        s["moves"] = list(moves)
-    if notes:
-        s["organ"] = {"notes": list(notes)}
-    return s
-
-
 VIEW_BACK = [0, 0, -105]  # camera on the inner (medial) side of the right arm, a little behind it (rz -90 is straight medial)
 FIFTH = [meta("fifth")] + [ph(k, "fifth") for k in ("Proximal", "Middle", "Distal")]
-RING_PROX = ph("Proximal", "fourth")
-ULNA_MID = pt("Ulna.r", [0.5, 0.5, 0.45])
+RING = [ph(k, "fourth") for k in ("Proximal", "Middle", "Distal")]
+ARM_MID = [-0.22, -0.01, 1.07]  # the middle of ARM_BOX: the whole arm in view
+HAND_AT = [-0.244, -0.075, 0.74]  # the little and ring fingers' knuckles
+HUM_MID = [-0.205, 0.03, 1.2]  # the lower humerus, the epicondyle at the bottom of the picture
+SIGNAL, ZAP, TINGLE, GOLD = (1.0, 0.95, 0.6), (0.95, 0.04, 0.02), (0.95, 0.12, 0.03), (0.95, 0.62, 0.05)
 
 
-def n(text, when, pin, place, color=(255, 220, 120)):
-    return note(text, when, pin, place, color)
+def running(line, at, step=0.14, rise=0.12, fall=0.55, first=0, colour=SIGNAL, strength=2.5):
+    """A pulse running down the nerve: segment i glows from `at` s after line `line` starts, plus i*step (from
+    segment `first` on)."""
+    out = []
+    for i, n in enumerate(NERVE[first:]):
+        t0 = at + step * i
+        out.append({"parts": [n], "color": list(colour), "strength": strength,
+                    "keys": [[0, 0], [f"L{line}+{t0:.2f}", 0], [f"L{line}+{t0 + rise:.2f}", 1],
+                             [f"L{line}+{t0 + fall:.2f}", 0]]})
+    return out
 
 
-SIDE = VIEW_BACK  # the camera sees the inner (medial) side of the right arm, from behind
-# 1. the whole nerve down the inside of the arm
-S_NERVE = arm_shot(SIDE, zoom=0.7, focus=NP[4], pin={"xyz": NP[5]},
-                   notes=[n("Ulnar nerve", ["L1+0.2", "END"], ULNA_MID, [400, 1050])])
-# 2. the groove behind the bump on the inside of the elbow
-S_GROOVE = arm_shot(SIDE, frame=ELBOW_BOX, parts=ARM, zoom=0.22, lit=GROOVE,
-                    notes=[n("Medial epicondyle", ["L1+0.5", "END"], EPI, [400, 1050]),
-                           n("Ulnar nerve", ["L1+1.5", "END"], ULNA_MID, [560, 1150])])
-# 3. almost nothing over it but skin
-S_EXPOSED = arm_shot(SIDE, frame=ELBOW_BOX, parts=ARM, zoom=0.2, lit=GROOVE,
-                     moves=[{"parts": ARM, "pivot": pt("Ulna.r", [0.5, 0.5, 0.9], snap=False),
-                             "keys": [[0, 0, 0, 0], [1.0, 0, 0, 0], [3.0, 0, 8, 0], [5.0, 0, 0, 0]]}],
-                     notes=[n("Little padding", ["L1+0.2", "END"], EPI, [400, 1050])])
-# 4. a knock presses the nerve against the bone
-S_KNOCK = arm_shot(SIDE, frame=ELBOW_BOX, parts=ARM, zoom=0.22, hurt=GROOVE, impacts=[0.1], pulse=1.0,
-                   moves=jolt([0.1]),
-                   notes=[n("Nerve hit\nnear bone", ["L1", "END"], EPI, [400, 1050])])
-# 5. the tingle: the nerve's feeling from the little finger and half the ring finger
-S_TINGLE = arm_shot(SIDE, frame=ARM_BOX, zoom=0.65, lit=FIFTH + [RING_PROX], hurt=NERVE, focus=NP[7], pulse=1.0,
-                    notes=[n("Little finger", ["L1+0.2", "END"], pt(ph("Distal", "fifth"), [0.5, 0.5, 0.5]), [400, 1050]),
-                           n("Inner half of ring finger", ["L1+1.6", "END"], pt(RING_PROX, [0.5, 0.5, 0.5]), [560, 1150])])
-# 6. the name: humerus sounds like humorous
-S_NAME = arm_shot(SIDE, frame=ARM_BOX, parts=ARM, bands=[], lit=["Humerus.r"], zoom=0.7, focus=NP[1], pin=pt("Humerus.r", [0.5, 0.5, 0.5]),
-                  notes=[n("Humerus", ["L1+0.2", "END"], pt("Humerus.r", [0.5, 0.5, 0.5]), [400, 1050])])
+FLARES = running(1, 0.7) + running(2, 0.4) + running(6, 0.2, first=3, colour=ZAP, strength=1.6) + [
+    {"parts": GROOVE, "color": list(ZAP), "strength": 1.6,
+     "keys": [[0, 0], ["L5+1.0", 0], ["L5+1.1", 1], ["E6", 0.7], ["E8", 0]]},
+    {"parts": FIFTH, "color": list(TINGLE), "strength": 1.2,
+     "keys": [[0, 0], ["L7+0.2", 0], ["L7+0.7", 1], ["E8", 1], ["E8+0.6", 0]]},
+    {"parts": RING, "color": list(TINGLE), "strength": 1.2,
+     "keys": [[0, 0], ["L7+0.9", 0], ["L7+1.4", 0.55], ["E8", 0.55], ["E8+0.6", 0]]},
+    {"parts": ["Humerus.r"], "color": list(GOLD), "strength": 0.5,
+     "keys": [[0, 0], ["L10+0.2", 0], ["L10+0.9", 1]]},
+]
+ELBOW = {"xyz": NP[3]}
+FUNNY_SHOW = {
+    "model": "forearm", "parts": ARM_ALL, "orient": VIEW_BACK, "frame": ARM_BOX, "bands": BANDS, "lit": NERVE,
+    "flares": FLARES, "pin": ELBOW, "focus": ELBOW, "zoom": 0.3, "chart_t": 1.0,
+    "clear_parts": GROOVE,  # the groove (the funny bone itself) stays above the captions in every frame
+    "cam": [[-0.45, 0.82, -10, ARM_MID], ["E2", 0.76, -2, ARM_MID], ["E3", 0.32, 6, NP[3]], ["E4", 0.27, 12, NP[3]],
+            ["L5+1.0", 0.25, 14, NP[3]], ["L5+1.12", 0.22, 14, NP[3]], ["L5+1.5", 0.26, 14, NP[3]],
+            ["E6", 0.5, 8, NP[6]], ["E8", 0.42, 2, HAND_AT], ["E9", 0.62, -4, HUM_MID], ["E10", 0.55, -10, HUM_MID],
+            ["END+4", 0.6, -16, HUM_MID]],
+    "sounds": [["L5+1.0", "thud"]],
+    "flash_window": ["L5+0.6", "L6+1.4"],
+    "organ": {"notes": [
+        note("Ulnar nerve", ["L1+0.5", "E2"], {"xyz": NP[5]}, [420, 1090]),
+        note("Medial epicondyle\n(the inner bump)", ["L3+1.0", "E4"], EPI, [345, 1010]),
+        note("Ulnar nerve,\njust under the skin", ["L4+0.3", "E5"], ELBOW, [650, 1150], WHITE),
+        note("Little finger", ["L7+0.4", "E8"], pt(ph("Distal", "fifth"), [0.5, 0.5, 0.5]), [400, 1060]),
+        note("Half of the ring finger", ["L7+1.2", "E8"], pt(RING[0], [0.5, 0.5, 0.5]), [520, 1160]),
+        note("Humerus\n(upper arm bone)", ["L10+0.4", "END"], pt("Humerus.r", [0.5, 0.5, 0.5]), [430, 1080]),
+    ]},
+}
 
 FUNNY = {
     "id": "fmt-types-106", "scene": "parts",
-    "for": "Everyone who has banged their funny bone, and A&P, nursing and PT students: the claim 'your funny bone is "
-           "not a bone, it's a nerve' is the kind of fact people send to whoever just hit their elbow, and the nerve's "
-           "path, the groove and the finger it tingles in are exam material.",
-    "title": "Your funny bone is not a bone: 6 steps down the arm",
-    "question": "Which arm do you always bang?",
-    "hook": "Your funny bone is not a bone. It's a nerve.",
-    "hook_title": "YOUR FUNNY BONE IS A NERVE",
-    "intro": "6 steps, down the arm.",
-    "flash": ["nerve", "groove", "knock", "tingle"],
+    "for": "Everyone who has banged their funny bone, and A&P, nursing and PT students: 'your funny bone isn't a "
+           "bone' is the kind of fact people send to whoever just hit their elbow, and the ulnar nerve's path, the "
+           "groove behind the medial epicondyle and the fingers it tingles in are exam material.",
+    "title": "Your funny bone isn't a bone: it's a nerve",
+    "question": "Which elbow do you always hit?",
+    "hook": "Your funny bone isn't a bone.",
+    "hook_title": "YOUR FUNNY BONE ISN'T A BONE",
+    "intro": "Here's what you're really hitting.",  # not said ("skip_intro")
+    "flash": ["funny"], "flash_single": True, "flash_close": True,
     "types": [
-        ty("nerve", "ULNAR NERVE", ["Ulnar nerve", "down the inner arm"], "none",
-           ["Ulnar nerve. It runs along the inner side of your arm.",
-            "It passes the elbow and reaches your hand."], S_NERVE),
-        ty("groove", "GROOVE", ["Groove", "behind inner bump"], "none",
-           ["Groove. At the elbow, it runs in a groove behind the inner bump.",
-            "That bump is the [medial epicondyle](mˈiːdiəl ˌɛpɪkˈɑːndɪl)."], S_GROOVE),
-        ty("exposed", "EXPOSED", ["Exposed", "little padding"], "none",
-           ["Exposed. There's very little padding over it, so it sits close to the skin."], S_EXPOSED),
-        ty("knock", "KNOCK", ["Knock", "nerve near bone"], "thud",
-           ["Knock. A knock hits the nerve right where it sits close to the bone.",
-            "The nerve fires, and you feel a jolt."], S_KNOCK),
-        ty("tingle", "TINGLE", ["Tingle", "little finger"], "none",
-           ["Tingle. It carries feeling from your little finger.",
-            "And from the inner half of your ring finger.",
-            "So that's where the tingle shoots."], S_TINGLE),
-        ty("name", "NAME", ["Name", "humerus / humorous"], "none",
-           ["Name. Humerus sounds like humorous: one common explanation."], S_NAME),
+        ty("funny", "", ["Ulnar nerve"], "none",
+           ["Your funny bone is a nerve: the ulnar nerve.",
+            "The ulnar nerve runs down the inside of your arm, into your hand.",
+            "At your elbow, the nerve passes behind the end of your upper arm bone.",
+            "The nerve lies in a groove behind the inner bump, just under the skin.",
+            "So when you bump that spot, the nerve gets pressed against the bone.",
+            "The nerve fires, and a jolt of tingling shoots down your arm.",
+            "You feel the tingling in your little finger and half of your ring finger.",
+            "Those are the fingers this nerve carries feeling from.",
+            "So why call this nerve the funny bone?",
+            "The upper arm bone this nerve passes is called the humerus.",
+            "A popular explanation for the name: humerus sounds like humorous."], FUNNY_SHOW),
     ],
-    "outro": ["So your funny bone is a nerve, hit close to the bone.",
-              "Which arm do you always bang?",
-              "Save this for your exam, and follow for the next one.",
-              "Send this to the friend who just hit their funny bone."],
-    "grid_title": "YOUR FUNNY BONE IS A NERVE",
+    "outro": ["Send this to someone who always hits their funny bone."],
+    "end_on_shot": True,
+    "grid_title": "YOUR FUNNY BONE ISN'T A BONE",
     "why": "The 'funny bone' is not a bone: it is the ulnar nerve, which runs down the medial (inner) side of the arm and "
            "passes through a groove behind the medial epicondyle of the humerus (the cubital tunnel), where it lies close "
            "to the skin with little soft tissue over it. A knock there compresses the nerve against the bone, and the "
            "tingling is felt where the nerve supplies the skin: the little finger and the medial half of the ring "
-           "finger. 'Humerus' sounding like 'humorous' is one popular explanation for the name.",
+           "finger. A popular explanation for the name is a pun: 'humerus', the upper arm bone, sounds like 'humorous'.",
     "hashtags": ["#anatomy", "#funnybone", "#anatomyandphysiology", "#nursingstudent", "#physicaltherapy"],
     "sources": ["https://my.clevelandclinic.org/health/body/22432-funny-bone",
                 "https://www.ncbi.nlm.nih.gov/books/NBK549857/",
                 "https://www.orthoinfo.org/en/diseases--conditions/ulnar-nerve-entrapment-at-the-elbow-cubital-tunnel-syndrome/"],
     "credit": CREDIT,
-    "send": "Send this to the friend who just hit their funny bone 💥",
+    "send": "Send this to someone who always hits their funny bone 💥",
     "music": "ambient-1",
-    "caption_first": "Your funny bone is not a bone. It's a nerve. Here's the path, illustrated down the arm 💥",
+    "caption_first": "Your funny bone isn't a bone. It's a nerve, and the name is a pun 💥",
     "caption_extra": "Follow for the next one",
-    "line_gap": 0.32, "flash_close": True, "caption_clear": True,
+    "line_gap": 0.32, "caption_clear": True,
     "experiment": "everyday claim", "value": True, "goal": "study",
     "skip_intro": True,  # Dec 16: opens straight on the claim, no intro line (docs/EXPERIMENTS.md)
 }
