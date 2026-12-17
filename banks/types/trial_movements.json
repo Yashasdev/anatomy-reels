@@ -8,11 +8,10 @@
   "hook": "Learn these 8 movement terms on real bones. Standing, palms forward.",
   "intro": "8 movement terms, all from anatomical position.",
   "flash": [
-   "circumduction",
-   "dorsiflexion",
-   "pronation",
-   "flexion",
-   "abduction"
+   "abduction_hook",
+   "dorsiflexion_hook",
+   "pronation_hook",
+   "opposition_hook"
   ],
   "types": [
    {
@@ -856,13 +855,416 @@
   "music": "lofi-4",
   "trial": true,
   "trial_of": "fmt-types-08",
-  "variant": "new hook + title, circumduction opens, voice speed 1.2 (same order)",
+  "variant": "new hook + title, abduction opens, voice speed 1.12 (same order)",
   "hook_title": "LEARN 8 MOVEMENT TERMS",
   "skip_intro": true,
+  "caption_clear": true,
   "flash_close": true,
   "end_seconds": 1.0,
   "caption_first": "Learn these 8 movement terms on real bones. Standing, palms forward. 🦴",
   "caption_extra": "Follow for the next one 👀",
+  "hook_shows": {
+   "pronation_hook": {
+    "of": "pronation",
+    "label": "SUPINATION",
+    "sound": "none",
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [10, 0, 0],
+     "moves": [
+      {
+       "parts": [
+        "Radius.r",
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [-0.2365, 0.0305, 1.0927]
+       },
+       "axes": {
+        "x": [
+         {
+          "xyz": [-0.2481, -0.016, 0.8571]
+         },
+         {
+          "xyz": [-0.2365, 0.0305, 1.0927]
+         }
+        ],
+        "z": [
+         {
+          "xyz": [-0.3, 0.0, 0.95]
+         },
+         {
+          "xyz": [-0.2, 0.0, 0.95]
+         }
+        ]
+       },
+       "keys": [
+        [0, 85, 0, 0],
+        [0.7, 0, 0, 0]
+       ],
+       "keys2": [
+        [0, 0, 0, 0],
+        [0.8, 85, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Radius.r"
+     ],
+     "pin": {
+      "part": "Radius.r",
+      "at": [0.4, 0.5, 0.3]
+     },
+     "zoom": 0.7,
+     "chart_t": 0.75,
+     "clear_parts": [
+      "Radius.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   },
+   "abduction_hook": {
+    "of": "abduction",
+    "label": "ABDUCTION",
+    "sound": "none",
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r",
+      "Manubrium of sternum",
+      "First rib.r"
+     ],
+     "orient": [0, 0, 0],
+     "frame": [
+      [-0.46, -0.06, 1.08],
+      [-0.02, 0.12, 1.45]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Humerus.r"
+       ],
+       "pivot": {
+        "fit": "Humerus.r",
+        "at": [0.9, 0.5, 0.92],
+        "r": 0.02
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.8, 0, 80, 0]
+       ],
+       "keys2": [
+        [0, 0, 80, 0],
+        [0.9, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Humerus.r"
+     ],
+     "pin": {
+      "part": "Humerus.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.75,
+     "chart_t": 0.6,
+     "clear_parts": [
+      "Humerus.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   },
+   "dorsiflexion_hook": {
+    "of": "dorsiflexion",
+    "label": "DORSIFLEXION",
+    "sound": "none",
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [0, 0, 90],
+     "frame": [
+      [-0.15, -0.14, 0.0],
+      [-0.03, 0.1, 0.25]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [0.5, 0.5, 0.85],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.6, -20, 0, 0]
+       ],
+       "keys2": [
+        [0, -20, 0, 0],
+        [0.8, 40, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "pin": {
+      "part": "First metatarsal bone.r",
+      "at": [0.5, 0.5, 1.0]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.4,
+     "clear_parts": [
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   },
+   "opposition_hook": {
+    "of": "opposition",
+    "label": "OPPOSITION",
+    "sound": "none",
+    "show": {
+     "model": "hand",
+     "orient": [30, -25, -10],
+     "moves": [
+      {
+       "parts": [
+        "First metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r"
+       ],
+       "pivot": {
+        "part": "First metacarpal bone.r",
+        "at": [0.75, 0.5, 0.92],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.8, -15, -55, 0],
+        [2.0, -15, -55, 0],
+        [2.8, 0, 0, 0]
+       ],
+       "axes": {
+        "x": [
+         {
+          "part": "Second metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Fifth metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         }
+        ],
+        "z": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Capitate bone.r",
+          "at": [0.5, 0.5, 0.5],
+          "snap": false
+         }
+        ]
+       }
+      }
+     ],
+     "lit": [
+      "First metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r"
+     ],
+     "pin": {
+      "part": "Distal phalanx of first finger of hand.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "focus": {
+      "part": "First metacarpal bone.r",
+      "at": [0.5, 0.5, 0.3]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.0,
+     "clear_parts": [
+      "First metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   }
+  },
   "speed": 1.12,
   "line_gap": 0.26,
   "type_tail": 0.2,
@@ -877,11 +1279,10 @@
   "hook": "Watch your body do these 8 movement terms. Standing, palms forward.",
   "intro": "8 movement terms, all from anatomical position.",
   "flash": [
-   "opposition",
-   "flexion",
-   "pronation",
-   "circumduction",
-   "dorsiflexion"
+   "opposition_hook",
+   "pronation_hook",
+   "dorsiflexion_hook",
+   "abduction_hook"
   ],
   "types": [
    {
@@ -1728,10 +2129,413 @@
   "variant": "new hook + title, opposition opens, the one-shot moves first (source pace)",
   "hook_title": "YOUR BODY, 8 MOVES",
   "skip_intro": true,
+  "caption_clear": true,
   "flash_close": true,
   "end_seconds": 1.0,
   "caption_first": "Watch your body do these 8 movement terms. Standing, palms forward. 🦴",
-  "caption_extra": "Follow for the next one 👀"
+  "caption_extra": "Follow for the next one 👀",
+  "hook_shows": {
+   "opposition_hook": {
+    "of": "opposition",
+    "label": "OPPOSITION",
+    "sound": "none",
+    "show": {
+     "model": "hand",
+     "orient": [30, -25, -10],
+     "moves": [
+      {
+       "parts": [
+        "First metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r"
+       ],
+       "pivot": {
+        "part": "First metacarpal bone.r",
+        "at": [0.75, 0.5, 0.92],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.8, -15, -55, 0],
+        [2.0, -15, -55, 0],
+        [2.8, 0, 0, 0]
+       ],
+       "axes": {
+        "x": [
+         {
+          "part": "Second metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Fifth metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         }
+        ],
+        "z": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Capitate bone.r",
+          "at": [0.5, 0.5, 0.5],
+          "snap": false
+         }
+        ]
+       }
+      }
+     ],
+     "lit": [
+      "First metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r"
+     ],
+     "pin": {
+      "part": "Distal phalanx of first finger of hand.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "focus": {
+      "part": "First metacarpal bone.r",
+      "at": [0.5, 0.5, 0.3]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.0,
+     "clear_parts": [
+      "First metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   },
+   "pronation_hook": {
+    "of": "pronation",
+    "label": "SUPINATION",
+    "sound": "none",
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [10, 0, 0],
+     "moves": [
+      {
+       "parts": [
+        "Radius.r",
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [-0.2365, 0.0305, 1.0927]
+       },
+       "axes": {
+        "x": [
+         {
+          "xyz": [-0.2481, -0.016, 0.8571]
+         },
+         {
+          "xyz": [-0.2365, 0.0305, 1.0927]
+         }
+        ],
+        "z": [
+         {
+          "xyz": [-0.3, 0.0, 0.95]
+         },
+         {
+          "xyz": [-0.2, 0.0, 0.95]
+         }
+        ]
+       },
+       "keys": [
+        [0, 85, 0, 0],
+        [0.7, 0, 0, 0]
+       ],
+       "keys2": [
+        [0, 0, 0, 0],
+        [0.8, 85, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Radius.r"
+     ],
+     "pin": {
+      "part": "Radius.r",
+      "at": [0.4, 0.5, 0.3]
+     },
+     "zoom": 0.7,
+     "chart_t": 0.75,
+     "clear_parts": [
+      "Radius.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   },
+   "abduction_hook": {
+    "of": "abduction",
+    "label": "ABDUCTION",
+    "sound": "none",
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r",
+      "Manubrium of sternum",
+      "First rib.r"
+     ],
+     "orient": [0, 0, 0],
+     "frame": [
+      [-0.46, -0.06, 1.08],
+      [-0.02, 0.12, 1.45]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Humerus.r"
+       ],
+       "pivot": {
+        "fit": "Humerus.r",
+        "at": [0.9, 0.5, 0.92],
+        "r": 0.02
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.8, 0, 80, 0]
+       ],
+       "keys2": [
+        [0, 0, 80, 0],
+        [0.9, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Humerus.r"
+     ],
+     "pin": {
+      "part": "Humerus.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.75,
+     "chart_t": 0.6,
+     "clear_parts": [
+      "Humerus.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   },
+   "dorsiflexion_hook": {
+    "of": "dorsiflexion",
+    "label": "DORSIFLEXION",
+    "sound": "none",
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [0, 0, 90],
+     "frame": [
+      [-0.15, -0.14, 0.0],
+      [-0.03, 0.1, 0.25]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [0.5, 0.5, 0.85],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.6, -20, 0, 0]
+       ],
+       "keys2": [
+        [0, -20, 0, 0],
+        [0.8, 40, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "pin": {
+      "part": "First metatarsal bone.r",
+      "at": [0.5, 0.5, 1.0]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.4,
+     "clear_parts": [
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   }
+  }
  },
  {
   "id": "fmt-types-116",
@@ -1742,11 +2546,10 @@
   "hook": "Practical soon. Learn these 8 movement terms. Standing, palms forward.",
   "intro": "8 movement terms, all from anatomical position.",
   "flash": [
-   "dorsiflexion",
-   "abduction",
-   "opposition",
-   "pronation",
-   "flexion"
+   "dorsiflexion_hook",
+   "abduction_hook",
+   "opposition_hook",
+   "pronation_hook"
   ],
   "types": [
    {
@@ -2590,13 +3393,416 @@
   "music": "lofi-4",
   "trial": true,
   "trial_of": "fmt-types-08",
-  "variant": "new hook + title, dorsiflexion opens, foot-to-hand order and voice speed 1.2",
+  "variant": "new hook + title, dorsiflexion opens, foot-to-hand order and voice speed 1.12",
   "hook_title": "FOR YOUR PRACTICAL",
   "skip_intro": true,
+  "caption_clear": true,
   "flash_close": true,
   "end_seconds": 1.0,
   "caption_first": "Practical soon. Learn these 8 movement terms. Standing, palms forward. 🦴",
   "caption_extra": "Follow for the next one 👀",
+  "hook_shows": {
+   "dorsiflexion_hook": {
+    "of": "dorsiflexion",
+    "label": "DORSIFLEXION",
+    "sound": "none",
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [0, 0, 90],
+     "frame": [
+      [-0.15, -0.14, 0.0],
+      [-0.03, 0.1, 0.25]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [0.5, 0.5, 0.85],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.6, -20, 0, 0]
+       ],
+       "keys2": [
+        [0, -20, 0, 0],
+        [0.8, 40, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "pin": {
+      "part": "First metatarsal bone.r",
+      "at": [0.5, 0.5, 1.0]
+     },
+     "zoom": 0.6,
+     "chart_t": 0.4,
+     "clear_parts": [
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   },
+   "abduction_hook": {
+    "of": "abduction",
+    "label": "ABDUCTION",
+    "sound": "none",
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r",
+      "Manubrium of sternum",
+      "First rib.r"
+     ],
+     "orient": [0, 0, 0],
+     "frame": [
+      [-0.46, -0.06, 1.08],
+      [-0.02, 0.12, 1.45]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Humerus.r"
+       ],
+       "pivot": {
+        "fit": "Humerus.r",
+        "at": [0.9, 0.5, 0.92],
+        "r": 0.02
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.8, 0, 80, 0]
+       ],
+       "keys2": [
+        [0, 0, 80, 0],
+        [0.9, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Humerus.r"
+     ],
+     "pin": {
+      "part": "Humerus.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.75,
+     "chart_t": 0.6,
+     "clear_parts": [
+      "Humerus.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   },
+   "pronation_hook": {
+    "of": "pronation",
+    "label": "SUPINATION",
+    "sound": "none",
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [10, 0, 0],
+     "moves": [
+      {
+       "parts": [
+        "Radius.r",
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [-0.2365, 0.0305, 1.0927]
+       },
+       "axes": {
+        "x": [
+         {
+          "xyz": [-0.2481, -0.016, 0.8571]
+         },
+         {
+          "xyz": [-0.2365, 0.0305, 1.0927]
+         }
+        ],
+        "z": [
+         {
+          "xyz": [-0.3, 0.0, 0.95]
+         },
+         {
+          "xyz": [-0.2, 0.0, 0.95]
+         }
+        ]
+       },
+       "keys": [
+        [0, 85, 0, 0],
+        [0.7, 0, 0, 0]
+       ],
+       "keys2": [
+        [0, 0, 0, 0],
+        [0.8, 85, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Radius.r"
+     ],
+     "pin": {
+      "part": "Radius.r",
+      "at": [0.4, 0.5, 0.3]
+     },
+     "zoom": 0.7,
+     "chart_t": 0.75,
+     "clear_parts": [
+      "Radius.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   },
+   "opposition_hook": {
+    "of": "opposition",
+    "label": "OPPOSITION",
+    "sound": "none",
+    "show": {
+     "model": "hand",
+     "orient": [30, -25, -10],
+     "moves": [
+      {
+       "parts": [
+        "First metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r"
+       ],
+       "pivot": {
+        "part": "First metacarpal bone.r",
+        "at": [0.75, 0.5, 0.92],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.8, -15, -55, 0],
+        [2.0, -15, -55, 0],
+        [2.8, 0, 0, 0]
+       ],
+       "axes": {
+        "x": [
+         {
+          "part": "Second metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Fifth metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         }
+        ],
+        "z": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Capitate bone.r",
+          "at": [0.5, 0.5, 0.5],
+          "snap": false
+         }
+        ]
+       }
+      }
+     ],
+     "lit": [
+      "First metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r"
+     ],
+     "pin": {
+      "part": "Distal phalanx of first finger of hand.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "focus": {
+      "part": "First metacarpal bone.r",
+      "at": [0.5, 0.5, 0.3]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.0,
+     "clear_parts": [
+      "First metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   }
+  },
   "speed": 1.12,
   "line_gap": 0.26,
   "type_tail": 0.2,

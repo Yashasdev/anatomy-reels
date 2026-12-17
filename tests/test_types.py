@@ -359,8 +359,9 @@ def test_hook_copies_only_change_what_clears_the_captions():
                 continue
             t = by[h["of"]]
             assert h["label"] == t["label"] and h["sound"] == t["sound"]
-            assert h["show"]["organ"] == {"notes": []} and set(h["show"]["clear_parts"]) <= set(h["show"]["parts"]) | {
-                b["name"] for b in h["show"].get("blobs", [])}
+            assert h["show"]["organ"] == {"notes": []}
+            if "parts" in h["show"]:  # (a show without "parts" draws its model's own, which clear_parts may name)
+                assert set(h["show"]["clear_parts"]) <= set(h["show"]["parts"]) | {b["name"] for b in h["show"].get("blobs", [])}
             own = ("clear_parts", "organ") + (("moves", "zoom") if h.get("still") else ())
             if h.get("still"):
                 assert h["show"]["moves"] == [] and h["show"]["zoom"] >= t["show"]["zoom"]
