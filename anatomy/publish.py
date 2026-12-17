@@ -119,6 +119,11 @@ def plan(now: datetime | None = None) -> list[tuple[datetime, dict]]:
             on_day = set(today) | {h.get("format") for h in hist if datetime.fromisoformat(h["slot"]).astimezone(at.tzinfo).date() == at.date()}
             hot = tuple(s for s in hits.hot(name, at.date(), hit_data) if name != "formats" or s not in on_day)
             video = series.next_video(name, at, used, today, hot)
+            if not video and name != "formats" and series.settings("formats"):
+                # Dec 17, 2026: an empty deep-dive slot takes a studio video before it would ever take a quiz
+                fhot = tuple(s for s in hits.hot("formats", at.date(), hit_data) if s not in on_day)
+                video = series.next_video("formats", at, used, today, fhot)
+                name = "formats" if video else name
             if video:
                 out.append((at, {**video, "kind": name, "series": name, "day": len(hist) + len(out) + 1}))
                 used.append(video["id"])

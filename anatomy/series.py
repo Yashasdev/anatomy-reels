@@ -81,7 +81,9 @@ def wanted_format(name: str, at: datetime) -> str | None:
     if not s.get("cycle"):
         return None
     day = (at.date() - date.fromisoformat(s["from"])).days
-    k = day * len(s["slots"]) + sorted(s["slots"]).index(f"{at:%H:%M}")
+    slots = sorted(s["slots"])
+    hm = f"{at:%H:%M}"  # a slot borrowed from another series (an empty deep-dive slot, Dec 17, 2026) counts as the last
+    k = day * len(slots) + (slots.index(hm) if hm in slots else len(slots) - 1)
     return s["cycle"][k % len(s["cycle"])]
 
 
