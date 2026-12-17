@@ -234,10 +234,10 @@ RING = [ph(k, "fourth") for k in ("Proximal", "Middle", "Distal")]
 ARM_MID = [-0.22, -0.01, 1.07]  # the middle of ARM_BOX: the whole arm in view
 HAND_AT = [-0.244, -0.075, 0.74]  # the little and ring fingers' knuckles
 HUM_MID = [-0.205, 0.03, 1.2]  # the lower humerus, the epicondyle at the bottom of the picture
-SIGNAL, ZAP, TINGLE, GOLD = (1.0, 0.97, 0.8), (1.0, 0.18, 0.05), (1.0, 0.32, 0.08), (1.0, 0.78, 0.2)
+SIGNAL, ZAP, TINGLE, GOLD = (1.0, 0.95, 0.6), (0.95, 0.04, 0.02), (0.95, 0.12, 0.03), (0.95, 0.62, 0.05)
 
 
-def running(line, at, step=0.14, rise=0.12, fall=0.55, first=0, colour=SIGNAL, strength=7.0):
+def running(line, at, step=0.14, rise=0.12, fall=0.55, first=0, colour=SIGNAL, strength=2.5):
     """A pulse running down the nerve: segment i glows from `at` s after line `line` starts, plus i*step (from
     segment `first` on)."""
     out = []
@@ -249,14 +249,14 @@ def running(line, at, step=0.14, rise=0.12, fall=0.55, first=0, colour=SIGNAL, s
     return out
 
 
-FLARES = running(1, 0.7) + running(2, 0.4) + running(6, 0.2, first=3, colour=ZAP, strength=8.0) + [
-    {"parts": GROOVE, "color": list(ZAP), "strength": 8.0,
+FLARES = running(1, 0.7) + running(2, 0.4) + running(6, 0.2, first=3, colour=ZAP, strength=1.6) + [
+    {"parts": GROOVE, "color": list(ZAP), "strength": 1.6,
      "keys": [[0, 0], ["L5+1.0", 0], ["L5+1.1", 1], ["E6", 0.7], ["E8", 0]]},
-    {"parts": FIFTH, "color": list(TINGLE), "strength": 5.0,
+    {"parts": FIFTH, "color": list(TINGLE), "strength": 1.2,
      "keys": [[0, 0], ["L7+0.2", 0], ["L7+0.7", 1], ["E8", 1], ["E8+0.6", 0]]},
-    {"parts": RING, "color": list(TINGLE), "strength": 2.5,
+    {"parts": RING, "color": list(TINGLE), "strength": 1.2,
      "keys": [[0, 0], ["L7+0.9", 0], ["L7+1.4", 0.55], ["E8", 0.55], ["E8+0.6", 0]]},
-    {"parts": ["Humerus.r"], "color": list(GOLD), "strength": 2.5,
+    {"parts": ["Humerus.r"], "color": list(GOLD), "strength": 0.5,
      "keys": [[0, 0], ["L10+0.2", 0], ["L10+0.9", 1]]},
 ]
 ELBOW = {"xyz": NP[3]}

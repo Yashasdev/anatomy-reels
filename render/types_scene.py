@@ -3519,8 +3519,8 @@ Organ.__init__ = _bone_cells_init
 #                                   along "axis": a joint's capsule ("capsule": its wall shows at the rim, with fibres),
 #                                   the fluid inside it ("fluid") or a gas bubble ("gas": a bright rim, clear middle).
 #                                   "keys" scale it over time (0: gone), "wobble" jiggles it from each t0 (a bubble's pop)
-#   "flares": [{"parts", "color": [r, g, b] 0-1, "strength", "keys": [[t, f]]}]   the parts' own glow turns toward
-#                                   "color" at "strength" by f (0-1): a nerve firing, the fingers it reaches
+#   "flares": [{"parts", "color": [r, g, b] 0-1, "strength", "keys": [[t, f]]}]   the parts turn toward "color" (base
+#                                   and glow, the glow at "strength") by f (0-1): a nerve firing, the fingers it reaches
 # anatomy/types.py leaves this block out of the 3D cache key when no show uses it.
 SAC = {  # base colour, alpha in the middle, alpha at the rim, emission at the rim, roughness (bright and saturated, so
     # a see-through sac reads against the gray studio and the white bone)
@@ -3600,22 +3600,26 @@ def sac_mat(tag, kind):
 
 
 def flare_hook(m, rgb):
-    """Put a "flare" mix in front of the material's emission colour (whatever drives it now), returning the mix."""
+    """Put a "flare" mix in front of the material's emission and base colours (whatever drives them now), both keyed
+    by one factor, returning it: the part itself turns the colour (strong emission alone washes out to white)."""
     nt = m.node_tree
     b = nt.nodes["Principled BSDF"]
-    mix = nt.nodes.new("ShaderNodeMix")
-    mix.data_type = "RGBA"
-    old = next((ln for ln in nt.links if ln.to_socket == b.inputs["Emission Color"]), None)
-    if old is not None:
-        src = old.from_socket
-        nt.links.remove(old)
-        nt.links.new(src, mix.inputs["A"])
-    else:
-        mix.inputs["A"].default_value = tuple(b.inputs["Emission Color"].default_value)
-    mix.inputs["B"].default_value = (*rgb, 1)
-    mix.inputs["Factor"].default_value = 0.0
-    nt.links.new(mix.outputs["Result"], b.inputs["Emission Color"])
-    return mix
+    f = nt.nodes.new("ShaderNodeValue")
+    f.outputs[0].default_value = 0.0
+    for sock in ("Emission Color", "Base Color"):
+        mix = nt.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        old = next((ln for ln in nt.links if ln.to_socket == b.inputs[sock]), None)
+        if old is not None:
+            src = old.from_socket
+            nt.links.remove(old)
+            nt.links.new(src, mix.inputs["A"])
+        else:
+            mix.inputs["A"].default_value = tuple(b.inputs[sock].default_value)
+        mix.inputs["B"].default_value = (*rgb, 1)
+        nt.links.new(f.outputs[0], mix.inputs["Factor"])
+        nt.links.new(mix.outputs["Result"], b.inputs[sock])
+    return f
 
 
 _sacs_init, _sacs_pose = Show.__init__, Show.pose
@@ -3667,11 +3671,11 @@ def _spose(self, t_event, k=None):
             holder.keyframe_insert("scale", frame=k)
     for mixes, fl in getattr(self, "flares", []):
         f = min(1.0, max(0.0, _sac_curve(fl["keys"], t_event)[0]))
-        for mix, b, base in mixes:
-            mix.inputs["Factor"].default_value = f
-            b.inputs["Emission Strength"].default_value = base * (1 - f) + fl.get("strength", 2.0) * f
+        for val, b, base in mixes:
+            val.outputs[0].default_value = f
+            b.inputs["Emission Strength"].default_value = base * (1 - f) + fl.get("strength", 1.0) * f
             if k is not None:
-                mix.inputs["Factor"].keyframe_insert("default_value", frame=k)
+                val.outputs[0].keyframe_insert("default_value", frame=k)
                 b.inputs["Emission Strength"].keyframe_insert("default_value", frame=k)
 
 
