@@ -118,11 +118,12 @@ SLR = shot(
 # 2. hamstring curl: standing, seen from behind and the outer side, the knee bends until the heel comes up toward the
 #    bottom, then lowers; the four hamstrings glow, each hooked to the shin over its lower end so they bend at the knee.
 #    The calf's two heads ride the shin, their tops hooked to the thigh bone they start on.
+CURL_PIN = [-0.0892, 0.0766, 0.65]  # the long head of biceps femoris, back surface, 60% up (its still top part)
 CURL_STOPS = reps([0.3, 2.9, 5.5, 8.1], up=0.9, hold=0.5, down=0.9)
 SHIN = [TIBIA, FIBULA] + FOOT + TOES
 CURL = shot(
     "hamstring", [HIP, FEMUR, PATELLA] + HAMS + GAS + SHIN, (0, 0, 130),
-    [[-0.16, -0.12, 0.0], [-0.0, 0.42, 0.95]], pt(BF_L, [0.5, 1.0, 0.45]), 0.6, pt(BF_L, [0.5, 1.0, 0.6]),
+    [[-0.16, -0.12, 0.0], [-0.0, 0.42, 0.95]], pt(BF_L, [0.5, 1.0, 0.45]), 0.6, xyz(CURL_PIN),
     [{"parts": SHIN + GAS, "pivot": xyz(KNEE_C), "keys": keys(CURL_STOPS, lambda f: [75 * f, 0, 0, 0, 0, 0])}],
     HAMS + GAS, HAMS, CURL_STOPS,
     [note("HAMSTRINGS", ["L2", "END"], pt(BF_L, [0.5, 1.0, 0.6]), [540, 1060], CREAM)],
@@ -154,11 +155,12 @@ def calf_pose(f, deg=24):
     return lift
 
 
+CALF_PIN = [-0.1076, 0.1064, 0.382]  # the lateral gastrocnemius, back surface, 60% up (rides the leg, move 2)
 CALF_STOPS = reps([0.3, 2.8, 5.3, 7.8], up=0.8, hold=0.6, down=1.0)
 CALF_LEG = [FEMUR, PATELLA, TIBIA, FIBULA] + GAS
 CALF = shot(
     "hamstring", CALF_LEG + FOOT + TOES, (0, 0, 90),
-    [[-0.15, -0.16, 0.0], [-0.03, 0.12, 0.6]], pt(GAS_L, [0.5, 0.7, 0.55]), 0.8, pt(GAS_L, [0.5, 1.0, 0.6]),
+    [[-0.15, -0.16, 0.0], [-0.03, 0.12, 0.6]], pt(GAS_L, [0.5, 0.7, 0.55]), 0.8, {**xyz(CALF_PIN), "group": 2},
     [{"parts": FOOT, "pivot": xyz(TOE_LINE), "keys": keys(CALF_STOPS, lambda f: [24 * f, 0, 0, 0, 0, 0])},
      {"parts": CALF_LEG, "pivot": xyz(ANKLE), "keys": keys(CALF_STOPS, lambda f: [0, 0, 0, *calf_pose(f)])}],
     GAS, GAS, CALF_STOPS,
@@ -167,13 +169,15 @@ CALF = shot(
     clear_parts=GAS + ["Calcaneus.r"], chart_frame=[[-0.15, -0.16, 0.0], [-0.03, 0.12, 0.6]])
 
 
-# 5. half squat: standing, seen from the outer side, the shin tips forward at the ankle, the knee bends about 65
-#    degrees and the hips go back, the pelvis leaning a little forward, then back up (seen from behind and the outer
-#    side, so the gluteus maximus shows its outer face); the quadriceps and the gluteus
+# 5. half squat: standing, seen from behind and the outer side (so the gluteus maximus shows its outer face), the
+#    shin tips forward at the ankle, the knee bends about 53 degrees and the hips go back with the pelvis kept upright,
+#    then back up. Dec 17 review: at a 57-degree hip bend (pelvis leaning forward) with only the glute's lower half
+#    hooked, it ballooned off the bone as a separate ball; a 35-degree hip bend with the whole muscle blended pelvis to
+#    thigh keeps it on the bone; the quadriceps and the gluteus
 #    maximus glow. Three groups: shin (about the ankle), thigh (about the knee, carried to where the knee went) and
 #    pelvis (about the hip, carried along). The rectus femoris and gluteus maximus are hooked pelvis to thigh; the
 #    patellar tendon is a strap from the kneecap to the shin.
-SQ_SHIN, SQ_THIGH, SQ_PELVIS = 20, -45, 12
+SQ_SHIN, SQ_THIGH, SQ_PELVIS = 18, -35, 0
 
 
 def squat(f):
@@ -196,7 +200,7 @@ SQUAT = shot(
     QUADS + [GMAX], QUADS + [GMAX], SQ_STOPS,
     [note("QUADS", ["L2", "END"], pt(VL, [0.5, 0.0, 0.45]), [600, 1080], CREAM),
      note("GLUTES", ["L2", "END"], pt(HIP, [0.5, 1.0, 0.7]), [600, 700], CREAM)],
-    spans=[span(RF, [0.5, 0.5, 1.0], [0.5, 0.5, 0.85], 3, 2), span(GMAX, [0.5, 0.5, 0.45], [0.4, 0.3, 0.0], 3, 2)],
+    spans=[span(RF, [0.5, 0.5, 1.0], [0.5, 0.5, 0.85], 3, 2), span(GMAX, [0.5, 0.8, 1.0], [0.4, 0.3, 0.0], 3, 2)],
     bands=[PATELLAR], clear_parts=QUADS + [GMAX, PATELLA], chart_frame=[[-0.17, -0.2, 0.06], [-0.0, 0.3, 1.02]])
 
 QUAD_PH = "[quadriceps](kwˈɑːdɹɪsˌɛps)"
@@ -258,6 +262,20 @@ KNEES_LOVE = ("knees_love", {
     "goal": "study", "value": True, "flash_close": True, "caption_clear": True,
     "speed": 1.19, "line_gap": 0.26, "type_tail": 0.2, "outro_seconds": 0.64, "end_seconds": 1.0})
 
+def hook_repins(q, pins):
+    """Dec 17 review fix (as fmt-types-104, PR #163): the hook montage plays copies of the type shots ("hook_shows",
+    each "of" its type, "repin") whose label pin sits lower on the muscle, so "2/5 LEG CURL" and "4/5 CALF RAISE" land
+    under the big title instead of behind it. Only the pin moves (the camera aims at "focus"); the types keep theirs."""
+    out = {}
+    for t in q["types"]:
+        if t["name"] in pins:
+            out[t["name"] + "_hook"] = {"of": t["name"], "label": t["label"], "sound": t["sound"], "repin": True,
+                                        "show": {**t["show"], "organ": {"notes": []},
+                                                 "pin": {**t["show"]["pin"], "xyz": pins[t["name"]]}}}
+    q["hook_shows"] = out
+    q["flash"] = [n + "_hook" if n in pins else n for n in q["flash"]]
+
+
 SOURCES = [  # what the blind fact-check opened and confirmed (~/.anatomy-studio/checks/fmt-types-113-facts.json)
     "https://www.orthoinfo.org/en/recovery/knee-conditioning-program/",
     "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
@@ -267,6 +285,8 @@ SOURCES = [  # what the blind fact-check opened and confirmed (~/.anatomy-studio
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4556293",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8304771/",
 ]
+
+hook_repins(KNEES_LOVE[1], {"curl": [-0.0892, 0.0766, 0.52], "calf": [-0.1076, 0.1064, 0.22]})
 
 if __name__ == "__main__":
     file, q = KNEES_LOVE
