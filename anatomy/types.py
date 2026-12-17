@@ -33,6 +33,18 @@ A type's "label_place": [[x, y], side] (Dec 16, 2026, fmt-types-112's weaver) fi
 (1080 x 1920 units; side 1 writes the name to the right of it, -1 to the left) for the whole shot, instead of the spot
 place_label picks from the rendered frames: there the pick, fixed for the shot, sat on the swollen bursa as the camera's
 push-in moved it up the screen. Types without it are placed exactly as before.
+Voice and ending keys (Dec 17, 2026, Yashas's review of the outlier tests; all opt-in, items without them render exactly
+as before, tests/fixtures/types_timelines.json):
+  "speed": Kokoro's speed for every line of the item (default SPEED, 0.95). A faster voice, not a pitch-shifted video;
+           pair it with tighter "line_gap", "type_tail" and "outro_seconds" for a faster video.
+  "hook_speed": the speed of the hook line(s) only ("hook", or every "hook_lines" phrase; not an Ask the Ace opener),
+           default the item's "speed". build(), `say` and `preview` all voice through line_speeds(), so the whisper
+           check hears what the render says. (`stills` and `clearance` don't voice: 2.2 s a line, as before.)
+  "end_seconds": the closing chart lasts this long after the outro's last line ends (replacing the 4.0 s minimum and
+           the 1.6 s pad), plus the 0.5 s cover tail, so a one-line outro ends on a 1-2 s end screen.
+  "end_on_shot": true = no closing chart (parts scene only): the outro lines are said over the last type's shot, which
+           holds (no whip out, its label stays up) for "end_seconds" (default 1.0) after the last line; the cover tail
+           repeats that shot's last frame, which is also the cover.
 """
 
 from __future__ import annotations
@@ -185,8 +197,16 @@ def _trim(x: np.ndarray) -> np.ndarray:
     return x[max(loud[0] - 200, 0): loud[-1] + 600] if len(loud) else x
 
 
-def speak(texts: list[str], out: Path, voice: str = VOICE, speed: float = SPEED) -> list[tuple[Path, float]]:
-    """Like make.voice_lines, but reading the markup above."""
+def line_speeds(q: dict) -> list[float]:
+    """Kokoro's speed for each script line: the item's "speed" (default SPEED), its "hook_speed" for the hook line(s)."""
+    base = q.get("speed", SPEED)
+    first = 1 if q.get("opener") and not q.get("hook_lines") else 0  # Ask the Ace's opener comes before the hook
+    hook = range(first, first + (len(q["hook_lines"]) if q.get("hook_lines") else 1))
+    return [q.get("hook_speed", base) if i in hook else base for i in range(len(q["script"]))]
+
+
+def speak(texts: list[str], out: Path, voice: str = VOICE, speed: float | list[float] = SPEED) -> list[tuple[Path, float]]:
+    """Like make.voice_lines, but reading the markup above. `speed`: one for every line, or a list, one per line."""
     import urllib.request
 
     from kokoro_onnx import Kokoro
@@ -200,7 +220,8 @@ def speak(texts: list[str], out: Path, voice: str = VOICE, speed: float = SPEED)
     for i, t in enumerate(texts):
         ph = phonemes(k, t)
         ph = respell(k.tokenizer, shown(t), ph, strict=False) or ph  # words Kokoro says wrong (make.PRONOUNCE)
-        x, sr = k.create(ph, voice=voice, speed=speed, lang="en-us", is_phonemes=True)
+        x, sr = k.create(ph, voice=voice, speed=speed[i] if isinstance(speed, (list, tuple)) else speed, lang="en-us",
+                         is_phonemes=True)
         x = _trim(np.asarray(x, np.float32))
         path = out / f"line{i:02d}.wav"
         sf.write(path, x, sr)
@@ -213,11 +234,13 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
     """Segments for Blender and the narration cues (line index, start, text), from how long each line takes. An item
     can tighten its pace (fmt-types-16): "line_gap" (seconds between lines, default 0.42), "type_tail" (after a type's
     last line, before its whip out; default 0.25) and "outro_seconds" (the pull back; default OUTRO). "skip_intro":
-    the hook starts at 0 s, the montage lasts at least until it's said, and the first type follows the montage."""
+    the hook starts at 0 s, the montage lasts at least until it's said, and the first type follows the montage.
+    "end_seconds" and "end_on_shot" (Dec 17): see the module docstring."""
     gap = q.get("line_gap", gap)
     skip = bool(q.get("skip_intro"))
     first_at = 0.0 if skip else 0.12
     tail, outro = q.get("type_tail", 0.25), q.get("outro_seconds", OUTRO)
+    on_shot = bool(q.get("end_on_shot"))
     k = 0
     cues, segs = [], []
 
@@ -264,8 +287,14 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
             if pause and j + 1 == ty.get("switch_line", 1):
                 at += pause
         seg_end = max(t + TYPE_MIN, at - gap + ty.get("tail", tail) + WHIP)  # a type can hold longer (fmt-types-50's #1)
+        if on_shot and i == len(q["types"]) - 1:  # "end_on_shot": the outro over the last shot, which holds to the end
+            for _ in q["outro"]:
+                at = say(at) + gap
+            seg_end = max(t + TYPE_MIN, at - gap + q.get("end_seconds", 1.0))
         segs.append({"kind": "type", "name": ty["name"], "label": ty["label"], "start": t, "end": seg_end,
                      "whip_in": i > 0})
+        if on_shot and i == len(q["types"]) - 1:
+            segs[-1]["hold"] = True
         if ty.get("label2"):  # a pair (fmt-types-08): the second term's line starts its own move and label
             segs[-1]["switch"] = round(starts[ty.get("switch_line", 1)] - (t + 0.45), 3)
         if "break_line" in ty:  # cause, then effect (fmt-types-52): the force shows from the cause line (after the
@@ -278,12 +307,15 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
             if ty.get("cam"):
                 sg["cam"] = ty["cam"]
         t = seg_end
+    if on_shot:
+        assert k == len(q["script"]), "every script line is said once"
+        return segs, cues, segs[-1]["end"]
     segs.append({"kind": "outro", "start": t, "end": t + outro})
     t += outro
     end = t + 0.3 - gap
     for _ in q["outro"]:  # the comment question, then who to send it to
         end = say(end + gap)
-    segs.append({"kind": "grid", "start": t, "end": max(t + 4.0, end + 1.6)})
+    segs.append({"kind": "grid", "start": t, "end": end + q["end_seconds"] if "end_seconds" in q else max(t + 4.0, end + 1.6)})
     assert k == len(q["script"]), "every script line is said once"
     return segs, cues, segs[-1]["end"]
 
@@ -840,6 +872,8 @@ def clear_spec(q: dict) -> dict:
 def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int, samples: int,
               cues: list[dict] | None = None, lines: list | None = None) -> tuple[Path, dict]:
     """The Blender script and its spec. The fracture item (no "scene") gets exactly what it always got."""
+    if q.get("end_on_shot") and q.get("scene") != "parts":
+        raise ValueError(f"{q['id']}: \"end_on_shot\" needs \"scene\": \"parts\" (render/types_scene.py's hold block)")
     spec = {"root": str(ROOT), "out": str(out), "fps": FPS, "width": W, "height": H,
             "samples": samples, "frames": frames, "timeline": segs}
     if q.get("scene") == "remake":  # fmt-types-52: the cause-then-effect remake of the fracture video
@@ -882,7 +916,7 @@ def hook_end(segs: list[dict]) -> float:
 def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
     W, H = int(1080 * scale), int(1920 * scale)
     work = Path(tempfile.mkdtemp(prefix="types-"))
-    lines = speak(q["script"], work / "voice")
+    lines = speak(q["script"], work / "voice", speed=line_speeds(q))
     segs, cues, length = plan(q, lines)
     frames = int(round(length * FPS))
     script, spec = scene_for(q, segs, frames, work / "frames", W, H, samples, cues, lines)
@@ -915,6 +949,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- extras .*?# --- end extras\n\n", "", text, flags=re.S)
     if not spec.get("clear"):
         text = re.sub(r"# --- clear .*?# --- end clear\n\n", "", text, flags=re.S)
+    if not any(sg.get("hold") for sg in segs):
+        text = re.sub(r"# --- hold .*?# --- end hold\n\n", "", text, flags=re.S)
     key = hashlib.sha256((json.dumps({**spec, "out": ""}, sort_keys=True) + text).encode()).hexdigest()
     if cache:
         keep = Path(cache).expanduser() / q["id"]
@@ -941,7 +977,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
     charts = {t["name"]: t.get("chart") or [t["label"].title()] for t in q["types"]}
     places: dict[int, tuple] = {}  # segment -> where its label sits (new items)
     thumbs = [crop(Image.open(work / "frames" / f"thumb_{t['name']}.png").convert("RGBA")) for t in q["types"]
-              if q.get("scene") in PARTS_LIKE]
+              if q.get("scene") in PARTS_LIKE and any(sg["kind"] == "grid" for sg in segs)]  # none for "end_on_shot"
 
     backs = {"light": studio(W, H, True), "dark": studio(W, H, False), "black": studio(W, H, False, black=True)}
     which = backdrops(segs)  # alternate light and dark studio per type, black for the chart
@@ -996,7 +1032,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             small_label(img, a["xy"], "?" if mystery else labels[a["label"]], scale, big=q.get("scene") in PARTS_LIKE)
         elif a:
             crack = sg["start"] + 0.45
-            fade = min(1.0, max(0.0, (sg["end"] - 0.12 - t) / 0.25))
+            fade = 1.0 if sg.get("hold") else min(1.0, max(0.0, (sg["end"] - 0.12 - t) / 0.25))  # a held shot keeps its label
             spot = None
             if q.get("scene") in PARTS_LIKE:
                 if i not in places and a.get("place"):  # the heart scene places its own labels
@@ -1033,7 +1069,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         watermark(img, scale)
         enc.stdin.write(img.tobytes())
         last = img
-    for _ in range(int(COVER_TAIL * FPS)):  # the chart holds for the cover
+    for _ in range(int(COVER_TAIL * FPS)):  # the chart (or, "end_on_shot", the last shot) holds for the cover
         enc.stdin.write(last.tobytes())
     enc.stdin.close()
     enc.wait()
@@ -1092,7 +1128,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
                 add(snap(zlib.crc32(sg["name"].encode())), sg["start"] + sg.get("crack", 0.45), gain)
                 for j, h in enumerate(sg.get("hits", [])[:-1]):  # each load before the one that breaks it
                     add(event_sound("thud", 90 + j), sg["start"] + h, 0.7)
-            add(whoosh(), sg["end"] - WHIP - 0.05, 0.7)
+            if not sg.get("hold"):  # a held last shot ("end_on_shot") doesn't whip out
+                add(whoosh(), sg["end"] - WHIP - 0.05, 0.7)
         if sg["kind"] == "intro":
             add(whoosh(0.6), sg["start"], 0.4)
     track = music.render(q["music"], total).mean(axis=1)
@@ -1235,6 +1272,8 @@ def clear_key(q: dict) -> str:
         re.search(r"    # --- clear \(opt-in.*?    # --- every frame\n", text, re.S)
     body = {"shows": [t["show"] for t in q["types"]], "script": q["script"], "clear": clear_spec(q),
             "flash": q.get("flash"), "scene": q.get("scene"), "gaps": [q.get("line_gap"), q.get("type_tail")]}
+    if q.get("end_on_shot"):  # the last shot runs on through the outro (only items with the key; the rest keep their keys)
+        body["end_on_shot"] = True
     return hashlib.sha256((json.dumps(body, sort_keys=True) + (block.group(0) if block else "")).encode()).hexdigest()[:16]
 
 
@@ -1310,7 +1349,7 @@ def word_check(q: dict) -> list[tuple[str, str]]:
     _norm = norm
     norm = lambda t: _norm(re.sub("|".join(rf"\b{k}\b" for k in joined), lambda m: joined[m.group(0).lower()], t, flags=re.I))  # noqa: E731
     bad = []
-    for line, (wav, sec) in zip(q["script"], speak(q["script"], work)):
+    for line, (wav, sec) in zip(q["script"], speak(q["script"], work, speed=line_speeds(q))):
         got = heard(wav)
         # a countdown number voiced bare ("[#5](fˈaɪv)": "Five, choking") is heard as the number alone
         bare = re.sub(r"\[#(\d+)\]\((\S+?)\)", lambda m: m.group(1) if NUMBER_PH.get(int(m.group(1))) == m.group(2) else m.group(0), line)
