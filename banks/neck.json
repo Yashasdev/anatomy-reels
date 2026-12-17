@@ -117,5 +117,40 @@
   ],
   "ask_line": 2,
   "answer_line": 4
+ },
+ {
+  "id": "neck-05",
+  "model": "neck",
+  "title": "The Neck",
+  "highlight": [
+   "Atlas (C1)",
+   "Axis (C2)",
+   "Vertebra C3",
+   "Vertebra C4",
+   "Vertebra C5",
+   "Vertebra C6",
+   "Vertebra C7"
+  ],
+  "start_degrees": 90,
+  "distance": 3.0,
+  "question": "How many vertebrae are glowing?",
+  "choices": [
+   "5",
+   "12",
+   "9",
+   "7"
+  ],
+  "answer_index": 3,
+  "trap_index": 1,
+  "lines": [
+   "Feel the bumps down the back of your neck. How many bones are there?",
+   "Watch the glowing bones in the neck section of the spine.",
+   "How many vertebrae are glowing?",
+   "The chest section of the spine has twelve. The neck has far fewer.",
+   "It's D. Seven.",
+   "Why it matters: they're numbered C1 to C7, from the skull down."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
  }
 ]
