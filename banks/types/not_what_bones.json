@@ -27,9 +27,10 @@
     ],
     "sound": "none",
     "lines": [
-     "Kneecap. People think it's attached to the knee bones.",
-     "It isn't fixed to any other bone. It sits inside your thigh tendon.",
-     "That makes it a sesamoid bone."
+     "Kneecap. It looks like part of the knee bones.",
+     "But it isn't fused to any bone.",
+     "It sits inside the tendon of your front thigh muscle.",
+     "A bone embedded in a tendon is called a sesamoid."
     ],
     "show": {
      "model": "knee",

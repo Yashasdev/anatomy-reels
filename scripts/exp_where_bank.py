@@ -221,10 +221,11 @@ ITEM_108 = ("not_what_bones", {
     "flash": ["kneecap", "hyoid", "collarbone", "blade"],
     "types": [
         ty("kneecap", "KNEECAP", ["Kneecap", "inside a tendon"], "none",
-           ["Kneecap. People think it's attached to the knee bones.",
-            # Dec 17: was "No bone attaches to it." (it does form a joint with the thigh bone; it just isn't fixed to one)
-            "It isn't fixed to any other bone. It sits inside your thigh tendon.",
-            "That makes it a sesamoid bone."], KNEECAP),
+           # Dec 17 blind check: it forms a joint with the thigh bone and the patellar ligament ties it to the shin, so
+           # not "attached"/"fixed" (was "People think it's attached to the knee bones." / "No bone attaches to it.")
+           ["Kneecap. It looks like part of the knee bones.", "But it isn't fused to any bone.",
+            "It sits inside the tendon of your front thigh muscle.",
+            "A bone embedded in a tendon is called a sesamoid."], KNEECAP),
         ty("hyoid", "HYOID", ["Hyoid", "joins no bone"], "none",
            ["[Hyoid](hˈaɪˌɔɪd). Most people think every bone joins another.", "This one forms no joint. Muscles and ligaments hang it in your neck.",
             "It lifts when you swallow."], HYOID),
