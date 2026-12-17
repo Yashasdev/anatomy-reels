@@ -740,8 +740,6 @@
    }
   ],
   "outro": [
-   "How many did you get? Comment your score.",
-   "Save this, and follow for the next one.",
    "Send this to the study partner who always leans on the desk."
   ],
   "grid_title": "GUESS THE JOB",
@@ -770,6 +768,7 @@
   "flash_close": true,
   "caption_clear": true,
   "value": true,
-  "goal": "study"
+  "goal": "study",
+  "end_seconds": 1.0
  }
 ]

@@ -3875,8 +3875,6 @@
    }
   ],
   "outro": [
-   "Which one did *you* do today?",
-   "Save this, and follow for the next one.",
    "Send this to the friend whose backpack weighs a ton."
   ],
   "grid_title": "5 HABITS YOUR LOWER BACK HATES",
@@ -3909,6 +3907,7 @@
   "line_gap": 0.32,
   "flash_close": true,
   "caption_clear": true,
+  "end_seconds": 1.0,
   "hook_shows": {
    "lift_hook": {
     "of": "lift",
