@@ -1599,9 +1599,130 @@ kneecap = {
     **STUDY,
 }
 
+# --- 36: the fall onto the point of the shoulder (a separated shoulder: the AC joint), a dislocated shoulder the trap.
+# Dec 17. The reverse of 22 (where the AC joint was the trap). Shots from fmt-types-18 (hurt_shoulder.json): its
+# separation (the shoulder blade and arm drop, the AC ligament band tears) and dislocation blocks.
+SEP = type_shot("hurt_shoulder", "separation")
+DISL = type_shot("hurt_shoulder", "dislocation")
+AC_SPOT = pt("Clavicle.r", [0.02, 0.6, 0.8])  # the outer end of the collarbone, where the AC ligament starts
+separated = {
+    "id": "fmt-diagnose-36",
+    "subtitle": "The bump on top of the shoulder",
+    "for": "Hockey, football and rugby players, cyclists and mountain bikers, anyone who has fallen onto a shoulder, "
+           "and PT, athletic-training and nursing students (separated vs dislocated shoulder is a classic mix-up); "
+           "they send it to the teammate who calls every shoulder injury dislocated (help and a light tease: "
+           "it shows they're two different joints).",
+    "hook_title": "YOU FELL ON YOUR SHOULDER. NOW THERE'S A BUMP",
+    "lines": {
+        "case": ["You fall straight onto the point of your shoulder.",
+                 "Now there's a painful bump on top of your shoulder."],
+        "ask": ["Which structure is it?", "Comment your answer."],
+        "reveal": ["It's B, the [AC](ˈeɪ sˈi) joint, on top of your shoulder.",
+                   "That's where your collarbone meets your shoulder blade.",
+                   "The fall stretches or [tears](tˈɛɹz) the ligaments holding your collarbone.",
+                   "That's a separated shoulder.",
+                   "The end of the collarbone can stick up as a bump."],
+        "trap": ["The shoulder socket is the trap.",
+                 "A dislocation pops the ball of your arm bone out of that socket,",
+                 "usually out the front."],
+        "send": ["Send this to the teammate who calls every shoulder injury dislocated."],
+        "close": CLOSE,
+    },
+    "question": "Which structure is it?",
+    "choices": ["Rotator cuff", "AC joint", "Labrum", "Shoulder socket (dislocation)"],
+    "answer": "B", "trap": "D",
+    "symptom_label": "A BUMP ON TOP AFTER A FALL",
+    "answer_label": "AC JOINT (SEPARATED SHOULDER)",
+    "trap_label": "TRAP: DISLOCATED SHOULDER",
+    "shows": {
+        # the drop only (no ligament drawn yet, so the case doesn't give the answer away)
+        "case": show("shoulder", parts=["Clavicle.r", "Scapula.r", "Humerus.r"], orient=[0, 0, -20], frame=SH_WIDE,
+                     moves=copy.deepcopy(SEP["moves"]), pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=AC_SPOT,
+                     zoom=0.55, **pain(AC_SPOT, 0.012)),
+        "question": show("shoulder", parts=["Clavicle.r", "Scapula.r", "Humerus.r"], orient=[10, 0, -30],
+                         frame=SH_WIDE, pin=AC_SPOT, focus=AC_SPOT, zoom=0.6),
+        "answer": SEP,
+        "trap": {**DISL, "hurt": ["Humerus.r"]},
+        "send": {**SEP, "orient": [0, 0, -10], "zoom": 0.7},
+    },
+    "why": "A fall straight onto the point of the shoulder (common in contact sports such as hockey, football and rugby, "
+           "and in falls from a bike) drives the "
+           "shoulder blade's acromion down and can injure the acromioclavicular (AC) joint, where the collarbone "
+           "(clavicle) meets the acromion of the shoulder blade (scapula). The ligaments that hold the collarbone "
+           "to the shoulder blade stretch or tear: this is a shoulder separation, or separated shoulder. In more "
+           "severe ones the shoulder drops and the outer end of the collarbone looks like it sticks up as a bump on top. The "
+           "shoulder socket, a dislocated shoulder (D), is the trap: it's a different joint, the glenohumeral (ball-and-socket) joint, "
+           "where the ball at the top of the arm bone (humerus) comes out of the shoulder blade's socket, usually "
+           "out the front.",
+    "hashtags": ["#separatedshoulder", "#shoulderinjury", "#sportsinjury", "#anatomy", "#physicaltherapy"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/shoulder-separation/",
+                "https://www.orthoinfo.org/diseases--conditions/dislocated-shoulder",
+                "https://www.healthline.com/health/arthritis/acromioclavicular-joint-separation"],
+    "send": "Send this to the teammate who calls every shoulder injury dislocated 💪",
+    **STUDY,
+}
+
+# --- 37: the ski fall that yanks the thumb outward (skier's thumb: the thumb's UCL), the scaphoid the trap. Dec 17.
+# Ski season (and the same fall on any hand). Shots: the skier's thumb block from fmt-types-38 (hurt_hand.json: the
+# thumb bends out, the UCL band tears) and 28's scaphoid break (fmt-types-19) as the trap.
+SKIER = type_shot("hurt_hand", "skier")
+UCL_SPOT = {"xyz": [-0.3096, -0.0508, 0.8138]}  # the middle of SKIER's UCL band, on the thumb's base knuckle
+skier = {
+    "id": "fmt-diagnose-37",
+    "subtitle": "The ski fall thumb",
+    "for": "Skiers and snowboarders heading out this winter (and anyone who falls on a hand while gripping something), "
+           "plus PT, athletic-training and nursing students (skier's thumb vs a scaphoid fracture is a classic fall-"
+           "on-the-hand case); they send it to the friend going skiing this winter (protect: it shows the injury "
+           "people shrug off as a sprained thumb, and to get it checked).",
+    "hook_title": "YOU FELL SKIING AND YOUR THUMB WENT SIDEWAYS",
+    "lines": {
+        "case": ["You fall on your hand while gripping a ski pole.",
+                 "Your thumb gets yanked out to the side.",
+                 "Now its base is swollen, and pinching feels weak."],
+        "ask": ["Which structure is it?", "Comment your answer."],
+        "reveal": ["It's D, the thumb ligament called the [UCL](jˈu sˈi ˈɛl).",
+                   "It steadies the knuckle at the base of your thumb,",
+                   "on the side facing your index finger.",
+                   "This injury is called skier's thumb.", "Get it checked by a doctor."],
+        "trap": ["The [scaphoid](skˈæːfɔɪd) is the trap.", "A fall on your hand can break it too,",
+                 "but it's a wrist bone, below the thumb, not in the thumb's knuckle."],
+        "send": ["Send this to the friend going skiing this winter."],
+        "close": CLOSE,
+    },
+    "question": "Which structure is it?",
+    "choices": ["Scaphoid", "Thumb tendons", "Median nerve", "Thumb ligament (UCL)"],
+    "answer": "D", "trap": "A",
+    "symptom_label": "SWOLLEN THUMB BASE, WEAK PINCH",
+    "answer_label": "THUMB UCL (SKIER'S THUMB)",
+    "trap_label": "TRAP: SCAPHOID",
+    "shows": {
+        # the thumb yanked out only (no ligament drawn yet, so the case doesn't give the answer away)
+        "case": show("hand", orient=SKIER["orient"], frame=SKIER["frame"], moves=copy.deepcopy(SKIER["moves"]),
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=UCL_SPOT, zoom=0.45,
+                     **pain(UCL_SPOT, 0.006)),
+        "question": show("hand", orient=[0, 0, 45], frame=SKIER["frame"], pin=UCL_SPOT, focus=UCL_SPOT, zoom=0.5),
+        "answer": SKIER,
+        "trap": SC_BREAK,
+        "send": {**SKIER, "orient": [0, 0, 45], "zoom": 0.55},
+    },
+    "why": "Skier's thumb is an injury to the ulnar collateral ligament (UCL) of the thumb's metacarpophalangeal joint, "
+           "the knuckle at the base of the thumb. The UCL sits on the side of that joint facing the index finger, and "
+           "it stretches or tears when the thumb is forced outward, away from the hand, as in a fall while gripping a "
+           "ski pole. The base of the thumb swells and hurts, and pinching or gripping is weak. It should be checked "
+           "by a doctor, because a complete tear may not heal well on its own. The scaphoid (A) is the trap: a fall "
+           "on the hand can also break this wrist bone, but its tender spot is in the wrist, in the hollow below the "
+           "thumb (the anatomical snuffbox), not at the thumb's base knuckle.",
+    "hashtags": ["#skiersthumb", "#skiing", "#thumbinjury", "#anatomy", "#physicaltherapy"],
+    "sources": ["https://www.msdmanuals.com/professional/injuries-poisoning/sprains-and-other-soft-tissue-injuries/ulnar-collateral-ligament-sprains",
+                "https://www.merckmanuals.com/en-ca/professional/injuries-poisoning/fractures/scaphoid-navicular-fractures",
+                "https://www.gloshospitals.nhs.uk/our-services/services-we-offer/trauma-orthopaedics/hand-clinic/hand-trauma/ulnar-collateral-ligament-ucl-injury-of-thumb/"],
+    "send": "Send this to the friend going skiing this winter ⛷️",
+    **STUDY,
+}
+
 items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles, runners_knee, shin,
          impingement, pop, groin, rolled, funny, itband,
-         scaphoid, locking, golfer, osgood, spot, sciatica, kneecap]
+         scaphoid, locking, golfer, osgood, spot, sciatica, kneecap, separated, skier]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)

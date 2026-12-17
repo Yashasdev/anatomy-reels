@@ -12774,5 +12774,1053 @@
   "caption_extra": "Save this for your clinicals 📌 Follow for tomorrow's case 👀",
   "title": "Diagnose this",
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
+ },
+ {
+  "id": "fmt-diagnose-36",
+  "subtitle": "The bump on top of the shoulder",
+  "for": "Hockey, football and rugby players, cyclists and mountain bikers, anyone who has fallen onto a shoulder, and PT, athletic-training and nursing students (separated vs dislocated shoulder is a classic mix-up); they send it to the teammate who calls every shoulder injury dislocated (help and a light tease: it shows they're two different joints).",
+  "hook_title": "YOU FELL ON YOUR SHOULDER. NOW THERE'S A BUMP",
+  "lines": {
+   "case": [
+    "You fall straight onto the point of your shoulder.",
+    "Now there's a painful bump on top of your shoulder."
+   ],
+   "ask": [
+    "Which structure is it?",
+    "Comment your answer."
+   ],
+   "reveal": [
+    "It's B, the [AC](ˈeɪ sˈi) joint, on top of your shoulder.",
+    "That's where your collarbone meets your shoulder blade.",
+    "The fall stretches or [tears](tˈɛɹz) the ligaments holding your collarbone.",
+    "That's a separated shoulder.",
+    "The end of the collarbone can stick up as a bump."
+   ],
+   "trap": [
+    "The shoulder socket is the trap.",
+    "A dislocation pops the ball of your arm bone out of that socket,",
+    "usually out the front."
+   ],
+   "send": [
+    "Send this to the teammate who calls every shoulder injury dislocated."
+   ],
+   "close": [
+    "Save this for your clinicals.",
+    "Follow for tomorrow's case."
+   ]
+  },
+  "question": "Which structure is it?",
+  "choices": [
+   "Rotator cuff",
+   "AC joint",
+   "Labrum",
+   "Shoulder socket (dislocation)"
+  ],
+  "answer": "B",
+  "trap": "D",
+  "symptom_label": "A BUMP ON TOP AFTER A FALL",
+  "answer_label": "AC JOINT (SEPARATED SHOULDER)",
+  "trap_label": "TRAP: DISLOCATED SHOULDER",
+  "shows": {
+   "case": {
+    "model": "shoulder",
+    "parts": [
+     "Clavicle.r",
+     "Scapula.r",
+     "Humerus.r"
+    ],
+    "orient": [
+     0,
+     0,
+     -20
+    ],
+    "frame": [
+     [
+      -0.26,
+      -0.06,
+      1.18
+     ],
+     [
+      -0.01,
+      0.12,
+      1.45
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Scapula.r",
+       "Humerus.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.15,
+        0.04,
+        1.42
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -0.022
+       ],
+       [
+        1.6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -0.022
+       ]
+      ]
+     }
+    ],
+    "pin": {
+     "part": "pain",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "part": "Clavicle.r",
+     "at": [
+      0.02,
+      0.6,
+      0.8
+     ]
+    },
+    "zoom": 0.55,
+    "blobs": [
+     {
+      "name": "pain",
+      "at": {
+       "part": "Clavicle.r",
+       "at": [
+        0.02,
+        0.6,
+        0.8
+       ]
+      },
+      "size": [
+       0.012,
+       0.012,
+       0.012
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "hurt": [
+     "pain"
+    ],
+    "pulse": 1.4
+   },
+   "question": {
+    "model": "shoulder",
+    "parts": [
+     "Clavicle.r",
+     "Scapula.r",
+     "Humerus.r"
+    ],
+    "orient": [
+     10,
+     0,
+     -30
+    ],
+    "frame": [
+     [
+      -0.26,
+      -0.06,
+      1.18
+     ],
+     [
+      -0.01,
+      0.12,
+      1.45
+     ]
+    ],
+    "pin": {
+     "part": "Clavicle.r",
+     "at": [
+      0.02,
+      0.6,
+      0.8
+     ]
+    },
+    "focus": {
+     "part": "Clavicle.r",
+     "at": [
+      0.02,
+      0.6,
+      0.8
+     ]
+    },
+    "zoom": 0.6
+   },
+   "answer": {
+    "model": "shoulder",
+    "parts": [
+     "Clavicle.r",
+     "Scapula.r",
+     "Humerus.r"
+    ],
+    "orient": [
+     0,
+     0,
+     -20
+    ],
+    "frame": [
+     [
+      -0.26,
+      -0.06,
+      1.18
+     ],
+     [
+      -0.01,
+      0.12,
+      1.45
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Scapula.r",
+       "Humerus.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.15,
+        0.04,
+        1.42
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -0.022
+       ],
+       [
+        1.6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -0.022
+       ]
+      ]
+     }
+    ],
+    "bands": [
+     {
+      "name": "AC ligament",
+      "from": {
+       "part": "Clavicle.r",
+       "at": [
+        0.02,
+        0.6,
+        0.8
+       ]
+      },
+      "to": {
+       "part": "Scapula.r",
+       "at": [
+        0.05,
+        0.4,
+        0.98
+       ]
+      },
+      "width": 0.014,
+      "thick": 0.004
+     }
+    ],
+    "lit": [
+     "AC ligament"
+    ],
+    "hurt": [
+     "AC ligament"
+    ],
+    "pin": {
+     "part": "AC ligament",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "zoom": 0.5
+   },
+   "trap": {
+    "model": "shoulder",
+    "parts": [
+     "Clavicle.r",
+     "Scapula.r",
+     "Humerus.r"
+    ],
+    "orient": [
+     0,
+     0,
+     15
+    ],
+    "frame": [
+     [
+      -0.26,
+      -0.06,
+      1.18
+     ],
+     [
+      -0.04,
+      0.12,
+      1.45
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Humerus.r"
+      ],
+      "pivot": {
+       "fit": "Humerus.r",
+       "at": [
+        0.9,
+        0.5,
+        0.92
+       ],
+       "r": 0.02
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.18,
+        0,
+        -12,
+        -8,
+        0.022,
+        -0.024,
+        -0.024
+       ],
+       [
+        1.6,
+        0,
+        -12,
+        -8,
+        0.022,
+        -0.024,
+        -0.024
+       ]
+      ]
+     }
+    ],
+    "lit": [
+     "Humerus.r"
+    ],
+    "pin": {
+     "part": "Humerus.r",
+     "at": [
+      0.9,
+      0.3,
+      0.95
+     ]
+    },
+    "zoom": 0.55,
+    "hurt": [
+     "Humerus.r"
+    ]
+   },
+   "send": {
+    "model": "shoulder",
+    "parts": [
+     "Clavicle.r",
+     "Scapula.r",
+     "Humerus.r"
+    ],
+    "orient": [
+     0,
+     0,
+     -10
+    ],
+    "frame": [
+     [
+      -0.26,
+      -0.06,
+      1.18
+     ],
+     [
+      -0.01,
+      0.12,
+      1.45
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Scapula.r",
+       "Humerus.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.15,
+        0.04,
+        1.42
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -0.022
+       ],
+       [
+        1.6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -0.022
+       ]
+      ]
+     }
+    ],
+    "bands": [
+     {
+      "name": "AC ligament",
+      "from": {
+       "part": "Clavicle.r",
+       "at": [
+        0.02,
+        0.6,
+        0.8
+       ]
+      },
+      "to": {
+       "part": "Scapula.r",
+       "at": [
+        0.05,
+        0.4,
+        0.98
+       ]
+      },
+      "width": 0.014,
+      "thick": 0.004
+     }
+    ],
+    "lit": [
+     "AC ligament"
+    ],
+    "hurt": [
+     "AC ligament"
+    ],
+    "pin": {
+     "part": "AC ligament",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "zoom": 0.7
+   }
+  },
+  "why": "A fall straight onto the point of the shoulder (common in contact sports such as hockey, football and rugby, and in falls from a bike) drives the shoulder blade's acromion down and can injure the acromioclavicular (AC) joint, where the collarbone (clavicle) meets the acromion of the shoulder blade (scapula). The ligaments that hold the collarbone to the shoulder blade stretch or tear: this is a shoulder separation, or separated shoulder. In more severe ones the shoulder drops and the outer end of the collarbone looks like it sticks up as a bump on top. The shoulder socket, a dislocated shoulder (D), is the trap: it's a different joint, the glenohumeral (ball-and-socket) joint, where the ball at the top of the arm bone (humerus) comes out of the shoulder blade's socket, usually out the front.",
+  "hashtags": [
+   "#separatedshoulder",
+   "#shoulderinjury",
+   "#sportsinjury",
+   "#anatomy",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/shoulder-separation/",
+   "https://www.orthoinfo.org/diseases--conditions/dislocated-shoulder",
+   "https://www.healthline.com/health/arthritis/acromioclavicular-joint-separation"
+  ],
+  "send": "Send this to the teammate who calls every shoulder injury dislocated 💪",
+  "goal": "study",
+  "caption_extra": "Save this for your clinicals 📌 Follow for tomorrow's case 👀",
+  "title": "Diagnose this",
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
+ },
+ {
+  "id": "fmt-diagnose-37",
+  "subtitle": "The ski fall thumb",
+  "for": "Skiers and snowboarders heading out this winter (and anyone who falls on a hand while gripping something), plus PT, athletic-training and nursing students (skier's thumb vs a scaphoid fracture is a classic fall-on-the-hand case); they send it to the friend going skiing this winter (protect: it shows the injury people shrug off as a sprained thumb, and to get it checked).",
+  "hook_title": "YOU FELL SKIING AND YOUR THUMB WENT SIDEWAYS",
+  "lines": {
+   "case": [
+    "You fall on your hand while gripping a ski pole.",
+    "Your thumb gets yanked out to the side.",
+    "Now its base is swollen, and pinching feels weak."
+   ],
+   "ask": [
+    "Which structure is it?",
+    "Comment your answer."
+   ],
+   "reveal": [
+    "It's D, the thumb ligament called the [UCL](jˈu sˈi ˈɛl).",
+    "It steadies the knuckle at the base of your thumb,",
+    "on the side facing your index finger.",
+    "This injury is called skier's thumb.",
+    "Get it checked by a doctor."
+   ],
+   "trap": [
+    "The [scaphoid](skˈæːfɔɪd) is the trap.",
+    "A fall on your hand can break it too,",
+    "but it's a wrist bone, below the thumb, not in the thumb's knuckle."
+   ],
+   "send": [
+    "Send this to the friend going skiing this winter."
+   ],
+   "close": [
+    "Save this for your clinicals.",
+    "Follow for tomorrow's case."
+   ]
+  },
+  "question": "Which structure is it?",
+  "choices": [
+   "Scaphoid",
+   "Thumb tendons",
+   "Median nerve",
+   "Thumb ligament (UCL)"
+  ],
+  "answer": "D",
+  "trap": "A",
+  "symptom_label": "SWOLLEN THUMB BASE, WEAK PINCH",
+  "answer_label": "THUMB UCL (SKIER'S THUMB)",
+  "trap_label": "TRAP: SCAPHOID",
+  "shows": {
+   "case": {
+    "model": "hand",
+    "orient": [
+     0,
+     0,
+     60
+    ],
+    "frame": [
+     [
+      -0.3,
+      -0.1,
+      0.7
+     ],
+     [
+      -0.22,
+      -0.01,
+      0.86
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Proximal phalanx of first finger of hand.r",
+       "Distal phalanx of first finger of hand.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.3141,
+        -0.0498,
+        0.8138
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.15,
+        0,
+        35,
+        0
+       ],
+       [
+        1.3,
+        0,
+        35,
+        0
+       ],
+       [
+        2.3,
+        0,
+        12,
+        0
+       ]
+      ]
+     }
+    ],
+    "pin": {
+     "part": "pain",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.3096,
+      -0.0508,
+      0.8138
+     ]
+    },
+    "zoom": 0.45,
+    "blobs": [
+     {
+      "name": "pain",
+      "at": {
+       "xyz": [
+        -0.3096,
+        -0.0508,
+        0.8138
+       ]
+      },
+      "size": [
+       0.006,
+       0.006,
+       0.006
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "hurt": [
+     "pain"
+    ],
+    "pulse": 1.4
+   },
+   "question": {
+    "model": "hand",
+    "orient": [
+     0,
+     0,
+     45
+    ],
+    "frame": [
+     [
+      -0.3,
+      -0.1,
+      0.7
+     ],
+     [
+      -0.22,
+      -0.01,
+      0.86
+     ]
+    ],
+    "pin": {
+     "xyz": [
+      -0.3096,
+      -0.0508,
+      0.8138
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.3096,
+      -0.0508,
+      0.8138
+     ]
+    },
+    "zoom": 0.5
+   },
+   "answer": {
+    "model": "hand",
+    "orient": [
+     0,
+     0,
+     60
+    ],
+    "frame": [
+     [
+      -0.3,
+      -0.1,
+      0.7
+     ],
+     [
+      -0.22,
+      -0.01,
+      0.86
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Proximal phalanx of first finger of hand.r",
+       "Distal phalanx of first finger of hand.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.3141,
+        -0.0498,
+        0.8138
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.15,
+        0,
+        35,
+        0
+       ],
+       [
+        1.3,
+        0,
+        35,
+        0
+       ],
+       [
+        2.3,
+        0,
+        12,
+        0
+       ]
+      ]
+     }
+    ],
+    "bands": [
+     {
+      "name": "Thumb ligament (UCL)",
+      "from": {
+       "xyz": [
+        -0.3096,
+        -0.0498,
+        0.8198
+       ]
+      },
+      "to": {
+       "xyz": [
+        -0.3096,
+        -0.0518,
+        0.8078
+       ],
+       "group": 1
+      },
+      "width": 0.004,
+      "thick": 0.002
+     }
+    ],
+    "tears": [
+     {
+      "part": "Thumb ligament (UCL)",
+      "at": {
+       "part": "Thumb ligament (UCL)",
+       "at": [
+        0.5,
+        0.5,
+        0.5
+       ]
+      },
+      "normal": [
+       0,
+       -0.16,
+       -1
+      ],
+      "groups": [
+       0,
+       1
+      ],
+      "gap": 0.0015,
+      "delay": 0.15
+     }
+    ],
+    "lit": [
+     "Thumb ligament (UCL)",
+     "Proximal phalanx of first finger of hand.r",
+     "Distal phalanx of first finger of hand.r"
+    ],
+    "hurt": [
+     "Thumb ligament (UCL)"
+    ],
+    "pin": {
+     "part": "Thumb ligament (UCL)",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.3141,
+      -0.0498,
+      0.8138
+     ]
+    },
+    "zoom": 0.4
+   },
+   "trap": {
+    "model": "forearm",
+    "parts": [
+     "Radius.r",
+     "Ulna.r",
+     "Capitate bone.r",
+     "Hamate bone.r",
+     "Lunate bone.r",
+     "Pisiform bone.r",
+     "Scaphoid bone.r",
+     "Trapezium bone.r",
+     "Trapezoid bone.r",
+     "Triquetrum bone.r",
+     "First metacarpal bone.r",
+     "Second metacarpal bone.r",
+     "Third metacarpal bone.r",
+     "Fourth metacarpal bone.r",
+     "Fifth metacarpal bone.r"
+    ],
+    "orient": [
+     15,
+     0,
+     0
+    ],
+    "frame": [
+     [
+      -0.3,
+      -0.05,
+      0.8
+     ],
+     [
+      -0.225,
+      0.03,
+      0.9
+     ]
+    ],
+    "tears": [
+     {
+      "part": "Scaphoid bone.r",
+      "at": {
+       "xyz": [
+        -0.2703,
+        -0.0175,
+        0.8555
+       ]
+      },
+      "normal": [
+       0.904,
+       0.427,
+       0.057
+      ],
+      "gap": 0.0012,
+      "chips": 24
+     }
+    ],
+    "lit": [
+     "Scaphoid bone.r"
+    ],
+    "hurt": [
+     "Scaphoid bone.r"
+    ],
+    "pin": {
+     "part": "Scaphoid bone.r",
+     "at": [
+      0.3,
+      0.2,
+      0.5
+     ]
+    },
+    "zoom": 0.45
+   },
+   "send": {
+    "model": "hand",
+    "orient": [
+     0,
+     0,
+     45
+    ],
+    "frame": [
+     [
+      -0.3,
+      -0.1,
+      0.7
+     ],
+     [
+      -0.22,
+      -0.01,
+      0.86
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Proximal phalanx of first finger of hand.r",
+       "Distal phalanx of first finger of hand.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.3141,
+        -0.0498,
+        0.8138
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.15,
+        0,
+        35,
+        0
+       ],
+       [
+        1.3,
+        0,
+        35,
+        0
+       ],
+       [
+        2.3,
+        0,
+        12,
+        0
+       ]
+      ]
+     }
+    ],
+    "bands": [
+     {
+      "name": "Thumb ligament (UCL)",
+      "from": {
+       "xyz": [
+        -0.3096,
+        -0.0498,
+        0.8198
+       ]
+      },
+      "to": {
+       "xyz": [
+        -0.3096,
+        -0.0518,
+        0.8078
+       ],
+       "group": 1
+      },
+      "width": 0.004,
+      "thick": 0.002
+     }
+    ],
+    "tears": [
+     {
+      "part": "Thumb ligament (UCL)",
+      "at": {
+       "part": "Thumb ligament (UCL)",
+       "at": [
+        0.5,
+        0.5,
+        0.5
+       ]
+      },
+      "normal": [
+       0,
+       -0.16,
+       -1
+      ],
+      "groups": [
+       0,
+       1
+      ],
+      "gap": 0.0015,
+      "delay": 0.15
+     }
+    ],
+    "lit": [
+     "Thumb ligament (UCL)",
+     "Proximal phalanx of first finger of hand.r",
+     "Distal phalanx of first finger of hand.r"
+    ],
+    "hurt": [
+     "Thumb ligament (UCL)"
+    ],
+    "pin": {
+     "part": "Thumb ligament (UCL)",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.3141,
+      -0.0498,
+      0.8138
+     ]
+    },
+    "zoom": 0.55
+   }
+  },
+  "why": "Skier's thumb is an injury to the ulnar collateral ligament (UCL) of the thumb's metacarpophalangeal joint, the knuckle at the base of the thumb. The UCL sits on the side of that joint facing the index finger, and it stretches or tears when the thumb is forced outward, away from the hand, as in a fall while gripping a ski pole. The base of the thumb swells and hurts, and pinching or gripping is weak. It should be checked by a doctor, because a complete tear may not heal well on its own. The scaphoid (A) is the trap: a fall on the hand can also break this wrist bone, but its tender spot is in the wrist, in the hollow below the thumb (the anatomical snuffbox), not at the thumb's base knuckle.",
+  "hashtags": [
+   "#skiersthumb",
+   "#skiing",
+   "#thumbinjury",
+   "#anatomy",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://www.msdmanuals.com/professional/injuries-poisoning/sprains-and-other-soft-tissue-injuries/ulnar-collateral-ligament-sprains",
+   "https://www.merckmanuals.com/en-ca/professional/injuries-poisoning/fractures/scaphoid-navicular-fractures",
+   "https://www.gloshospitals.nhs.uk/our-services/services-we-offer/trauma-orthopaedics/hand-clinic/hand-trauma/ulnar-collateral-ligament-ucl-injury-of-thumb/"
+  ],
+  "send": "Send this to the friend going skiing this winter ⛷️",
+  "goal": "study",
+  "caption_extra": "Save this for your clinicals 📌 Follow for tomorrow's case 👀",
+  "title": "Diagnose this",
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
  }
 ]
