@@ -3929,6 +3929,20 @@ for seg in TL:
             cams[k] = look(Vector((0, 0, 0)), WIDE_D * (1 + 3.5 * t)) if t > 0 else last
             pivots[k] = lastp
 
+# --- hold (Dec 17, 2026, "end_on_shot"): the last type's shot holds to the end (the outro is said over it, its last frame
+# is the cover), so it doesn't whip out: its last 0.27 s get the push-in's camera without the slide. anatomy/types.py
+# leaves this block out of the 3D cache key when no segment holds, so every other video keeps its cache.
+for seg in TL:
+    if seg["kind"] == "type" and seg.get("hold"):
+        sh = SHOWN[seg["name"]]
+        a, b = F(seg["start"]), F(seg["end"])
+        close = WIDE_D * sh.zoom
+        for k in range(max(a + F(0.27), b - F(0.27)), b):
+            t = smooth((k - a - F(0.3)) / max(1, b - a - F(0.6)))
+            rotz = Matrix.Rotation(math.radians(-10 + 22 * (k - a) / max(1, b - a)), 4, "Z")
+            cams[k] = look(Vector((0, 0, 0)).lerp(aim(rotz @ world_focus(sh), close), t), WIDE_D + (close - WIDE_D) * t)
+# --- end hold
+
 # the closing chart: anatomy/types.py lays it out in 2D from one still per type (thumb_<name>.png: a second copy of
 # the type after its event, alone, in its wide shot), so long bones are cropped the way the wide shot crops them
 grid = next((s for s in TL if s["kind"] == "grid"), None)
