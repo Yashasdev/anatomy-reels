@@ -228,7 +228,7 @@ KNEES_LOVE = ("knees_love", {
             "Weak hips may let the knee drift inward."], SIDE),
         ty("calf", "4/5 CALF RAISE", ["Calf raise", "gastrocnemius"], "none",
            [f"{n(4)}, calf raises. Up onto your toes, then slowly back down.",
-            "That works your calf, like the [gastrocnemius](ɡˌæstɹəknˈiːmiəs).",
+            "That works your calf muscles, including the [gastrocnemius](ɡˌæstɹəknˈiːmiəs).",
             "It starts on your thigh bone, just above the knee,",
             "so it crosses the back of your knee too."], CALF),
         ty("squat", "5/5 HALF SQUAT", ["Half squat", "quads, glutes, hams"], "none",
