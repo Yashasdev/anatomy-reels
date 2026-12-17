@@ -10,11 +10,11 @@
   "hook_title": "HOW SURGEONS FIX A SNAPPED FEMUR",
   "intro": "7 steps.",
   "flash": [
-   "broken",
-   "ream",
-   "rod",
-   "lock",
-   "load"
+   "broken_hook",
+   "ream_hook",
+   "rod_hook",
+   "lock_hook",
+   "load_hook"
   ],
   "flash_close": true,
   "types": [
@@ -444,7 +444,12 @@
      "ghost": [
       "Femur.r"
      ],
-     "ghost_alpha": 0.22
+     "ghost_alpha": 0.45,
+     "ghost_tint": [
+      0.08,
+      0.1,
+      0.15
+     ]
     }
    },
    {
@@ -589,7 +594,8 @@
        "sweep": [
         2.9,
         1.3
-       ]
+       ],
+       "glow": 2.4
       }
      ],
      "clear_parts": [
@@ -598,7 +604,12 @@
      "ghost": [
       "Femur.r"
      ],
-     "ghost_alpha": 0.22
+     "ghost_alpha": 0.45,
+     "ghost_tint": [
+      0.08,
+      0.1,
+      0.15
+     ]
     }
    },
    {
@@ -740,6 +751,7 @@
         0,
         0
        ],
+       "glow": 2.4,
        "sweep": [
         3.2,
         1.2
@@ -773,6 +785,7 @@
         0
        ],
        "spin": 2.0,
+       "glow": 1.4,
        "thread": 0.0009,
        "pitch": 0.0028
       },
@@ -804,6 +817,7 @@
         0
        ],
        "spin": 2.0,
+       "glow": 1.4,
        "thread": 0.0009,
        "pitch": 0.0028
       },
@@ -835,6 +849,7 @@
         0
        ],
        "spin": 2.0,
+       "glow": 1.4,
        "thread": 0.0009,
        "pitch": 0.0028
       }
@@ -845,7 +860,12 @@
      "ghost": [
       "Femur.r"
      ],
-     "ghost_alpha": 0.22
+     "ghost_alpha": 0.45,
+     "ghost_tint": [
+      0.08,
+      0.1,
+      0.15
+     ]
     }
    },
    {
@@ -987,6 +1007,7 @@
         0,
         0
        ],
+       "glow": 2.4,
        "sweep": [
         1.2,
         1.3
@@ -1019,6 +1040,7 @@
         0,
         0
        ],
+       "glow": 1.4,
        "thread": 0.0009,
        "pitch": 0.0028
       },
@@ -1049,6 +1071,7 @@
         0,
         0
        ],
+       "glow": 1.4,
        "thread": 0.0009,
        "pitch": 0.0028
       },
@@ -1079,6 +1102,7 @@
         0,
         0
        ],
+       "glow": 1.4,
        "thread": 0.0009,
        "pitch": 0.0028
       }
@@ -1089,7 +1113,12 @@
      "ghost": [
       "Femur.r"
      ],
-     "ghost_alpha": 0.22
+     "ghost_alpha": 0.45,
+     "ghost_tint": [
+      0.08,
+      0.1,
+      0.15
+     ]
     }
    },
    {
@@ -1204,6 +1233,7 @@
         0,
         0
        ],
+       "glow": 2.4,
        "sweep": [
         1.2,
         1.3
@@ -1236,6 +1266,7 @@
         0,
         0
        ],
+       "glow": 1.4,
        "thread": 0.0009,
        "pitch": 0.0028
       },
@@ -1266,6 +1297,7 @@
         0,
         0
        ],
+       "glow": 1.4,
        "thread": 0.0009,
        "pitch": 0.0028
       },
@@ -1296,6 +1328,7 @@
         0,
         0
        ],
+       "glow": 1.4,
        "thread": 0.0009,
        "pitch": 0.0028
       }
@@ -1306,7 +1339,12 @@
      "ghost": [
       "Femur.r"
      ],
-     "ghost_alpha": 0.22
+     "ghost_alpha": 0.45,
+     "ghost_tint": [
+      0.08,
+      0.1,
+      0.15
+     ]
     }
    }
   ],
@@ -1334,6 +1372,957 @@
   "line_gap": 0.32,
   "caption_clear": true,
   "skip_intro": true,
-  "end_seconds": 1.5
+  "end_seconds": 1.5,
+  "hook_shows": {
+   "broken_hook": {
+    "of": "broken",
+    "label": "BROKEN FEMUR",
+    "sound": "snap",
+    "repin": true,
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Femur.r"
+     ],
+     "orient": [
+      0,
+      0,
+      25
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.42
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         10,
+         -6
+        ],
+        [
+         1.8,
+         0,
+         10,
+         -6
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Femur.r",
+       "at": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0.2,
+        0.3,
+        1
+       ],
+       "jagged": 0.0024,
+       "seed": 11,
+       "gap": 0.014,
+       "delay": 0.05,
+       "chips": 24,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "lit": [],
+     "pin": {
+      "xyz": [
+       -0.0855,
+       0.0117,
+       0.55
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0,
+     "focus": {
+      "xyz": [
+       -0.095,
+       0.01,
+       0.68
+      ]
+     },
+     "props": [],
+     "clear_parts": [
+      "Femur.r"
+     ],
+     "hurt": [
+      "Femur.r"
+     ]
+    }
+   },
+   "ream_hook": {
+    "of": "ream",
+    "label": "REAM IT OUT",
+    "sound": "none",
+    "repin": true,
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Femur.r"
+     ],
+     "orient": [
+      0,
+      0,
+      25
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.42
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         10,
+         -6
+        ],
+        [
+         1.8,
+         0,
+         10,
+         -6
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Femur.r",
+       "at": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0.2,
+        0.3,
+        1
+       ],
+       "jagged": 0.0024,
+       "seed": 11,
+       "gap": 0.0012,
+       "delay": 0.05,
+       "chips": 24,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "lit": [],
+     "pin": {
+      "xyz": [
+       -0.0855,
+       0.0117,
+       0.55
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 2.6,
+     "focus": {
+      "xyz": [
+       -0.095,
+       0.01,
+       0.68
+      ]
+     },
+     "props": [
+      {
+       "name": "Canal",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.112,
+         0.008,
+         0.86
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0821,
+         0.0121,
+         0.5099
+        ]
+       },
+       "radius": 0.0052,
+       "head": 0.0,
+       "at": 0.3,
+       "dur": 3.2,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        0.3,
+        3.5
+       ]
+      },
+      {
+       "name": "Reamer",
+       "shape": "drill",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.1256,
+         0.0061,
+         1.0194
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0821,
+         0.0121,
+         0.5099
+        ]
+       },
+       "radius": 0.0068,
+       "head": 0.0,
+       "at": 0.3,
+       "dur": 3.2,
+       "slide": [
+        -0.0299,
+        -0.0041,
+        0.3501
+       ],
+       "spin": 3.5,
+       "leave": [
+        4.6,
+        1.0
+       ],
+       "shank": 0.84,
+       "turns": 3.0,
+       "shank_r": 0.35
+      }
+     ],
+     "clear_parts": [
+      "Femur.r"
+     ],
+     "ghost": [
+      "Femur.r"
+     ],
+     "ghost_alpha": 0.45,
+     "ghost_tint": [
+      0.08,
+      0.1,
+      0.15
+     ]
+    }
+   },
+   "rod_hook": {
+    "of": "rod",
+    "label": "SLIDE IN A ROD",
+    "sound": "none",
+    "repin": true,
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Femur.r"
+     ],
+     "orient": [
+      0,
+      0,
+      25
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.42
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         10,
+         -6
+        ],
+        [
+         1.8,
+         0,
+         10,
+         -6
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Femur.r",
+       "at": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0.2,
+        0.3,
+        1
+       ],
+       "jagged": 0.0024,
+       "seed": 11,
+       "gap": 0.0012,
+       "delay": 0.05,
+       "chips": 24,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "lit": [],
+     "pin": {
+      "xyz": [
+       -0.0855,
+       0.0117,
+       0.55
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 3.0,
+     "focus": {
+      "xyz": [
+       -0.095,
+       0.01,
+       0.68
+      ]
+     },
+     "props": [
+      {
+       "name": "Rod",
+       "shape": "rod",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.112,
+         0.008,
+         0.86
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0795,
+         0.0125,
+         0.48
+        ]
+       },
+       "radius": 0.006,
+       "head": 0.0,
+       "at": 0.5,
+       "dur": 2.2,
+       "slide": [
+        -0.0256,
+        -0.0035,
+        0.2989
+       ],
+       "sweep": [
+        2.9,
+        1.3
+       ],
+       "glow": 2.4
+      }
+     ],
+     "clear_parts": [
+      "Femur.r"
+     ],
+     "ghost": [
+      "Femur.r"
+     ],
+     "ghost_alpha": 0.45,
+     "ghost_tint": [
+      0.08,
+      0.1,
+      0.15
+     ]
+    }
+   },
+   "lock_hook": {
+    "of": "lock",
+    "label": "LOCK IT",
+    "sound": "none",
+    "repin": true,
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Femur.r"
+     ],
+     "orient": [
+      0,
+      0,
+      25
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.42
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         10,
+         -6
+        ],
+        [
+         1.8,
+         0,
+         10,
+         -6
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Femur.r",
+       "at": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0.2,
+        0.3,
+        1
+       ],
+       "jagged": 0.0024,
+       "seed": 11,
+       "gap": 0.0012,
+       "delay": 0.05,
+       "chips": 24,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "lit": [],
+     "pin": {
+      "xyz": [
+       -0.0855,
+       0.0117,
+       0.55
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 3.2,
+     "focus": {
+      "xyz": [
+       -0.095,
+       0.01,
+       0.68
+      ]
+     },
+     "props": [
+      {
+       "name": "Rod",
+       "shape": "rod",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.112,
+         0.008,
+         0.86
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0795,
+         0.0125,
+         0.48
+        ]
+       },
+       "radius": 0.006,
+       "head": 0.0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "glow": 2.4,
+       "sweep": [
+        3.2,
+        1.2
+       ]
+      },
+      {
+       "name": "Lock screw 1",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.115,
+         0.0115,
+         0.76
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.056,
+         0.0115,
+         0.76
+        ]
+       },
+       "radius": 0.0019,
+       "head": 0.004,
+       "at": 0.5,
+       "dur": 0.6,
+       "slide": [
+        -0.035,
+        0,
+        0
+       ],
+       "spin": 2.0,
+       "glow": 1.4,
+       "thread": 0.0009,
+       "pitch": 0.0028
+      },
+      {
+       "name": "Lock screw 2",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.115,
+         0.0115,
+         0.565
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.056,
+         0.0115,
+         0.565
+        ]
+       },
+       "radius": 0.0019,
+       "head": 0.004,
+       "at": 1.6,
+       "dur": 0.6,
+       "slide": [
+        -0.035,
+        0,
+        0
+       ],
+       "spin": 2.0,
+       "glow": 1.4,
+       "thread": 0.0009,
+       "pitch": 0.0028
+      },
+      {
+       "name": "Lock screw 3",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.115,
+         0.0115,
+         0.525
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.056,
+         0.0115,
+         0.525
+        ]
+       },
+       "radius": 0.0019,
+       "head": 0.004,
+       "at": 2.4,
+       "dur": 0.6,
+       "slide": [
+        -0.035,
+        0,
+        0
+       ],
+       "spin": 2.0,
+       "glow": 1.4,
+       "thread": 0.0009,
+       "pitch": 0.0028
+      }
+     ],
+     "clear_parts": [
+      "Femur.r"
+     ],
+     "ghost": [
+      "Femur.r"
+     ],
+     "ghost_alpha": 0.45,
+     "ghost_tint": [
+      0.08,
+      0.1,
+      0.15
+     ]
+    }
+   },
+   "load_hook": {
+    "of": "load",
+    "label": "LOAD IT",
+    "sound": "none",
+    "repin": true,
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Femur.r"
+     ],
+     "orient": [
+      0,
+      0,
+      25
+     ],
+     "frame": [
+      [
+       -0.16,
+       -0.06,
+       0.42
+      ],
+      [
+       0.0,
+       0.09,
+       1.02
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         0,
+         10,
+         -6
+        ],
+        [
+         1.8,
+         0,
+         10,
+         -6
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Femur.r",
+       "at": {
+        "part": "Femur.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0.2,
+        0.3,
+        1
+       ],
+       "jagged": 0.0024,
+       "seed": 11,
+       "gap": 0.0012,
+       "delay": 0.05,
+       "chips": 24,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "lit": [],
+     "pin": {
+      "xyz": [
+       -0.0855,
+       0.0117,
+       0.55
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.8,
+     "focus": {
+      "xyz": [
+       -0.095,
+       0.01,
+       0.68
+      ]
+     },
+     "props": [
+      {
+       "name": "Rod",
+       "shape": "rod",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.112,
+         0.008,
+         0.86
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.0795,
+         0.0125,
+         0.48
+        ]
+       },
+       "radius": 0.006,
+       "head": 0.0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "glow": 2.4,
+       "sweep": [
+        1.2,
+        1.3
+       ]
+      },
+      {
+       "name": "Lock screw 1",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.115,
+         0.0115,
+         0.76
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.056,
+         0.0115,
+         0.76
+        ]
+       },
+       "radius": 0.0019,
+       "head": 0.004,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "glow": 1.4,
+       "thread": 0.0009,
+       "pitch": 0.0028
+      },
+      {
+       "name": "Lock screw 2",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.115,
+         0.0115,
+         0.565
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.056,
+         0.0115,
+         0.565
+        ]
+       },
+       "radius": 0.0019,
+       "head": 0.004,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "glow": 1.4,
+       "thread": 0.0009,
+       "pitch": 0.0028
+      },
+      {
+       "name": "Lock screw 3",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.115,
+         0.0115,
+         0.525
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.056,
+         0.0115,
+         0.525
+        ]
+       },
+       "radius": 0.0019,
+       "head": 0.004,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "glow": 1.4,
+       "thread": 0.0009,
+       "pitch": 0.0028
+      }
+     ],
+     "clear_parts": [
+      "Femur.r"
+     ],
+     "ghost": [
+      "Femur.r"
+     ],
+     "ghost_alpha": 0.45,
+     "ghost_tint": [
+      0.08,
+      0.1,
+      0.15
+     ]
+    }
+   }
+  }
  }
 ]

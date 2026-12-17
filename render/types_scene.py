@@ -1658,12 +1658,15 @@ Show.__init__, Show.visible, Show.pose = _props_init, _props_visible, _props_pos
 #   "leave": [t, dur]  backs out the way it came in ("slide") from event + t, over dur seconds, then is gone (plates too);
 #                      [t, dur, true]: stays where it ends up (a graft strip lifted out of its tendon)
 #   "sweep": [t, dur]  a band of light runs from "from" to "to" (polished metal catching the light; not on plates)
+#   "glow": strength   (chrome / titanium) brighter: this emission strength (default 0.9) and a wider white highlight
+#   show key "ghost_tint": [r, g, b]  the see-through ("ghost") parts take this colour (Dec 17, fmt-types-104: a dark
+#                      X-ray bone behind the chrome rod, so the metal is the brightest thing on screen)
 #   kinds "chrome" (polished steel, a studio reflection of its own and a cool rim, so it reads on any backdrop),
 #   "titanium" (the same, blue-grey), "graft" (pink-white tendon with fibres along it), "tunnel" (a bone tunnel's
 #   raw inside, dark red) and "suture" (a blue stitch)
 # Such a prop is rebuilt in its own frame (z along from -> to) under two empties: "orient" and "spin", so a spin is
 # one rising angle (motion blur stays clean) and "grow" is a scale along z.
-SURGERY_SHAPES, SURGERY_KEYS = ("drill", "screw"), ("spin", "grow", "leave", "sweep")
+SURGERY_SHAPES, SURGERY_KEYS = ("drill", "screw"), ("spin", "grow", "leave", "sweep", "glow")
 KINDS.update({
     "chrome": ((0.93, 0.94, 0.96), 0.12, 0.0),
     "titanium": ((0.62, 0.70, 0.82), 0.16, 0.0),
@@ -1785,6 +1788,11 @@ def _surgery_init(self, name, s, tag):
     props = s.get("props", [])
     plain = [{**p, "shape": "rod"} if p.get("shape") in SURGERY_SHAPES else p for p in props]
     _init_surgery(self, name, {**s, "props": plain} if props else s, tag)
+    if s.get("ghost_tint"):
+        for gn in s.get("ghost", []):
+            gb = self.mats[gn].node_tree.nodes["Principled BSDF"]
+            if not gb.inputs["Base Color"].links:
+                gb.inputs["Base Color"].default_value = (*s["ghost_tint"], 1)
     for pr, entry in zip(props, self.props):
         new = pr.get("shape") in SURGERY_SHAPES or any(k in pr for k in SURGERY_KEYS)
         entry["surgery"] = new
@@ -1822,6 +1830,14 @@ def _surgery_init(self, name, s, tag):
             bpy.data.objects.remove(old)
         entry["objs"] = [o]
         self.objs.append(o)
+        if pr.get("glow"):  # brighter metal: stronger emission, a wider white core highlight
+            m = self.mats[n]
+            m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = pr["glow"]
+            m["glow"] = pr["glow"]
+            ramp = next(x for x in m.node_tree.nodes if x.type == "VALTORGB")
+            for e in ramp.color_ramp.elements:
+                if 0.05 < e.position < 0.3:
+                    e.position += 0.06
         entry.update({"spin_obj": spin, "spin": pr.get("spin", 0.0), "grow": pr.get("grow"), "leave": pr.get("leave"),
                       "sweep": pr.get("sweep"), "length": length})
         if pr.get("sweep"):  # a bright band along z, at a keyed position
