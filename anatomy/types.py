@@ -1409,6 +1409,7 @@ def word_check(q: dict) -> list[tuple[str, str]]:
             "nemanic": "mnemonic", "medallion": "medulla", "pneumonic": "mnemonic",
             "oxipital": "occipital", "tale": "tail",
             "taylors": "tailors", "bunyan": "bunion",
+            "brake": "break", "brakes": "breaks",  # fmt-types-117: break/brake are exact homophones (whisper wrote "the brake wind around")
             "soul": "sole", "plain": "plane", "conduloid": "condyloid", "condeloid": "condyloid"}  # fmt-types-114: sole/soul, plane/plain are homophones; condyloid (said right) heard "conduloid"  # fmt-types-112: Tailor/Taylor and bunion/Bunyan are homophones  # fmt-types-108: tail and tale are homophones  # fmt-types-102: occipital (said right, "ox-") is written "oxipital"  # (fmt-types-85: cords/chords and miter/mitre are exact homophones; fmt-types-90: halex/hallux; fmt-types-91: cranial nerves, vagus is said right)
     # (fmt-diagnose-26; the surname Osgood, fmt-diagnose-31; palmar, plantar and parasagittal, fmt-types-60 and 61;
     # whisper writes "versus" as "vs.", fmt-types-74; it spells the hamstrings' -osus as the commoner -osis whatever
