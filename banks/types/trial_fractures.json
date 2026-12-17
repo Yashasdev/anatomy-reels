@@ -1,0 +1,248 @@
+[{
+ "id": "fmt-types-117",
+ "title": "11 types of fracture",
+ "question": "11 types of fracture. Which one have you had?",
+ "hook": "Learn how doctors name breaks, from tiny overuse cracks to shattered bones.",
+ "intro": "Here are 11 types of fracture you should know.",
+ "flash": [
+  "avulsion",
+  "spiral",
+  "comminuted",
+  "segmental",
+  "oblique",
+  "transverse"
+ ],
+ "types": [
+  {
+   "name": "transverse",
+   "label": "TRANSVERSE",
+   "lines": [
+    "[Transverse](tɹænzvˈɜːɹs). A straight break, right across the bone."
+   ]
+  },
+  {
+   "name": "oblique",
+   "label": "OBLIQUE",
+   "lines": [
+    "Oblique. The break runs at an *angle* across the bone."
+   ]
+  },
+  {
+   "name": "spiral",
+   "label": "SPIRAL",
+   "lines": [
+    "Spiral. A *twisting* force makes the break [wind](wˈaɪnd) around the bone."
+   ]
+  },
+  {
+   "name": "greenstick",
+   "label": "GREENSTICK",
+   "lines": [
+    "Greenstick. The bone cracks on one side and *bends* on the other.",
+    "It's common in kids, because their bones are more flexible."
+   ]
+  },
+  {
+   "name": "displaced",
+   "label": "DISPLACED",
+   "lines": [
+    "Displaced. The broken ends shift [out of](ˈaʊt ʌv) line.",
+    "They often have to be set back in place."
+   ]
+  },
+  {
+   "name": "comminuted",
+   "label": "COMMINUTED",
+   "lines": [
+    "[Comminuted](kˈɑːmᵻnuːɾᵻd). The bone *shatters* into three or more pieces."
+   ]
+  },
+  {
+   "name": "segmental",
+   "label": "SEGMENTAL",
+   "lines": [
+    "Segmental. *Two* breaks leave a floating piece in the middle."
+   ]
+  },
+  {
+   "name": "avulsion",
+   "label": "AVULSION",
+   "lines": [
+    "[Avulsion](ɑːvˈʌlʃən). A tendon or ligament pulls off a chip of bone."
+   ]
+  },
+  {
+   "name": "impacted",
+   "label": "IMPACTED",
+   "lines": [
+    "[Impacted](ɪmpˈæktᵻd). The broken ends are *jammed* into each other."
+   ]
+  },
+  {
+   "name": "buckle",
+   "label": "BUCKLE",
+   "lines": [
+    "Buckle, or torus. The bone bulges instead of breaking through.",
+    "You often see it in kids' wrists."
+   ]
+  },
+  {
+   "name": "stress",
+   "label": "STRESS",
+   "lines": [
+    "Stress fracture. A *tiny* crack from repeated force.",
+    "Runners get these a lot."
+   ]
+  }
+ ],
+ "outro": [
+  "Send this to the friend who's always breaking something."
+ ],
+ "grid_title": "TYPES OF FRACTURE",
+ "why": "Transverse: straight across. Oblique: at an angle. Spiral: twisted around the bone. Greenstick: cracked on one side, bent on the other (kids). Displaced: ends out of line. Comminuted: 3+ pieces. Segmental: two breaks, a floating piece. Avulsion: a tendon or ligament pulls off a chip. Impacted: ends jammed together. Buckle (torus): the bone bulges (kids' wrists). Stress: a tiny crack from repeated force.",
+ "hashtags": [
+  "#anatomy",
+  "#brokenbone",
+  "#fracture",
+  "#premed",
+  "#orthopedics"
+ ],
+ "sources": [
+  "https://my.clevelandclinic.org/health/diseases/15241-bone-fractures",
+  "https://www.orthoinfo.org/en/diseases--conditions/fractures-broken-bones/",
+  "https://radiopaedia.org/articles/segmental-fracture-1"
+ ],
+ "credit": "3D femur: CT scan from NIH 3D (3DPX-000168), public domain",
+ "send": "Send this to the friend who's always breaking something 🦴",
+ "hook_title": "NAME THAT BREAK",
+ "speed": 1.2,
+ "line_gap": 0.3,
+ "type_tail": 0.18,
+ "outro_seconds": 0.7,
+ "end_seconds": 1.2,
+ "trial": true,
+ "trial_of": "fmt-types-01",
+ "variant": "hook + first shot avulsion + voice speed 1.2 with tighter gaps"
+},
+{
+ "id": "fmt-types-118",
+ "title": "11 types of fracture",
+ "question": "11 types of fracture. Which one have you had?",
+ "hook": "Learn which breaks bend, which crack, and which shatter.",
+ "intro": "Here are 11 types of fracture you should know.",
+ "flash": [
+  "greenstick",
+  "buckle",
+  "stress",
+  "comminuted",
+  "oblique",
+  "avulsion"
+ ],
+ "types": [
+  {
+   "name": "greenstick",
+   "label": "GREENSTICK",
+   "lines": [
+    "Greenstick. The bone cracks on one side and *bends* on the other.",
+    "It's common in kids, because their bones are more flexible."
+   ]
+  },
+  {
+   "name": "buckle",
+   "label": "BUCKLE",
+   "lines": [
+    "Buckle, or torus. The bone bulges instead of breaking through.",
+    "You often see it in kids' wrists."
+   ]
+  },
+  {
+   "name": "stress",
+   "label": "STRESS",
+   "lines": [
+    "Stress fracture. A *tiny* crack from repeated force.",
+    "Runners get these a lot."
+   ]
+  },
+  {
+   "name": "transverse",
+   "label": "TRANSVERSE",
+   "lines": [
+    "[Transverse](tɹænzvˈɜːɹs). A straight break, right across the bone."
+   ]
+  },
+  {
+   "name": "oblique",
+   "label": "OBLIQUE",
+   "lines": [
+    "Oblique. The break runs at an *angle* across the bone."
+   ]
+  },
+  {
+   "name": "spiral",
+   "label": "SPIRAL",
+   "lines": [
+    "Spiral. A *twisting* force makes the break [wind](wˈaɪnd) around the bone."
+   ]
+  },
+  {
+   "name": "displaced",
+   "label": "DISPLACED",
+   "lines": [
+    "Displaced. The broken ends shift [out of](ˈaʊt ʌv) line.",
+    "They often have to be set back in place."
+   ]
+  },
+  {
+   "name": "impacted",
+   "label": "IMPACTED",
+   "lines": [
+    "[Impacted](ɪmpˈæktᵻd). The broken ends are *jammed* into each other."
+   ]
+  },
+  {
+   "name": "avulsion",
+   "label": "AVULSION",
+   "lines": [
+    "[Avulsion](ɑːvˈʌlʃən). A tendon or ligament pulls off a chip of bone."
+   ]
+  },
+  {
+   "name": "segmental",
+   "label": "SEGMENTAL",
+   "lines": [
+    "Segmental. *Two* breaks leave a floating piece in the middle."
+   ]
+  },
+  {
+   "name": "comminuted",
+   "label": "COMMINUTED",
+   "lines": [
+    "[Comminuted](kˈɑːmᵻnuːɾᵻd). The bone *shatters* into three or more pieces."
+   ]
+  }
+ ],
+ "outro": [
+  "Send this to the friend who's always breaking something."
+ ],
+ "grid_title": "TYPES OF FRACTURE",
+ "why": "Transverse: straight across. Oblique: at an angle. Spiral: twisted around the bone. Greenstick: cracked on one side, bent on the other (kids). Displaced: ends out of line. Comminuted: 3+ pieces. Segmental: two breaks, a floating piece. Avulsion: a tendon or ligament pulls off a chip. Impacted: ends jammed together. Buckle (torus): the bone bulges (kids' wrists). Stress: a tiny crack from repeated force.",
+ "hashtags": [
+  "#anatomy",
+  "#brokenbone",
+  "#fracture",
+  "#premed",
+  "#orthopedics"
+ ],
+ "sources": [
+  "https://my.clevelandclinic.org/health/diseases/15241-bone-fractures",
+  "https://www.orthoinfo.org/en/diseases--conditions/fractures-broken-bones/",
+  "https://radiopaedia.org/articles/segmental-fracture-1"
+ ],
+ "credit": "3D femur: CT scan from NIH 3D (3DPX-000168), public domain",
+ "send": "Send this to the friend who's always breaking something 🦴",
+ "hook_title": "BEND, CRACK, SHATTER",
+ "end_seconds": 1.2,
+ "trial": true,
+ "trial_of": "fmt-types-01",
+ "variant": "hook + first shot greenstick + types re-ordered (bends and cracks first)"
+}]

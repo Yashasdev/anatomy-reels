@@ -995,3 +995,22 @@ def test_only_stories_get_story_keys_and_empty_labels():
             assert t["label"], (q["id"], t["name"])
     src = (ROOT / "anatomy" / "types.py").read_text()
     assert 'text = re.sub(r"# --- sacs .*?# --- end sacs' in src and 'text = re.sub(r"# --- cam path .*?# --- end cam path' in src
+
+
+# --- Dec 17, 2026: Instagram trial variants of proven hits (scripts/trial_b_bank.py) ----------------------------
+TRIALS_B = [q for q in ITEMS if q.get("trial_of") in ("fmt-types-01", "fmt-types-44")]
+
+
+@pytest.mark.parametrize("q", TRIALS_B, ids=[q["id"] for q in TRIALS_B])
+def test_trial_variants_keep_the_teaching_and_change_the_opening(q):
+    """A trial variant teaches exactly what its source teaches (same types, same lines), but has its own hook, title,
+    first shot, ONE closing line and one more change (the voice speed or the order), and no ending screen over 2 s."""
+    src = next(s for s in ITEMS if s["id"] == q["trial_of"])
+    assert q["trial"] is True and q["variant"]
+    swap = lambda x: x.replace("This bone carries most", "It carries most")  # noqa: E731  (whisper drops a line's first "It")
+    assert {t["name"]: (t["label"], [swap(types.shown(x)) for x in t["lines"]]) for t in q["types"]} == \
+        {t["name"]: (t["label"], [types.shown(x) for x in t["lines"]]) for t in src["types"]}
+    assert q["hook"] != src["hook"] and q["hook_title"] != src.get("hook_title") and q["flash"][0] != src["flash"][0]
+    assert all(n in {t["name"] for t in q["types"]} for n in q["flash"])
+    assert len(q["outro"]) == 1 and 1 <= q["end_seconds"] <= 1.5
+    assert q.get("speed", types.SPEED) > types.SPEED or [t["name"] for t in q["types"]] != [t["name"] for t in src["types"]]
