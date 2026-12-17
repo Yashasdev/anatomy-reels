@@ -96,7 +96,12 @@ WHO = ("Anyone who has pointed at the wrong place for an organ (nearly everyone)
 ITEM_107 = ("where_organs", {
     "id": "fmt-types-107", "scene": "parts", "for": WHO, "experiment": "not where you think",
     "title": "5 organs that are not where you point", "question": "Which organ did you point to wrong?",
-    "hook": "Your stomach is not where you point.", "hook_title": "NOT WHERE YOU THINK",
+    # Dec 17 review: the hook says why to watch, with more energy (v6 of the measured variants in ~/Anatomy Ace
+    # samples/Experiments/hook-variants/, hook_speed 1.15). v2's "You've been pointing wrong" and v5's "Most people
+    # miss at least one" were overclaims per the blind check (Weinman 2009: only 46.5% placed the heart right; 68.6%
+    # misplaced the lungs). It was "Your stomach is not where you point."
+    "hook": "Learn where your organs really are! Many people miss at least one.", "hook_speed": 1.15,
+    "hook_title": "NOT WHERE YOU THINK",
     "intro": "5 organs, and where they really are.", "skip_intro": True,  # Dec 16: opens straight on the claim
     "flash": ["stomach", "liver", "heart", "lungs"],
     "types": [
@@ -112,8 +117,7 @@ ITEM_107 = ("where_organs", {
         ty("spleen", "SPLEEN", ["Spleen", "behind stomach"], "none",
            ["Spleen. Most people can't point to it.", "It's at the back on your left, behind the stomach.", "Ribs nine to eleven protect it."], SPLEEN),
     ],
-    "outro": ["Which one did *you* point to wrong?", "Save this for your anatomy exam, and follow for the next one.",
-              SEND.rsplit(" ", 1)[0] + "."],
+    "outro": [SEND.rsplit(" ", 1)[0] + "."],  # Dec 17 review: one closing line, a 1.5 s end screen
     "grid_title": "NOT WHERE YOU THINK", "why": WHY, "hashtags": TAGS,
     "sources": ["https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system",
                 "https://www.ncbi.nlm.nih.gov/books/NBK470578/",
@@ -123,7 +127,7 @@ ITEM_107 = ("where_organs", {
     "credit": CREDIT, "send": SEND, "music": "lofi-2",
     "caption_extra": "Follow for the next one 👀",
     "goal": "study", "value": True, "caption_first": "5 organs, and where they really are on the 3D body 🫀",
-    "line_gap": 0.32, "flash_close": True, "caption_clear": True})
+    "line_gap": 0.32, "flash_close": True, "caption_clear": True, "end_seconds": 1.0})
 
 # --- fmt-types-108: 5 bones that are not what you think -----------------------------------------------------------------
 # Each reveal on its own model (knee, airway, shoulder, skeleton, pelvis), the bone lit, the camera closing in. Boxes
@@ -207,7 +211,12 @@ WHO108 = ("Anyone who assumes every bone is joined to another bone, plus A&P and
 ITEM_108 = ("not_what_bones", {
     "id": "fmt-types-108", "scene": "parts", "for": WHO108, "experiment": "not where you think",
     "title": "5 bones that are not what you think", "question": "Which bone surprised you most?",
-    "hook": "Your kneecap isn't attached to any other bone.", "hook_title": "NOT WHAT YOU THINK",
+    # Dec 17 review: the hook says why to watch, with more energy (v6 of the measured variants in ~/Anatomy Ace
+    # samples/Experiments/hook-variants/, hook_speed 1.2; v4's "Wrong about your bones?" measured close but a hook
+    # with "?" must hide the montage's names, and "you've been wrong" overclaims). It was "Your kneecap isn't attached
+    # to any other bone."
+    "hook": "Here are 5 bones that aren't what you think! First, your kneecap.", "hook_speed": 1.2,
+    "hook_title": "NOT WHAT YOU THINK",
     "intro": "5 bones, and what they really are.", "skip_intro": True,  # Dec 16: opens straight on the claim
     "flash": ["kneecap", "hyoid", "collarbone", "blade"],
     "types": [
@@ -227,8 +236,7 @@ ITEM_108 = ("not_what_bones", {
            ["Tailbone. People think it's one solid bone.", "It's a stack of small vertebrae, usually four, often fused.",
             "It's a remnant of the [tail](tˈeɪl) our ancestors had."], TAIL),
     ],
-    "outro": ["Which bone surprised *you* most?", "Save this for your anatomy exam, and follow for the next one.",
-              SEND108.rsplit(" ", 1)[0] + "."],
+    "outro": [SEND108.rsplit(" ", 1)[0] + "."],  # Dec 17 review: one closing line, a 1.5 s end screen
     "grid_title": "NOT WHAT YOU THINK", "why": WHY108, "hashtags": TAGS,
     "sources": ["https://www.ncbi.nlm.nih.gov/books/NBK513242/",
                 "https://teachmeanatomy.info/neck/bones/hyoid-bone/",
@@ -238,7 +246,7 @@ ITEM_108 = ("not_what_bones", {
     "credit": CREDIT, "send": SEND108, "music": "lofi-2",
     "caption_extra": "Follow for the next one 👀",
     "goal": "study", "value": True, "caption_first": "5 bones, and what they really are on the 3D body 🦴",
-    "line_gap": 0.32, "flash_close": True, "caption_clear": True})
+    "line_gap": 0.32, "flash_close": True, "caption_clear": True, "end_seconds": 1.0})
 
 ITEMS = [ITEM_107, ITEM_108]
 

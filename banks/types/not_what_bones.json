@@ -6,7 +6,8 @@
   "experiment": "not where you think",
   "title": "5 bones that are not what you think",
   "question": "Which bone surprised you most?",
-  "hook": "Your kneecap isn't attached to any other bone.",
+  "hook": "Here are 5 bones that aren't what you think! First, your kneecap.",
+  "hook_speed": 1.2,
   "hook_title": "NOT WHAT YOU THINK",
   "intro": "5 bones, and what they really are.",
   "skip_intro": true,
@@ -466,8 +467,6 @@
    }
   ],
   "outro": [
-   "Which bone surprised *you* most?",
-   "Save this for your anatomy exam, and follow for the next one.",
    "Send this to the friend who points at their kneecap."
   ],
   "grid_title": "NOT WHAT YOU THINK",
@@ -495,6 +494,7 @@
   "caption_first": "5 bones, and what they really are on the 3D body 🦴",
   "line_gap": 0.32,
   "flash_close": true,
-  "caption_clear": true
+  "caption_clear": true,
+  "end_seconds": 1.0
  }
 ]

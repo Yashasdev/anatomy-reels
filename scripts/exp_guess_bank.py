@@ -143,9 +143,7 @@ SPORT = ("guess_sport", {
                "Tennis elbow. Repeated gripping strains it.",
                "Twist: many people who get it have never played tennis."], TENNIS),
     ],
-    "outro": ["How many did you get? Comment your score.",
-              "Save this, and follow for the next one.",
-              SEND111.rsplit(" ", 1)[0] + "."],
+    "outro": [SEND111.rsplit(" ", 1)[0] + "."],  # Dec 17 review: one closing line (the caption keeps the rest)
     "grid_title": "GUESS THE SPORT",
     "why": "Boxer's fracture: a break of the neck of the fifth metacarpal (the hand bone behind the little-finger "
            "knuckle), from a closed-fist punch against something hard; despite the name it most often comes from "
@@ -170,7 +168,8 @@ SPORT = ("guess_sport", {
     "credit": CREDIT, "send": SEND111, "music": "lofi-5",
     "caption_first": "Guess the sport from the injury: 5 rounds, each shown on the 3D body. Comment your score 🏆",
     "caption_extra": "Follow for the next one",
-    "line_gap": 0.32, "flash_close": True, "caption_clear": True, "value": True, "goal": "study"})
+    "line_gap": 0.32, "flash_close": True, "caption_clear": True, "value": True, "goal": "study",
+    "end_seconds": 1.0})  # Dec 17 review: a 1.5 s end screen (1.0 s after the line + the 0.5 s cover tail)
 
 # ====================================================================== fmt-types-112: guess the job
 KNEE_AXIS = {"xyz": [-0.088, 0.028, 0.455]}
@@ -285,9 +284,7 @@ JOB = ("guess_job", {
                "Student's elbow. Leaning on your elbows at a desk",
                "presses it against the bone. Sound familiar?"], STUDENT),
     ],
-    "outro": ["How many did you get? Comment your score.",
-              "Save this, and follow for the next one.",
-              SEND112.rsplit(" ", 1)[0] + "."],
+    "outro": [SEND112.rsplit(" ", 1)[0] + "."],  # Dec 17 review: one closing line (the caption keeps the rest)
     "grid_title": "GUESS THE JOB",
     "why": "A bursa is a small sac of fluid that lets skin, tendon or muscle glide over bone; pressure or friction "
            "again and again can make it swell (bursitis). Housemaid's knee: prepatellar bursitis, the bursa in front "
@@ -309,7 +306,8 @@ JOB = ("guess_job", {
     "credit": CREDIT, "send": SEND112, "music": "lofi-3",
     "caption_first": "Guess the job from the swelling: 5 rounds, each shown on the 3D body. Comment your score 📚",
     "caption_extra": "Follow for the next one",
-    "line_gap": 0.32, "flash_close": True, "caption_clear": True, "value": True, "goal": "study"})
+    "line_gap": 0.32, "flash_close": True, "caption_clear": True, "value": True, "goal": "study",
+    "end_seconds": 1.0})  # Dec 17 review: a 1.5 s end screen (1.0 s after the line + the 0.5 s cover tail)
 
 ITEMS = [SPORT, JOB]
 
