@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T18:25:46+00:00",
+ "generated_at": "2026-12-17T18:55:12+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50125829019",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -9,9 +9,9 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 58,
- "total": 299,
- "posted": 241,
+ "unused": 56,
+ "total": 301,
+ "posted": 245,
  "ramp": [
   [
    0,
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 113
+   "posted": 115
   }
  },
  "banks": {
@@ -71,11 +71,11 @@
   },
   "spine": {
    "total": 14,
-   "unused": 5
+   "unused": 4
   },
   "hand": {
    "total": 16,
-   "unused": 7
+   "unused": 6
   },
   "shoulder": {
    "total": 7,
@@ -116,78 +116,11 @@
    ],
    "date": "2026-12-15",
    "until": "2026-12-19",
-   "left": 6,
+   "left": 5,
    "make_more": false
   }
  ],
  "posts": [
-  {
-   "slot": "2026-12-12T16:00:00-05:00",
-   "day": 212,
-   "id": "fmt-diagnose-24",
-   "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-12-1600-fmt-diagnose-24.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-12-12T18:00:00-05:00",
-   "day": 213,
-   "id": "dd-onetake-ankle",
-   "organ": null,
-   "title": "One rolled ankle. One take.",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-12-1800-dd-onetake-ankle.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-12T20:00:00-05:00",
-   "day": 214,
-   "id": "fmt-types-84",
-   "organ": null,
-   "title": "Blood through the heart, in order: 8 things you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-12-2000-fmt-types-84.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-13T09:30:00-05:00",
-   "day": 215,
-   "id": "fmt-types-87",
-   "organ": null,
-   "title": "Internal vs external rotation: 6 things you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-13-0930-fmt-types-87.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
   {
    "slot": "2026-12-13T12:30:00-05:00",
    "day": 216,
@@ -592,6 +525,59 @@
    "organ": null,
    "title": "5 everyday habits your knees hate",
    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-1230-fmt-types-109.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-18T16:00:00-05:00",
+   "day": 242,
+   "id": "fmt-diagnose-30",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-1600-fmt-diagnose-30.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-18T18:00:00-05:00",
+   "day": 243,
+   "id": "fmt-types-63",
+   "organ": null,
+   "title": "Trapezium vs trapezoid: all 8 wrist bones you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-1800-fmt-types-63.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-18T20:00:00-05:00",
+   "day": 244,
+   "id": "spine-10",
+   "organ": "spine",
+   "title": "The Spine",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-2000-spine-10.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-19T09:30:00-05:00",
+   "day": 245,
+   "id": "hand-10",
+   "organ": "hand",
+   "title": "The Hand",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-0930-hand-10.mp4",
    "platforms": [
     "instagram",
     "tiktok"
