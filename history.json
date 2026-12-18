@@ -4049,19 +4049,21 @@
   {
     "slot": "2026-12-18T16:00:00-05:00",
     "day": 242,
-    "id": "fmt-diagnose-30",
+    "id": "fmt-types-107",
     "organ": null,
-    "title": "Diagnose this",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-1600-fmt-diagnose-30.mp4",
-    "video_seconds": 34.27,
+    "title": "5 organs that are not where you point",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-1600-fmt-types-107.mp4",
+    "video_seconds": 52.17,
     "buffer": {
       "instagram": "6b242ffbadff9e63dda45274",
       "tiktok": "6b242ffc580079a4c63d3167",
       "youtube": "6b242ffcb5fafaab5ff4e4ba"
     },
     "kind": "formats",
-    "format": "diagnose",
-    "music": "pop-2"
+    "format": "types",
+    "music": "lofi-2",
+    "promoted": "2026-12-17",
+    "replaced": "fmt-diagnose-30"
   },
   {
     "slot": "2026-12-18T18:00:00-05:00",
