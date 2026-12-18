@@ -292,3 +292,11 @@ def test_no_quiz_is_left_while_studio_videos_are_ready():
                              goals={"fmt-types-49": "study"}) == []
     assert studio.quiz_fallback(vids, hist, NOW, set()) == [("2026-12-16T20:00:00-05:00", "fmt-types-59")]
     assert studio.quiz_fallback(vids, hist, NOW, {"2026-12-16T20:00:00-05:00"}) == []
+
+
+def test_render_order_lets_later_jobs_jump_ahead(monkeypatch):
+    monkeypatch.setattr(studio, "decisions", lambda: {"render_order": ["fmt-types-133", "fmt-types-128"]})
+    waiting = [{"id": "fmt-types-128", "kind": "types"}, {"id": "fmt-types-130", "kind": "types"},
+               {"id": "fmt-types-133", "kind": "types"}]
+    assert studio.next_job(waiting, 5.0, {"deepdive": 9.0})["id"] == "fmt-types-133"
+    assert studio.next_job(waiting[:2], 5.0, {"deepdive": 9.0})["id"] == "fmt-types-128"

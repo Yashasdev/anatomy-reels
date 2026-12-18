@@ -480,6 +480,10 @@ def next_job(waiting: list[dict], anatomy_days: float | None, ready: dict[str, f
     value = [j for j in waiting if is_value(j)]  # Dec 10, 2026 (Yashas): value videos render first
     if value:
         return sorted(value, key=order_key)[0]  # settings "value_order" first, in that order; then queue order
+    order = decisions().get("render_order", [])  # Dec 17: ids listed here render next, in that order (e.g. trial
+    listed = [j for j in waiting if j["id"] in order]  # variants queued later that should jump ahead)
+    if listed:
+        return min(listed, key=lambda j: order.index(j["id"]))
     front = stock.settings().get("front_until_days", {})
     for fmt, floor in front.items():
         if ready is not None and ready.get(fmt, 0) < floor:
