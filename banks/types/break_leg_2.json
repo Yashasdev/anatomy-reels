@@ -1,0 +1,1272 @@
+[
+ {
+  "id": "fmt-types-136",
+  "scene": "parts",
+  "for": "The TikTok audience of the broken-leg video (fmt-types-33: 160K TikTok views, Dec 15), skiers and snowboarders heading out this winter, parents of toddlers, athletes, and PT, nursing and pre-med students (Maisonneuve, pilon and Segond are named fractures they get tested on). They send it to the friend who says 'it's just a sprain' (a tease with a real warning: a twisted ankle can hide a break up by the knee, and some people walk on a broken fibula), and parents send the toddler's fracture to each other.",
+  "goal": "reach",
+  "sports": false,
+  "experiment": {
+   "variable": "TikTok sequel: a visceral body topic that hit on TikTok (fmt-types-33, 160K), made 61+ s long so it qualifies for TikTok's Creator Rewards (over 1 minute)",
+   "compare_with": [
+    "fmt-types-33 (Every way you can break your leg: 160K TikTok, 18K Instagram)",
+    "fmt-types-99 (Every way you can hurt your knee, part 3: the same sequel test on the knee)"
+   ],
+   "hypothesis": "The broken-leg video's TikTok audience follows it to a part 2 when it opens on a break happening and the hook promises a surprise (a twisted ankle that breaks the bone by the knee).",
+   "judge": "TikTok at 1 and 3 days: views and % watched against TikTok's own median (anatomy/hits.py per platform), then shares; Instagram judged separately."
+  },
+  "title": "Every way you can break your leg, part 2: 6 more",
+  "question": "Which one have you had?",
+  "hook": "Every way you can break your leg, part two. One starts as a twisted ankle.",
+  "hook_title": "EVERY WAY YOU CAN BREAK YOUR LEG, PART 2",
+  "intro": "Here are 6 more.",
+  "flash": [
+   "maisonneuve",
+   "pilon",
+   "open",
+   "segond"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "snap",
+  "types": [
+   {
+    "name": "maisonneuve",
+    "label": "MAISONNEUVE",
+    "chart": [
+     "Maisonneuve",
+     "a twisted ankle"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[Maisonneuve](mˌeɪzənˈɜːv) fracture. You twist your ankle hard,",
+     "and the ligaments between your shin bones [tear](tˈɛɹ).",
+     "The twist travels up your leg,",
+     "and snaps the thin fibula way up near your knee."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      0,
+      0,
+      25
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.43
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.6
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0,
+         -28
+        ],
+        [
+         1.4,
+         0,
+         0,
+         -28
+        ],
+        [
+         2.4,
+         0,
+         0,
+         -12
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Fibula.r"
+       ],
+       "pivot": {
+        "part": "Fibula.r",
+        "at": [
+         0.5,
+         0.5,
+         0.9
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.2,
+         0,
+         0,
+         -6,
+         -0.0035,
+         -0.001,
+         0
+        ],
+        [
+         1.4,
+         0,
+         0,
+         -6,
+         -0.0035,
+         -0.001,
+         0
+        ],
+        [
+         2.4,
+         0,
+         0,
+         -3,
+         -0.002,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "AITFL",
+       "from": {
+        "part": "Fibula.r",
+        "at": [
+         0.75,
+         0.05,
+         0.1
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.05,
+         0.1,
+         0.04
+        ]
+       },
+       "width": 0.009,
+       "thick": 0.0028
+      },
+      {
+       "name": "Syndesmosis",
+       "from": {
+        "part": "Fibula.r",
+        "at": [
+         0.8,
+         0.2,
+         0.17
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.05,
+         0.3,
+         0.12
+        ]
+       },
+       "width": 0.012,
+       "thick": 0.0025
+      }
+     ],
+     "tears": [
+      {
+       "part": "AITFL",
+       "at": {
+        "part": "AITFL",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        1,
+        0,
+        0
+       ],
+       "groups": [
+        2,
+        0
+       ],
+       "gap": 0.0015,
+       "delay": 0.12
+      },
+      {
+       "part": "Fibula.r",
+       "at": {
+        "part": "Fibula.r",
+        "at": [
+         0.5,
+         0.5,
+         0.84
+        ],
+        "snap": false
+       },
+       "normal": [
+        0.35,
+        0.25,
+        1
+       ],
+       "groups": [
+        0,
+        2
+       ],
+       "jagged": 0.0016,
+       "seed": 21,
+       "gap": 0.003,
+       "delay": 0.3,
+       "chips": 16
+      }
+     ],
+     "lit": [
+      "Fibula.r",
+      "AITFL",
+      "Syndesmosis"
+     ],
+     "hurt": [
+      "Fibula.r",
+      "AITFL",
+      "Syndesmosis"
+     ],
+     "pin": {
+      "part": "Fibula.r",
+      "at": [
+       0.3,
+       0.5,
+       0.84
+      ]
+     },
+     "focus": {
+      "part": "Fibula.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "snap": false
+     },
+     "zoom": 0.8,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.43
+      ]
+     ]
+    }
+   },
+   {
+    "name": "pilon",
+    "label": "PILON FRACTURE",
+    "chart": [
+     "Pilon",
+     "a fall from a height"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[Pilon](pˈiːlˌɒn) fracture. Land on your feet from a height,",
+     "and your ankle bone is driven up into the bottom of your shin bone,",
+     "shattering it."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      0,
+      0,
+      30
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.22
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.6
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.06,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.12,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0.007
+        ],
+        [
+         0.4,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0.004
+        ],
+        [
+         1.8,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0.004
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Tibia.r",
+       "at": {
+        "part": "Tibia.r",
+        "at": [
+         0.5,
+         0.5,
+         0.075
+        ],
+        "snap": false
+       },
+       "normal": [
+        0.25,
+        0.1,
+        1
+       ],
+       "groups": [
+        0,
+        1
+       ],
+       "jagged": 0.0026,
+       "seed": 31,
+       "gap": 0.003,
+       "delay": 0.12,
+       "chips": 32
+      }
+     ],
+     "impacts": [
+      0.12
+     ],
+     "lit": [
+      "Tibia.r",
+      "Talus.r"
+     ],
+     "hurt": [
+      "Tibia.r"
+     ],
+     "pin": {
+      "part": "Tibia.r",
+      "at": [
+       0.5,
+       0.0,
+       0.07
+      ]
+     },
+     "focus": {
+      "part": "Tibia.r",
+      "at": [
+       0.5,
+       0.5,
+       0.06
+      ],
+      "snap": false
+     },
+     "zoom": 0.45,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "toddler",
+    "label": "TODDLER'S",
+    "chart": [
+     "Toddler's",
+     "a twisting trip"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Toddler's fracture. A little kid trips while twisting,",
+     "and a thin crack spirals down the shin bone.",
+     "Often, the child just limps, or won't stand on that leg."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -30
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.43
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.6
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.25,
+         0,
+         0,
+         14
+        ],
+        [
+         0.9,
+         0,
+         0,
+         14
+        ],
+        [
+         1.6,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "cracks": [
+      {
+       "part": "Tibia.r",
+       "from": {
+        "part": "Tibia.r",
+        "at": [
+         0.7,
+         0.1,
+         0.36
+        ]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [
+         0.35,
+         0.3,
+         0.17
+        ]
+       },
+       "steps": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+       ],
+       "width": 0.0014,
+       "jag": 0.0006,
+       "seed": 8
+      }
+     ],
+     "impacts": [
+      0.25
+     ],
+     "lit": [
+      "Tibia.r"
+     ],
+     "pin": {
+      "part": "Tibia.r",
+      "at": [
+       0.55,
+       0.1,
+       0.27
+      ]
+     },
+     "focus": {
+      "part": "Tibia.r",
+      "at": [
+       0.5,
+       0.2,
+       0.27
+      ],
+      "snap": false
+     },
+     "zoom": 0.5,
+     "chart_t": 1.6
+    }
+   },
+   {
+    "name": "segond",
+    "label": "SEGOND FRACTURE",
+    "chart": [
+     "Segond",
+     "a sign of a torn ACL"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[Segond](seɪɡˈɔːn) fracture. Twist your knee,",
+     "and a tiny flake of bone pulls off the outer top of your shin bone.",
+     "It looks small, but it usually means your ACL is torn too."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r",
+      "Anterior cruciate ligament.r",
+      "Posterior cruciate ligament.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      15
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.35
+      ],
+      [
+       -0.03,
+       0.07,
+       0.53
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.22,
+         6,
+         6,
+         16,
+         0,
+         -0.008,
+         0
+        ],
+        [
+         1.4,
+         6,
+         6,
+         16,
+         0,
+         -0.008,
+         0
+        ],
+        [
+         2.4,
+         3,
+         3,
+         8,
+         0,
+         -0.004,
+         0
+        ]
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "from": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.2,
+         0.9,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.6,
+         0.1,
+         0.0
+        ],
+        "group": 1
+       }
+      },
+      {
+       "part": "Posterior cruciate ligament.r",
+       "from": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.7,
+         0.2,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.4,
+         0.9,
+         0.0
+        ],
+        "group": 1
+       }
+      }
+     ],
+     "tears": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "at": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        -0.6,
+        -0.8
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.003,
+       "delay": 0.1
+      },
+      {
+       "part": "Tibia.r",
+       "at": {
+        "part": "Tibia.r",
+        "at": [
+         0.07,
+         0.5,
+         0.9
+        ],
+        "snap": false
+       },
+       "normal": [
+        -1,
+        -0.15,
+        0.3
+       ],
+       "jagged": 0.0012,
+       "seed": 41,
+       "gap": 0.004,
+       "delay": 0.2,
+       "chips": 10
+      }
+     ],
+     "lit": [
+      "Anterior cruciate ligament.r"
+     ],
+     "hurt": [
+      "Anterior cruciate ligament.r"
+     ],
+     "pin": {
+      "part": "Tibia.r",
+      "at": [
+       0.03,
+       0.5,
+       0.9
+      ]
+     },
+     "zoom": 0.5,
+     "ghost": [
+      "Femur.r"
+     ],
+     "focus": {
+      "part": "Tibia.r",
+      "at": [
+       0.2,
+       0.5,
+       0.9
+      ],
+      "snap": false
+     },
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "fibula",
+    "label": "BROKEN FIBULA",
+    "chart": [
+     "Fibula alone",
+     "a kick to the side"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Broken fibula. A hard kick to the outside of your leg",
+     "can snap just the thin bone.",
+     "It carries only a small part of your weight,",
+     "so some people can still walk on it."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [
+      0,
+      0,
+      35
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.43
+      ]
+     ],
+     "arrows": [
+      {
+       "name": "kick",
+       "to": {
+        "part": "Fibula.r",
+        "at": [
+         0.0,
+         0.5,
+         0.5
+        ]
+       },
+       "dir": [
+        1,
+        0,
+        0
+       ],
+       "len": 0.075,
+       "r": 0.0055,
+       "at": [
+        0.1
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Fibula.r",
+       "at": {
+        "part": "Fibula.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ],
+        "snap": false
+       },
+       "normal": [
+        0.2,
+        0.1,
+        1
+       ],
+       "jagged": 0.0016,
+       "seed": 51,
+       "gap": 0.0035,
+       "delay": 0.12,
+       "chips": 14
+      }
+     ],
+     "impacts": [
+      0.1
+     ],
+     "lit": [
+      "Fibula.r"
+     ],
+     "hurt": [
+      "Fibula.r"
+     ],
+     "pin": {
+      "part": "Fibula.r",
+      "at": [
+       0.2,
+       0.5,
+       0.5
+      ]
+     },
+     "focus": {
+      "part": "Fibula.r",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "snap": false
+     },
+     "zoom": 0.55,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "open",
+    "label": "OPEN FRACTURE",
+    "chart": [
+     "Open fracture",
+     "bone through the skin"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Open fracture. The broken bone pokes through your skin.",
+     "Your shin bone sits right under the skin at the front,",
+     "so it's one of the bones that breaks through the skin most often."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -65
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "part": "Tibia.r",
+        "at": [
+         0.5,
+         0.5,
+         0.97
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.1,
+         0,
+         0,
+         0
+        ],
+        [
+         0.3,
+         -7,
+         0,
+         0
+        ],
+        [
+         1.8,
+         -7,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Tibia.r",
+       "at": {
+        "xyz": [
+         -0.08,
+         0.02,
+         0.217
+        ]
+       },
+       "normal": [
+        0.1,
+        0.15,
+        1
+       ],
+       "jagged": 0.0024,
+       "seed": 9,
+       "gap": 0.005,
+       "delay": 0.05,
+       "chips": 24,
+       "groups": [
+        1,
+        0
+       ]
+      },
+      {
+       "part": "Fibula.r",
+       "at": {
+        "xyz": [
+         -0.1037,
+         0.047,
+         0.218
+        ]
+       },
+       "normal": [
+        -0.1,
+        0.1,
+        1
+       ],
+       "jagged": 0.0016,
+       "seed": 10,
+       "gap": 0.003,
+       "delay": 0.2,
+       "chips": 12,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "impacts": [
+      0.1
+     ],
+     "lit": [
+      "Tibia.r",
+      "Fibula.r"
+     ],
+     "hurt": [
+      "Tibia.r",
+      "Fibula.r"
+     ],
+     "pin": {
+      "part": "Tibia.r",
+      "at": [
+       0.5,
+       0.0,
+       0.42
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0,
+     "focus": {
+      "part": "Tibia.r",
+      "at": [
+       0.5,
+       0.3,
+       0.45
+      ],
+      "snap": false
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Bone through the skin? Call 911. Can't stand on it? Get it checked.",
+   "Which one surprised you? Follow for part 3.",
+   "Send this to the friend who says it's just a sprain."
+  ],
+  "grid_title": "MORE WAYS TO BREAK YOUR LEG",
+  "why": "Maisonneuve fracture: an outward (external) rotation injury of the ankle that tears the ligaments joining the lower ends of the tibia and fibula (the distal tibiofibular syndesmosis) and the membrane between the two bones, with a fracture of the upper (proximal) third of the fibula, near the knee; the ankle's inner side is often injured too (StatPearls). Pilon (tibial plafond) fracture: a break of the bottom of the tibia at the ankle joint, from a high-energy axial load such as a fall from a height or a car crash, as the talus is driven up into the tibia; the bone is often broken into several pieces (AAOS OrthoInfo; StatPearls). Toddler's fracture: a non-displaced spiral or oblique fracture of the lower tibia shaft in children about 9 months to 3 years old, from a low-energy twisting fall; the injury is often not witnessed, and the child limps or refuses to bear weight (StatPearls). Segond fracture: a small avulsion fracture of the outer (lateral) side of the top of the tibia, from a twisting knee injury; it is strongly associated with an ACL tear (StatPearls; Radiopaedia). Isolated fibula shaft fracture: from a direct blow to the outer leg; the fibula bears only a small share of body weight, so people can often still walk (StatPearls). Open fracture: the broken bone breaks through the skin; open tibia fractures are among the most common open fractures, because much of the tibia lies just under the skin at the front of the shin, and an open fracture is an emergency (StatPearls; PMC review).",
+  "hashtags": [
+   "#brokenleg",
+   "#fracture",
+   "#anatomy",
+   "#xray",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK542324/",
+   "https://radiopaedia.org/articles/maisonneuve-fracture",
+   "https://www.ncbi.nlm.nih.gov/books/NBK482176/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6184974/",
+   "https://www.statpearls.com/point-of-care/28834",
+   "https://www.ncbi.nlm.nih.gov/books/NBK556139/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK513267/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC11149748/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who says it's just a sprain 🦵",
+  "music": "ambient-2",
+  "line_gap": 0.32,
+  "type_tail": 0.15,
+  "speed": 1.1,
+  "caption_first": "Every way you can break your leg, part 2 🦵",
+  "caption_second": "6 breaks we haven't covered yet, and how each one happens.",
+  "youtube_title": "Every way you can break your leg, part 2"
+ }
+]

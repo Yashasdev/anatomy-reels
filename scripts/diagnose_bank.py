@@ -1720,9 +1720,70 @@ skier = {
     **STUDY,
 }
 
+# --- 40: the lunge that pops the calf (tennis leg: the inner head of the gastrocnemius), the Achilles tendon the trap.
+# Dec 18. A leg case after the broken-leg hit (fmt-types-33), for racquet and pickleball players. The calf shots are on
+# the hamstring model (it has both gastrocnemius heads with the leg bones); the trap is 19's Achilles on the foot model.
+MG, LG = "Medial head of gastrocnemius muscle.r", "Lateral head of gastrocnemius muscle.r"
+CALF_FRAME = [[-0.16, -0.06, 0.12], [0.0, 0.1, 0.5]]
+MG_LOW = pt(MG, [0.5, 1.0, 0.1])  # the bottom of the inner head, where the muscle blends into its tendon
+CALF_GHOST = [n for n in PARTS["hamstring"] if "muscle" in n and n != MG]
+tennis_leg = {
+    "id": "fmt-diagnose-40",
+    "subtitle": "The lunge that pops your calf",
+    "for": "Tennis, pickleball, squash and badminton players (often 30s to 50s, the age it hits most), weekend "
+           "athletes, and PT, athletic-training and nursing students (tennis leg vs an Achilles rupture is a classic "
+           "calf-pop case); they send it to their tennis or pickleball partner (a tease and a heads-up: it names the "
+           "'someone kicked me' pop and says where it really is).",
+    "hook_title": "YOU LUNGED, AND YOUR CALF POPPED",
+    "lines": {
+        "case": ["A tennis player lunges for a ball and feels a pop,",
+                 "like a kick to the back of the calf.",
+                 "Now the inner calf hurts and swells, and they limp."],
+        "ask": ["Which structure is it?", "Comment your answer."],
+        "reveal": ["It's C, the calf muscle: the inner head of the [gastrocnemius](ɡˌæstɹɑknˈimiəs).",
+                   "It [tears](tˈɛɹz) where the muscle blends into its tendon,", "in the calf, above the Achilles.",
+                   "This injury is called tennis leg.", "Get it checked by a doctor."],
+        "trap": ["The Achilles tendon is the trap.", "It can snap with the same kick-like pop,",
+                 "but lower down, just above the heel."],
+        "send": ["Send this to your tennis or pickleball partner."],
+        "close": CLOSE,
+    },
+    "question": "Which structure is it?",
+    "choices": ["Achilles tendon", "Hamstring", "Calf muscle (gastrocnemius)", "Shin bone (tibia)"],
+    "answer": "C", "trap": "A",
+    "symptom_label": "A POP IN THE CALF, THEN A LIMP",
+    "answer_label": "INNER CALF MUSCLE (TENNIS LEG)",
+    "trap_label": "TRAP: ACHILLES TENDON",
+    "shows": {
+        "case": show("hamstring", orient=[0, 0, 160], frame=CALF_FRAME, ghost=CALF_GHOST + [MG],
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=MG_LOW, zoom=0.6, **pain(MG_LOW, 0.011)),
+        "question": show("hamstring", orient=[0, 0, 170], frame=CALF_FRAME, pin=MG_LOW, focus=MG_LOW, zoom=0.75),
+        "answer": show("hamstring", orient=[0, 0, 160], frame=CALF_FRAME, lit=[MG], ghost=CALF_GHOST,
+                       pin=MG_LOW, focus=pt(MG, [0.5, 0.5, 0.35]), zoom=0.6),
+        "trap": show("foot", orient=[0, 0, -140], frame=FOOT_FRAME, hurt=[ACH], ghost=[PF], pin=ACH_LOW,
+                     focus=pt(ACH, [0.5, 0.5, 0.4]), zoom=0.6),
+        "send": show("hamstring", orient=[0, 0, 170], frame=CALF_FRAME, lit=[MG], ghost=CALF_GHOST, pin=MG_LOW,
+                     zoom=0.85),
+    },
+    "why": "Tennis leg is a tear of the calf muscle, most often the inner (medial) head of the gastrocnemius where it "
+           "joins its tendon (the musculotendinous junction, or the aponeurosis between it and the soleus), from a sudden push-off or lunge with the knee straight and the "
+           "ankle bent up, as in tennis and other racquet sports; it is most common in middle-aged players. People "
+           "often feel a sudden pop or a feeling of being kicked or hit in the calf, then pain, swelling and bruising "
+           "in the inner calf and trouble walking. The Achilles tendon (A) is the trap: an Achilles rupture can also "
+           "feel like a kick, but lower, at the back of the leg just above the heel, not in the calf muscle. Both "
+           "should be checked by a doctor.",
+    "hashtags": ["#tennisleg", "#calfstrain", "#pickleball", "#anatomy", "#physicaltherapy"],
+    "sources": ["https://radiopaedia.org/articles/tennis-leg",
+                "https://www.ncbi.nlm.nih.gov/books/NBK534766/",
+                "https://pubmed.ncbi.nlm.nih.gov/9514167/",
+                "https://www.orthoinfo.org/en/diseases--conditions/achilles-tendon-rupture-torn-achilles-tendon/"],
+    "send": "Send this to your tennis or pickleball partner 🎾",
+    **STUDY,
+}
+
 items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles, runners_knee, shin,
          impingement, pop, groin, rolled, funny, itband,
-         scaphoid, locking, golfer, osgood, spot, sciatica, kneecap, separated, skier]
+         scaphoid, locking, golfer, osgood, spot, sciatica, kneecap, separated, skier, tennis_leg]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)
