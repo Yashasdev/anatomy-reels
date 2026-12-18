@@ -45,6 +45,10 @@ as before, tests/fixtures/types_timelines.json):
   "end_on_shot": true = no closing chart (parts scene only): the outro lines are said over the last type's shot, which
            holds (no whip out, its label stays up) for "end_seconds" (default 1.0) after the last line; the cover tail
            repeats that shot's last frame, which is also the cover.
+"backdrop" (Dec 18, 2026, fmt-types-135's look test of 113): {"light": [centre, corners], "dark": [...], "chart": [...]},
+           RGB 0-255, the studio sweep's colours for the light and dark type shots and the closing chart (studio()); a
+           shade left out stays gray. 2D only, so the 3D frames and their cache key don't change. Items without it draw
+           the gray studio exactly as before.
 A one-shot story (Dec 17, 2026, fmt-types-105 and 106; Yashas: no step labels, one continuous story, the camera keeps
 moving on the same subject): one type whose show carries any of STORY_KEYS. "cam" keys replace the push-in and the
 whips for the whole shot (render/types_scene.py "cam path"; the outro carries on with it), "sacs" draw a joint's
@@ -329,17 +333,20 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
 
 
 # --- drawing -----------------------------------------------------------------------------------------------
-def studio(w: int, h: int, light: bool, black: bool = False) -> Image.Image:
-    """The gray studio sweep: brighter in the middle, falling off to the corners."""
+BACKDROP = {"light": [[150, 154, 162], [86, 90, 98]], "dark": [[112, 116, 124], [34, 36, 42]],
+            "chart": [[62, 64, 68], [4, 4, 6]]}  # the default gray studio: [centre, corners] per shade, 0-255
+
+
+def studio(w: int, h: int, light: bool, black: bool = False, backdrop: dict | None = None) -> Image.Image:
+    """The gray studio sweep: brighter in the middle, falling off to the corners. An item's opt-in "backdrop" (Dec 18,
+    2026, fmt-types-135's look test) swaps the colours: {"light": [centre, corners], "dark": [...], "chart": [...]},
+    RGB 0-255, any shade it leaves out keeping the gray (BACKDROP); the 3D layer is rendered see-through over it."""
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     r = np.sqrt(((x - w * 0.5) / (w * 0.75)) ** 2 + ((y - h * 0.42) / (h * 0.62)) ** 2)
+    shade = "chart" if black else "light" if light else "dark"
+    hi, lo = (np.array(c) for c in {**BACKDROP, **(backdrop or {})}[shade])
     if black:
-        hi, lo = np.array([62, 64, 68]), np.array([4, 4, 6])
         r = np.sqrt(((x - w * 0.5) / (w * 0.55)) ** 2 + ((y - h * 0.4) / (h * 0.42)) ** 2)
-    elif light:
-        hi, lo = np.array([150, 154, 162]), np.array([86, 90, 98])
-    else:
-        hi, lo = np.array([112, 116, 124]), np.array([34, 36, 42])
     k = np.clip(r, 0, 1)[..., None] ** 1.4
     img = hi * (1 - k) + lo * k
     img += np.random.default_rng(3).normal(0, 1.2, img.shape)  # a little grain so the gradient doesn't band
@@ -1054,7 +1061,9 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
     thumbs = [crop(Image.open(work / "frames" / f"thumb_{t['name']}.png").convert("RGBA")) for t in q["types"]
               if q.get("scene") in PARTS_LIKE and any(sg["kind"] == "grid" for sg in segs)]  # none for "end_on_shot"
 
-    backs = {"light": studio(W, H, True), "dark": studio(W, H, False), "black": studio(W, H, False, black=True)}
+    bd = q.get("backdrop")  # opt-in colours (fmt-types-135); without it, the gray studio as always
+    backs = {"light": studio(W, H, True, backdrop=bd), "dark": studio(W, H, False, backdrop=bd),
+             "black": studio(W, H, False, black=True, backdrop=bd)}
     which = backdrops(segs)  # alternate light and dark studio per type, black for the chart
 
     def seg_at(t: float) -> int:
@@ -1293,7 +1302,7 @@ def stills(q: dict, folder: Path, scale: float = 0.5) -> Path:
     anchors = {int(k): v for k, v in json.loads((work / "frames" / "anchors.json").read_text()).items()}
     tiles = []
     for k, what in sorted(picks.items()):
-        img = studio(W, H, True)
+        img = studio(W, H, True, backdrop=q.get("backdrop"))
         layer = Image.open(work / "frames" / f"{k:05d}.png").convert("RGBA")
         img.paste(layer, mask=layer)
         if k < 60 and q.get("hook_title"):

@@ -288,9 +288,22 @@ SOURCES = [  # what the blind fact-check opened and confirmed (~/.anatomy-studio
 
 hook_repins(KNEES_LOVE[1], {"curl": [-0.0892, 0.0766, 0.52], "calf": [-0.1076, 0.1064, 0.22]})
 
+# fmt-types-135 (Dec 18, Yashas approved 113 and asked for a LOOK TEST): an exact copy of 113 with ONE change, the studio
+# backdrop's colours ("backdrop", anatomy/types.py studio()). Same script, voice, pace, shots, labels, notes, chart and
+# outro. The title names the variant (so the sample file says which look it is); "youtube_title" keeps 113's public
+# title, which series.youtube_title would otherwise build from the title.
+LOOK_NAME = "navy studio"
+BACKDROP = {"light": [[96, 116, 156], [36, 48, 80]], "dark": [[72, 88, 124], [14, 20, 40]],
+            "chart": [[42, 54, 84], [4, 6, 14]]}
+LOOK = ("knees_love_look", {
+    **json.loads(json.dumps(KNEES_LOVE[1])), "id": "fmt-types-135",
+    "title": f"{KNEES_LOVE[1]['title']} ({LOOK_NAME} look)",
+    "youtube_title": f"{KNEES_LOVE[1]['title']}: {KNEES_LOVE[1]['question']}",
+    "variant": f"look test: {LOOK_NAME} backdrop", "look_test_of": "fmt-types-113", "backdrop": BACKDROP})
+
 if __name__ == "__main__":
-    file, q = KNEES_LOVE
-    q["sources"] = SOURCES
-    path = BANK / f"{file}.json"
-    path.write_text(compact(json.dumps([q], indent=1, ensure_ascii=False)) + "\n")
-    print(f"{path.relative_to(BANK.parent.parent)}: {q['id']} {q['title']}")
+    for file, q in (KNEES_LOVE, LOOK):
+        q["sources"] = SOURCES
+        path = BANK / f"{file}.json"
+        path.write_text(compact(json.dumps([q], indent=1, ensure_ascii=False)) + "\n")
+        print(f"{path.relative_to(BANK.parent.parent)}: {q['id']} {q['title']}")

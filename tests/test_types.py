@@ -7,6 +7,7 @@ import re
 import sys
 from pathlib import Path
 
+import numpy as np
 import PIL
 import pytest
 from PIL import Image, ImageDraw
@@ -1057,3 +1058,38 @@ def test_ankle_trial_siblings_differ_in_voice_speed_and_order():
     a, b = TRIALS_D
     assert [t["name"] for t in a["types"]] != [t["name"] for t in b["types"]]
     assert a.get("speed", types.SPEED) != b.get("speed", types.SPEED) and a["flash"][0] != b["flash"][0]
+
+
+def test_backdrop_is_opt_in():
+    """Dec 18 (fmt-types-135's look test): an item's "backdrop" swaps the studio's colours. Without it every shade is
+    the gray studio as before: the same centre and corner colours, pixel for pixel."""
+    assert types.BACKDROP == {"light": [[150, 154, 162], [86, 90, 98]], "dark": [[112, 116, 124], [34, 36, 42]],
+                              "chart": [[62, 64, 68], [4, 4, 6]]}
+    for light, black in ((True, False), (False, False), (False, True)):
+        a = np.asarray(types.studio(108, 192, light, black))
+        assert (a == np.asarray(types.studio(108, 192, light, black, backdrop=None))).all()
+        assert (a == np.asarray(types.studio(108, 192, light, black, backdrop={}))).all()
+        shade = "chart" if black else "light" if light else "dark"
+        other = {shade: [[200, 120, 60], [20, 10, 5]]}
+        assert not (a == np.asarray(types.studio(108, 192, light, black, backdrop=other))).all()
+    for q in ITEMS:
+        if "backdrop" not in q:
+            continue
+        assert set(q["backdrop"]) <= {"light", "dark", "chart"}
+        for pair in q["backdrop"].values():
+            assert len(pair) == 2 and all(len(c) == 3 and all(isinstance(v, int) and 0 <= v <= 255 for v in c) for c in pair)
+
+
+def test_look_tests_change_only_the_look():
+    """A look test ("look_test_of") is its original video with one change, the backdrop: same script, shots, labels,
+    chart and outro; only its id, title (naming the look), youtube_title (the original's public title) and variant
+    notes differ."""
+    by = {q["id"]: q for q in ITEMS}
+    for q in ITEMS:
+        if "look_test_of" not in q:
+            continue
+        o = by[q["look_test_of"]]
+        assert "backdrop" in q and "backdrop" not in o and q["variant"].startswith("look test")
+        own = {"id", "title", "youtube_title", "variant", "look_test_of", "backdrop"}
+        assert {k: v for k, v in q.items() if k not in own} == {k: v for k, v in o.items() if k not in own}
+        assert q["title"].startswith(o["title"]) and q["youtube_title"] == f"{o['title']}: {o['question']}"
