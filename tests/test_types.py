@@ -1026,3 +1026,31 @@ def test_trial_variants_keep_the_teaching_and_change_the_opening(q):
     assert all(n in {t["name"] for t in q["types"]} for n in q["flash"])
     assert len(q["outro"]) == 1 and 1 <= q["end_seconds"] <= 1.5
     assert q.get("speed", types.SPEED) > types.SPEED or [t["name"] for t in q["types"]] != [t["name"] for t in src["types"]]
+
+
+# --- Dec 17, 2026: trial variants, batch D (scripts/trial_d_bank.py): the ankle hit with the six types re-ordered ----
+TRIALS_D = [q for q in ITEMS if q.get("trial_of") == "fmt-types-10"]
+
+
+@pytest.mark.parametrize("q", TRIALS_D, ids=[q["id"] for q in TRIALS_D])
+def test_ankle_trial_variants_reorder_the_body_and_keep_the_teaching(q):
+    """Instagram may flag a re-run as a duplicate, so besides a new hook, title and first shot each variant re-orders
+    the six types (the body changes, not only the opening); the words of every type are the source's (the "fifth" line
+    is split differently so whisper hears it), and "peroneal" follows "broken" ("that bump") and "fifth" follows
+    "rolled" ("Roll your ankle")."""
+    src = next(s for s in ITEMS if s["id"] == "fmt-types-10")
+    words = lambda t: (t["label"], " ".join(types.shown(x) for x in t["lines"]))  # noqa: E731
+    assert {t["name"]: words(t) for t in q["types"]} == {t["name"]: words(t) for t in src["types"]}
+    names = [t["name"] for t in q["types"]]
+    assert names != [t["name"] for t in src["types"]]
+    assert names.index("broken") + 1 == names.index("peroneal") and names.index("rolled") < names.index("fifth")
+    assert q["trial"] is True and q["variant"] and q["caption_clear"]
+    assert q["hook"] != src["hook"] and q["hook_title"] != src.get("hook_title") and q["flash"][0] != src["flash"][0]
+    assert q["flash"][0] != names[0] and len(q["outro"]) == 1 and 1 <= q["end_seconds"] <= 1.5
+    assert q["outro"][0].startswith("Send this to")
+
+
+def test_ankle_trial_siblings_differ_in_voice_speed_and_order():
+    a, b = TRIALS_D
+    assert [t["name"] for t in a["types"]] != [t["name"] for t in b["types"]]
+    assert a.get("speed", types.SPEED) != b.get("speed", types.SPEED) and a["flash"][0] != b["flash"][0]
