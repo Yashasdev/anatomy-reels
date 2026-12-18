@@ -3,7 +3,17 @@
 import json
 from datetime import datetime
 
+import pytest
+
 from anatomy import stock, studio
+
+
+@pytest.fixture(autouse=True)
+def no_live_mac_state(tmp_path, monkeypatch):
+    """Never read the Mac's live ~/.anatomy-studio (reserved.json, settings.json): a test that passed in CI failed on
+    the Mac on Dec 18 because a live reservation note made a trial look like a value video."""
+    monkeypatch.setattr(studio, "HOME", tmp_path)
+    monkeypatch.setattr(studio, "SETTINGS", tmp_path / "settings.json")
 
 NOW = datetime.fromisoformat("2026-12-01T13:00:00+00:00")  # 8 AM Eastern
 
