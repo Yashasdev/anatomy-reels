@@ -3801,6 +3801,7 @@
     "gave_up": [
       "youtube",
       "youtube",
+      "youtube",
       "youtube"
     ]
   },
@@ -4116,5 +4117,84 @@
     "music": "lofi-5",
     "promoted": "2026-12-17",
     "replaced": "hand-10"
+  },
+  {
+    "slot": "2026-12-19T12:30:00-05:00",
+    "day": 246,
+    "id": "fmt-diagnose-30",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-1230-fmt-diagnose-30.mp4",
+    "video_seconds": 34.27,
+    "buffer": {
+      "instagram": "6b257e282b182f5020bd9b4c",
+      "tiktok": "6b257e282b182f5020bd9b56"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "pop-2",
+    "hot": "diagnose"
+  },
+  {
+    "slot": "2026-12-19T16:00:00-05:00",
+    "day": 247,
+    "id": "fmt-types-59",
+    "organ": null,
+    "title": "Flexion vs extension: 7 moves you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-1600-fmt-types-59.mp4",
+    "video_seconds": 74.27,
+    "buffer": {
+      "instagram": "6b257e2a44cf8408dadb6279",
+      "tiktok": "6b257e2b81f4f96425e0e1f5",
+      "youtube": "6b257e2be7c97fdf6b2a5b32"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-2"
+  },
+  {
+    "slot": "2026-12-19T18:00:00-05:00",
+    "day": 248,
+    "id": "spine-10",
+    "organ": "spine",
+    "title": "The Spine",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-1800-spine-10.mp4",
+    "video_seconds": 23.01,
+    "buffer": {
+      "instagram": "6b257e2c6fd6c774bcc105eb",
+      "tiktok": "6b257e2d582f23ac1bfd87b9"
+    },
+    "music": "pop-3",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-19T20:00:00-05:00",
+    "day": 249,
+    "id": "hand-10",
+    "organ": "hand",
+    "title": "The Hand",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-2000-hand-10.mp4",
+    "video_seconds": 21.2,
+    "buffer": {
+      "instagram": "6b257e2e44cf8408dadb6415",
+      "tiktok": "6b257e2ee7c97fdf6b2a5bdd"
+    },
+    "music": "ambient-2",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-20T09:30:00-05:00",
+    "day": 250,
+    "id": "shoulder-01",
+    "organ": "shoulder",
+    "title": "The Shoulder",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-0930-shoulder-01.mp4",
+    "video_seconds": 20.36,
+    "buffer": {
+      "instagram": "6b257e306fd6c774bcc106e6",
+      "tiktok": "6b257e3044cf8408dadb641c"
+    },
+    "music": "ambient-1",
+    "look": "classic"
   }
 ]
