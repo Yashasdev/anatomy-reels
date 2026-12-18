@@ -196,17 +196,20 @@ def spoken(text: str) -> str:
 
 
 def caption(q: dict) -> str:
-    """Hook, the question with its choices, then the answer far below so people comment first."""
-    return spoken(_caption(q))
+    """Hook, the question with its choices, then the answer far below so people comment first. A number written
+    "#3" ("Never Mix Them Up Again #3", "#1 might surprise you") is counted as a hashtag by Buffer's composer and
+    Instagram's 5-hashtag limit, on top of the 5 real tags, so it becomes "No. 3" (Dec 17, 2026)."""
+    return re.sub(r"#(\d+)\b", r"No. \1", spoken(_caption(q)))
 
 
 def _caption(q: dict) -> str:
     if q.get("format") == "types" or not q.get("choices"):  # a breakdown (types.py, cinematic.py): no choices, the
         tags = (q.get("hashtags") or CONFIG["hashtags"])[:5]   # comment prompt is the question
         follow = FOLLOW["formats"] if q.get("format") == "types" else FOLLOW.get(q.get("series", "deepdive"), FOLLOW["deepdive"])
+        extra = q.get("caption_extra") if not q.get("trial") else ""  # a trial reel goes to non-followers: no series line
         return (f"{q.get('caption_first') or q['hook']}\n" + (f"{q['caption_second']}\n" if q.get("caption_second") else "") +
                 f"\n{q['question']} Comment below 👇\n" + (f"{q['send']}\n" if q.get("send") else "") +
-                (f"{q['caption_extra']}\n" if q.get("caption_extra") else "") +
+                (f"{extra}\n" if extra else "") +
                 f"{follow}\n\n" + " ".join(tags) + "\n\n.\n.\n.\n"
                 + q["why"] + "\nFor learning only, not medical advice.\n" + f"{q.get('credit') or CONFIG['credit']}.")
     choices = "\n".join(f"{'ABCD'[k]}) {c}" for k, c in enumerate(q["choices"]))
@@ -218,7 +221,7 @@ def _caption(q: dict) -> str:
     return (hook + f"{q['question']}\n{choices}\n"
             "Comment your answer 👇 (answer at the bottom)\n"
             + (f"{q['send']}\n" if q.get("send") else "") +
-            (f"{q['caption_extra']}\n" if q.get("caption_extra") else "") +
+            (f"{q['caption_extra']}\n" if q.get("caption_extra") and not q.get("trial") else "") +
             f"{FOLLOW.get(q.get('series', 'deepdive'), FOLLOW['deepdive'])}\n\n"
             + " ".join(tags) + "\n\n.\n.\n.\n"
             f"✅ Answer: {answer_text(q)}\n"

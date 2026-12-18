@@ -251,8 +251,10 @@ def test_the_caption_has_no_answer_key_and_credits_the_model():
                                                for x in PARTS_ITEMS]:
         info = types.info({**q, "music": "lofi-1"}, 64.0)
         text = publish.caption({**info, "kind": "formats", "series": "formats"})
-        assert text.startswith(q.get("caption_first") or types.shown(q["hook"])) and "Comment below" in text
-        assert "Answer:" not in text and (q.get("caption_extra") or "") in text
+        first = re.sub(r"#(\d+)\b", r"No. \1", q.get("caption_first") or types.shown(q["hook"]))  # "#2" -> "No. 2"
+        assert text.startswith(first) and "Comment below" in text
+        extra ="" if q.get("trial") else re.sub(r"#(\d+)\b", r"No. \1", q.get("caption_extra") or "")  # Dec 17
+        assert "Answer:" not in text and extra in text
         assert credit in text and "not medical advice" in text and "Send this to" in text
         assert series.youtube_title(info).endswith("#shorts") and len(series.youtube_title(info)) <= 100
 
