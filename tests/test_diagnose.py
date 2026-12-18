@@ -114,3 +114,27 @@ def test_the_caption_has_the_send_line_and_credit_and_hides_the_answer(q):
     assert q["send"] in text and text.rstrip().endswith(q["credit"] + ".")
     assert text.index(q["send"]) < text.index("✅ Answer")
     assert "clone" not in text.lower()
+
+
+# --- Dec 17, 2026: trial variants of the arm abduction case (scripts/trial_d_bank.py) ------------------------------
+TRIALS = [q for q in ITEMS if q.get("trial_of") == "fmt-diagnose-04"]
+
+
+def test_diagnose_voices_the_items_speed():
+    """"speed" / "hook_speed" are opt-in (the Types videos' keys): the build voices through types.line_speeds."""
+    assert "speed=T.line_speeds(q)" in (ROOT / "anatomy" / "diagnose.py").read_text()
+    assert types.line_speeds({"script": ["a", "b"], "speed": 1.12}) == [1.12, 1.12]
+    assert types.line_speeds({"script": ["a", "b"]}) == [types.SPEED] * 2
+
+
+def test_trial_variants_of_the_abduction_case_differ_in_more_than_the_opening():
+    a, b = TRIALS
+    assert len(TRIALS) == 2 and all(q["trial"] and q["variant"] for q in TRIALS)
+    for q in TRIALS:  # the same teaching: the supraspinatus is the answer and the deltoid the trap, whatever the letters
+        assert q["choices"]["ABCD".index(q["answer"])] == "Supraspinatus" and q["choices"]["ABCD".index(q["trap"])] == "Deltoid"
+        assert q["choices"] != ["Deltoid", "Infraspinatus", "Teres minor", "Supraspinatus"], "the source's order is reshuffled"
+        assert "close" not in q["lines"], "one send line is the only call to action"
+    assert a["choices"] != b["choices"] and a["lines"]["case"][0] != b["lines"]["case"][0]
+    assert a["lines"]["case"][1:] == b["lines"]["case"][1:][::-1] or a["lines"]["case"][1] != b["lines"]["case"][1]
+    assert a.get("speed", types.SPEED) != b.get("speed", types.SPEED) and a["hook_title"] != b["hook_title"]
+    assert a["shows"]["case"]["orient"] != b["shows"]["case"]["orient"]

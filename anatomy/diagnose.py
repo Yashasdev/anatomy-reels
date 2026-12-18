@@ -21,6 +21,8 @@ The timeline, shot by shot:
   send      the card leaves, the answer part turns wide, the send line holds alone ~2 s; an item's "close" lines
             (save this, follow for the next case) are said after it, each in a yellow pill under the send line
   cover     the last 0.5 s repeats the question frame (choices, nothing revealed), so the cover never shows the answer
+Opt-in keys (Dec 17, 2026, trial variants fmt-diagnose-38 and 39): "speed" / "hook_speed" set Kokoro's voice speed for every
+line / the first line (types.line_speeds); an item without them is voiced at the default, as before.
 """
 
 from __future__ import annotations
@@ -418,7 +420,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 32, step: int =
     W, H = int(1080 * scale), int(1920 * scale)
     s = scale
     work = Path(tempfile.mkdtemp(prefix="diagnose-"))
-    lines = T.speak(q["script"], work / "voice")
+    lines = T.speak(q["script"], work / "voice", speed=T.line_speeds(q))  # "speed" / "hook_speed": opt-in, as in the Types videos
     segs, cues, marks = plan(q, lines)
     frames = int(round(marks["end"] * FPS))
     spec = spec_for(q, segs, frames, work / "frames", W, H, samples)
