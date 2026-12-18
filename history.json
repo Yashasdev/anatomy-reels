@@ -4155,46 +4155,55 @@
   {
     "slot": "2026-12-19T18:00:00-05:00",
     "day": 248,
-    "id": "spine-10",
-    "organ": "spine",
-    "title": "The Spine",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-1800-spine-10.mp4",
-    "video_seconds": 23.01,
+    "id": "fmt-types-105",
+    "organ": null,
+    "title": "Is cracking your knuckles actually bad for you?",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-1800-fmt-types-105.mp4",
+    "video_seconds": 51.67,
     "buffer": {
       "instagram": "6b257e2c6fd6c774bcc105eb",
       "tiktok": "6b257e2d582f23ac1bfd87b9"
     },
-    "music": "pop-3",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-1",
+    "promoted": "2026-12-18",
+    "replaced": "spine-10"
   },
   {
     "slot": "2026-12-19T20:00:00-05:00",
     "day": 249,
-    "id": "hand-10",
-    "organ": "hand",
-    "title": "The Hand",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-2000-hand-10.mp4",
-    "video_seconds": 21.2,
+    "id": "fmt-types-108",
+    "organ": null,
+    "title": "5 bones that are not what you think",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-2000-fmt-types-108.mp4",
+    "video_seconds": 55.0,
     "buffer": {
       "instagram": "6b257e2e44cf8408dadb6415",
       "tiktok": "6b257e2ee7c97fdf6b2a5bdd"
     },
-    "music": "ambient-2",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-2",
+    "promoted": "2026-12-18",
+    "replaced": "hand-10"
   },
   {
     "slot": "2026-12-20T09:30:00-05:00",
     "day": 250,
-    "id": "shoulder-01",
-    "organ": "shoulder",
-    "title": "The Shoulder",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-0930-shoulder-01.mp4",
-    "video_seconds": 20.36,
+    "id": "fmt-types-112",
+    "organ": null,
+    "title": "Guess the job from the swelling: 5 rounds",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-0930-fmt-types-112.mp4",
+    "video_seconds": 68.2,
     "buffer": {
       "instagram": "6b257e306fd6c774bcc106e6",
       "tiktok": "6b257e3044cf8408dadb641c"
     },
-    "music": "ambient-1",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-3",
+    "promoted": "2026-12-18",
+    "replaced": "shoulder-01"
   }
 ]
