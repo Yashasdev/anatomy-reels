@@ -20,13 +20,11 @@
   "hook_title": "EVERY WAY YOU CAN BREAK YOUR LEG, PART 2",
   "intro": "Here are 6 more.",
   "flash": [
-   "maisonneuve",
    "pilon",
    "open",
+   "fibula",
    "segond"
   ],
-  "flash_seconds": 2.0,
-  "flash_close": true,
   "flash_hit": "snap",
   "types": [
    {
@@ -322,11 +320,11 @@
       "at": [
        0.5,
        0.5,
-       0.5
+       0.72
       ],
       "snap": false
      },
-     "zoom": 0.8,
+     "zoom": 0.6,
      "chart_t": 1.0,
      "chart_frame": [
       [

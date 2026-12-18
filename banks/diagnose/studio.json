@@ -13891,13 +13891,11 @@
      ]
     ],
     "ghost": [
-     "Lateral head of gastrocnemius muscle.r",
      "Long head of biceps femoris muscle.r",
      "Rectus femoris muscle.r",
      "Semimembranosus muscle.r",
      "Semitendinosus muscle.r",
-     "Short head of biceps femoris muscle.r",
-     "Medial head of gastrocnemius muscle.r"
+     "Short head of biceps femoris muscle.r"
     ],
     "pin": {
      "part": "pain",

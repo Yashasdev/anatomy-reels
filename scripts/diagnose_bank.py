@@ -1755,7 +1755,7 @@ tennis_leg = {
     "answer_label": "INNER CALF MUSCLE (TENNIS LEG)",
     "trap_label": "TRAP: ACHILLES TENDON",
     "shows": {
-        "case": show("hamstring", orient=[0, 0, 160], frame=CALF_FRAME, ghost=CALF_GHOST + [MG],
+        "case": show("hamstring", orient=[0, 0, 160], frame=CALF_FRAME, ghost=[n for n in CALF_GHOST if n != LG],
                      pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=MG_LOW, zoom=0.6, **pain(MG_LOW, 0.011)),
         "question": show("hamstring", orient=[0, 0, 170], frame=CALF_FRAME, pin=MG_LOW, focus=MG_LOW, zoom=0.75),
         "answer": show("hamstring", orient=[0, 0, 160], frame=CALF_FRAME, lit=[MG], ghost=CALF_GHOST,

@@ -41,7 +41,7 @@ MAISON.update({
                                "groups": [0, 2], "jagged": 0.0016, "seed": 21, "gap": 0.003, "delay": 0.3,
                                "chips": 16}],
     "lit": [FIB, "AITFL", "Syndesmosis"], "hurt": [FIB, "AITFL", "Syndesmosis"],
-    "pin": at(FIB, [0.3, 0.5, 0.84]), "focus": at(FIB, [0.5, 0.5, 0.5], snap=False), "zoom": 0.8,
+    "pin": at(FIB, [0.3, 0.5, 0.84]), "focus": at(FIB, [0.5, 0.5, 0.72], snap=False), "zoom": 0.6,
     "chart_t": 1.0, "chart_frame": [[-0.15, -0.135, 0.0], [-0.03, 0.095, 0.43]]})
 
 # 2. Pilon: a fall from a height drives the talus up into the bottom of the shin bone, which shatters. The foot jolts up;
@@ -145,7 +145,7 @@ ITEM = {
     "hook": "Every way you can break your leg, part two. One starts as a twisted ankle.",
     "hook_title": "EVERY WAY YOU CAN BREAK YOUR LEG, PART 2",
     "intro": "Here are 6 more.",
-    "flash": ["maisonneuve", "pilon", "open", "segond"], "flash_seconds": 2.0, "flash_close": True,
+    "flash": ["pilon", "open", "fibula", "segond"],  # the Maisonneuve break sits high, behind the hook title "flash_seconds": 2.0, "flash_close": True,
     "flash_hit": "snap",
     "types": TYPES,
     "outro": ["Bone through the skin? Call 911. Can't stand on it? Get it checked.",
