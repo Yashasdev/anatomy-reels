@@ -357,8 +357,9 @@ def test_hook_copies_only_change_what_clears_the_captions():
     labels sit under the big title) and no notes (the montage draws none). The type itself is untouched. Dec 17
     (fmt-types-108's shoulder blade): a copy marked "still" may also hold still ("moves": []) and pull back ("zoom" at
     least the type's), because its glide, played fast in the montage, lifted the bone and its label behind the title.
-    Dec 17 (fmt-types-104's femur): a copy marked "repin" moves only its label's pin, lower on the bone (the camera aims
-    at the show's "focus", so the framing is the type's), because the close-ups put the pins behind the title."""
+    Dec 17-18 (fmt-types-104's femur): a copy marked "repin" moves its label's pin lower on the bone and may pull the
+    camera back ("zoom") and aim it ("focus") at the shot's action, because the close-ups put the pins behind the title
+    and ran the bone off the top and bottom of the phone."""
     for q in ITEMS:
         by = {t["name"]: t for t in q["types"]}
         for n, h in q.get("hook_shows", {}).items():
@@ -371,10 +372,12 @@ def test_hook_copies_only_change_what_clears_the_captions():
             assert h["show"].get("organ") == {"notes": []} or ("organ" not in h["show"] and "organ" not in t["show"])
             if "parts" in h["show"]:  # (a show without "parts" draws its model's own, which clear_parts may name)
                 assert set(h["show"]["clear_parts"]) <= set(h["show"]["parts"]) | {b["name"] for b in h["show"].get("blobs", [])}
-            own = ("clear_parts", "organ") + (("moves", "zoom") if h.get("still") else ()) + (("pin",) if h.get("repin") else ())
-            if h.get("repin"):  # Dec 17 (fmt-types-104): only the label's pin moves, lower on the subject, under the title
+            own = ("clear_parts", "organ") + (("moves", "zoom") if h.get("still") else ()) + \
+                (("pin", "focus", "zoom") if h.get("repin") else ())
+            if h.get("repin"):  # Dec 17-18 (fmt-types-104): the label's pin moves lower on the subject, under the title,
+                # and the camera may pull back (zoom) and aim (focus) at the shot's action; nothing in the scene changes
                 assert "xyz" in h["show"]["pin"] and "xyz" in t["show"]["pin"] and "focus" in t["show"]
-                assert h["show"]["pin"]["xyz"][2] < t["show"]["pin"]["xyz"][2]
+                assert h["show"]["pin"]["xyz"][2] < t["show"]["pin"]["xyz"][2] and h["show"]["zoom"] >= t["show"]["zoom"]
             if h.get("still"):
                 assert h["show"]["moves"] == [] and h["show"]["zoom"] >= t["show"]["zoom"]
             same = {k: v for k, v in h["show"].items() if k not in own}

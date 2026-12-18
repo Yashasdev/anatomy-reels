@@ -872,7 +872,7 @@
     ],
     "sound": "none",
     "lines": [
-     "Fix both ends. Often, a screw wedges each end tight in its tunnel."
+     "Fix both ends. Often, a screw wedges each end tight in the tunnel."
     ],
     "show": {
      "model": "knee",
@@ -1455,8 +1455,11 @@
   "caption_extra": "Save this for your ortho unit, and follow for the next one 👀",
   "goal": "study",
   "value": true,
-  "line_gap": 0.32,
+  "line_gap": 0.28,
   "caption_clear": true,
-  "end_seconds": 1.5
+  "end_seconds": 1.5,
+  "speed": 1.1,
+  "type_tail": 0.22,
+  "outro_seconds": 0.7
  }
 ]

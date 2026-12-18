@@ -187,7 +187,7 @@ ACL = {
            ["Pull it through. A stitch pulls the graft up the shin tunnel,",
             "across the joint, and into the thigh tunnel."], PULL),
         ty("fixed", "FIX BOTH ENDS", ["Fix both ends", "often a screw each"],
-           ["Fix both ends. Often, a screw wedges each end tight in its tunnel."], FIXED),
+           ["Fix both ends. Often, a screw wedges each end tight in the tunnel."], FIXED),  # "its" at 1.1x: heard "To fix"
         ty("heal", "HEALING", ["Months to heal", "living ligament"],
            ["Healing. Over the months, the body turns the graft into living ligament.",
             "That's why getting back to sport usually takes six to twelve months."], HEAL),
@@ -211,7 +211,9 @@ ACL = {
     "sources": ["https://www.orthoinfo.org/en/diseases--conditions/anterior-cruciate-ligament-acl-injuries/", "https://www.orthoinfo.org/en/treatment/acl-injury-does-it-require-surgery/", "https://pubmed.ncbi.nlm.nih.gov/38296430/"],
     "caption_extra": "Save this for your ortho unit, and follow for the next one 👀", "experiment": EXPERIMENT,
     "value": True, "goal": "study",
-    "scene": "parts", "flash_close": True, "line_gap": 0.32, "caption_clear": True,
+    "scene": "parts", "flash_close": True, "line_gap": 0.28, "caption_clear": True,
+    # Dec 18 (Yashas's approval note): about 1.15x faster, voice AND pacing, as fmt-types-109 did (PR #151)
+    "speed": 1.1, "type_tail": 0.22, "outro_seconds": 0.7,
 }
 
 # =================================================================== fmt-types-104: a broken thigh bone, nailed
@@ -324,21 +326,27 @@ FEMUR_ITEM = {
 
 
 
-def hook_copies(q, pin):
-    """Dec 17 review fix (fmt-types-104): the hook montage plays copies of its type shots ("hook_shows", each "of" its
-    type) whose label pin sits at the break, lower on the bone, so the yellow labels land below the big title instead
-    of behind it (the close-ups pinned them high on the shaft, at y ~330). Only the pin moves; the camera aims at
-    "focus", so the shots are framed as before. The types themselves keep their pins."""
+def hook_copies(q, pin, zoom, focus):
+    """Dec 17-18 review fixes (fmt-types-104): the hook montage plays copies of its type shots ("hook_shows", each "of"
+    its type, "repin") framed for the first second: the label pin lower on the bone, so the yellow labels land below
+    the big title, and the camera pulled back ("zoom") and aimed ("focus") at where that shot's action happens (the
+    break; the reamer, rod and screws coming in near the top of the shaft), so the whole action is on screen under the
+    title instead of running off the top and bottom of the phone. The types themselves keep their framing and pins."""
     out = {}
     for t in q["types"]:
         if t["name"] in q["flash"]:
             out[t["name"] + "_hook"] = {"of": t["name"], "label": t["label"], "sound": t["sound"], "repin": True,
-                                        "show": {**t["show"], "pin": xyz(*pin)}}
+                                        "show": {**t["show"], "pin": xyz(*pin), "zoom": zoom,
+                                                 "focus": xyz(*focus[t["name"]])}}
     q["hook_shows"] = out
     q["flash"] = [n + "_hook" for n in q["flash"]]
 
 
-hook_copies(FEMUR_ITEM, (-0.0855, 0.0117, 0.55))  # on the rod's line, below the break (the "clear" framing lifts the bone)
+ON_ROD = lambda z: (R_TOP[0] + (R_BOT[0] - R_TOP[0]) * (R_TOP[2] - z) / (R_TOP[2] - R_BOT[2]),  # noqa: E731
+                    R_TOP[1] + (R_BOT[1] - R_TOP[1]) * (R_TOP[2] - z) / (R_TOP[2] - R_BOT[2]), z)  # a point on the rod's line
+# the whole shaft from the knee (at the caption limit) up to where the reamer and rod go in, under the title (preview
+# check Dec 18: at zoom 0.95 the entry ran behind the title; the "clear" framing keeps the femur between y 245 and 1192)
+hook_copies(FEMUR_ITEM, ON_ROD(0.55), 1.65, {n: ON_ROD(0.76) for n in ("broken", "ream", "rod", "lock", "load")})
 ITEMS = {"fix_acl": ACL, "fix_femur": FEMUR_ITEM}
 
 
@@ -348,7 +356,8 @@ def main():
         item = {k: item[k] for k in ("id", "scene", "for", "experiment", "title", "question", "hook", "hook_title", "intro",
                                      "flash", "flash_close", "types", "outro", "grid_title", "why", "hashtags", "sources",
                                      "credit", "send", "music", "caption_extra", "goal", "value", "line_gap", "caption_clear",
-                                     "skip_intro", "end_seconds", "end_on_shot") if k in item}
+                                     "skip_intro", "end_seconds", "end_on_shot", "speed", "hook_speed", "type_tail",
+                                     "outro_seconds") if k in item}
         item["hook_shows"] = ITEMS[name].get("hook_shows", {})
         if not item["hook_shows"]:
             del item["hook_shows"]
