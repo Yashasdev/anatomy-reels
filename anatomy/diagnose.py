@@ -611,6 +611,7 @@ def info(q: dict, seconds: float) -> dict:
             "question": q["question"], "choices": q["choices"], "answer": q["answer"], "why": q["why"],
             "seconds": round(seconds, 2), "music": q["music"], "hashtags": q["hashtags"][:5], "sources": q["sources"],
             "send": q["send"], "credit": q["credit"], "hold": True, **({"goal": q["goal"]} if q.get("goal") else {}),
+            **{k: q[k] for k in ("trial", "trial_of") if q.get(k)},  # trial reels (Dec 17): never promoted into a slot
             **({"caption_extra": q["caption_extra"]} if q.get("caption_extra") else {})}  # a viewer request's credit
 
 
