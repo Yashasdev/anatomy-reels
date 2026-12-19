@@ -230,6 +230,41 @@
   "lowest": 1192.0,
   "overlapping": 0
  },
+ "fmt-types-139": {
+  "frames": 1771,
+  "key": "56c53c7219dcca48",
+  "limit": 1192,
+  "lowest": 1192.0,
+  "overlapping": 0
+ },
+ "fmt-types-140": {
+  "frames": 1771,
+  "key": "af3f2ea9d879828f",
+  "limit": 1192,
+  "lowest": 1192.0,
+  "overlapping": 0
+ },
+ "fmt-types-141": {
+  "frames": 1771,
+  "key": "66104b51997d27b7",
+  "limit": 1192,
+  "lowest": 1192.0,
+  "overlapping": 0
+ },
+ "fmt-types-142": {
+  "frames": 1446,
+  "key": "80cca51af5e1a471",
+  "limit": 1192,
+  "lowest": 1192.0,
+  "overlapping": 0
+ },
+ "fmt-types-143": {
+  "frames": 1597,
+  "key": "7878d6dac269ce31",
+  "limit": 1192,
+  "lowest": 1192.0,
+  "overlapping": 0
+ },
  "fmt-types-85": {
   "frames": 1282,
   "key": "2e7fb2bff551fb72",

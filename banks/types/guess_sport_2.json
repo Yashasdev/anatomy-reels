@@ -1,0 +1,659 @@
+[
+ {
+  "id": "fmt-types-139",
+  "scene": "parts",
+  "experiment": "guess the cause",
+  "sports": true,
+  "for": "Athletes, coaches and A&P, PT and athletic-training students: round 2 of the guessing game that did best on Dec 19 (fmt-types-111). Viewers type their guess and their score; each reveal teaches the structure and how it gets hurt. They send it to the teammate who has had one of these, and the closing chart is a screenshot of all five.",
+  "title": "Guess the sport from the injury, round 2: 5 more",
+  "question": "How many did you get? Comment your score.",
+  "hook": "Guess the sport from the injury. Round two: five new ones.",
+  "hook_title": "GUESS THE SPORT, ROUND 2",
+  "intro": "5 injuries, 5 sports.",
+  "skip_intro": true,
+  "flash": [
+   "golf",
+   "swim",
+   "runner",
+   "snow"
+  ],
+  "flash_mystery": [
+   "golf",
+   "swim",
+   "runner",
+   "snow"
+  ],
+  "types": [
+   {
+    "name": "golf",
+    "label": "INNER ELBOW",
+    "label2": "GOLFER'S ELBOW",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Golfer's elbow",
+     "inner elbow tendons"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Inner elbow tendons, aching at the bony bump on the inside.",
+     "Which sport?",
+     "Golfer's elbow. Swinging and gripping",
+     "strain the shared tendon of your wrist-bending muscles."
+    ],
+    "show": {
+     "model": "elbow",
+     "orient": [0, 0, -90],
+     "frame": [
+      [-0.3, -0.04, 0.96],
+      [-0.14, 0.07, 1.26]
+     ],
+     "hurt": [
+      "Flexor carpi radialis muscle.r"
+     ],
+     "ghost": [
+      "Extensor carpi radialis brevis muscle.r",
+      "Extensor carpi radialis longus muscle.r",
+      "Brachioradialis muscle.r"
+     ],
+     "pin": {
+      "part": "Flexor carpi radialis muscle.r",
+      "at": [0.9, 0.5, 1.0]
+     },
+     "zoom": 0.62,
+     "chart_t": 1.0,
+     "lit": [
+      "Flexor carpi radialis muscle.r"
+     ],
+     "pulse": 1.2,
+     "clear_parts": [
+      "Humerus.r"
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "MEDIAL EPICONDYLE\ninner elbow bump",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Humerus.r",
+          "at": [1.0, 0.45, 0.08]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "REPEATED SWINGS\nand gripping",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Humerus.r",
+          "at": [1.0, 0.45, 0.08]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "swim",
+    "label": "SHOULDER TENDON",
+    "label2": "SWIMMING",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Swimmer's",
+     "pinched tendon"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Shoulder tendon, pinched when your arm goes overhead.",
+     "Which sport?",
+     "Swimming. It's called swimmer's shoulder: stroke after stroke",
+     "can pinch that tendon against the bone above it."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r",
+      "Supraspinatus muscle.r",
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "orient": [60, 0, 180],
+     "frame": [
+      [-0.21, 0.0, 1.3],
+      [-0.06, 0.11, 1.43]
+     ],
+     "lit": [
+      "Supraspinatus muscle.r"
+     ],
+     "hurt": [
+      "Supraspinatus muscle.r"
+     ],
+     "pin": {
+      "part": "Supraspinatus muscle.r",
+      "at": [0.15, 0.5, 0.8]
+     },
+     "zoom": 0.6,
+     "ghost": [
+      "Infraspinatus muscle.r",
+      "Teres minor muscle.r",
+      "Subscapularis muscle.r"
+     ],
+     "focus": {
+      "part": "Supraspinatus muscle.r",
+      "at": [0.3, 0.5, 0.7]
+     },
+     "chart_t": 0.5,
+     "moves": [
+      {
+       "parts": [
+        "Humerus.r"
+       ],
+       "pivot": {
+        "fit": "Humerus.r",
+        "at": [0.9, 0.5, 0.92],
+        "r": 0.02
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.5, 0, 70, 0],
+        [1.0, 0, 15, 0],
+        [1.5, 0, 70, 0],
+        [2.0, 0, 15, 0],
+        [2.5, 0, 70, 0],
+        [3.2, 0, 25, 0]
+       ]
+      }
+     ],
+     "pulse": 1.2,
+     "clear_parts": [
+      "Humerus.r",
+      "Supraspinatus muscle.r"
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "SUPRASPINATUS\nmuscle and tendon on top",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Supraspinatus muscle.r",
+          "at": [0.15, 0.5, 0.8]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "STROKE AFTER STROKE\narm overhead",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Supraspinatus muscle.r",
+          "at": [0.15, 0.5, 0.8]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "runner",
+    "label": "KNEECAP ACHE",
+    "label2": "RUNNER'S KNEE",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Runner's knee",
+     "kneecap, thigh bone"
+    ],
+    "sound": "none",
+    "lines": [
+     "Kneecap ache, worse on stairs and after sitting with your knees bent.",
+     "Which sport?",
+     "Runner's knee. Stride after stride stresses the joint",
+     "between your kneecap and your thigh bone."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r"
+     ],
+     "orient": [0, 0, 55],
+     "frame": [
+      [-0.13, -0.03, 0.37],
+      [-0.04, 0.06, 0.52]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r"
+       ],
+       "pivot": {
+        "xyz": [-0.088, 0.028, 0.455]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.45, 55, 0, 0],
+        [0.9, 0, 0, 0],
+        [1.35, 55, 0, 0],
+        [1.8, 0, 0, 0],
+        [2.25, 55, 0, 0],
+        [2.7, 0, 0, 0],
+        [3.15, 55, 0, 0],
+        [3.6, 0, 0, 0]
+       ]
+      },
+      {
+       "parts": [
+        "Patella.r"
+       ],
+       "pivot": {
+        "xyz": [-0.088, 0.028, 0.455]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.45, 38, 0, 0],
+        [0.9, 0, 0, 0],
+        [1.35, 38, 0, 0],
+        [1.8, 0, 0, 0],
+        [2.25, 38, 0, 0],
+        [2.7, 0, 0, 0],
+        [3.15, 38, 0, 0],
+        [3.6, 0, 0, 0]
+       ]
+      }
+     ],
+     "lit": [
+      "Patella.r"
+     ],
+     "hurt": [
+      "Patella.r"
+     ],
+     "pin": {
+      "part": "Patella.r",
+      "at": [0.5, 0.0, 0.5]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.0,
+     "pulse": 1.2,
+     "clear_parts": [
+      "Patella.r"
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "PATELLOFEMORAL\njoint",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Patella.r",
+          "at": [0.5, 0.0, 0.5]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "STRIDE AFTER STRIDE",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Patella.r",
+          "at": [0.5, 0.0, 0.5]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "snow",
+    "label": "ANKLE BONE PIECE",
+    "label2": "SNOWBOARDING",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Snowboarder's",
+     "ankle, talus chip"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Ankle bone piece, broken off the outside of the talus, the bone under your shin.",
+     "Which sport?",
+     "Snowboarding. It's called snowboarder's ankle:",
+     "a hard landing can break it off. It's often mistaken for a sprain."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [0, 0, 90],
+     "frame": [
+      [-0.15, -0.135, 0.0],
+      [-0.03, 0.095, 0.2]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [0.5, 0.5, 0.6],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.12, -14, 0, 0, 0, 0, -0.002],
+        [0.3, -14, 0, 0],
+        [1.6, -6, 0, 0]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Talus.r",
+       "at": {
+        "xyz": [-0.0915, 0.048, 0.059]
+       },
+       "normal": [-1, 0, -0.2],
+       "gap": 0.002,
+       "chips": 12,
+       "delay": 0.1
+      }
+     ],
+     "impacts": [0.1],
+     "lit": [
+      "Talus.r"
+     ],
+     "hurt": [
+      "Talus.r"
+     ],
+     "ghost": [
+      "Fibula.r"
+     ],
+     "pin": {
+      "xyz": [-0.0965, 0.048, 0.059],
+      "group": 1
+     },
+     "focus": {
+      "xyz": [-0.094, 0.045, 0.062]
+     },
+     "zoom": 0.4,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [-0.15, -0.135, 0.0],
+      [-0.03, 0.095, 0.15]
+     ],
+     "clear_parts": [
+      "Talus.r"
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "LATERAL PROCESS\nof the talus",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.0965, 0.048, 0.059],
+          "group": 1
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "A HARD LANDING",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.0965, 0.048, 0.059],
+          "group": 1
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "pointer",
+    "label": "TOP RIDGE",
+    "label2": "HIP POINTER",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Hip pointer",
+     "iliac crest bruise"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Top ridge of the pelvis, bruised deep.",
+     "Which sport?",
+     "Hip pointer. In football and hockey,",
+     "a hard hit to the top ridge of the hip bone does it."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r"
+     ],
+     "orient": [0, 0, 60],
+     "frame": [
+      [-0.16, -0.06, 0.7],
+      [0.0, 0.1, 1.02]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Hip bone.r",
+        "Femur.r"
+       ],
+       "pivot": {
+        "xyz": [-0.078, 0.006, 0.863]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0.05, 0, 0, 0, 0, 0, 0],
+        [0.1, 0, 0, 0, 0, 0, -0.006],
+        [0.24000000000000002, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Bruise",
+       "at": {
+        "part": "Hip bone.r",
+        "at": [0.0, 0.2, 0.9],
+        "group": 1
+       },
+       "size": [0.009, 0.009, 0.009],
+       "kind": "disc",
+       "grow": [0.1, 0.4]
+      }
+     ],
+     "impacts": [0.1],
+     "lit": [
+      "Hip bone.r"
+     ],
+     "hurt": [
+      "Bruise"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "part": "Hip bone.r",
+      "at": [0.0, 0.2, 0.9]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0,
+     "clear_parts": [
+      "Hip bone.r"
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "ILIAC CREST\ntop ridge of the hip bone",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Hip bone.r",
+          "at": [0.0, 0.2, 0.9]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "A HARD HIT\nto the hip",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Hip bone.r",
+          "at": [0.0, 0.2, 0.9]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Send this to the teammate who has had one of these."
+  ],
+  "grid_title": "GUESS THE SPORT, ROUND 2",
+  "why": "Golfer's elbow: medial epicondylitis, overuse of the tendons of the wrist-flexor and forearm-pronator muscles where they attach to the medial epicondyle, the bony bump on the inside of the elbow; repeated swinging and gripping strain them. Swimmer's shoulder: rotator cuff tendinopathy or impingement from the repeated overhead arm motion of swimming, pinching the supraspinatus tendon under the acromion. Runner's knee: patellofemoral pain syndrome, pain around or behind the kneecap from the stress running puts on the joint between the kneecap and the femur. Snowboarder's ankle: a fracture of the lateral process of the talus, often after a hard landing, and often misdiagnosed as an ankle sprain. Hip pointer: a bruise of the iliac crest, the top ridge of the hip bone, from a direct blow in contact sports such as football and hockey.",
+  "hashtags": [
+   "#anatomy",
+   "#sportsmedicine",
+   "#physicaltherapy",
+   "#athletictraining",
+   "#anatomyandphysiology"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/golfers-elbow-medial-epicondylitis/",
+   "https://my.clevelandclinic.org/health/diseases/swimmers-shoulder",
+   "https://www.orthoinfo.org/en/diseases--conditions/patellofemoral-pain-syndrome/",
+   "https://www.orthoinfo.org/en/diseases--conditions/snowboarders-ankle/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK549935/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the teammate who has had one of these 🏆",
+  "music": "lofi-5",
+  "caption_first": "Guess the sport from the injury, round 2: 5 more, each shown on the 3D body. Comment your score 🏆",
+  "caption_extra": "Follow for the next round",
+  "line_gap": 0.32,
+  "flash_close": true,
+  "caption_clear": true,
+  "value": true,
+  "goal": "study",
+  "end_seconds": 1.0
+ }
+]

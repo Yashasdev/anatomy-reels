@@ -1,0 +1,764 @@
+[
+ {
+  "id": "fmt-types-140",
+  "scene": "parts",
+  "experiment": "guess the cause",
+  "sports": true,
+  "for": "Athletes, coaches and A&P, PT and athletic-training students: round 3 of the guessing game that did best on Dec 19 (fmt-types-111). Viewers type their guess and their score; each reveal teaches the structure and how it gets hurt. They send it to the friend who plays through the pain, and the closing chart is a screenshot of all five.",
+  "title": "Guess the sport from the injury, round 3: 5 more",
+  "question": "How many did you get? Comment your score.",
+  "hook": "Guess the sport from the injury. Round three: five new ones.",
+  "hook_title": "GUESS THE SPORT, ROUND 3",
+  "intro": "5 injuries, 5 sports.",
+  "skip_intro": true,
+  "flash": [
+   "pitch",
+   "dancer",
+   "gym",
+   "lift"
+  ],
+  "flash_mystery": [
+   "pitch",
+   "dancer",
+   "gym",
+   "lift"
+  ],
+  "types": [
+   {
+    "name": "pitch",
+    "label": "ELBOW LIGAMENT",
+    "label2": "BASEBALL",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Torn UCL",
+     "baseball pitching"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Elbow ligament, on the inside, torn through.",
+     "Which sport?",
+     "Baseball. Hard throws, again and again,",
+     "can [tear](tˈɛɹ) the UCL, the ligament on the inner side of the elbow."
+    ],
+    "show": {
+     "model": "forearm",
+     "orient": [0, 0, -90],
+     "frame": [
+      [-0.31, -0.08, 0.98],
+      [-0.16, 0.07, 1.22]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Distal phalanx of fifth finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Fifth metacarpal bone.r",
+        "First metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Pisiform bone.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Radius.r",
+        "Scaphoid bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "Ulna.r"
+       ],
+       "pivot": {
+        "part": "Humerus.r",
+        "at": [0.5, 0.5, 0.04],
+        "snap": false
+       },
+       "keys": [
+        [0, -70, 0, 0],
+        [0.45, -105, 0, -30],
+        [0.8, -40, 0, -5],
+        [1.3, -108, 0, -38],
+        [2.8, -108, 0, -38],
+        [3.8, -80, 0, -20]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "UCL",
+       "from": {
+        "part": "Humerus.r",
+        "at": [1.0, 0.5, 0.04]
+       },
+       "to": {
+        "part": "Ulna.r",
+        "at": [1.0, 0.3, 0.93]
+       },
+       "width": 0.012,
+       "thick": 0.003
+      }
+     ],
+     "tears": [
+      {
+       "part": "UCL",
+       "at": {
+        "part": "UCL",
+        "at": [0.5, 0.5, 0.5]
+       },
+       "normal": [0, 0, 1],
+       "groups": [0, 1],
+       "gap": 0.006,
+       "delay": 1.3
+      }
+     ],
+     "lit": [
+      "UCL"
+     ],
+     "hurt": [
+      "UCL"
+     ],
+     "pin": {
+      "part": "UCL",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.45,
+     "chart_t": 2.0,
+     "clear_parts": [
+      "Humerus.r",
+      "UCL"
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "ULNAR COLLATERAL\nLIGAMENT",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Humerus.r",
+          "at": [1.0, 0.5, 0.04]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "HARD THROWS,\nagain and again",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Humerus.r",
+          "at": [1.0, 0.5, 0.04]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "shin",
+    "label": "LOWER LEG BONE",
+    "label2": "SHIN SPLINTS",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Shin splints",
+     "inner edge of the shin"
+    ],
+    "sound": "none",
+    "lines": [
+     "Lower leg bone, aching along its inner edge.",
+     "Which sport?",
+     "Shin splints. Suddenly running more",
+     "can overload the inner edge of your shin bone."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r"
+     ],
+     "orient": [0, 0, -40],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Talus.r"
+       ],
+       "pivot": {
+        "part": "Tibia.r",
+        "at": [0.5, 0.5, 0.5],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0.05, 0, 0, 0, 0, 0, 0],
+        [0.1, 0, 0, 0, 0, 0, -0.0035],
+        [0.24000000000000002, 0, 0, 0, 0, 0, 0],
+        [0.6499999999999999, 0, 0, 0, 0, 0, 0],
+        [0.7, 0, 0, 0, 0, 0, -0.0035],
+        [0.84, 0, 0, 0, 0, 0, 0],
+        [1.25, 0, 0, 0, 0, 0, 0],
+        [1.3, 0, 0, 0, 0, 0, -0.0035],
+        [1.44, 0, 0, 0, 0, 0, 0],
+        [1.8499999999999999, 0, 0, 0, 0, 0, 0],
+        [1.9, 0, 0, 0, 0, 0, -0.0035],
+        [2.04, 0, 0, 0, 0, 0, 0],
+        [2.45, 0, 0, 0, 0, 0, 0],
+        [2.5, 0, 0, 0, 0, 0, -0.0035],
+        [2.64, 0, 0, 0, 0, 0, 0],
+        [3.0500000000000003, 0, 0, 0, 0, 0, 0],
+        [3.1, 0, 0, 0, 0, 0, -0.0035],
+        [3.24, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "impacts": [0.1, 0.7, 1.3, 1.9, 2.5, 3.1],
+     "lit": [
+      "Tibia.r"
+     ],
+     "hurt": [
+      "Tibia.r"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "part": "Tibia.r",
+      "at": [1.0, 0.3, 0.35]
+     },
+     "focus": {
+      "part": "Tibia.r",
+      "at": [0.8, 0.4, 0.35]
+     },
+     "zoom": 0.6,
+     "chart_t": 1.0,
+     "clear_parts": [
+      "Tibia.r"
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "TIBIA, INNER EDGE\nmedial tibial stress",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Tibia.r",
+          "at": [1.0, 0.3, 0.35]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "SUDDENLY MORE MILES",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Tibia.r",
+          "at": [1.0, 0.3, 0.35]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "dancer",
+    "label": "OUTER FOOT BONE",
+    "label2": "DANCING",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Dancer's",
+     "5th metatarsal"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Outer foot bone, cracked partway along its shaft.",
+     "Which sport?",
+     "Dancing. Rolling over the outer foot, on tiptoe,",
+     "can crack the fifth metatarsal. Some call it a dancer's fracture."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Calcaneus.r",
+      "Cuboid bone.r",
+      "Distal phalanx of fifth finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Fifth metatarsal bone.r",
+      "First metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Medial cuneiform bone.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Navicular bone.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Second metatarsal bone.r",
+      "Talus.r",
+      "Third metatarsal bone.r"
+     ],
+     "orient": [0, 0, 75],
+     "frame": [
+      [-0.15, -0.09, 0.0],
+      [-0.05, 0.06, 0.07]
+     ],
+     "tears": [
+      {
+       "part": "Fifth metatarsal bone.r",
+       "at": {
+        "part": "Fifth metatarsal bone.r",
+        "at": [0.65, 0.72, 0.5]
+       },
+       "normal": [0.7, 1, 0.25],
+       "jagged": 0.0012,
+       "seed": 5,
+       "gap": 0.0018,
+       "delay": 0.05,
+       "chips": 14
+      }
+     ],
+     "lit": [
+      "Fifth metatarsal bone.r"
+     ],
+     "hurt": [
+      "Fifth metatarsal bone.r"
+     ],
+     "pin": {
+      "part": "Fifth metatarsal bone.r",
+      "at": [0.5, 0.72, 0.7]
+     },
+     "zoom": 0.4,
+     "chart_t": 1.0,
+     "clear_parts": [
+      "Fifth metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Cuboid bone.r"
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "5TH METATARSAL\nalong the shaft",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Fifth metatarsal bone.r",
+          "at": [0.5, 0.72, 0.7]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "LANDING FROM A JUMP\nrolling onto the outer foot",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Fifth metatarsal bone.r",
+          "at": [0.5, 0.72, 0.7]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "gym",
+    "label": "BACK BONE CRACK",
+    "label2": "GYMNASTICS",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Spondylolysis",
+     "arching sports"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Back bone crack, low in the spine, in a thin bridge at the back of a vertebra.",
+     "Which sport?",
+     "Gymnastics. Arching your back again and again",
+     "can crack that bridge, most often in the lowest vertebra, L5."
+    ],
+    "show": {
+     "model": "spine",
+     "parts": [
+      "Vertebra T11",
+      "Vertebra T12",
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5",
+      "Sacrum",
+      "Coccyx"
+     ],
+     "orient": [0, 0, 205],
+     "frame": [
+      [-0.07, -0.03, 0.84],
+      [0.07, 0.1, 1.19]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Vertebra T11",
+        "Vertebra T12",
+        "Vertebra L1",
+        "Vertebra L2",
+        "Vertebra L3",
+        "Vertebra L4",
+        "Vertebra L5"
+       ],
+       "pivot": {
+        "xyz": [0, 0.011, 0.9605]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.15, -7, 0, 0],
+        [0.3, 0, 0, 0],
+        [0.45, -7, 0, 0],
+        [0.6, 0, 0, 0],
+        [0.75, -8, 0, 0],
+        [0.95, 0, 0, 0]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Disc T12-L1",
+       "at": {
+        "xyz": [0, 0.007, 1.135],
+        "group": 1
+       },
+       "size": [0.021, 0.014, 0.0042],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L1-L2",
+       "at": {
+        "xyz": [0, 0.0, 1.1007],
+        "group": 1
+       },
+       "size": [0.021, 0.014, 0.0042],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L2-L3",
+       "at": {
+        "xyz": [0, -0.0035, 1.066],
+        "group": 1
+       },
+       "size": [0.021, 0.014, 0.0042],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L3-L4",
+       "at": {
+        "xyz": [0, -0.004, 1.0308],
+        "group": 1
+       },
+       "size": [0.021, 0.014, 0.0042],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L4-L5",
+       "at": {
+        "xyz": [0, 0.0, 0.9958],
+        "group": 1
+       },
+       "size": [0.021, 0.014, 0.0042],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L5-S1",
+       "at": {
+        "xyz": [0, 0.011, 0.9605],
+        "group": 0
+       },
+       "size": [0.021, 0.014, 0.0042],
+       "kind": "disc",
+       "square": 0.6
+      }
+     ],
+     "tears": [
+      {
+       "part": "Vertebra L5",
+       "at": {
+        "part": "Vertebra L5",
+        "at": [0.3, 0.62, 0.45]
+       },
+       "normal": [0.2, 0.5, 0.85],
+       "groups": [1, 1],
+       "gap": 0.0008,
+       "delay": 0.75,
+       "chips": 10
+      }
+     ],
+     "lit": [
+      "Vertebra L5"
+     ],
+     "hurt": [
+      "Vertebra L5"
+     ],
+     "pin": {
+      "part": "Vertebra L5",
+      "at": [0.3, 0.65, 0.45]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.5,
+     "chart_frame": [
+      [-0.07, -0.03, 0.9],
+      [0.07, 0.1, 1.06]
+     ],
+     "clear_parts": [
+      "Vertebra L5",
+      "Vertebra L4",
+      "Sacrum"
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "PARS INTERARTICULARIS\nthin bridge at the back of L5",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Vertebra L5",
+          "at": [0.3, 0.65, 0.45]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "ARCHING THE BACK\nagain and again",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Vertebra L5",
+          "at": [0.3, 0.65, 0.45]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "lift",
+    "label": "COLLARBONE TIP",
+    "label2": "WEIGHTLIFTING",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Weightlifter's",
+     "shoulder"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Collarbone tip, worn away at the shoulder joint.",
+     "Which sport?",
+     "Weightlifting. Heavy presses, again and again,",
+     "may slowly wear away the end of the collarbone."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Clavicle.r",
+      "Scapula.r",
+      "Humerus.r"
+     ],
+     "orient": [0, 0, -20],
+     "frame": [
+      [-0.26, -0.06, 1.18],
+      [-0.01, 0.12, 1.45]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Scapula.r",
+        "Humerus.r"
+       ],
+       "pivot": {
+        "xyz": [-0.15, 0.04, 1.42]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0]
+       ],
+       "keys2": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0.35, 0, 0, 0, 0, 0, 0],
+        [0.4, 0, 0, 0, 0, 0, -0.004],
+        [0.54, 0, 0, 0, 0, 0, 0],
+        [1.05, 0, 0, 0, 0, 0, 0],
+        [1.1, 0, 0, 0, 0, 0, -0.004],
+        [1.24, 0, 0, 0, 0, 0, 0],
+        [1.75, 0, 0, 0, 0, 0, 0],
+        [1.8, 0, 0, 0, 0, 0, -0.004],
+        [1.94, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "zoom": 0.7,
+     "clear_parts": [
+      "Clavicle.r"
+     ],
+     "lit": [
+      "Clavicle.r"
+     ],
+     "hurt": [
+      "Worn collarbone tip"
+     ],
+     "pulse": 1.2,
+     "blobs": [
+      {
+       "name": "Worn collarbone tip",
+       "at": {
+        "part": "Clavicle.r",
+        "at": [0.03, 0.6, 0.8],
+        "group": 0
+       },
+       "size": [0.009, 0.009, 0.009],
+       "kind": "disc",
+       "grow": [0.2, 1.2]
+      }
+     ],
+     "pin": {
+      "part": "Clavicle.r",
+      "at": [0.03, 0.6, 0.8]
+     },
+     "chart_t": 1.6,
+     "focus": {
+      "part": "Clavicle.r",
+      "at": [0.03, 0.6, 0.8]
+     },
+     "organ": {
+      "notes": [
+       {
+        "text": "DISTAL CLAVICLE\nthe collarbone's outer tip",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Clavicle.r",
+          "at": [0.03, 0.6, 0.8]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "HEAVY PRESSES\nagain and again",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Clavicle.r",
+          "at": [0.03, 0.6, 0.8]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Send this to the friend who plays through the pain."
+  ],
+  "grid_title": "GUESS THE SPORT, ROUND 3",
+  "why": "Baseball pitching: repeated hard throwing can tear the ulnar collateral ligament (UCL), the ligament on the inner side of the elbow. Shin splints: medial tibial stress syndrome, pain along the inner edge of the tibia from overload, as when running increases too quickly. Dancing: rolling over the outer foot, on tiptoe, can crack the shaft of the fifth metatarsal, a spiral break that some sources call a dancer's fracture (others use that name for a break at the base). Spondylolysis: a stress fracture of the pars interarticularis, the thin bridge of bone at the back of a vertebra, most often L5, common in sports that arch the back repeatedly, such as gymnastics. Weightlifter's shoulder: distal clavicle osteolysis, a slow breakdown of the outer end of the collarbone at the AC joint that may come from repeated heavy loading, as in weightlifting.",
+  "hashtags": [
+   "#anatomy",
+   "#sportsmedicine",
+   "#physicaltherapy",
+   "#athletictraining",
+   "#anatomyandphysiology"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/ulnar-collateral-ligament-injuries/",
+   "https://www.orthoinfo.org/en/diseases--conditions/shin-splints/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK470402/",
+   "https://my.clevelandclinic.org/health/diseases/spondylolysis",
+   "https://www.ncbi.nlm.nih.gov/books/NBK538327/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who plays through the pain 🏅",
+  "music": "lofi-3",
+  "caption_first": "Guess the sport from the injury, round 3: 5 more, each shown on the 3D body. Comment your score 🏅",
+  "caption_extra": "Follow for the next round",
+  "line_gap": 0.32,
+  "flash_close": true,
+  "caption_clear": true,
+  "value": true,
+  "goal": "study",
+  "end_seconds": 1.0
+ }
+]
