@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-19T18:07:21+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50518317466",
+ "generated_at": "2026-12-19T18:07:46+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50521445289",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 56,
- "total": 311,
+ "unused": 58,
+ "total": 313,
  "posted": 255,
  "ramp": [
   [
@@ -29,7 +29,7 @@
    ],
    "from": "2026-11-07",
    "cycle": null,
-   "posted": 37
+   "posted": 38
   },
   "formats": {
    "slots": [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 124
+   "posted": 125
   }
  },
  "banks": {
@@ -71,11 +71,11 @@
   },
   "spine": {
    "total": 14,
-   "unused": 4
+   "unused": 5
   },
   "hand": {
    "total": 16,
-   "unused": 6
+   "unused": 7
   },
   "shoulder": {
    "total": 7,
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-19",
    "until": "2026-12-23",
-   "left": 46,
+   "left": 45,
    "make_more": false
   },
   {
@@ -116,7 +116,7 @@
    ],
    "date": "2026-12-18",
    "until": "2026-12-22",
-   "left": 1,
+   "left": 0,
    "make_more": true
   },
   {
@@ -570,10 +570,10 @@
   {
    "slot": "2026-12-20T20:00:00-05:00",
    "day": 254,
-   "id": "spine-10",
-   "organ": "spine",
-   "title": "The Spine",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-2000-spine-10.mp4",
+   "id": "dd-onetake-grow",
+   "organ": null,
+   "title": "How a muscle actually grows. One take.",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-2000-dd-onetake-grow.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -583,10 +583,10 @@
   {
    "slot": "2026-12-21T09:30:00-05:00",
    "day": 255,
-   "id": "hand-10",
-   "organ": "hand",
-   "title": "The Hand",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-0930-hand-10.mp4",
+   "id": "fmt-types-106",
+   "organ": null,
+   "title": "Your funny bone isn't a bone: it's a nerve",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-0930-fmt-types-106.mp4",
    "platforms": [
     "instagram",
     "tiktok"
