@@ -1,0 +1,672 @@
+[
+ {
+  "id": "fmt-types-141",
+  "scene": "parts",
+  "experiment": "guess the cause",
+  "sports": true,
+  "for": "Athletes, coaches and A&P, PT and athletic-training students: round 4 of the guessing game that did best on Dec 19 (fmt-types-111). Viewers type their guess and their score; each reveal teaches the structure and how it gets hurt. They send it to the training partner who thinks they'd get all five, and the closing chart is a screenshot of all five.",
+  "title": "Guess the sport from the injury, round 4: 5 more",
+  "question": "How many did you get? Comment your score.",
+  "hook": "Guess the sport from the injury. Round four: five new ones.",
+  "hook_title": "GUESS THE SPORT, ROUND 4",
+  "intro": "5 injuries, 5 sports.",
+  "skip_intro": true,
+  "flash": [
+   "mallet",
+   "breast",
+   "footy",
+   "tleg"
+  ],
+  "flash_mystery": [
+   "mallet",
+   "breast",
+   "footy",
+   "tleg"
+  ],
+  "types": [
+   {
+    "name": "mallet",
+    "label": "FINGERTIP TENDON",
+    "label2": "BASEBALL FINGER",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Baseball finger",
+     "mallet finger"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Fingertip tendon, torn: the tip droops and won't straighten.",
+     "Which sport?",
+     "Baseball finger, also called mallet finger. A ball jams the tip of a straight finger,",
+     "and the tendon that straightens it [tears](tˈɛɹz)."
+    ],
+    "show": {
+     "model": "hand",
+     "orient": [15, -25, -15],
+     "frame": [
+      [-0.3, -0.1, 0.7],
+      [-0.22, -0.01, 0.86]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Distal phalanx of third finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [-0.2851, -0.0809, 0.7099]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.16, -40, 0, 0],
+        [1.6, -40, 0, 0]
+       ],
+       "axes": {
+        "x": [
+         {
+          "part": "Second metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Fifth metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         }
+        ],
+        "z": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Capitate bone.r",
+          "at": [0.5, 0.5, 0.5],
+          "snap": false
+         }
+        ]
+       }
+      }
+     ],
+     "lit": [
+      "Distal phalanx of third finger of hand.r"
+     ],
+     "hurt": [
+      "Distal phalanx of third finger of hand.r"
+     ],
+     "pin": {
+      "part": "Distal phalanx of third finger of hand.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "focus": {
+      "xyz": [-0.2851, -0.0809, 0.7099]
+     },
+     "zoom": 0.4,
+     "chart_t": 1.0,
+     "clear_parts": [
+      "Distal phalanx of third finger of hand.r"
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "EXTENSOR TENDON\nof the fingertip",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 0.5]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "A BALL JAMS\nthe fingertip",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 0.5]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "breast",
+    "label": "INSIDE OF THE KNEE",
+    "label2": "BREASTSTROKE",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Breaststroke",
+     "inner knee ligament"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Inside of the knee, pain near the ligament.",
+     "Which sport?",
+     "Breaststroke. The whip kick loads the inside of the knee,",
+     "where the MCL is often the source of the pain."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Patella.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [0, 0, -40],
+     "frame": [
+      [-0.14, -0.02, 0.33],
+      [-0.03, 0.07, 0.56]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [-0.105, 0.03, 0.435]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.25, 0, 12, 0],
+        [1.3, 0, 12, 0],
+        [2.3, 0, 5, 0]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "MCL",
+       "from": {
+        "part": "Femur.r",
+        "at": [1.0, 0.45, 0.065]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [1.0, 0.4, 0.8]
+       },
+       "width": 0.016,
+       "thick": 0.0025
+      }
+     ],
+     "lit": [
+      "MCL"
+     ],
+     "hurt": [
+      "MCL"
+     ],
+     "pin": {
+      "part": "MCL",
+      "at": [0.5, 0.5, 0.55]
+     },
+     "zoom": 0.55,
+     "clear_parts": [
+      "MCL"
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "MCL\ninside of the knee",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Femur.r",
+          "at": [1.0, 0.45, 0.065]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "THE WHIP KICK",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Femur.r",
+          "at": [1.0, 0.45, 0.065]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "footy",
+    "label": "FRONT OF ANKLE",
+    "label2": "SOCCER",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Footballer's",
+     "ankle, bone spurs"
+    ],
+    "sound": "none",
+    "lines": [
+     "Front of the ankle, bone spurs pinching.",
+     "Which sport?",
+     "Soccer. It's called footballer's ankle: spurs linked to years of kicking",
+     "can pinch soft tissue when your foot bends up."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "Navicular bone.r",
+      "Cuboid bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [0, 0, 90],
+     "frame": [
+      [-0.15, -0.135, 0.0],
+      [-0.03, 0.095, 0.2]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [0.5, 0.5, 0.6],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.9, 0, 0, 0],
+        [1.3, -18, 0, 0],
+        [1.8, 0, 0, 0],
+        [2.2, -18, 0, 0],
+        [2.7, 0, 0, 0]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Shin spur",
+       "at": {
+        "xyz": [-0.07, 0.0165, 0.094]
+       },
+       "size": [0.006, 0.003, 0.004],
+       "kind": "spur",
+       "grow": [0.1, 0.8]
+      },
+      {
+       "name": "Talus spur",
+       "at": {
+        "xyz": [-0.072, 0.0135, 0.074],
+        "group": 1
+       },
+       "size": [0.006, 0.003, 0.004],
+       "kind": "spur",
+       "grow": [0.1, 0.8]
+      }
+     ],
+     "hurt": [
+      "Shin spur",
+      "Talus spur"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "xyz": [-0.07, 0.012, 0.09]
+     },
+     "focus": {
+      "xyz": [-0.071, 0.016, 0.084]
+     },
+     "zoom": 0.4,
+     "chart_t": 1.6,
+     "chart_frame": [
+      [-0.15, -0.135, 0.0],
+      [-0.03, 0.095, 0.15]
+     ],
+     "clear_parts": [
+      "Shin spur",
+      "Talus spur"
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "ANTERIOR ANKLE\nbone spurs",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.07, 0.012, 0.09]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "REPEATED KICKING\nfor years",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.07, 0.012, 0.09]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "tleg",
+    "label": "CALF MUSCLE",
+    "label2": "TENNIS LEG",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Tennis leg",
+     "calf muscle tear"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Calf muscle, torn on its inner side.",
+     "Which sport?",
+     "Tennis leg. A sudden stretch, knee straight, foot pulled up,",
+     "can [tear](tˈɛɹ) the inner head of the gastrocnemius."
+    ],
+    "show": {
+     "model": "hamstring",
+     "orient": [0, 0, 160],
+     "frame": [
+      [-0.16, -0.06, 0.12],
+      [0.0, 0.1, 0.5]
+     ],
+     "ghost": [
+      "Lateral head of gastrocnemius muscle.r",
+      "Long head of biceps femoris muscle.r",
+      "Rectus femoris muscle.r",
+      "Semimembranosus muscle.r",
+      "Semitendinosus muscle.r",
+      "Short head of biceps femoris muscle.r"
+     ],
+     "pin": {
+      "part": "Medial head of gastrocnemius muscle.r",
+      "at": [0.5, 1.0, 0.1]
+     },
+     "focus": {
+      "part": "Medial head of gastrocnemius muscle.r",
+      "at": [0.5, 0.5, 0.35]
+     },
+     "zoom": 0.6,
+     "lit": [
+      "Medial head of gastrocnemius muscle.r"
+     ],
+     "hurt": [
+      "Medial head of gastrocnemius muscle.r"
+     ],
+     "pulse": 1.2,
+     "chart_t": 1.0,
+     "clear_parts": [
+      "Medial head of gastrocnemius muscle.r"
+     ],
+     "tears": [
+      {
+       "part": "Medial head of gastrocnemius muscle.r",
+       "at": {
+        "part": "Medial head of gastrocnemius muscle.r",
+        "at": [0.5, 0.6, 0.45]
+       },
+       "normal": [0, 0, 1],
+       "gap": 0.005,
+       "delay": 0.1
+      }
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "MEDIAL GASTROCNEMIUS\ninner calf muscle",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Medial head of gastrocnemius muscle.r",
+          "at": [0.5, 1.0, 0.1]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "A SUDDEN STRETCH\nknee straight",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Medial head of gastrocnemius muscle.r",
+          "at": [0.5, 1.0, 0.1]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "ham",
+    "label": "BACK OF THE THIGH",
+    "label2": "SPRINTING",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Hamstring tear",
+     "sprinting"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Back of the thigh, a muscle torn mid-stride.",
+     "Which sport?",
+     "Sprinting. Running flat out",
+     "can [tear](tˈɛɹ) a hamstring, one of the muscles at the back of your thigh."
+    ],
+    "show": {
+     "model": "hamstring",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Long head of biceps femoris muscle.r",
+      "Short head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r"
+     ],
+     "orient": [0, 0, 190],
+     "frame": [
+      [-0.16, -0.06, 0.4],
+      [0.0, 0.1, 0.92]
+     ],
+     "tears": [
+      {
+       "part": "Long head of biceps femoris muscle.r",
+       "at": {
+        "part": "Long head of biceps femoris muscle.r",
+        "at": [0.5, 0.6, 0.55]
+       },
+       "normal": [0.15, 0, 1],
+       "gap": 0.005,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "Long head of biceps femoris muscle.r"
+     ],
+     "hurt": [
+      "Long head of biceps femoris muscle.r"
+     ],
+     "ghost": [
+      "Short head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r"
+     ],
+     "pin": {
+      "part": "Long head of biceps femoris muscle.r",
+      "at": [0.5, 1.0, 0.55]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.0,
+     "clear_parts": [
+      "Long head of biceps femoris muscle.r"
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "HAMSTRING\nback of the thigh",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Long head of biceps femoris muscle.r",
+          "at": [0.5, 1.0, 0.55]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "RUNNING FLAT OUT",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Long head of biceps femoris muscle.r",
+          "at": [0.5, 1.0, 0.55]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Send this to the training partner who thinks they'd get all five."
+  ],
+  "grid_title": "GUESS THE SPORT, ROUND 4",
+  "why": "Baseball finger (mallet finger): the extensor tendon that straightens the fingertip tears, usually when a ball strikes the tip of a straight finger; the tip droops and cannot straighten on its own. Breaststroker's knee: pain on the inside of the knee from the whip kick, which loads the inside of the knee; the medial collateral ligament (MCL) is often the source of the pain. Footballer's ankle: bone spurs on the front of the ankle (anterior ankle impingement), linked to repeated kicking, which pinch soft tissue when the foot bends up. Tennis leg: a tear of the medial head of the gastrocnemius, the calf muscle, from a sudden stretch with the knee straight and the foot pulled up. Hamstring tear: running flat out can tear a hamstring muscle at the back of the thigh; sprinting is a classic cause.",
+  "hashtags": [
+   "#anatomy",
+   "#sportsmedicine",
+   "#physicaltherapy",
+   "#athletictraining",
+   "#anatomyandphysiology"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/mallet-finger-baseball-finger/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK513226/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK546623/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK430684/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the training partner who thinks they'd get all five 🥇",
+  "music": "lofi-5",
+  "caption_first": "Guess the sport from the injury, round 4: 5 more, each shown on the 3D body. Comment your score 🥇",
+  "caption_extra": "Follow for the next round",
+  "line_gap": 0.32,
+  "flash_close": true,
+  "caption_clear": true,
+  "value": true,
+  "goal": "study",
+  "end_seconds": 1.0
+ }
+]
