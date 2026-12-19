@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-19T22:00:39+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50545080140",
+ "generated_at": "2026-12-19T22:01:36+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50545162072",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -29,7 +29,7 @@
    ],
    "from": "2026-11-07",
    "cycle": null,
-   "posted": 38
+   "posted": 37
   },
   "formats": {
    "slots": [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 125
+   "posted": 126
   }
  },
  "banks": {
@@ -103,7 +103,7 @@
    ],
    "date": "2026-12-19",
    "until": "2026-12-23",
-   "left": 47,
+   "left": 46,
    "make_more": false
   },
   {
@@ -117,7 +117,7 @@
    ],
    "date": "2026-12-18",
    "until": "2026-12-22",
-   "left": 1,
+   "left": 2,
    "make_more": true
   },
   {
@@ -538,10 +538,10 @@
   {
    "slot": "2026-12-20T12:30:00-05:00",
    "day": 251,
-   "id": "fmt-types-60",
+   "id": "fmt-types-137",
    "organ": null,
-   "title": "Medial vs lateral: 6 direction traps you'll never fall for again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-1230-fmt-types-60.mp4",
+   "title": "Top 5 most painful tendons to tear, part 2 (our ranking)",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-1230-fmt-types-137.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -578,10 +578,10 @@
   {
    "slot": "2026-12-20T20:00:00-05:00",
    "day": 254,
-   "id": "dd-onetake-grow",
+   "id": "fmt-types-136",
    "organ": null,
-   "title": "How a muscle actually grows. One take.",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-2000-dd-onetake-grow.mp4",
+   "title": "Every way you can break your leg, part 2: 6 more",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-2000-fmt-types-136.mp4",
    "platforms": [
     "instagram",
     "tiktok"
