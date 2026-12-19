@@ -224,7 +224,7 @@ DRAFTS = [
     draft("rotator-cuff", "PT students: the rotator cuff in 1 caption ↓",
           "The 4 rotator cuff muscles: SITS 💪\n"
           "Together they hold the head of the humerus in the shallow shoulder socket.",
-          ["Supraspinatus: helps lift the arm out to the side (abduction); suprascapular nerve; its tendon is the one torn most often",
+          ["Supraspinatus: helps lift the arm out to the side (abduction); suprascapular nerve",
            "Infraspinatus: turns the arm outward (lateral rotation); suprascapular nerve",
            "Teres minor: turns the arm outward (lateral rotation); axillary nerve",
            "Subscapularis: turns the arm inward (medial rotation); upper and lower subscapular nerves",
@@ -256,8 +256,7 @@ DRAFTS = [
           ["OpenStax Anatomy and Physiology 2e, 19.1 Heart Anatomy", "StatPearls: Physiology, Cardiac"],
           "Nursing, A&P and pre-med students before the cardiovascular exam; they send it to a cardio study partner."),
     draft("brachial-plexus", "Pre-med students: the brachial plexus, finally simple ↓",
-          "The brachial plexus in order: Roots, Trunks, Divisions, Cords, Branches 🧠\n"
-          "A popular mnemonic: \"Randy Travis Drinks Cold Beer\"",
+          "The brachial plexus in order: Roots, Trunks, Divisions, Cords, Branches 🧠",
           ["Roots: C5 to T1, the front (anterior) branches of those spinal nerves",
            "Trunks: superior (C5, C6), middle (C7), inferior (C8, T1)",
            "Divisions: each trunk splits into an anterior and a posterior division (6 in all)",
