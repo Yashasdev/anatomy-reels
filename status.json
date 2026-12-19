@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-19T18:07:46+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50521445289",
+ "generated_at": "2026-12-19T22:01:36+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50545162072",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -29,7 +29,7 @@
    ],
    "from": "2026-11-07",
    "cycle": null,
-   "posted": 38
+   "posted": 37
   },
   "formats": {
    "slots": [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 125
+   "posted": 126
   }
  },
  "banks": {
@@ -95,14 +95,15 @@
    "series": "types",
    "kind": "formats",
    "post": "fmt-types-96",
-   "views": 3634,
-   "baseline": 528,
+   "views": 14462,
+   "baseline": 551,
    "by": [
+    "shares",
     "views"
    ],
    "date": "2026-12-19",
    "until": "2026-12-23",
-   "left": 45,
+   "left": 46,
    "make_more": false
   },
   {
@@ -116,7 +117,7 @@
    ],
    "date": "2026-12-18",
    "until": "2026-12-22",
-   "left": 0,
+   "left": 2,
    "make_more": true
   },
   {
@@ -130,7 +131,7 @@
    ],
    "date": "2026-12-15",
    "until": "2026-12-19",
-   "left": 9,
+   "left": 10,
    "make_more": false
   }
  ],
@@ -472,7 +473,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-19T16:00:00-05:00",
@@ -486,7 +490,11 @@
     "tiktok",
     "youtube"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ]
   },
   {
    "slot": "2026-12-19T18:00:00-05:00",
@@ -530,10 +538,10 @@
   {
    "slot": "2026-12-20T12:30:00-05:00",
    "day": 251,
-   "id": "fmt-types-60",
+   "id": "fmt-types-137",
    "organ": null,
-   "title": "Medial vs lateral: 6 direction traps you'll never fall for again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-1230-fmt-types-60.mp4",
+   "title": "Top 5 most painful tendons to tear, part 2 (our ranking)",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-1230-fmt-types-137.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -570,10 +578,10 @@
   {
    "slot": "2026-12-20T20:00:00-05:00",
    "day": 254,
-   "id": "dd-onetake-grow",
+   "id": "fmt-types-136",
    "organ": null,
-   "title": "How a muscle actually grows. One take.",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-2000-dd-onetake-grow.mp4",
+   "title": "Every way you can break your leg, part 2: 6 more",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-2000-fmt-types-136.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -595,32 +603,32 @@
   }
  ],
  "metrics": {
-  "updated_at": "2026-12-19T16:04:17Z",
+  "updated_at": "2026-12-19T22:00:33Z",
   "totals": {
-   "views": 8359570,
-   "reactions": 366362,
-   "comments": 8533,
-   "shares": 44010,
-   "saves": 29113
+   "views": 8427051,
+   "reactions": 369398,
+   "comments": 8662,
+   "shares": 44303,
+   "saves": 29161
   },
   "by_platform": [
    {
     "platform": "instagram",
-    "posts": 243,
-    "views": 3665837,
+    "posts": 245,
+    "views": 3676770,
     "watched": 23.6,
-    "watch_samples": 204
+    "watch_samples": 206
    },
    {
     "platform": "tiktok",
-    "posts": 245,
-    "views": 4618297,
-    "watched": 22.0,
-    "watch_samples": 222
+    "posts": 247,
+    "views": 4674845,
+    "watched": 22.1,
+    "watch_samples": 224
    },
    {
     "platform": "youtube",
-    "posts": 141,
+    "posts": 142,
     "views": 75436,
     "watched": null,
     "watch_samples": 0

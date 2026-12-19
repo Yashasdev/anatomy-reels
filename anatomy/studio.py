@@ -552,7 +552,8 @@ def promotable(indexes: dict[str, list[dict]], hist: list[dict], approved: set[s
             free = not v.get("hold") or v["id"] in approved or (v.get("release_on_hit") and v["release_on_hit"] in hot)
             if fmt in want and v["id"] not in used and free and not series.is_trial(v):
                 out.append({**v, "_fmt": fmt, "_hot": run in hot})
-    return sorted(out, key=lambda v: (not v["_hot"], not is_value(v), order_key(v)))  # hot, value (value_order), release
+    late = set(decisions().get("deprioritize", []))  # weak performers go last (Dec 19, 2026)
+    return sorted(out, key=lambda v: (not v["_hot"], v["id"] in late, not is_value(v), order_key(v)))
 
 
 def goal_of(v: dict, study: set[str] = frozenset()) -> str:
@@ -772,7 +773,10 @@ def promote_pass(state: dict, now: datetime | None = None) -> None:
     pinned += sports_cap_pairs(decisions(), vids, hist, now, {**pending, **dict(pinned)}, {i for _, i in pinned})
     for slot, vid in pinned:
         pending[slot] = vid
-    vids = [v for v in vids if v["id"] not in {vid for _, vid in pinned}]
+    # a video pinned to a later slot is saved for it, not used earlier by the automatic picks (Dec 19, 2026: one
+    # sports-style video a day, spaced by pins). A pin whose slot has passed no longer reserves anything.
+    later = {i for slot, ids in decisions().get("pins", {}).items() if datetime.fromisoformat(slot) > now for i in ids}
+    vids = [v for v in vids if v["id"] not in {vid for _, vid in pinned} and v["id"] not in later]
     coming = any(j["kind"] == "deepdive" and j["status"] in ("waiting", "rendering") for j in jobs())
     experiments = {v["id"] for n in indexes for v in indexes[n] if v.get("experiment")} | set(decisions().get("experiments", []))
     avoid = set(decisions().get("avoid_slots", [])) | set(decisions().get("pins", {}))

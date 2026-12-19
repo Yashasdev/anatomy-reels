@@ -4212,18 +4212,20 @@
   {
     "slot": "2026-12-20T12:30:00-05:00",
     "day": 251,
-    "id": "fmt-types-60",
+    "id": "fmt-types-137",
     "organ": null,
-    "title": "Medial vs lateral: 6 direction traps you'll never fall for again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-1230-fmt-types-60.mp4",
-    "video_seconds": 76.07,
+    "title": "Top 5 most painful tendons to tear, part 2 (our ranking)",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-1230-fmt-types-137.mp4",
+    "video_seconds": 74.53,
     "buffer": {
       "instagram": "6b26c7ba8853afb10bda44d8",
       "tiktok": "6b26c7bb8853afb10bda44db"
     },
     "kind": "formats",
     "format": "types",
-    "music": "lofi-5"
+    "music": "ambient-3",
+    "promoted": "2026-12-19",
+    "replaced": "fmt-types-60"
   },
   {
     "slot": "2026-12-20T16:00:00-05:00",
@@ -4261,19 +4263,20 @@
   {
     "slot": "2026-12-20T20:00:00-05:00",
     "day": 254,
-    "id": "dd-onetake-grow",
+    "id": "fmt-types-136",
     "organ": null,
-    "title": "How a muscle actually grows. One take.",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-2000-dd-onetake-grow.mp4",
-    "video_seconds": 50.15,
+    "title": "Every way you can break your leg, part 2: 6 more",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-2000-fmt-types-136.mp4",
+    "video_seconds": 74.47,
     "buffer": {
       "instagram": "6b26c7c2425e7504c44e1abb",
       "tiktok": "6b26c7c3544619e160b167e2"
     },
-    "kind": "deepdive",
-    "music": "drone-A",
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-2",
     "promoted": "2026-12-19",
-    "replaced": "spine-10"
+    "replaced": "dd-onetake-grow"
   },
   {
     "slot": "2026-12-21T09:30:00-05:00",
