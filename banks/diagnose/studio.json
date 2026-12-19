@@ -14130,5 +14130,497 @@
   "caption_extra": "Save this for your clinicals 📌 Follow for tomorrow's case 👀",
   "title": "Diagnose this",
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
+ },
+ {
+  "id": "fmt-diagnose-41",
+  "subtitle": "The jumper's sore spot",
+  "for": "Volleyball and basketball players (and the people who play with them), plus nursing, PT, athletic-training and A&P students (jumper's knee vs runner's knee is a classic exam pair). Players send it to the teammate who rubs the bottom of their kneecap after every game (help: it names the spot), and students send it to their study group before the musculoskeletal exam.",
+  "hook_title": "A VOLLEYBALL PLAYER WITH PAIN JUST BELOW THE KNEECAP",
+  "lines": {
+   "case": [
+    "A college volleyball player jumps hundreds of times a week.",
+    "Now the bottom edge of the kneecap hurts after landing."
+   ],
+   "ask": [
+    "Where is the problem?",
+    "Comment your answer."
+   ],
+   "reveal": [
+    "It's B, the [patellar](pətˈɛlɚ) tendon, where it starts at the bottom of the kneecap.",
+    "All those jumps and landings overload it, and it gets sore.",
+    "That's jumper's knee."
+   ],
+   "trap": [
+    "The kneecap is the trap.",
+    "Runner's knee aches around or under the kneecap,",
+    "not at the tendon below it."
+   ],
+   "send": [
+    "Send this to the teammate who rubs their knee after every game."
+   ],
+   "close": [
+    "Save this for your clinicals.",
+    "Follow for tomorrow's case."
+   ]
+  },
+  "question": "Where is the problem?",
+  "choices": [
+   "Meniscus",
+   "Patellar tendon",
+   "Kneecap (patella)",
+   "Shin bone growth plate"
+  ],
+  "answer": "B",
+  "trap": "C",
+  "symptom_label": "PAIN AT THE BOTTOM OF THE KNEECAP",
+  "answer_label": "PATELLAR TENDON",
+  "trap_label": "TRAP: KNEECAP (RUNNER'S KNEE)",
+  "shows": {
+   "case": {
+    "model": "knee",
+    "parts": [
+     "Femur.r",
+     "Tibia.r",
+     "Fibula.r",
+     "Patella.r"
+    ],
+    "orient": [
+     0,
+     0,
+     70
+    ],
+    "frame": [
+     [
+      -0.14,
+      -0.03,
+      0.3
+     ],
+     [
+      -0.03,
+      0.07,
+      0.58
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Tibia.r",
+       "Fibula.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.088,
+        0.028,
+        0.455
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.8,
+        50,
+        0,
+        0
+       ],
+       [
+        1.6,
+        0,
+        0,
+        0
+       ],
+       [
+        2.4000000000000004,
+        50,
+        0,
+        0
+       ]
+      ]
+     },
+     {
+      "parts": [
+       "Patella.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.088,
+        0.028,
+        0.455
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0.0,
+        0,
+        0
+       ],
+       [
+        0.8,
+        35.0,
+        0,
+        0
+       ],
+       [
+        1.6,
+        0.0,
+        0,
+        0
+       ],
+       [
+        2.4000000000000004,
+        35.0,
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "bands": [
+     {
+      "name": "Patellar tendon",
+      "from": {
+       "part": "Patella.r",
+       "at": [
+        0.5,
+        0.2,
+        0.0
+       ]
+      },
+      "to": {
+       "part": "Tibia.r",
+       "at": [
+        0.42,
+        0.0,
+        0.86
+       ]
+      },
+      "width": 0.022,
+      "thick": 0.0045
+     }
+    ],
+    "pin": {
+     "part": "pain",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "part": "Patellar tendon",
+     "at": [
+      0.5,
+      0.0,
+      0.85
+     ]
+    },
+    "zoom": 0.5,
+    "blobs": [
+     {
+      "name": "pain",
+      "at": {
+       "part": "Patellar tendon",
+       "at": [
+        0.5,
+        0.0,
+        0.85
+       ]
+      },
+      "size": [
+       0.009,
+       0.009,
+       0.009
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "hurt": [
+     "pain"
+    ],
+    "pulse": 1.4
+   },
+   "question": {
+    "model": "knee",
+    "parts": [
+     "Femur.r",
+     "Tibia.r",
+     "Fibula.r",
+     "Patella.r"
+    ],
+    "orient": [
+     0,
+     0,
+     60
+    ],
+    "frame": [
+     [
+      -0.14,
+      -0.03,
+      0.3
+     ],
+     [
+      -0.03,
+      0.07,
+      0.58
+     ]
+    ],
+    "bands": [
+     {
+      "name": "Patellar tendon",
+      "from": {
+       "part": "Patella.r",
+       "at": [
+        0.5,
+        0.2,
+        0.0
+       ]
+      },
+      "to": {
+       "part": "Tibia.r",
+       "at": [
+        0.42,
+        0.0,
+        0.86
+       ]
+      },
+      "width": 0.022,
+      "thick": 0.0045
+     }
+    ],
+    "pin": {
+     "part": "Patellar tendon",
+     "at": [
+      0.5,
+      0.0,
+      0.85
+     ]
+    },
+    "focus": {
+     "part": "Patellar tendon",
+     "at": [
+      0.5,
+      0.0,
+      0.85
+     ]
+    },
+    "zoom": 0.55
+   },
+   "answer": {
+    "model": "knee",
+    "parts": [
+     "Femur.r",
+     "Tibia.r",
+     "Fibula.r",
+     "Patella.r"
+    ],
+    "orient": [
+     0,
+     0,
+     60
+    ],
+    "frame": [
+     [
+      -0.14,
+      -0.03,
+      0.3
+     ],
+     [
+      -0.03,
+      0.07,
+      0.58
+     ]
+    ],
+    "bands": [
+     {
+      "name": "Patellar tendon",
+      "from": {
+       "part": "Patella.r",
+       "at": [
+        0.5,
+        0.2,
+        0.0
+       ]
+      },
+      "to": {
+       "part": "Tibia.r",
+       "at": [
+        0.42,
+        0.0,
+        0.86
+       ]
+      },
+      "width": 0.022,
+      "thick": 0.0045
+     }
+    ],
+    "lit": [
+     "Patellar tendon"
+    ],
+    "hurt": [
+     "Patellar tendon"
+    ],
+    "pin": {
+     "part": "Patellar tendon",
+     "at": [
+      0.5,
+      0.0,
+      0.85
+     ]
+    },
+    "zoom": 0.5
+   },
+   "trap": {
+    "model": "knee",
+    "parts": [
+     "Femur.r",
+     "Tibia.r",
+     "Fibula.r",
+     "Patella.r"
+    ],
+    "orient": [
+     0,
+     0,
+     40
+    ],
+    "frame": [
+     [
+      -0.14,
+      -0.03,
+      0.3
+     ],
+     [
+      -0.03,
+      0.07,
+      0.58
+     ]
+    ],
+    "bands": [
+     {
+      "name": "Patellar tendon",
+      "from": {
+       "part": "Patella.r",
+       "at": [
+        0.5,
+        0.2,
+        0.0
+       ]
+      },
+      "to": {
+       "part": "Tibia.r",
+       "at": [
+        0.42,
+        0.0,
+        0.86
+       ]
+      },
+      "width": 0.022,
+      "thick": 0.0045
+     }
+    ],
+    "lit": [
+     "Patella.r"
+    ],
+    "hurt": [
+     "Patella.r"
+    ],
+    "pin": {
+     "part": "Patella.r",
+     "at": [
+      0.5,
+      0.0,
+      0.5
+     ]
+    },
+    "zoom": 0.5
+   },
+   "send": {
+    "model": "knee",
+    "parts": [
+     "Femur.r",
+     "Tibia.r",
+     "Fibula.r",
+     "Patella.r"
+    ],
+    "orient": [
+     0,
+     0,
+     70
+    ],
+    "frame": [
+     [
+      -0.14,
+      -0.03,
+      0.3
+     ],
+     [
+      -0.03,
+      0.07,
+      0.58
+     ]
+    ],
+    "bands": [
+     {
+      "name": "Patellar tendon",
+      "from": {
+       "part": "Patella.r",
+       "at": [
+        0.5,
+        0.2,
+        0.0
+       ]
+      },
+      "to": {
+       "part": "Tibia.r",
+       "at": [
+        0.42,
+        0.0,
+        0.86
+       ]
+      },
+      "width": 0.022,
+      "thick": 0.0045
+     }
+    ],
+    "lit": [
+     "Patellar tendon"
+    ],
+    "pin": {
+     "part": "Patellar tendon",
+     "at": [
+      0.5,
+      0.0,
+      0.85
+     ]
+    },
+    "zoom": 0.6
+   }
+  },
+  "why": "Pain at the bottom edge of the kneecap, where the patellar tendon starts, brought on by jumping and landing, is the classic picture of patellar tendinopathy (\"jumper's knee\"): repeated loading of the tendon, as in volleyball and basketball, overloads it; it is common in jumping sports. The kneecap (C) is the trap: patellofemoral pain syndrome (\"runner's knee\") is a duller ache around or under the kneecap, not focal tenderness at the tendon just below it.",
+  "hashtags": [
+   "#jumpersknee",
+   "#kneepain",
+   "#volleyball",
+   "#anatomy",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK532969/",
+   "https://www.orthoinfo.org/en/diseases--conditions/patellar-tendinitis/",
+   "https://www.orthoinfo.org/en/diseases--conditions/patellofemoral-pain-syndrome/"
+  ],
+  "send": "Send this to the teammate who rubs their knee after every game 🏐",
+  "goal": "study",
+  "caption_extra": "Save this for your clinicals 📌 Follow for tomorrow's case 👀",
+  "title": "Diagnose this",
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
  }
 ]

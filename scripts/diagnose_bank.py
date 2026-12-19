@@ -1781,9 +1781,66 @@ tennis_leg = {
     **STUDY,
 }
 
+# --- 41: pain at the bottom edge of the kneecap in a jumper (patellar tendinopathy, jumper's knee), the kneecap
+# (runner's knee) the trap. Dec 19. The reverse of 31: the same rendered knee blocks (fmt-types-39's tendon band), the
+# tendon's top lit as the answer, the kneecap lit as the trap.
+PATELLA_FRONT = pt("Patella.r", [0.5, 0.0, 0.5])
+jumpers = {
+    "id": "fmt-diagnose-41",
+    "subtitle": "The jumper's sore spot",
+    "for": "Volleyball and basketball players (and the people who play with them), plus nursing, PT, athletic-training "
+           "and A&P students (jumper's knee vs runner's knee is a classic exam pair). Players send it to the teammate "
+           "who rubs the bottom of their kneecap after every game (help: it names the spot), and students send it to "
+           "their study group before the musculoskeletal exam.",
+    "hook_title": "A VOLLEYBALL PLAYER WITH PAIN JUST BELOW THE KNEECAP",
+    "lines": {
+        "case": ["A college volleyball player jumps hundreds of times a week.",
+                 "Now the bottom edge of the kneecap hurts after landing."],
+        "ask": ["Where is the problem?", "Comment your answer."],
+        "reveal": ["It's B, the [patellar](pətˈɛlɚ) tendon, where it starts at the bottom of the kneecap.",
+                   "All those jumps and landings overload it, and it gets sore.",
+                   "That's jumper's knee."],
+        "trap": ["The kneecap is the trap.",
+                 "Runner's knee aches around or under the kneecap,",
+                 "not at the tendon below it."],
+        "send": ["Send this to the teammate who rubs their knee after every game."],
+        "close": CLOSE,
+    },
+    "question": "Where is the problem?",
+    "choices": ["Meniscus", "Patellar tendon", "Kneecap (patella)", "Shin bone growth plate"],
+    "answer": "B", "trap": "C",
+    "symptom_label": "PAIN AT THE BOTTOM OF THE KNEECAP",
+    "answer_label": "PATELLAR TENDON",
+    "trap_label": "TRAP: KNEECAP (RUNNER'S KNEE)",
+    "shows": {
+        "case": show("knee", parts=KNEE_PARTS, orient=[0, 0, 70], frame=OSG["frame"], moves=bends(50, n=3),
+                     bands=OSG_BAND, pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=PT_TOP, zoom=0.5,
+                     **pain(PT_TOP, 0.009)),
+        "question": show("knee", parts=KNEE_PARTS, orient=[0, 0, 60], frame=OSG["frame"], bands=OSG_BAND, pin=PT_TOP,
+                         focus=PT_TOP, zoom=0.55),
+        "answer": show("knee", parts=KNEE_PARTS, orient=[0, 0, 60], frame=OSG["frame"], bands=OSG_BAND,
+                       lit=[PT], hurt=[PT], pin=PT_TOP, zoom=0.5),
+        "trap": show("knee", parts=KNEE_PARTS, orient=[0, 0, 40], frame=OSG["frame"], bands=OSG_BAND,
+                     lit=["Patella.r"], hurt=["Patella.r"], pin=PATELLA_FRONT, zoom=0.5),
+        "send": show("knee", parts=KNEE_PARTS, orient=[0, 0, 70], frame=OSG["frame"], bands=OSG_BAND, lit=[PT],
+                     pin=PT_TOP, zoom=0.6),
+    },
+    "why": "Pain at the bottom edge of the kneecap, where the patellar tendon starts, brought on by jumping and "
+           "landing, is the classic picture of patellar tendinopathy (\"jumper's knee\"): repeated loading of the "
+           "tendon, as in volleyball and basketball, overloads it; it is common in jumping sports. The "
+           "kneecap (C) is the trap: patellofemoral pain syndrome (\"runner's knee\") is a duller ache around or "
+           "under the kneecap, not focal tenderness at the tendon just below it.",
+    "hashtags": ["#jumpersknee", "#kneepain", "#volleyball", "#anatomy", "#physicaltherapy"],
+    "sources": ["https://www.ncbi.nlm.nih.gov/books/NBK532969/",
+                "https://www.orthoinfo.org/en/diseases--conditions/patellar-tendinitis/",
+                "https://www.orthoinfo.org/en/diseases--conditions/patellofemoral-pain-syndrome/"],
+    "send": "Send this to the teammate who rubs their knee after every game 🏐",
+    **STUDY,
+}
+
 items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles, runners_knee, shin,
          impingement, pop, groin, rolled, funny, itband,
-         scaphoid, locking, golfer, osgood, spot, sciatica, kneecap, separated, skier, tennis_leg]
+         scaphoid, locking, golfer, osgood, spot, sciatica, kneecap, separated, skier, tennis_leg, jumpers]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)
