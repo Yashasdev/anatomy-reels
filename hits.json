@@ -1174,13 +1174,13 @@
    "title": "Sphenoid vs ethmoid: 8 skull bone names you'll never mix up again",
    "kind": "formats",
    "format": "types",
-   "age_hours": 15.9,
-   "views": 235,
-   "baseline": 2467,
-   "shares": 13,
-   "reach": 353,
-   "share_rate": 0.0368,
-   "share_baseline": 0.0049,
+   "age_hours": 39.0,
+   "views": 347,
+   "baseline": 1920,
+   "shares": 15,
+   "reach": 433,
+   "share_rate": 0.0346,
+   "share_baseline": 0.0039,
    "compared_with": "types (30 posts)",
    "factor": 3,
    "by": [
@@ -1197,8 +1197,8 @@
    "platform": "tiktok",
    "title": "One snapped Achilles tendon. One take.",
    "kind": "deepdive",
-   "age_hours": 41.9,
-   "views": 417,
+   "age_hours": 65.0,
+   "views": 444,
    "baseline": 321,
    "shares": 10,
    "reach": 82,
@@ -1212,7 +1212,31 @@
    "series": "onetake",
    "date": "2026-12-18",
    "until": "2026-12-22"
+  },
+  {
+   "post": "fmt-types-96",
+   "buffer_id": "6b2237fc39263067904ae46d",
+   "day": 238,
+   "platform": "tiktok",
+   "title": "Top 5 most painful tendons to tear (our ranking)",
+   "kind": "formats",
+   "format": "types",
+   "age_hours": 41.0,
+   "views": 3634,
+   "baseline": 528,
+   "shares": 5,
+   "reach": 0,
+   "share_rate": null,
+   "share_baseline": 0.0063,
+   "compared_with": "types (30 posts)",
+   "factor": 3,
+   "by": [
+    "views"
+   ],
+   "series": "types",
+   "date": "2026-12-19",
+   "until": "2026-12-23"
   }
  ],
- "updated_at": "2026-12-18T16:57:05Z"
+ "updated_at": "2026-12-19T16:04:23Z"
 }
