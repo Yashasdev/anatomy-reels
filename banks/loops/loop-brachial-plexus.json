@@ -1,0 +1,42 @@
+{
+ "id": "loop-brachial-plexus",
+ "status": "draft",
+ "for": "Pre-med, med and PT students; they send it to the anatomy lab group before the upper limb exam.",
+ "hook": "Pre-med students: the brachial plexus, finally simple ↓",
+ "music": "lofi-12",
+ "beats": 8,
+ "scene": "draft",
+ "caption": {
+  "opener": "The brachial plexus in order: Roots, Trunks, Divisions, Cords, Branches 🧠",
+  "lists": [
+   {
+    "items": [
+     "Roots: C5 to T1, the front (anterior) branches of those spinal nerves",
+     "Trunks: superior (C5, C6), middle (C7), inferior (C8, T1)",
+     "Divisions: each trunk splits into an anterior and a posterior division (6 in all)",
+     "Cords: lateral, posterior and medial, named for where they sit around the axillary artery",
+     "Branch: musculocutaneous nerve, elbow flexors (biceps, brachialis)",
+     "Branch: axillary nerve, deltoid and teres minor",
+     "Branch: radial nerve, the extensors at the back of the arm and forearm (injury: wrist drop)",
+     "Branch: median nerve, most forearm flexors and the thumb muscles (squeezed in carpal tunnel syndrome)",
+     "Branch: ulnar nerve, most of the small muscles of the hand (injury: claw hand)"
+    ]
+   }
+  ],
+  "save": "Save this for your exam 📌",
+  "send": "Send this to your anatomy lab group",
+  "hashtags": [
+   "#anatomy",
+   "#premed",
+   "#medstudent",
+   "#brachialplexus",
+   "#anatomyandphysiology"
+  ]
+ },
+ "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+ "sources": [
+  "OpenStax Anatomy and Physiology 2e, 13.4 The Peripheral Nervous System",
+  "TeachMeAnatomy: The Brachial Plexus",
+  "StatPearls: Anatomy, Shoulder and Upper Limb, Brachial Plexus"
+ ]
+}

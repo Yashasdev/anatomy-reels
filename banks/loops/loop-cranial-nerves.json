@@ -1,0 +1,985 @@
+{
+ "id": "loop-cranial-nerves",
+ "for": "A&P, nursing and pre-med students before the nervous system exam; they save it for the mnemonics and send it to the study partner they quiz with.",
+ "hook": "A&P students: the cranial nerve mnemonic that finally stuck ↓",
+ "music": "lofi-12",
+ "beats": 8,
+ "scene": "parts",
+ "show": {
+  "model": "brain",
+  "parts": [
+   "Adenohypophysis",
+   "Amygdaloid body.l",
+   "Amygdaloid body.r",
+   "Angular gyrus.l",
+   "Angular gyrus.r",
+   "Anterior quadrangular lobule.l",
+   "Anterior quadrangular lobule.r",
+   "Biventral lobule.l",
+   "Biventral lobule.r",
+   "Caudate nucleus.l",
+   "Caudate nucleus.r",
+   "Central lobule",
+   "Cingulate gyrus (Posteroventral part*).l",
+   "Cingulate gyrus (Posteroventral part*).r",
+   "Cingulate gyrus and sulcus (Middle anterior part).l",
+   "Cingulate gyrus and sulcus (Middle anterior part).r",
+   "Cingulate gyrus and sulcus (Middle posterior part).l",
+   "Cingulate gyrus and sulcus (Middle posterior part).r",
+   "Cingulate gyrus and sulcus (Posterior dorsal part).l",
+   "Cingulate gyrus and sulcus (Posterior dorsal part).r",
+   "Corpus callosum",
+   "Culmen",
+   "Cuneus.l",
+   "Cuneus.r",
+   "Declive",
+   "Flocculus.l",
+   "Flocculus.r",
+   "Folium of vermis",
+   "Fornix.l",
+   "Fornix.r",
+   "Gracile lobule.l",
+   "Gracile lobule.r",
+   "Hippocampus.l",
+   "Hippocampus.r",
+   "Hypothalamus",
+   "Inferior colliculus.l",
+   "Inferior colliculus.r",
+   "Inferior occipital gyrus and sulcus*.l",
+   "Inferior occipital gyrus and sulcus*.r",
+   "Inferior semilunar lobule.l",
+   "Inferior semilunar lobule.r",
+   "Inferior temporal gyrus.l",
+   "Inferior temporal gyrus.r",
+   "Insula (Subcentral gyrus and ant. and post. sulci*).l",
+   "Insula (Subcentral gyrus and ant. and post. sulci*).r",
+   "Lateral occipital gyrus (Middle occipital gyrus*).l",
+   "Lateral occipital gyrus (Middle occipital gyrus*).r",
+   "Lateral occipitotemporal gyrus.l",
+   "Lateral occipitotemporal gyrus.r",
+   "Lingual gyrus.l",
+   "Lingual gyrus.r",
+   "Lingula of cerebellum",
+   "Medial occipitotemporal gyrus (Parahippocampal*).l",
+   "Medial occipitotemporal gyrus (Parahippocampal*).r",
+   "Medulla oblongata.l",
+   "Medulla oblongata.r",
+   "Midbrain.l",
+   "Midbrain.r",
+   "Middle frontal gyrus.l",
+   "Middle frontal gyrus.r",
+   "Middle temporal gyrus.l",
+   "Middle temporal gyrus.r",
+   "Neurohypophysis",
+   "Nodule of vermis",
+   "Occipital pole.l",
+   "Occipital pole.r",
+   "Opercular part of inferior frontal gyrus.l",
+   "Opercular part of inferior frontal gyrus.r",
+   "Optic chiasm.l",
+   "Optic chiasm.r",
+   "Orbital gyri (Frontomarginal gyrus and sulcus*).l",
+   "Orbital gyri (Frontomarginal gyrus and sulcus*).r",
+   "Orbital gyri.l",
+   "Orbital gyri.r",
+   "Orbital part of  inferior frontal gyrus.l",
+   "Orbital part of  inferior frontal gyrus.r",
+   "Paracentral gyrus and sulcus*.l",
+   "Paracentral gyrus and sulcus*.r",
+   "Pons.l",
+   "Pons.r",
+   "Postcentral gyrus.l",
+   "Postcentral gyrus.r",
+   "Posterior quadrangular lobule.l",
+   "Posterior quadrangular lobule.r",
+   "Precentral gyrus.l",
+   "Precentral gyrus.r",
+   "Precuneus.l",
+   "Precuneus.r",
+   "Putamen.l",
+   "Putamen.r",
+   "Pyramis of vermis",
+   "Straight gyrus (Gyrus rectus).l",
+   "Straight gyrus (Gyrus rectus).r",
+   "Superior colliculus.l",
+   "Superior colliculus.r",
+   "Superior frontal gyrus.l",
+   "Superior frontal gyrus.r",
+   "Superior occipital gyri.l",
+   "Superior occipital gyri.r",
+   "Superior parietal lobule.l",
+   "Superior parietal lobule.r",
+   "Superior semilunar lobule.l",
+   "Superior semilunar lobule.r",
+   "Superior temporal gyrus (Lateral part).l",
+   "Superior temporal gyrus (Lateral part).r",
+   "Supramarginal gyrus.l",
+   "Supramarginal gyrus.r",
+   "Temporal pole.l",
+   "Temporal pole.r",
+   "Thalamus.l",
+   "Thalamus.r",
+   "Tonsil of cerebellum.l",
+   "Tonsil of cerebellum.r",
+   "Transverse frontopolar gyrus and sulcus*.l",
+   "Transverse frontopolar gyrus and sulcus*.r",
+   "Transverse temporal gyri.l",
+   "Transverse temporal gyri.r",
+   "Triangular part of inferior frontal gyrus.l",
+   "Triangular part of inferior frontal gyrus.r",
+   "Tuber of vermis",
+   "Uvula of vermis",
+   "Wing of central lobule.l",
+   "Wing of central lobule.r"
+  ],
+  "orient": [
+   -60,
+   0,
+   0
+  ],
+  "frame": [
+   [
+    -0.07,
+    -0.085,
+    1.535
+   ],
+   [
+    0.07,
+    0.1,
+    1.7
+   ]
+  ],
+  "organ": {
+   "tissue": {
+    "Adenohypophysis": "brain",
+    "Amygdaloid body.l": "brain",
+    "Amygdaloid body.r": "brain",
+    "Angular gyrus.l": "brain",
+    "Angular gyrus.r": "brain",
+    "Anterior quadrangular lobule.l": "brain",
+    "Anterior quadrangular lobule.r": "brain",
+    "Biventral lobule.l": "brain",
+    "Biventral lobule.r": "brain",
+    "Caudate nucleus.l": "brain",
+    "Caudate nucleus.r": "brain",
+    "Central lobule": "brain",
+    "Cingulate gyrus (Posteroventral part*).l": "brain",
+    "Cingulate gyrus (Posteroventral part*).r": "brain",
+    "Cingulate gyrus and sulcus (Middle anterior part).l": "brain",
+    "Cingulate gyrus and sulcus (Middle anterior part).r": "brain",
+    "Cingulate gyrus and sulcus (Middle posterior part).l": "brain",
+    "Cingulate gyrus and sulcus (Middle posterior part).r": "brain",
+    "Cingulate gyrus and sulcus (Posterior dorsal part).l": "brain",
+    "Cingulate gyrus and sulcus (Posterior dorsal part).r": "brain",
+    "Corpus callosum": "brain",
+    "Culmen": "brain",
+    "Cuneus.l": "brain",
+    "Cuneus.r": "brain",
+    "Declive": "brain",
+    "Flocculus.l": "brain",
+    "Flocculus.r": "brain",
+    "Folium of vermis": "brain",
+    "Fornix.l": "brain",
+    "Fornix.r": "brain",
+    "Gracile lobule.l": "brain",
+    "Gracile lobule.r": "brain",
+    "Hippocampus.l": "brain",
+    "Hippocampus.r": "brain",
+    "Hypothalamus": "brain",
+    "Inferior colliculus.l": "brain",
+    "Inferior colliculus.r": "brain",
+    "Inferior occipital gyrus and sulcus*.l": "brain",
+    "Inferior occipital gyrus and sulcus*.r": "brain",
+    "Inferior semilunar lobule.l": "brain",
+    "Inferior semilunar lobule.r": "brain",
+    "Inferior temporal gyrus.l": "brain",
+    "Inferior temporal gyrus.r": "brain",
+    "Insula (Subcentral gyrus and ant. and post. sulci*).l": "brain",
+    "Insula (Subcentral gyrus and ant. and post. sulci*).r": "brain",
+    "Lateral occipital gyrus (Middle occipital gyrus*).l": "brain",
+    "Lateral occipital gyrus (Middle occipital gyrus*).r": "brain",
+    "Lateral occipitotemporal gyrus.l": "brain",
+    "Lateral occipitotemporal gyrus.r": "brain",
+    "Lingual gyrus.l": "brain",
+    "Lingual gyrus.r": "brain",
+    "Lingula of cerebellum": "brain",
+    "Medial occipitotemporal gyrus (Parahippocampal*).l": "brain",
+    "Medial occipitotemporal gyrus (Parahippocampal*).r": "brain",
+    "Medulla oblongata.l": "brain",
+    "Medulla oblongata.r": "brain",
+    "Midbrain.l": "brain",
+    "Midbrain.r": "brain",
+    "Middle frontal gyrus.l": "brain",
+    "Middle frontal gyrus.r": "brain",
+    "Middle temporal gyrus.l": "brain",
+    "Middle temporal gyrus.r": "brain",
+    "Neurohypophysis": "brain",
+    "Nodule of vermis": "brain",
+    "Occipital pole.l": "brain",
+    "Occipital pole.r": "brain",
+    "Opercular part of inferior frontal gyrus.l": "brain",
+    "Opercular part of inferior frontal gyrus.r": "brain",
+    "Optic chiasm.l": "brain",
+    "Optic chiasm.r": "brain",
+    "Orbital gyri (Frontomarginal gyrus and sulcus*).l": "brain",
+    "Orbital gyri (Frontomarginal gyrus and sulcus*).r": "brain",
+    "Orbital gyri.l": "brain",
+    "Orbital gyri.r": "brain",
+    "Orbital part of  inferior frontal gyrus.l": "brain",
+    "Orbital part of  inferior frontal gyrus.r": "brain",
+    "Paracentral gyrus and sulcus*.l": "brain",
+    "Paracentral gyrus and sulcus*.r": "brain",
+    "Pons.l": "brain",
+    "Pons.r": "brain",
+    "Postcentral gyrus.l": "brain",
+    "Postcentral gyrus.r": "brain",
+    "Posterior quadrangular lobule.l": "brain",
+    "Posterior quadrangular lobule.r": "brain",
+    "Precentral gyrus.l": "brain",
+    "Precentral gyrus.r": "brain",
+    "Precuneus.l": "brain",
+    "Precuneus.r": "brain",
+    "Putamen.l": "brain",
+    "Putamen.r": "brain",
+    "Pyramis of vermis": "brain",
+    "Straight gyrus (Gyrus rectus).l": "brain",
+    "Straight gyrus (Gyrus rectus).r": "brain",
+    "Superior colliculus.l": "brain",
+    "Superior colliculus.r": "brain",
+    "Superior frontal gyrus.l": "brain",
+    "Superior frontal gyrus.r": "brain",
+    "Superior occipital gyri.l": "brain",
+    "Superior occipital gyri.r": "brain",
+    "Superior parietal lobule.l": "brain",
+    "Superior parietal lobule.r": "brain",
+    "Superior semilunar lobule.l": "brain",
+    "Superior semilunar lobule.r": "brain",
+    "Superior temporal gyrus (Lateral part).l": "brain",
+    "Superior temporal gyrus (Lateral part).r": "brain",
+    "Supramarginal gyrus.l": "brain",
+    "Supramarginal gyrus.r": "brain",
+    "Temporal pole.l": "brain",
+    "Temporal pole.r": "brain",
+    "Thalamus.l": "brain",
+    "Thalamus.r": "brain",
+    "Tonsil of cerebellum.l": "brain",
+    "Tonsil of cerebellum.r": "brain",
+    "Transverse frontopolar gyrus and sulcus*.l": "brain",
+    "Transverse frontopolar gyrus and sulcus*.r": "brain",
+    "Transverse temporal gyri.l": "brain",
+    "Transverse temporal gyri.r": "brain",
+    "Triangular part of inferior frontal gyrus.l": "brain",
+    "Triangular part of inferior frontal gyrus.r": "brain",
+    "Tuber of vermis": "brain",
+    "Uvula of vermis": "brain",
+    "Wing of central lobule.l": "brain",
+    "Wing of central lobule.r": "brain"
+   }
+  },
+  "bands": [
+   {
+    "name": "Olfactory nerve I.r0",
+    "from": {
+     "xyz": [
+      -0.0105,
+      -0.0235,
+      1.608
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.0095,
+      -0.062,
+      1.6082
+     ]
+    },
+    "width": 0.003,
+    "thick": 0.0022,
+    "kind": "nerve"
+   },
+   {
+    "name": "Olfactory nerve I.r1",
+    "from": {
+     "xyz": [
+      -0.0095,
+      -0.06,
+      1.6082
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.0092,
+      -0.07,
+      1.6088
+     ]
+    },
+    "width": 0.006,
+    "thick": 0.004,
+    "kind": "nerve"
+   },
+   {
+    "name": "Olfactory nerve I.l0",
+    "from": {
+     "xyz": [
+      0.0105,
+      -0.0235,
+      1.608
+     ]
+    },
+    "to": {
+     "xyz": [
+      0.0095,
+      -0.062,
+      1.6082
+     ]
+    },
+    "width": 0.003,
+    "thick": 0.0022,
+    "kind": "nerve"
+   },
+   {
+    "name": "Olfactory nerve I.l1",
+    "from": {
+     "xyz": [
+      0.0095,
+      -0.06,
+      1.6082
+     ]
+    },
+    "to": {
+     "xyz": [
+      0.0092,
+      -0.07,
+      1.6088
+     ]
+    },
+    "width": 0.006,
+    "thick": 0.004,
+    "kind": "nerve"
+   },
+   {
+    "name": "Optic nerve II.r0",
+    "from": {
+     "xyz": [
+      -0.0055,
+      -0.0205,
+      1.61
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.0135,
+      -0.037,
+      1.608
+     ]
+    },
+    "width": 0.0048,
+    "thick": 0.0036,
+    "kind": "nerve"
+   },
+   {
+    "name": "Optic nerve II.l0",
+    "from": {
+     "xyz": [
+      0.0055,
+      -0.0205,
+      1.61
+     ]
+    },
+    "to": {
+     "xyz": [
+      0.0135,
+      -0.037,
+      1.608
+     ]
+    },
+    "width": 0.0048,
+    "thick": 0.0036,
+    "kind": "nerve"
+   },
+   {
+    "name": "Oculomotor nerve III.r0",
+    "from": {
+     "xyz": [
+      -0.004,
+      -0.006,
+      1.605
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.014,
+      -0.025,
+      1.6045
+     ]
+    },
+    "width": 0.003,
+    "thick": 0.0024,
+    "kind": "nerve"
+   },
+   {
+    "name": "Oculomotor nerve III.l0",
+    "from": {
+     "xyz": [
+      0.004,
+      -0.006,
+      1.605
+     ]
+    },
+    "to": {
+     "xyz": [
+      0.014,
+      -0.025,
+      1.6045
+     ]
+    },
+    "width": 0.003,
+    "thick": 0.0024,
+    "kind": "nerve"
+   },
+   {
+    "name": "Trochlear nerve IV.r0",
+    "from": {
+     "xyz": [
+      -0.0138,
+      0.0095,
+      1.608
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.0175,
+      -0.006,
+      1.607
+     ]
+    },
+    "width": 0.0016,
+    "thick": 0.0014,
+    "kind": "nerve"
+   },
+   {
+    "name": "Trochlear nerve IV.r1",
+    "from": {
+     "xyz": [
+      -0.0175,
+      -0.006,
+      1.607
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.0185,
+      -0.022,
+      1.606
+     ]
+    },
+    "width": 0.0016,
+    "thick": 0.0014,
+    "kind": "nerve"
+   },
+   {
+    "name": "Trochlear nerve IV.l0",
+    "from": {
+     "xyz": [
+      0.0138,
+      0.0095,
+      1.608
+     ]
+    },
+    "to": {
+     "xyz": [
+      0.0175,
+      -0.006,
+      1.607
+     ]
+    },
+    "width": 0.0016,
+    "thick": 0.0014,
+    "kind": "nerve"
+   },
+   {
+    "name": "Trochlear nerve IV.l1",
+    "from": {
+     "xyz": [
+      0.0175,
+      -0.006,
+      1.607
+     ]
+    },
+    "to": {
+     "xyz": [
+      0.0185,
+      -0.022,
+      1.606
+     ]
+    },
+    "width": 0.0016,
+    "thick": 0.0014,
+    "kind": "nerve"
+   },
+   {
+    "name": "Trigeminal nerve V.r0",
+    "from": {
+     "xyz": [
+      -0.0196,
+      0.012,
+      1.591
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.03,
+      -0.006,
+      1.595
+     ]
+    },
+    "width": 0.006,
+    "thick": 0.0042,
+    "kind": "nerve"
+   },
+   {
+    "name": "Trigeminal nerve V.l0",
+    "from": {
+     "xyz": [
+      0.0196,
+      0.012,
+      1.591
+     ]
+    },
+    "to": {
+     "xyz": [
+      0.03,
+      -0.006,
+      1.595
+     ]
+    },
+    "width": 0.006,
+    "thick": 0.0042,
+    "kind": "nerve"
+   },
+   {
+    "name": "Abducens nerve VI.r0",
+    "from": {
+     "xyz": [
+      -0.004,
+      0.001,
+      1.5785
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.0065,
+      -0.012,
+      1.599
+     ]
+    },
+    "width": 0.0018,
+    "thick": 0.0015,
+    "kind": "nerve"
+   },
+   {
+    "name": "Abducens nerve VI.l0",
+    "from": {
+     "xyz": [
+      0.004,
+      0.001,
+      1.5785
+     ]
+    },
+    "to": {
+     "xyz": [
+      0.0065,
+      -0.012,
+      1.599
+     ]
+    },
+    "width": 0.0018,
+    "thick": 0.0015,
+    "kind": "nerve"
+   },
+   {
+    "name": "Facial nerve VII.r0",
+    "from": {
+     "xyz": [
+      -0.017,
+      0.017,
+      1.579
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.03,
+      0.005,
+      1.5805
+     ]
+    },
+    "width": 0.0026,
+    "thick": 0.0022,
+    "kind": "nerve"
+   },
+   {
+    "name": "Facial nerve VII.l0",
+    "from": {
+     "xyz": [
+      0.017,
+      0.017,
+      1.579
+     ]
+    },
+    "to": {
+     "xyz": [
+      0.03,
+      0.005,
+      1.5805
+     ]
+    },
+    "width": 0.0026,
+    "thick": 0.0022,
+    "kind": "nerve"
+   },
+   {
+    "name": "Vestibulocochlear nerve VIII.r0",
+    "from": {
+     "xyz": [
+      -0.018,
+      0.0195,
+      1.5775
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.031,
+      0.0115,
+      1.577
+     ]
+    },
+    "width": 0.0034,
+    "thick": 0.0026,
+    "kind": "nerve"
+   },
+   {
+    "name": "Vestibulocochlear nerve VIII.l0",
+    "from": {
+     "xyz": [
+      0.018,
+      0.0195,
+      1.5775
+     ]
+    },
+    "to": {
+     "xyz": [
+      0.031,
+      0.0115,
+      1.577
+     ]
+    },
+    "width": 0.0034,
+    "thick": 0.0026,
+    "kind": "nerve"
+   },
+   {
+    "name": "Glossopharyngeal nerve IX.r0",
+    "from": {
+     "xyz": [
+      -0.0125,
+      0.015,
+      1.573
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.03,
+      0.013,
+      1.5705
+     ]
+    },
+    "width": 0.002,
+    "thick": 0.0017,
+    "kind": "nerve"
+   },
+   {
+    "name": "Glossopharyngeal nerve IX.l0",
+    "from": {
+     "xyz": [
+      0.0125,
+      0.015,
+      1.573
+     ]
+    },
+    "to": {
+     "xyz": [
+      0.03,
+      0.013,
+      1.5705
+     ]
+    },
+    "width": 0.002,
+    "thick": 0.0017,
+    "kind": "nerve"
+   },
+   {
+    "name": "Vagus nerve X.r0",
+    "from": {
+     "xyz": [
+      -0.0125,
+      0.0158,
+      1.568
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.03,
+      0.0172,
+      1.5645
+     ]
+    },
+    "width": 0.0024,
+    "thick": 0.002,
+    "kind": "nerve"
+   },
+   {
+    "name": "Vagus nerve X.l0",
+    "from": {
+     "xyz": [
+      0.0125,
+      0.0158,
+      1.568
+     ]
+    },
+    "to": {
+     "xyz": [
+      0.03,
+      0.0172,
+      1.5645
+     ]
+    },
+    "width": 0.0024,
+    "thick": 0.002,
+    "kind": "nerve"
+   },
+   {
+    "name": "Accessory nerve XI.r0",
+    "from": {
+     "xyz": [
+      -0.0088,
+      0.024,
+      1.552
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.029,
+      0.0215,
+      1.56
+     ]
+    },
+    "width": 0.0021,
+    "thick": 0.0018,
+    "kind": "nerve"
+   },
+   {
+    "name": "Accessory nerve XI.l0",
+    "from": {
+     "xyz": [
+      0.0088,
+      0.024,
+      1.552
+     ]
+    },
+    "to": {
+     "xyz": [
+      0.029,
+      0.0215,
+      1.56
+     ]
+    },
+    "width": 0.0021,
+    "thick": 0.0018,
+    "kind": "nerve"
+   },
+   {
+    "name": "Hypoglossal nerve XII.r0",
+    "from": {
+     "xyz": [
+      -0.0042,
+      0.009,
+      1.566
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.015,
+      0.001,
+      1.5605
+     ]
+    },
+    "width": 0.0021,
+    "thick": 0.0018,
+    "kind": "nerve"
+   },
+   {
+    "name": "Hypoglossal nerve XII.l0",
+    "from": {
+     "xyz": [
+      0.0042,
+      0.009,
+      1.566
+     ]
+    },
+    "to": {
+     "xyz": [
+      0.015,
+      0.001,
+      1.5605
+     ]
+    },
+    "width": 0.0021,
+    "thick": 0.0018,
+    "kind": "nerve"
+   }
+  ],
+  "pin": {
+   "xyz": [
+    0,
+    -0.02,
+    1.59
+   ]
+  },
+  "zoom": 0.6
+ },
+ "cam": {
+  "zoom": 0.62,
+  "focus": [
+   0,
+   -0.022,
+   1.588
+  ],
+  "turn": [
+   0,
+   20,
+   1
+  ]
+ },
+ "wave": {
+  "groups": [
+   [
+    "Olfactory nerve I.r0",
+    "Olfactory nerve I.r1",
+    "Olfactory nerve I.l0",
+    "Olfactory nerve I.l1"
+   ],
+   [
+    "Optic nerve II.r0",
+    "Optic nerve II.l0",
+    "Optic chiasm.r",
+    "Optic chiasm.l"
+   ],
+   [
+    "Oculomotor nerve III.r0",
+    "Oculomotor nerve III.l0"
+   ],
+   [
+    "Trochlear nerve IV.r0",
+    "Trochlear nerve IV.r1",
+    "Trochlear nerve IV.l0",
+    "Trochlear nerve IV.l1"
+   ],
+   [
+    "Trigeminal nerve V.r0",
+    "Trigeminal nerve V.l0"
+   ],
+   [
+    "Abducens nerve VI.r0",
+    "Abducens nerve VI.l0"
+   ],
+   [
+    "Facial nerve VII.r0",
+    "Facial nerve VII.l0"
+   ],
+   [
+    "Vestibulocochlear nerve VIII.r0",
+    "Vestibulocochlear nerve VIII.l0"
+   ],
+   [
+    "Glossopharyngeal nerve IX.r0",
+    "Glossopharyngeal nerve IX.l0"
+   ],
+   [
+    "Vagus nerve X.r0",
+    "Vagus nerve X.l0"
+   ],
+   [
+    "Accessory nerve XI.r0",
+    "Accessory nerve XI.l0"
+   ],
+   [
+    "Hypoglossal nerve XII.r0",
+    "Hypoglossal nerve XII.l0"
+   ]
+  ],
+  "color": [
+   0.0,
+   0.6,
+   1.0
+  ],
+  "strength": 1.4,
+  "width": 0.16
+ },
+ "shift": [
+  0,
+  250
+ ],
+ "backdrop": {
+  "light": [
+   [
+    96,
+    116,
+    156
+   ],
+   [
+    36,
+    48,
+    80
+   ]
+  ]
+ },
+ "stage": {
+  "exposure": -1.1
+ },
+ "caption": {
+  "opener": "The 12 cranial nerves in order, with the two mnemonics that make them stick 🧠\n\nOrder: \"Oh Oh Oh To Touch And Feel Very Good Velvet. Ah, Heaven!\"\nType: \"Some Say Marry Money, But My Brother Says Brains Beauty Matter More\" (S = sensory, M = motor, B = both)",
+  "lists": [
+   {
+    "items": [
+     "Olfactory (I), S: smell",
+     "Optic (II), S: vision",
+     "Oculomotor (III), M: moves most eye muscles, lifts the eyelid, constricts the pupil",
+     "Trochlear (IV), M: superior oblique muscle (helps turn the eye down)",
+     "Trigeminal (V), B: feeling in the face, chewing muscles",
+     "Abducens (VI), M: lateral rectus muscle (eye out to the side)",
+     "Facial (VII), B: facial expression, taste on the front 2/3 of the tongue, tears and saliva",
+     "Vestibulocochlear (VIII), S: hearing and balance",
+     "Glossopharyngeal (IX), B: taste on the back 1/3 of the tongue, swallowing, the gag reflex",
+     "Vagus (X), B: throat and voice box, heart, lungs and gut",
+     "Accessory (XI), M: sternocleidomastoid and trapezius (turn the head, shrug)",
+     "Hypoglossal (XII), M: tongue movement"
+    ]
+   }
+  ],
+  "save": "Save this for your exam 📌",
+  "send": "Send this to your A&P study partner before the nervous system exam",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#cranialnerves"
+  ]
+ },
+ "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+ "sources": [
+  "OpenStax Anatomy and Physiology 2e, 13.4 The Peripheral Nervous System (cranial nerves, both mnemonics)",
+  "StatPearls: Neuroanatomy, Cranial Nerve (NCBI Bookshelf)",
+  "TeachMeAnatomy: The Cranial Nerves"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "loop-knee-ligaments",
+ "status": "draft",
+ "for": "PT, athletic training and kinesiology students; they send it to a study buddy before the lower limb practical.",
+ "hook": "PT students: the 4 main knee ligaments in 1 caption ↓",
+ "music": "lofi-12",
+ "beats": 8,
+ "scene": "draft",
+ "caption": {
+  "opener": "The 4 main knee ligaments and what each one stops 🦵\nTrick: the ACL attaches at the front of the top of the shin bone, the PCL at the back.",
+  "lists": [
+   {
+    "items": [
+     "ACL (anterior cruciate): stops the shin bone sliding forward under the thigh bone; often torn when pivoting or landing",
+     "PCL (posterior cruciate): stops the shin bone sliding backward; can be torn when the shin hits a dashboard",
+     "MCL (medial collateral): on the inner side, resists the knee being pushed inward (valgus)",
+     "LCL (lateral collateral): on the outer side, resists the knee being pushed outward (varus)",
+     "Not ligaments: the menisci are C-shaped cartilage cushions between the thigh and shin bones"
+    ]
+   }
+  ],
+  "save": "Save this for your exam 📌",
+  "send": "Send this to your PT school study buddy",
+  "hashtags": [
+   "#anatomy",
+   "#physicaltherapy",
+   "#kneeanatomy",
+   "#sportsmedicine",
+   "#kinesiology"
+  ]
+ },
+ "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+ "sources": [
+  "OrthoInfo (AAOS): Knee Ligament Injuries",
+  "TeachMeAnatomy: The Knee Joint",
+  "StatPearls: Anatomy, Bony Pelvis and Lower Limb, Knee"
+ ]
+}

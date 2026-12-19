@@ -1,0 +1,40 @@
+{
+ "id": "loop-carpal-bones",
+ "status": "draft",
+ "for": "A&P, nursing and pre-PT students learning the hand; they send it to the lab partner they quiz with.",
+ "hook": "A&P students: the carpal bones mnemonic that actually works ↓",
+ "music": "lofi-12",
+ "beats": 8,
+ "scene": "draft",
+ "caption": {
+  "opener": "The 8 carpal bones in order, with the mnemonic that makes them stick ✋\n\n\"She Likes To Play, Try To Catch Her\"\nProximal row first, then the distal row, each from the thumb side to the little-finger side.\nTrick: the trapeziUM sits under the thUMb.",
+  "lists": [
+   {
+    "items": [
+     "Scaphoid: proximal row, thumb side; the carpal bone fractured most often",
+     "Lunate: proximal row, moon-shaped",
+     "Triquetrum: proximal row, three-cornered",
+     "Pisiform: proximal row, pea-shaped, sitting on the front of the triquetrum",
+     "Trapezium: distal row, at the base of the thumb (1st metacarpal)",
+     "Trapezoid: distal row, at the base of the index finger (2nd metacarpal)",
+     "Capitate: distal row, in the center; the largest carpal bone",
+     "Hamate: distal row, little-finger side, with a hook (the hook of the hamate)"
+    ]
+   }
+  ],
+  "save": "Save this for your exam 📌",
+  "send": "Send this to your A&P lab partner before the bone quiz",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#nursingstudent",
+   "#premed",
+   "#handanatomy"
+  ]
+ },
+ "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+ "sources": [
+  "OpenStax Anatomy and Physiology 2e, 8.2 Bones of the Upper Limb",
+  "TeachMeAnatomy: The Carpal Bones"
+ ]
+}
