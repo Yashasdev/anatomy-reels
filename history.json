@@ -4064,7 +4064,10 @@
     "format": "types",
     "music": "lofi-2",
     "promoted": "2026-12-17",
-    "replaced": "fmt-diagnose-30"
+    "replaced": "fmt-diagnose-30",
+    "gave_up": [
+      "youtube"
+    ]
   },
   {
     "slot": "2026-12-18T18:00:00-05:00",
@@ -4205,5 +4208,84 @@
     "music": "lofi-3",
     "promoted": "2026-12-18",
     "replaced": "shoulder-01"
+  },
+  {
+    "slot": "2026-12-20T12:30:00-05:00",
+    "day": 251,
+    "id": "fmt-types-60",
+    "organ": null,
+    "title": "Medial vs lateral: 6 direction traps you'll never fall for again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-1230-fmt-types-60.mp4",
+    "video_seconds": 76.07,
+    "buffer": {
+      "instagram": "6b26c7ba8853afb10bda44d8",
+      "tiktok": "6b26c7bb8853afb10bda44db"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-5"
+  },
+  {
+    "slot": "2026-12-20T16:00:00-05:00",
+    "day": 252,
+    "id": "fmt-diagnose-31",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-1600-fmt-diagnose-31.mp4",
+    "video_seconds": 36.8,
+    "buffer": {
+      "instagram": "6b26c7bdcdca2b4c2a2c8856",
+      "tiktok": "6b26c7be544619e160b167a3",
+      "youtube": "6b26c7bf8853afb10bda4635"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "lofi-4"
+  },
+  {
+    "slot": "2026-12-20T18:00:00-05:00",
+    "day": 253,
+    "id": "dd-onetake-heartattack",
+    "organ": null,
+    "title": "One blocked artery. One heart attack. One take.",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-1800-dd-onetake-heartattack.mp4",
+    "video_seconds": 71.07,
+    "buffer": {
+      "instagram": "6b26c7c1cdca2b4c2a2c89ba",
+      "tiktok": "6b26c7c18853afb10bda465c"
+    },
+    "kind": "deepdive",
+    "music": "drone-A",
+    "hot": "onetake"
+  },
+  {
+    "slot": "2026-12-20T20:00:00-05:00",
+    "day": 254,
+    "id": "spine-10",
+    "organ": "spine",
+    "title": "The Spine",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-2000-spine-10.mp4",
+    "video_seconds": 23.01,
+    "buffer": {
+      "instagram": "6b26c7c2425e7504c44e1abb",
+      "tiktok": "6b26c7c3544619e160b167e2"
+    },
+    "music": "ambient-2",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-21T09:30:00-05:00",
+    "day": 255,
+    "id": "hand-10",
+    "organ": "hand",
+    "title": "The Hand",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-0930-hand-10.mp4",
+    "video_seconds": 21.2,
+    "buffer": {
+      "instagram": "6b26c7c58853afb10bda4687",
+      "tiktok": "6b26c7c6c7a6e541bddd8845"
+    },
+    "music": "ambient-3",
+    "look": "studio"
   }
 ]
