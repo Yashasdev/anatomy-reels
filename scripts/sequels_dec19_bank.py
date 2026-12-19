@@ -92,7 +92,7 @@ R2 = [
            "Runner's knee. Stride after stride stresses the joint",
            "between your kneecap and your thigh bone."], RUNNER),
     guess("snow", "ANKLE BONE PIECE", "SNOWBOARDING", ["Snowboarder's", "ankle, talus chip"], "snap",
-          ["Ankle bone piece, broken off the outside of the talus, the bone under your shin.",
+          ["Ankle bone piece, broken off the outside of the talus.",
            "Which sport?",
            "Snowboarding. It's called snowboarder's ankle:",
            "a hard landing can break it off. It's often mistaken for a sprain."], SNOW),
