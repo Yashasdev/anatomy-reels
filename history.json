@@ -4261,31 +4261,36 @@
   {
     "slot": "2026-12-20T20:00:00-05:00",
     "day": 254,
-    "id": "spine-10",
-    "organ": "spine",
-    "title": "The Spine",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-2000-spine-10.mp4",
-    "video_seconds": 23.01,
+    "id": "dd-onetake-grow",
+    "organ": null,
+    "title": "How a muscle actually grows. One take.",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-2000-dd-onetake-grow.mp4",
+    "video_seconds": 50.15,
     "buffer": {
       "instagram": "6b26c7c2425e7504c44e1abb",
       "tiktok": "6b26c7c3544619e160b167e2"
     },
-    "music": "ambient-2",
-    "look": "classic"
+    "kind": "deepdive",
+    "music": "drone-A",
+    "promoted": "2026-12-19",
+    "replaced": "spine-10"
   },
   {
     "slot": "2026-12-21T09:30:00-05:00",
     "day": 255,
-    "id": "hand-10",
-    "organ": "hand",
-    "title": "The Hand",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-0930-hand-10.mp4",
-    "video_seconds": 21.2,
+    "id": "fmt-types-106",
+    "organ": null,
+    "title": "Your funny bone isn't a bone: it's a nerve",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-0930-fmt-types-106.mp4",
+    "video_seconds": 47.57,
     "buffer": {
       "instagram": "6b26c7c58853afb10bda4687",
       "tiktok": "6b26c7c6c7a6e541bddd8845"
     },
-    "music": "ambient-3",
-    "look": "studio"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-1",
+    "promoted": "2026-12-19",
+    "replaced": "hand-10"
   }
 ]
