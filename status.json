@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-19T18:07:46+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50521445289",
+ "generated_at": "2026-12-19T22:00:39+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50545080140",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -95,14 +95,15 @@
    "series": "types",
    "kind": "formats",
    "post": "fmt-types-96",
-   "views": 3634,
-   "baseline": 528,
+   "views": 14462,
+   "baseline": 551,
    "by": [
+    "shares",
     "views"
    ],
    "date": "2026-12-19",
    "until": "2026-12-23",
-   "left": 45,
+   "left": 47,
    "make_more": false
   },
   {
@@ -116,7 +117,7 @@
    ],
    "date": "2026-12-18",
    "until": "2026-12-22",
-   "left": 0,
+   "left": 1,
    "make_more": true
   },
   {
@@ -130,7 +131,7 @@
    ],
    "date": "2026-12-15",
    "until": "2026-12-19",
-   "left": 9,
+   "left": 10,
    "make_more": false
   }
  ],
@@ -472,7 +473,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-19T16:00:00-05:00",
@@ -486,7 +490,11 @@
     "tiktok",
     "youtube"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ]
   },
   {
    "slot": "2026-12-19T18:00:00-05:00",
@@ -595,32 +603,32 @@
   }
  ],
  "metrics": {
-  "updated_at": "2026-12-19T16:04:17Z",
+  "updated_at": "2026-12-19T22:00:33Z",
   "totals": {
-   "views": 8359570,
-   "reactions": 366362,
-   "comments": 8533,
-   "shares": 44010,
-   "saves": 29113
+   "views": 8427051,
+   "reactions": 369398,
+   "comments": 8662,
+   "shares": 44303,
+   "saves": 29161
   },
   "by_platform": [
    {
     "platform": "instagram",
-    "posts": 243,
-    "views": 3665837,
+    "posts": 245,
+    "views": 3676770,
     "watched": 23.6,
-    "watch_samples": 204
+    "watch_samples": 206
    },
    {
     "platform": "tiktok",
-    "posts": 245,
-    "views": 4618297,
-    "watched": 22.0,
-    "watch_samples": 222
+    "posts": 247,
+    "views": 4674845,
+    "watched": 22.1,
+    "watch_samples": 224
    },
    {
     "platform": "youtube",
-    "posts": 141,
+    "posts": 142,
     "views": 75436,
     "watched": null,
     "watch_samples": 0
