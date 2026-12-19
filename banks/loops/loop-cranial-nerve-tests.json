@@ -1,0 +1,44 @@
+{
+ "id": "loop-cranial-nerve-tests",
+ "status": "draft",
+ "for": "Nursing and PA students before the health assessment check-off; they send it to their clinical partner.",
+ "hook": "Nursing students: how to test all 12 cranial nerves ↓",
+ "music": "lofi-12",
+ "beats": 8,
+ "scene": "draft",
+ "caption": {
+  "opener": "How each cranial nerve is checked in a bedside neuro exam 🩺",
+  "lists": [
+   {
+    "items": [
+     "Olfactory (I): identify a common smell, one nostril at a time",
+     "Optic (II): reading an eye chart (visual acuity) and checking the visual fields",
+     "Oculomotor (III): pupils constrict to light, no drooping eyelid, eyes follow a finger",
+     "Trochlear (IV): eyes follow a finger in an H pattern (with III and VI)",
+     "Trigeminal (V): feel touch on the forehead, cheek and jaw; clench the teeth while the examiner feels the jaw muscles",
+     "Abducens (VI): eyes move out to the side as they follow the finger",
+     "Facial (VII): raise the eyebrows, close the eyes tight, smile, puff out the cheeks",
+     "Vestibulocochlear (VIII): hearing a whisper; Weber and Rinne tests",
+     "Glossopharyngeal (IX): say \"ah\" and watch the soft palate rise; gag reflex (with X)",
+     "Vagus (X): the uvula stays in the midline when saying \"ah\"; swallowing and voice",
+     "Accessory (XI): shrug the shoulders and turn the head against resistance",
+     "Hypoglossal (XII): stick the tongue out; it should point straight, not to one side"
+    ]
+   }
+  ],
+  "save": "Save this for your exam 📌",
+  "send": "Send this to your clinical partner before the neuro assessment",
+  "hashtags": [
+   "#nursingstudent",
+   "#nursingschool",
+   "#anatomy",
+   "#neuro",
+   "#healthassessment"
+  ]
+ },
+ "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+ "sources": [
+  "OpenStax Anatomy and Physiology 2e, 16.3 The Cranial Nerve Exam",
+  "StatPearls: Cranial Nerve Examination"
+ ]
+}

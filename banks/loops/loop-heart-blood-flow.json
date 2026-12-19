@@ -1,0 +1,45 @@
+{
+ "id": "loop-heart-blood-flow",
+ "status": "draft",
+ "for": "Nursing, A&P and pre-med students before the cardiovascular exam; they send it to a cardio study partner.",
+ "hook": "Nursing students: blood through the heart, in order ↓",
+ "music": "lofi-12",
+ "beats": 8,
+ "scene": "draft",
+ "caption": {
+  "opener": "Blood through the heart, in order ❤️\nTrick: tricuspid on the right, bicuspid (mitral) on the left. Tri comes before bi, like a tricycle before a bicycle.",
+  "lists": [
+   {
+    "items": [
+     "Superior and inferior vena cava: oxygen-poor blood comes back from the body",
+     "Right atrium",
+     "Tricuspid valve",
+     "Right ventricle",
+     "Pulmonary valve",
+     "Pulmonary arteries: carry oxygen-poor blood to the lungs",
+     "Lungs: blood drops off carbon dioxide and picks up oxygen",
+     "Pulmonary veins: carry oxygen-rich blood back to the heart",
+     "Left atrium",
+     "Mitral (bicuspid) valve",
+     "Left ventricle: the thickest wall, it pumps to the whole body",
+     "Aortic valve",
+     "Aorta: out to the body"
+    ]
+   }
+  ],
+  "save": "Save this for your exam 📌",
+  "send": "Send this to the friend you're studying cardio with",
+  "hashtags": [
+   "#anatomy",
+   "#nursingstudent",
+   "#nursingschool",
+   "#cardiology",
+   "#premed"
+  ]
+ },
+ "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+ "sources": [
+  "OpenStax Anatomy and Physiology 2e, 19.1 Heart Anatomy",
+  "StatPearls: Physiology, Cardiac"
+ ]
+}

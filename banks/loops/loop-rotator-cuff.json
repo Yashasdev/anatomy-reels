@@ -1,0 +1,39 @@
+{
+ "id": "loop-rotator-cuff",
+ "status": "draft",
+ "for": "PT, kinesiology and nursing students; they send it to the study group before the upper limb practical.",
+ "hook": "PT students: the rotator cuff in 1 caption ↓",
+ "music": "lofi-12",
+ "beats": 8,
+ "scene": "draft",
+ "caption": {
+  "opener": "The 4 rotator cuff muscles: SITS 💪\nTogether they hold the head of the humerus in the shallow shoulder socket.",
+  "lists": [
+   {
+    "items": [
+     "Supraspinatus: helps lift the arm out to the side (abduction); suprascapular nerve; its tendon is the one torn most often",
+     "Infraspinatus: turns the arm outward (lateral rotation); suprascapular nerve",
+     "Teres minor: turns the arm outward (lateral rotation); axillary nerve",
+     "Subscapularis: turns the arm inward (medial rotation); upper and lower subscapular nerves",
+     "Where they attach: S, I and T on the greater tubercle of the humerus, subscapularis on the lesser tubercle",
+     "Trap: teres minor is in the cuff, teres major is not"
+    ]
+   }
+  ],
+  "save": "Save this for your exam 📌",
+  "send": "Send this to your PT school study group",
+  "hashtags": [
+   "#anatomy",
+   "#physicaltherapy",
+   "#rotatorcuff",
+   "#kinesiology",
+   "#anatomyandphysiology"
+  ]
+ },
+ "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+ "sources": [
+  "OpenStax Anatomy and Physiology 2e, 11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+  "TeachMeAnatomy: The Rotator Cuff",
+  "StatPearls: Anatomy, Shoulder and Upper Limb, Rotator Cuff"
+ ]
+}

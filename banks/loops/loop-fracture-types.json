@@ -1,0 +1,91 @@
+{
+ "id": "loop-fracture-types",
+ "for": "Nursing, A&P and pre-PT students facing the skeletal system or ortho exam; they save the list and send it to the classmate they study with.",
+ "hook": "Nursing students:\nthe fracture types to know,\nin 1 caption ↓",
+ "music": "lofi-12",
+ "beats": 8,
+ "scene": "fracture",
+ "fractures": [
+  "transverse",
+  "spiral",
+  "comminuted",
+  "greenstick",
+  "oblique",
+  "segmental",
+  "displaced",
+  "stress"
+ ],
+ "cam": {
+  "d": 0.85,
+  "target": [
+   0,
+   0,
+   0.026
+  ],
+  "elev": 10,
+  "turn": [
+   -8,
+   28,
+   1
+  ]
+ },
+ "shift": [
+  0,
+  0
+ ],
+ "backdrop": {
+  "light": [
+   [
+    96,
+    116,
+    156
+   ],
+   [
+    36,
+    48,
+    80
+   ]
+  ]
+ },
+ "stage": {
+  "exposure": -2.0
+ },
+ "caption": {
+  "opener": "The fracture types to know for your exam, in 1 caption 🦴",
+  "lists": [
+   {
+    "items": [
+     "Transverse: a straight break across the bone",
+     "Oblique: an angled (diagonal) break across the bone",
+     "Spiral: a break that twists around the bone, from a twisting force",
+     "Comminuted: the bone breaks into 3 or more pieces",
+     "Segmental: two breaks in the same bone, leaving a separate middle piece",
+     "Greenstick: an incomplete break, one side breaks and the other side bends (mostly in children)",
+     "Buckle (torus): the bone buckles or bulges on one side instead of breaking through (mostly in children)",
+     "Compression: a bone collapses under pressure, often a vertebra in the spine",
+     "Avulsion: a tendon or ligament pulls off a piece of the bone it attaches to",
+     "Impacted: the broken ends are driven into each other",
+     "Stress: a small crack from repeated force over time (overuse)",
+     "Pathologic: a break through bone already weakened by disease, like osteoporosis or a tumor",
+     "Displaced vs nondisplaced: the broken ends move out of line vs stay lined up",
+     "Open (compound) vs closed (simple): the skin is broken, often with bone poking through, vs the skin stays intact"
+    ]
+   }
+  ],
+  "save": "Save this for your exam 📌",
+  "send": "Send this to your nursing school study buddy",
+  "hashtags": [
+   "#anatomy",
+   "#nursingstudent",
+   "#fracture",
+   "#orthopedics",
+   "#premed"
+  ]
+ },
+ "credit": "3D femur: CT scan from NIH 3D (3DPX-000168), public domain",
+ "sources": [
+  "OpenStax Anatomy and Physiology 2e, 6.5 Fractures: Bone Repair (Table 6.2)",
+  "StatPearls: Fracture (NCBI Bookshelf)",
+  "OrthoInfo (AAOS): Fractures (Broken Bones)"
+ ]
+}

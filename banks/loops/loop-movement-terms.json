@@ -1,0 +1,238 @@
+{
+ "id": "loop-movement-terms",
+ "for": "A&P, PT, kinesiology and nursing students learning the movement terms; they save the list and send it to their lab partner before the practical.",
+ "hook": "Supination vs pronation: never mix them up again ↓",
+ "music": "lofi-12",
+ "beats": 8,
+ "scene": "parts",
+ "show": {
+  "model": "forearm",
+  "parts": [
+   "Radius.r",
+   "Capitate bone.r",
+   "Hamate bone.r",
+   "Lunate bone.r",
+   "Pisiform bone.r",
+   "Scaphoid bone.r",
+   "Trapezium bone.r",
+   "Trapezoid bone.r",
+   "Triquetrum bone.r",
+   "First metacarpal bone.r",
+   "Second metacarpal bone.r",
+   "Third metacarpal bone.r",
+   "Fourth metacarpal bone.r",
+   "Fifth metacarpal bone.r",
+   "Proximal phalanx of first finger of hand.r",
+   "Distal phalanx of first finger of hand.r",
+   "Proximal phalanx of second finger of hand.r",
+   "Middle phalanx of second finger of hand.r",
+   "Distal phalanx of second finger of hand.r",
+   "Proximal phalanx of third finger of hand.r",
+   "Middle phalanx of third finger of hand.r",
+   "Distal phalanx of third finger of hand.r",
+   "Proximal phalanx of fourth finger of hand.r",
+   "Middle phalanx of fourth finger of hand.r",
+   "Distal phalanx of fourth finger of hand.r",
+   "Proximal phalanx of fifth finger of hand.r",
+   "Middle phalanx of fifth finger of hand.r",
+   "Distal phalanx of fifth finger of hand.r",
+   "Ulna.r"
+  ],
+  "orient": [
+   -26.34,
+   -23.93,
+   50.68
+  ],
+  "frame": [
+   [
+    -0.29,
+    -0.06,
+    0.8
+   ],
+   [
+    -0.17,
+    0.06,
+    1.12
+   ]
+  ],
+  "lit": [
+   "Radius.r"
+  ],
+  "pin": {
+   "part": "Radius.r",
+   "at": [
+    0.4,
+    0.5,
+    0.3
+   ]
+  },
+  "zoom": 0.7
+ },
+ "moves": [
+  {
+   "parts": [
+    "Radius.r",
+    "Capitate bone.r",
+    "Hamate bone.r",
+    "Lunate bone.r",
+    "Pisiform bone.r",
+    "Scaphoid bone.r",
+    "Trapezium bone.r",
+    "Trapezoid bone.r",
+    "Triquetrum bone.r",
+    "First metacarpal bone.r",
+    "Second metacarpal bone.r",
+    "Third metacarpal bone.r",
+    "Fourth metacarpal bone.r",
+    "Fifth metacarpal bone.r",
+    "Proximal phalanx of first finger of hand.r",
+    "Distal phalanx of first finger of hand.r",
+    "Proximal phalanx of second finger of hand.r",
+    "Middle phalanx of second finger of hand.r",
+    "Distal phalanx of second finger of hand.r",
+    "Proximal phalanx of third finger of hand.r",
+    "Middle phalanx of third finger of hand.r",
+    "Distal phalanx of third finger of hand.r",
+    "Proximal phalanx of fourth finger of hand.r",
+    "Middle phalanx of fourth finger of hand.r",
+    "Distal phalanx of fourth finger of hand.r",
+    "Proximal phalanx of fifth finger of hand.r",
+    "Middle phalanx of fifth finger of hand.r",
+    "Distal phalanx of fifth finger of hand.r"
+   ],
+   "pivot": {
+    "xyz": [
+     -0.2365,
+     0.0305,
+     1.0927
+    ]
+   },
+   "axes": {
+    "x": [
+     {
+      "xyz": [
+       -0.2481,
+       -0.016,
+       0.8571
+      ]
+     },
+     {
+      "xyz": [
+       -0.2365,
+       0.0305,
+       1.0927
+      ]
+     }
+    ],
+    "z": [
+     {
+      "xyz": [
+       -0.3,
+       0.0,
+       0.95
+      ]
+     },
+     {
+      "xyz": [
+       -0.2,
+       0.0,
+       0.95
+      ]
+     }
+    ]
+   },
+   "cycles": 2,
+   "keys": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0.5,
+     150,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ ],
+ "cam": {
+  "zoom": 0.84,
+  "focus": [
+   -0.235,
+   0.0,
+   0.95
+  ],
+  "turn": [
+   0,
+   8,
+   1
+  ]
+ },
+ "shift": [
+  0,
+  300
+ ],
+ "backdrop": {
+  "light": [
+   [
+    96,
+    116,
+    156
+   ],
+   [
+    36,
+    48,
+    80
+   ]
+  ]
+ },
+ "stage": {
+  "exposure": -0.9
+ },
+ "caption": {
+  "opener": "Key movement terms to know for your exam, plus the memory tricks 💪",
+  "lists": [
+   {
+    "items": [
+     "Flexion: bending a joint, so the angle between the bones gets smaller",
+     "Extension: straightening a joint, so the angle gets bigger",
+     "Abduction: moving a limb away from the body's midline (it gets taken away, like an abduction)",
+     "Adduction: moving it back toward the midline (you ADD it back to your body)",
+     "Medial (internal) rotation: turning a limb on its long axis toward the midline",
+     "Lateral (external) rotation: turning it on its long axis away from the midline",
+     "Supination: turning the palm up or forward. Trick: SUPination, you can hold a bowl of SOUP",
+     "Pronation: turning the palm down or back; the radius crosses over the ulna",
+     "Dorsiflexion: pulling the foot up, toes toward the shin",
+     "Plantarflexion: pointing the foot and toes down, like pressing a gas pedal",
+     "Inversion: turning the sole of the foot inward, toward the midline",
+     "Eversion: turning the sole of the foot outward",
+     "Circumduction: moving a limb in a circle, so it traces a cone",
+     "Opposition: bringing the tip of the thumb to touch the tip of a finger"
+    ]
+   }
+  ],
+  "save": "Save this for your exam 📌",
+  "send": "Send this to your A&P lab partner before the practical",
+  "hashtags": [
+   "#anatomy",
+   "#anatomyandphysiology",
+   "#physicaltherapy",
+   "#nursingstudent",
+   "#kinesiology"
+  ]
+ },
+ "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+ "sources": [
+  "OpenStax Anatomy and Physiology 2e, 9.5 Types of Body Movements",
+  "TeachMeAnatomy: Anatomical Terms of Movement"
+ ]
+}
