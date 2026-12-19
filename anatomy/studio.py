@@ -552,7 +552,8 @@ def promotable(indexes: dict[str, list[dict]], hist: list[dict], approved: set[s
             free = not v.get("hold") or v["id"] in approved or (v.get("release_on_hit") and v["release_on_hit"] in hot)
             if fmt in want and v["id"] not in used and free and not series.is_trial(v):
                 out.append({**v, "_fmt": fmt, "_hot": run in hot})
-    return sorted(out, key=lambda v: (not v["_hot"], not is_value(v), order_key(v)))  # hot, value (value_order), release
+    late = set(decisions().get("deprioritize", []))  # weak performers go last (Dec 19, 2026)
+    return sorted(out, key=lambda v: (not v["_hot"], v["id"] in late, not is_value(v), order_key(v)))
 
 
 def goal_of(v: dict, study: set[str] = frozenset()) -> str:

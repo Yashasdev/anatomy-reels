@@ -44,11 +44,13 @@ def describe(entry: dict, platform: str) -> dict:
             "sound": "trending (by hand)" if entry.get("notify") == platform else "original track"}
 
 
-def update(hist: list[dict], data: dict, now: datetime, fetch) -> list[str]:
+def update(hist: list[dict], data: dict, now: datetime, fetch, recent_hours: float | None = None) -> list[str]:
     posts, notes, todo = data["posts"], [], []
     for entry in hist:
         if parse_time(entry["slot"]) > now:
             continue  # not out yet
+        if recent_hours is not None and (now - parse_time(entry["slot"])).total_seconds() > recent_hours * 3600:
+            continue  # the light run: only posts young enough for the hit check (about 2 Buffer requests)
         for platform, post_id in entry["buffer"].items():
             if not posts.get(post_id, {}).get("done"):
                 todo.append((entry, platform, post_id))
@@ -187,11 +189,11 @@ def scorecard(data: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-def run(now: datetime, fetch) -> list[str]:
+def run(now: datetime, fetch, recent_hours: float | None = None) -> list[str]:
     hist = json.loads((ROOT / "history.json").read_text())
     path = ROOT / "metrics.json"
     data = json.loads(path.read_text()) if path.exists() else {"posts": {}}
-    notes = update(hist, data, now, fetch)
+    notes = update(hist, data, now, fetch, recent_hours)
     path.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
     (ROOT / "scorecard.md").write_text(scorecard(data))
     return notes
@@ -199,7 +201,8 @@ def run(now: datetime, fetch) -> list[str]:
 
 def main() -> int:
     from .buffer import post_metrics
-    for note in run(datetime.now(timezone.utc), post_metrics):
+    recent = float(sys.argv[sys.argv.index("--recent") + 1]) if "--recent" in sys.argv else None
+    for note in run(datetime.now(timezone.utc), post_metrics, recent):
         print(note)
     print("metrics.json and scorecard.md updated")
     return 0

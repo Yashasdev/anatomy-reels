@@ -6,6 +6,8 @@ name: Track anatomy engagement
 on:
   schedule:
     - cron: "51 11 * * *"
+    # Dec 19-20, 2026 (follows lock-in): a light hit check every 4 hours, posts under 3 days old only
+    - cron: "51 3,7,15,19,23 19-21 12 *"
   workflow_dispatch:
 
 concurrency:
@@ -26,7 +28,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q requests numpy
-      - run: python -m anatomy.track
+      - run: |
+          if [ "${{ github.event.schedule }}" = "51 3,7,15,19,23 19-21 12 *" ]; then
+            python -m anatomy.track --recent 80   # the light run: about 2 Buffer requests
+          else
+            python -m anatomy.track
+          fi
       - name: Hit check (hot series for the next plans)
         # a problem here never stops the numbers being saved
         continue-on-error: true
