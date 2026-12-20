@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "banks" / "loops"
 ZA = "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
 PARTS = json.loads((ROOT / "assets" / "models" / "parts.json").read_text())
-SAVE = "Save this for your exam 📌"
+SAVE = "Save this for your exam 📌"  # the loop code adds the same line by default
 NAVY = {"light": [[96, 116, 156], [36, 48, 80]]}  # the navy studio of fmt-types-135's look test (Dec 18)
 
 
@@ -66,30 +66,30 @@ def cranial():
         "hook": "A&P students: the cranial nerve mnemonic that finally stuck ↓",
         "music": "lofi-12", "beats": 8,
         "scene": "parts",
-        "show": {"model": "brain", "parts": brain, "orient": [-60, 0, 0],
+        "show": {"model": "brain", "parts": brain, "orient": [-60, 90, 0],
                  "frame": [[-0.07, -0.085, 1.535], [0.07, 0.1, 1.70]],
                  "organ": {"tissue": {n: "brain" for n in brain}},
                  "bands": bands, "pin": {"xyz": [0, -0.02, 1.59]}, "zoom": 0.6},
-        "cam": {"zoom": 0.62, "focus": [0, -0.022, 1.588], "turn": [0, 20, 1]},
+        "cam": {"zoom": 0.65, "focus": [0, -0.022, 1.588], "turn": [0, 20, 1]},
         "wave": {"groups": groups, "color": [0.0, 0.6, 1.0], "strength": 1.4, "width": 0.16},
-        "shift": [0, 250], "backdrop": NAVY, "stage": {"exposure": -1.1},
+        "shift": [20, 330], "backdrop": NAVY, "stage": {"exposure": -1.1},
         "caption": {
-            "opener": "The 12 cranial nerves in order, with the two mnemonics that make them stick 🧠\n\n"
-                      "Order: \"Oh Oh Oh To Touch And Feel Very Good Velvet. Ah, Heaven!\"\n"
-                      "Type: \"Some Say Marry Money, But My Brother Says Brains Beauty Matter More\" "
-                      "(S = sensory, M = motor, B = both)",
+            "mnemonics": [
+                "Order: \"Oh Oh Oh To Touch And Feel Very Good Velvet. Ah, Heaven!\"",
+                "Type: \"Some Say Marry Money, But My Brother Says Brains Beauty Matter More\" (S = sensory, M = motor, B = both)",
+            ],
             "lists": [{"items": [
                 "Olfactory (I), S: smell",
                 "Optic (II), S: vision",
-                "Oculomotor (III), M: moves most eye muscles, lifts the eyelid, constricts the pupil",
-                "Trochlear (IV), M: superior oblique muscle (helps turn the eye down)",
-                "Trigeminal (V), B: feeling in the face, chewing muscles",
-                "Abducens (VI), M: lateral rectus muscle (eye out to the side)",
-                "Facial (VII), B: facial expression, taste on the front 2/3 of the tongue, tears and saliva",
-                "Vestibulocochlear (VIII), S: hearing and balance",
-                "Glossopharyngeal (IX), B: taste on the back 1/3 of the tongue, swallowing, the gag reflex",
-                "Vagus (X), B: throat and voice box, heart, lungs and gut",
-                "Accessory (XI), M: sternocleidomastoid and trapezius (turn the head, shrug)",
+                "Oculomotor (III), M: most eye muscles, eyelid, pupil",
+                "Trochlear (IV), M: superior oblique (turns eye down)",
+                "Trigeminal (V), B: face feeling, chewing muscles",
+                "Abducens (VI), M: lateral rectus (eye out to the side)",
+                "Facial (VII), B: expression, taste (front 2/3), tears, saliva",
+                "Vestibulocochlear (VIII), S: hearing, balance",
+                "Glossopharyngeal (IX), B: taste (back 1/3), swallowing, gag reflex",
+                "Vagus (X), B: throat, voice box, heart, lungs, gut",
+                "Accessory (XI), M: sternocleidomastoid, trapezius (turn, shrug)",
                 "Hypoglossal (XII), M: tongue movement"]}],
             "save": SAVE,
             "send": "Send this to your A&P study partner before the nervous system exam",
@@ -110,25 +110,26 @@ def fractures():
         "music": "lofi-12", "beats": 8,
         "scene": "fracture",
         "fractures": ["transverse", "spiral", "comminuted", "greenstick", "oblique", "segmental", "displaced", "stress"],
-        "cam": {"d": 0.85, "target": [0, 0, 0.026], "elev": 10, "turn": [-8, 28, 1]},  # the bone sits under the hook
-        "shift": [0, 0], "backdrop": NAVY, "stage": {"exposure": -2.0},
+        "cam": {"d": 2.0, "target": [0, 0, 0.026], "elev": 10, "turn": [-8, 20, 1], "roll": -38,  # the whole bone, on the diagonal
+                "marrow": {"a": [0.95, 0.12, 0.08, 1], "b": [0.55, 0.02, 0.02, 1], "emit": 0.8}},
+        "shift": [0, 240], "backdrop": NAVY, "stage": {"exposure": -2.0},
         "caption": {
-            "opener": "The fracture types to know for your exam, in 1 caption 🦴",
             "lists": [{"items": [
                 "Transverse: a straight break across the bone",
                 "Oblique: an angled (diagonal) break across the bone",
-                "Spiral: a break that twists around the bone, from a twisting force",
+                "Spiral: twists around the bone, from a twisting force",
                 "Comminuted: the bone breaks into 3 or more pieces",
-                "Segmental: two breaks in the same bone, leaving a separate middle piece",
-                "Greenstick: an incomplete break, one side breaks and the other side bends (mostly in children)",
-                "Buckle (torus): the bone buckles or bulges on one side instead of breaking through (mostly in children)",
-                "Compression: a bone collapses under pressure, often a vertebra in the spine",
-                "Avulsion: a tendon or ligament pulls off a piece of the bone it attaches to",
+                "Segmental: two breaks, leaving a separate middle piece",
+                "Greenstick: incomplete, one side breaks, one bends (mostly kids)",
+                "Buckle (torus): bulges, no break through (mostly kids)",
+                "Compression: collapse under pressure, often a vertebra",
+                "Avulsion: tendon or ligament pulls off a bone piece",
                 "Impacted: the broken ends are driven into each other",
-                "Stress: a small crack from repeated force over time (overuse)",
-                "Pathologic: a break through bone already weakened by disease, like osteoporosis or a tumor",
-                "Displaced vs nondisplaced: the broken ends move out of line vs stay lined up",
-                "Open (compound) vs closed (simple): the skin is broken, often with bone poking through, vs the skin stays intact"]}],
+                "Stress: a small crack from repeated force (overuse)",
+                "Pathologic: bone weakened by disease, e.g. osteoporosis, tumor",
+                "Displaced vs nondisplaced: ends out of line vs lined up",
+                "Open (compound): skin broken, bone often pokes through",
+                "Closed (simple): the skin stays intact"]}],
             "save": SAVE,
             "send": "Send this to your nursing school study buddy",
             "hashtags": ["#anatomy", "#nursingstudent", "#fracture", "#orthopedics", "#premed"]},
@@ -166,25 +167,24 @@ def movements():
                  "pin": {"part": "Radius.r", "at": [0.4, 0.5, 0.3]}, "zoom": 0.7},
         "moves": [{"parts": FOREARM, "pivot": {"xyz": [-0.2365, 0.0305, 1.0927]}, "axes": PRONATION_AXIS, "cycles": 2,
                    "keys": [[0, 0, 0, 0], [0.5, 150, 0, 0], [1, 0, 0, 0]]}],
-        "cam": {"zoom": 0.84, "focus": [-0.235, 0.0, 0.95], "turn": [0, 8, 1]},
+        "cam": {"zoom": 0.9, "focus": [-0.235, 0.0, 0.95], "turn": [0, 8, 1]},
         "shift": [0, 300], "backdrop": NAVY, "stage": {"exposure": -0.9},
         "caption": {
-            "opener": "Key movement terms to know for your exam, plus the memory tricks 💪",
             "lists": [{"items": [
-                "Flexion: bending a joint, so the angle between the bones gets smaller",
-                "Extension: straightening a joint, so the angle gets bigger",
-                "Abduction: moving a limb away from the body's midline (it gets taken away, like an abduction)",
-                "Adduction: moving it back toward the midline (you ADD it back to your body)",
-                "Medial (internal) rotation: turning a limb on its long axis toward the midline",
-                "Lateral (external) rotation: turning it on its long axis away from the midline",
-                "Supination: turning the palm up or forward. Trick: SUPination, you can hold a bowl of SOUP",
-                "Pronation: turning the palm down or back; the radius crosses over the ulna",
-                "Dorsiflexion: pulling the foot up, toes toward the shin",
-                "Plantarflexion: pointing the foot and toes down, like pressing a gas pedal",
-                "Inversion: turning the sole of the foot inward, toward the midline",
-                "Eversion: turning the sole of the foot outward",
-                "Circumduction: moving a limb in a circle, so it traces a cone",
-                "Opposition: bringing the tip of the thumb to touch the tip of a finger"]}],
+                "Flexion: bending a joint, angle gets smaller",
+                "Extension: straightening a joint, angle gets bigger",
+                "Abduction: away from the midline (taken away)",
+                "Adduction: back toward the midline (ADD it back)",
+                "Medial (internal) rotation: turn toward midline on long axis",
+                "Lateral (external) rotation: turn away from midline on long axis",
+                "Supination: palm up or forward. SUPination = hold SOUP",
+                "Pronation: palm down or back; radius crosses over ulna",
+                "Dorsiflexion: foot up, toes toward the shin",
+                "Plantarflexion: point foot and toes down, like a gas pedal",
+                "Inversion: sole turns inward, toward the midline",
+                "Eversion: sole turns outward",
+                "Circumduction: limb moves in a circle (traces a cone)",
+                "Opposition: thumb tip touches a fingertip"]}],
             "save": SAVE,
             "send": "Send this to your A&P lab partner before the practical",
             "hashtags": ["#anatomy", "#anatomyandphysiology", "#physicaltherapy", "#nursingstudent", "#kinesiology"]},
@@ -195,10 +195,16 @@ def movements():
 
 
 # --- drafts (text only, blind fact-checked; no 3D yet): rendered once Yashas approves the format -------------------
+def mnemonics(opener):
+    """A draft's mnemonic lines: its opener minus the title line (a one-line opener only when it holds the mnemonic)."""
+    lines = [x for x in opener.split("\n") if x.strip()]
+    return lines[1:] if len(lines) > 1 else (lines if ":" in opener else [])
+
+
 def draft(slug, hook, opener, items, send, tags, sources, who, credit=ZA, title=None):
     return {"id": f"loop-{slug}", "status": "draft", "for": who, "hook": hook, "music": "lofi-12", "beats": 8,
             "scene": "draft",
-            "caption": {"opener": opener, "lists": [{"title": title, "items": items} if title else {"items": items}],
+            "caption": {"mnemonics": mnemonics(opener), "lists": [{"title": title, "items": items} if title else {"items": items}],
                         "save": SAVE, "send": send, "hashtags": tags},
             "credit": credit, "sources": sources}
 

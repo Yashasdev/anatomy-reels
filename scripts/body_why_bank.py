@@ -489,7 +489,7 @@ FOOT = item(
 # numbered list in the caption. Hand-posted Instagram trial reels, never the studio queue.
 # =====================================================================================================================
 ZA = CREDIT
-SAVE = "Save this 📌"
+SAVE = "Save this for your exam 📌"
 NAVY = {"light": [[96, 116, 156], [36, 48, 80]]}  # the navy studio of fmt-types-135's look test (Dec 18), as loop_bank
 GUT = ["Stomach", "Duodenum", "Ascending colon", "Transverse colon", "Descending colon", "Sigmoid colon"]
 GUT_TISSUE = {"Stomach": "mucosa", "Duodenum": "mucosa", "Ascending colon": "esophagus", "Transverse colon": "esophagus",
@@ -507,26 +507,24 @@ STOMACH = loop(
     "stomach-growl", "Why does your stomach growl? ↓",
     {"model": "abdomen@world", "parts": GUT, "orient": [0, 0, 180], "frame": [[-0.12, -0.09, 0.80], [0.12, 0.075, 1.235]],
      "organ": {"tissue": GUT_TISSUE}, "pin": {"xyz": [0.03, -0.03, 1.16]}, "zoom": 1.0},
-    {"zoom": 1.3, "focus": [0.025, -0.01, 1.06], "turn": [0, 14, 1]},
-    {"opener": "Why your stomach growls, in 1 caption 🍔",
-     "lists": [{"items": [
-         "The sound has a name: borborygmi.",
-         "Your stomach and intestines squeeze in waves to move food, fluid and gas along. This is called peristalsis.",
-         "Gas and fluid moving through those squeezing tubes make the rumble.",
-         "It can happen hungry or full, but it's usually louder when your stomach and intestines are empty, because "
-         "there's no food to muffle the sound.",
-         "Between meals, roughly every couple of hours, a wave of strong squeezing sweeps leftovers through your empty "
-         "stomach and small intestine. It's called the migrating motor complex.",
-         "The hormone motilin is thought to help start those waves.",
-         "Growling is usually normal. See a doctor if it comes with belly pain or other digestive symptoms that don't "
-         "go away."]}],
+    {"zoom": 1.5, "focus": [0.025, -0.01, 1.06], "turn": [0, 14, 1]},
+    {"lists": [{"items": [
+         "The sound's name: borborygmi",
+         "Stomach and intestines squeeze food, fluid, gas along: peristalsis",
+         "Gas and fluid moving through those tubes make the rumble",
+         "It happens hungry or full, but usually louder when empty",
+         "Empty means no food to muffle the sound",
+         "Between meals, roughly every couple of hours, a wave sweeps leftovers through",
+         "It's called the migrating motor complex",
+         "The hormone motilin is thought to help start those waves",
+         "Usually normal; see a doctor for belly pain or lasting digestive symptoms"]}],
      "send": "Send this to the friend whose stomach growls in every quiet class",
      "hashtags": ["#anatomy", "#digestion", "#guthealth", "#anatomyandphysiology", "#science"]},
     "Everyone (a stomach growling in a quiet room is universal); they send it to the friend whose stomach always growls "
     "in class, and A&P students save the peristalsis and migrating motor complex lines.",
     ["https://www.harvardhealth.org/digestive-health/stomach-growling-and-other-digestive-noise",
      "https://www.scientificamerican.com/article/why-does-your-stomach-gro/"],
-    shift=(0, 300), wave={"groups": [[g] for g in GUT], "color": [1.0, 0.55, 0.1], "strength": 1.8, "width": 0.2})
+    shift=(0, 250), wave={"groups": [[g] for g in GUT], "color": [1.0, 0.55, 0.1], "strength": 1.8, "width": 0.2})
 
 FREEZE_PARTS = ["Frontal bone", "Parietal bone.r", "Parietal bone.l", "Temporal bone.r", "Temporal bone.l",
                 "Occipital bone", "Sphenoid bone", "Ethmoid bone", "Zygomatic bone.r", "Zygomatic bone.l", "Maxilla.r",
@@ -536,27 +534,25 @@ FREEZE = loop(
     "brain-freeze", "Why does ice cream give you brain freeze? ↓",
     {"model": "head", "parts": FREEZE_PARTS, "orient": [-12, 0, 35], "frame": [[-0.075, -0.105, 1.53], [0.075, 0.105, 1.71]],
      "pin": {"xyz": [-0.01, -0.045, 1.56]}, "zoom": 0.9},
-    {"zoom": 0.82, "focus": [0.0, -0.03, 1.6], "turn": [0, 12, 1]},
-    {"opener": "Why ice cream gives you brain freeze, in 1 caption 🍦",
-     "lists": [{"items": [
-         "Brain freeze is a brief, sharp pain in the front of your head after something cold.",
-         "Its medical name: sphenopalatine ganglioneuralgia. It's also called an ice cream headache.",
-         "It starts when cold touches the roof of your mouth.",
-         "Scientists aren't sure of the exact cause. One idea: blood vessels react to the sudden cold, and nearby "
-         "nerves pick up the change.",
-         "Those pain signals likely travel along the trigeminal nerve, which carries feeling from your face.",
-         "Your brain then misplaces the pain, so you feel it in your forehead or temples. This is called referred "
-         "pain.",
-         "Your brain isn't actually freezing, and the pain goes away on its own.",
-         "To ease it: stop, press your tongue to the roof of your mouth, or sip something warm.",
-         "It usually lasts a few seconds to two minutes."]}],
+    {"zoom": 0.68, "focus": [0.0, -0.03, 1.6], "turn": [0, 12, 1]},
+    {"lists": [{"items": [
+         "A brief, sharp front-of-head pain after something cold",
+         "Medical name: sphenopalatine ganglioneuralgia (ice cream headache)",
+         "It starts when cold touches the roof of your mouth",
+         "Scientists aren't sure of the exact cause",
+         "One idea: blood vessels react to cold, nearby nerves notice",
+         "The signals likely travel the trigeminal nerve (face feeling)",
+         "Your brain misplaces the pain: forehead or temples (referred pain)",
+         "Your brain isn't freezing, and the pain goes away on its own",
+         "To ease it: stop, press tongue to roof of mouth, or sip something warm",
+         "It usually lasts a few seconds to two minutes"]}],
      "send": "Send this to the friend who eats ice cream way too fast",
      "hashtags": ["#anatomy", "#brainfreeze", "#icecream", "#science", "#nervoussystem"]},
     "Everyone who has had brain freeze; they send it to the friend who eats ice cream too fast, and save the tongue "
     "trick. A&P students get referred pain and the trigeminal nerve in one example.",
     ["https://my.clevelandclinic.org/health/symptoms/21478-brain-freeze",
      "https://www.uclahealth.org/news/article/physiology-ice-cream-headache"],
-    wave={"groups": [["Palatine bone.r", "Palatine bone.l", "Maxilla.r", "Maxilla.l"], ["Vomer", "Sphenoid bone"],
+    shift=(60, 345), wave={"groups": [["Palatine bone.r", "Palatine bone.l", "Maxilla.r", "Maxilla.l"], ["Vomer", "Sphenoid bone"],
                      ["Ethmoid bone"], ["Frontal bone"]], "color": [0.2, 0.65, 1.0], "strength": 2.2, "width": 0.26})
 
 CONDYLES = [0.0, -0.0071, 1.5736]  # the mandible's two condyles (x +-0.0434), measured Dec 19: the jaw hinges here
@@ -569,22 +565,22 @@ YAWN = loop(
                                 "Mandible"],
      "orient": [0, 0, 50], "frame": [[-0.075, -0.105, 1.49], [0.075, 0.105, 1.71]], "lit": ["Mandible"],
      "pin": {"xyz": CONDYLES}, "zoom": 0.9},
-    {"zoom": 0.95, "focus": [0.0, -0.02, 1.59], "turn": [0, 10, 1]},
-    {"opener": "Why yawns are contagious (did you just yawn?) 🥱",
-     "lists": [{"items": [
-         "Seeing someone yawn can make you yawn.",
-         "Scientists still don't know exactly why yawns spread.",
-         "One leading idea: it's linked to social bonding and empathy, though studies disagree.",
-         "Some studies found yawns spread more between family and close friends than between strangers.",
-         "Young children rarely catch yawns; it becomes more common from around age 4.",
-         "Chimpanzees can catch yawns too, and some studies found dogs catch human yawns.",
-         "Why we yawn at all is also debated; one idea is that yawning helps cool the brain."]}],
+    {"zoom": 0.86, "focus": [0.0, -0.02, 1.59], "turn": [0, 10, 1]},
+    {"lists": [{"items": [
+         "Seeing someone yawn can make you yawn",
+         "Scientists still don't know exactly why it spreads",
+         "One leading idea: social bonding and empathy (studies disagree)",
+         "Some studies: more between family, close friends than strangers",
+         "Young kids rarely catch them; more common from around age 4",
+         "Chimpanzees catch yawns too; some studies found dogs catch human ones",
+         "Why we yawn at all is debated; one idea is that it cools the brain"]}],
      "send": "Send this to the friend who always yawns when you do",
      "hashtags": ["#yawn", "#anatomy", "#brain", "#science", "#psychology"]},
     "Everyone (watching a yawn makes people yawn, which they comment); they send it to the friend who always catches "
     "their yawns. Psych and A&P students get the social-bonding and brain-cooling ideas, honestly hedged.",
     ["https://pmc.ncbi.nlm.nih.gov/articles/PMC3233580", "https://today.uconn.edu/2010/09/when-yawning-isnt-contagious",
      "https://www.scientificamerican.com/blog/thoughtful-animal/searching-for-the-social-in-contagious-yawning/"],
+    shift=(110, 330),
     moves=[{"parts": ["Mandible"], "pivot": {"xyz": CONDYLES}, "cycles": 1,
             "keys": [[0, 0, 0, 0, 0, 0, 0], [0.08, 0, 0, 0, 0, 0, 0], [0.42, 26, 0, 0, 0, -0.004, -0.002],
                      [0.68, 26, 0, 0, 0, -0.004, -0.002], [0.94, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0]]}])

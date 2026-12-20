@@ -16,7 +16,7 @@
   "stress"
  ],
  "cam": {
-  "d": 0.85,
+  "d": 2.0,
   "target": [
    0,
    0,
@@ -25,13 +25,29 @@
   "elev": 10,
   "turn": [
    -8,
-   28,
+   20,
    1
-  ]
+  ],
+  "roll": -38,
+  "marrow": {
+   "a": [
+    0.95,
+    0.12,
+    0.08,
+    1
+   ],
+   "b": [
+    0.55,
+    0.02,
+    0.02,
+    1
+   ],
+   "emit": 0.8
+  }
  },
  "shift": [
   0,
-  0
+  240
  ],
  "backdrop": {
   "light": [
@@ -51,24 +67,24 @@
   "exposure": -2.0
  },
  "caption": {
-  "opener": "The fracture types to know for your exam, in 1 caption 🦴",
   "lists": [
    {
     "items": [
      "Transverse: a straight break across the bone",
      "Oblique: an angled (diagonal) break across the bone",
-     "Spiral: a break that twists around the bone, from a twisting force",
+     "Spiral: twists around the bone, from a twisting force",
      "Comminuted: the bone breaks into 3 or more pieces",
-     "Segmental: two breaks in the same bone, leaving a separate middle piece",
-     "Greenstick: an incomplete break, one side breaks and the other side bends (mostly in children)",
-     "Buckle (torus): the bone buckles or bulges on one side instead of breaking through (mostly in children)",
-     "Compression: a bone collapses under pressure, often a vertebra in the spine",
-     "Avulsion: a tendon or ligament pulls off a piece of the bone it attaches to",
+     "Segmental: two breaks, leaving a separate middle piece",
+     "Greenstick: incomplete, one side breaks, one bends (mostly kids)",
+     "Buckle (torus): bulges, no break through (mostly kids)",
+     "Compression: collapse under pressure, often a vertebra",
+     "Avulsion: tendon or ligament pulls off a bone piece",
      "Impacted: the broken ends are driven into each other",
-     "Stress: a small crack from repeated force over time (overuse)",
-     "Pathologic: a break through bone already weakened by disease, like osteoporosis or a tumor",
-     "Displaced vs nondisplaced: the broken ends move out of line vs stay lined up",
-     "Open (compound) vs closed (simple): the skin is broken, often with bone poking through, vs the skin stays intact"
+     "Stress: a small crack from repeated force (overuse)",
+     "Pathologic: bone weakened by disease, e.g. osteoporosis, tumor",
+     "Displaced vs nondisplaced: ends out of line vs lined up",
+     "Open (compound): skin broken, bone often pokes through",
+     "Closed (simple): the skin stays intact"
     ]
    }
   ],

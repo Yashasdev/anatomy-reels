@@ -7,7 +7,9 @@
  "beats": 8,
  "scene": "draft",
  "caption": {
-  "opener": "The 4 rotator cuff muscles: SITS 💪\nTogether they hold the head of the humerus in the shallow shoulder socket.",
+  "mnemonics": [
+   "Together they hold the head of the humerus in the shallow shoulder socket."
+  ],
   "lists": [
    {
     "items": [

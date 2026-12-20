@@ -7,7 +7,9 @@
  "beats": 8,
  "scene": "draft",
  "caption": {
-  "opener": "Blood through the heart, in order ❤️\nTrick: tricuspid on the right, bicuspid (mitral) on the left. Tri comes before bi, like a tricycle before a bicycle.",
+  "mnemonics": [
+   "Trick: tricuspid on the right, bicuspid (mitral) on the left. Tri comes before bi, like a tricycle before a bicycle."
+  ],
   "lists": [
    {
     "items": [

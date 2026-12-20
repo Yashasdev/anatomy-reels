@@ -165,7 +165,7 @@
   }
  ],
  "cam": {
-  "zoom": 0.84,
+  "zoom": 0.9,
   "focus": [
    -0.235,
    0.0,
@@ -199,24 +199,23 @@
   "exposure": -0.9
  },
  "caption": {
-  "opener": "Key movement terms to know for your exam, plus the memory tricks 💪",
   "lists": [
    {
     "items": [
-     "Flexion: bending a joint, so the angle between the bones gets smaller",
-     "Extension: straightening a joint, so the angle gets bigger",
-     "Abduction: moving a limb away from the body's midline (it gets taken away, like an abduction)",
-     "Adduction: moving it back toward the midline (you ADD it back to your body)",
-     "Medial (internal) rotation: turning a limb on its long axis toward the midline",
-     "Lateral (external) rotation: turning it on its long axis away from the midline",
-     "Supination: turning the palm up or forward. Trick: SUPination, you can hold a bowl of SOUP",
-     "Pronation: turning the palm down or back; the radius crosses over the ulna",
-     "Dorsiflexion: pulling the foot up, toes toward the shin",
-     "Plantarflexion: pointing the foot and toes down, like pressing a gas pedal",
-     "Inversion: turning the sole of the foot inward, toward the midline",
-     "Eversion: turning the sole of the foot outward",
-     "Circumduction: moving a limb in a circle, so it traces a cone",
-     "Opposition: bringing the tip of the thumb to touch the tip of a finger"
+     "Flexion: bending a joint, angle gets smaller",
+     "Extension: straightening a joint, angle gets bigger",
+     "Abduction: away from the midline (taken away)",
+     "Adduction: back toward the midline (ADD it back)",
+     "Medial (internal) rotation: turn toward midline on long axis",
+     "Lateral (external) rotation: turn away from midline on long axis",
+     "Supination: palm up or forward. SUPination = hold SOUP",
+     "Pronation: palm down or back; radius crosses over ulna",
+     "Dorsiflexion: foot up, toes toward the shin",
+     "Plantarflexion: point foot and toes down, like a gas pedal",
+     "Inversion: sole turns inward, toward the midline",
+     "Eversion: sole turns outward",
+     "Circumduction: limb moves in a circle (traces a cone)",
+     "Opposition: thumb tip touches a fingertip"
     ]
    }
   ],

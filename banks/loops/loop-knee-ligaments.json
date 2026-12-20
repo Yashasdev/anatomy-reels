@@ -7,7 +7,9 @@
  "beats": 8,
  "scene": "draft",
  "caption": {
-  "opener": "The 4 main knee ligaments and what each one stops 🦵\nTrick: the ACL attaches at the front of the top of the shin bone, the PCL at the back.",
+  "mnemonics": [
+   "Trick: the ACL attaches at the front of the top of the shin bone, the PCL at the back."
+  ],
   "lists": [
    {
     "items": [

@@ -54,11 +54,39 @@ def test_caption_rules(q):
     c = loop.caption(q)
     assert len(re.findall(r"#\w+", c)) <= 5
     assert not re.search(r"#\d", c), "a number written #3 counts as a hashtag"
-    assert len(re.findall(r"^Save this", c, re.M)) == 1, "one save line (\"Save this for your exam\" or \"Save this\")"
+    assert len(re.findall(r"^Save this", c, re.M)) == 1 and "Save this for your exam \U0001F4CC" in c.splitlines()
     assert len(re.findall(r"^Send this", c, re.M)) == 1, "one CTA"
     assert loop.MEDICAL in c and q["credit"].rstrip(".") in c
     assert re.match(r"loop-why-", q["id"]) is None or q["hook"].startswith("Why"), "the series asks its question"
     assert "↓" not in c
+
+
+@pytest.mark.parametrize("q", ITEMS, ids=IDS)
+def test_caption_order_and_cta(q):
+    """Hook line; mnemonics; numbered list; save; one send line naming a person; the CTA as the last line before the
+    hashtags; at most 5 hashtags; then the medical line and the credit (Yashas, Dec 20)."""
+    lines = loop.caption(q).splitlines()
+    pos = {k: next(i for i, x in enumerate(lines) if k(x)) for k in (
+        lambda x: x == loop.hook_text(q), lambda x: x.startswith("1. "), lambda x: x == loop.SAVE,
+        lambda x: x.startswith("Send this to "), lambda x: x == loop.CTA, lambda x: x.startswith("#"),
+        lambda x: x == loop.MEDICAL)}
+    order = list(pos.values())
+    assert order == sorted(order) and order[0] == 0, order
+    tag = order[5]
+    assert lines[tag - 2] == loop.CTA and lines[tag - 1] == "", "the CTA is the last line before the hashtags"
+    assert lines[order[3] + 1] == loop.CTA and order[2] + 1 == order[3], "save, send, CTA on consecutive lines"
+    assert lines[-2] == loop.MEDICAL and lines[-1].startswith("3D") and lines[-1].endswith(".")
+    for m in q["caption"].get("mnemonics", []):
+        assert 0 < lines.index(m) < order[1], "mnemonics sit between the hook and the list"
+    assert len(re.findall(r"#\w+", "\n".join(lines[tag:]))) <= 5 and not re.search(r"#\w+", "\n".join(lines[:tag]))
+    assert lines[tag].count("#") <= 5 and "@the.anatomy.ace" in loop.CTA
+
+
+@pytest.mark.parametrize("q", SHOTS, ids=lambda q: q["id"])
+def test_list_lines_are_short(q):
+    for line in loop.caption(q).splitlines():
+        if re.match(r"\d+\. ", line):
+            assert len(line) <= 80, (len(line), line)
 
 
 @pytest.mark.parametrize("q", ITEMS, ids=IDS)
