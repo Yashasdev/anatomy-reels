@@ -7,7 +7,9 @@
  "beats": 8,
  "scene": "draft",
  "caption": {
-  "opener": "The brachial plexus in order: Roots, Trunks, Divisions, Cords, Branches 🧠",
+  "mnemonics": [
+   "The brachial plexus in order: Roots, Trunks, Divisions, Cords, Branches 🧠"
+  ],
   "lists": [
    {
     "items": [

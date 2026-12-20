@@ -52,7 +52,7 @@
   "zoom": 1.0
  },
  "cam": {
-  "zoom": 1.3,
+  "zoom": 1.5,
   "focus": [
    0.025,
    -0.01,
@@ -66,7 +66,7 @@
  },
  "shift": [
   0,
-  300
+  250
  ],
  "backdrop": {
   "light": [
@@ -86,17 +86,18 @@
   "exposure": -0.9
  },
  "caption": {
-  "opener": "Why your stomach growls, in 1 caption 🍔",
   "lists": [
    {
     "items": [
-     "The sound has a name: borborygmi.",
-     "Your stomach and intestines squeeze in waves to move food, fluid and gas along. This is called peristalsis.",
-     "Gas and fluid moving through those squeezing tubes make the rumble.",
-     "It can happen hungry or full, but it's usually louder when your stomach and intestines are empty, because there's no food to muffle the sound.",
-     "Between meals, roughly every couple of hours, a wave of strong squeezing sweeps leftovers through your empty stomach and small intestine. It's called the migrating motor complex.",
-     "The hormone motilin is thought to help start those waves.",
-     "Growling is usually normal. See a doctor if it comes with belly pain or other digestive symptoms that don't go away."
+     "The sound's name: borborygmi",
+     "Stomach and intestines squeeze food, fluid, gas along: peristalsis",
+     "Gas and fluid moving through those tubes make the rumble",
+     "It happens hungry or full, but usually louder when empty",
+     "Empty means no food to muffle the sound",
+     "Between meals, roughly every couple of hours, a wave sweeps leftovers through",
+     "It's called the migrating motor complex",
+     "The hormone motilin is thought to help start those waves",
+     "Usually normal; see a doctor for belly pain or lasting digestive symptoms"
     ]
    }
   ],
@@ -108,7 +109,7 @@
    "#anatomyandphysiology",
    "#science"
   ],
-  "save": "Save this 📌"
+  "save": "Save this for your exam 📌"
  },
  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
  "sources": [

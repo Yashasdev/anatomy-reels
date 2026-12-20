@@ -7,8 +7,8 @@ posted by hand to non-followers, never through the studio queue.
 
 One clean 3D shot whose motion is cyclic (a turn that comes back to where it started, a back-and-forth, a glow that
 travels round), one big hook line with a down arrow on screen the whole time, a music bed cut to whole bars with its
-loop point crossfaded, and the whole payoff in the caption (a numbered list, the save line, one send line, at most 5
-hashtags, the not-medical-advice line and the model credit). No voice, no captions, no end screen.
+loop point crossfaded, and the whole payoff in the caption (the hook, mnemonics, a numbered list, the save line, one send line, the profile CTA,
+at most 5 hashtags, the not-medical-advice line and the model credit). No voice, no captions, no end screen.
 
 The 3D comes from the Types renderers, unchanged:
   "scene": "parts"     render/types_scene.py, one show ("show", the same keys as a Types show) held for the whole loop.
@@ -26,7 +26,7 @@ Item keys (banks/loops/<slug>.json):
   "wave": {"groups": [[part or band names], ...], "color", "strength", "width"}  a glow travelling through the groups in
          order, once a loop, wrapping from the last back to the first,
   "shift": [dx, dy]  pixels the 3D layer moves on screen (to sit under the hook), "backdrop" (as types.studio),
-  "caption": {"opener", "lists": [{"title", "items": [...]}], "save", "send", "hashtags"}, "credit", "sources", "for".
+  "caption": {"mnemonics": [lines], "lists": [{"title", "items": [...]}], "send", "hashtags"} (items: short, <= ~60 characters), "credit", "sources", "for".
   "status": "draft", "scene": "draft": a caption and hook written and fact-checked ahead, with no 3D shot yet.
 """
 
@@ -60,6 +60,7 @@ HOOK_TOP, HOOK_X = 318, (120, 960)  # under the ANATOMY ACE mark (to y 300), ins
 HOOK_BOTTOM = 1100  # the hook ends above this (below it, x 60-900 only, and the 3D lives there)
 CROSSFADE = 0.25  # seconds of the music's loop point blended (the bar after the loop into its first bar)
 MEDICAL = "For learning only, not medical advice."
+SAVE = "Save this for your exam \U0001F4CC"
 
 
 # --- items ---------------------------------------------------------------------------------------------------
@@ -263,16 +264,20 @@ def frame(q: dict, base: Image.Image, top: Image.Image, layer: Image.Image) -> I
 
 
 # --- the caption ---------------------------------------------------------------------------------------------
+CTA = "More every day \u2192 @the.anatomy.ace"
+
+
 def caption(q: dict) -> str:
-    """The payoff: the numbered list(s), the save line, one send line, at most 5 hashtags, then the not-medical-advice
-    line and the model credit. A number is never written "#3" (Buffer and Instagram count it as a hashtag)."""
+    """The payoff, always in this order (Yashas, Dec 20): the hook line; the mnemonic(s), if any ("mnemonics": [lines]);
+    the numbered list(s), short lines; the save line; one send line naming a person; the profile CTA (the last line
+    before the hashtags); at most 5 hashtags; the not-medical-advice line and the model credit. A number is never
+    written "#3" (Buffer and Instagram count it as a hashtag)."""
     c = q["caption"]
-    out = [c["opener"], ""] if c.get("opener") else []
+    out = [hook_text(q), ""]
+    out += list(c.get("mnemonics", [])) + ([""] if c.get("mnemonics") else [])
     for lst in c["lists"]:
         out += ([lst["title"]] if lst.get("title") else []) + [f"{i}. {x}" for i, x in enumerate(lst["items"], 1)] + [""]
-    out += c.get("after", []) + ([""] if c.get("after") else [])
-    out += [c.get("save", "Save this for your exam 📌"), c["send"], "", " ".join(c["hashtags"][:5]), "", MEDICAL,
-            f"{q['credit'].rstrip('.')}."]
+    out += [c.get("save", SAVE), c["send"], CTA, "", " ".join(c["hashtags"][:5]), "", MEDICAL, f"{q['credit'].rstrip('.')}."]
     text = "\n".join(out)
     return re.sub(r"#(\d+)\b", r"No. \1", text)
 

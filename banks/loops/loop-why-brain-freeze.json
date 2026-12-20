@@ -55,7 +55,7 @@
   "zoom": 0.9
  },
  "cam": {
-  "zoom": 0.82,
+  "zoom": 0.68,
   "focus": [
    0.0,
    -0.03,
@@ -68,8 +68,8 @@
   ]
  },
  "shift": [
-  0,
-  250
+  60,
+  345
  ],
  "backdrop": {
   "light": [
@@ -89,19 +89,19 @@
   "exposure": -0.9
  },
  "caption": {
-  "opener": "Why ice cream gives you brain freeze, in 1 caption 🍦",
   "lists": [
    {
     "items": [
-     "Brain freeze is a brief, sharp pain in the front of your head after something cold.",
-     "Its medical name: sphenopalatine ganglioneuralgia. It's also called an ice cream headache.",
-     "It starts when cold touches the roof of your mouth.",
-     "Scientists aren't sure of the exact cause. One idea: blood vessels react to the sudden cold, and nearby nerves pick up the change.",
-     "Those pain signals likely travel along the trigeminal nerve, which carries feeling from your face.",
-     "Your brain then misplaces the pain, so you feel it in your forehead or temples. This is called referred pain.",
-     "Your brain isn't actually freezing, and the pain goes away on its own.",
-     "To ease it: stop, press your tongue to the roof of your mouth, or sip something warm.",
-     "It usually lasts a few seconds to two minutes."
+     "A brief, sharp front-of-head pain after something cold",
+     "Medical name: sphenopalatine ganglioneuralgia (ice cream headache)",
+     "It starts when cold touches the roof of your mouth",
+     "Scientists aren't sure of the exact cause",
+     "One idea: blood vessels react to cold, nearby nerves notice",
+     "The signals likely travel the trigeminal nerve (face feeling)",
+     "Your brain misplaces the pain: forehead or temples (referred pain)",
+     "Your brain isn't freezing, and the pain goes away on its own",
+     "To ease it: stop, press tongue to roof of mouth, or sip something warm",
+     "It usually lasts a few seconds to two minutes"
     ]
    }
   ],
@@ -113,7 +113,7 @@
    "#science",
    "#nervoussystem"
   ],
-  "save": "Save this 📌"
+  "save": "Save this for your exam 📌"
  },
  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
  "sources": [

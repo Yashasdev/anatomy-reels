@@ -134,7 +134,7 @@
   ],
   "orient": [
    -60,
-   0,
+   90,
    0
   ],
   "frame": [
@@ -848,7 +848,7 @@
   "zoom": 0.6
  },
  "cam": {
-  "zoom": 0.62,
+  "zoom": 0.65,
   "focus": [
    0,
    -0.022,
@@ -926,8 +926,8 @@
   "width": 0.16
  },
  "shift": [
-  0,
-  250
+  20,
+  330
  ],
  "backdrop": {
   "light": [
@@ -947,21 +947,24 @@
   "exposure": -1.1
  },
  "caption": {
-  "opener": "The 12 cranial nerves in order, with the two mnemonics that make them stick 🧠\n\nOrder: \"Oh Oh Oh To Touch And Feel Very Good Velvet. Ah, Heaven!\"\nType: \"Some Say Marry Money, But My Brother Says Brains Beauty Matter More\" (S = sensory, M = motor, B = both)",
+  "mnemonics": [
+   "Order: \"Oh Oh Oh To Touch And Feel Very Good Velvet. Ah, Heaven!\"",
+   "Type: \"Some Say Marry Money, But My Brother Says Brains Beauty Matter More\" (S = sensory, M = motor, B = both)"
+  ],
   "lists": [
    {
     "items": [
      "Olfactory (I), S: smell",
      "Optic (II), S: vision",
-     "Oculomotor (III), M: moves most eye muscles, lifts the eyelid, constricts the pupil",
-     "Trochlear (IV), M: superior oblique muscle (helps turn the eye down)",
-     "Trigeminal (V), B: feeling in the face, chewing muscles",
-     "Abducens (VI), M: lateral rectus muscle (eye out to the side)",
-     "Facial (VII), B: facial expression, taste on the front 2/3 of the tongue, tears and saliva",
-     "Vestibulocochlear (VIII), S: hearing and balance",
-     "Glossopharyngeal (IX), B: taste on the back 1/3 of the tongue, swallowing, the gag reflex",
-     "Vagus (X), B: throat and voice box, heart, lungs and gut",
-     "Accessory (XI), M: sternocleidomastoid and trapezius (turn the head, shrug)",
+     "Oculomotor (III), M: most eye muscles, eyelid, pupil",
+     "Trochlear (IV), M: superior oblique (turns eye down)",
+     "Trigeminal (V), B: face feeling, chewing muscles",
+     "Abducens (VI), M: lateral rectus (eye out to the side)",
+     "Facial (VII), B: expression, taste (front 2/3), tears, saliva",
+     "Vestibulocochlear (VIII), S: hearing, balance",
+     "Glossopharyngeal (IX), B: taste (back 1/3), swallowing, gag reflex",
+     "Vagus (X), B: throat, voice box, heart, lungs, gut",
+     "Accessory (XI), M: sternocleidomastoid, trapezius (turn, shrug)",
      "Hypoglossal (XII), M: tongue movement"
     ]
    }
