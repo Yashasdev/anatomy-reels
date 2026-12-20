@@ -4230,19 +4230,21 @@
   {
     "slot": "2026-12-20T16:00:00-05:00",
     "day": 252,
-    "id": "fmt-diagnose-31",
+    "id": "fmt-types-135",
     "organ": null,
-    "title": "Diagnose this",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-1600-fmt-diagnose-31.mp4",
-    "video_seconds": 36.8,
+    "title": "5 moves your knees love (navy studio look)",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-1600-fmt-types-135.mp4",
+    "video_seconds": 58.93,
     "buffer": {
       "instagram": "6b26c7bdcdca2b4c2a2c8856",
       "tiktok": "6b26c7be544619e160b167a3",
       "youtube": "6b26c7bf8853afb10bda4635"
     },
     "kind": "formats",
-    "format": "diagnose",
-    "music": "lofi-4"
+    "format": "types",
+    "music": "lofi-3",
+    "promoted": "2026-12-20",
+    "replaced": "fmt-diagnose-31"
   },
   {
     "slot": "2026-12-20T18:00:00-05:00",
