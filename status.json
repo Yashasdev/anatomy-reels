@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-19T22:01:36+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50545162072",
+ "generated_at": "2026-12-20T01:31:31+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50565317929",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -103,7 +103,7 @@
    ],
    "date": "2026-12-19",
    "until": "2026-12-23",
-   "left": 46,
+   "left": 50,
    "make_more": false
   },
   {
@@ -131,7 +131,7 @@
    ],
    "date": "2026-12-15",
    "until": "2026-12-19",
-   "left": 10,
+   "left": 11,
    "make_more": false
   }
  ],
@@ -551,10 +551,10 @@
   {
    "slot": "2026-12-20T16:00:00-05:00",
    "day": 252,
-   "id": "fmt-diagnose-31",
+   "id": "fmt-types-135",
    "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-1600-fmt-diagnose-31.mp4",
+   "title": "5 moves your knees love (navy studio look)",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-1600-fmt-types-135.mp4",
    "platforms": [
     "instagram",
     "tiktok",
