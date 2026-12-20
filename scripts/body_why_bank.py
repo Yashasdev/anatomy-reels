@@ -349,52 +349,110 @@ TEARS = item(
 
 # =====================================================================================================================
 # fmt-types-145: why your foot falls asleep. Model "leg" (the right leg in body coordinates: lateral is -x, the back +y,
-# z up). No nerves in the atlas, so the sciatic nerve and its two branches are drawn as "nerve" bands, 3 to 8 mm outside
-# the bone surfaces, as fmt-types-106 drew the ulnar nerve. Fibula sections measured Dec 19 from the .blend: the head at
-# z 0.405 (centre -0.113, 0.043; lateral edge x -0.124), the neck at z 0.385 (centre -0.109, 0.042; lateral -0.119,
-# front y 0.034, back 0.050), so the common fibular nerve wraps the neck from the back, round the outside to the front.
-# The other knee is a see-through "capsule" sac that swells against the nerve there.
+# z up). The atlas has no nerves, so the sciatic nerve and its two branches are thick, glowing tubes (render/types_scene.py
+# "nerves"), their paths measured against the bones: the sciatic a little behind the femur, the common fibular wrapping
+# the neck of the fibula. Fibula sections measured Dec 19 from the .blend: the head at z 0.405 (centre -0.113, 0.043;
+# lateral edge x -0.124), the neck at z 0.385 (centre -0.109, 0.042; lateral -0.119, front y 0.034, back 0.050).
+# The other knee is a see-through "capsule" sac that swells against the nerve there, and the nerve is flattened.
 # =====================================================================================================================
-SCIATIC = [[-0.095, 0.082, 0.88], [-0.094, 0.082, 0.76], [-0.092, 0.080, 0.64], [-0.090, 0.076, 0.53]]
-TIBIAL = [[-0.090, 0.076, 0.53], [-0.084, 0.076, 0.44], [-0.080, 0.062, 0.34], [-0.074, 0.056, 0.22],
-          [-0.062, 0.056, 0.11], [-0.056, 0.046, 0.065], [-0.064, 0.02, 0.03]]
-FIBULAR = [[-0.090, 0.076, 0.53], [-0.106, 0.070, 0.47], [-0.119, 0.061, 0.425], [-0.1255, 0.050, 0.394],
-           [-0.1245, 0.039, 0.384], [-0.1205, 0.030, 0.377], [-0.119, 0.029, 0.30], [-0.113, 0.037, 0.20],
-           [-0.106, 0.031, 0.12], [-0.100, 0.006, 0.086], [-0.097, -0.028, 0.068], [-0.096, -0.058, 0.048]]
+SPLIT = [-0.090, 0.070, 0.53]
+SCIATIC = [[-0.100, 0.046, 0.88], [-0.098, 0.050, 0.78], [-0.095, 0.054, 0.68], [-0.092, 0.062, 0.60], SPLIT]
+TIBIAL = [SPLIT, [-0.086, 0.076, 0.44], [-0.082, 0.070, 0.34], [-0.076, 0.066, 0.22],
+          [-0.066, 0.074, 0.12], [-0.060, 0.070, 0.07], [-0.066, 0.046, 0.03]]
+FIBULAR = [SPLIT, [-0.106, 0.070, 0.47], [-0.120, 0.062, 0.425], [-0.1275, 0.050, 0.394],
+           [-0.1265, 0.039, 0.384], [-0.1225, 0.029, 0.377], [-0.124, 0.026, 0.30], [-0.118, 0.032, 0.20],
+           [-0.112, 0.026, 0.12], [-0.104, 0.006, 0.086], [-0.098, -0.028, 0.068], [-0.096, -0.058, 0.048]]
 
 
-def nerve_bands(name, pts, width, thick):
-    return [{"name": f"{name} {i + 1}", "from": {"xyz": a}, "to": {"xyz": b}, "width": width, "thick": thick,
-             "kind": "nerve"} for i, (a, b) in enumerate(zip(pts, pts[1:]))]
+def share(path, i):
+    """How far along the path (0-1, by length) its point i is; the renderer measures the smoothed curve, which agrees
+    to within a couple of percent."""
+    d = [0.0]
+    for a, b in zip(path, path[1:]):
+        d.append(d[-1] + math.dist(a, b))
+    return d[i] / d[-1]
 
 
-LEG_BANDS = nerve_bands("Sciatic nerve", SCIATIC, 0.010, 0.008) + nerve_bands("Tibial nerve", TIBIAL, 0.006, 0.005) + \
-    nerve_bands("Common fibular nerve", FIBULAR, 0.0055, 0.0045)
-SCI = [b["name"] for b in LEG_BANDS if b["name"].startswith("Sciatic")]
-TIB = [b["name"] for b in LEG_BANDS if b["name"].startswith("Tibial")]
-FIB = [b["name"] for b in LEG_BANDS if b["name"].startswith("Common fibular")]
-SQUEEZE = FIB[2:5]  # round the fibula's neck
-BELOW = FIB[5:]  # past the squeeze: to the outside of the shin and the top of the foot
+LEN = lambda p: sum(math.dist(a, b) for a, b in zip(p, p[1:]))  # noqa: E731
+SIG, ZAPC, DARK, PINS = (0.80, 0.96, 1.0), (0.85, 0.02, 0.01), (0.04, 0.06, 0.16), (1.0, 0.97, 0.6)
+NUMB = (0.25, 0.35, 0.75)
+SQ0, SQ1 = share(FIBULAR, 2) - 0.01, share(FIBULAR, 5) + 0.01  # the stretch round the neck of the fibula
+
+
+def at(line, secs):
+    return f"{line}+{secs:.2f}" if secs >= 0 else f"{line}{secs:.2f}"
+
+
+def pulse(path, line, t0, speed=0.30, stop=None, colour=SIG, strength=7.0, width=0.09):
+    """A pulse starting `t0` s after line `line` begins: its centre and amount keys, and when it ends (line, secs)."""
+    length = LEN(path)
+    hi = 1.12 if stop is None else stop
+    dur = length * (hi + 0.12) / speed
+    return {
+        "centre": [[at(line, t0), -0.12], [at(line, t0 + dur), hi]],
+        "keys": [[at(line, t0 - 0.02), 0], [at(line, t0), 1], [at(line, t0 + dur), 1], [at(line, t0 + dur + 0.1), 0]],
+        "width": width, "soft": width, "color": list(colour), "strength": strength}, t0 + dur
+
+
+def train(line, t0, t1, u0, u1, period, dur, colour=PINS, strength=8.0, width=0.05, phase=0.0):
+    """Sparks (pins and needles) running from u0 to u1, each taking `dur` s, one every `period` s, from t0 to t1 (s after
+    line `line`)."""
+    centre, keys, t = [], [[at(line, t0 - 0.02), 0]], t0 + phase
+    while t + dur < t1:
+        centre += [[at(line, t), u0], [at(line, t + dur), u1]]
+        keys += [[at(line, t), 0], [at(line, t + 0.04), 1], [at(line, t + dur - 0.05), 1], [at(line, t + dur), 0]]
+        t += period
+    return {"centre": centre, "keys": keys, "width": width, "soft": width, "color": list(colour), "strength": strength}
+
+
+def nerve_glows():
+    sci, ra = pulse(SCIATIC, "L2", 0.4)[0], pulse(SCIATIC, "L3", 0.3)
+    sci2, t_sci = ra
+    fib_a, t_fa = pulse(FIBULAR, "L3", t_sci)
+    tib_a, _ = pulse(TIBIAL, "L3", t_sci)
+    fib_c, _ = pulse(FIBULAR, "L5", 0.3, speed=0.34)
+    sci_d, t_d = pulse(SCIATIC, "L9", 0.0, speed=0.38)
+    fib_d, _ = pulse(FIBULAR, "L9", t_d, speed=0.38, stop=SQ0 - 0.01, colour=SIG)
+    stop_flash = {"u": [SQ0 - 0.06, SQ0 + 0.02], "soft": 0.03, "color": [1.0, 0.25, 0.1], "strength": 6.0,
+                  "keys": [["L9+0.0", 0], [at("L9", t_d + 0.8), 0], [at("L9", t_d + 0.95), 1], [at("L9", t_d + 1.4), 0]]}
+    squeezed = {"u": [SQ0, SQ1], "soft": 0.03, "color": list(ZAPC), "strength": 1.0,
+                "keys": [[0, 0], ["L7+1.2", 0], ["L7+1.6", 1], ["E9", 1], ["L10+0.6", 0]]}
+    # numb: the stretch below the squeeze dims (then flickers back, the dimmer failing as the sparks run)
+    numb = {"u": [SQ1 + 0.02, 1.0], "soft": 0.06, "color": list(DARK), "strength": 0.0,
+            "keys": [[0, 0], ["L9+1.0", 0], ["L9+1.9", 1], ["L10+0.6", 1], ["L10+0.9", 0.45], ["L10+1.1", 0.9],
+                     ["L10+1.4", 0.3], ["L10+1.6", 0.7], ["L10+2.0", 0.15], ["L10+2.3", 0.5], ["L10+3.0", 0]]}
+    sparks = [train("L10", 0.8, 8.0, SQ1 + 0.02, 1.05, 0.62, 0.5, phase=ph) for ph in (0.0, 0.15, 0.31, 0.46)]
+    return ({"sci": [sci, sci2], "tib": [tib_a], "fib": [fib_a, fib_c, fib_d, stop_flash, squeezed, numb] + sparks},
+            {"sci": [sci_d]})
+
+
+def thick_nerves():
+    g, extra = nerve_glows()
+    return [
+        {"name": "Sciatic nerve", "path": SCIATIC, "radius": [[0, 0.0120], [1, 0.0098]], "glow": 0.55,
+         "glows": g["sci"] + extra["sci"]},
+        {"name": "Tibial nerve", "path": TIBIAL, "radius": [[0, 0.0082], [0.6, 0.0072], [1, 0.0046]], "glow": 0.55,
+         "glows": g["tib"]},
+        {"name": "Common fibular nerve", "path": FIBULAR, "radius": [[0, 0.0080], [0.35, 0.0072], [1, 0.0046]],
+         "glow": 0.55, "glows": g["fib"],
+         "squeeze": {"u": [SQ0, SQ1], "dir": [1.0, 0.1, 0.0], "to": 0.28, "wide": 1.7, "push": 0.0025,
+                     "keys": [[0, 0], ["L7+0.5", 0], ["L7+1.3", 1], ["E9", 1], ["L10+0.5", 1], ["L10+1.0", 0]]}},
+    ]
+
+
+NERVES = thick_nerves()
+SCI, TIB, FIB = "Sciatic nerve", "Tibial nerve", "Common fibular nerve"
 FOOT_TOP = ["First metatarsal bone.r", "Second metatarsal bone.r", "Third metatarsal bone.r", "Fourth metatarsal bone.r",
             "Fifth metatarsal bone.r", "Medial cuneiform bone.r", "Intermediate cuneiform bone.r",
             "Lateral cuneiform bone.r", "Cuboid bone.r", "Navicular bone.r"]
 LEG_PARTS = ["Femur.r", "Patella.r", "Tibia.r", "Fibula.r", "Talus.r", "Calcaneus.r"] + FOOT_TOP + \
     [f"{k} phalanx of {f} finger of foot.r" for f in ("first", "second", "third", "fourth", "fifth")
      for k in ("Proximal", "Middle", "Distal") if not (k == "Middle" and f in ("first", "fifth"))]
-NECK = [-0.1245, 0.040, 0.385]
-KNEE_BOX = [-0.11, 0.05, 0.44]
-SIG, ZAPC, NUMB, PINS = (1.0, 0.95, 0.6), (0.95, 0.06, 0.03), (0.25, 0.35, 0.75), (1.0, 0.8, 0.2)
-
-
-def run_down(parts, line, at, step=0.12, colour=SIG, strength=2.4, up=False):
-    seq = list(reversed(parts)) if up else parts
-    return [{"parts": [n], "color": list(colour), "strength": strength,
-             "keys": [[0, 0], [f"L{line}+{at + step * i:.2f}", 0], [f"L{line}+{at + step * i + 0.12:.2f}", 1],
-                      [f"L{line}+{at + step * i + 0.55:.2f}", 0]]} for i, n in enumerate(seq)]
+NECK = [-0.1265, 0.040, 0.385]
 
 
 def flicker(parts, line, seed):
-    """Pins and needles: each segment sparks at its own odd moments for about 3 s."""
+    """Pins and needles in the foot's bones: each sparks at its own odd moments for about 3 s."""
     out = []
     for i, n in enumerate(parts):
         ks, t = [[0, 0], [f"L{line}", 0]], 0.1 + ((seed + i * 7) % 5) * 0.07
@@ -408,23 +466,20 @@ def flicker(parts, line, seed):
 LEG_SHOW = {
     "model": "leg", "parts": LEG_PARTS, "orient": [0, 0, 118],
     "frame": [[-0.15, -0.14, 0.0], [-0.03, 0.09, 0.89]],
-    "bands": LEG_BANDS, "lit": SCI + TIB + FIB,
+    "nerves": NERVES,
+    "tint": [{"parts": LEG_PARTS, "to": [0.60, 0.63, 0.70], "at": [-1, 0]}],  # muted bones, so the nerve is what glows
     "sacs": [{"name": "Other knee", "at": {"xyz": [-0.153, 0.040, 0.388]}, "axis": [{"xyz": [-0.153, 0.04, 0.36]}, {"xyz": [-0.153, 0.04, 0.42]}],
               "size": [0.026, 0.024, 0.03], "kind": "capsule",
               "keys": [[0, 0], ["L7+0.2", 0], ["L7+0.9", 1.0], ["L7+1.4", 1.07], ["E9", 1.07], ["L10+0.3", 1.07],
                        ["L10+1.0", 0]], "wobble": [["L7+1.3", 0.04]]}],
-    "flares": run_down(SCI + FIB, 2, 0.5) + run_down(SCI + TIB, 3, 0.6, up=True) + [
-        {"parts": SQUEEZE, "color": list(ZAPC), "strength": 1.6,
-         "keys": [[0, 0], ["L7+1.2", 0], ["L7+1.5", 1], ["E9", 1], ["L10+0.6", 0]]},
-        {"parts": BELOW, "color": list(NUMB), "strength": 0.1,
-         "keys": [[0, 0], ["L9", 0], ["L9+1.0", 1], ["L10+0.6", 1], ["L10+1.4", 0]]},
+    "flares": [
         {"parts": FOOT_TOP, "color": list(NUMB), "strength": 0.4,
          "keys": [[0, 0], ["L9+0.6", 0], ["L9+1.4", 1], ["L10+0.6", 1], ["L11", 0]]},
         {"parts": ["Fibula.r"], "color": [0.95, 0.62, 0.05], "strength": 0.4,
          "keys": [[0, 0], ["L5+0.6", 0], ["L5+1.2", 1], ["E6", 1], ["E6+0.6", 0]]},
-    ] + flicker(BELOW, 11, 1) + flicker(SQUEEZE, 11, 4),
+    ] + flicker(FOOT_TOP, 11, 1),
     "pin": {"xyz": NECK}, "focus": {"xyz": NECK}, "zoom": 0.3, "chart_t": 1.0,
-    "clear_parts": SQUEEZE,
+    "clear_parts": ["Patella.r"],
     "cam": [[-0.45, 1.0, -10, [-0.09, 0.0, 0.45]], ["E1", 0.95, -4, [-0.09, 0.0, 0.45]],
             ["E2", 0.62, 6, [-0.095, 0.06, 0.66]], ["E3", 0.5, 12, [-0.095, 0.07, 0.56]],
             ["E4", 0.4, 16, [-0.105, 0.06, 0.48]], ["E5", 0.3, 8, NECK], ["E6", 0.26, 2, NECK],
@@ -452,7 +507,7 @@ FOOT = item(
     "fmt-types-145", "why_foot_asleep", "Why does your foot fall asleep?", "Foot falls asleep",
     "Why does your foot fall asleep?", "WHY DOES YOUR FOOT FALL ASLEEP?",
     ["Your foot doesn't really fall asleep. A nerve is being squeezed.",
-     "This is your sciatic nerve, the biggest nerve in your body.",
+     "This is your [sciatic](saɪˈætɪk) nerve, the biggest nerve in your body.",
      "It runs down the back of your thigh, carrying signals for your leg.",
      "In the lower back of your thigh, it usually splits in two.",
      "One branch, the common fibular nerve, wraps around the fibula.",

@@ -898,6 +898,11 @@ def timed(show: dict, beat: dict | None) -> dict:
         x["keys"] = [[T(k[0])] + k[1:] for k in x["keys"]]
         if "wobble" in x:
             x["wobble"] = [[T(w[0])] + w[1:] for w in x["wobble"]]
+    for nr in s.get("nerves", []):  # Dec 20: thick glowing nerve tubes (render/types_scene.py "nerves")
+        for x in nr.get("glows", []) + ([nr["squeeze"]] if nr.get("squeeze") else []):
+            for key in ("keys", "centre"):
+                if key in x:
+                    x[key] = [[T(k[0])] + k[1:] for k in x[key]]
     if "sounds" in s:
         s["sounds"] = [[T(k[0])] + k[1:] for k in s["sounds"]]
     if "flash_window" in s:
@@ -1027,11 +1032,13 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- extras .*?# --- end extras\n\n", "", text, flags=re.S)
     if not spec.get("clear"):
         text = re.sub(r"# --- clear .*?# --- end clear\n\n", "", text, flags=re.S)
-    if not any(sh.get("sacs") or sh.get("flares") for sh in shows):
+    if not any(sh.get("sacs") or sh.get("flares") or sh.get("nerves") for sh in shows):
         text = re.sub(r"# --- sacs .*?# --- end sacs\n\n", "", text, flags=re.S)
     if not any(f.get("period") for sh in shows for f in sh.get("organ", {}).get("flows", [])) and \
             not any(len(sw) != len({x["part"] for x in sw}) for sh in shows for sw in [sh.get("organ", {}).get("swell", [])]):
         text = re.sub(r"# --- loop motion .*?# --- end loop motion\n\n", "", text, flags=re.S)
+    if not any(sh.get("nerves") for sh in shows):
+        text = re.sub(r"# --- nerves .*?# --- end nerves\n\n", "", text, flags=re.S)
     if not any(sh.get("cam") for sh in shows):
         text = re.sub(r"# --- cam path .*?# --- end cam path\n\n", "", text, flags=re.S)
     if not any(sg.get("hold") for sg in segs):
