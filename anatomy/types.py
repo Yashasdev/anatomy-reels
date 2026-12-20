@@ -1029,6 +1029,9 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- clear .*?# --- end clear\n\n", "", text, flags=re.S)
     if not any(sh.get("sacs") or sh.get("flares") for sh in shows):
         text = re.sub(r"# --- sacs .*?# --- end sacs\n\n", "", text, flags=re.S)
+    if not any(f.get("period") for sh in shows for f in sh.get("organ", {}).get("flows", [])) and \
+            not any(len(sw) != len({x["part"] for x in sw}) for sh in shows for sw in [sh.get("organ", {}).get("swell", [])]):
+        text = re.sub(r"# --- loop motion .*?# --- end loop motion\n\n", "", text, flags=re.S)
     if not any(sh.get("cam") for sh in shows):
         text = re.sub(r"# --- cam path .*?# --- end cam path\n\n", "", text, flags=re.S)
     if not any(sg.get("hold") for sg in segs):

@@ -582,8 +582,8 @@ YAWN = loop(
      "https://www.scientificamerican.com/blog/thoughtful-animal/searching-for-the-social-in-contagious-yawning/"],
     shift=(110, 330),
     moves=[{"parts": ["Mandible"], "pivot": {"xyz": CONDYLES}, "cycles": 1,
-            "keys": [[0, 0, 0, 0, 0, 0, 0], [0.08, 0, 0, 0, 0, 0, 0], [0.42, 26, 0, 0, 0, -0.004, -0.002],
-                     [0.68, 26, 0, 0, 0, -0.004, -0.002], [0.94, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0]]}])
+            "keys": [[0, 0, 0, 0, 0, 0, 0], [0.42, 26, 0, 0, 0, -0.004, -0.002],  # no holds: always moving (Dec 20)
+                     [0.68, 22, 0, 0, 0, -0.0034, -0.0017], [1, 0, 0, 0, 0, 0, 0]]}])
 
 LOOPS = [STOMACH, FREEZE, YAWN]
 

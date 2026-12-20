@@ -3958,6 +3958,53 @@ def _spose(self, t_event, k=None):
 Show.__init__, Show.pose = _sinit, _spose
 # --- end sacs
 
+# --- loop motion (Dec 20, anatomy/loop.py: every loop moves in every frame). Opt-in keys of an "organ" block:
+#   a flow's "period": s   its "v" and "osc" are scaled so the particles go whole path lengths in s seconds (a loop's
+#                          length), so the last frame flows into the first
+#   several "swell"s on one part each key their own shape key ("swell", "swell.001", ...): a squeeze travelling
+#                          along a wall (peristalsis) is a row of swells with a "near" point each, keyed in turn
+# anatomy/types.py leaves this block out of the 3D cache key when no show uses it.
+_lm_build_flow = Organ.build_flow
+
+
+def _lm_flow(self, f):
+    if f.get("period"):
+        L = self.path(f["path"]).length
+        vks, oks = self.keys(f.get("v", [[0, 0.02]])), self.keys(f.get("osc", [[0, 0.0]]))
+        hz, dt = f.get("hz", 0.3), 1 / 240
+        went = sum((curve(vks, i * dt) + curve(oks, i * dt) * math.sin(2 * math.pi * hz * i * dt)) * dt
+                   for i in range(int(round(f["period"] / dt))))  # the same steps build_flow integrates
+        sc = max(1, round(went / L)) * L / went
+        f = {**f, "v": [[t, v * sc] for t, v in f.get("v", [[0, 0.02]])],
+             "osc": [[t, a * sc] for t, a in f.get("osc", [[0, 0.0]])]}
+    _lm_build_flow(self, f)
+
+
+def _lm_swell(self, s_):
+    ob = self.sh.parts[s_["part"]]
+    if not ob.data.shape_keys:
+        ob.shape_key_add(name="Basis", from_mix=False)
+    sk = ob.shape_key_add(name="swell", from_mix=False)
+    near = Vector(s_["near"]) if s_.get("near") else None
+    for i, v in enumerate(ob.data.vertices):
+        w = 1.0
+        if near is not None:
+            w = max(0.0, 1 - (v.co - near).length / s_["radius"]) ** 1.5
+        sk.data[i].co = v.co + v.normal * s_["by"] * w
+    ks = self.keys(s_["keys"])
+    key, path = ob.data.shape_keys, f'key_blocks["{sk.name}"].value'
+
+    def run(t, k):
+        v = curve(ks, t)
+        sk.value = v
+        if k is not None:
+            kf(key, path, 0, k, v)
+    self.keyed.append(run)
+
+
+Organ.build_flow, Organ.build_swell = _lm_flow, _lm_swell
+# --- end loop motion
+
 SHOWN = {n: Show(n, s, n) for n, s in SHOWS.items()}
 
 

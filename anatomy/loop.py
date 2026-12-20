@@ -1,9 +1,20 @@
 """Loop trials (Dec 19, 2026, from markdgang's trial-reel playbook): a 6-7 s seamless loop for Instagram trial reels,
 posted by hand to non-followers, never through the studio queue.
 
-    python -m anatomy.loop render SLUG DIR   # banks/loops/SLUG.json -> DIR/SLUG.mp4, DIR/SLUG.txt (caption), DIR/SLUG.json
+    python -m anatomy.loop render SLUG DIR [--scale 0.5 --samples 8]   # banks/loops/SLUG.json -> DIR/SLUG.mp4,
+                                             # DIR/SLUG.txt (caption), DIR/SLUG.json (a quick preview with --scale)
     python -m anatomy.loop stills SLUG DIR   # a few frames at half size + the loop seam (last frame | first frame)
     python -m anatomy.loop caption SLUG      # print the caption
+    python -m anatomy.loop motion MP4 [--top Y]  # how much of the picture below the hook moves, frame by frame
+
+CONSTANT MOTION (Yashas, Dec 20: the why-loops were "not moving at all, so no visual stimulus"): every second of every
+loop moves. (a) The camera is always on a cyclic path, by default a 30-degree orbit and back (a sine) with a push-in
+and pull-out (a cosine, so it moves fastest where the orbit turns round and never stops); an item tunes it with
+cam "turn" and "push". (b) The thing itself is always happening: keyed moves, glows that travel, particles that flow,
+walls that squeeze, with no stretch over 0.5 s where nothing but the camera moves (tests/test_loop.py checks both
+without rendering; `motion` measures a render: aim for an average of 3% or more and no still frame).
+CAPTION POINTER: a smaller line under the hook, "Answer in caption 👇" (a question hook) or "Full list in caption 👇",
+on every loop; an item's "pointer" overrides the words.
 
 One clean 3D shot whose motion is cyclic (a turn that comes back to where it started, a back-and-forth, a glow that
 travels round), one big hook line with a down arrow on screen the whole time, a music bed cut to whole bars with its
@@ -19,13 +30,15 @@ The 3D comes from the Types renderers, unchanged:
 Item keys (banks/loops/<slug>.json):
   "id", "hook" (ends with "↓"; the arrow is drawn), "music" (a track whose "beats" fill 6-7 s in whole frames),
   "beats" (the loop's length in beats), "scene", "show" / "fractures",
-  "cam": {"zoom", "focus": [x, y, z], "turn": [centre, amplitude, cycles], "spin": degrees per loop}
-         (parts; the fracture scene: {"d", "target": [x, y, z], "elev", "turn": [centre, amplitude, cycles]}),
+  "cam": {"zoom", "focus": [x, y, z], "turn": [centre, amplitude, cycles], "spin": degrees per loop, "push": 0-1}
+         (parts; the fracture scene: {"d", "target": [x, y, z], "elev", "turn": [centre, amplitude, cycles], "push"});
+         "turn" defaults to CAM_TURN and "push" (how much closer the camera gets at mid-loop) to CAM_PUSH,
   "moves": [{"parts", "pivot", "axes", "cycles", "keys": [[phase 0-1, rx, ry, rz, (tx, ty, tz)], ...]}]  phase 0 and 1
          are the same pose, so each cycle ends where the next starts,
   "wave": {"groups": [[part or band names], ...], "color", "strength", "width"}  a glow travelling through the groups in
          order, once a loop, wrapping from the last back to the first,
   "shift": [dx, dy]  pixels the 3D layer moves on screen (to sit under the hook), "backdrop" (as types.studio),
+  "pointer": the words of the line under the hook (default POINTER_Q for a question hook, else POINTER_LIST),
   "caption": {"mnemonics": [lines], "lists": [{"title", "items": [...]}], "send", "hashtags"} (items: short, <= ~60 characters), "credit", "sources", "for".
   "status": "draft", "scene": "draft": a caption and hook written and fact-checked ahead, with no 3D shot yet.
 """
@@ -45,7 +58,7 @@ from pathlib import Path
 
 import numpy as np
 import soundfile as sf
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from . import music
 from .make import blender, ffmpeg
@@ -58,8 +71,14 @@ SR = 44100
 LENGTH = (6.0, 7.0)  # seconds, inclusive
 HOOK_TOP, HOOK_X = 318, (120, 960)  # under the ANATOMY ACE mark (to y 300), inside the tall-phone crop
 HOOK_BOTTOM = 1100  # the hook ends above this (below it, x 60-900 only, and the 3D lives there)
+MAX_BYTES = 9_500_000
 CROSSFADE = 0.25  # seconds of the music's loop point blended (the bar after the loop into its first bar)
 MEDICAL = "For learning only, not medical advice."
+CAM_TURN = [0, 15, 1]  # the default camera: a 30-degree orbit and back, once a loop
+CAM_PUSH = 0.12  # and 12% closer at mid-loop
+MAX_STILL = 0.5  # seconds: the longest stretch with nothing but the camera moving
+POINTER_Q, POINTER_LIST = "Answer in caption", "Full list in caption"  # + a pointing-down emoji (drawn)
+EMOJI_FONT = Path("/System/Library/Fonts/Apple Color Emoji.ttc")  # macOS; elsewhere the pointer's arrow is drawn
 SAVE = "Save this for your exam \U0001F4CC"
 
 
@@ -114,6 +133,19 @@ def cyclic(keys: list[list[float]]) -> bool:
         all(a[0] < b[0] for a, b in zip(keys, keys[1:]))
 
 
+def camera(q: dict) -> dict:
+    """The item's camera with the defaults filled in: it always orbits and pushes in unless the item tunes them."""
+    cam = dict(q.get("cam", {}))
+    cam.setdefault("turn", list(CAM_TURN))
+    cam.setdefault("push", CAM_PUSH)
+    return cam
+
+
+def push_at(cam: dict, phase: float) -> float:
+    """The camera's distance at a phase, as a share of its set distance: 1 at the loop point, 1 - push at mid-loop."""
+    return 1 - cam.get("push", 0.0) * (1 - math.cos(2 * math.pi * phase)) / 2
+
+
 def turn_at(cam: dict, phase: float) -> float:
     """The assembly's turn (degrees) at a phase of the loop: a sway about "turn"'s centre plus any whole spin."""
     centre, amp, cycles = (cam.get("turn") or [0, 0, 1]) + [1] * (3 - len(cam.get("turn") or [0, 0, 1]))
@@ -125,10 +157,11 @@ def wave_at(w: dict, i: int, phase: float) -> float:
     n = len(w["groups"])
     d = (phase - i / n) % 1.0  # how long ago the pulse reached this group, in loops
     rise, hold, fall = 0.03, w.get("width", 0.14), 0.12
+    top = 1.0 - 0.2 * max(0.0, d - rise) / max(1e-6, hold - rise)  # fading a little while lit, so it never holds still
     if d < hold:
-        return min(1.0, d / rise) if d < rise else 1.0
+        return d / rise if d < rise else round(top, 6)
     if d < hold + fall:
-        return 1.0 - (d - hold) / fall
+        return 0.8 * (1.0 - (d - hold) / fall)
     return 0.0
 
 
@@ -136,9 +169,10 @@ def parts_spec(q: dict, out: Path, W: int, H: int, samples: int, only: list[int]
     """render/types_scene.py's spec: one type, its event at frame 0, the loop's camera, moves and glows in seconds."""
     n, length = frames(q), seconds(q)
     show = json.loads(json.dumps(q["show"]))
-    cam = q.get("cam", {})
+    cam = camera(q)
     focus = cam.get("focus", [0, 0, 0])
-    show["cam"] = [[k / FPS, cam.get("zoom", 1.0), turn_at(cam, k / n), focus] for k in range(n + 1)]
+    show["cam"] = [[k / FPS, round(cam.get("zoom", 1.0) * push_at(cam, k / n), 6), turn_at(cam, k / n), focus]
+                   for k in range(n + 1)]
     show["moves"] = [{**{k: v for k, v in mv.items() if k not in ("cycles", "keys")},
                       "keys": tile(mv["keys"], mv.get("cycles", 1), length)} for mv in q.get("moves", [])]
     if q.get("wave"):
@@ -162,12 +196,58 @@ def fracture_spec(q: dict, out: Path, W: int, H: int, samples: int, only: list[i
     if (2 * n) % (2 * len(names)):
         raise ValueError(f"{q['id']}: {n} frames don't split into {len(names)} even shots")
     spec = {"root": str(ROOT), "out": str(out), "fps": FPS, "width": W, "height": H, "samples": samples,
-            "frames": 2 * n, "period": n, "types": sorted(set(names), key=names.index), "cam": q.get("cam", {}),
+            "frames": 2 * n, "period": n, "types": sorted(set(names), key=names.index), "cam": camera(q),
             "timeline": [{"kind": "flash", "start": 0.0, "end": 2 * n / FPS, "types": names * 2}], "blur": False,
             **q.get("stage", {})}
     if only:
         spec["only"] = only
     return ROOT / "render" / "loop_scene.py", spec
+
+
+# --- constant motion: what moves on each frame step, without rendering -----------------------------------------
+def _changes(keys: list, t0: float, t1: float) -> bool:
+    """Whether a keyed value ([[t, v, ...], ...], held before its first key and after its last) changes in t0-t1."""
+    def vals(k):
+        out = []
+        for x in k[1:]:
+            out += list(x) if isinstance(x, (list, tuple)) else [x]
+        return out
+    for k in keys:
+        if not isinstance(k[0], (int, float)):
+            raise ValueError(f"loop keys use seconds, not {k[0]!r}")
+    ks = sorted(keys, key=lambda k: k[0])
+    return any(a[0] < t1 and b[0] > t0 and any(abs(x - y) > 1e-6 for x, y in zip(vals(a), vals(b)))
+               for a, b in zip(ks, ks[1:]))
+
+
+def action(q: dict) -> list[bool]:
+    """For each frame step of the loop (k -> k + 1, the last one wrapping to frame 0): is the subject itself doing
+    something (a keyed move, a travelling glow, flowing particles, a squeezing wall, a bubble), camera aside?
+    A fracture loop always is: each break drifts open through its whole shot (render/loop_scene.py)."""
+    n = frames(q)
+    if q["scene"] == "fracture":
+        return [True] * n
+    show = parts_spec(q, Path("/tmp/loop-action"), 54, 96, 1)[1]["shows"]["loop"]
+    o = show.get("organ", {})
+    if o.get("flows") or o.get("heart"):
+        return [True] * n  # particles always running (whole path lengths a loop), a heart always beating
+    channels = [mv["keys"] for mv in show.get("moves", [])] + [f["keys"] for f in show.get("flares", [])] + \
+        [sc["keys"] for sc in show.get("sacs", [])] + [g["keys"] for g in o.get("glow", []) if g.get("keys")] + \
+        [sw["keys"] for sw in o.get("swell", [])] + [lp["at"] for lp in o.get("lumps", [])] + \
+        [fl["open"] for fl in o.get("flaps", []) if fl.get("open")] + \
+        [v["grow"] for v in o.get("vessels", []) + o.get("rings", []) if v.get("grow")]
+    return [any(_changes(ch, k / FPS, (k + 1) / FPS) for ch in channels) for k in range(n)]
+
+
+def longest_still(flags: list[bool]) -> int:
+    """The longest run of False in a cyclic list (the loop wraps)."""
+    if not any(flags):
+        return len(flags)
+    run = best = 0
+    for f in flags + flags:
+        run = 0 if f else run + 1
+        best = max(best, run)
+    return min(best, len(flags))
 
 
 def render_3d(q: dict, out: Path, scale: float, samples: int, only: list[int] | None = None) -> None:
@@ -217,6 +297,72 @@ def hook_layout(text: str, s: float = 1.0) -> dict:
     return {"size": size, "rows": rows, "line": lh, "boxes": boxes, "arrow": arrow}
 
 
+def arrow_points(cx: float, top: float, bot: float, a: float) -> list[tuple[float, float]]:
+    """A down arrow (a shaft and a head) a wide, from top to bot, centred on cx."""
+    shaft, neck = a * 0.4, bot - a * 0.62
+    return [(cx - shaft / 2, top), (cx + shaft / 2, top), (cx + shaft / 2, neck), (cx + a / 2, neck), (cx, bot),
+            (cx - a / 2, neck), (cx - shaft / 2, neck)]
+
+
+def pointer_text(q: dict) -> str:
+    """The line under the hook that points at the caption: an item's "pointer", else by the hook's kind."""
+    return q.get("pointer") or (POINTER_Q if hook_text(q).rstrip().endswith("?") else POINTER_LIST)
+
+
+POINTER_SIZE = 44  # px at 1080 wide: well under the hook (70-100)
+
+
+def pointer_layout(q: dict) -> dict:
+    """The pointer's pill (1080 x 1920 units): centred under the hook's last row, the words then the emoji."""
+    L = hook_layout(q["hook"])
+    size = POINTER_SIZE
+    f = font("Montserrat.ttf", size, 800)
+    tw = ImageDraw.Draw(Image.new("RGB", (8, 8))).textlength(pointer_text(q), font=f)
+    emoji = size * 1.3
+    padx, pady = 26, 8
+    w = padx + tw + 0.3 * size + emoji + padx
+    top = L["boxes"][-1][3] + 0.32 * L["size"]
+    h = pady + emoji + pady
+    x0 = 540 - w / 2
+    return {"size": size, "box": [x0, top, x0 + w, top + h], "text_xy": [x0 + padx, top + h / 2],
+            "emoji": [x0 + padx + tw + 0.3 * size, top + pady, emoji]}
+
+
+def emoji_image(char: str, px: int) -> Image.Image | None:
+    """A colour emoji px tall (Apple Color Emoji, drawn at its 160 px size and scaled), or None without the font."""
+    try:
+        f = ImageFont.truetype(str(EMOJI_FONT), 160)
+    except OSError:
+        return None
+    im = Image.new("RGBA", (220, 220), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((10, 10), char, font=f, embedded_color=True)
+    bb = im.getbbox()
+    if not bb:
+        return None
+    im = im.crop(bb)
+    return im.resize((max(1, round(im.width * px / im.height)), px), Image.LANCZOS)
+
+
+def draw_pointer(img: Image.Image, q: dict, s: float) -> None:
+    """A dark see-through pill with the words in white and a pointing-down emoji (a drawn arrow without the font)."""
+    P = pointer_layout(q)
+    x0, y0, x1, y1 = (v * s for v in P["box"])
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    d.rounded_rectangle([x0, y0, x1, y1], radius=(y1 - y0) / 2, fill=(14, 14, 18, 170))
+    f = font("Montserrat.ttf", int(P["size"] * s), 800)
+    d.text((P["text_xy"][0] * s, P["text_xy"][1] * s), pointer_text(q), font=f, fill=(255, 255, 255, 255), anchor="lm")
+    ex, ey, eh = P["emoji"]
+    em = emoji_image("\U0001F447", max(1, int(eh * s)))
+    if em is not None:
+        layer.alpha_composite(em, (int(ex * s + (eh * s - em.width) / 2), int(ey * s)))
+    else:
+        a = eh * 0.62
+        d.polygon([(x * s, y * s) for x, y in arrow_points(ex + eh / 2, ey + 0.06 * eh, ey + 0.96 * eh, a)],
+                  fill=(255, 255, 255, 255))
+    img.alpha_composite(layer)
+
+
 def draw_hook(img: Image.Image, text: str, s: float) -> None:
     """White, heaviest weight, a dark outline and a soft shadow (as types.banner), and a drawn down arrow after the
     last row, pointing at the caption."""
@@ -231,10 +377,7 @@ def draw_hook(img: Image.Image, text: str, s: float) -> None:
                stroke_fill=(14, 14, 18, 255))
     x1, y0 = L["boxes"][-1][2], L["boxes"][-1][1]
     a, size = L["arrow"], L["size"]
-    cx, top, bot = x1 - a / 2, y0 + 0.04 * size, y0 + 1.0 * size  # a shaft and a head, as tall as the row
-    shaft, neck = a * 0.4, bot - a * 0.62
-    pts = [(cx - shaft / 2, top), (cx + shaft / 2, top), (cx + shaft / 2, neck), (cx + a / 2, neck), (cx, bot),
-           (cx - a / 2, neck), (cx - shaft / 2, neck)]
+    pts = arrow_points(x1 - a / 2, y0 + 0.04 * size, y0 + 1.0 * size, a)  # as tall as the row
     mask = Image.new("L", img.size, 0)
     ImageDraw.Draw(mask).polygon([(x * s, y * s) for x, y in pts], fill=255)
     edge = mask.filter(ImageFilter.MaxFilter(2 * stroke + 1))  # the outline grows outward, so the arrow keeps its width
@@ -246,10 +389,11 @@ def draw_hook(img: Image.Image, text: str, s: float) -> None:
 
 
 def overlay(q: dict, W: int, H: int) -> Image.Image:
-    """Everything 2D that sits over the 3D layer, the same on every frame: the hook and our mark."""
+    """Everything 2D that sits over the 3D layer, the same on every frame: the hook, the caption pointer, our mark."""
     s = W / 1080
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw_hook(img, q["hook"], s)
+    draw_pointer(img, q, s)
     watermark(img, s)
     return img
 
@@ -342,8 +486,13 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 32) -> dict:
         wav = work / "bed.wav"
         sf.write(wav, bed(q), SR)
         out.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(video), "-i", str(wav), "-c:v", "copy", "-c:a", "aac",
-                        "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", str(out)], check=True)
+        for crf in (None, 22, 25, 28):  # Instagram's upload cap is far off, but the samples stay under 10 MB
+            vargs = ["-c:v", "copy"] if crf is None else ["-c:v", "libx264", "-crf", str(crf), "-preset", "slow",
+                                                           "-pix_fmt", "yuv420p"]
+            subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(video), "-i", str(wav), *vargs, "-c:a", "aac",
+                            "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", str(out)], check=True)
+            if out.stat().st_size <= MAX_BYTES:
+                break
         c = lambda k: comp / f"{k:05d}.png"  # noqa: E731
         check = seam([c(n - 2), c(n - 1), c(0), c(1)], [(c(n // 2), c(n // 2 + 1))])
         side = Image.new("RGB", (W, H // 2))  # the loop point: the last frame | the first frame
@@ -394,12 +543,43 @@ def stills(q: dict, folder: Path, scale: float = 0.5) -> Path:
     return out
 
 
+MOVING, STILL = 6, 0.5  # a pixel moves if it changes by more than 6 levels; a frame under 0.5% moving is still
+AIM = 3.0  # % of the picture below the hook moving per frame, on average
+
+
+def motion(mp4: Path, top: float | None = None) -> dict:
+    """How much moves, frame to frame, below the hook: the share of pixels (135 x 240, gray) that change by more than
+    6 levels, for every step including the loop point (last frame -> first). `top` (1080 x 1920 units) defaults to
+    the bottom of the hook's last row, found from the file name (banks/loops/<slug>.json), else 700."""
+    if top is None:
+        slug = Path(mp4).stem.split(" - ")[0]
+        top = hook_layout(load(slug)["hook"])["boxes"][-1][3] if (BANK / f"{slug}.json").exists() else 700
+    raw = subprocess.run([ffmpeg(), "-v", "error", "-i", str(mp4), "-vf", "scale=135:240", "-pix_fmt", "gray",
+                          "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.uint8).reshape(-1, 240, 135).astype(np.int16)[:, math.ceil(top * 240 / 1920):]
+    steps = (np.abs(np.diff(a, axis=0)) > MOVING).mean(axis=(1, 2)) * 100
+    wrap = float((np.abs(a[0] - a[-1]) > MOVING).mean() * 100)
+    every = np.append(steps, wrap)
+    still = [bool(x < STILL) for x in every]
+    return {"file": Path(mp4).name, "frames": len(a), "mean": round(float(every.mean()), 2),
+            "min": round(float(every.min()), 2), "still_frames": sum(still),
+            "still_share": round(sum(still) / len(still) * 100, 1),
+            "longest_still_s": round(longest_still([not x for x in still]) / FPS, 2),
+            "loop_point": round(wrap, 2), "median": round(float(np.median(steps)), 2),
+            "pass": bool(every.mean() >= AIM and not any(still))}
+
+
 def main(argv: list[str]) -> None:
     if len(argv) >= 2 and argv[0] == "caption":
         print(caption(load(argv[1])))
     elif len(argv) >= 3 and argv[0] == "render":
         q = load(argv[1])
-        print(json.dumps(build(q, Path(argv[2]) / f"{q['id']}.mp4"), ensure_ascii=False))
+        opt = {k: float(argv[argv.index(f"--{k}") + 1]) for k in ("scale", "samples") if f"--{k}" in argv}
+        meta = build(q, Path(argv[2]) / f"{q['id']}.mp4", opt.get("scale", 1.0), int(opt.get("samples", 32)))
+        print(json.dumps(meta, ensure_ascii=False))
+    elif len(argv) >= 2 and argv[0] == "motion":
+        top = float(argv[argv.index("--top") + 1]) if "--top" in argv else None
+        print(json.dumps(motion(Path(argv[1]), top), ensure_ascii=False))
     elif len(argv) >= 3 and argv[0] == "stills":
         print(stills(load(argv[1]), Path(argv[2])))
     else:

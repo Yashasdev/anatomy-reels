@@ -108,8 +108,9 @@ def test_motion_is_cyclic(q):
         assert loop.cyclic(mv["keys"]), mv["keys"]
         tiled = loop.tile(mv["keys"], mv.get("cycles", 1), length)
         assert tiled[0][1:] == tiled[-1][1:] and math.isclose(tiled[-1][0] - tiled[0][0], length)
-    cam = q.get("cam", {})
+    cam = loop.camera(q)
     wrap = (loop.turn_at(cam, 1.0) - loop.turn_at(cam, 0.0)) % 360
+    assert loop.push_at(cam, 1.0) == pytest.approx(loop.push_at(cam, 0.0))
     assert min(wrap, 360 - wrap) == pytest.approx(0, abs=1e-9), "the turn ends where it starts (or a whole spin on)"
     if cam.get("turn"):
         assert float(cam["turn"][2] if len(cam["turn"]) > 2 else 1).is_integer()
@@ -120,6 +121,75 @@ def test_motion_is_cyclic(q):
         assert len(q["fractures"]) == q["beats"] and n % len(q["fractures"]) == 0
 
 
+@pytest.mark.parametrize("q", SHOTS, ids=lambda q: q["id"])
+def test_the_camera_moves_on_every_frame(q):
+    """Constant motion (Yashas, Dec 20), part (a): the camera orbits at least 20 degrees and back (or spins) and pushes
+    in, out of phase, so it never stops: every frame step changes its angle or its distance."""
+    cam = loop.camera(q)
+    assert 2 * abs(cam["turn"][1]) >= 20 or abs(cam.get("spin", 0)) >= 20, cam["turn"]
+    assert cam["push"] >= 0.05, "a push-in and pull-out"
+    n = loop.frames(q)
+    for k in range(n):
+        dturn = abs(loop.turn_at(cam, (k + 1) / n) - loop.turn_at(cam, k / n))
+        dpush = abs(loop.push_at(cam, (k + 1) / n) - loop.push_at(cam, k / n))
+        assert dturn > 0.02 or dpush > 2e-4, (k, dturn, dpush)
+
+
+@pytest.mark.parametrize("q", SHOTS, ids=lambda q: q["id"])
+def test_the_subject_moves_with_no_still_stretch(q):
+    """Constant motion, part (b): something keyed on the subject itself (a move, a travelling glow, flowing
+    particles, a squeezing wall) changes in every stretch of 0.5 s, the loop point included."""
+    still = loop.longest_still(loop.action(q))
+    assert still / loop.FPS <= loop.MAX_STILL, f"{still} frames with only the camera moving"
+
+
+def test_still_stretches_are_counted_round_the_loop():
+    assert loop.longest_still([True, False, False, True, False]) == 2
+    assert loop.longest_still([False, True, True, False, False]) == 3  # the wrap joins the ends
+    assert loop.longest_still([False] * 4) == 4 and loop.longest_still([True] * 4) == 0
+    assert loop._changes([[0, 0.0], [1, 1.0]], 0.5, 0.6) and not loop._changes([[0, 1.0], [1, 1.0]], 0.5, 0.6)
+    assert not loop._changes([[0, 0.0], [1, 1.0]], 1.2, 1.3), "held after the last key"
+
+
+def test_the_motion_helper_measures_moving_pixels(tmp_path):
+    """python -m anatomy.loop motion: the share of pixels changing by more than 6 levels per frame (135 x 240 gray),
+    the loop point included; a still frame is one under 0.5%."""
+    import subprocess
+    n, out = 12, tmp_path / "x.mkv"
+    frames = np.full((n, 240, 136), 60, np.uint8)
+    for k in range(n):
+        frames[k, 100:140, 10 + 8 * k: 40 + 8 * k] = 220  # a bar sliding right, then still for the last frames
+    frames[9:] = frames[8]
+    subprocess.run([loop.ffmpeg(), "-v", "error", "-f", "rawvideo", "-pix_fmt", "gray", "-s", "136x240", "-r", "30",
+                    "-i", "-", "-c:v", "ffv1", str(out)], input=frames.tobytes(), check=True)
+    m = loop.motion(out, top=0)
+    assert m["frames"] == n and m["still_frames"] == 3 and not m["pass"]  # 8->9, 9->10, 10->11 still; the wrap moves
+    assert m["longest_still_s"] == round(3 / loop.FPS, 2) and m["min"] == 0 and m["loop_point"] > 1
+
+
+@pytest.mark.parametrize("q", ITEMS, ids=IDS)
+def test_caption_pointer_under_the_hook(q):
+    """A smaller line under the hook pointing at the caption, inside the safe area, on every loop (Dec 20)."""
+    L, P = loop.hook_layout(q["hook"]), loop.pointer_layout(q)
+    x0, y0, x1, y1 = P["box"]
+    assert P["size"] < L["size"] * 0.7
+    assert y0 >= L["boxes"][-1][3] and y1 <= loop.HOOK_BOTTOM - 200, (y0, y1)
+    assert loop.HOOK_X[0] <= x0 and x1 <= loop.HOOK_X[1], (x0, x1)
+    words = loop.pointer_text(q)
+    assert words == q.get("pointer", loop.POINTER_Q if loop.hook_text(q).endswith("?") else loop.POINTER_LIST)
+    assert words.endswith("caption") and len(words) <= 28
+
+
+def test_the_pointer_is_drawn():
+    q = next(q for q in SHOTS if q["scene"] == "parts")
+    img = loop.overlay(q, 540, 960)
+    x0, y0, x1, y1 = (int(v / 2) for v in loop.pointer_layout(q)["box"])
+    box = np.asarray(img.crop((x0, y0, x1, y1)))
+    assert (box[..., 3] > 100).mean() > 0.6, "the pill"
+    right = box[:, -int((y1 - y0) * 1.4):]  # the emoji (or the drawn arrow without the emoji font)
+    assert (right[..., :3].max(axis=2) > 200).mean() > 0.1
+
+
 @pytest.mark.parametrize("q", [q for q in SHOTS if q["scene"] == "parts"], ids=lambda q: q["id"])
 def test_parts_spec_is_one_shot_with_cyclic_keys(q):
     script, spec = loop.parts_spec(q, Path("/tmp/x"), 540, 960, 8)
@@ -128,6 +198,7 @@ def test_parts_spec_is_one_shot_with_cyclic_keys(q):
     n = loop.frames(q)
     first, last = sh["cam"][0], sh["cam"][-1]
     assert len(sh["cam"]) == n + 1 and math.isclose(last[0], loop.seconds(q))
+    assert len({round(c[1], 4) for c in sh["cam"]}) > n // 4, "the camera pushes in and pulls out"
     d = (first[2] - last[2]) % 360
     assert first[1] == last[1] and first[3] == last[3] and min(d, 360 - d) < 1e-6
     for fl in sh.get("flares", []):
