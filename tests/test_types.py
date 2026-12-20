@@ -387,7 +387,8 @@ def test_hook_copies_only_change_what_clears_the_captions():
 
 def test_new_scene_blocks_stay_out_of_older_videos_keys():
     text = (ROOT / "render" / "types_scene.py").read_text()
-    for block in ("pills", "calm", "props", "surgery", "organs", "loads", "vessels", "sacs", "nerves", "cam path", "loop motion"):
+    for block in ("pills", "calm", "props", "surgery", "organs", "loads", "vessels", "sacs", "nerves", "cam path", "loop motion",
+                  "stage colours"):
         assert re.search(rf"# --- {block} .*?# --- end {block}\n\n", text, re.S)
 
 
@@ -1016,7 +1017,8 @@ def test_a_story_is_one_shot_with_well_formed_keys(q):
     for x in s.get("flares", []):
         assert set(x["parts"]) <= known and all(0 <= c <= 1 for c in x["color"]), x["parts"]
     assert all(k[1] in ("pop", "thud", "snap") for k in s.get("sounds", []))
-    assert set(s["clear_parts"]) <= known | {x["name"] for x in s.get("sacs", [])}
+    lumps = {x["name"] for x in s.get("organ", {}).get("lumps", [])}  # a ride's subject may be the drop it follows (144)
+    assert set(s["clear_parts"]) <= known | {x["name"] for x in s.get("sacs", [])} | lumps
 
 
 def test_only_stories_get_story_keys_and_empty_labels():
@@ -1136,3 +1138,28 @@ def test_nerve_tubes_are_opt_in_and_well_formed():
             lo, hi = g.get("u", [0.0, 1.0])
             assert 0 <= lo < hi <= 1.0, n["name"]
         assert all(0 <= u <= 1 for u in n.get("squeeze", {}).get("u", [0, 1]))
+
+
+def test_stage_is_opt_in(tmp_path):
+    """Dec 20 (fmt-types-144's warm look): an item's "stage" passes the 3D studio's light strengths and colours to
+    render/types_scene.py. Without it the Blender spec is exactly what it was; unknown keys are refused; build() keeps
+    the "stage colours" block out of the 3D cache key unless a colour is set; items use only the known keys."""
+    q = _plain(BASE)
+    lines = [(Path("x"), 2.0)] * len(q["script"])
+    segs, cues, length = types.plan(q, lines)
+    _, spec0 = types.scene_for(q, segs, 10, tmp_path, 1080, 1920, 8, cues, lines)
+    assert not set(types.STAGE_KEYS) & set(spec0)
+    stage = {"key": 150, "key_rgb": [1.0, 0.85, 0.7], "world_rgb": [0.4, 0.33, 0.3]}
+    _, spec = types.scene_for({**q, "stage": stage}, segs, 10, tmp_path, 1080, 1920, 8, cues, lines)
+    assert {k: v for k, v in spec.items() if k not in stage} == spec0 and all(spec[k] == v for k, v in stage.items())
+    with pytest.raises(ValueError):
+        types.scene_for({**q, "stage": {"sun": 3}}, segs, 10, tmp_path, 1080, 1920, 8, cues, lines)
+    src = (ROOT / "anatomy" / "types.py").read_text()
+    assert 'text = re.sub(r"# --- stage colours .*?# --- end stage colours' in src
+    block = re.search(r"# --- stage colours .*?# --- end stage colours", (ROOT / "render" / "types_scene.py").read_text(), re.S)
+    assert all(f'"{k}"' in block.group(0) or k[:-4] in block.group(0) for k in types.STAGE_RGB)
+    for x in ITEMS:
+        if "stage" in x:
+            assert x.get("scene") == "parts" and set(x["stage"]) <= set(types.STAGE_KEYS), x["id"]
+            for k in types.STAGE_RGB:
+                assert k not in x["stage"] or (len(x["stage"][k]) == 3 and all(0 <= v <= 1 for v in x["stage"][k]))

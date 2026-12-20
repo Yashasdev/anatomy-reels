@@ -49,6 +49,10 @@ as before, tests/fixtures/types_timelines.json):
            RGB 0-255, the studio sweep's colours for the light and dark type shots and the closing chart (studio()); a
            shade left out stays gray. 2D only, so the 3D frames and their cache key don't change. Items without it draw
            the gray studio exactly as before.
+"stage" (Dec 20, 2026, fmt-types-144's warm look; parts scene): {"key", "fill", "rim", "world", "exposure", "look",
+           "key_rgb", "fill_rgb", "rim_rgb", "world_rgb"}: the 3D studio's light strengths, exposure and AgX look, and
+           the colours (linear RGB 0-1) of its three lights and the ambient world (render/types_scene.py "stage
+           colours"), so the light can match a warm "backdrop". Items without it are lit exactly as before.
 A one-shot story (Dec 17, 2026, fmt-types-105 and 106; Yashas: no step labels, one continuous story, the camera keeps
 moving on the same subject): one type whose show carries any of STORY_KEYS. "cam" keys replace the push-in and the
 whips for the whole shot (render/types_scene.py "cam path"; the outro carries on with it), "sacs" draw a joint's
@@ -932,6 +936,9 @@ def clear_spec(q: dict) -> dict:
             "pin": round(PIN_TOP / 1920, 5)}
 
 
+STAGE_KEYS = ("key", "fill", "rim", "world", "exposure", "look", "key_rgb", "fill_rgb", "rim_rgb", "world_rgb")
+STAGE_RGB = ("key_rgb", "fill_rgb", "rim_rgb", "world_rgb")  # render/types_scene.py's "stage colours" block
+
 SURGERY_SHAPES, SURGERY_KINDS = ("drill", "screw"), ("chrome", "titanium", "graft", "tunnel", "suture")
 SURGERY_KEYS = ("spin", "grow", "leave", "sweep", "glow")
 
@@ -963,6 +970,10 @@ def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int,
             spec["clear"] = clear_spec(q)
         return ROOT / "render" / "heart_path_scene.py", spec
     if q.get("scene") == "parts":
+        bad = set(q.get("stage", {})) - set(STAGE_KEYS)
+        if bad:
+            raise ValueError(f"{q['id']}: unknown \"stage\" keys {sorted(bad)}")
+        spec.update(q.get("stage", {}))  # opt-in (Dec 20, fmt-types-144): the 3D lights' strengths and colours
         if q.get("caption_clear"):  # Dec 12: the subject ends 50 px above the caption band (render/types_scene.py "clear")
             spec["clear"] = clear_spec(q)
         spec["shows"] = {t["name"]: paired(t["show"], next((s.get("switch") for s in segs if s.get("name") == t["name"]), None))
@@ -1041,6 +1052,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- nerves .*?# --- end nerves\n\n", "", text, flags=re.S)
     if not any(sh.get("cam") for sh in shows):
         text = re.sub(r"# --- cam path .*?# --- end cam path\n\n", "", text, flags=re.S)
+    if not any(spec.get(k) for k in STAGE_RGB):
+        text = re.sub(r"# --- stage colours .*?# --- end stage colours\n\n", "", text, flags=re.S)
     if not any(sg.get("hold") for sg in segs):
         text = re.sub(r"# --- hold .*?# --- end hold\n\n", "", text, flags=re.S)
     key = hashlib.sha256((json.dumps({**spec, "out": ""}, sort_keys=True) + text).encode()).hexdigest()
