@@ -4066,6 +4066,7 @@
     "promoted": "2026-12-17",
     "replaced": "fmt-diagnose-30",
     "gave_up": [
+      "youtube",
       "youtube"
     ]
   },
@@ -4297,5 +4298,84 @@
     "music": "ambient-1",
     "promoted": "2026-12-19",
     "replaced": "hand-10"
+  },
+  {
+    "slot": "2026-12-21T12:30:00-05:00",
+    "day": 256,
+    "id": "fmt-diagnose-31",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-1230-fmt-diagnose-31.mp4",
+    "video_seconds": 36.8,
+    "buffer": {
+      "instagram": "6b281c1ad041768ecbcbc248",
+      "tiktok": "6b281c1ad041768ecbcbc249"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "lofi-4",
+    "hot": "diagnose"
+  },
+  {
+    "slot": "2026-12-21T16:00:00-05:00",
+    "day": 257,
+    "id": "fmt-types-60",
+    "organ": null,
+    "title": "Medial vs lateral: 6 direction traps you'll never fall for again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-1600-fmt-types-60.mp4",
+    "video_seconds": 76.07,
+    "buffer": {
+      "instagram": "6b281c1dc7a6e541bd553b84",
+      "tiktok": "6b281c1d544619e1602ac776",
+      "youtube": "6b281c1e544619e1602ac85a"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-5"
+  },
+  {
+    "slot": "2026-12-21T18:00:00-05:00",
+    "day": 258,
+    "id": "spine-10",
+    "organ": "spine",
+    "title": "The Spine",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-1800-spine-10.mp4",
+    "video_seconds": 23.01,
+    "buffer": {
+      "instagram": "6b281c1fc7a6e541bd553b89",
+      "tiktok": "6b281c20cdca2b4c2aa2adb9"
+    },
+    "music": "pop-5",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-21T20:00:00-05:00",
+    "day": 259,
+    "id": "hand-10",
+    "organ": "hand",
+    "title": "The Hand",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-2000-hand-10.mp4",
+    "video_seconds": 21.2,
+    "buffer": {
+      "instagram": "6b281c21d041768ecbcbc46c",
+      "tiktok": "6b281c221ade8fa540b43aa6"
+    },
+    "music": "ambient-2",
+    "look": "classic"
+  },
+  {
+    "slot": "2026-12-22T09:30:00-05:00",
+    "day": 260,
+    "id": "shoulder-01",
+    "organ": "shoulder",
+    "title": "The Shoulder",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-0930-shoulder-01.mp4",
+    "video_seconds": 20.36,
+    "buffer": {
+      "instagram": "6b281c24cdca2b4c2aa2b03a",
+      "tiktok": "6b281c25cdca2b4c2aa2b0d6"
+    },
+    "music": "house-4",
+    "look": "classic"
   }
 ]
