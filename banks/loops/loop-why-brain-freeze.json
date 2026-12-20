@@ -1,0 +1,151 @@
+{
+ "id": "loop-why-brain-freeze",
+ "for": "Everyone who has had brain freeze; they send it to the friend who eats ice cream too fast, and save the tongue trick. A&P students get referred pain and the trigeminal nerve in one example.",
+ "hook": "Why does ice cream give you brain freeze? ↓",
+ "music": "lofi-12",
+ "beats": 8,
+ "scene": "parts",
+ "show": {
+  "model": "head",
+  "parts": [
+   "Frontal bone",
+   "Parietal bone.r",
+   "Parietal bone.l",
+   "Temporal bone.r",
+   "Temporal bone.l",
+   "Occipital bone",
+   "Sphenoid bone",
+   "Ethmoid bone",
+   "Zygomatic bone.r",
+   "Zygomatic bone.l",
+   "Maxilla.r",
+   "Maxilla.l",
+   "Nasal bone.r",
+   "Nasal bone.l",
+   "Palatine bone.r",
+   "Palatine bone.l",
+   "Vomer",
+   "Lacrimal bone.r",
+   "Lacrimal bone.l"
+  ],
+  "orient": [
+   -12,
+   0,
+   35
+  ],
+  "frame": [
+   [
+    -0.075,
+    -0.105,
+    1.53
+   ],
+   [
+    0.075,
+    0.105,
+    1.71
+   ]
+  ],
+  "pin": {
+   "xyz": [
+    -0.01,
+    -0.045,
+    1.56
+   ]
+  },
+  "zoom": 0.9
+ },
+ "cam": {
+  "zoom": 0.82,
+  "focus": [
+   0.0,
+   -0.03,
+   1.6
+  ],
+  "turn": [
+   0,
+   12,
+   1
+  ]
+ },
+ "shift": [
+  0,
+  250
+ ],
+ "backdrop": {
+  "light": [
+   [
+    96,
+    116,
+    156
+   ],
+   [
+    36,
+    48,
+    80
+   ]
+  ]
+ },
+ "stage": {
+  "exposure": -0.9
+ },
+ "caption": {
+  "opener": "Why ice cream gives you brain freeze, in 1 caption 🍦",
+  "lists": [
+   {
+    "items": [
+     "Brain freeze is a brief, sharp pain in the front of your head after something cold.",
+     "Its medical name: sphenopalatine ganglioneuralgia. It's also called an ice cream headache.",
+     "It starts when cold touches the roof of your mouth.",
+     "Scientists aren't sure of the exact cause. One idea: blood vessels react to the sudden cold, and nearby nerves pick up the change.",
+     "Those pain signals likely travel along the trigeminal nerve, which carries feeling from your face.",
+     "Your brain then misplaces the pain, so you feel it in your forehead or temples. This is called referred pain.",
+     "Your brain isn't actually freezing, and the pain goes away on its own.",
+     "To ease it: stop, press your tongue to the roof of your mouth, or sip something warm.",
+     "It usually lasts a few seconds to two minutes."
+    ]
+   }
+  ],
+  "send": "Send this to the friend who eats ice cream way too fast",
+  "hashtags": [
+   "#anatomy",
+   "#brainfreeze",
+   "#icecream",
+   "#science",
+   "#nervoussystem"
+  ],
+  "save": "Save this 📌"
+ },
+ "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+ "sources": [
+  "https://my.clevelandclinic.org/health/symptoms/21478-brain-freeze",
+  "https://www.uclahealth.org/news/article/physiology-ice-cream-headache"
+ ],
+ "series_name": "Why does your body do that?",
+ "wave": {
+  "groups": [
+   [
+    "Palatine bone.r",
+    "Palatine bone.l",
+    "Maxilla.r",
+    "Maxilla.l"
+   ],
+   [
+    "Vomer",
+    "Sphenoid bone"
+   ],
+   [
+    "Ethmoid bone"
+   ],
+   [
+    "Frontal bone"
+   ]
+  ],
+  "color": [
+   0.2,
+   0.65,
+   1.0
+  ],
+  "strength": 2.2,
+  "width": 0.26
+ }
+}

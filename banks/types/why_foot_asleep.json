@@ -1,0 +1,2061 @@
+[
+ {
+  "id": "fmt-types-145",
+  "scene": "parts",
+  "for": "Everyone whose foot has fallen asleep (everyone): they send it to the friend who always sits cross-legged (teasing plus a calm 'see a doctor if it keeps happening' line), and A&P, PT and nursing students keep it for the sciatic nerve's split and the common fibular nerve at the fibular neck, a classic exam injury site.",
+  "title": "Why does your foot fall asleep?",
+  "question": "Send this to the friend who always sits cross-legged.",
+  "hook": "Why does your foot fall asleep?",
+  "hook_title": "WHY DOES YOUR FOOT FALL ASLEEP?",
+  "intro": "Here's what's happening inside.",
+  "flash": [
+   "why"
+  ],
+  "flash_single": true,
+  "flash_close": true,
+  "flash_mystery": [
+   "why"
+  ],
+  "types": [
+   {
+    "name": "why",
+    "label": "",
+    "chart": [
+     "Foot falls asleep"
+    ],
+    "sound": "none",
+    "lines": [
+     "Your foot doesn't really fall asleep. A nerve is being squeezed.",
+     "This is your sciatic nerve, the biggest nerve in your body.",
+     "It runs down the back of your thigh, carrying signals for your leg.",
+     "In the lower back of your thigh, it usually splits in two.",
+     "One branch, the common fibular nerve, wraps around the fibula.",
+     "There, it runs close to the surface, with little padding over the bone.",
+     "Cross your legs, and your other knee can press it against the bone.",
+     "The pressure squeezes the nerve, and the tiny blood vessels that feed it.",
+     "Its signals stop getting through, so part of your leg and foot goes numb.",
+     "Uncross your legs, and blood flows back. The nerve wakes up again.",
+     "As the nerve recovers, it tingles: that's the pins and needles.",
+     "If it passes in minutes, it's harmless. If it keeps happening, see a doctor."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Femur.r",
+      "Patella.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Talus.r",
+      "Calcaneus.r",
+      "First metatarsal bone.r",
+      "Second metatarsal bone.r",
+      "Third metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Fifth metatarsal bone.r",
+      "Medial cuneiform bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Cuboid bone.r",
+      "Navicular bone.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Distal phalanx of fifth finger of foot.r"
+     ],
+     "orient": [0, 0, 118],
+     "frame": [
+      [-0.15, -0.14, 0.0],
+      [-0.03, 0.09, 0.89]
+     ],
+     "bands": [
+      {
+       "name": "Sciatic nerve 1",
+       "from": {
+        "xyz": [-0.095, 0.082, 0.88]
+       },
+       "to": {
+        "xyz": [-0.094, 0.082, 0.76]
+       },
+       "width": 0.01,
+       "thick": 0.008,
+       "kind": "nerve"
+      },
+      {
+       "name": "Sciatic nerve 2",
+       "from": {
+        "xyz": [-0.094, 0.082, 0.76]
+       },
+       "to": {
+        "xyz": [-0.092, 0.08, 0.64]
+       },
+       "width": 0.01,
+       "thick": 0.008,
+       "kind": "nerve"
+      },
+      {
+       "name": "Sciatic nerve 3",
+       "from": {
+        "xyz": [-0.092, 0.08, 0.64]
+       },
+       "to": {
+        "xyz": [-0.09, 0.076, 0.53]
+       },
+       "width": 0.01,
+       "thick": 0.008,
+       "kind": "nerve"
+      },
+      {
+       "name": "Tibial nerve 1",
+       "from": {
+        "xyz": [-0.09, 0.076, 0.53]
+       },
+       "to": {
+        "xyz": [-0.084, 0.076, 0.44]
+       },
+       "width": 0.006,
+       "thick": 0.005,
+       "kind": "nerve"
+      },
+      {
+       "name": "Tibial nerve 2",
+       "from": {
+        "xyz": [-0.084, 0.076, 0.44]
+       },
+       "to": {
+        "xyz": [-0.08, 0.062, 0.34]
+       },
+       "width": 0.006,
+       "thick": 0.005,
+       "kind": "nerve"
+      },
+      {
+       "name": "Tibial nerve 3",
+       "from": {
+        "xyz": [-0.08, 0.062, 0.34]
+       },
+       "to": {
+        "xyz": [-0.074, 0.056, 0.22]
+       },
+       "width": 0.006,
+       "thick": 0.005,
+       "kind": "nerve"
+      },
+      {
+       "name": "Tibial nerve 4",
+       "from": {
+        "xyz": [-0.074, 0.056, 0.22]
+       },
+       "to": {
+        "xyz": [-0.062, 0.056, 0.11]
+       },
+       "width": 0.006,
+       "thick": 0.005,
+       "kind": "nerve"
+      },
+      {
+       "name": "Tibial nerve 5",
+       "from": {
+        "xyz": [-0.062, 0.056, 0.11]
+       },
+       "to": {
+        "xyz": [-0.056, 0.046, 0.065]
+       },
+       "width": 0.006,
+       "thick": 0.005,
+       "kind": "nerve"
+      },
+      {
+       "name": "Tibial nerve 6",
+       "from": {
+        "xyz": [-0.056, 0.046, 0.065]
+       },
+       "to": {
+        "xyz": [-0.064, 0.02, 0.03]
+       },
+       "width": 0.006,
+       "thick": 0.005,
+       "kind": "nerve"
+      },
+      {
+       "name": "Common fibular nerve 1",
+       "from": {
+        "xyz": [-0.09, 0.076, 0.53]
+       },
+       "to": {
+        "xyz": [-0.106, 0.07, 0.47]
+       },
+       "width": 0.0055,
+       "thick": 0.0045,
+       "kind": "nerve"
+      },
+      {
+       "name": "Common fibular nerve 2",
+       "from": {
+        "xyz": [-0.106, 0.07, 0.47]
+       },
+       "to": {
+        "xyz": [-0.119, 0.061, 0.425]
+       },
+       "width": 0.0055,
+       "thick": 0.0045,
+       "kind": "nerve"
+      },
+      {
+       "name": "Common fibular nerve 3",
+       "from": {
+        "xyz": [-0.119, 0.061, 0.425]
+       },
+       "to": {
+        "xyz": [-0.1255, 0.05, 0.394]
+       },
+       "width": 0.0055,
+       "thick": 0.0045,
+       "kind": "nerve"
+      },
+      {
+       "name": "Common fibular nerve 4",
+       "from": {
+        "xyz": [-0.1255, 0.05, 0.394]
+       },
+       "to": {
+        "xyz": [-0.1245, 0.039, 0.384]
+       },
+       "width": 0.0055,
+       "thick": 0.0045,
+       "kind": "nerve"
+      },
+      {
+       "name": "Common fibular nerve 5",
+       "from": {
+        "xyz": [-0.1245, 0.039, 0.384]
+       },
+       "to": {
+        "xyz": [-0.1205, 0.03, 0.377]
+       },
+       "width": 0.0055,
+       "thick": 0.0045,
+       "kind": "nerve"
+      },
+      {
+       "name": "Common fibular nerve 6",
+       "from": {
+        "xyz": [-0.1205, 0.03, 0.377]
+       },
+       "to": {
+        "xyz": [-0.119, 0.029, 0.3]
+       },
+       "width": 0.0055,
+       "thick": 0.0045,
+       "kind": "nerve"
+      },
+      {
+       "name": "Common fibular nerve 7",
+       "from": {
+        "xyz": [-0.119, 0.029, 0.3]
+       },
+       "to": {
+        "xyz": [-0.113, 0.037, 0.2]
+       },
+       "width": 0.0055,
+       "thick": 0.0045,
+       "kind": "nerve"
+      },
+      {
+       "name": "Common fibular nerve 8",
+       "from": {
+        "xyz": [-0.113, 0.037, 0.2]
+       },
+       "to": {
+        "xyz": [-0.106, 0.031, 0.12]
+       },
+       "width": 0.0055,
+       "thick": 0.0045,
+       "kind": "nerve"
+      },
+      {
+       "name": "Common fibular nerve 9",
+       "from": {
+        "xyz": [-0.106, 0.031, 0.12]
+       },
+       "to": {
+        "xyz": [-0.1, 0.006, 0.086]
+       },
+       "width": 0.0055,
+       "thick": 0.0045,
+       "kind": "nerve"
+      },
+      {
+       "name": "Common fibular nerve 10",
+       "from": {
+        "xyz": [-0.1, 0.006, 0.086]
+       },
+       "to": {
+        "xyz": [-0.097, -0.028, 0.068]
+       },
+       "width": 0.0055,
+       "thick": 0.0045,
+       "kind": "nerve"
+      },
+      {
+       "name": "Common fibular nerve 11",
+       "from": {
+        "xyz": [-0.097, -0.028, 0.068]
+       },
+       "to": {
+        "xyz": [-0.096, -0.058, 0.048]
+       },
+       "width": 0.0055,
+       "thick": 0.0045,
+       "kind": "nerve"
+      }
+     ],
+     "lit": [
+      "Sciatic nerve 1",
+      "Sciatic nerve 2",
+      "Sciatic nerve 3",
+      "Tibial nerve 1",
+      "Tibial nerve 2",
+      "Tibial nerve 3",
+      "Tibial nerve 4",
+      "Tibial nerve 5",
+      "Tibial nerve 6",
+      "Common fibular nerve 1",
+      "Common fibular nerve 2",
+      "Common fibular nerve 3",
+      "Common fibular nerve 4",
+      "Common fibular nerve 5",
+      "Common fibular nerve 6",
+      "Common fibular nerve 7",
+      "Common fibular nerve 8",
+      "Common fibular nerve 9",
+      "Common fibular nerve 10",
+      "Common fibular nerve 11"
+     ],
+     "sacs": [
+      {
+       "name": "Other knee",
+       "at": {
+        "xyz": [-0.153, 0.04, 0.388]
+       },
+       "axis": [
+        {
+         "xyz": [-0.153, 0.04, 0.36]
+        },
+        {
+         "xyz": [-0.153, 0.04, 0.42]
+        }
+       ],
+       "size": [0.026, 0.024, 0.03],
+       "kind": "capsule",
+       "keys": [
+        [0, 0],
+        [
+         "L7+0.2",
+         0
+        ],
+        [
+         "L7+0.9",
+         1.0
+        ],
+        [
+         "L7+1.4",
+         1.07
+        ],
+        [
+         "E9",
+         1.07
+        ],
+        [
+         "L10+0.3",
+         1.07
+        ],
+        [
+         "L10+1.0",
+         0
+        ]
+       ],
+       "wobble": [
+        [
+         "L7+1.3",
+         0.04
+        ]
+       ]
+      }
+     ],
+     "flares": [
+      {
+       "parts": [
+        "Sciatic nerve 1"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L2+0.50",
+         0
+        ],
+        [
+         "L2+0.62",
+         1
+        ],
+        [
+         "L2+1.05",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Sciatic nerve 2"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L2+0.62",
+         0
+        ],
+        [
+         "L2+0.74",
+         1
+        ],
+        [
+         "L2+1.17",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Sciatic nerve 3"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L2+0.74",
+         0
+        ],
+        [
+         "L2+0.86",
+         1
+        ],
+        [
+         "L2+1.29",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 1"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L2+0.86",
+         0
+        ],
+        [
+         "L2+0.98",
+         1
+        ],
+        [
+         "L2+1.41",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 2"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L2+0.98",
+         0
+        ],
+        [
+         "L2+1.10",
+         1
+        ],
+        [
+         "L2+1.53",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 3"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L2+1.10",
+         0
+        ],
+        [
+         "L2+1.22",
+         1
+        ],
+        [
+         "L2+1.65",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 4"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L2+1.22",
+         0
+        ],
+        [
+         "L2+1.34",
+         1
+        ],
+        [
+         "L2+1.77",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 5"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L2+1.34",
+         0
+        ],
+        [
+         "L2+1.46",
+         1
+        ],
+        [
+         "L2+1.89",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 6"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L2+1.46",
+         0
+        ],
+        [
+         "L2+1.58",
+         1
+        ],
+        [
+         "L2+2.01",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 7"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L2+1.58",
+         0
+        ],
+        [
+         "L2+1.70",
+         1
+        ],
+        [
+         "L2+2.13",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 8"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L2+1.70",
+         0
+        ],
+        [
+         "L2+1.82",
+         1
+        ],
+        [
+         "L2+2.25",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 9"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L2+1.82",
+         0
+        ],
+        [
+         "L2+1.94",
+         1
+        ],
+        [
+         "L2+2.37",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 10"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L2+1.94",
+         0
+        ],
+        [
+         "L2+2.06",
+         1
+        ],
+        [
+         "L2+2.49",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 11"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L2+2.06",
+         0
+        ],
+        [
+         "L2+2.18",
+         1
+        ],
+        [
+         "L2+2.61",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Tibial nerve 6"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L3+0.60",
+         0
+        ],
+        [
+         "L3+0.72",
+         1
+        ],
+        [
+         "L3+1.15",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Tibial nerve 5"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L3+0.72",
+         0
+        ],
+        [
+         "L3+0.84",
+         1
+        ],
+        [
+         "L3+1.27",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Tibial nerve 4"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L3+0.84",
+         0
+        ],
+        [
+         "L3+0.96",
+         1
+        ],
+        [
+         "L3+1.39",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Tibial nerve 3"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L3+0.96",
+         0
+        ],
+        [
+         "L3+1.08",
+         1
+        ],
+        [
+         "L3+1.51",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Tibial nerve 2"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L3+1.08",
+         0
+        ],
+        [
+         "L3+1.20",
+         1
+        ],
+        [
+         "L3+1.63",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Tibial nerve 1"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L3+1.20",
+         0
+        ],
+        [
+         "L3+1.32",
+         1
+        ],
+        [
+         "L3+1.75",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Sciatic nerve 3"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L3+1.32",
+         0
+        ],
+        [
+         "L3+1.44",
+         1
+        ],
+        [
+         "L3+1.87",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Sciatic nerve 2"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L3+1.44",
+         0
+        ],
+        [
+         "L3+1.56",
+         1
+        ],
+        [
+         "L3+1.99",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Sciatic nerve 1"
+       ],
+       "color": [1.0, 0.95, 0.6],
+       "strength": 2.4,
+       "keys": [
+        [0, 0],
+        [
+         "L3+1.56",
+         0
+        ],
+        [
+         "L3+1.68",
+         1
+        ],
+        [
+         "L3+2.11",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 3",
+        "Common fibular nerve 4",
+        "Common fibular nerve 5"
+       ],
+       "color": [0.95, 0.06, 0.03],
+       "strength": 1.6,
+       "keys": [
+        [0, 0],
+        [
+         "L7+1.2",
+         0
+        ],
+        [
+         "L7+1.5",
+         1
+        ],
+        [
+         "E9",
+         1
+        ],
+        [
+         "L10+0.6",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 6",
+        "Common fibular nerve 7",
+        "Common fibular nerve 8",
+        "Common fibular nerve 9",
+        "Common fibular nerve 10",
+        "Common fibular nerve 11"
+       ],
+       "color": [0.25, 0.35, 0.75],
+       "strength": 0.1,
+       "keys": [
+        [0, 0],
+        [
+         "L9",
+         0
+        ],
+        [
+         "L9+1.0",
+         1
+        ],
+        [
+         "L10+0.6",
+         1
+        ],
+        [
+         "L10+1.4",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "Cuboid bone.r",
+        "Navicular bone.r"
+       ],
+       "color": [0.25, 0.35, 0.75],
+       "strength": 0.4,
+       "keys": [
+        [0, 0],
+        [
+         "L9+0.6",
+         0
+        ],
+        [
+         "L9+1.4",
+         1
+        ],
+        [
+         "L10+0.6",
+         1
+        ],
+        [
+         "L11",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Fibula.r"
+       ],
+       "color": [0.95, 0.62, 0.05],
+       "strength": 0.4,
+       "keys": [
+        [0, 0],
+        [
+         "L5+0.6",
+         0
+        ],
+        [
+         "L5+1.2",
+         1
+        ],
+        [
+         "E6",
+         1
+        ],
+        [
+         "E6+0.6",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 6"
+       ],
+       "color": [1.0, 0.8, 0.2],
+       "strength": 2.6,
+       "keys": [
+        [0, 0],
+        [
+         "L11",
+         0
+        ],
+        [
+         "L11+0.17",
+         0
+        ],
+        [
+         "L11+0.23",
+         1
+        ],
+        [
+         "L11+0.37",
+         0
+        ],
+        [
+         "L11+0.76",
+         0
+        ],
+        [
+         "L11+0.82",
+         1
+        ],
+        [
+         "L11+0.96",
+         0
+        ],
+        [
+         "L11+1.11",
+         0
+        ],
+        [
+         "L11+1.17",
+         1
+        ],
+        [
+         "L11+1.31",
+         0
+        ],
+        [
+         "L11+1.46",
+         0
+        ],
+        [
+         "L11+1.52",
+         1
+        ],
+        [
+         "L11+1.66",
+         0
+        ],
+        [
+         "L11+2.17",
+         0
+        ],
+        [
+         "L11+2.23",
+         1
+        ],
+        [
+         "L11+2.37",
+         0
+        ],
+        [
+         "L11+2.76",
+         0
+        ],
+        [
+         "L11+2.82",
+         1
+        ],
+        [
+         "L11+2.96",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 7"
+       ],
+       "color": [1.0, 0.8, 0.2],
+       "strength": 2.6,
+       "keys": [
+        [0, 0],
+        [
+         "L11",
+         0
+        ],
+        [
+         "L11+0.31",
+         0
+        ],
+        [
+         "L11+0.37",
+         1
+        ],
+        [
+         "L11+0.51",
+         0
+        ],
+        [
+         "L11+1.02",
+         0
+        ],
+        [
+         "L11+1.08",
+         1
+        ],
+        [
+         "L11+1.22",
+         0
+        ],
+        [
+         "L11+1.61",
+         0
+        ],
+        [
+         "L11+1.67",
+         1
+        ],
+        [
+         "L11+1.81",
+         0
+        ],
+        [
+         "L11+1.96",
+         0
+        ],
+        [
+         "L11+2.02",
+         1
+        ],
+        [
+         "L11+2.16",
+         0
+        ],
+        [
+         "L11+2.67",
+         0
+        ],
+        [
+         "L11+2.73",
+         1
+        ],
+        [
+         "L11+2.87",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 8"
+       ],
+       "color": [1.0, 0.8, 0.2],
+       "strength": 2.6,
+       "keys": [
+        [0, 0],
+        [
+         "L11",
+         0
+        ],
+        [
+         "L11+0.10",
+         0
+        ],
+        [
+         "L11+0.16",
+         1
+        ],
+        [
+         "L11+0.30",
+         0
+        ],
+        [
+         "L11+0.45",
+         0
+        ],
+        [
+         "L11+0.51",
+         1
+        ],
+        [
+         "L11+0.65",
+         0
+        ],
+        [
+         "L11+1.16",
+         0
+        ],
+        [
+         "L11+1.22",
+         1
+        ],
+        [
+         "L11+1.36",
+         0
+        ],
+        [
+         "L11+1.75",
+         0
+        ],
+        [
+         "L11+1.81",
+         1
+        ],
+        [
+         "L11+1.95",
+         0
+        ],
+        [
+         "L11+2.10",
+         0
+        ],
+        [
+         "L11+2.16",
+         1
+        ],
+        [
+         "L11+2.30",
+         0
+        ],
+        [
+         "L11+2.45",
+         0
+        ],
+        [
+         "L11+2.51",
+         1
+        ],
+        [
+         "L11+2.65",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 9"
+       ],
+       "color": [1.0, 0.8, 0.2],
+       "strength": 2.6,
+       "keys": [
+        [0, 0],
+        [
+         "L11",
+         0
+        ],
+        [
+         "L11+0.24",
+         0
+        ],
+        [
+         "L11+0.30",
+         1
+        ],
+        [
+         "L11+0.44",
+         0
+        ],
+        [
+         "L11+0.59",
+         0
+        ],
+        [
+         "L11+0.65",
+         1
+        ],
+        [
+         "L11+0.79",
+         0
+        ],
+        [
+         "L11+1.30",
+         0
+        ],
+        [
+         "L11+1.36",
+         1
+        ],
+        [
+         "L11+1.50",
+         0
+        ],
+        [
+         "L11+1.89",
+         0
+        ],
+        [
+         "L11+1.95",
+         1
+        ],
+        [
+         "L11+2.09",
+         0
+        ],
+        [
+         "L11+2.24",
+         0
+        ],
+        [
+         "L11+2.30",
+         1
+        ],
+        [
+         "L11+2.44",
+         0
+        ],
+        [
+         "L11+2.59",
+         0
+        ],
+        [
+         "L11+2.65",
+         1
+        ],
+        [
+         "L11+2.79",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 10"
+       ],
+       "color": [1.0, 0.8, 0.2],
+       "strength": 2.6,
+       "keys": [
+        [0, 0],
+        [
+         "L11",
+         0
+        ],
+        [
+         "L11+0.38",
+         0
+        ],
+        [
+         "L11+0.44",
+         1
+        ],
+        [
+         "L11+0.58",
+         0
+        ],
+        [
+         "L11+0.73",
+         0
+        ],
+        [
+         "L11+0.79",
+         1
+        ],
+        [
+         "L11+0.93",
+         0
+        ],
+        [
+         "L11+1.08",
+         0
+        ],
+        [
+         "L11+1.14",
+         1
+        ],
+        [
+         "L11+1.28",
+         0
+        ],
+        [
+         "L11+1.79",
+         0
+        ],
+        [
+         "L11+1.85",
+         1
+        ],
+        [
+         "L11+1.99",
+         0
+        ],
+        [
+         "L11+2.38",
+         0
+        ],
+        [
+         "L11+2.44",
+         1
+        ],
+        [
+         "L11+2.58",
+         0
+        ],
+        [
+         "L11+2.73",
+         0
+        ],
+        [
+         "L11+2.79",
+         1
+        ],
+        [
+         "L11+2.93",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 11"
+       ],
+       "color": [1.0, 0.8, 0.2],
+       "strength": 2.6,
+       "keys": [
+        [0, 0],
+        [
+         "L11",
+         0
+        ],
+        [
+         "L11+0.17",
+         0
+        ],
+        [
+         "L11+0.23",
+         1
+        ],
+        [
+         "L11+0.37",
+         0
+        ],
+        [
+         "L11+0.64",
+         0
+        ],
+        [
+         "L11+0.70",
+         1
+        ],
+        [
+         "L11+0.84",
+         0
+        ],
+        [
+         "L11+1.23",
+         0
+        ],
+        [
+         "L11+1.29",
+         1
+        ],
+        [
+         "L11+1.43",
+         0
+        ],
+        [
+         "L11+1.58",
+         0
+        ],
+        [
+         "L11+1.64",
+         1
+        ],
+        [
+         "L11+1.78",
+         0
+        ],
+        [
+         "L11+2.29",
+         0
+        ],
+        [
+         "L11+2.35",
+         1
+        ],
+        [
+         "L11+2.49",
+         0
+        ],
+        [
+         "L11+2.88",
+         0
+        ],
+        [
+         "L11+2.94",
+         1
+        ],
+        [
+         "L11+3.08",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 3"
+       ],
+       "color": [1.0, 0.8, 0.2],
+       "strength": 2.6,
+       "keys": [
+        [0, 0],
+        [
+         "L11",
+         0
+        ],
+        [
+         "L11+0.38",
+         0
+        ],
+        [
+         "L11+0.44",
+         1
+        ],
+        [
+         "L11+0.58",
+         0
+        ],
+        [
+         "L11+1.09",
+         0
+        ],
+        [
+         "L11+1.15",
+         1
+        ],
+        [
+         "L11+1.29",
+         0
+        ],
+        [
+         "L11+1.68",
+         0
+        ],
+        [
+         "L11+1.74",
+         1
+        ],
+        [
+         "L11+1.88",
+         0
+        ],
+        [
+         "L11+2.03",
+         0
+        ],
+        [
+         "L11+2.09",
+         1
+        ],
+        [
+         "L11+2.23",
+         0
+        ],
+        [
+         "L11+2.38",
+         0
+        ],
+        [
+         "L11+2.44",
+         1
+        ],
+        [
+         "L11+2.58",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 4"
+       ],
+       "color": [1.0, 0.8, 0.2],
+       "strength": 2.6,
+       "keys": [
+        [0, 0],
+        [
+         "L11",
+         0
+        ],
+        [
+         "L11+0.17",
+         0
+        ],
+        [
+         "L11+0.23",
+         1
+        ],
+        [
+         "L11+0.37",
+         0
+        ],
+        [
+         "L11+0.52",
+         0
+        ],
+        [
+         "L11+0.58",
+         1
+        ],
+        [
+         "L11+0.72",
+         0
+        ],
+        [
+         "L11+0.87",
+         0
+        ],
+        [
+         "L11+0.93",
+         1
+        ],
+        [
+         "L11+1.07",
+         0
+        ],
+        [
+         "L11+1.58",
+         0
+        ],
+        [
+         "L11+1.64",
+         1
+        ],
+        [
+         "L11+1.78",
+         0
+        ],
+        [
+         "L11+2.17",
+         0
+        ],
+        [
+         "L11+2.23",
+         1
+        ],
+        [
+         "L11+2.37",
+         0
+        ],
+        [
+         "L11+2.52",
+         0
+        ],
+        [
+         "L11+2.58",
+         1
+        ],
+        [
+         "L11+2.72",
+         0
+        ],
+        [
+         "L11+2.87",
+         0
+        ],
+        [
+         "L11+2.93",
+         1
+        ],
+        [
+         "L11+3.07",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Common fibular nerve 5"
+       ],
+       "color": [1.0, 0.8, 0.2],
+       "strength": 2.6,
+       "keys": [
+        [0, 0],
+        [
+         "L11",
+         0
+        ],
+        [
+         "L11+0.31",
+         0
+        ],
+        [
+         "L11+0.37",
+         1
+        ],
+        [
+         "L11+0.51",
+         0
+        ],
+        [
+         "L11+0.78",
+         0
+        ],
+        [
+         "L11+0.84",
+         1
+        ],
+        [
+         "L11+0.98",
+         0
+        ],
+        [
+         "L11+1.25",
+         0
+        ],
+        [
+         "L11+1.31",
+         1
+        ],
+        [
+         "L11+1.45",
+         0
+        ],
+        [
+         "L11+1.84",
+         0
+        ],
+        [
+         "L11+1.90",
+         1
+        ],
+        [
+         "L11+2.04",
+         0
+        ],
+        [
+         "L11+2.19",
+         0
+        ],
+        [
+         "L11+2.25",
+         1
+        ],
+        [
+         "L11+2.39",
+         0
+        ],
+        [
+         "L11+2.90",
+         0
+        ],
+        [
+         "L11+2.96",
+         1
+        ],
+        [
+         "L11+3.10",
+         0
+        ]
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [-0.1245, 0.04, 0.385]
+     },
+     "focus": {
+      "xyz": [-0.1245, 0.04, 0.385]
+     },
+     "zoom": 0.3,
+     "chart_t": 1.0,
+     "clear_parts": [
+      "Common fibular nerve 3",
+      "Common fibular nerve 4",
+      "Common fibular nerve 5"
+     ],
+     "cam": [
+      [
+       -0.45,
+       1.0,
+       -10,
+       [-0.09, 0.0, 0.45]
+      ],
+      [
+       "E1",
+       0.95,
+       -4,
+       [-0.09, 0.0, 0.45]
+      ],
+      [
+       "E2",
+       0.62,
+       6,
+       [-0.095, 0.06, 0.66]
+      ],
+      [
+       "E3",
+       0.5,
+       12,
+       [-0.095, 0.07, 0.56]
+      ],
+      [
+       "E4",
+       0.4,
+       16,
+       [-0.105, 0.06, 0.48]
+      ],
+      [
+       "E5",
+       0.3,
+       8,
+       [-0.1245, 0.04, 0.385]
+      ],
+      [
+       "E6",
+       0.26,
+       2,
+       [-0.1245, 0.04, 0.385]
+      ],
+      [
+       "E7",
+       0.3,
+       -4,
+       [-0.1245, 0.04, 0.385]
+      ],
+      [
+       "E8",
+       0.28,
+       -8,
+       [-0.1245, 0.04, 0.385]
+      ],
+      [
+       "E9",
+       0.62,
+       -12,
+       [-0.11, 0.02, 0.25]
+      ],
+      [
+       "E10",
+       0.42,
+       -6,
+       [-0.115, 0.03, 0.32]
+      ],
+      [
+       "E11",
+       0.6,
+       0,
+       [-0.11, 0.02, 0.25]
+      ],
+      [
+       "END+4",
+       0.66,
+       8,
+       [-0.11, 0.02, 0.28]
+      ]
+     ],
+     "flash_window": [
+      "L7+0.6",
+      "L9+1.5"
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "Sciatic nerve",
+        "when": [
+         "L2+0.5",
+         "E3"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.094, 0.082, 0.76]
+         }
+        ],
+        "place": [560, 1080],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Splits in two",
+        "when": [
+         "L4+0.5",
+         "E4+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.09, 0.076, 0.53]
+         }
+        ],
+        "place": [560, 1080],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Common fibular nerve",
+        "when": [
+         "L5+0.4",
+         "E5"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.119, 0.061, 0.425]
+         }
+        ],
+        "place": [560, 1100],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Fibula",
+        "when": [
+         "L5+1.4",
+         "E5+0.3"
+        ],
+        "pins": [
+         {
+          "part": "Fibula.r",
+          "at": [0.5, 0.5, 0.6]
+         }
+        ],
+        "place": [400, 1150],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Close to the surface",
+        "when": [
+         "L6+0.4",
+         "E6+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.1245, 0.04, 0.385]
+         }
+        ],
+        "place": [600, 1120],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Pressure from\ncrossing your legs",
+        "when": [
+         "L7+1.0",
+         "E8"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 140, 120]
+       },
+       {
+        "text": "Squeezed:\nnerve + blood supply",
+        "when": [
+         "L8+0.3",
+         "E8+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.1245, 0.04, 0.385]
+         }
+        ],
+        "place": [560, 1110],
+        "color": [255, 140, 120]
+       },
+       {
+        "text": "Numb: top of foot,\noutside of shin",
+        "when": [
+         "L9+0.8",
+         "E9+0.5"
+        ],
+        "pins": [
+         {
+          "part": "Second metatarsal bone.r",
+          "at": [0.5, 0.5, 0.5]
+         }
+        ],
+        "place": [520, 1110],
+        "color": [150, 205, 255]
+       },
+       {
+        "text": "Blood flows back",
+        "when": [
+         "L10+0.5",
+         "E10+0.3"
+        ],
+        "pins": [],
+        "place": [540, 1120],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Pins and needles",
+        "when": [
+         "L11+0.2",
+         "E11+0.5"
+        ],
+        "pins": [],
+        "place": [540, 1120],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Keeps happening?\nSee a doctor",
+        "when": [
+         "L12+0.3",
+         "END"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 255, 255]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Send this to the friend who always sits cross-legged."
+  ],
+  "end_on_shot": true,
+  "grid_title": "WHY DOES YOUR FOOT FALL ASLEEP?",
+  "why": "A foot 'falls asleep' when pressure on a nerve interferes with it and with its blood supply (Merck Manual). The sciatic nerve, the largest nerve in the body, runs down the back of the thigh and usually splits into the tibial and common fibular (peroneal) nerves in the lower thigh. The common fibular nerve wraps around the neck of the fibula just below the knee, where it lies close to the surface, so habitual leg crossing can compress it (MedlinePlus); it carries feeling from the top of the foot and the outer lower leg. When the pressure comes off, blood flow returns and the nerve fires again, felt as pins and needles, which usually fade within minutes. See a doctor if it keeps happening, lasts, or comes with weakness or trouble walking (Cleveland Clinic).",
+  "hashtags": [
+   "#anatomy",
+   "#nerves",
+   "#sciatica",
+   "#anatomyandphysiology",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://www.merckmanuals.com/home/multimedia/table/when-the-foot-is-asleep",
+   "https://my.clevelandclinic.org/health/body/21618-sciatic-nerve",
+   "https://medlineplus.gov/ency/article/000791.htm",
+   "https://health.clevelandclinic.org/worry-pins-needles",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8567814"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who always sits cross-legged 🦵",
+  "music": "ambient-1",
+  "caption_first": "Why does your foot fall asleep? It's a nerve squeezed against bone, and here's the exact spot 🦵",
+  "caption_extra": "Follow for the next one",
+  "line_gap": 0.3,
+  "caption_clear": true,
+  "skip_intro": true,
+  "series_name": "Why does your body do that?",
+  "experiment": "body mystery",
+  "goal": "study",
+  "value": true
+ }
+]
