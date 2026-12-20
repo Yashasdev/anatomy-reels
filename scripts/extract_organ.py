@@ -59,6 +59,14 @@ PATTERNS = {
     # its stress-response shot: the adrenal glands (the atlas kidney is adapted from Lissie Cowley's CC BY-NC model,
     # so it's never extracted; render/brain_scene.py builds a plain kidney shape under each gland instead)
     "adrenal": r"^Suprarenal gland\.[lr]$",
+    # fmt-types-148 (every way your shoulder moves): the right shoulder with every prime mover the video names, the
+    # deltoid's three parts, the four cuff muscles, the pectoralis major's three heads and the latissimus dorsi, over the
+    # arm's bones, the collarbone, the blade and the ribcage they pull on
+    "shoulder_mm": r"^(Clavicle|Scapula|Humerus|Radius|Ulna)\.r$|^(Acromial|Clavicular|Scapular spinal) part of deltoid muscle\.r$"
+                   r"|^(Supraspinatus|Infraspinatus|Teres minor|Subscapularis|Latissimus dorsi) muscle\.r$"
+                   r"|^((Clavicular|Sternocostal) head|Abdominal part) of pectoralis major muscle\.r$"
+                   r"|^(Manubrium of sternum|Body of sternum|Xiphoid process)$|^(First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth|Eleventh|Twelfth) rib\.r$"
+                   r"|^Vertebra T([1-9]|1[0-2])$",
 }
 # "Diagnose this" in the gray studio (anatomy/diagnose.py, fmt-diagnose-09 on): the bones of a region with the muscles
 # and tendons its cases ask about. Atlas names without "muscle"/"ligament" are renamed (RENAME) so the scenes' kind_of
