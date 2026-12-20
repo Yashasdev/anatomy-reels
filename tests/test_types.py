@@ -387,7 +387,7 @@ def test_hook_copies_only_change_what_clears_the_captions():
 
 def test_new_scene_blocks_stay_out_of_older_videos_keys():
     text = (ROOT / "render" / "types_scene.py").read_text()
-    for block in ("pills", "calm", "props", "surgery", "organs", "loads", "vessels", "sacs", "cam path"):
+    for block in ("pills", "calm", "props", "surgery", "organs", "loads", "vessels", "sacs", "cam path", "loop motion"):
         assert re.search(rf"# --- {block} .*?# --- end {block}\n\n", text, re.S)
 
 

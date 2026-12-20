@@ -167,7 +167,7 @@ def movements():
                  "pin": {"part": "Radius.r", "at": [0.4, 0.5, 0.3]}, "zoom": 0.7},
         "moves": [{"parts": FOREARM, "pivot": {"xyz": [-0.2365, 0.0305, 1.0927]}, "axes": PRONATION_AXIS, "cycles": 2,
                    "keys": [[0, 0, 0, 0], [0.5, 150, 0, 0], [1, 0, 0, 0]]}],
-        "cam": {"zoom": 0.9, "focus": [-0.235, 0.0, 0.95], "turn": [0, 8, 1]},
+        "cam": {"zoom": 0.9, "focus": [-0.235, 0.0, 0.95], "turn": [0, 12, 1]},
         "shift": [0, 300], "backdrop": NAVY, "stage": {"exposure": -0.9},
         "caption": {
             "lists": [{"items": [

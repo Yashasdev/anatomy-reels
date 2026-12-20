@@ -6,12 +6,15 @@ render/fracture_scene.py runs unchanged up to its anchors (its femur, its fractu
 break per shot, its lights and render settings); then this replaces its camera with a cyclic one and renders the
 second of the two loops in the spec's timeline, so the chips of the loop's last break are still flying in its first
 frames, as they are on every replay. Each break's chips are seeded by its frame within the loop, so both loops' breaks
-are identical. Frames are written as 00000.png on, counted from the loop's start.
+are identical. Frames are written as 00000.png on, counted from the loop's start. Constant motion (Dec 20): each
+break's pieces jump half-way apart and then keep drifting open through the rest of their shot, and the camera pushes in
+and pulls out ("push") while the bone sways ("turn"), so no frame is still.
 
 spec: render/fracture_scene.py's (types, timeline: one "flash" over two loops, frames = 2 x period) plus
   "period": frames per loop, "only": [frame in the loop, ...] (optional),
   "cam": {"d": distance (m), "target": [x, y, z] (body), "elev": degrees above level, "turn": [centre, amplitude,
-          cycles] degrees of sway (a sine, `cycles` times a loop), "lens": mm, "roll": degrees the picture is turned
+          cycles] degrees of sway (a sine, `cycles` times a loop), "push": how much closer the camera is at mid-loop
+          (a cosine, so it moves fastest where the sway turns round), "lens": mm, "roll": degrees the picture is turned
           (the bone lies on the diagonal), "marrow": {"a": [r, g, b, 1], "b": [r, g, b, 1], "emit": strength}
           (redder breaks)}
 """
@@ -33,6 +36,8 @@ exec(compile(head, str(SRC), "exec"), G)
 N = spec["period"]
 _burst = G["burst"]
 G["burst"] = lambda f, at, rng, n=26: _burst(f, at, random.Random(at % N), n)  # the same chips in both loops
+_key_piece, SHOT = G["key_piece"], 2 * N // len(spec["timeline"][0]["types"])  # frames per break
+G["key_piece"] = lambda piece, off, rot, at, until=None: _key_piece(piece, off, rot, at, until or at + SHOT - 2)
 exec(compile(SEEDED + body, str(SRC), "exec"), G)
 
 bpy, Vector, Matrix = G["bpy"], G["Vector"], G["Matrix"]
@@ -45,8 +50,16 @@ d = c.get("d", 1.8)
 back = Vector((0, -math.cos(elev), math.sin(elev)))
 cam.animation_data_clear()
 pivot.animation_data_clear()
-cam.matrix_world = Matrix.Translation(target + back * d) @ (-back).to_track_quat("-Z", "Y").to_matrix().to_4x4() \
-    @ Matrix.Rotation(math.radians(c.get("roll", 0)), 4, "Z")
+
+
+def place_cam(ph):
+    """The camera at a phase of the loop: pushed in by "push" at mid-loop, back where it started at the loop point."""
+    dd = d * (1 - c.get("push", 0.0) * (1 - math.cos(2 * math.pi * ph)) / 2)
+    cam.matrix_world = Matrix.Translation(target + back * dd) @ (-back).to_track_quat("-Z", "Y").to_matrix().to_4x4() \
+        @ Matrix.Rotation(math.radians(c.get("roll", 0)), 4, "Z")
+
+
+place_cam(0.0)
 if c.get("marrow"):  # redder breaks: the pink spongy bone's two colours and a little glow
     mr = c["marrow"]
     G["mix"].inputs["A"].default_value, G["mix"].inputs["B"].default_value = mr["a"], mr["b"]
@@ -67,5 +80,6 @@ out = Path(spec["out"])
 out.mkdir(parents=True, exist_ok=True)
 for k in spec.get("only") or range(N):
     scene.frame_set(N + k)
+    place_cam(k / N)
     scene.render.filepath = str(out / f"{k:05d}.png")
     bpy.ops.render.render(write_still=True)
