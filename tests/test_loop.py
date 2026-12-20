@@ -28,6 +28,7 @@ def test_the_bank_is_what_its_script_writes():
     import runpy
     before = {p.name: p.read_text() for p in loop.BANK.glob("*.json")}
     runpy.run_path(str(ROOT / "scripts" / "loop_bank.py"), run_name="__main__")
+    runpy.run_path(str(ROOT / "scripts" / "body_why_bank.py"), run_name="__main__")  # the loop-why-* trials (Dec 19)
     assert {p.name: p.read_text() for p in loop.BANK.glob("*.json")} == before, "rerun scripts/loop_bank.py"
 
 
@@ -53,9 +54,10 @@ def test_caption_rules(q):
     c = loop.caption(q)
     assert len(re.findall(r"#\w+", c)) <= 5
     assert not re.search(r"#\d", c), "a number written #3 counts as a hashtag"
-    assert c.count("Save this for your exam") == 1
+    assert len(re.findall(r"^Save this", c, re.M)) == 1, "one save line (\"Save this for your exam\" or \"Save this\")"
     assert len(re.findall(r"^Send this", c, re.M)) == 1, "one CTA"
     assert loop.MEDICAL in c and q["credit"].rstrip(".") in c
+    assert re.match(r"loop-why-", q["id"]) is None or q["hook"].startswith("Why"), "the series asks its question"
     assert "↓" not in c
 
 
