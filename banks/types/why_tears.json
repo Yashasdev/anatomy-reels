@@ -1,0 +1,809 @@
+[
+ {
+  "id": "fmt-types-144",
+  "scene": "parts",
+  "for": "Everyone who has cried (the whole audience): 'your eyelids have drain holes that empty into your nose' is a surprise people send to the friend who cries at every movie (teasing, 'this is you'), and A&P, nursing and optometry students keep it for the lacrimal apparatus in order: gland, puncta, canaliculi, sac, nasolacrimal duct.",
+  "title": "Why does your nose run when you cry?",
+  "question": "Send this to the friend who cries at every movie.",
+  "hook": "Why does your nose run when you cry?",
+  "hook_title": "WHY DOES YOUR NOSE RUN WHEN YOU CRY?",
+  "intro": "Here's what's happening inside.",
+  "flash": [
+   "why"
+  ],
+  "flash_single": true,
+  "flash_close": true,
+  "flash_mystery": [
+   "why"
+  ],
+  "types": [
+   {
+    "name": "why",
+    "label": "",
+    "chart": [
+     "Tear drainage"
+    ],
+    "sound": "none",
+    "lines": [
+     "Your [tears](tˈɪɹz) are made by a gland above the outer corner of each eye.",
+     "Each blink helps spread the [tears](tˈɪɹz) across your eye.",
+     "[Tears](tˈɪɹz) drain away through tiny holes at the inner corner of your eyelids.",
+     "There's one in your upper eyelid, and one in your lower eyelid.",
+     "Each hole opens into a tiny channel that carries [tears](tˈɪɹz) toward your nose.",
+     "The two channels empty into a small sac by your nose, the lacrimal sac.",
+     "From there, a duct runs down through the bone, into your nose.",
+     "So even on a normal day, your [tears](tˈɪɹz) drain into your nose.",
+     "When you cry, you make far more [tears](tˈɪɹz) than these tiny holes can drain.",
+     "Some spill down your cheeks, and the extra also drains into your nose.",
+     "That's why your nose runs when you cry: your extra [tears](tˈɪɹz) drain into it."
+    ],
+    "show": {
+     "model": "head",
+     "parts": [
+      "Frontal bone",
+      "Nasal bone.r",
+      "Nasal bone.l",
+      "Maxilla.r",
+      "Maxilla.l",
+      "Zygomatic bone.r",
+      "Zygomatic bone.l",
+      "Lacrimal bone.r",
+      "Lacrimal bone.l",
+      "Ethmoid bone",
+      "Sphenoid bone",
+      "Temporal bone.r",
+      "Palatine bone.r",
+      "Palatine bone.l",
+      "Vomer"
+     ],
+     "orient": [0, 0, 32],
+     "frame": [
+      [-0.052, -0.095, 1.545],
+      [0.004, -0.04, 1.612]
+     ],
+     "ghost": [
+      "Maxilla.r",
+      "Lacrimal bone.r",
+      "Nasal bone.r"
+     ],
+     "ghost_alpha": 0.45,
+     "sacs": [
+      {
+       "name": "Lacrimal gland",
+       "at": {
+        "xyz": [-0.0405, -0.0665, 1.6015]
+       },
+       "axis": [
+        {
+         "xyz": [-0.034, -0.068, 1.605]
+        },
+        {
+         "xyz": [-0.046, -0.065, 1.598]
+        }
+       ],
+       "size": [0.0042, 0.0032, 0.0062],
+       "kind": "fluid",
+       "keys": [
+        [0, 1],
+        [
+         "L1+0.2",
+         1
+        ],
+        [
+         "L1+0.6",
+         1.25
+        ],
+        [
+         "L1+1.2",
+         1
+        ],
+        [
+         "L9",
+         1
+        ],
+        [
+         "L9+0.4",
+         1.3
+        ],
+        [
+         "E10",
+         1.3
+        ],
+        [
+         "E11",
+         1
+        ]
+       ],
+       "wobble": [
+        [
+         "L9+0.4",
+         0.08
+        ]
+       ]
+      },
+      {
+       "name": "Lacrimal sac",
+       "at": {
+        "xyz": [-0.0128, -0.0758, 1.5885]
+       },
+       "axis": [
+        {
+         "xyz": [-0.0128, -0.0756, 1.5835]
+        },
+        {
+         "xyz": [-0.0128, -0.0758, 1.5945]
+        }
+       ],
+       "size": [0.0031, 0.0029, 0.0066],
+       "kind": "capsule",
+       "keys": [
+        [0, 0],
+        [
+         "L6+0.3",
+         0
+        ],
+        [
+         "L6+1.0",
+         1
+        ],
+        [
+         "L9",
+         1
+        ],
+        [
+         "L9+0.8",
+         1.2
+        ],
+        [
+         "E11",
+         1.2
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Upper punctum",
+       "at": {
+        "xyz": [-0.0205, -0.0738, 1.5945]
+       },
+       "size": [0.0007, 0.0007, 0.0007],
+       "kind": "cell"
+      },
+      {
+       "name": "Lower punctum",
+       "at": {
+        "xyz": [-0.0205, -0.0738, 1.5872]
+       },
+       "size": [0.0008, 0.0008, 0.0008],
+       "kind": "cell"
+      }
+     ],
+     "pin": {
+      "xyz": [-0.0128, -0.0758, 1.5885]
+     },
+     "focus": {
+      "xyz": [-0.0305, -0.0633, 1.5907]
+     },
+     "zoom": 0.6,
+     "chart_t": 1.0,
+     "clear_parts": [
+      "Lacrimal sac"
+     ],
+     "cam": [
+      [
+       -0.45,
+       0.95,
+       4,
+       [-0.0305, -0.0633, 1.5907]
+      ],
+      [
+       "L1+1.2",
+       0.5,
+       10,
+       [-0.036, -0.068, 1.598]
+      ],
+      [
+       "E2",
+       0.55,
+       4,
+       [-0.0305, -0.0633, 1.5907]
+      ],
+      [
+       "L3+1.5",
+       0.42,
+       -6,
+       [-0.0205, -0.0738, 1.591]
+      ],
+      [
+       "E4",
+       0.4,
+       -10,
+       [-0.0205, -0.0738, 1.591]
+      ],
+      [
+       "E5",
+       0.42,
+       -14,
+       [-0.016, -0.075, 1.591]
+      ],
+      [
+       "E6",
+       0.44,
+       -16,
+       [-0.0128, -0.0758, 1.5885]
+      ],
+      [
+       "E7",
+       0.62,
+       -20,
+       [-0.013, -0.074, 1.574]
+      ],
+      [
+       "E8",
+       0.66,
+       -12,
+       [-0.016, -0.075, 1.578]
+      ],
+      [
+       "E10",
+       0.9,
+       0,
+       [-0.022, -0.075, 1.578]
+      ],
+      [
+       "END+4",
+       0.82,
+       8,
+       [-0.02, -0.075, 1.58]
+      ]
+     ],
+     "flash_window": [
+      "L9",
+      "L10+2.0"
+     ],
+     "organ": {
+      "also": [
+       {
+        "model": "eye",
+        "parts": [
+         "Sclera.r"
+        ],
+        "kind": "white"
+       },
+       {
+        "model": "eye",
+        "parts": [
+         "Iris.r"
+        ],
+        "kind": "food"
+       },
+       {
+        "model": "eye",
+        "parts": [
+         "Cornea.r"
+        ],
+        "kind": "gel",
+        "alpha": 0.35
+       }
+      ],
+      "vessels": [
+       {
+        "name": "Upper canaliculus",
+        "pts": [
+         [-0.0205, -0.0738, 1.5945],
+         [-0.0196, -0.0745, 1.5962],
+         [-0.0165, -0.0752, 1.5935],
+         [-0.0138, -0.0757, 1.5905]
+        ],
+        "r": [0.0006, 0.0006],
+        "kind": "mucosa",
+        "alpha": 0.85,
+        "grow": [
+         [0, 0],
+         [
+          "L5+0.2",
+          0
+         ],
+         [
+          "L5+1.2",
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Lower canaliculus",
+        "pts": [
+         [-0.0205, -0.0738, 1.5872],
+         [-0.0196, -0.0745, 1.5858],
+         [-0.0165, -0.0752, 1.5878],
+         [-0.0138, -0.0757, 1.5895]
+        ],
+        "r": [0.0006, 0.0006],
+        "kind": "mucosa",
+        "alpha": 0.85,
+        "grow": [
+         [0, 0],
+         [
+          "L5+0.5",
+          0
+         ],
+         [
+          "L5+1.5",
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Nasolacrimal duct",
+        "pts": [
+         [-0.0128, -0.0752, 1.5835],
+         [-0.0131, -0.0738, 1.5765],
+         [-0.0133, -0.0726, 1.5695],
+         [-0.0128, -0.0722, 1.5635],
+         [-0.0112, -0.0745, 1.5605]
+        ],
+        "r": [0.0013, 0.0011],
+        "kind": "mucosa",
+        "alpha": 0.8,
+        "grow": [
+         [0, 0],
+         [
+          "L7+0.2",
+          0
+         ],
+         [
+          "L7+1.6",
+          1
+         ]
+        ]
+       }
+      ],
+      "flows": [
+       {
+        "name": "Tears",
+        "path": [
+         {
+          "xyz": [-0.0405, -0.0665, 1.6015]
+         },
+         {
+          "xyz": [-0.0385, -0.0735, 1.5985]
+         },
+         {
+          "xyz": [-0.0345, -0.0778, 1.5955]
+         },
+         {
+          "xyz": [-0.029, -0.079, 1.5915]
+         },
+         {
+          "xyz": [-0.024, -0.0772, 1.5885]
+         },
+         {
+          "xyz": [-0.0205, -0.0738, 1.5872]
+         },
+         {
+          "xyz": [-0.0196, -0.0745, 1.5858]
+         },
+         {
+          "xyz": [-0.0165, -0.0752, 1.5878]
+         },
+         {
+          "xyz": [-0.0138, -0.0757, 1.5895]
+         },
+         {
+          "xyz": [-0.0128, -0.0758, 1.5885]
+         },
+         {
+          "xyz": [-0.0128, -0.0752, 1.5835]
+         },
+         {
+          "xyz": [-0.0131, -0.0738, 1.5765]
+         },
+         {
+          "xyz": [-0.0133, -0.0726, 1.5695]
+         },
+         {
+          "xyz": [-0.0128, -0.0722, 1.5635]
+         },
+         {
+          "xyz": [-0.0112, -0.0745, 1.5605]
+         },
+         {
+          "xyz": [-0.0085, -0.0815, 1.5575]
+         },
+         {
+          "xyz": [-0.0072, -0.0905, 1.5565]
+         }
+        ],
+        "n": 26,
+        "size": 0.00055,
+        "kind": "air",
+        "spread": 0.00025,
+        "open_end": true,
+        "v": [
+         [0, 0.006],
+         [
+          "L9",
+          0.006
+         ],
+         [
+          "L9+0.8",
+          0.03
+         ]
+        ],
+        "show": [
+         [0, 0],
+         [
+          "L2",
+          0
+         ],
+         [
+          "L2+0.5",
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Tears upper",
+        "path": [
+         {
+          "xyz": [-0.0262, -0.079, 1.5965]
+         },
+         {
+          "xyz": [-0.0205, -0.0738, 1.5945]
+         },
+         {
+          "xyz": [-0.0196, -0.0745, 1.5962]
+         },
+         {
+          "xyz": [-0.0165, -0.0752, 1.5935]
+         },
+         {
+          "xyz": [-0.0138, -0.0757, 1.5905]
+         },
+         {
+          "xyz": [-0.0128, -0.0758, 1.5885]
+         },
+         {
+          "xyz": [-0.0128, -0.0752, 1.5835]
+         },
+         {
+          "xyz": [-0.0131, -0.0738, 1.5765]
+         },
+         {
+          "xyz": [-0.0133, -0.0726, 1.5695]
+         },
+         {
+          "xyz": [-0.0128, -0.0722, 1.5635]
+         },
+         {
+          "xyz": [-0.0112, -0.0745, 1.5605]
+         },
+         {
+          "xyz": [-0.0085, -0.0815, 1.5575]
+         },
+         {
+          "xyz": [-0.0072, -0.0905, 1.5565]
+         }
+        ],
+        "n": 14,
+        "size": 0.00055,
+        "kind": "air",
+        "spread": 0.00025,
+        "open_end": true,
+        "v": [
+         [0, 0.006],
+         [
+          "L9",
+          0.006
+         ],
+         [
+          "L9+0.8",
+          0.03
+         ]
+        ],
+        "show": [
+         [0, 0],
+         [
+          "L5+0.6",
+          0
+         ],
+         [
+          "L5+1.2",
+          1
+         ]
+        ]
+       },
+       {
+        "name": "Tears over",
+        "path": [
+         {
+          "xyz": [-0.0405, -0.0665, 1.6015]
+         },
+         {
+          "xyz": [-0.0385, -0.0735, 1.5985]
+         },
+         {
+          "xyz": [-0.0345, -0.0778, 1.5955]
+         },
+         {
+          "xyz": [-0.029, -0.079, 1.5915]
+         },
+         {
+          "xyz": [-0.0262, -0.079, 1.5855]
+         },
+         {
+          "xyz": [-0.0285, -0.0815, 1.579]
+         },
+         {
+          "xyz": [-0.03, -0.084, 1.57]
+         },
+         {
+          "xyz": [-0.0305, -0.085, 1.56]
+         },
+         {
+          "xyz": [-0.031, -0.085, 1.548]
+         }
+        ],
+        "n": 30,
+        "size": 0.0007,
+        "kind": "air",
+        "spread": 0.00025,
+        "open_end": true,
+        "v": [
+         [0, 0.006],
+         [
+          "L9",
+          0.006
+         ],
+         [
+          "L9+0.8",
+          0.03
+         ]
+        ],
+        "show": [
+         [0, 0],
+         [
+          "L10",
+          0
+         ],
+         [
+          "L10+0.4",
+          1
+         ]
+        ]
+       }
+      ],
+      "glow": [
+       {
+        "parts": [
+         "Upper canaliculus",
+         "Lower canaliculus"
+        ],
+        "color": [1.0, 0.45, 0.4],
+        "keys": [
+         [0, 0],
+         [
+          "L5+0.8",
+          0
+         ],
+         [
+          "L5+1.4",
+          0.8
+         ],
+         [
+          "E6",
+          0.3
+         ]
+        ]
+       },
+       {
+        "parts": [
+         "Nasolacrimal duct"
+        ],
+        "color": [0.35, 0.75, 1.0],
+        "keys": [
+         [0, 0],
+         [
+          "L7+1.0",
+          0
+         ],
+         [
+          "L7+1.6",
+          0.8
+         ],
+         [
+          "E8",
+          0.4
+         ],
+         [
+          "L10+0.5",
+          0.4
+         ],
+         [
+          "L10+1.0",
+          1.2
+         ],
+         [
+          "END",
+          1.2
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "Lacrimal gland\n(makes tears)",
+        "when": [
+         "L1+0.6",
+         "E1+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.0405, -0.0665, 1.6015]
+         }
+        ],
+        "place": [560, 1080],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Tear film",
+        "when": [
+         "L2+0.6",
+         "E2+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.031, -0.0785, 1.593]
+         }
+        ],
+        "place": [420, 1130],
+        "color": [150, 205, 255]
+       },
+       {
+        "text": "Puncta\n(drain holes)",
+        "when": [
+         "L3+1.0",
+         "E4+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.0205, -0.0738, 1.5872]
+         }
+        ],
+        "place": [600, 1110],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Canaliculi",
+        "when": [
+         "L5+0.8",
+         "E5+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.0165, -0.0752, 1.5878]
+         }
+        ],
+        "place": [420, 1130],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Lacrimal sac",
+        "when": [
+         "L6+0.8",
+         "E6+0.4"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.0128, -0.0758, 1.5885]
+         }
+        ],
+        "place": [620, 1110],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Nasolacrimal duct",
+        "when": [
+         "L7+0.8",
+         "L8+0.1"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.0133, -0.0726, 1.5695]
+         }
+        ],
+        "place": [600, 1120],
+        "color": [150, 205, 255]
+       },
+       {
+        "text": "Into the nose",
+        "when": [
+         "L8+0.3",
+         "E8+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.0085, -0.0815, 1.5575]
+         }
+        ],
+        "place": [420, 1150],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Too many tears\nto drain",
+        "when": [
+         "L9+0.5",
+         "E9+0.3"
+        ],
+        "pins": [],
+        "place": [540, 1120],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Down your cheeks",
+        "when": [
+         "L10+0.2",
+         "L10+2.0"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.03, -0.084, 1.57]
+         }
+        ],
+        "place": [380, 1110],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Into your nose",
+        "when": [
+         "L10+2.0",
+         "END"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.0085, -0.0815, 1.5575]
+         }
+        ],
+        "place": [600, 1120],
+        "color": [150, 205, 255]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Send this to the friend who cries at every movie."
+  ],
+  "end_on_shot": true,
+  "grid_title": "WHY DOES YOUR NOSE RUN WHEN YOU CRY?",
+  "why": "Tears are made mainly by the lacrimal gland, behind the upper outer corner of each eye, and blinking spreads them across the eye. They drain through two tiny openings, the lacrimal puncta, one in the upper and one in the lower eyelid near the inner corner of the eye. Each opens into a small channel (a canaliculus); the canaliculi empty into the lacrimal sac, which sits in a groove formed by the lacrimal bone and the maxilla, beside the nose. From the sac, the nasolacrimal duct runs down through a bony canal and opens into the nose, under the inferior nasal concha. When you cry, you make more tears than the puncta can drain: some spill onto your cheeks, and the extra drains down the duct into your nose, which is why your nose runs.",
+  "hashtags": [
+   "#anatomy",
+   "#tears",
+   "#eyes",
+   "#anatomyandphysiology",
+   "#nursingstudent"
+  ],
+  "sources": [
+   "https://my.clevelandclinic.org/health/body/24415-lacrimal-apparatus",
+   "https://my.clevelandclinic.org/health/diseases/17540-tear-system",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception",
+   "https://www.kenhub.com/en/library/anatomy/lacrimal-apparatus",
+   "https://www.elsevier.com/resources/anatomy/eye-accessory-visual-structures/lacrimal-apparatus/nasolacrimal-duct/15206"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who cries at every movie 🎬",
+  "music": "ambient-1",
+  "caption_first": "Why does your nose run when you cry? Your eyelids have tiny drain holes, and they empty into your nose 😢",
+  "caption_extra": "Follow for the next one",
+  "line_gap": 0.3,
+  "caption_clear": true,
+  "skip_intro": true,
+  "series_name": "Why does your body do that?",
+  "experiment": "body mystery",
+  "goal": "study",
+  "value": true
+ }
+]

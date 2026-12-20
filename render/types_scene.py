@@ -1659,6 +1659,7 @@ Show.__init__, Show.visible, Show.pose = _props_init, _props_visible, _props_pos
 #                      [t, dur, true]: stays where it ends up (a graft strip lifted out of its tendon)
 #   "sweep": [t, dur]  a band of light runs from "from" to "to" (polished metal catching the light; not on plates)
 #   "glow": strength   (chrome / titanium) brighter: this emission strength (default 0.9) and a wider white highlight
+#                      (a plate too, Dec 19, fmt-types-149: a polished plate laid along a bone)
 #   show key "ghost_tint": [r, g, b]  the see-through ("ghost") parts take this colour (Dec 17, fmt-types-104: a dark
 #                      X-ray bone behind the chrome rod, so the metal is the brightest thing on screen)
 #   kinds "chrome" (polished steel, a studio reflection of its own and a cool rim, so it reads on any backdrop),
@@ -1797,6 +1798,14 @@ def _surgery_init(self, name, s, tag):
         new = pr.get("shape") in SURGERY_SHAPES or any(k in pr for k in SURGERY_KEYS)
         entry["surgery"] = new
         entry["leave"] = pr.get("leave")
+        if new and pr["shape"] == "plate" and pr.get("glow"):  # a polished plate: the same brighter metal as a rod's glow
+            m = self.mats[pr["name"]]
+            m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = pr["glow"]
+            m["glow"] = pr["glow"]
+            ramp = next(x for x in m.node_tree.nodes if x.type == "VALTORGB")
+            for e in ramp.color_ramp.elements:
+                if 0.05 < e.position < 0.3:
+                    e.position += 0.06
         if not new or pr["shape"] == "plate":
             continue
         pa = entry["base"]  # the rod's ends, as the props block placed them

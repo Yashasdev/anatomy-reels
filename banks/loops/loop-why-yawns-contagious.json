@@ -1,0 +1,198 @@
+{
+ "id": "loop-why-yawns-contagious",
+ "for": "Everyone (watching a yawn makes people yawn, which they comment); they send it to the friend who always catches their yawns. Psych and A&P students get the social-bonding and brain-cooling ideas, honestly hedged.",
+ "hook": "Why are yawns contagious? ↓",
+ "music": "lofi-12",
+ "beats": 8,
+ "scene": "parts",
+ "show": {
+  "model": "head",
+  "parts": [
+   "Frontal bone",
+   "Parietal bone.r",
+   "Parietal bone.l",
+   "Temporal bone.r",
+   "Temporal bone.l",
+   "Occipital bone",
+   "Sphenoid bone",
+   "Ethmoid bone",
+   "Zygomatic bone.r",
+   "Zygomatic bone.l",
+   "Maxilla.r",
+   "Maxilla.l",
+   "Nasal bone.r",
+   "Nasal bone.l",
+   "Palatine bone.r",
+   "Palatine bone.l",
+   "Vomer",
+   "Lacrimal bone.r",
+   "Lacrimal bone.l",
+   "Mandible"
+  ],
+  "orient": [
+   0,
+   0,
+   50
+  ],
+  "frame": [
+   [
+    -0.075,
+    -0.105,
+    1.49
+   ],
+   [
+    0.075,
+    0.105,
+    1.71
+   ]
+  ],
+  "lit": [
+   "Mandible"
+  ],
+  "pin": {
+   "xyz": [
+    0.0,
+    -0.0071,
+    1.5736
+   ]
+  },
+  "zoom": 0.9
+ },
+ "cam": {
+  "zoom": 0.95,
+  "focus": [
+   0.0,
+   -0.02,
+   1.59
+  ],
+  "turn": [
+   0,
+   10,
+   1
+  ]
+ },
+ "shift": [
+  0,
+  250
+ ],
+ "backdrop": {
+  "light": [
+   [
+    96,
+    116,
+    156
+   ],
+   [
+    36,
+    48,
+    80
+   ]
+  ]
+ },
+ "stage": {
+  "exposure": -0.9
+ },
+ "caption": {
+  "opener": "Why yawns are contagious (did you just yawn?) 🥱",
+  "lists": [
+   {
+    "items": [
+     "Seeing someone yawn can make you yawn.",
+     "Scientists still don't know exactly why yawns spread.",
+     "One leading idea: it's linked to social bonding and empathy, though studies disagree.",
+     "Some studies found yawns spread more between family and close friends than between strangers.",
+     "Young children rarely catch yawns; it becomes more common from around age 4.",
+     "Chimpanzees can catch yawns too, and some studies found dogs catch human yawns.",
+     "Why we yawn at all is also debated; one idea is that yawning helps cool the brain."
+    ]
+   }
+  ],
+  "send": "Send this to the friend who always yawns when you do",
+  "hashtags": [
+   "#yawn",
+   "#anatomy",
+   "#brain",
+   "#science",
+   "#psychology"
+  ],
+  "save": "Save this 📌"
+ },
+ "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+ "sources": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC3233580",
+  "https://today.uconn.edu/2010/09/when-yawning-isnt-contagious",
+  "https://www.scientificamerican.com/blog/thoughtful-animal/searching-for-the-social-in-contagious-yawning/"
+ ],
+ "series_name": "Why does your body do that?",
+ "moves": [
+  {
+   "parts": [
+    "Mandible"
+   ],
+   "pivot": {
+    "xyz": [
+     0.0,
+     -0.0071,
+     1.5736
+    ]
+   },
+   "cycles": 1,
+   "keys": [
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0.08,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0.42,
+     26,
+     0,
+     0,
+     0,
+     -0.004,
+     -0.002
+    ],
+    [
+     0.68,
+     26,
+     0,
+     0,
+     0,
+     -0.004,
+     -0.002
+    ],
+    [
+     0.94,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ ]
+}

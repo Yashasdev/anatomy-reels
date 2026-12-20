@@ -141,7 +141,7 @@ def test_parts_items_name_real_parts(q):
             assert set(x["parts"]) <= known and len(x["to"]) == 3, (t["name"], "tint")
         for x in s.get("props", []):
             assert x["shape"] in ("rod", "plate", "tube") + types.SURGERY_SHAPES
-            assert x.get("kind", "metal") in ("metal", "cast", "cartilage", "ligament") + types.SURGERY_KINDS
+            assert x.get("kind", "metal") in ("metal", "cast", "cartilage", "ligament", "epidermis", "flesh", "bone") + types.SURGERY_KINDS
             assert_surgery_keys(x, t["name"])
         if "ghost_tint" in s:  # the surgery block's dark X-ray bone (Dec 17, fmt-types-104): a 0-1 colour on ghost parts
             assert s.get("ghost") and len(s["ghost_tint"]) == 3 and all(0 <= c <= 1 for c in s["ghost_tint"]), t["name"]
@@ -410,7 +410,7 @@ def assert_surgery_keys(x: dict, where: str) -> None:
         assert x.get("kind") in ("chrome", "titanium") and 0 < x["glow"] <= 3, where
 
 
-SURGERY_ITEMS = {"fmt-types-103", "fmt-types-104"}
+SURGERY_ITEMS = {"fmt-types-103", "fmt-types-104", "fmt-types-149"}
 
 
 def test_only_the_surgery_videos_use_the_surgery_block():
@@ -430,6 +430,22 @@ def test_only_the_surgery_videos_use_the_surgery_block():
     assert tuple(types.SURGERY_KEYS) == ("spin", "grow", "leave", "sweep", "glow")
     for k in types.SURGERY_KINDS:
         assert f'"{k}": ((' in re.search(r"# --- surgery .*?# --- end surgery", text, re.S).group(0), k
+
+
+def test_plate_glow_is_opt_in_and_only_fmt_149_uses_it():
+    """A polished plate ("glow" on a "plate" prop, Dec 19, fmt-types-149) is part of the surgery block: no other video
+    has a plate with it, and every one that does is a chrome or titanium plate."""
+    users = set()
+    for q in PARTS_ITEMS:
+        shows = [t["show"] for t in q["types"]] + [h["show"] for h in q.get("hook_shows", {}).values()]
+        for sh in shows:
+            for p in sh.get("props", []):
+                if p.get("shape") == "plate" and "glow" in p:
+                    assert p.get("kind") in ("chrome", "titanium"), q["id"]
+                    users.add(q["id"])
+    assert users == {"fmt-types-149"}
+    text = (ROOT / "render" / "types_scene.py").read_text()
+    assert 'pr["shape"] == "plate" and pr.get("glow")' in re.search(r"# --- surgery .*?# --- end surgery", text, re.S).group(0)
 
 
 def test_ask_the_ace_episodes_share_the_series_look():

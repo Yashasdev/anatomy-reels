@@ -1,0 +1,3681 @@
+[
+ {
+  "id": "fmt-types-149",
+  "scene": "parts",
+  "for": "Pre-med, PT, EMT and ortho-curious students, and anyone who has seen an X-ray of a plate and screws and wondered how they got there: the plate-and-screws operation shown step by step on the forearm. They send it to the friend who wants to be a bone surgeon, and the closing chart is a seven-step study sheet.",
+  "experiment": "how doctors fix it",
+  "title": "One way surgeons fix a broken forearm bone in 7 steps",
+  "question": "Have you ever had a plate or screws put in a bone?",
+  "hook": "Here's how a surgeon holds a broken bone together from the inside.",
+  "hook_title": "ONE WAY SURGEONS FIX A BROKEN FOREARM",
+  "intro": "7 steps.",
+  "flash": [
+   "broken_hook",
+   "reach_hook",
+   "align_hook",
+   "plate_hook",
+   "drill_hook"
+  ],
+  "flash_close": true,
+  "types": [
+   {
+    "name": "broken",
+    "label": "BROKEN RADIUS",
+    "chart": [
+     "Broken radius",
+     "thumb-side bone"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Broken radius. That's the forearm bone on the thumb side,",
+     "and when it breaks, the pieces can slip out of line."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "orient": [
+      0,
+      -9.4,
+      0
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.06,
+       0.87
+      ],
+      [
+       -0.2,
+       0.08,
+       1.09
+      ]
+     ],
+     "props": [],
+     "pin": {
+      "xyz": [
+       -0.2424,
+       0.0037,
+       0.98
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2544,
+       0.0157,
+       0.98
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 1.6,
+     "clear_parts": [
+      "Radius.r"
+     ],
+     "lit": [],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         14,
+         0,
+         0.0075,
+         0,
+         -0.0105
+        ],
+        [
+         0.2,
+         0,
+         14,
+         0,
+         0.0075,
+         0,
+         -0.0105
+        ],
+        [
+         1.0,
+         0,
+         14,
+         0,
+         0.0075,
+         0,
+         -0.0105
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "normal": [
+        0.35,
+        0.0,
+        1.0
+       ],
+       "jagged": 0.0016,
+       "seed": 7,
+       "gap": 0.006,
+       "delay": 0.05,
+       "chips": 18,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "hurt": [
+      "Radius.r"
+     ]
+    }
+   },
+   {
+    "name": "reach",
+    "label": "REACH THE BONE",
+    "chart": [
+     "Reach the bone",
+     "muscle moved aside"
+    ],
+    "sound": "none",
+    "lines": [
+     "Reach the bone. One common way: the surgeon makes a cut,",
+     "then moves the muscle aside."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "orient": [
+      0,
+      -9.4,
+      0
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.06,
+       0.87
+      ],
+      [
+       -0.2,
+       0.08,
+       1.09
+      ]
+     ],
+     "props": [
+      {
+       "name": "Muscle L",
+       "shape": "plate",
+       "kind": "flesh",
+       "from": {
+        "xyz": [
+         -0.2778,
+         -0.0065,
+         0.9309
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2614,
+         0.0058,
+         1.0309
+        ]
+       },
+       "width": 0.03,
+       "thick": 0.0058,
+       "facing": [
+        0,
+        -1,
+        0
+       ],
+       "screws": 0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        -0.046,
+        0.0,
+        0.0
+       ],
+       "leave": [
+        2.7,
+        0.9,
+        true
+       ]
+      },
+      {
+       "name": "Muscle R",
+       "shape": "plate",
+       "kind": "flesh",
+       "from": {
+        "xyz": [
+         -0.247,
+         -0.0065,
+         0.9309
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2306,
+         0.0058,
+         1.0309
+        ]
+       },
+       "width": 0.03,
+       "thick": 0.0058,
+       "facing": [
+        0,
+        -1,
+        0
+       ],
+       "screws": 0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0.046,
+        0.0,
+        0.0
+       ],
+       "leave": [
+        2.7,
+        0.9,
+        true
+       ]
+      },
+      {
+       "name": "Skin L",
+       "shape": "plate",
+       "kind": "epidermis",
+       "from": {
+        "xyz": [
+         -0.2777,
+         -0.013,
+         0.9318
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2613,
+         -0.0007,
+         1.0318
+        ]
+       },
+       "width": 0.03,
+       "thick": 0.003,
+       "facing": [
+        0,
+        -1,
+        0
+       ],
+       "screws": 0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        -0.03,
+        0.0,
+        0.0
+       ],
+       "leave": [
+        1.9,
+        0.9,
+        true
+       ]
+      },
+      {
+       "name": "Skin R",
+       "shape": "plate",
+       "kind": "epidermis",
+       "from": {
+        "xyz": [
+         -0.2469,
+         -0.013,
+         0.9318
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2305,
+         -0.0007,
+         1.0318
+        ]
+       },
+       "width": 0.03,
+       "thick": 0.003,
+       "facing": [
+        0,
+        -1,
+        0
+       ],
+       "screws": 0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0.03,
+        0.0,
+        0.0
+       ],
+       "leave": [
+        1.9,
+        0.9,
+        true
+       ]
+      },
+      {
+       "name": "Cut",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2458,
+         -0.004,
+         1.0323
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2622,
+         -0.0163,
+         0.9323
+        ]
+       },
+       "radius": 0.0006,
+       "head": 0.0,
+       "at": 0.3,
+       "dur": 0.01,
+       "slide": [
+        0,
+        -0.003,
+        0
+       ],
+       "grow": [
+        0.3,
+        1.5
+       ],
+       "leave": [
+        1.9,
+        0.2
+       ]
+      },
+      {
+       "name": "Scalpel",
+       "shape": "rod",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.2622,
+         -0.0493,
+         0.9549
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2622,
+         -0.0163,
+         0.9323
+        ]
+       },
+       "radius": 0.0016,
+       "head": 0.0,
+       "at": 0.3,
+       "dur": 1.2,
+       "slide": [
+        0.0164,
+        0.0123,
+        0.1
+       ],
+       "leave": [
+        1.7,
+        0.4
+       ],
+       "glow": 1.4
+      }
+     ],
+     "pin": {
+      "xyz": [
+       -0.2424,
+       0.0037,
+       0.98
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2544,
+       0.0157,
+       0.98
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 4.0,
+     "clear_parts": [
+      "Radius.r"
+     ],
+     "lit": [],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         14,
+         0,
+         0.0075,
+         0,
+         -0.0105
+        ],
+        [
+         0.2,
+         0,
+         14,
+         0,
+         0.0075,
+         0,
+         -0.0105
+        ],
+        [
+         1.0,
+         0,
+         14,
+         0,
+         0.0075,
+         0,
+         -0.0105
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "normal": [
+        0.35,
+        0.0,
+        1.0
+       ],
+       "jagged": 0.0016,
+       "seed": 7,
+       "gap": 0.006,
+       "delay": 0.05,
+       "chips": 18,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "hurt": [
+      "Radius.r"
+     ]
+    }
+   },
+   {
+    "name": "align",
+    "label": "LINE IT UP",
+    "chart": [
+     "Line it up",
+     "pieces realigned"
+    ],
+    "sound": "none",
+    "lines": [
+     "Line it up. The surgeon moves the pieces back into position,",
+     "and holds them while the plate goes on."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "orient": [
+      0,
+      -9.4,
+      0
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.06,
+       0.87
+      ],
+      [
+       -0.2,
+       0.08,
+       1.09
+      ]
+     ],
+     "props": [],
+     "pin": {
+      "xyz": [
+       -0.2424,
+       0.0037,
+       0.98
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2544,
+       0.0157,
+       0.98
+      ]
+     },
+     "zoom": 0.55,
+     "chart_t": 2.4,
+     "clear_parts": [
+      "Radius.r"
+     ],
+     "lit": [],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         14,
+         0,
+         0.0075,
+         0,
+         -0.0105
+        ],
+        [
+         0.5,
+         0,
+         14,
+         0,
+         0.0075,
+         0,
+         -0.0105
+        ],
+        [
+         2.0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "normal": [
+        0.35,
+        0.0,
+        1.0
+       ],
+       "jagged": 0.0016,
+       "seed": 7,
+       "gap": 0.0012,
+       "delay": 0.05,
+       "chips": 0,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "hurt": [
+      "Radius.r"
+     ]
+    }
+   },
+   {
+    "name": "plate",
+    "label": "LAY A PLATE",
+    "chart": [
+     "Lay a plate",
+     "along the bone"
+    ],
+    "sound": "none",
+    "lines": [
+     "Lay a plate. A metal plate goes along the bone,",
+     "across the break."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "orient": [
+      0,
+      -9.4,
+      0
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.06,
+       0.87
+      ],
+      [
+       -0.2,
+       0.08,
+       1.09
+      ]
+     ],
+     "props": [
+      {
+       "name": "Plate",
+       "shape": "plate",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.2602,
+         0.0036,
+         0.945
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2487,
+         0.0133,
+         1.015
+        ]
+       },
+       "width": 0.011,
+       "thick": 0.003,
+       "facing": [
+        0,
+        -1,
+        0
+       ],
+       "screws": 0,
+       "shift": [
+        5e-05,
+        -0.00218,
+        0.00029
+       ],
+       "at": 0.3,
+       "dur": 1.1,
+       "slide": [
+        0.0,
+        -0.05,
+        0.0
+       ],
+       "glow": 1.8
+      }
+     ],
+     "pin": {
+      "xyz": [
+       -0.2424,
+       0.0037,
+       0.98
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2544,
+       0.0157,
+       0.98
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 2.4,
+     "clear_parts": [
+      "Radius.r"
+     ],
+     "lit": [],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "normal": [
+        0.35,
+        0.0,
+        1.0
+       ],
+       "jagged": 0.0016,
+       "seed": 7,
+       "gap": 0.0012,
+       "delay": 0.05,
+       "chips": 0,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "ghost_tint": [
+      0.08,
+      0.1,
+      0.15
+     ],
+     "ghost": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "ghost_alpha": 0.45
+    }
+   },
+   {
+    "name": "drill",
+    "label": "DRILL THE HOLES",
+    "chart": [
+     "Drill the holes",
+     "through the plate"
+    ],
+    "sound": "none",
+    "lines": [
+     "Drill the holes. A drill goes through the plate's holes",
+     "and into the bone."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "orient": [
+      0,
+      -9.4,
+      0
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.06,
+       0.87
+      ],
+      [
+       -0.2,
+       0.08,
+       1.09
+      ]
+     ],
+     "props": [
+      {
+       "name": "Plate",
+       "shape": "plate",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.2602,
+         0.0036,
+         0.945
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2487,
+         0.0133,
+         1.015
+        ]
+       },
+       "width": 0.011,
+       "thick": 0.003,
+       "facing": [
+        0,
+        -1,
+        0
+       ],
+       "screws": 0,
+       "shift": [
+        5e-05,
+        -0.00218,
+        0.00029
+       ],
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "glow": 1.8
+      },
+      {
+       "name": "Hole 1",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2591,
+         -0.0007,
+         0.9515
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2594,
+         0.0124,
+         0.9498
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 0.35,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        0.35,
+        0.8
+       ]
+      },
+      {
+       "name": "Hole 2",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2572,
+         0.0009,
+         0.9632
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2575,
+         0.0133,
+         0.9615
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 0.9000000000000001,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        0.9000000000000001,
+        1.35
+       ]
+      },
+      {
+       "name": "Hole 3",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2553,
+         0.0025,
+         0.9749
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2555,
+         0.0142,
+         0.9733
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 1.4500000000000002,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        1.4500000000000002,
+        1.9000000000000001
+       ]
+      },
+      {
+       "name": "Hole 4",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2534,
+         0.0041,
+         0.9865
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2536,
+         0.0158,
+         0.985
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 2.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        2.0,
+        2.45
+       ]
+      },
+      {
+       "name": "Hole 5",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2514,
+         0.0057,
+         0.9982
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2517,
+         0.0181,
+         0.9965
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 2.55,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        2.55,
+        3.0
+       ]
+      },
+      {
+       "name": "Hole 6",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2495,
+         0.0073,
+         1.0099
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2498,
+         0.0205,
+         1.0081
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 3.0999999999999996,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        3.0999999999999996,
+        3.55
+       ]
+      },
+      {
+       "name": "Drill 1",
+       "shape": "drill",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.2578,
+         -0.0609,
+         0.9596
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2594,
+         0.0124,
+         0.9498
+        ]
+       },
+       "radius": 0.0014,
+       "head": 0.0,
+       "at": 0.3,
+       "dur": 0.5,
+       "slide": [
+        0.0009,
+        -0.0396,
+        0.0053
+       ],
+       "spin": 6.0,
+       "leave": [
+        0.8500000000000001,
+        0.35
+       ],
+       "glow": 1.4,
+       "shank": 0.7,
+       "turns": 3.0,
+       "shank_r": 0.6
+      },
+      {
+       "name": "Drill 2",
+       "shape": "drill",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.2559,
+         -0.0593,
+         0.9713
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2575,
+         0.0133,
+         0.9615
+        ]
+       },
+       "radius": 0.0014,
+       "head": 0.0,
+       "at": 0.8500000000000001,
+       "dur": 0.5,
+       "slide": [
+        0.0009,
+        -0.0396,
+        0.0053
+       ],
+       "spin": 6.0,
+       "leave": [
+        1.4000000000000001,
+        0.35
+       ],
+       "glow": 1.4,
+       "shank": 0.7,
+       "turns": 3.0,
+       "shank_r": 0.6
+      },
+      {
+       "name": "Drill 3",
+       "shape": "drill",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.254,
+         -0.0576,
+         0.983
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2555,
+         0.0142,
+         0.9733
+        ]
+       },
+       "radius": 0.0014,
+       "head": 0.0,
+       "at": 1.4000000000000001,
+       "dur": 0.5,
+       "slide": [
+        0.0009,
+        -0.0396,
+        0.0053
+       ],
+       "spin": 6.0,
+       "leave": [
+        1.9500000000000002,
+        0.35
+       ],
+       "glow": 1.4,
+       "shank": 0.7,
+       "turns": 3.0,
+       "shank_r": 0.6
+      },
+      {
+       "name": "Drill 4",
+       "shape": "drill",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.252,
+         -0.056,
+         0.9946
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2536,
+         0.0158,
+         0.985
+        ]
+       },
+       "radius": 0.0014,
+       "head": 0.0,
+       "at": 1.9500000000000002,
+       "dur": 0.5,
+       "slide": [
+        0.0009,
+        -0.0396,
+        0.0053
+       ],
+       "spin": 6.0,
+       "leave": [
+        2.5,
+        0.35
+       ],
+       "glow": 1.4,
+       "shank": 0.7,
+       "turns": 3.0,
+       "shank_r": 0.6
+      },
+      {
+       "name": "Drill 5",
+       "shape": "drill",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.2501,
+         -0.0544,
+         1.0063
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2517,
+         0.0181,
+         0.9965
+        ]
+       },
+       "radius": 0.0014,
+       "head": 0.0,
+       "at": 2.5,
+       "dur": 0.5,
+       "slide": [
+        0.0009,
+        -0.0396,
+        0.0053
+       ],
+       "spin": 6.0,
+       "leave": [
+        3.05,
+        0.35
+       ],
+       "glow": 1.4,
+       "shank": 0.7,
+       "turns": 3.0,
+       "shank_r": 0.6
+      },
+      {
+       "name": "Drill 6",
+       "shape": "drill",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.2482,
+         -0.0528,
+         1.018
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2498,
+         0.0205,
+         1.0081
+        ]
+       },
+       "radius": 0.0014,
+       "head": 0.0,
+       "at": 3.05,
+       "dur": 0.5,
+       "slide": [
+        0.0009,
+        -0.0396,
+        0.0053
+       ],
+       "spin": 6.0,
+       "leave": [
+        3.5999999999999996,
+        0.35
+       ],
+       "glow": 1.4,
+       "shank": 0.7,
+       "turns": 3.0,
+       "shank_r": 0.6
+      }
+     ],
+     "pin": {
+      "xyz": [
+       -0.2424,
+       0.0037,
+       0.98
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2544,
+       0.0157,
+       0.98
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 3.8,
+     "clear_parts": [
+      "Radius.r"
+     ],
+     "lit": [],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "normal": [
+        0.35,
+        0.0,
+        1.0
+       ],
+       "jagged": 0.0016,
+       "seed": 7,
+       "gap": 0.0012,
+       "delay": 0.05,
+       "chips": 0,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "ghost_tint": [
+      0.08,
+      0.1,
+      0.15
+     ],
+     "ghost": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "ghost_alpha": 0.45
+    }
+   },
+   {
+    "name": "screws",
+    "label": "SCREW IT DOWN",
+    "chart": [
+     "Screw it down",
+     "into the bone"
+    ],
+    "sound": "none",
+    "lines": [
+     "Screw it down. Screws go through the plate and into the bone,",
+     "on both sides of the break."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "orient": [
+      0,
+      -9.4,
+      0
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.06,
+       0.87
+      ],
+      [
+       -0.2,
+       0.08,
+       1.09
+      ]
+     ],
+     "props": [
+      {
+       "name": "Plate",
+       "shape": "plate",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.2602,
+         0.0036,
+         0.945
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2487,
+         0.0133,
+         1.015
+        ]
+       },
+       "width": 0.011,
+       "thick": 0.003,
+       "facing": [
+        0,
+        -1,
+        0
+       ],
+       "screws": 0,
+       "shift": [
+        5e-05,
+        -0.00218,
+        0.00029
+       ],
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "glow": 1.8
+      },
+      {
+       "name": "Hole 1",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2591,
+         -0.0007,
+         0.9515
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2594,
+         0.0124,
+         0.9498
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "Hole 2",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2572,
+         0.0009,
+         0.9632
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2575,
+         0.0133,
+         0.9615
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "Hole 3",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2553,
+         0.0025,
+         0.9749
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2555,
+         0.0142,
+         0.9733
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "Hole 4",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2534,
+         0.0041,
+         0.9865
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2536,
+         0.0158,
+         0.985
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "Hole 5",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2514,
+         0.0057,
+         0.9982
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2517,
+         0.0181,
+         0.9965
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "Hole 6",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2495,
+         0.0073,
+         1.0099
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2498,
+         0.0205,
+         1.0081
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "Screw 1",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.2591,
+         -0.0011,
+         0.9516
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2594,
+         0.0124,
+         0.9498
+        ]
+       },
+       "radius": 0.0016,
+       "head": 0.0034,
+       "at": 0.4,
+       "dur": 0.55,
+       "slide": [
+        0.0007,
+        -0.0337,
+        0.0045
+       ],
+       "spin": 2.4,
+       "glow": 1.4,
+       "thread": 0.0008,
+       "pitch": 0.0026
+      },
+      {
+       "name": "Screw 2",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.2572,
+         0.0005,
+         0.9632
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2575,
+         0.0133,
+         0.9615
+        ]
+       },
+       "radius": 0.0016,
+       "head": 0.0034,
+       "at": 0.9,
+       "dur": 0.55,
+       "slide": [
+        0.0007,
+        -0.0337,
+        0.0045
+       ],
+       "spin": 2.4,
+       "glow": 1.4,
+       "thread": 0.0008,
+       "pitch": 0.0026
+      },
+      {
+       "name": "Screw 3",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.2553,
+         0.0021,
+         0.9749
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2555,
+         0.0142,
+         0.9733
+        ]
+       },
+       "radius": 0.0016,
+       "head": 0.0034,
+       "at": 1.4,
+       "dur": 0.55,
+       "slide": [
+        0.0007,
+        -0.0337,
+        0.0045
+       ],
+       "spin": 2.4,
+       "glow": 1.4,
+       "thread": 0.0008,
+       "pitch": 0.0026
+      },
+      {
+       "name": "Screw 4",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.2534,
+         0.0037,
+         0.9866
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2536,
+         0.0158,
+         0.985
+        ]
+       },
+       "radius": 0.0016,
+       "head": 0.0034,
+       "at": 1.9,
+       "dur": 0.55,
+       "slide": [
+        0.0007,
+        -0.0337,
+        0.0045
+       ],
+       "spin": 2.4,
+       "glow": 1.4,
+       "thread": 0.0008,
+       "pitch": 0.0026
+      },
+      {
+       "name": "Screw 5",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.2514,
+         0.0053,
+         0.9982
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2517,
+         0.0181,
+         0.9965
+        ]
+       },
+       "radius": 0.0016,
+       "head": 0.0034,
+       "at": 2.4,
+       "dur": 0.55,
+       "slide": [
+        0.0007,
+        -0.0337,
+        0.0045
+       ],
+       "spin": 2.4,
+       "glow": 1.4,
+       "thread": 0.0008,
+       "pitch": 0.0026
+      },
+      {
+       "name": "Screw 6",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.2495,
+         0.0069,
+         1.0099
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2498,
+         0.0205,
+         1.0081
+        ]
+       },
+       "radius": 0.0016,
+       "head": 0.0034,
+       "at": 2.9,
+       "dur": 0.55,
+       "slide": [
+        0.0007,
+        -0.0337,
+        0.0045
+       ],
+       "spin": 2.4,
+       "glow": 1.4,
+       "thread": 0.0008,
+       "pitch": 0.0026
+      }
+     ],
+     "pin": {
+      "xyz": [
+       -0.2424,
+       0.0037,
+       0.98
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2544,
+       0.0157,
+       0.98
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 3.8,
+     "clear_parts": [
+      "Radius.r"
+     ],
+     "lit": [],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "normal": [
+        0.35,
+        0.0,
+        1.0
+       ],
+       "jagged": 0.0016,
+       "seed": 7,
+       "gap": 0.0012,
+       "delay": 0.05,
+       "chips": 0,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "ghost_tint": [
+      0.08,
+      0.1,
+      0.15
+     ],
+     "ghost": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "ghost_alpha": 0.45
+    }
+   },
+   {
+    "name": "heal",
+    "label": "HEALING",
+    "chart": [
+     "Healing",
+     "new bone forms"
+    ],
+    "sound": "none",
+    "lines": [
+     "Healing. New bone grows across the break over the months,",
+     "and the plate helps hold it steady while it does."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "orient": [
+      0,
+      -9.4,
+      0
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.06,
+       0.87
+      ],
+      [
+       -0.2,
+       0.08,
+       1.09
+      ]
+     ],
+     "props": [
+      {
+       "name": "Plate",
+       "shape": "plate",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.2602,
+         0.0036,
+         0.945
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2487,
+         0.0133,
+         1.015
+        ]
+       },
+       "width": 0.011,
+       "thick": 0.003,
+       "facing": [
+        0,
+        -1,
+        0
+       ],
+       "screws": 0,
+       "shift": [
+        5e-05,
+        -0.00218,
+        0.00029
+       ],
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "glow": 1.8
+      },
+      {
+       "name": "Screw 1",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.2591,
+         -0.0011,
+         0.9516
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2594,
+         0.0124,
+         0.9498
+        ]
+       },
+       "radius": 0.0016,
+       "head": 0.0034,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "glow": 1.4,
+       "thread": 0.0008,
+       "pitch": 0.0026
+      },
+      {
+       "name": "Screw 2",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.2572,
+         0.0005,
+         0.9632
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2575,
+         0.0133,
+         0.9615
+        ]
+       },
+       "radius": 0.0016,
+       "head": 0.0034,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "glow": 1.4,
+       "thread": 0.0008,
+       "pitch": 0.0026
+      },
+      {
+       "name": "Screw 3",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.2553,
+         0.0021,
+         0.9749
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2555,
+         0.0142,
+         0.9733
+        ]
+       },
+       "radius": 0.0016,
+       "head": 0.0034,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "glow": 1.4,
+       "thread": 0.0008,
+       "pitch": 0.0026
+      },
+      {
+       "name": "Screw 4",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.2534,
+         0.0037,
+         0.9866
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2536,
+         0.0158,
+         0.985
+        ]
+       },
+       "radius": 0.0016,
+       "head": 0.0034,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "glow": 1.4,
+       "thread": 0.0008,
+       "pitch": 0.0026
+      },
+      {
+       "name": "Screw 5",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.2514,
+         0.0053,
+         0.9982
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2517,
+         0.0181,
+         0.9965
+        ]
+       },
+       "radius": 0.0016,
+       "head": 0.0034,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "glow": 1.4,
+       "thread": 0.0008,
+       "pitch": 0.0026
+      },
+      {
+       "name": "Screw 6",
+       "shape": "screw",
+       "kind": "titanium",
+       "from": {
+        "xyz": [
+         -0.2495,
+         0.0069,
+         1.0099
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2498,
+         0.0205,
+         1.0081
+        ]
+       },
+       "radius": 0.0016,
+       "head": 0.0034,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "glow": 1.4,
+       "thread": 0.0008,
+       "pitch": 0.0026
+      },
+      {
+       "name": "New bone up",
+       "shape": "rod",
+       "kind": "ligament",
+       "from": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2507,
+         0.0156,
+         1.0027
+        ]
+       },
+       "radius": 0.0088,
+       "head": 0.0,
+       "at": 0.3,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "alpha": 0.8,
+       "grow": [
+        0.3,
+        3.0
+       ]
+      },
+      {
+       "name": "New bone down",
+       "shape": "rod",
+       "kind": "ligament",
+       "from": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2581,
+         0.0143,
+         0.9573
+        ]
+       },
+       "radius": 0.0088,
+       "head": 0.0,
+       "at": 0.3,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "alpha": 0.8,
+       "grow": [
+        0.3,
+        3.0
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       -0.2424,
+       0.0037,
+       0.98
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2544,
+       0.0157,
+       0.98
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 4.6,
+     "clear_parts": [
+      "Radius.r"
+     ],
+     "lit": [],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "normal": [
+        0.35,
+        0.0,
+        1.0
+       ],
+       "jagged": 0.0016,
+       "seed": 7,
+       "gap": 0.0012,
+       "delay": 0.05,
+       "chips": 0,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "ghost_tint": [
+      0.08,
+      0.1,
+      0.15
+     ],
+     "ghost": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "ghost_alpha": 0.45
+    }
+   }
+  ],
+  "outro": [
+   "Send this to a friend who wants to be a bone surgeon."
+  ],
+  "grid_title": "FIXING A BROKEN RADIUS",
+  "why": "A broken forearm bone (the radius is the one on the thumb side) can slip out of line. One common method of fixing it is plate-and-screw fixation, called internal fixation because the hardware stays inside the arm. The surgeon makes a cut and moves the muscle aside to reach the bone, lines the pieces up and holds them in position, lays a metal plate along the bone across the break, and puts screws through the plate's holes into the bone on both sides of the break. New bone then grows across the break over the months, and the plate helps hold it steady while it does. Real operations differ (the approach, the plate and what is done afterwards depend on the break and the surgeon), and the video simplifies: it skips steps like checking the position with X-ray imaging during the operation and closing the cut. This video shows one common method; it is not medical advice.",
+  "hashtags": [
+   "#orthopedics",
+   "#brokenbone",
+   "#anatomy",
+   "#surgery",
+   "#premed"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/adult-forearm-fractures/",
+   "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/forearm-shaft/further-reading/principles-underlying-forearm-shaft-fracture-treatment"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to a friend who wants to be a bone surgeon 🦴",
+  "music": "ambient-3",
+  "caption_extra": "Save this for your ortho exam, and follow for the next one 👀",
+  "goal": "study",
+  "value": true,
+  "line_gap": 0.3,
+  "caption_clear": true,
+  "skip_intro": true,
+  "end_seconds": 1.2,
+  "speed": 1.1,
+  "type_tail": 0.22,
+  "outro_seconds": 0.7,
+  "hook_shows": {
+   "broken_hook": {
+    "of": "broken",
+    "label": "BROKEN RADIUS",
+    "sound": "snap",
+    "repin": true,
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "orient": [
+      0,
+      -9.4,
+      0
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.06,
+       0.87
+      ],
+      [
+       -0.2,
+       0.08,
+       1.09
+      ]
+     ],
+     "props": [],
+     "pin": {
+      "xyz": [
+       -0.2424,
+       0.0037,
+       0.968
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2544,
+       0.0157,
+       1.065
+      ]
+     },
+     "zoom": 1.35,
+     "chart_t": 1.6,
+     "clear_parts": [
+      "Radius.r"
+     ],
+     "lit": [],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         14,
+         0,
+         0.0075,
+         0,
+         -0.0105
+        ],
+        [
+         0.2,
+         0,
+         14,
+         0,
+         0.0075,
+         0,
+         -0.0105
+        ],
+        [
+         1.0,
+         0,
+         14,
+         0,
+         0.0075,
+         0,
+         -0.0105
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "normal": [
+        0.35,
+        0.0,
+        1.0
+       ],
+       "jagged": 0.0016,
+       "seed": 7,
+       "gap": 0.006,
+       "delay": 0.05,
+       "chips": 18,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "hurt": [
+      "Radius.r"
+     ]
+    }
+   },
+   "reach_hook": {
+    "of": "reach",
+    "label": "REACH THE BONE",
+    "sound": "none",
+    "repin": true,
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "orient": [
+      0,
+      -9.4,
+      0
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.06,
+       0.87
+      ],
+      [
+       -0.2,
+       0.08,
+       1.09
+      ]
+     ],
+     "props": [
+      {
+       "name": "Muscle L",
+       "shape": "plate",
+       "kind": "flesh",
+       "from": {
+        "xyz": [
+         -0.2778,
+         -0.0065,
+         0.9309
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2614,
+         0.0058,
+         1.0309
+        ]
+       },
+       "width": 0.03,
+       "thick": 0.0058,
+       "facing": [
+        0,
+        -1,
+        0
+       ],
+       "screws": 0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        -0.046,
+        0.0,
+        0.0
+       ],
+       "leave": [
+        2.7,
+        0.9,
+        true
+       ]
+      },
+      {
+       "name": "Muscle R",
+       "shape": "plate",
+       "kind": "flesh",
+       "from": {
+        "xyz": [
+         -0.247,
+         -0.0065,
+         0.9309
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2306,
+         0.0058,
+         1.0309
+        ]
+       },
+       "width": 0.03,
+       "thick": 0.0058,
+       "facing": [
+        0,
+        -1,
+        0
+       ],
+       "screws": 0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0.046,
+        0.0,
+        0.0
+       ],
+       "leave": [
+        2.7,
+        0.9,
+        true
+       ]
+      },
+      {
+       "name": "Skin L",
+       "shape": "plate",
+       "kind": "epidermis",
+       "from": {
+        "xyz": [
+         -0.2777,
+         -0.013,
+         0.9318
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2613,
+         -0.0007,
+         1.0318
+        ]
+       },
+       "width": 0.03,
+       "thick": 0.003,
+       "facing": [
+        0,
+        -1,
+        0
+       ],
+       "screws": 0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        -0.03,
+        0.0,
+        0.0
+       ],
+       "leave": [
+        1.9,
+        0.9,
+        true
+       ]
+      },
+      {
+       "name": "Skin R",
+       "shape": "plate",
+       "kind": "epidermis",
+       "from": {
+        "xyz": [
+         -0.2469,
+         -0.013,
+         0.9318
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2305,
+         -0.0007,
+         1.0318
+        ]
+       },
+       "width": 0.03,
+       "thick": 0.003,
+       "facing": [
+        0,
+        -1,
+        0
+       ],
+       "screws": 0,
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0.03,
+        0.0,
+        0.0
+       ],
+       "leave": [
+        1.9,
+        0.9,
+        true
+       ]
+      },
+      {
+       "name": "Cut",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2458,
+         -0.004,
+         1.0323
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2622,
+         -0.0163,
+         0.9323
+        ]
+       },
+       "radius": 0.0006,
+       "head": 0.0,
+       "at": 0.3,
+       "dur": 0.01,
+       "slide": [
+        0,
+        -0.003,
+        0
+       ],
+       "grow": [
+        0.3,
+        1.5
+       ],
+       "leave": [
+        1.9,
+        0.2
+       ]
+      },
+      {
+       "name": "Scalpel",
+       "shape": "rod",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.2622,
+         -0.0493,
+         0.9549
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2622,
+         -0.0163,
+         0.9323
+        ]
+       },
+       "radius": 0.0016,
+       "head": 0.0,
+       "at": 0.3,
+       "dur": 1.2,
+       "slide": [
+        0.0164,
+        0.0123,
+        0.1
+       ],
+       "leave": [
+        1.7,
+        0.4
+       ],
+       "glow": 1.4
+      }
+     ],
+     "pin": {
+      "xyz": [
+       -0.2424,
+       0.0037,
+       0.968
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2544,
+       0.0157,
+       1.065
+      ]
+     },
+     "zoom": 1.35,
+     "chart_t": 4.0,
+     "clear_parts": [
+      "Radius.r"
+     ],
+     "lit": [],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         14,
+         0,
+         0.0075,
+         0,
+         -0.0105
+        ],
+        [
+         0.2,
+         0,
+         14,
+         0,
+         0.0075,
+         0,
+         -0.0105
+        ],
+        [
+         1.0,
+         0,
+         14,
+         0,
+         0.0075,
+         0,
+         -0.0105
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "normal": [
+        0.35,
+        0.0,
+        1.0
+       ],
+       "jagged": 0.0016,
+       "seed": 7,
+       "gap": 0.006,
+       "delay": 0.05,
+       "chips": 18,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "hurt": [
+      "Radius.r"
+     ]
+    }
+   },
+   "align_hook": {
+    "of": "align",
+    "label": "LINE IT UP",
+    "sound": "none",
+    "repin": true,
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "orient": [
+      0,
+      -9.4,
+      0
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.06,
+       0.87
+      ],
+      [
+       -0.2,
+       0.08,
+       1.09
+      ]
+     ],
+     "props": [],
+     "pin": {
+      "xyz": [
+       -0.2424,
+       0.0037,
+       0.968
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2544,
+       0.0157,
+       1.065
+      ]
+     },
+     "zoom": 1.35,
+     "chart_t": 2.4,
+     "clear_parts": [
+      "Radius.r"
+     ],
+     "lit": [],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         14,
+         0,
+         0.0075,
+         0,
+         -0.0105
+        ],
+        [
+         0.5,
+         0,
+         14,
+         0,
+         0.0075,
+         0,
+         -0.0105
+        ],
+        [
+         2.0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "normal": [
+        0.35,
+        0.0,
+        1.0
+       ],
+       "jagged": 0.0016,
+       "seed": 7,
+       "gap": 0.0012,
+       "delay": 0.05,
+       "chips": 0,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "hurt": [
+      "Radius.r"
+     ]
+    }
+   },
+   "plate_hook": {
+    "of": "plate",
+    "label": "LAY A PLATE",
+    "sound": "none",
+    "repin": true,
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "orient": [
+      0,
+      -9.4,
+      0
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.06,
+       0.87
+      ],
+      [
+       -0.2,
+       0.08,
+       1.09
+      ]
+     ],
+     "props": [
+      {
+       "name": "Plate",
+       "shape": "plate",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.2602,
+         0.0036,
+         0.945
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2487,
+         0.0133,
+         1.015
+        ]
+       },
+       "width": 0.011,
+       "thick": 0.003,
+       "facing": [
+        0,
+        -1,
+        0
+       ],
+       "screws": 0,
+       "shift": [
+        5e-05,
+        -0.00218,
+        0.00029
+       ],
+       "at": 0.3,
+       "dur": 1.1,
+       "slide": [
+        0.0,
+        -0.05,
+        0.0
+       ],
+       "glow": 1.8
+      }
+     ],
+     "pin": {
+      "xyz": [
+       -0.2424,
+       0.0037,
+       0.968
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2544,
+       0.0157,
+       1.065
+      ]
+     },
+     "zoom": 1.35,
+     "chart_t": 2.4,
+     "clear_parts": [
+      "Radius.r"
+     ],
+     "lit": [],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "normal": [
+        0.35,
+        0.0,
+        1.0
+       ],
+       "jagged": 0.0016,
+       "seed": 7,
+       "gap": 0.0012,
+       "delay": 0.05,
+       "chips": 0,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "ghost_tint": [
+      0.08,
+      0.1,
+      0.15
+     ],
+     "ghost": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "ghost_alpha": 0.45
+    }
+   },
+   "drill_hook": {
+    "of": "drill",
+    "label": "DRILL THE HOLES",
+    "sound": "none",
+    "repin": true,
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "orient": [
+      0,
+      -9.4,
+      0
+     ],
+     "frame": [
+      [
+       -0.3,
+       -0.06,
+       0.87
+      ],
+      [
+       -0.2,
+       0.08,
+       1.09
+      ]
+     ],
+     "props": [
+      {
+       "name": "Plate",
+       "shape": "plate",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.2602,
+         0.0036,
+         0.945
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2487,
+         0.0133,
+         1.015
+        ]
+       },
+       "width": 0.011,
+       "thick": 0.003,
+       "facing": [
+        0,
+        -1,
+        0
+       ],
+       "screws": 0,
+       "shift": [
+        5e-05,
+        -0.00218,
+        0.00029
+       ],
+       "at": 0.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "glow": 1.8
+      },
+      {
+       "name": "Hole 1",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2591,
+         -0.0007,
+         0.9515
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2594,
+         0.0124,
+         0.9498
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 0.35,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        0.35,
+        0.8
+       ]
+      },
+      {
+       "name": "Hole 2",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2572,
+         0.0009,
+         0.9632
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2575,
+         0.0133,
+         0.9615
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 0.9000000000000001,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        0.9000000000000001,
+        1.35
+       ]
+      },
+      {
+       "name": "Hole 3",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2553,
+         0.0025,
+         0.9749
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2555,
+         0.0142,
+         0.9733
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 1.4500000000000002,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        1.4500000000000002,
+        1.9000000000000001
+       ]
+      },
+      {
+       "name": "Hole 4",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2534,
+         0.0041,
+         0.9865
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2536,
+         0.0158,
+         0.985
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 2.0,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        2.0,
+        2.45
+       ]
+      },
+      {
+       "name": "Hole 5",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2514,
+         0.0057,
+         0.9982
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2517,
+         0.0181,
+         0.9965
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 2.55,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        2.55,
+        3.0
+       ]
+      },
+      {
+       "name": "Hole 6",
+       "shape": "rod",
+       "kind": "tunnel",
+       "from": {
+        "xyz": [
+         -0.2495,
+         0.0073,
+         1.0099
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2498,
+         0.0205,
+         1.0081
+        ]
+       },
+       "radius": 0.001,
+       "head": 0.0,
+       "at": 3.0999999999999996,
+       "dur": 0.01,
+       "slide": [
+        0,
+        0,
+        0
+       ],
+       "grow": [
+        3.0999999999999996,
+        3.55
+       ]
+      },
+      {
+       "name": "Drill 1",
+       "shape": "drill",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.2578,
+         -0.0609,
+         0.9596
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2594,
+         0.0124,
+         0.9498
+        ]
+       },
+       "radius": 0.0014,
+       "head": 0.0,
+       "at": 0.3,
+       "dur": 0.5,
+       "slide": [
+        0.0009,
+        -0.0396,
+        0.0053
+       ],
+       "spin": 6.0,
+       "leave": [
+        0.8500000000000001,
+        0.35
+       ],
+       "glow": 1.4,
+       "shank": 0.7,
+       "turns": 3.0,
+       "shank_r": 0.6
+      },
+      {
+       "name": "Drill 2",
+       "shape": "drill",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.2559,
+         -0.0593,
+         0.9713
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2575,
+         0.0133,
+         0.9615
+        ]
+       },
+       "radius": 0.0014,
+       "head": 0.0,
+       "at": 0.8500000000000001,
+       "dur": 0.5,
+       "slide": [
+        0.0009,
+        -0.0396,
+        0.0053
+       ],
+       "spin": 6.0,
+       "leave": [
+        1.4000000000000001,
+        0.35
+       ],
+       "glow": 1.4,
+       "shank": 0.7,
+       "turns": 3.0,
+       "shank_r": 0.6
+      },
+      {
+       "name": "Drill 3",
+       "shape": "drill",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.254,
+         -0.0576,
+         0.983
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2555,
+         0.0142,
+         0.9733
+        ]
+       },
+       "radius": 0.0014,
+       "head": 0.0,
+       "at": 1.4000000000000001,
+       "dur": 0.5,
+       "slide": [
+        0.0009,
+        -0.0396,
+        0.0053
+       ],
+       "spin": 6.0,
+       "leave": [
+        1.9500000000000002,
+        0.35
+       ],
+       "glow": 1.4,
+       "shank": 0.7,
+       "turns": 3.0,
+       "shank_r": 0.6
+      },
+      {
+       "name": "Drill 4",
+       "shape": "drill",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.252,
+         -0.056,
+         0.9946
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2536,
+         0.0158,
+         0.985
+        ]
+       },
+       "radius": 0.0014,
+       "head": 0.0,
+       "at": 1.9500000000000002,
+       "dur": 0.5,
+       "slide": [
+        0.0009,
+        -0.0396,
+        0.0053
+       ],
+       "spin": 6.0,
+       "leave": [
+        2.5,
+        0.35
+       ],
+       "glow": 1.4,
+       "shank": 0.7,
+       "turns": 3.0,
+       "shank_r": 0.6
+      },
+      {
+       "name": "Drill 5",
+       "shape": "drill",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.2501,
+         -0.0544,
+         1.0063
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2517,
+         0.0181,
+         0.9965
+        ]
+       },
+       "radius": 0.0014,
+       "head": 0.0,
+       "at": 2.5,
+       "dur": 0.5,
+       "slide": [
+        0.0009,
+        -0.0396,
+        0.0053
+       ],
+       "spin": 6.0,
+       "leave": [
+        3.05,
+        0.35
+       ],
+       "glow": 1.4,
+       "shank": 0.7,
+       "turns": 3.0,
+       "shank_r": 0.6
+      },
+      {
+       "name": "Drill 6",
+       "shape": "drill",
+       "kind": "chrome",
+       "from": {
+        "xyz": [
+         -0.2482,
+         -0.0528,
+         1.018
+        ]
+       },
+       "to": {
+        "xyz": [
+         -0.2498,
+         0.0205,
+         1.0081
+        ]
+       },
+       "radius": 0.0014,
+       "head": 0.0,
+       "at": 3.05,
+       "dur": 0.5,
+       "slide": [
+        0.0009,
+        -0.0396,
+        0.0053
+       ],
+       "spin": 6.0,
+       "leave": [
+        3.5999999999999996,
+        0.35
+       ],
+       "glow": 1.4,
+       "shank": 0.7,
+       "turns": 3.0,
+       "shank_r": 0.6
+      }
+     ],
+     "pin": {
+      "xyz": [
+       -0.2424,
+       0.0037,
+       0.968
+      ]
+     },
+     "focus": {
+      "xyz": [
+       -0.2544,
+       0.0157,
+       1.065
+      ]
+     },
+     "zoom": 1.35,
+     "chart_t": 3.8,
+     "clear_parts": [
+      "Radius.r"
+     ],
+     "lit": [],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1.0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "xyz": [
+         -0.2544,
+         0.0157,
+         0.98
+        ]
+       },
+       "normal": [
+        0.35,
+        0.0,
+        1.0
+       ],
+       "jagged": 0.0016,
+       "seed": 7,
+       "gap": 0.0012,
+       "delay": 0.05,
+       "chips": 0,
+       "groups": [
+        1,
+        0
+       ]
+      }
+     ],
+     "ghost_tint": [
+      0.08,
+      0.1,
+      0.15
+     ],
+     "ghost": [
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "ghost_alpha": 0.45
+    }
+   }
+  }
+ }
+]
