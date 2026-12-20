@@ -1174,13 +1174,13 @@
    "title": "Sphenoid vs ethmoid: 8 skull bone names you'll never mix up again",
    "kind": "formats",
    "format": "types",
-   "age_hours": 49.4,
+   "age_hours": 56.7,
    "views": 355,
-   "baseline": 1946,
+   "baseline": 1918,
    "shares": 15,
    "reach": 440,
    "share_rate": 0.0341,
-   "share_baseline": 0.0044,
+   "share_baseline": 0.0041,
    "compared_with": "types (30 posts)",
    "factor": 3,
    "by": [
@@ -1221,13 +1221,13 @@
    "title": "Top 5 most painful tendons to tear (our ranking)",
    "kind": "formats",
    "format": "types",
-   "age_hours": 51.4,
+   "age_hours": 58.7,
    "views": 14462,
-   "baseline": 551,
+   "baseline": 528,
    "shares": 24,
    "reach": 87,
    "share_rate": 0.2759,
-   "share_baseline": 0.0063,
+   "share_baseline": 0.0031,
    "compared_with": "types (30 posts)",
    "factor": 3,
    "by": [
@@ -1246,13 +1246,13 @@
    "title": "Trapezium vs trapezoid: all 8 wrist bones you'll never mix up again",
    "kind": "formats",
    "format": "types",
-   "age_hours": 27.4,
+   "age_hours": 34.7,
    "views": 592,
-   "baseline": 1946,
+   "baseline": 1918,
    "shares": 7,
    "reach": 384,
    "share_rate": 0.0182,
-   "share_baseline": 0.0044,
+   "share_baseline": 0.0041,
    "compared_with": "types (30 posts)",
    "factor": 3,
    "by": [
@@ -1261,7 +1261,31 @@
    "series": "types",
    "date": "2026-12-19",
    "until": "2026-12-23"
+  },
+  {
+   "post": "fmt-types-111",
+   "buffer_id": "6b243004580079a4c63d3229",
+   "day": 245,
+   "platform": "instagram",
+   "title": "Guess the sport from the injury: 5 rounds",
+   "kind": "formats",
+   "format": "types",
+   "age_hours": 19.2,
+   "views": 6159,
+   "baseline": 1888,
+   "shares": 16,
+   "reach": 5285,
+   "share_rate": 0.003,
+   "share_baseline": 0.0048,
+   "compared_with": "types (30 posts)",
+   "factor": 3,
+   "by": [
+    "views"
+   ],
+   "series": "types",
+   "date": "2026-12-20",
+   "until": "2026-12-24"
   }
  ],
- "updated_at": "2026-12-20T02:26:21Z"
+ "updated_at": "2026-12-20T09:46:50Z"
 }
