@@ -159,15 +159,15 @@ def movements():
         "id": "loop-movement-terms",
         "for": "A&P, PT, kinesiology and nursing students learning the movement terms; they save the list and send it to "
                "their lab partner before the practical.",
-        "hook": "Supination vs pronation: never mix them up again ↓",
+        "hook": "Supination vs pronation: palm up = soup ↓",  # Dec 20 redo (was "...: never mix them up again"; already posted as a trial)
         "music": "lofi-12", "beats": 8,
         "scene": "parts",
         "show": {"model": "forearm", "parts": FOREARM + ["Ulna.r"], "orient": [-26.34, -23.93, 50.68],
                  "frame": [[-0.29, -0.06, 0.80], [-0.17, 0.06, 1.12]], "lit": ["Radius.r"],
                  "pin": {"part": "Radius.r", "at": [0.4, 0.5, 0.3]}, "zoom": 0.7},
         "moves": [{"parts": FOREARM, "pivot": {"xyz": [-0.2365, 0.0305, 1.0927]}, "axes": PRONATION_AXIS, "cycles": 2,
-                   "keys": [[0, 0, 0, 0], [0.5, 150, 0, 0], [1, 0, 0, 0]]}],
-        "cam": {"zoom": 0.9, "focus": [-0.235, 0.0, 0.95], "turn": [0, 12, 1]},
+                   "keys": [[0, 75, 0, 0], [0.25, 150, 0, 0], [0.5, 75, 0, 0], [0.75, 0, 0, 0], [1, 75, 0, 0]]}],  # redo: opens half-turned
+        "cam": {"zoom": 0.9, "focus": [-0.235, 0.0, 0.95], "turn": [-30, 18, 2], "push": 0.2},  # redo: opens turned -30 degrees
         "shift": [0, 300], "backdrop": NAVY, "stage": {"exposure": -0.9},
         "caption": {
             "lists": [{"items": [
