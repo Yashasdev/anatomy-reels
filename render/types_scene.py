@@ -4243,6 +4243,16 @@ scene.world = bpy.data.worlds.new("world")
 scene.world.use_nodes = True
 scene.world.node_tree.nodes["Background"].inputs[0].default_value = (0.32, 0.33, 0.35, 1)
 scene.world.node_tree.nodes["Background"].inputs[1].default_value = spec.get("world", 0.22)
+# --- stage colours (Dec 20, fmt-types-144's warm look): an item's opt-in "stage" (anatomy/types.py) may tint the three
+# lights ("key_rgb", "fill_rgb", "rim_rgb") and the ambient world ("world_rgb"), linear RGB 0-1, so the light matches a
+# warm "backdrop". anatomy/types.py leaves this block out of the 3D cache key when no item sets a colour.
+for _n in ("key", "fill", "rim"):
+    if spec.get(f"{_n}_rgb"):
+        bpy.data.objects[_n].data.color = tuple(spec[f"{_n}_rgb"])
+if spec.get("world_rgb"):
+    scene.world.node_tree.nodes["Background"].inputs[0].default_value = (*spec["world_rgb"], 1)
+# --- end stage colours
+
 scene.render.engine = spec.get("engine", "BLENDER_EEVEE_NEXT")
 scene.render.film_transparent = True
 scene.render.resolution_x, scene.render.resolution_y = spec.get("width", 1080), spec.get("height", 1920)

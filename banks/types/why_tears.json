@@ -5,7 +5,7 @@
   "for": "Everyone who has cried (the whole audience): 'your eyelids have drain holes that empty into your nose' is a surprise people send to the friend who cries at every movie (teasing, 'this is you'), and A&P, nursing and optometry students keep it for the lacrimal apparatus in order: gland, puncta, canaliculi, sac, nasolacrimal duct.",
   "title": "Why does your nose run when you cry?",
   "question": "Send this to the friend who cries at every movie.",
-  "hook": "Why does your nose run when you cry?",
+  "hook": "Ever wondered why your nose runs when you cry? Let's follow one teardrop.",
   "hook_title": "WHY DOES YOUR NOSE RUN WHEN YOU CRY?",
   "intro": "Here's what's happening inside.",
   "flash": [
@@ -61,12 +61,6 @@
       [-0.052, -0.095, 1.545],
       [0.004, -0.04, 1.612]
      ],
-     "ghost": [
-      "Maxilla.r",
-      "Lacrimal bone.r",
-      "Nasal bone.r"
-     ],
-     "ghost_alpha": 0.45,
      "sacs": [
       {
        "name": "Lacrimal gland",
@@ -135,7 +129,7 @@
         }
        ],
        "size": [0.0031, 0.0029, 0.0066],
-       "kind": "capsule",
+       "kind": "gas",
        "keys": [
         [0, 0],
         [
@@ -183,79 +177,133 @@
       "xyz": [-0.0128, -0.0758, 1.5885]
      },
      "focus": {
-      "xyz": [-0.0305, -0.0633, 1.5907]
+      "xyz": [-0.025, -0.075, 1.6]
      },
-     "zoom": 0.6,
+     "zoom": 0.86,
      "chart_t": 1.0,
      "clear_parts": [
-      "Lacrimal sac"
+      "Tear drop"
      ],
      "cam": [
       [
        -0.45,
-       0.95,
-       4,
-       [-0.0305, -0.0633, 1.5907]
+       0.83,
+       0,
+       [-0.025, -0.075, 1.6]
       ],
       [
-       "L1+1.2",
-       0.5,
-       10,
-       [-0.036, -0.068, 1.598]
+       "L1+0.6",
+       0.86,
+       4,
+       [-0.0405, -0.0665, 1.6015]
+      ],
+      [
+       "L1+2.0",
+       0.72,
+       12,
+       [-0.0405, -0.0665, 1.6015]
+      ],
+      [
+       "L2+0.2",
+       0.72,
+       12,
+       [-0.0405, -0.0665, 1.6015]
       ],
       [
        "E2",
-       0.55,
+       0.74,
        4,
-       [-0.0305, -0.0633, 1.5907]
+       [-0.029, -0.079, 1.5915]
       ],
       [
-       "L3+1.5",
-       0.42,
+       "L3+0.3",
+       0.74,
+       4,
+       [-0.029, -0.079, 1.5915]
+      ],
+      [
+       "L3+2.2",
+       0.66,
        -6,
-       [-0.0205, -0.0738, 1.591]
+       [-0.0205, -0.0738, 1.5872]
       ],
       [
        "E4",
-       0.4,
+       0.68,
+       -8,
+       [-0.0205, -0.0738, 1.5872]
+      ],
+      [
+       "L5+0.3",
+       0.66,
        -10,
-       [-0.0205, -0.0738, 1.591]
+       [-0.0205, -0.0738, 1.5872]
       ],
       [
        "E5",
-       0.42,
+       0.62,
        -14,
-       [-0.016, -0.075, 1.591]
+       [-0.0138, -0.0757, 1.5895]
       ],
       [
-       "E6",
-       0.44,
+       "L6+0.1",
+       0.62,
+       -14,
+       [-0.0138, -0.0757, 1.5895]
+      ],
+      [
+       "L6+1.6",
+       0.64,
+       -16,
+       [-0.0128, -0.0758, 1.5885]
+      ],
+      [
+       "L7+0.1",
+       0.64,
        -16,
        [-0.0128, -0.0758, 1.5885]
       ],
       [
        "E7",
-       0.62,
+       0.7,
        -20,
-       [-0.013, -0.074, 1.574]
+       [-0.0128, -0.0722, 1.5635]
       ],
       [
-       "E8",
-       0.66,
+       "L8+0.1",
+       0.7,
+       -20,
+       [-0.0128, -0.0722, 1.5635]
+      ],
+      [
+       "L8+1.8",
+       0.78,
+       -16,
+       [-0.0072, -0.0905, 1.5565]
+      ],
+      [
+       "L9+0.2",
+       0.84,
        -12,
-       [-0.016, -0.075, 1.578]
+       [-0.025, -0.075, 1.584]
+      ],
+      [
+       "L9+2.0",
+       1.0,
+       -2,
+       [-0.025, -0.075, 1.584]
       ],
       [
        "E10",
-       0.9,
-       0,
-       [-0.022, -0.075, 1.578]
+       1.02,
+       2,
+       [-0.025, -0.075, 1.584]
       ],
       [
        "END+4",
-       0.82,
+       0.96,
        8,
-       [-0.02, -0.075, 1.58]
+       [-0.025, -0.075, 1.584]
       ]
      ],
      "flash_window": [
@@ -263,6 +311,40 @@
       "L10+2.0"
      ],
      "organ": {
+      "tissue": {
+       "Frontal bone": "skin",
+       "Nasal bone.r": "skin",
+       "Nasal bone.l": "skin",
+       "Maxilla.r": "skin",
+       "Maxilla.l": "skin",
+       "Zygomatic bone.r": "skin",
+       "Zygomatic bone.l": "skin",
+       "Lacrimal bone.r": "skin",
+       "Lacrimal bone.l": "skin",
+       "Ethmoid bone": "skin",
+       "Sphenoid bone": "skin",
+       "Temporal bone.r": "skin",
+       "Palatine bone.r": "skin",
+       "Palatine bone.l": "skin",
+       "Vomer": "skin"
+      },
+      "alpha": {
+       "Frontal bone": 0.2,
+       "Nasal bone.r": 0.2,
+       "Nasal bone.l": 0.2,
+       "Maxilla.r": 0.2,
+       "Maxilla.l": 0.2,
+       "Zygomatic bone.r": 0.2,
+       "Zygomatic bone.l": 0.2,
+       "Lacrimal bone.r": 0.2,
+       "Lacrimal bone.l": 0.2,
+       "Ethmoid bone": 0.2,
+       "Sphenoid bone": 0.2,
+       "Temporal bone.r": 0.2,
+       "Palatine bone.r": 0.2,
+       "Palatine bone.l": 0.2,
+       "Vomer": 0.2
+      },
       "also": [
        {
         "model": "eye",
@@ -296,17 +378,17 @@
          [-0.0165, -0.0752, 1.5935],
          [-0.0138, -0.0757, 1.5905]
         ],
-        "r": [0.0006, 0.0006],
-        "kind": "mucosa",
-        "alpha": 0.85,
+        "r": [0.0007, 0.0007],
+        "kind": "cartilage",
+        "alpha": 1.0,
         "grow": [
          [0, 0],
          [
-          "L5+0.2",
+          "L4+0.2",
           0
          ],
          [
-          "L5+1.2",
+          "L4+1.2",
           1
          ]
         ]
@@ -319,17 +401,17 @@
          [-0.0165, -0.0752, 1.5878],
          [-0.0138, -0.0757, 1.5895]
         ],
-        "r": [0.0006, 0.0006],
-        "kind": "mucosa",
-        "alpha": 0.85,
+        "r": [0.0007, 0.0007],
+        "kind": "cartilage",
+        "alpha": 1.0,
         "grow": [
          [0, 0],
          [
-          "L5+0.5",
+          "L4+0.5",
           0
          ],
          [
-          "L5+1.5",
+          "L4+1.5",
           1
          ]
         ]
@@ -343,19 +425,164 @@
          [-0.0128, -0.0722, 1.5635],
          [-0.0112, -0.0745, 1.5605]
         ],
-        "r": [0.0013, 0.0011],
-        "kind": "mucosa",
-        "alpha": 0.8,
+        "r": [0.0014, 0.0012],
+        "kind": "cartilage",
+        "alpha": 1.0,
         "grow": [
          [0, 0],
          [
-          "L7+0.2",
+          "L6+0.8",
           0
          ],
          [
-          "L7+1.6",
+          "L7+0.6",
           1
          ]
+        ]
+       }
+      ],
+      "lumps": [
+       {
+        "name": "Tear drop",
+        "kind": "vein",
+        "size": [0.0019, 0.0019, 0.0025],
+        "path": [
+         {
+          "xyz": [-0.0405, -0.0665, 1.6015]
+         },
+         {
+          "xyz": [-0.0385, -0.0735, 1.5985]
+         },
+         {
+          "xyz": [-0.0345, -0.0778, 1.5955]
+         },
+         {
+          "xyz": [-0.029, -0.079, 1.5915]
+         },
+         {
+          "xyz": [-0.024, -0.0772, 1.5885]
+         },
+         {
+          "xyz": [-0.0205, -0.0738, 1.5872]
+         },
+         {
+          "xyz": [-0.0196, -0.0745, 1.5858]
+         },
+         {
+          "xyz": [-0.0165, -0.0752, 1.5878]
+         },
+         {
+          "xyz": [-0.0138, -0.0757, 1.5895]
+         },
+         {
+          "xyz": [-0.0128, -0.0758, 1.5885]
+         },
+         {
+          "xyz": [-0.0128, -0.0752, 1.5835]
+         },
+         {
+          "xyz": [-0.0131, -0.0738, 1.5765]
+         },
+         {
+          "xyz": [-0.0133, -0.0726, 1.5695]
+         },
+         {
+          "xyz": [-0.0128, -0.0722, 1.5635]
+         },
+         {
+          "xyz": [-0.0112, -0.0745, 1.5605]
+         },
+         {
+          "xyz": [-0.0085, -0.0815, 1.5575]
+         },
+         {
+          "xyz": [-0.0072, -0.0905, 1.5565]
+         }
+        ],
+        "at": [
+         [
+          "L1+0.6",
+          0.0
+         ],
+         [
+          "L1+2.0",
+          0.0
+         ],
+         [
+          "L2+0.2",
+          0.0
+         ],
+         [
+          "E2",
+          0.02137
+         ],
+         [
+          "L3+0.3",
+          0.02137
+         ],
+         [
+          "L3+2.2",
+          0.03253
+         ],
+         [
+          "E4",
+          0.03253
+         ],
+         [
+          "L5+0.3",
+          0.03253
+         ],
+         [
+          "E5",
+          0.04132
+         ],
+         [
+          "L6+0.1",
+          0.04132
+         ],
+         [
+          "L6+1.6",
+          0.04273
+         ],
+         [
+          "L7+0.1",
+          0.04273
+         ],
+         [
+          "E7",
+          0.06805
+         ],
+         [
+          "L8+0.1",
+          0.06805
+         ],
+         [
+          "L8+1.8",
+          0.08939
+         ]
+        ],
+        "grow": [
+         [0, 0],
+         [
+          "L1+0.7",
+          0
+         ],
+         [
+          "L1+1.5",
+          1
+         ],
+         [
+          "L8+1.5",
+          1
+         ],
+         [
+          "L8+2.2",
+          0
+         ]
+        ],
+        "glow": [0.1, 0.55, 1.0],
+        "glow_keys": [
+         [0, 2.6]
         ]
        }
       ],
@@ -420,6 +647,7 @@
         "kind": "air",
         "spread": 0.00025,
         "open_end": true,
+        "strength": 2.6,
         "v": [
          [0, 0.006],
          [
@@ -434,11 +662,11 @@
         "show": [
          [0, 0],
          [
-          "L2",
+          "L8+0.4",
           0
          ],
          [
-          "L2+0.5",
+          "L8+1.2",
           1
          ]
         ]
@@ -491,6 +719,7 @@
         "kind": "air",
         "spread": 0.00025,
         "open_end": true,
+        "strength": 2.6,
         "v": [
          [0, 0.006],
          [
@@ -505,11 +734,11 @@
         "show": [
          [0, 0],
          [
-          "L5+0.6",
+          "L8+0.6",
           0
          ],
          [
-          "L5+1.2",
+          "L8+1.4",
           1
          ]
         ]
@@ -550,6 +779,7 @@
         "kind": "air",
         "spread": 0.00025,
         "open_end": true,
+        "strength": 2.6,
         "v": [
          [0, 0.006],
          [
@@ -580,20 +810,32 @@
          "Upper canaliculus",
          "Lower canaliculus"
         ],
-        "color": [1.0, 0.45, 0.4],
+        "color": [0.0, 0.45, 1.0],
         "keys": [
          [0, 0],
          [
-          "L5+0.8",
+          "L5+0.3",
           0
          ],
          [
-          "L5+1.4",
-          0.8
+          "L5+0.9",
+          0.9
          ],
          [
           "E6",
           0.3
+         ],
+         [
+          "L9+0.5",
+          0.3
+         ],
+         [
+          "L9+1.0",
+          0.9
+         ],
+         [
+          "END",
+          0.9
          ]
         ]
        },
@@ -601,41 +843,41 @@
         "parts": [
          "Nasolacrimal duct"
         ],
-        "color": [0.35, 0.75, 1.0],
+        "color": [0.0, 0.45, 1.0],
         "keys": [
          [0, 0],
          [
-          "L7+1.0",
+          "L7+0.1",
           0
          ],
          [
-          "L7+1.6",
-          0.8
+          "L7+0.8",
+          0.9
          ],
          [
           "E8",
-          0.4
+          0.3
          ],
          [
           "L10+0.5",
-          0.4
+          0.3
          ],
          [
           "L10+1.0",
-          1.2
+          1.0
          ],
          [
           "END",
-          1.2
+          1.0
          ]
         ]
        }
       ],
       "notes": [
        {
-        "text": "Lacrimal gland\n(makes tears)",
+        "text": "Tear gland\n(makes your tears)",
         "when": [
-         "L1+0.6",
+         "L1+0.8",
          "E1+0.3"
         ],
         "pins": [
@@ -647,7 +889,7 @@
         "color": [255, 220, 120]
        },
        {
-        "text": "Tear film",
+        "text": "Tears spread\nacross your eye",
         "when": [
          "L2+0.6",
          "E2+0.3"
@@ -661,9 +903,9 @@
         "color": [150, 205, 255]
        },
        {
-        "text": "Puncta\n(drain holes)",
+        "text": "Tiny drain holes\n(one in each eyelid)",
         "when": [
-         "L3+1.0",
+         "L3+1.6",
          "E4+0.3"
         ],
         "pins": [
@@ -675,7 +917,7 @@
         "color": [255, 220, 120]
        },
        {
-        "text": "Canaliculi",
+        "text": "Tiny drain channels",
         "when": [
          "L5+0.8",
          "E5+0.3"
@@ -689,9 +931,9 @@
         "color": [255, 255, 255]
        },
        {
-        "text": "Lacrimal sac",
+        "text": "Tear sac\n(lacrimal sac)",
         "when": [
-         "L6+0.8",
+         "L6+1.0",
          "E6+0.4"
         ],
         "pins": [
@@ -703,7 +945,7 @@
         "color": [255, 220, 120]
        },
        {
-        "text": "Nasolacrimal duct",
+        "text": "Tear duct\n(nasolacrimal duct)",
         "when": [
          "L7+0.8",
          "L8+0.1"
@@ -717,9 +959,9 @@
         "color": [150, 205, 255]
        },
        {
-        "text": "Into the nose",
+        "text": "Into your nose",
         "when": [
-         "L8+0.3",
+         "L8+0.6",
          "E8+0.3"
         ],
         "pins": [
@@ -731,7 +973,7 @@
         "color": [255, 255, 255]
        },
        {
-        "text": "Too many tears\nto drain",
+        "text": "More tears than\nthe drain can handle",
         "when": [
          "L9+0.5",
          "E9+0.3"
@@ -804,6 +1046,29 @@
   "series_name": "Why does your body do that?",
   "experiment": "body mystery",
   "goal": "study",
-  "value": true
+  "value": true,
+  "backdrop": {
+   "light": [
+    [246, 206, 172],
+    [196, 128, 98]
+   ],
+   "dark": [
+    [246, 206, 172],
+    [196, 128, 98]
+   ]
+  },
+  "stage": {
+   "key": 150,
+   "fill": 40,
+   "rim": 200,
+   "world": 0.35,
+   "exposure": -0.55,
+   "key_rgb": [1.0, 0.86, 0.72],
+   "fill_rgb": [1.0, 0.9, 0.82],
+   "rim_rgb": [1.0, 0.8, 0.62],
+   "world_rgb": [0.42, 0.33, 0.28]
+  },
+  "speed": 1.05,
+  "hook_speed": 1.1
  }
 ]

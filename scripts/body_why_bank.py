@@ -245,64 +245,119 @@ def xyz_path(*legs):
 
 def tear_flow(name, path, v_cry, show, n=26, size=0.00055, open_end=False):
     return {"name": name, "path": path, "n": n, "size": size, "kind": "air", "spread": 0.00025, "open_end": open_end,
+            "strength": 2.6,
             "v": [[0, 0.006], ["L9", 0.006], ["L9+0.8", v_cry]], "show": show}
 
 
+# Dec 20 rework (Yashas: the first cut felt "kind of scary"; make it immersive and appealing to everyone): a ride that
+# FOLLOWS one glowing tear drop (a "lumps" drop on HERO, the camera's "cam" keys aimed at the same point at the same
+# times, from ride()), a warm peach studio ("backdrop") and warm lights ("stage"), the skull a smooth warm see-through
+# "skin" glass (organ "tissue"/"alpha": the bone "ghost" looked grainy and white), the drain paths soft pink tissue that
+# glows blue as the drop passes, the drop a bright blue bead (pale blue tubes hid it). Notes in plain words.
+WARM = {"light": [[246, 206, 172], [196, 128, 98]], "dark": [[246, 206, 172], [196, 128, 98]]}
+WARM_STAGE = {"key": 150, "fill": 40, "rim": 200, "world": 0.35, "exposure": -0.55, "key_rgb": [1.0, 0.86, 0.72],
+              "fill_rgb": [1.0, 0.9, 0.82], "rim_rgb": [1.0, 0.8, 0.62], "world_rgb": [0.42, 0.33, 0.28]}
+WIDE_C = [-0.025, -0.075, 1.584]  # between the eye and the nose: the crying part's framing
+HOOK_C = [-0.025, -0.075, 1.600]  # the hook's: a little higher, so the eye sits below the big title
+HERO = [GLAND] + ACROSS[1:] + [P_LO] + CANAL_LO[1:] + [SAC] + DUCT + NOSE
+
+
+def along(pts):
+    """Metres along a polyline to each of its points."""
+    out, d = [0.0], 0.0
+    for p0, p1 in zip(pts, pts[1:]):
+        d += math.dist(p0, p1)
+        out.append(round(d, 5))
+    return out
+
+
+HS = along(HERO)
+STOP = {"gland": 0.0, "eye": HS[3], "corner": HS[5], "canal": HS[8], "sac": HS[9], "duct": HS[13], "nose": HS[-1]}
+
+
+def at_s(s):
+    """The body point s metres along HERO (as the renderer's resampled path, to a fraction of a millimetre)."""
+    for p0, p1, s0, s1 in zip(HERO, HERO[1:], HS, HS[1:]):
+        if s <= s1 + 1e-9:
+            f = (s - s0) / max(1e-9, s1 - s0)
+            return [round(p0[i] + (p1[i] - p0[i]) * f, 5) for i in range(3)]
+    return HERO[-1]
+
+
+# The ride: (time, where the drop is, camera zoom, camera turn). The drop and the camera share every key, so the camera
+# keeps the drop in the same spot on screen while it travels (both ease key to key, render/types_scene.py).
+RIDE = [("L1+0.6", "gland", 0.86, 4), ("L1+2.0", "gland", 0.72, 12), ("L2+0.2", "gland", 0.72, 12),
+        ("E2", "eye", 0.74, 4), ("L3+0.3", "eye", 0.74, 4), ("L3+2.2", "corner", 0.66, -6), ("E4", "corner", 0.68, -8),
+        ("L5+0.3", "corner", 0.66, -10), ("E5", "canal", 0.62, -14), ("L6+0.1", "canal", 0.62, -14),
+        ("L6+1.6", "sac", 0.64, -16), ("L7+0.1", "sac", 0.64, -16), ("E7", "duct", 0.70, -20), ("L8+0.1", "duct", 0.70, -20),
+        ("L8+1.8", "nose", 0.78, -16)]
+
+
+def ride():
+    """The drop's "at" keys and the camera's keys from RIDE: the camera starts on the hook's wide framing, follows the
+    drop, then pulls back for the crying part."""
+    at = [[t, STOP[w]] for t, w, _, _ in RIDE]
+    cam = [[-0.45, 0.83, 0, HOOK_C]] + [[t, z, turn, at_s(STOP[w])] for t, w, z, turn in RIDE] + [
+        ["L9+0.2", 0.84, -12, WIDE_C], ["L9+2.0", 1.0, -2, WIDE_C], ["E10", 1.02, 2, WIDE_C], ["END+4", 0.96, 8, WIDE_C]]
+    return at, cam
+
+
+DROP_AT, TEAR_CAM = ride()
 TEAR_SHOW = {
     "model": "head", "parts": HEAD_PARTS, "orient": [0, 0, 32],
     "frame": [[-0.052, -0.095, 1.545], [0.004, -0.04, 1.612]],
-    "ghost": ["Maxilla.r", "Lacrimal bone.r", "Nasal bone.r"], "ghost_alpha": 0.45,
     "sacs": [
         {"name": "Lacrimal gland", "at": {"xyz": GLAND}, "axis": [{"xyz": [-0.034, -0.068, 1.605]}, {"xyz": [-0.046, -0.065, 1.598]}],
          "size": [0.0042, 0.0032, 0.0062], "kind": "fluid",
          "keys": [[0, 1], ["L1+0.2", 1], ["L1+0.6", 1.25], ["L1+1.2", 1], ["L9", 1], ["L9+0.4", 1.3], ["E10", 1.3],
                   ["E11", 1]], "wobble": [["L9+0.4", 0.08]]},
         {"name": "Lacrimal sac", "at": {"xyz": SAC}, "axis": [{"xyz": [-0.0128, -0.0756, 1.5835]}, {"xyz": [-0.0128, -0.0758, 1.5945]}],
-         "size": [0.0031, 0.0029, 0.0066], "kind": "capsule",
+         "size": [0.0031, 0.0029, 0.0066], "kind": "gas",
          "keys": [[0, 0], ["L6+0.3", 0], ["L6+1.0", 1], ["L9", 1], ["L9+0.8", 1.2], ["E11", 1.2]]},
     ],
     "blobs": [{"name": "Upper punctum", "at": {"xyz": P_UP}, "size": [0.0007, 0.0007, 0.0007], "kind": "cell"},
               {"name": "Lower punctum", "at": {"xyz": P_LO}, "size": [0.0008, 0.0008, 0.0008], "kind": "cell"}],
-    "pin": {"xyz": SAC}, "focus": {"xyz": EYE_C}, "zoom": 0.6, "chart_t": 1.0,
-    "clear_parts": ["Lacrimal sac"],
-    "cam": [[-0.45, 0.95, 4, EYE_C], ["L1+1.2", 0.5, 10, [-0.036, -0.068, 1.598]], ["E2", 0.55, 4, EYE_C],
-            ["L3+1.5", 0.42, -6, [-0.0205, -0.0738, 1.591]], ["E4", 0.4, -10, [-0.0205, -0.0738, 1.591]],
-            ["E5", 0.42, -14, [-0.016, -0.075, 1.591]], ["E6", 0.44, -16, SAC], ["E7", 0.62, -20, [-0.013, -0.074, 1.574]],
-            ["E8", 0.66, -12, [-0.016, -0.075, 1.578]], ["E10", 0.9, 0, [-0.022, -0.075, 1.578]],
-            ["END+4", 0.82, 8, [-0.02, -0.075, 1.58]]],
+    "pin": {"xyz": SAC}, "focus": {"xyz": HOOK_C}, "zoom": 0.86, "chart_t": 1.0,
+    "clear_parts": ["Tear drop"],
+    "cam": TEAR_CAM,
     "flash_window": ["L9", "L10+2.0"],
     "organ": {
+        "tissue": {n: "skin" for n in HEAD_PARTS}, "alpha": {n: 0.2 for n in HEAD_PARTS},  # a smooth, warm glass face
         "also": [{"model": "eye", "parts": ["Sclera.r"], "kind": "white"},
                  {"model": "eye", "parts": ["Iris.r"], "kind": "food"},
                  {"model": "eye", "parts": ["Cornea.r"], "kind": "gel", "alpha": 0.35}],
         "vessels": [
-            {"name": "Upper canaliculus", "pts": CANAL_UP, "r": [0.0006, 0.0006], "kind": "mucosa", "alpha": 0.85,
-             "grow": [[0, 0], ["L5+0.2", 0], ["L5+1.2", 1]]},
-            {"name": "Lower canaliculus", "pts": CANAL_LO, "r": [0.0006, 0.0006], "kind": "mucosa", "alpha": 0.85,
-             "grow": [[0, 0], ["L5+0.5", 0], ["L5+1.5", 1]]},
-            {"name": "Nasolacrimal duct", "pts": DUCT + NOSE[:1], "r": [0.0013, 0.0011], "kind": "mucosa", "alpha": 0.8,
-             "grow": [[0, 0], ["L7+0.2", 0], ["L7+1.6", 1]]}],
+            {"name": "Upper canaliculus", "pts": CANAL_UP, "r": [0.0007, 0.0007], "kind": "cartilage", "alpha": 1.0,
+             "grow": [[0, 0], ["L4+0.2", 0], ["L4+1.2", 1]]},
+            {"name": "Lower canaliculus", "pts": CANAL_LO, "r": [0.0007, 0.0007], "kind": "cartilage", "alpha": 1.0,
+             "grow": [[0, 0], ["L4+0.5", 0], ["L4+1.5", 1]]},
+            {"name": "Nasolacrimal duct", "pts": DUCT + NOSE[:1], "r": [0.0014, 0.0012], "kind": "cartilage", "alpha": 1.0,
+             "grow": [[0, 0], ["L6+0.8", 0], ["L7+0.6", 1]]}],
+        "lumps": [{"name": "Tear drop", "kind": "vein", "size": [0.0019, 0.0019, 0.0025], "path": xyz_path(HERO),
+                   "at": DROP_AT, "grow": [[0, 0], ["L1+0.7", 0], ["L1+1.5", 1], ["L8+1.5", 1], ["L8+2.2", 0]],
+                   "glow": [0.1, 0.55, 1.0], "glow_keys": [[0, 2.6]]}],
         "flows": [
             tear_flow("Tears", xyz_path(ACROSS, [P_LO], CANAL_LO[1:], [SAC], DUCT, NOSE), 0.03,
-                      [[0, 0], ["L2", 0], ["L2+0.5", 1]], open_end=True),
+                      [[0, 0], ["L8+0.4", 0], ["L8+1.2", 1]], open_end=True),
             tear_flow("Tears upper", xyz_path([[-0.0262, -0.079, 1.5965]], CANAL_UP, [SAC], DUCT, NOSE), 0.03,
-                      [[0, 0], ["L5+0.6", 0], ["L5+1.2", 1]], n=14, open_end=True),
+                      [[0, 0], ["L8+0.6", 0], ["L8+1.4", 1]], n=14, open_end=True),
             tear_flow("Tears over", xyz_path(ACROSS[:-1], CHEEK), 0.03, [[0, 0], ["L10", 0], ["L10+0.4", 1]], n=30,
                       size=0.0007, open_end=True)],
-        "glow": [{"parts": ["Upper canaliculus", "Lower canaliculus"], "color": [1.0, 0.45, 0.4],
-                  "keys": [[0, 0], ["L5+0.8", 0], ["L5+1.4", 0.8], ["E6", 0.3]]},
-                 {"parts": ["Nasolacrimal duct"], "color": [0.35, 0.75, 1.0],
-                  "keys": [[0, 0], ["L7+1.0", 0], ["L7+1.6", 0.8], ["E8", 0.4], ["L10+0.5", 0.4], ["L10+1.0", 1.2],
-                           ["END", 1.2]]}],
+        "glow": [{"parts": ["Upper canaliculus", "Lower canaliculus"], "color": [0.0, 0.45, 1.0],
+                  "keys": [[0, 0], ["L5+0.3", 0], ["L5+0.9", 0.9], ["E6", 0.3], ["L9+0.5", 0.3], ["L9+1.0", 0.9],
+                           ["END", 0.9]]},
+                 {"parts": ["Nasolacrimal duct"], "color": [0.0, 0.45, 1.0],
+                  "keys": [[0, 0], ["L7+0.1", 0], ["L7+0.8", 0.9], ["E8", 0.3], ["L10+0.5", 0.3], ["L10+1.0", 1.0],
+                           ["END", 1.0]]}],
         "notes": [
-            note("Lacrimal gland\n(makes tears)", ["L1+0.6", "E1+0.3"], {"xyz": GLAND}, [560, 1080]),
-            note("Tear film", ["L2+0.6", "E2+0.3"], {"xyz": [-0.031, -0.0785, 1.593]}, [420, 1130], BLUE_N),
-            note("Puncta\n(drain holes)", ["L3+1.0", "E4+0.3"], {"xyz": P_LO}, [600, 1110]),
-            note("Canaliculi", ["L5+0.8", "E5+0.3"], {"xyz": CANAL_LO[2]}, [420, 1130], WHITE),
-            note("Lacrimal sac", ["L6+0.8", "E6+0.4"], {"xyz": SAC}, [620, 1110]),
-            note("Nasolacrimal duct", ["L7+0.8", "L8+0.1"], {"xyz": DUCT[2]}, [600, 1120], BLUE_N),
-            note("Into the nose", ["L8+0.3", "E8+0.3"], {"xyz": NOSE[1]}, [420, 1150], WHITE),
-            note("Too many tears\nto drain", ["L9+0.5", "E9+0.3"], [], [540, 1120], GOLD_N),
+            note("Tear gland\n(makes your tears)", ["L1+0.8", "E1+0.3"], {"xyz": GLAND}, [560, 1080]),
+            note("Tears spread\nacross your eye", ["L2+0.6", "E2+0.3"], {"xyz": [-0.031, -0.0785, 1.593]}, [420, 1130], BLUE_N),
+            note("Tiny drain holes\n(one in each eyelid)", ["L3+1.6", "E4+0.3"], {"xyz": P_LO}, [600, 1110]),
+            note("Tiny drain channels", ["L5+0.8", "E5+0.3"], {"xyz": CANAL_LO[2]}, [420, 1130], WHITE),
+            note("Tear sac\n(lacrimal sac)", ["L6+1.0", "E6+0.4"], {"xyz": SAC}, [620, 1110]),
+            note("Tear duct\n(nasolacrimal duct)", ["L7+0.8", "L8+0.1"], {"xyz": DUCT[2]}, [600, 1120], BLUE_N),
+            note("Into your nose", ["L8+0.6", "E8+0.3"], {"xyz": NOSE[1]}, [420, 1150], WHITE),
+            note("More tears than\nthe drain can handle", ["L9+0.5", "E9+0.3"], [], [540, 1120], GOLD_N),
             note("Down your cheeks", ["L10+0.2", "L10+2.0"], {"xyz": CHEEK[2]}, [380, 1110], WHITE),
             note("Into your nose", ["L10+2.0", "END"], {"xyz": NOSE[1]}, [600, 1120], BLUE_N),
         ]},
@@ -316,7 +371,7 @@ def crying(lines):
 
 TEARS = item(
     "fmt-types-144", "why_tears", "Why does your nose run when you cry?", "Tear drainage",
-    "Why does your nose run when you cry?", "WHY DOES YOUR NOSE RUN WHEN YOU CRY?",
+    "Ever wondered why your nose runs when you cry? Let's follow one teardrop.", "WHY DOES YOUR NOSE RUN WHEN YOU CRY?",
     crying(["Your tears are made by a gland above the outer corner of each eye.",
      "Each blink helps spread the tears across your eye.",
      "Tears drain away through tiny holes at the inner corner of your eyelids.",
@@ -345,7 +400,8 @@ TEARS = item(
     "Everyone who has cried (the whole audience): 'your eyelids have drain holes that empty into your nose' is a "
     "surprise people send to the friend who cries at every movie (teasing, 'this is you'), and A&P, nursing and "
     "optometry students keep it for the lacrimal apparatus in order: gland, puncta, canaliculi, sac, nasolacrimal duct.",
-    "Why does your nose run when you cry? Your eyelids have tiny drain holes, and they empty into your nose 😢")
+    "Why does your nose run when you cry? Your eyelids have tiny drain holes, and they empty into your nose 😢",
+    backdrop=WARM, stage=WARM_STAGE, speed=1.05, hook_speed=1.1)
 
 # =====================================================================================================================
 # fmt-types-145: why your foot falls asleep. Model "leg" (the right leg in body coordinates: lateral is -x, the back +y,
