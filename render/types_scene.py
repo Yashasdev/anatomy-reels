@@ -4005,6 +4005,223 @@ def _lm_swell(self, s_):
 Organ.build_flow, Organ.build_swell = _lm_flow, _lm_swell
 # --- end loop motion
 
+# --- nerves (Dec 20, fmt-types-145): thick, glowing nerve tubes for what the atlas lacks. All opt-in; times are seconds
+# after the event (anatomy/types.py turns "L2"-style times into seconds before the spec gets here):
+#   "nerves": [{"name", "path": [[x, y, z], ...] body metres, smoothed through every point; "radius": r or
+#               [[u, r], ...] (u: 0 at the first point, 1 at the last, by length); "glow": rest emission (default 1.0),
+#               "squeeze": {"u": [u0, u1], "dir": [x, y, z] (the way it is pressed), "to": thickness left along dir,
+#               "wide": spread across it, "push": m toward dir, "keys": [[t, f]]}  (flattens that stretch as f goes 0-1),
+#               "glows": [{"u": [u0, u1]} (a fixed stretch) or {"centre": [[t, u]], "width": half-width in u} (a travelling
+#               pulse), "soft": edge softness in u, "color": [r, g, b], "strength", "keys": [[t, f]]}]}]
+#       each nerve is a part of its own (name it in "clear_parts"); a glow turns that stretch of the nerve toward its
+#       colour and emission by f (0-1): signals running down, a squeezed stretch glowing red, a numb stretch going dark
+# anatomy/types.py leaves this block out of the 3D cache key when no show uses it.
+NERVE_RGB = (1.0, 0.42, 0.03)
+
+
+def curve_through(pts, per=10):
+    """A Catmull-Rom curve through the points (Vectors)."""
+    p = [pts[0] * 2 - pts[1]] + list(pts) + [pts[-1] * 2 - pts[-2]]
+    out = []
+    for i in range(1, len(p) - 2):
+        p0, p1, p2, p3 = p[i - 1], p[i], p[i + 1], p[i + 2]
+        for j in range(per):
+            t = j / per
+            out.append((p1 * 2 + (p2 - p0) * t + (p0 * 2 - p1 * 5 + p2 * 4 - p3) * t * t + (p3 - p0 + (p1 - p2) * 3) * t ** 3) * 0.5)
+    out.append(pts[-1].copy())
+    return out
+
+
+def nerve_mesh(name, pts, radius, sq=None, seg=20):
+    """A smooth tube through the points, with a float point attribute "u" (length share along it); with `sq` a shape key
+    "squeeze" flattens the stretch sq["u"]."""
+    pts = curve_through([Vector(x) for x in pts])
+    ds = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        ds.append(ds[-1] + (b - a).length)
+    us = [d / ds[-1] for d in ds]
+    rs = radius if isinstance(radius, list) else [[0.0, radius], [1.0, radius]]
+
+    def r_at(u):
+        for (u0, r0), (u1, r1) in zip(rs, rs[1:]):
+            if u <= u1:
+                return r0 + (r1 - r0) * smooth((u - u0) / max(1e-9, u1 - u0))
+        return rs[-1][1]
+
+    tans = []
+    for i in range(len(pts)):
+        d = pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]
+        tans.append(d.normalized())
+    n = tans[0].cross(Vector((0, -1, 0)))
+    n = n.normalized() if n.length > 1e-6 else Vector((1, 0, 0))
+    rings = []  # (centre, radius, u, tangent, normal, binormal)
+    for i, (c, t) in enumerate(zip(pts, tans)):
+        n = (n - t * n.dot(t))
+        n = n.normalized() if n.length > 1e-6 else t.orthogonal().normalized()
+        rings.append([c, r_at(us[i]), us[i], t, n, t.cross(n)])
+    r0, rN = rings[0], rings[-1]
+    caps0 = [[r0[0] - r0[3] * r0[1] * math.sin(a), r0[1] * math.cos(a), 0.0, r0[3], r0[4], r0[5]] for a in (math.radians(62), math.radians(32))]
+    capsN = [[rN[0] + rN[3] * rN[1] * math.sin(a), rN[1] * math.cos(a), 1.0, rN[3], rN[4], rN[5]] for a in (math.radians(32), math.radians(62))]
+    rings = caps0 + rings + capsN
+    bm = bmesh.new()
+    lu = bm.verts.layers.float.new("u")
+    grid = []
+    for c, r, u, t, nn, b in rings:
+        ring = []
+        for j in range(seg):
+            a = 2 * math.pi * j / seg
+            v = bm.verts.new(c + nn * math.cos(a) * r + b * math.sin(a) * r)
+            v[lu] = u
+            ring.append(v)
+        grid.append(ring)
+    for r_a, r_b in zip(grid, grid[1:]):
+        for j in range(seg):
+            bm.faces.new((r_a[j], r_a[(j + 1) % seg], r_b[(j + 1) % seg], r_b[j]))
+    for ring, tip, flip in ((grid[0], r0[0] - r0[3] * r0[1], True), (grid[-1], rN[0] + rN[3] * rN[1], False)):
+        v = bm.verts.new(tip)
+        v[lu] = 0.0 if flip else 1.0
+        for j in range(seg):
+            bm.faces.new((ring[(j + 1) % seg], ring[j], v) if flip else (ring[j], ring[(j + 1) % seg], v))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    centres = {}
+    for ring, (c, r, u, t, nn, b) in zip(grid, rings):
+        for v in ring:
+            centres[v.index] = c
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    scene.collection.objects.link(o)
+    for f in o.data.polygons:
+        f.use_smooth = True
+    if sq:
+        pd = Vector(sq["dir"]).normalized()
+        u0, u1 = sq["u"]
+        mid, half = (u0 + u1) / 2, (u1 - u0) / 2
+        uattr = me.attributes["u"].data
+        o.shape_key_add(name="Basis")
+        key = o.shape_key_add(name="squeeze")
+        flat, wide, push = sq.get("to", 0.35), sq.get("wide", 1.5), sq.get("push", 0.0)
+        for i, v in enumerate(me.vertices):
+            u = uattr[i].value
+            x = abs(u - mid) / max(1e-9, half)
+            w = 0.0 if x >= 1 else smooth(min(1.0, (1 - x) / 0.45))
+            c = centres.get(i, v.co)
+            d = v.co - c
+            dp = d.dot(pd)
+            dq = d - pd * dp
+            key.data[i].co = c + pd * (dp * (1 + (flat - 1) * w) + push * w) + dq * (1 + (wide - 1) * w)
+    return o, us
+
+
+def nerve_mat(tag, nr):
+    """The nerve's material: a glowing yellow base, then one colour-and-emission mix per glow, each driven by a window
+    over the point attribute "u" (its centre and amount are Value nodes, keyed every frame)."""
+    m = bpy.data.materials.new(tag)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Roughness"].default_value = 0.32
+    b.inputs["Coat Weight"].default_value = 0.5
+    b.inputs["Coat Roughness"].default_value = 0.1
+    b.inputs["Subsurface Weight"].default_value = 0.0
+    col, strength = (*NERVE_RGB, 1.0), float(nr.get("glow", 1.0))
+    col_sock = None
+    at = nt.nodes.new("ShaderNodeAttribute")
+    at.attribute_type, at.attribute_name = "GEOMETRY", "u"
+    hooks = []
+    col_in, str_in = None, None
+
+    def math_node(op, a=None, c=None, clamp=False):
+        mn = nt.nodes.new("ShaderNodeMath")
+        mn.operation, mn.use_clamp = op, clamp
+        for i, x in enumerate((a, c)):
+            if x is None:
+                continue
+            if isinstance(x, (int, float)):
+                mn.inputs[i].default_value = x
+            else:
+                nt.links.new(x, mn.inputs[i])
+        return mn.outputs[0]
+
+    for g in nr.get("glows", []):
+        cen, amt = nt.nodes.new("ShaderNodeValue"), nt.nodes.new("ShaderNodeValue")
+        if "u" in g:
+            half = (g["u"][1] - g["u"][0]) / 2
+            cen.outputs[0].default_value, width = (g["u"][0] + g["u"][1]) / 2, half
+        else:
+            width = g["width"]
+        soft = g.get("soft", width if "u" not in g else 0.04)
+        d = math_node("ABSOLUTE", math_node("SUBTRACT", at.outputs["Fac"], cen.outputs[0]))
+        mask = math_node("MULTIPLY", math_node("DIVIDE", math_node("SUBTRACT", width, d), max(1e-4, soft), clamp=True), amt.outputs[0])
+        cm = nt.nodes.new("ShaderNodeMix")
+        cm.data_type = "RGBA"
+        sm = nt.nodes.new("ShaderNodeMix")
+        sm.data_type = "FLOAT"
+        for node, b_val in ((cm, (*g["color"], 1.0)), (sm, g.get("strength", 3.0))):
+            nt.links.new(mask, node.inputs["Factor"])
+            node.inputs["B"].default_value = b_val
+            a_sock, prev = node.inputs["A"], (col_in if node is cm else str_in)
+            if prev is None:
+                a_sock.default_value = col if node is cm else strength
+            else:
+                nt.links.new(prev, a_sock)
+        col_in, str_in = cm.outputs["Result"], sm.outputs["Result"]
+        hooks.append((cen, amt, g))
+    if col_in is None:
+        b.inputs["Base Color"].default_value = col
+        b.inputs["Emission Color"].default_value = col
+        b.inputs["Emission Strength"].default_value = strength
+    else:
+        for sock in ("Base Color", "Emission Color"):
+            nt.links.new(col_in, b.inputs[sock])
+        nt.links.new(str_in, b.inputs["Emission Strength"])
+    return m, hooks
+
+
+_nerves_init, _nerves_pose = Show.__init__, Show.pose
+
+
+def _ninit(self, name, s, tag):
+    _nerves_init(self, name, s, tag)
+    self.nerves = []
+    for nr in s.get("nerves", []):
+        n = nr["name"]
+        o, _ = nerve_mesh(f"{tag}:{n}", nr["path"], nr.get("radius", 0.006), nr.get("squeeze"))
+        m, hooks = nerve_mat(f"{tag}:{n}", nr)
+        o.data.materials.append(m)
+        g = nr.get("group", 0)
+        carrier = bpy.data.objects.new(f"{tag}:{n}:carrier", None)
+        scene.collection.objects.link(carrier)
+        carrier.parent = self.groups[g]
+        carrier.matrix_parent_inverse = self.inverse(g)
+        o.parent = carrier
+        self.parts[n], self.mats[n], self.group_of[n] = o, m, g
+        self.objs.append(o)
+        self.nerves.append((o, hooks, nr))
+
+
+def _npose(self, t_event, k=None):
+    _nerves_pose(self, t_event, k)
+    for o, hooks, nr in getattr(self, "nerves", []):
+        for cen, amt, g in hooks:
+            if "centre" in g:
+                cen.outputs[0].default_value = _sac_curve(g["centre"], t_event)[0]
+            amt.outputs[0].default_value = min(1.0, max(0.0, _sac_curve(g["keys"], t_event)[0]))
+            if k is not None:
+                if "centre" in g:
+                    cen.outputs[0].keyframe_insert("default_value", frame=k)
+                amt.outputs[0].keyframe_insert("default_value", frame=k)
+        if nr.get("squeeze"):
+            kb = o.data.shape_keys.key_blocks["squeeze"]
+            kb.value = min(1.0, max(0.0, _sac_curve(nr["squeeze"]["keys"], t_event)[0]))
+            if k is not None:
+                kb.keyframe_insert("value", frame=k)
+
+
+Show.__init__, Show.pose = _ninit, _npose
+# --- end nerves
+
 SHOWN = {n: Show(n, s, n) for n, s in SHOWS.items()}
 
 

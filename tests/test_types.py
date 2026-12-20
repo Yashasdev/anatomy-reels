@@ -387,7 +387,7 @@ def test_hook_copies_only_change_what_clears_the_captions():
 
 def test_new_scene_blocks_stay_out_of_older_videos_keys():
     text = (ROOT / "render" / "types_scene.py").read_text()
-    for block in ("pills", "calm", "props", "surgery", "organs", "loads", "vessels", "sacs", "cam path", "loop motion"):
+    for block in ("pills", "calm", "props", "surgery", "organs", "loads", "vessels", "sacs", "nerves", "cam path", "loop motion"):
         assert re.search(rf"# --- {block} .*?# --- end {block}\n\n", text, re.S)
 
 
@@ -1111,3 +1111,28 @@ def test_look_tests_change_only_the_look():
         own = {"id", "title", "youtube_title", "variant", "look_test_of", "backdrop"}
         assert {k: v for k, v in q.items() if k not in own} == {k: v for k, v in o.items() if k not in own}
         assert q["title"].startswith(o["title"]) and q["youtube_title"] == f"{o['title']}: {o['question']}"
+
+
+def test_nerve_tubes_are_opt_in_and_well_formed():
+    """Dec 20 (fmt-types-145): the "nerves" block (thick glowing tubes with a squeeze and travelling glows) stays out of
+    every other video's 3D key, and the foot-asleep story's nerves have times in order, glows inside the nerve, and a
+    squeeze that is part of the nerve."""
+    src = (ROOT / "anatomy" / "types.py").read_text()
+    assert 'text = re.sub(r"# --- nerves .*?# --- end nerves' in src
+    users = [q["id"] for q in ITEMS for t in q["types"] if t.get("show", {}).get("nerves")]
+    assert users == ["fmt-types-145"]
+    q = next(x for x in ITEMS if x["id"] == "fmt-types-145")
+    t = q["types"][0]
+    got = story_shows(q)[t["name"]]
+    assert [n["name"] for n in got["nerves"]] == ["Sciatic nerve", "Tibial nerve", "Common fibular nerve"]
+    for n in got["nerves"]:
+        assert len(n["path"]) >= 4 and all(len(p) == 3 for p in n["path"])
+        assert all(r[1] >= 0.004 for r in n["radius"]), "thick enough to read at phone size"
+        for g in n["glows"] + ([n["squeeze"]] if n.get("squeeze") else []):
+            for key in ("keys", "centre"):
+                ts = [k[0] for k in g.get(key, [])]
+                assert all(isinstance(x, float) for x in ts) and ts == sorted(ts), (n["name"], key)
+            assert all(0 <= c <= 1 for c in g.get("color", [0])), n["name"]
+            lo, hi = g.get("u", [0.0, 1.0])
+            assert 0 <= lo < hi <= 1.0, n["name"]
+        assert all(0 <= u <= 1 for u in n.get("squeeze", {}).get("u", [0, 1]))
