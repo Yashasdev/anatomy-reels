@@ -1,22 +1,22 @@
 {
  "id": "loop-fracture-types",
  "for": "Nursing, A&P and pre-PT students facing the skeletal system or ortho exam; they save the list and send it to the classmate they study with.",
- "hook": "Nursing students:\nthe fracture types to know,\nin 1 caption ↓",
+ "hook": "Name all 8 breaks before the loop ends ↓",
  "music": "lofi-12",
  "beats": 8,
  "scene": "fracture",
  "fractures": [
+  "segmental",
+  "displaced",
+  "stress",
   "transverse",
   "spiral",
   "comminuted",
   "greenstick",
-  "oblique",
-  "segmental",
-  "displaced",
-  "stress"
+  "oblique"
  ],
  "cam": {
-  "d": 2.0,
+  "d": 2.15,
   "target": [
    0,
    0,
@@ -24,11 +24,14 @@
   ],
   "elev": 10,
   "turn": [
-   -8,
    20,
-   1
+   20,
+   2
   ],
-  "roll": -38,
+  "push": 0.2,
+  "push_cycles": 1,
+  "sway": 24,
+  "roll": 38,
   "marrow": {
    "a": [
     0.95,
@@ -47,7 +50,7 @@
  },
  "shift": [
   0,
-  240
+  420
  ],
  "backdrop": {
   "light": [

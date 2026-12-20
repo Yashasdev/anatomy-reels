@@ -1,7 +1,7 @@
 {
  "id": "loop-carpal-bones",
  "for": "A&P, nursing and pre-PT students learning the hand; they send it to the lab partner they quiz with.",
- "hook": "A&P students: the carpal bones mnemonic that actually works ↓",
+ "hook": "8 wrist bones,\n1 sentence ↓",
  "music": "lofi-12",
  "beats": 8,
  "scene": "parts",
@@ -53,10 +53,12 @@
    0.855
   ],
   "turn": [
-   0,
-   10,
-   1
-  ]
+   -30,
+   18,
+   2
+  ],
+  "push": 0.2,
+  "push_cycles": 1
  },
  "wave": {
   "groups": [
@@ -91,11 +93,12 @@
    0.0
   ],
   "strength": 4.0,
-  "width": 0.15
+  "width": 0.15,
+  "offset": 0.5
  },
  "shift": [
   0,
-  360
+  300
  ],
  "backdrop": {
   "light": [

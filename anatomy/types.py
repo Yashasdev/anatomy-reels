@@ -943,6 +943,23 @@ SURGERY_SHAPES, SURGERY_KINDS = ("drill", "screw"), ("chrome", "titanium", "graf
 SURGERY_KEYS = ("spin", "grow", "leave", "sweep", "glow")
 
 
+LOOP_KINDS = {"nerve", "ice", "chyme"}  # render/types_scene.py's "loop motion" block defines these
+
+
+def uses_loop_motion(shows) -> bool:
+    """Whether a video needs render/types_scene.py's "loop motion" block (Dec 20, the loop trials): a flow's "period",
+    several swells on one part, a swell on a drawn vessel, or one of its kinds (LOOP_KINDS)."""
+    for sh in shows:
+        o = sh.get("organ", {})
+        sw = [x["part"] for x in o.get("swell", [])]
+        kinds = {x.get("kind") for k in ("vessels", "lumps", "flows", "also") for x in o.get(k, [])}
+        if any(f.get("period") for f in o.get("flows", [])) or len(sw) != len(set(sw)) or \
+                any(x.get("axis") for x in o.get("swell", [])) or \
+                {v["name"] for v in o.get("vessels", [])} & set(sw) or kinds & LOOP_KINDS:
+            return True
+    return False
+
+
 def uses_surgery(shows) -> bool:
     """Whether any show's props use render/types_scene.py's "surgery" block (Dec 17, fmt-types-103 and 104): a drill or
     threaded screw, a spin, grow, leave, sweep or glow, one of its materials, or a show's "ghost_tint". Other videos keep
@@ -1045,8 +1062,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- clear .*?# --- end clear\n\n", "", text, flags=re.S)
     if not any(sh.get("sacs") or sh.get("flares") or sh.get("nerves") for sh in shows):
         text = re.sub(r"# --- sacs .*?# --- end sacs\n\n", "", text, flags=re.S)
-    if not any(f.get("period") for sh in shows for f in sh.get("organ", {}).get("flows", [])) and \
-            not any(len(sw) != len({x["part"] for x in sw}) for sh in shows for sw in [sh.get("organ", {}).get("swell", [])]):
+    if not uses_loop_motion(shows):
         text = re.sub(r"# --- loop motion .*?# --- end loop motion\n\n", "", text, flags=re.S)
     if not any(sh.get("nerves") for sh in shows):
         text = re.sub(r"# --- nerves .*?# --- end nerves\n\n", "", text, flags=re.S)

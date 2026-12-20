@@ -1,53 +1,46 @@
 {
  "id": "loop-why-yawns-contagious",
  "for": "Everyone (watching a yawn makes people yawn, which they comment); they send it to the friend who always catches their yawns. Psych and A&P students get the social-bonding and brain-cooling ideas, honestly hedged.",
- "hook": "Why are yawns contagious? ↓",
+ "hook": "Try not to yawn. Why are yawns contagious? ↓",
  "music": "lofi-12",
  "beats": 8,
  "scene": "parts",
  "show": {
-  "model": "head",
+  "model": "airway",
   "parts": [
-   "Frontal bone",
-   "Parietal bone.r",
-   "Parietal bone.l",
-   "Temporal bone.r",
-   "Temporal bone.l",
-   "Occipital bone",
-   "Sphenoid bone",
-   "Ethmoid bone",
-   "Zygomatic bone.r",
-   "Zygomatic bone.l",
-   "Maxilla.r",
-   "Maxilla.l",
-   "Nasal bone.r",
-   "Nasal bone.l",
-   "Palatine bone.r",
-   "Palatine bone.l",
-   "Vomer",
-   "Lacrimal bone.r",
-   "Lacrimal bone.l",
+   "Trachea",
+   "Thyroid cartilage",
+   "Cricoid cartilage",
+   "Epiglottis",
+   "Hyoid bone",
+   "Tongue",
+   "Arytenoid cartilage.l",
+   "Arytenoid cartilage.r",
+   "Median thyrohyoid ligament",
+   "Soft palate",
+   "Uvula of palate",
+   "Oesophagus",
    "Mandible"
   ],
   "orient": [
    0,
    0,
-   50
+   55
   ],
   "frame": [
    [
-    -0.075,
-    -0.105,
-    1.49
+    -0.07,
+    -0.11,
+    1.36
    ],
    [
-    0.075,
-    0.105,
-    1.71
+    0.07,
+    0.06,
+    1.7
    ]
   ],
-  "lit": [
-   "Mandible"
+  "smooth": [
+   "Tongue"
   ],
   "pin": {
    "xyz": [
@@ -56,24 +49,371 @@
     1.5736
    ]
   },
-  "zoom": 0.9
+  "zoom": 0.9,
+  "organ": {
+   "tissue": {
+    "Trachea": "trachea",
+    "Thyroid cartilage": "cartilage",
+    "Cricoid cartilage": "cartilage",
+    "Epiglottis": "mucosa",
+    "Hyoid bone": "bone",
+    "Tongue": "tongue",
+    "Arytenoid cartilage.l": "cartilage",
+    "Arytenoid cartilage.r": "cartilage",
+    "Median thyrohyoid ligament": "cartilage",
+    "Soft palate": "mucosa",
+    "Uvula of palate": "mucosa",
+    "Oesophagus": "esophagus",
+    "Mandible": "bone"
+   },
+   "alpha": {
+    "Trachea": 0.5,
+    "Thyroid cartilage": 0.45,
+    "Cricoid cartilage": 0.5,
+    "Median thyrohyoid ligament": 0.4,
+    "Hyoid bone": 0.5
+   },
+   "clip": {
+    "Oesophagus": 1.36
+   },
+   "also": [
+    {
+     "model": "head",
+     "parts": [
+      "Frontal bone",
+      "Parietal bone.r",
+      "Parietal bone.l",
+      "Temporal bone.r",
+      "Temporal bone.l",
+      "Occipital bone",
+      "Sphenoid bone",
+      "Ethmoid bone",
+      "Zygomatic bone.r",
+      "Zygomatic bone.l",
+      "Maxilla.r",
+      "Maxilla.l",
+      "Nasal bone.r",
+      "Nasal bone.l",
+      "Palatine bone.r",
+      "Palatine bone.l",
+      "Vomer",
+      "Lacrimal bone.r",
+      "Lacrimal bone.l"
+     ],
+     "kind": "bone"
+    }
+   ],
+   "flows": [
+    {
+     "name": "Air in",
+     "kind": "air",
+     "path": [
+      {
+       "xyz": [
+        0,
+        -0.074,
+        1.549
+       ]
+      },
+      {
+       "xyz": [
+        0,
+        -0.05,
+        1.551
+       ]
+      },
+      {
+       "xyz": [
+        0,
+        -0.026,
+        1.546
+       ]
+      },
+      {
+       "xyz": [
+        0,
+        -0.012,
+        1.533
+       ]
+      },
+      {
+       "xyz": [
+        0,
+        -0.011,
+        1.514
+       ]
+      },
+      {
+       "xyz": [
+        0,
+        -0.013,
+        1.496
+       ]
+      },
+      {
+       "xyz": [
+        0,
+        -0.016,
+        1.479
+       ]
+      },
+      {
+       "xyz": [
+        0,
+        -0.012,
+        1.466
+       ]
+      },
+      {
+       "centre": "Trachea",
+       "z": [
+        1.455,
+        1.37
+       ],
+       "n": 8
+      }
+     ],
+     "n": 60,
+     "size": 0.0015,
+     "spread": 0.003,
+     "open_end": true,
+     "v": [
+      [
+       0,
+       0.09
+      ]
+     ],
+     "period": 6.4,
+     "show": [
+      [
+       0,
+       1.0
+      ],
+      [
+       0.9,
+       1.0
+      ],
+      [
+       1.5,
+       0.0
+      ],
+      [
+       2.6,
+       0.0
+      ],
+      [
+       3.2,
+       1.0
+      ],
+      [
+       6.4,
+       1.0
+      ]
+     ]
+    },
+    {
+     "name": "Air out",
+     "kind": "air",
+     "path": [
+      {
+       "centre": "Trachea",
+       "z": [
+        1.37,
+        1.455
+       ],
+       "n": 8
+      },
+      {
+       "xyz": [
+        0,
+        -0.012,
+        1.466
+       ]
+      },
+      {
+       "xyz": [
+        0,
+        -0.016,
+        1.479
+       ]
+      },
+      {
+       "xyz": [
+        0,
+        -0.013,
+        1.496
+       ]
+      },
+      {
+       "xyz": [
+        0,
+        -0.011,
+        1.514
+       ]
+      },
+      {
+       "xyz": [
+        0,
+        -0.012,
+        1.533
+       ]
+      },
+      {
+       "xyz": [
+        0,
+        -0.026,
+        1.546
+       ]
+      },
+      {
+       "xyz": [
+        0,
+        -0.05,
+        1.551
+       ]
+      },
+      {
+       "xyz": [
+        0,
+        -0.074,
+        1.549
+       ]
+      }
+     ],
+     "n": 40,
+     "size": 0.0012,
+     "spread": 0.003,
+     "v": [
+      [
+       0,
+       0.12
+      ]
+     ],
+     "period": 6.4,
+     "strength": 3.0,
+     "show": [
+      [
+       0,
+       0.0
+      ],
+      [
+       0.8,
+       0.0
+      ],
+      [
+       1.2,
+       1.0
+      ],
+      [
+       2.2,
+       1.0
+      ],
+      [
+       2.8,
+       0.0
+      ],
+      [
+       6.4,
+       0.0
+      ]
+     ]
+    }
+   ],
+   "glow": [
+    {
+     "parts": [
+      "Trachea"
+     ],
+     "color": [
+      0.4,
+      0.8,
+      1.0
+     ],
+     "keys": [
+      [
+       0,
+       0.6
+      ],
+      [
+       1.2,
+       0.15
+      ],
+      [
+       2.8,
+       0.0
+      ],
+      [
+       6.4,
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  "flares": [
+   {
+    "parts": [
+     "Mandible"
+    ],
+    "color": [
+     1.0,
+     0.8,
+     0.2
+    ],
+    "strength": 1.2,
+    "keys": [
+     [
+      0,
+      0.8
+     ],
+     [
+      1.6,
+      0.1
+     ],
+     [
+      3.0,
+      0.0
+     ],
+     [
+      6.4,
+      0.8
+     ]
+    ]
+   }
+  ]
  },
  "cam": {
-  "zoom": 0.86,
-  "focus": [
-   0.0,
-   -0.02,
-   1.59
-  ],
+  "zoom": 1.42,
   "turn": [
    0,
-   10,
-   1
+   22,
+   2
+  ],
+  "push": 0.25,
+  "track": [
+   [
+    0,
+    0.0,
+    -0.05,
+    1.54
+   ],
+   [
+    0.5,
+    0.0,
+    -0.042,
+    1.53
+   ],
+   [
+    1,
+    0.0,
+    -0.05,
+    1.54
+   ]
   ]
  },
  "shift": [
-  110,
-  330
+  60,
+  620
  ],
  "backdrop": {
   "light": [
@@ -123,6 +463,7 @@
   "https://www.scientificamerican.com/blog/thoughtful-animal/searching-for-the-social-in-contagious-yawning/"
  ],
  "series_name": "Why does your body do that?",
+ "pointer": "Answer in caption",
  "moves": [
   {
    "parts": [
@@ -138,40 +479,170 @@
    "cycles": 1,
    "keys": [
     [
+     0.0,
+     34.0,
      0,
      0,
      0,
-     0,
-     0,
-     0,
-     0
+     -0.006,
+     -0.003
     ],
     [
-     0.42,
-     26,
+     0.25,
+     5.0,
      0,
      0,
      0,
-     -0.004,
-     -0.002
+     -0.00088,
+     -0.00044
     ],
     [
-     0.68,
-     22,
+     0.34375,
+     0.0,
      0,
      0,
      0,
-     -0.0034,
-     -0.0017
+     -0.0,
+     -0.0
     ],
     [
-     1,
+     0.4375,
+     6.0,
      0,
      0,
      0,
+     -0.00106,
+     -0.00053
+    ],
+    [
+     1.0,
+     34.0,
      0,
      0,
-     0
+     0,
+     -0.006,
+     -0.003
+    ]
+   ]
+  },
+  {
+   "parts": [
+    "Tongue"
+   ],
+   "pivot": {
+    "xyz": [
+     0.0,
+     -0.0071,
+     1.5736
+    ]
+   },
+   "cycles": 1,
+   "keys": [
+    [
+     0.0,
+     18.7,
+     0,
+     0,
+     0,
+     -0.003,
+     -0.0015
+    ],
+    [
+     0.25,
+     2.75,
+     0,
+     0,
+     0,
+     -0.00044,
+     -0.00022
+    ],
+    [
+     0.34375,
+     0.0,
+     0,
+     0,
+     0,
+     -0.0,
+     -0.0
+    ],
+    [
+     0.4375,
+     3.3,
+     0,
+     0,
+     0,
+     -0.00053,
+     -0.00026
+    ],
+    [
+     1.0,
+     18.7,
+     0,
+     0,
+     0,
+     -0.003,
+     -0.0015
+    ]
+   ]
+  },
+  {
+   "parts": [
+    "Soft palate",
+    "Uvula of palate"
+   ],
+   "pivot": {
+    "xyz": [
+     0.0,
+     -0.04,
+     1.548
+    ]
+   },
+   "cycles": 1,
+   "keys": [
+    [
+     0.0,
+     12.0,
+     0,
+     0,
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     0.25,
+     1.765,
+     0,
+     0,
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     0.34375,
+     0.0,
+     0,
+     0,
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     0.4375,
+     2.118,
+     0,
+     0,
+     0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     12.0,
+     0,
+     0,
+     0,
+     0.0,
+     0.0
     ]
    ]
   }

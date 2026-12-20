@@ -1,7 +1,7 @@
 {
  "id": "loop-cranial-nerves",
  "for": "A&P, nursing and pre-med students before the nervous system exam; they save it for the mnemonics and send it to the study partner they quiz with.",
- "hook": "A&P students: the cranial nerve mnemonic that finally stuck ↓",
+ "hook": "12 cranial nerves,\n2 mnemonics ↓",
  "music": "lofi-12",
  "beats": 8,
  "scene": "parts",
@@ -848,17 +848,18 @@
   "zoom": 0.6
  },
  "cam": {
-  "zoom": 0.65,
+  "zoom": 0.7,
   "focus": [
    0,
    -0.022,
    1.588
   ],
   "turn": [
-   0,
-   20,
-   1
-  ]
+   30,
+   18,
+   2
+  ],
+  "push": 0.2
  },
  "wave": {
   "groups": [
@@ -923,11 +924,12 @@
    1.0
   ],
   "strength": 1.4,
-  "width": 0.16
+  "width": 0.16,
+  "offset": 0.5
  },
  "shift": [
   20,
-  330
+  400
  ],
  "backdrop": {
   "light": [

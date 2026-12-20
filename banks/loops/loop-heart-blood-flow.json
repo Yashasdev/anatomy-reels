@@ -1,7 +1,7 @@
 {
  "id": "loop-heart-blood-flow",
  "for": "Nursing, A&P and pre-med students before the cardiovascular exam; they send it to a cardio study partner.",
- "hook": "Nursing students: blood through the heart, in order ↓",
+ "hook": "Trace one drop of blood through your heart ↓",
  "music": "lofi-12",
  "beats": 8,
  "scene": "parts",
@@ -233,17 +233,18 @@
   }
  },
  "cam": {
-  "zoom": 0.72,
+  "zoom": 0.9,
   "focus": [
    0.02,
    -0.02,
    1.29
   ],
   "turn": [
-   0,
+   35,
    18,
-   1
-  ]
+   2
+  ],
+  "push": 0.2
  },
  "wave": {
   "groups": [
@@ -297,11 +298,12 @@
    0.0
   ],
   "strength": 5.0,
-  "width": 0.1
+  "width": 0.1,
+  "offset": 0.4
  },
  "shift": [
   0,
-  500
+  680
  ],
  "backdrop": {
   "light": [
