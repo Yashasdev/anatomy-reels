@@ -1,6 +1,6 @@
 # Anatomy Ace scorecard
 
-Updated 2026-12-20T16:21:19Z. Averages per post at the same age (Buffer's numbers). Types: quiz (3D bone/organ quiz), deepdive, and the rotating formats (missing, zoom, diagnose, myth, rank, types). YouTube reports only views, likes and comments through Buffer.
+Updated 2026-12-20T19:37:54Z. Averages per post at the same age (Buffer's numbers). Types: quiz (3D bone/organ quiz), deepdive, and the rotating formats (missing, zoom, diagnose, myth, rank, types). YouTube reports only views, likes and comments through Buffer.
 
 **Main score: shares per person reached** (people who send a reel on are what carries it past its first test audience). Instagram benchmarks: about 0.8% for an average Reel, 2.5% for the top quarter. Tables are sorted by it; judge a type or format by it first, then by views and the share of the video watched.
 
@@ -12,7 +12,7 @@ Updated 2026-12-20T16:21:19Z. Averages per post at the same age (Buffer's number
 |---|---|---|---|---|---|---|---|---|---|---|
 | types | 177 | 1.06% | 0.78% | 17,679 | 656 | 20.8 | 99.5 | 137 | 13.4 | 21% |
 | deepdive | 85 | 0.69% | 0.82% | 611 | 15.4 | 0.1 | 3.4 | 7.7 | 7.3 | 15% |
-| diagnose | 77 | 0.60% | 0.55% | 964 | 19.0 | 0.2 | 4.7 | 8.1 | 7.3 | 24% |
+| diagnose | 79 | 0.61% | 0.55% | 964 | 19.0 | 0.2 | 4.7 | 8.1 | 7.2 | 24% |
 | missing | 14 | 0.33% | 0.18% | 708 | 10.8 | 0.3 | 2.1 | 2.4 | 7.2 | 35% |
 | quiz | 201 | 0.21% | 0.46% | 552 | 10.9 | 0.1 | 1.1 | 4.5 | 5.7 | 27% |
 | rank | 6 | 0.08% | 0.08% | 342 | 3.5 | 0.2 | 0.2 | 0.5 | 5.9 | 25% |
@@ -25,7 +25,7 @@ Updated 2026-12-20T16:21:19Z. Averages per post at the same age (Buffer's number
 |---|---|---|---|---|---|---|---|---|---|---|
 | types | 76 | 0.70% | 0.78% | 20,709 | 628 | 15.1 | 123 | 137 | 13.8 | 22% |
 | deepdive | 35 | 0.63% | 0.82% | 1,140 | 25.2 | 0.2 | 6.0 | 7.7 | 8.2 | 17% |
-| diagnose | 28 | 0.60% | 0.55% | 1,749 | 29.2 | 0.2 | 8.8 | 8.1 | 7.0 | 23% |
+| diagnose | 29 | 0.60% | 0.55% | 1,740 | 29.2 | 0.2 | 8.8 | 8.1 | 7.0 | 23% |
 | missing | 5 | 0.30% | 0.18% | 1,676 | 22.0 | 0.8 | 4.0 | 2.4 | 7.9 | 38% |
 | quiz | 74 | 0.21% | 0.46% | 1,185 | 22.0 | 0.1 | 2.0 | 4.5 | 6.0 | 28% |
 | rank | 2 | 0.08% | 0.08% | 760 | 4.0 | 0.0 | 0.5 | 0.5 | 6.0 | 25% |
@@ -39,7 +39,7 @@ Updated 2026-12-20T16:21:19Z. Averages per post at the same age (Buffer's number
 | missing | 6 | 40.00% | – | 233 | 6.7 | 0.0 | 0.5 | – | 6.6 | 32% |
 | types | 76 | 35.86% | – | 20,304 | 891 | 33.1 | 76.7 | – | 12.9 | 20% |
 | deepdive | 36 | 3.20% | – | 303 | 11.2 | 0.1 | 0.9 | – | 6.4 | 13% |
-| diagnose | 28 | 0.67% | – | 525 | 19.0 | 0.3 | 0.5 | – | 7.6 | 25% |
+| diagnose | 29 | 0.67% | – | 522 | 18.7 | 0.3 | 0.5 | – | 7.5 | 25% |
 | quiz | 74 | 0.56% | – | 269 | 8.1 | 0.0 | 0.3 | – | 5.5 | 26% |
 | myth | 2 | – | – | 204 | 2.5 | 0.0 | 0.0 | – | 4.6 | 20% |
 | rank | 2 | 0.00% | – | 214 | 5.5 | 0.5 | 0.0 | – | 5.7 | 24% |
@@ -118,7 +118,7 @@ Our original background tracks by style, per post type (hand-finished trending-s
 
 | Type / style | Posts | Shares / reach | Saves / reach | Views | Likes | Comments | Shares | Saves | Avg watch (s) | Watched |
 |---|---|---|---|---|---|---|---|---|---|---|
-| diagnose / pop | 6 | 1.58% | 1.19% | 1,578 | 36.7 | 0.2 | 18.5 | 27.7 | 6.9 | 26% |
+| diagnose / pop | 8 | 1.44% | 1.09% | 1,424 | 32.5 | 0.1 | 15.0 | 22.5 | 6.6 | 23% |
 | deepdive / ambient | 24 | 1.10% | 1.35% | 832 | 25.4 | 0.3 | 6.4 | 15.0 | 7.8 | 15% |
 | types / ambient | 92 | 1.09% | 0.75% | 32,456 | 1,219 | 39.4 | 160 | 207 | 15.3 | 25% |
 | deepdive / lofi | 10 | 0.91% | 0.71% | 488 | 9.9 | 0.0 | 2.7 | 5.2 | 7.6 | 16% |
@@ -156,7 +156,7 @@ The 8 PM quiz goes out as Buffer 'Notify me' and is finished by hand with an Ins
 |---|---|---|---|---|---|---|---|---|---|---|
 | types / original track | 76 | 0.70% | 0.78% | 20,709 | 628 | 15.1 | 123 | 137 | 13.8 | 22% |
 | deepdive / original track | 34 | 0.63% | 0.82% | 1,140 | 25.2 | 0.2 | 6.0 | 7.7 | 8.2 | 17% |
-| diagnose / original track | 28 | 0.60% | 0.55% | 1,749 | 29.2 | 0.2 | 8.8 | 8.1 | 7.0 | 23% |
+| diagnose / original track | 29 | 0.60% | 0.55% | 1,740 | 29.2 | 0.2 | 8.8 | 8.1 | 7.0 | 23% |
 | missing / original track | 5 | 0.30% | 0.18% | 1,676 | 22.0 | 0.8 | 4.0 | 2.4 | 7.9 | 38% |
 | quiz / original track | 60 | 0.21% | 0.45% | 1,183 | 21.6 | 0.1 | 2.0 | 4.4 | 5.9 | 28% |
 | quiz / trending (by hand) | 14 | 0.09% | 0.93% | 1,273 | 47.0 | 0.0 | 1.0 | 10.0 | 11.5 | 54% |
