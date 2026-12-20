@@ -223,3 +223,18 @@ platform's own median for the channel, shares per reach, and follows per 1K view
 | fmt-types-104 | how doctors fix it | no | | | | | | | | |
 | fmt-types-106 | everyday claim | no | | | | | | | | |
 | fmt-types-108 | not where you think | no | | | | | | | | |
+
+## Dec 19, 2026: look test, navy vs grey studio (one variable)
+
+Yashas picked the navy studio backdrop for "5 moves your knees love": fmt-types-135 (navy) posts Dec 20 at 16:00;
+fmt-types-113 (the same video on the usual grey sweep) is retired and never posts. The only change is the backdrop and
+colour scheme; script, voice, shots and length are the same.
+
+Judge 135 at 1 day, Instagram and TikTok separately, against the grey study videos of the same week (Never Mix Them Up,
+5 habits): views, saves as % of views, and follows per 1,000 views. No wider switch to navy until it clearly wins on
+saves and follows, not just views; if it does, test navy on 2-3 more study videos before changing the default look.
+
+| Video | Look | Posted | 1-day views (IG / TT) | Saves % | Follows per 1K | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| fmt-types-135 | navy | Dec 20 16:00 | | | | |
+| grey baseline (same week) | grey | Dec 18-22 | | | | |
