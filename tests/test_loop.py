@@ -228,3 +228,27 @@ def test_drafts_are_text_only():
     draft = {**next(q for q in SHOTS if q["scene"] == "parts"), "status": "draft", "scene": "draft"}  # the renderer refuses one
     with pytest.raises(SystemExit):
         loop.render_3d(draft, Path("/tmp/x"), 0.5, 8)
+
+
+@pytest.mark.parametrize("q", [q for q in SHOTS if q["scene"] == "parts"], ids=lambda q: q["id"])
+def test_focus_track_and_push_loop(q):
+    """cam "track" ends where it starts; the push runs as often as the orbit unless pinned ("push_cycles")."""
+    cam = loop.camera(q)
+    assert loop.focus_at(cam, 0.0) == loop.focus_at(cam, 1.0)
+    if cam.get("track"):
+        tr = cam["track"]
+        assert tr[0][0] == 0 and tr[-1][0] == 1 and tr[0][1:] == tr[-1][1:]
+    turn_cycles = cam["turn"][2] if len(cam["turn"]) > 2 else 1
+    assert loop.push_cycles(cam) == cam.get("push_cycles", turn_cycles)
+    if q.get("wave"):
+        assert 0 <= q["wave"].get("offset", 0) < 1
+
+
+def test_loop_motion_block_only_for_shows_that_use_it():
+    """render/types_scene.py's "loop motion" block stays out of every other video's 3D cache key."""
+    from anatomy import types
+    why = [q["show"] for q in SHOTS if q["id"].startswith("loop-why-")]
+    assert all(types.uses_loop_motion([sh]) for sh in why)
+    for q in types.items() if hasattr(types, "items") else []:
+        for t in q.get("types", []):
+            assert not types.uses_loop_motion([t.get("show", {})]), q["id"]

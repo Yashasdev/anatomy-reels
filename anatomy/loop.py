@@ -8,8 +8,8 @@ posted by hand to non-followers, never through the studio queue.
     python -m anatomy.loop motion MP4 [--top Y]  # how much of the picture below the hook moves, frame by frame
 
 CONSTANT MOTION (Yashas, Dec 20: the why-loops were "not moving at all, so no visual stimulus"): every second of every
-loop moves. (a) The camera is always on a cyclic path, by default a 30-degree orbit and back (a sine) with a push-in
-and pull-out (a cosine, so it moves fastest where the orbit turns round and never stops); an item tunes it with
+loop moves. (a) The camera is always on a cyclic path, by default a 36-degree orbit and back twice a loop (a sine)
+with a push-in and pull-out once a loop (a cosine, so the camera never stops); an item tunes it with
 cam "turn" and "push". (b) The thing itself is always happening: keyed moves, glows that travel, particles that flow,
 walls that squeeze, with no stretch over 0.5 s where nothing but the camera moves (tests/test_loop.py checks both
 without rendering; `motion` measures a render: aim for an average of 3% or more and no still frame).
@@ -30,8 +30,9 @@ The 3D comes from the Types renderers, unchanged:
 Item keys (banks/loops/<slug>.json):
   "id", "hook" (ends with "↓"; the arrow is drawn), "music" (a track whose "beats" fill 6-7 s in whole frames),
   "beats" (the loop's length in beats), "scene", "show" / "fractures",
-  "cam": {"zoom", "focus": [x, y, z], "turn": [centre, amplitude, cycles], "spin": degrees per loop, "push": 0-1}
-         (parts; the fracture scene: {"d", "target": [x, y, z], "elev", "turn": [centre, amplitude, cycles], "push"});
+  "cam": {"zoom", "focus": [x, y, z], "turn": [centre, amplitude, cycles], "spin": degrees per loop, "push": 0-1, "push_cycles"}
+         (parts; the fracture scene: {"d", "target": [x, y, z], "elev", "turn": [centre, amplitude, cycles], "push",
+         "push_cycles", "sway": degrees the picture rocks, "pan": metres the target slides along the bone});
          "turn" defaults to CAM_TURN and "push" (how much closer the camera gets at mid-loop) to CAM_PUSH;
          "track": [[phase 0-1, x, y, z], ...] moves the focus along the subject (phase 1 the same point as phase 0,
          eased from key to key): the camera follows the story along the gut, or from the mouth to the forehead,
@@ -76,8 +77,8 @@ HOOK_BOTTOM = 1100  # the hook ends above this (below it, x 60-900 only, and the
 MAX_BYTES = 9_500_000
 CROSSFADE = 0.25  # seconds of the music's loop point blended (the bar after the loop into its first bar)
 MEDICAL = "For learning only, not medical advice."
-CAM_TURN = [0, 15, 1]  # the default camera: a 30-degree orbit and back, once a loop
-CAM_PUSH = 0.12  # and 12% closer at mid-loop
+CAM_TURN = [0, 18, 2]  # the default camera: a 36-degree orbit and back, twice a loop (Dec 20 renders: one slow orbit
+CAM_PUSH = 0.2  # measured 2.3-2.8% moving; two orbits and a 20% push-in measured 5.1%), and 20% closer at mid-loop
 MAX_STILL = 0.5  # seconds: the longest stretch with nothing but the camera moving
 POINTER_Q, POINTER_LIST = "Answer in caption", "Full list in caption"  # + a pointing-down emoji (drawn)
 EMOJI_FONT = Path("/System/Library/Fonts/Apple Color Emoji.ttc")  # macOS; elsewhere the pointer's arrow is drawn
@@ -156,9 +157,18 @@ def focus_at(cam: dict, phase: float) -> list[float]:
     return list(tr[-1][1:])
 
 
+def push_cycles(cam: dict) -> int:
+    """How many times a loop the camera pushes in: "push_cycles", else as often as the orbit swings ("turn"'s cycles),
+    so the push is fastest exactly where the orbit turns round (Dec 20: a push once a loop under a twice-a-loop orbit
+    left near-still frames at 1/8 and 7/8 of the loop)."""
+    t = cam.get("turn") or [0, 0, 1]
+    return int(cam.get("push_cycles", t[2] if len(t) > 2 else 1))
+
+
 def push_at(cam: dict, phase: float) -> float:
-    """The camera's distance at a phase, as a share of its set distance: 1 at the loop point, 1 - push at mid-loop."""
-    return 1 - cam.get("push", 0.0) * (1 - math.cos(2 * math.pi * phase)) / 2
+    """The camera's distance at a phase, as a share of its set distance: 1 at the loop point, 1 - push half-way through
+    each push cycle."""
+    return 1 - cam.get("push", 0.0) * (1 - math.cos(2 * math.pi * push_cycles(cam) * phase)) / 2
 
 
 def turn_at(cam: dict, phase: float) -> float:

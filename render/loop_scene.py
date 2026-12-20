@@ -14,7 +14,8 @@ spec: render/fracture_scene.py's (types, timeline: one "flash" over two loops, f
   "period": frames per loop, "only": [frame in the loop, ...] (optional),
   "cam": {"d": distance (m), "target": [x, y, z] (body), "elev": degrees above level, "turn": [centre, amplitude,
           cycles] degrees of sway (a sine, `cycles` times a loop), "push": how much closer the camera is at mid-loop
-          (a cosine, so it moves fastest where the sway turns round), "lens": mm, "roll": degrees the picture is turned
+          (a cosine, so it moves fastest where the sway turns round), "push_cycles", "sway": degrees the picture rocks,
+          "pan": metres the target slides along the bone (the upright femur barely changes when turned), "lens": mm, "roll": degrees the picture is turned
           (the bone lies on the diagonal), "marrow": {"a": [r, g, b, 1], "b": [r, g, b, 1], "emit": strength}
           (redder breaks)}
 """
@@ -53,10 +54,17 @@ pivot.animation_data_clear()
 
 
 def place_cam(ph):
-    """The camera at a phase of the loop: pushed in by "push" at mid-loop, back where it started at the loop point."""
-    dd = d * (1 - c.get("push", 0.0) * (1 - math.cos(2 * math.pi * ph)) / 2)
-    cam.matrix_world = Matrix.Translation(target + back * dd) @ (-back).to_track_quat("-Z", "Y").to_matrix().to_4x4() \
-        @ Matrix.Rotation(math.radians(c.get("roll", 0)), 4, "Z")
+    """The camera at a phase of the loop: pushed in by "push" ("push_cycles" times a loop, default as often as the
+    sway), the picture rocking by "sway" degrees and the target sliding "pan" metres along the bone (once a loop each);
+    back where it started at the loop point. The femur stands upright, so turning it about the vertical ("turn")
+    hardly changes it on screen: the rock and the slide are what move it (Dec 20)."""
+    t = c.get("turn") or [0, 0, 1]
+    n = c.get("push_cycles", t[2] if len(t) > 2 else 1)
+    dd = d * (1 - c.get("push", 0.0) * (1 - math.cos(2 * math.pi * n * ph)) / 2)
+    tg = target + Vector((0, 0, c.get("pan", 0.0) * math.sin(2 * math.pi * ph)))
+    roll = c.get("roll", 0) + c.get("sway", 0.0) * math.sin(2 * math.pi * ph)
+    cam.matrix_world = Matrix.Translation(tg + back * dd) @ (-back).to_track_quat("-Z", "Y").to_matrix().to_4x4() \
+        @ Matrix.Rotation(math.radians(roll), 4, "Z")
 
 
 place_cam(0.0)

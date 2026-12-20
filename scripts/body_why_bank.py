@@ -678,7 +678,7 @@ STOMACH = loop(
                           "size": 0.0015, "spread": 0.0035, "v": [[0, 0.035]], "osc": [[0, 0.03]], "hz": round(2 / L, 6),
                           "period": L, "seed": 7}]},
      "pin": {"xyz": [0.03, -0.05, 1.14]}, "zoom": 1.0},
-    {"zoom": 1.08, "track": [[0, 0.03, -0.04, 1.145], [0.5, 0.01, -0.04, 1.132], [1, 0.03, -0.04, 1.145]]},
+    {"zoom": 1.08, "turn": [0, 18, 2], "push": 0.2, "push_cycles": 1, "track": [[0, 0.03, -0.04, 1.145], [0.5, 0.01, -0.04, 1.132], [1, 0.03, -0.04, 1.145]]},
     {"lists": [{"items": [
          "The sound's name: borborygmi",
          "Stomach and intestines squeeze food, fluid, gas along: peristalsis",
@@ -743,7 +743,7 @@ FREEZE = loop(
                 {"parts": ["Frontal bone"], "color": [1.0, 0.04, 0.02], "strength": 3.0,
                  "keys": cyc([[0, 0.0], [2.6, 0.0], [3.1, 1.0], [3.5, 0.65], [3.9, 1.0], [4.3, 0.65], [4.7, 0.95],
                               [5.6, 0.0], [L, 0.0]])}]},
-    {"zoom": 0.62, "track": [[0, 0.0, -0.05, 1.565], [0.3, -0.006, -0.045, 1.575], [0.6, -0.003, -0.055, 1.592],
+    {"zoom": 0.62, "turn": [0, 15, 1], "push": 0.12, "track": [[0, 0.0, -0.05, 1.565], [0.3, -0.006, -0.045, 1.575], [0.6, -0.003, -0.055, 1.592],
                              [0.82, -0.003, -0.055, 1.59], [1, 0.0, -0.05, 1.565]]},
     {"lists": [{"items": [
          "A brief, sharp front-of-head pain after something cold",
@@ -808,7 +808,7 @@ YAWN = loop(
                    "keys": cyc([[0, 0.6], [1.2, 0.15], [2.8, 0.0], [L, 0.6]])}]},
      "flares": [{"parts": ["Mandible"], "color": [1.0, 0.8, 0.2], "strength": 1.2,
                  "keys": cyc([[0, 0.8], [1.6, 0.1], [3.0, 0.0], [L, 0.8]])}]},
-    {"zoom": 1.3, "track": [[0, 0.0, -0.05, 1.54], [0.5, 0.0, -0.035, 1.51], [1, 0.0, -0.05, 1.54]]},
+    {"zoom": 1.42, "turn": [0, 22, 2], "push": 0.25, "track": [[0, 0.0, -0.05, 1.54], [0.5, 0.0, -0.042, 1.53], [1, 0.0, -0.05, 1.54]]},
     {"lists": [{"items": [
          "Seeing someone yawn can make you yawn",
          "Scientists still don't know exactly why it spreads",
@@ -823,7 +823,7 @@ YAWN = loop(
     "their yawns. Psych and A&P students get the social-bonding and brain-cooling ideas, honestly hedged.",
     ["https://pmc.ncbi.nlm.nih.gov/articles/PMC3233580", "https://today.uconn.edu/2010/09/when-yawning-isnt-contagious",
      "https://www.scientificamerican.com/blog/thoughtful-animal/searching-for-the-social-in-contagious-yawning/"],
-    shift=(0, 480), pointer="Answer in caption",
+    shift=(60, 620), pointer="Answer in caption",
     moves=[{"parts": ["Mandible"], "pivot": {"xyz": CONDYLES}, "cycles": 1, "keys": jaw(1.0, (-0.006, -0.003))},
            {"parts": ["Tongue"], "pivot": {"xyz": CONDYLES}, "cycles": 1, "keys": jaw(0.55, (-0.003, -0.0015))},
            {"parts": ["Soft palate", "Uvula of palate"], "pivot": {"xyz": [0.0, -0.040, 1.548]}, "cycles": 1,

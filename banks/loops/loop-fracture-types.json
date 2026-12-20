@@ -26,8 +26,11 @@
   "turn": [
    20,
    20,
-   1
+   2
   ],
+  "push": 0.2,
+  "push_cycles": 1,
+  "sway": 24,
   "roll": 38,
   "marrow": {
    "a": [
@@ -47,7 +50,7 @@
  },
  "shift": [
   0,
-  300
+  420
  ],
  "backdrop": {
   "light": [

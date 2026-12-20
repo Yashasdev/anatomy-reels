@@ -70,7 +70,7 @@ def cranial():
                  "frame": [[-0.07, -0.085, 1.535], [0.07, 0.1, 1.70]],
                  "organ": {"tissue": {n: "brain" for n in brain}},
                  "bands": bands, "pin": {"xyz": [0, -0.02, 1.59]}, "zoom": 0.6},
-        "cam": {"zoom": 0.7, "focus": [0, -0.022, 1.588], "turn": [30, 18, 1]},  # v3: opens turned 30 degrees
+        "cam": {"zoom": 0.7, "focus": [0, -0.022, 1.588], "turn": [30, 18, 2], "push": 0.2},  # v3: opens turned 30 degrees
         "wave": {"groups": groups, "color": [0.0, 0.6, 1.0], "strength": 1.4, "width": 0.16, "offset": 0.5},
         "shift": [20, 400], "backdrop": NAVY, "stage": {"exposure": -1.1},
         "caption": {
@@ -110,9 +110,9 @@ def fractures():
         "music": "lofi-12", "beats": 8,
         "scene": "fracture",
         "fractures": ["segmental", "displaced", "stress", "transverse", "spiral", "comminuted", "greenstick", "oblique"],  # v3: opens on another break
-        "cam": {"d": 2.15, "target": [0, 0, 0.026], "elev": 10, "turn": [20, 20, 1], "roll": 38,  # v3: the other diagonal
+        "cam": {"d": 2.15, "target": [0, 0, 0.026], "elev": 10, "turn": [20, 20, 2], "push": 0.2, "push_cycles": 1, "sway": 24, "roll": 38,  # v3: the other diagonal
                 "marrow": {"a": [0.95, 0.12, 0.08, 1], "b": [0.55, 0.02, 0.02, 1], "emit": 0.8}},
-        "shift": [0, 300], "backdrop": NAVY, "stage": {"exposure": -2.0},
+        "shift": [0, 420], "backdrop": NAVY, "stage": {"exposure": -2.0},
         "caption": {
             "lists": [{"items": [
                 "Transverse: a straight break across the bone",
@@ -314,7 +314,7 @@ SHOTS = {
         "scene": "parts",
         "show": {"model": "forearm", "parts": ["Radius.r", "Ulna.r"] + CARPALS, "orient": [0, 180, 0], "frame": [[-0.305, -0.05, 0.80], [-0.225, 0.0, 0.905]],
                  "pin": {"xyz": [-0.265, -0.02, 0.85]}, "zoom": 0.6},
-        "cam": {"zoom": 0.62, "focus": [-0.265, -0.02, 0.855], "turn": [-30, 15, 1]},  # v3: opens turned -30 degrees
+        "cam": {"zoom": 0.62, "focus": [-0.265, -0.02, 0.855], "turn": [-30, 18, 2], "push": 0.2, "push_cycles": 1},  # v3: opens turned -30 degrees
         "wave": {**pulse([[c] for c in CARPALS], GOLDW, 4.0), "offset": 0.5},
         "shift": [0, 300], "backdrop": NAVY, "stage": {"exposure": -0.9},
     },
@@ -322,21 +322,21 @@ SHOTS = {
         "scene": "parts",
         "show": {"model": "shoulder_mm", "parts": CUFF + ["Scapula.r", "Humerus.r", "Clavicle.r"], "orient": [0, 0, 180],
                  "ghost": ["Scapula.r"], "ghost_alpha": 0.3, "pin": {"part": "Scapula.r", "at": [0.5, 0.5, 0.5]}, "zoom": 0.6},
-        "cam": {"zoom": 0.88, "focus": [-0.15, 0.05, 1.31], "turn": [0, 20, 1]},
+        "cam": {"zoom": 0.88, "focus": [-0.15, 0.05, 1.31], "turn": [0, 22, 2], "push": 0.22, "push_cycles": 1},
         "wave": pulse([[m] for m in CUFF], [1.0, 0.5, 0.05], 4.0, 0.2),
         "shift": [110, 520], "backdrop": NAVY, "stage": {"exposure": -0.9},
     },
     "heart-blood-flow": {
         "scene": "parts", "show": HEART_SHOW,
-        "cam": {"zoom": 0.8, "focus": [0.02, -0.02, 1.29], "turn": [35, 18, 1]},  # v3: opens turned 35 degrees
+        "cam": {"zoom": 0.9, "focus": [0.02, -0.02, 1.29], "turn": [35, 18, 2], "push": 0.2},  # v3: opens turned 35 degrees
         "wave": {**pulse(HEART_GROUPS, [1.0, 0.4, 0.0], 5.0, 0.1), "offset": 0.4},
-        "shift": [0, 560], "backdrop": NAVY, "stage": {"exposure": -0.9},
+        "shift": [0, 680], "backdrop": NAVY, "stage": {"exposure": -0.9},
     },
     "brachial-plexus": {
         "scene": "parts",
         "show": {"model": "neck", "parts": PLEX_BONES, "orient": [0, 0, 0], "bands": PLEX_BANDS,
                  "frame": [[-0.25, -0.06, 1.12], [0.03, 0.09, 1.50]], "pin": {"xyz": [-0.1, 0.01, 1.35]}, "zoom": 0.6},
-        "cam": {"zoom": 0.86, "focus": [-0.1, 0.01, 1.35], "turn": [0, 12, 1]},
+        "cam": {"zoom": 0.86, "focus": [-0.1, 0.01, 1.35], "turn": [0, 20, 2], "push": 0.22, "push_cycles": 1},
         "wave": pulse(PLEX_GROUPS, [1.0, 0.5, 0.0], 6.0, 0.2),
         "shift": [0, 530], "backdrop": NAVY, "stage": {"exposure": -0.9},
     },
@@ -345,7 +345,7 @@ SHOTS = {
         "show": {"model": "knee", "parts": KNEE_PARTS, "orient": [0, 0, 0], "frame": [[-0.14, -0.03, 0.34], [-0.03, 0.07, 0.53]],
                  "smooth": ["Medial meniscus.r", "Lateral meniscus.r"], "ghost": ["Femur.r", "Tibia.r", "Fibula.r"], "ghost_alpha": 0.14,
                  "pin": {"xyz": [-0.078, 0.034, 0.43]}, "zoom": 0.8},
-        "cam": {"zoom": 0.66, "focus": [-0.078, 0.034, 0.435], "turn": [-10, 25, 1]},
+        "cam": {"zoom": 0.66, "focus": [-0.078, 0.034, 0.435], "turn": [-10, 22, 2], "push": 0.22},
         "wave": pulse([["Anterior cruciate ligament.r"], ["Posterior cruciate ligament.r"],
                        ["Superficial part of tibial collateral ligament.r"], ["Fibular collateral ligament.r"]],
                       [1.0, 0.45, 0.0], 5.0, 0.2),
@@ -370,7 +370,7 @@ SHOTS = {
         "moves": [{"parts": GLOBE, "pivot": {"xyz": EYE_C}, "cycles": 1,
                    "keys": [[0, 0, 0, 0], [0.1, 0, 0, -25], [0.2, -18, 0, -25], [0.3, 18, 0, -25], [0.4, 0, 0, -25],
                             [0.5, 0, 0, 0], [0.6, 0, 0, 20], [0.7, -18, 0, 20], [0.8, 18, 0, 20], [0.9, 0, 0, 20], [1, 0, 0, 0]]}],
-        "cam": {"zoom": 0.48, "focus": EYE_C, "turn": [0, 18, 2], "push": 0.2},
+        "cam": {"zoom": 0.48, "focus": EYE_C, "turn": [0, 18, 2], "push": 0.2, "push_cycles": 1},
         "shift": [-110, 480], "backdrop": NAVY, "stage": {"exposure": -0.9},
     },
 }
