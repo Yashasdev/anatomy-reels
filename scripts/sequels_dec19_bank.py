@@ -417,7 +417,7 @@ BACK = [
 ]
 BACKS = ("top_back", ranking(
     "fmt-types-143", "Top 5 most serious back injuries (our ranking)", "serious back injuries",
-    "MOST SERIOUS BACK INJURIES", "MOST SERIOUS BACK INJURIES", BACK, ["strain", "tailbone", "slip", "compress"],
+    "MOST SERIOUS BACK INJURIES", "MOST SERIOUS BACK INJURIES", BACK, ["strain", "tailbone", "slip", "disc_hook"],
     "Here's our ranking, from 5 to 1, by how bad the worst case can be.",
     ["Send this to the friend whose back always hurts."],
     "Send this to the friend whose back always hurts 😬",
@@ -442,6 +442,12 @@ BACKS = ("top_back", ranking(
     ["fmt-types-96 (Top 5 most painful tendons to tear: hot Dec 19)",
      "fmt-types-41 (Every way you can hurt your lower back)"],
     "Five back injuries ranked by how bad the worst case can be, where each is in the spine and how it happens."))
+
+# Dec 19 review: in the hook montage the "#2" label sat behind the big title and "#1" touched it; the montage plays a copy
+# of the herniated-disc shot that aims the camera higher up the spine ("repin"), so the pin and label land lower.
+_disc = next(t for t in BACK if t["name"] == "disc")
+BACKS[1]["hook_shows"] = {"disc_hook": {"of": "disc", "label": _disc["label"], "sound": _disc["sound"], "repin": True, "show": {
+    **_disc["show"], "organ": {"notes": []}, "pin": {**_disc["show"]["pin"], "xyz": [-0.02, 0.015, 0.97]}, "focus": {"xyz": [-0.015, 0.015, 1.05]}, "zoom": 0.6}}}
 
 ITEMS = [ROUND2, ROUND3, ROUND4, DISLOCATED, BACKS]
 
