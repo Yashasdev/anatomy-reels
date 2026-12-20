@@ -1,29 +1,344 @@
 {
  "id": "loop-heart-blood-flow",
- "status": "draft",
  "for": "Nursing, A&P and pre-med students before the cardiovascular exam; they send it to a cardio study partner.",
  "hook": "Nursing students: blood through the heart, in order ↓",
  "music": "lofi-12",
  "beats": 8,
- "scene": "draft",
+ "scene": "parts",
+ "show": {
+  "model": "heart_vessels",
+  "parts": [
+   "Right atrium",
+   "Right ventricle",
+   "Left atrium",
+   "Left ventricle",
+   "Ascending aorta",
+   "Aortic arch",
+   "Pulmonary trunk",
+   "Left pulmonary artery",
+   "Right pulmonary artery",
+   "Superior vena cava",
+   "Inferior vena cava (thoracic part)"
+  ],
+  "orient": [
+   0,
+   0,
+   -25
+  ],
+  "frame": [
+   [
+    -0.05,
+    -0.085,
+    1.17
+   ],
+   [
+    0.085,
+    0.04,
+    1.4
+   ]
+  ],
+  "smooth": [
+   "Right atrium",
+   "Right ventricle",
+   "Left atrium",
+   "Left ventricle"
+  ],
+  "pin": {
+   "xyz": [
+    0.02,
+    -0.03,
+    1.29
+   ]
+  },
+  "zoom": 0.62,
+  "organ": {
+   "tissue": {
+    "Right atrium": "myocardium",
+    "Right ventricle": "myocardium",
+    "Left atrium": "myocardium",
+    "Left ventricle": "myocardium",
+    "Ascending aorta": "aorta",
+    "Aortic arch": "aorta",
+    "Pulmonary trunk": "vein",
+    "Left pulmonary artery": "vein",
+    "Right pulmonary artery": "vein",
+    "Superior vena cava": "vein",
+    "Inferior vena cava (thoracic part)": "vein"
+   },
+   "alpha": {
+    "Right atrium": 0.45,
+    "Right ventricle": 0.45,
+    "Left atrium": 0.45,
+    "Left ventricle": 0.45,
+    "Ascending aorta": 0.55,
+    "Aortic arch": 0.55,
+    "Pulmonary trunk": 0.55,
+    "Left pulmonary artery": 0.55,
+    "Right pulmonary artery": 0.55,
+    "Superior vena cava": 0.55,
+    "Inferior vena cava (thoracic part)": 0.55
+   },
+   "vessels": [
+    {
+     "name": "RPV sup",
+     "pts": [
+      [
+       -0.05,
+       0.045,
+       1.326
+      ],
+      [
+       -0.03,
+       0.04,
+       1.322
+      ],
+      [
+       -0.01,
+       0.03,
+       1.317
+      ]
+     ],
+     "r": [
+      0.0042,
+      0.0042
+     ],
+     "kind": "aorta",
+     "alpha": 0.55
+    },
+    {
+     "name": "RPV inf",
+     "pts": [
+      [
+       -0.05,
+       0.045,
+       1.284
+      ],
+      [
+       -0.03,
+       0.04,
+       1.288
+      ],
+      [
+       -0.01,
+       0.03,
+       1.293
+      ]
+     ],
+     "r": [
+      0.0042,
+      0.0042
+     ],
+     "kind": "aorta",
+     "alpha": 0.55
+    },
+    {
+     "name": "LPV sup",
+     "pts": [
+      [
+       0.095,
+       0.045,
+       1.326
+      ],
+      [
+       0.075,
+       0.04,
+       1.322
+      ],
+      [
+       0.055,
+       0.03,
+       1.317
+      ]
+     ],
+     "r": [
+      0.0042,
+      0.0042
+     ],
+     "kind": "aorta",
+     "alpha": 0.55
+    },
+    {
+     "name": "LPV inf",
+     "pts": [
+      [
+       0.095,
+       0.045,
+       1.284
+      ],
+      [
+       0.075,
+       0.04,
+       1.288
+      ],
+      [
+       0.055,
+       0.03,
+       1.293
+      ]
+     ],
+     "r": [
+      0.0042,
+      0.0042
+     ],
+     "kind": "aorta",
+     "alpha": 0.55
+    }
+   ],
+   "rings": [
+    {
+     "name": "Tricuspid valve",
+     "at": [
+      -0.0076,
+      -0.039,
+      1.285
+     ],
+     "r": 0.012,
+     "wall": 0.6,
+     "kind": "cusp"
+    },
+    {
+     "name": "Pulmonary valve",
+     "at": [
+      0.028,
+      -0.051,
+      1.327
+     ],
+     "r": 0.012,
+     "wall": 0.6,
+     "kind": "cusp"
+    },
+    {
+     "name": "Mitral valve",
+     "at": [
+      0.037,
+      -0.0105,
+      1.302
+     ],
+     "r": 0.012,
+     "wall": 0.6,
+     "kind": "cusp"
+    },
+    {
+     "name": "Aortic valve",
+     "at": [
+      0.013,
+      -0.026,
+      1.314
+     ],
+     "r": 0.012,
+     "wall": 0.6,
+     "kind": "cusp"
+    }
+   ]
+  }
+ },
+ "cam": {
+  "zoom": 0.72,
+  "focus": [
+   0.02,
+   -0.02,
+   1.29
+  ],
+  "turn": [
+   0,
+   18,
+   1
+  ]
+ },
+ "wave": {
+  "groups": [
+   [
+    "Superior vena cava",
+    "Inferior vena cava (thoracic part)"
+   ],
+   [
+    "Right atrium"
+   ],
+   [
+    "Tricuspid valve"
+   ],
+   [
+    "Right ventricle"
+   ],
+   [
+    "Pulmonary valve"
+   ],
+   [
+    "Pulmonary trunk",
+    "Left pulmonary artery",
+    "Right pulmonary artery"
+   ],
+   [
+    "RPV sup",
+    "RPV inf",
+    "LPV sup",
+    "LPV inf"
+   ],
+   [
+    "Left atrium"
+   ],
+   [
+    "Mitral valve"
+   ],
+   [
+    "Left ventricle"
+   ],
+   [
+    "Aortic valve"
+   ],
+   [
+    "Ascending aorta",
+    "Aortic arch"
+   ]
+  ],
+  "color": [
+   1.0,
+   0.4,
+   0.0
+  ],
+  "strength": 5.0,
+  "width": 0.1
+ },
+ "shift": [
+  0,
+  500
+ ],
+ "backdrop": {
+  "light": [
+   [
+    96,
+    116,
+    156
+   ],
+   [
+    36,
+    48,
+    80
+   ]
+  ]
+ },
+ "stage": {
+  "exposure": -0.9
+ },
  "caption": {
   "mnemonics": [
-   "Trick: tricuspid on the right, bicuspid (mitral) on the left. Tri comes before bi, like a tricycle before a bicycle."
+   "Trick: tricuspid on the right, bicuspid (mitral) on the left.",
+   "Tri comes before bi, like a tricycle before a bicycle."
   ],
   "lists": [
    {
     "items": [
-     "Superior and inferior vena cava: oxygen-poor blood comes back from the body",
+     "Vena cavae (superior, inferior): oxygen-poor blood from body",
      "Right atrium",
      "Tricuspid valve",
      "Right ventricle",
      "Pulmonary valve",
-     "Pulmonary arteries: carry oxygen-poor blood to the lungs",
-     "Lungs: blood drops off carbon dioxide and picks up oxygen",
-     "Pulmonary veins: carry oxygen-rich blood back to the heart",
+     "Pulmonary arteries: oxygen-poor blood to the lungs",
+     "Lungs: drop off carbon dioxide, pick up oxygen",
+     "Pulmonary veins: oxygen-rich blood back to the heart",
      "Left atrium",
      "Mitral (bicuspid) valve",
-     "Left ventricle: the thickest wall, it pumps to the whole body",
+     "Left ventricle: thickest wall, pumps to the whole body",
      "Aortic valve",
      "Aorta: out to the body"
     ]

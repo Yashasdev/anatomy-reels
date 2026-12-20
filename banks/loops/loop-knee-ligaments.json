@@ -1,23 +1,129 @@
 {
  "id": "loop-knee-ligaments",
- "status": "draft",
  "for": "PT, athletic training and kinesiology students; they send it to a study buddy before the lower limb practical.",
  "hook": "PT students: the 4 main knee ligaments in 1 caption ↓",
  "music": "lofi-12",
  "beats": 8,
- "scene": "draft",
+ "scene": "parts",
+ "show": {
+  "model": "knee",
+  "parts": [
+   "Femur.r",
+   "Tibia.r",
+   "Fibula.r",
+   "Medial meniscus.r",
+   "Lateral meniscus.r",
+   "Anterior cruciate ligament.r",
+   "Posterior cruciate ligament.r",
+   "Superficial part of tibial collateral ligament.r",
+   "Fibular collateral ligament.r"
+  ],
+  "orient": [
+   0,
+   0,
+   0
+  ],
+  "frame": [
+   [
+    -0.14,
+    -0.03,
+    0.34
+   ],
+   [
+    -0.03,
+    0.07,
+    0.53
+   ]
+  ],
+  "smooth": [
+   "Medial meniscus.r",
+   "Lateral meniscus.r"
+  ],
+  "ghost": [
+   "Femur.r",
+   "Tibia.r",
+   "Fibula.r"
+  ],
+  "ghost_alpha": 0.14,
+  "pin": {
+   "xyz": [
+    -0.078,
+    0.034,
+    0.43
+   ]
+  },
+  "zoom": 0.8
+ },
+ "cam": {
+  "zoom": 0.62,
+  "focus": [
+   -0.078,
+   0.034,
+   0.435
+  ],
+  "turn": [
+   -10,
+   25,
+   1
+  ]
+ },
+ "wave": {
+  "groups": [
+   [
+    "Anterior cruciate ligament.r"
+   ],
+   [
+    "Posterior cruciate ligament.r"
+   ],
+   [
+    "Superficial part of tibial collateral ligament.r"
+   ],
+   [
+    "Fibular collateral ligament.r"
+   ]
+  ],
+  "color": [
+   1.0,
+   0.45,
+   0.0
+  ],
+  "strength": 5.0,
+  "width": 0.2
+ },
+ "shift": [
+  0,
+  340
+ ],
+ "backdrop": {
+  "light": [
+   [
+    96,
+    116,
+    156
+   ],
+   [
+    36,
+    48,
+    80
+   ]
+  ]
+ },
+ "stage": {
+  "exposure": -0.9
+ },
  "caption": {
   "mnemonics": [
+   "ACL = anterior cruciate, PCL = posterior cruciate, MCL = medial collateral, LCL = lateral collateral.",
    "Trick: the ACL attaches at the front of the top of the shin bone, the PCL at the back."
   ],
   "lists": [
    {
     "items": [
-     "ACL (anterior cruciate): stops the shin bone sliding forward under the thigh bone; often torn when pivoting or landing",
-     "PCL (posterior cruciate): stops the shin bone sliding backward; can be torn when the shin hits a dashboard",
-     "MCL (medial collateral): on the inner side, resists the knee being pushed inward (valgus)",
-     "LCL (lateral collateral): on the outer side, resists the knee being pushed outward (varus)",
-     "Not ligaments: the menisci are C-shaped cartilage cushions between the thigh and shin bones"
+     "ACL: stops shin sliding forward; often torn pivoting or landing",
+     "PCL: stops shin sliding back; can tear if shin hits dashboard",
+     "MCL: inner side, resists the knee pushed inward (valgus)",
+     "LCL: outer side, resists the knee pushed outward (varus)",
+     "Not ligaments: menisci, C-shaped cushions between the bones"
     ]
    }
   ],

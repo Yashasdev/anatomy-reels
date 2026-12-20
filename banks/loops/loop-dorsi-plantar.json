@@ -1,22 +1,183 @@
 {
  "id": "loop-dorsi-plantar",
- "status": "draft",
  "for": "A&P, PT and nursing students; they send it to the lab partner they practice movements with.",
  "hook": "Dorsiflexion vs plantarflexion: never mix them up again ↓",
  "music": "lofi-12",
  "beats": 8,
- "scene": "draft",
+ "scene": "parts",
+ "show": {
+  "model": "foot",
+  "parts": [
+   "Tibia.r",
+   "Fibula.r",
+   "Calcaneus.r",
+   "Cuboid bone.r",
+   "Distal phalanx of fifth finger of foot.r",
+   "Distal phalanx of first finger of foot.r",
+   "Distal phalanx of fourth finger of foot.r",
+   "Distal phalanx of second finger of foot.r",
+   "Distal phalanx of third finger of foot.r",
+   "Fifth metatarsal bone.r",
+   "First metatarsal bone.r",
+   "Fourth metatarsal bone.r",
+   "Intermediate cuneiform bone.r",
+   "Lateral cuneiform bone.r",
+   "Medial cuneiform bone.r",
+   "Middle phalanx of fifth finger of foot.r",
+   "Middle phalanx of fourth finger of foot.r",
+   "Middle phalanx of second finger of foot.r",
+   "Middle phalanx of third finger of foot.r",
+   "Navicular bone.r",
+   "Proximal phalanx of fifth finger of foot.r",
+   "Proximal phalanx of first finger of foot.r",
+   "Proximal phalanx of fourth finger of foot.r",
+   "Proximal phalanx of second finger of foot.r",
+   "Proximal phalanx of third finger of foot.r",
+   "Second metatarsal bone.r",
+   "Talus.r",
+   "Third metatarsal bone.r"
+  ],
+  "orient": [
+   68,
+   0,
+   90
+  ],
+  "frame": [
+   [
+    -0.13,
+    -0.15,
+    0.0
+   ],
+   [
+    -0.04,
+    0.1,
+    0.25
+   ]
+  ],
+  "pin": {
+   "xyz": [
+    -0.075,
+    0.037,
+    0.072
+   ]
+  },
+  "zoom": 0.6
+ },
+ "moves": [
+  {
+   "parts": [
+    "Calcaneus.r",
+    "Cuboid bone.r",
+    "Distal phalanx of fifth finger of foot.r",
+    "Distal phalanx of first finger of foot.r",
+    "Distal phalanx of fourth finger of foot.r",
+    "Distal phalanx of second finger of foot.r",
+    "Distal phalanx of third finger of foot.r",
+    "Fifth metatarsal bone.r",
+    "First metatarsal bone.r",
+    "Fourth metatarsal bone.r",
+    "Intermediate cuneiform bone.r",
+    "Lateral cuneiform bone.r",
+    "Medial cuneiform bone.r",
+    "Middle phalanx of fifth finger of foot.r",
+    "Middle phalanx of fourth finger of foot.r",
+    "Middle phalanx of second finger of foot.r",
+    "Middle phalanx of third finger of foot.r",
+    "Navicular bone.r",
+    "Proximal phalanx of fifth finger of foot.r",
+    "Proximal phalanx of first finger of foot.r",
+    "Proximal phalanx of fourth finger of foot.r",
+    "Proximal phalanx of second finger of foot.r",
+    "Proximal phalanx of third finger of foot.r",
+    "Second metatarsal bone.r",
+    "Talus.r",
+    "Third metatarsal bone.r"
+   ],
+   "pivot": {
+    "xyz": [
+     -0.075,
+     0.037,
+     0.072
+    ]
+   },
+   "cycles": 2,
+   "keys": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0.25,
+     -22,
+     0,
+     0
+    ],
+    [
+     0.5,
+     0,
+     0,
+     0
+    ],
+    [
+     0.75,
+     38,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ ],
+ "cam": {
+  "zoom": 0.7,
+  "focus": [
+   -0.075,
+   0.0,
+   0.11
+  ]
+ },
+ "shift": [
+  0,
+  380
+ ],
+ "backdrop": {
+  "light": [
+   [
+    96,
+    116,
+    156
+   ],
+   [
+    36,
+    48,
+    80
+   ]
+  ]
+ },
+ "stage": {
+  "exposure": -0.9
+ },
  "caption": {
-  "mnemonics": [],
+  "mnemonics": [
+   "Dorsiflexion: the dorsum (top of the foot) moves toward the shin.",
+   "Plantarflexion: plantar means the sole, like pressing a gas pedal."
+  ],
   "lists": [
    {
     "items": [
-     "Dorsiflexion: pulling the foot up, toes toward the shin. Trick: the dorsum is the top of the foot",
-     "Plantarflexion: pointing the foot and toes down. Trick: plantar means the sole, like pressing a gas pedal",
-     "Main dorsiflexor: tibialis anterior, at the front of the shin",
-     "Main plantarflexors: the calf muscles (gastrocnemius and soleus), through the Achilles tendon",
-     "Foot drop: weak dorsiflexion, often from an injury to the common fibular (peroneal) nerve",
-     "In walking: the foot dorsiflexes to clear the toes in swing and plantarflexes to push off"
+     "Dorsiflexion: pull the foot up, toes toward the shin",
+     "Plantarflexion: point the foot and toes down",
+     "Dorsiflexor: tibialis anterior, front of the shin",
+     "Plantarflexors: calf (gastrocnemius, soleus) via Achilles",
+     "Foot drop: weak dorsiflexion; often common fibular nerve injury",
+     "Walking: dorsiflex to clear the toes, plantarflex to push off"
     ]
    }
   ],

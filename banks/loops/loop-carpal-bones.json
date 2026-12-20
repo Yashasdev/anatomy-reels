@@ -1,28 +1,136 @@
 {
  "id": "loop-carpal-bones",
- "status": "draft",
  "for": "A&P, nursing and pre-PT students learning the hand; they send it to the lab partner they quiz with.",
  "hook": "A&P students: the carpal bones mnemonic that actually works ↓",
  "music": "lofi-12",
  "beats": 8,
- "scene": "draft",
+ "scene": "parts",
+ "show": {
+  "model": "forearm",
+  "parts": [
+   "Radius.r",
+   "Ulna.r",
+   "Scaphoid bone.r",
+   "Lunate bone.r",
+   "Triquetrum bone.r",
+   "Pisiform bone.r",
+   "Trapezium bone.r",
+   "Trapezoid bone.r",
+   "Capitate bone.r",
+   "Hamate bone.r"
+  ],
+  "orient": [
+   0,
+   180,
+   0
+  ],
+  "frame": [
+   [
+    -0.305,
+    -0.05,
+    0.8
+   ],
+   [
+    -0.225,
+    0.0,
+    0.905
+   ]
+  ],
+  "pin": {
+   "xyz": [
+    -0.265,
+    -0.02,
+    0.85
+   ]
+  },
+  "zoom": 0.6
+ },
+ "cam": {
+  "zoom": 0.62,
+  "focus": [
+   -0.265,
+   -0.02,
+   0.855
+  ],
+  "turn": [
+   0,
+   10,
+   1
+  ]
+ },
+ "wave": {
+  "groups": [
+   [
+    "Scaphoid bone.r"
+   ],
+   [
+    "Lunate bone.r"
+   ],
+   [
+    "Triquetrum bone.r"
+   ],
+   [
+    "Pisiform bone.r"
+   ],
+   [
+    "Trapezium bone.r"
+   ],
+   [
+    "Trapezoid bone.r"
+   ],
+   [
+    "Capitate bone.r"
+   ],
+   [
+    "Hamate bone.r"
+   ]
+  ],
+  "color": [
+   1.0,
+   0.4,
+   0.0
+  ],
+  "strength": 4.0,
+  "width": 0.15
+ },
+ "shift": [
+  0,
+  360
+ ],
+ "backdrop": {
+  "light": [
+   [
+    96,
+    116,
+    156
+   ],
+   [
+    36,
+    48,
+    80
+   ]
+  ]
+ },
+ "stage": {
+  "exposure": -0.9
+ },
  "caption": {
   "mnemonics": [
    "\"She Likes To Play, Try To Catch Her\"",
-   "Proximal row first, then the distal row, each from the thumb side to the little-finger side.",
+   "Proximal row first, then distal, thumb side to little-finger side.",
    "Trick: the trapeziUM sits under the thUMb."
   ],
   "lists": [
    {
     "items": [
-     "Scaphoid: proximal row, thumb side; the carpal bone fractured most often",
-     "Lunate: proximal row, moon-shaped",
-     "Triquetrum: proximal row, three-cornered",
-     "Pisiform: proximal row, pea-shaped, sitting on the front of the triquetrum",
-     "Trapezium: distal row, at the base of the thumb (1st metacarpal)",
-     "Trapezoid: distal row, at the base of the index finger (2nd metacarpal)",
-     "Capitate: distal row, in the center; the largest carpal bone",
-     "Hamate: distal row, little-finger side, with a hook (the hook of the hamate)"
+     "Scaphoid: proximal, thumb side; most often fractured",
+     "Lunate: proximal, moon-shaped",
+     "Triquetrum: proximal, three-cornered",
+     "Pisiform: proximal, pea-shaped, on the triquetrum's front",
+     "Trapezium: distal, base of the thumb (1st metacarpal)",
+     "Trapezoid: distal, base of the index finger (2nd metacarpal)",
+     "Capitate: distal, in the center; the largest carpal bone",
+     "Hamate: distal, little-finger side, with a hook"
     ]
    }
   ],

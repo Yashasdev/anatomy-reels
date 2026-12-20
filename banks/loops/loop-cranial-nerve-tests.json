@@ -1,28 +1,406 @@
 {
  "id": "loop-cranial-nerve-tests",
- "status": "draft",
  "for": "Nursing and PA students before the health assessment check-off; they send it to their clinical partner.",
  "hook": "Nursing students: how to test all 12 cranial nerves ↓",
  "music": "lofi-12",
  "beats": 8,
- "scene": "draft",
+ "scene": "parts",
+ "show": {
+  "model": "eye",
+  "parts": [
+   "Cornea.r",
+   "Inferior oblique muscle.r",
+   "Inferior rectus muscle.r",
+   "Iris.r",
+   "Lateral rectus muscle.r",
+   "Lens.r",
+   "Medial rectus muscle.r",
+   "Sclera.r",
+   "Superior oblique muscle.r",
+   "Superior rectus muscle.r"
+  ],
+  "orient": [
+   -25,
+   0,
+   -40
+  ],
+  "frame": [
+   [
+    -0.05,
+    -0.09,
+    1.56
+   ],
+   [
+    -0.01,
+    -0.02,
+    1.62
+   ]
+  ],
+  "pin": {
+   "xyz": [
+    -0.0305,
+    -0.0633,
+    1.5907
+   ]
+  },
+  "zoom": 0.5,
+  "flares": [
+   {
+    "parts": [
+     "Lateral rectus muscle.r"
+    ],
+    "color": [
+     1.0,
+     0.5,
+     0.05
+    ],
+    "strength": 6.0,
+    "keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.32,
+      1.0
+     ],
+     [
+      0.96,
+      1.0
+     ],
+     [
+      1.28,
+      0.0
+     ],
+     [
+      6.4,
+      0.0
+     ]
+    ]
+   },
+   {
+    "parts": [
+     "Superior rectus muscle.r"
+    ],
+    "color": [
+     1.0,
+     0.5,
+     0.05
+    ],
+    "strength": 6.0,
+    "keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.704,
+      0.0
+     ],
+     [
+      1.024,
+      1.0
+     ],
+     [
+      1.536,
+      1.0
+     ],
+     [
+      1.856,
+      0.0
+     ],
+     [
+      6.4,
+      0.0
+     ]
+    ]
+   },
+   {
+    "parts": [
+     "Inferior rectus muscle.r"
+    ],
+    "color": [
+     1.0,
+     0.5,
+     0.05
+    ],
+    "strength": 6.0,
+    "keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.344,
+      0.0
+     ],
+     [
+      1.664,
+      1.0
+     ],
+     [
+      2.176,
+      1.0
+     ],
+     [
+      2.496,
+      0.0
+     ],
+     [
+      6.4,
+      0.0
+     ]
+    ]
+   },
+   {
+    "parts": [
+     "Medial rectus muscle.r"
+    ],
+    "color": [
+     1.0,
+     0.5,
+     0.05
+    ],
+    "strength": 6.0,
+    "keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      3.264,
+      0.0
+     ],
+     [
+      3.584,
+      1.0
+     ],
+     [
+      4.352,
+      1.0
+     ],
+     [
+      4.672,
+      0.0
+     ],
+     [
+      6.4,
+      0.0
+     ]
+    ]
+   },
+   {
+    "parts": [
+     "Inferior oblique muscle.r"
+    ],
+    "color": [
+     1.0,
+     0.5,
+     0.05
+    ],
+    "strength": 6.0,
+    "keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      3.904,
+      0.0
+     ],
+     [
+      4.224,
+      1.0
+     ],
+     [
+      4.736,
+      1.0
+     ],
+     [
+      5.056,
+      0.0
+     ],
+     [
+      6.4,
+      0.0
+     ]
+    ]
+   },
+   {
+    "parts": [
+     "Superior oblique muscle.r"
+    ],
+    "color": [
+     1.0,
+     0.5,
+     0.05
+    ],
+    "strength": 6.0,
+    "keys": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      4.544,
+      0.0
+     ],
+     [
+      4.864,
+      1.0
+     ],
+     [
+      5.376,
+      1.0
+     ],
+     [
+      5.696,
+      0.0
+     ],
+     [
+      6.4,
+      0.0
+     ]
+    ]
+   }
+  ]
+ },
+ "moves": [
+  {
+   "parts": [
+    "Cornea.r",
+    "Iris.r",
+    "Lens.r",
+    "Sclera.r"
+   ],
+   "pivot": {
+    "xyz": [
+     -0.0305,
+     -0.0633,
+     1.5907
+    ]
+   },
+   "cycles": 1,
+   "keys": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0.1,
+     0,
+     0,
+     -25
+    ],
+    [
+     0.2,
+     -18,
+     0,
+     -25
+    ],
+    [
+     0.3,
+     18,
+     0,
+     -25
+    ],
+    [
+     0.4,
+     0,
+     0,
+     -25
+    ],
+    [
+     0.5,
+     0,
+     0,
+     0
+    ],
+    [
+     0.6,
+     0,
+     0,
+     20
+    ],
+    [
+     0.7,
+     -18,
+     0,
+     20
+    ],
+    [
+     0.8,
+     18,
+     0,
+     20
+    ],
+    [
+     0.9,
+     0,
+     0,
+     20
+    ],
+    [
+     1,
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ ],
+ "cam": {
+  "zoom": 0.5,
+  "focus": [
+   -0.0305,
+   -0.0633,
+   1.5907
+  ]
+ },
+ "shift": [
+  -50,
+  420
+ ],
+ "backdrop": {
+  "light": [
+   [
+    96,
+    116,
+    156
+   ],
+   [
+    36,
+    48,
+    80
+   ]
+  ]
+ },
+ "stage": {
+  "exposure": -0.9
+ },
  "caption": {
   "mnemonics": [],
   "lists": [
    {
     "items": [
-     "Olfactory (I): identify a common smell, one nostril at a time",
-     "Optic (II): reading an eye chart (visual acuity) and checking the visual fields",
-     "Oculomotor (III): pupils constrict to light, no drooping eyelid, eyes follow a finger",
-     "Trochlear (IV): eyes follow a finger in an H pattern (with III and VI)",
-     "Trigeminal (V): feel touch on the forehead, cheek and jaw; clench the teeth while the examiner feels the jaw muscles",
-     "Abducens (VI): eyes move out to the side as they follow the finger",
-     "Facial (VII): raise the eyebrows, close the eyes tight, smile, puff out the cheeks",
-     "Vestibulocochlear (VIII): hearing a whisper; Weber and Rinne tests",
-     "Glossopharyngeal (IX): say \"ah\" and watch the soft palate rise; gag reflex (with X)",
-     "Vagus (X): the uvula stays in the midline when saying \"ah\"; swallowing and voice",
-     "Accessory (XI): shrug the shoulders and turn the head against resistance",
-     "Hypoglossal (XII): stick the tongue out; it should point straight, not to one side"
+     "Olfactory (I): name a common smell, one nostril at a time",
+     "Optic (II): eye chart (acuity) and visual fields",
+     "Oculomotor (III): pupil light response, eyelid, follow finger",
+     "Trochlear (IV): follow a finger in an H (with III, VI)",
+     "Trigeminal (V): face touch (forehead, cheek, jaw); jaw clench",
+     "Abducens (VI): eye moves out to the side",
+     "Facial (VII): raise brows, shut eyes tight, smile, puff cheeks",
+     "Vestibulocochlear (VIII): hear a whisper; Weber and Rinne",
+     "Glossopharyngeal (IX): say \"ah\", soft palate rises; gag (with X)",
+     "Vagus (X): uvula stays midline on \"ah\"; swallowing, voice",
+     "Accessory (XI): shrug and turn the head against resistance",
+     "Hypoglossal (XII): stick out the tongue; it should point straight"
     ]
    }
   ],

@@ -1,27 +1,586 @@
 {
  "id": "loop-brachial-plexus",
- "status": "draft",
  "for": "Pre-med, med and PT students; they send it to the anatomy lab group before the upper limb exam.",
  "hook": "Pre-med students: the brachial plexus, finally simple ↓",
  "music": "lofi-12",
  "beats": 8,
- "scene": "draft",
+ "scene": "parts",
+ "show": {
+  "model": "neck",
+  "parts": [
+   "Vertebra C5",
+   "Vertebra C6",
+   "Vertebra C7",
+   "Vertebra T1",
+   "Vertebra T2",
+   "Vertebra T3",
+   "Clavicle.r",
+   "Scapula.r",
+   "Humerus.r",
+   "First rib.r",
+   "Manubrium of sternum"
+  ],
+  "orient": [
+   0,
+   0,
+   0
+  ],
+  "bands": [
+   {
+    "name": "Root C5",
+    "from": {
+     "xyz": [
+      -0.03,
+      0.03,
+      1.48
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.078,
+      0.012,
+      1.42
+     ]
+    },
+    "width": 0.0050999999999999995,
+    "thick": 0.004079999999999999,
+    "kind": "nerve"
+   },
+   {
+    "name": "Root C6",
+    "from": {
+     "xyz": [
+      -0.03,
+      0.03,
+      1.466
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.078,
+      0.012,
+      1.42
+     ]
+    },
+    "width": 0.0050999999999999995,
+    "thick": 0.004079999999999999,
+    "kind": "nerve"
+   },
+   {
+    "name": "Root C7",
+    "from": {
+     "xyz": [
+      -0.03,
+      0.03,
+      1.452
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.08,
+      0.012,
+      1.408
+     ]
+    },
+    "width": 0.0050999999999999995,
+    "thick": 0.004079999999999999,
+    "kind": "nerve"
+   },
+   {
+    "name": "Root C8",
+    "from": {
+     "xyz": [
+      -0.03,
+      0.03,
+      1.438
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.078,
+      0.012,
+      1.396
+     ]
+    },
+    "width": 0.0050999999999999995,
+    "thick": 0.004079999999999999,
+    "kind": "nerve"
+   },
+   {
+    "name": "Root T1",
+    "from": {
+     "xyz": [
+      -0.03,
+      0.03,
+      1.426
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.078,
+      0.012,
+      1.396
+     ]
+    },
+    "width": 0.0050999999999999995,
+    "thick": 0.004079999999999999,
+    "kind": "nerve"
+   },
+   {
+    "name": "Trunk superior",
+    "from": {
+     "xyz": [
+      -0.078,
+      0.012,
+      1.42
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.115,
+      0.01,
+      1.405
+     ]
+    },
+    "width": 0.0072,
+    "thick": 0.0057599999999999995,
+    "kind": "nerve"
+   },
+   {
+    "name": "Trunk middle",
+    "from": {
+     "xyz": [
+      -0.08,
+      0.012,
+      1.408
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.115,
+      0.01,
+      1.39
+     ]
+    },
+    "width": 0.0072,
+    "thick": 0.0057599999999999995,
+    "kind": "nerve"
+   },
+   {
+    "name": "Trunk inferior",
+    "from": {
+     "xyz": [
+      -0.078,
+      0.012,
+      1.396
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.115,
+      0.01,
+      1.376
+     ]
+    },
+    "width": 0.0072,
+    "thick": 0.0057599999999999995,
+    "kind": "nerve"
+   },
+   {
+    "name": "Division S anterior",
+    "from": {
+     "xyz": [
+      -0.115,
+      0.01,
+      1.405
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.145,
+      -0.002,
+      1.372
+     ]
+    },
+    "width": 0.0045000000000000005,
+    "thick": 0.0036,
+    "kind": "nerve"
+   },
+   {
+    "name": "Division M anterior",
+    "from": {
+     "xyz": [
+      -0.115,
+      0.01,
+      1.39
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.145,
+      -0.002,
+      1.372
+     ]
+    },
+    "width": 0.0045000000000000005,
+    "thick": 0.0036,
+    "kind": "nerve"
+   },
+   {
+    "name": "Division I anterior",
+    "from": {
+     "xyz": [
+      -0.115,
+      0.01,
+      1.376
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.145,
+      0.004,
+      1.352
+     ]
+    },
+    "width": 0.0045000000000000005,
+    "thick": 0.0036,
+    "kind": "nerve"
+   },
+   {
+    "name": "Division S posterior",
+    "from": {
+     "xyz": [
+      -0.115,
+      0.01,
+      1.405
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.145,
+      0.026,
+      1.362
+     ]
+    },
+    "width": 0.0045000000000000005,
+    "thick": 0.0036,
+    "kind": "nerve"
+   },
+   {
+    "name": "Division M posterior",
+    "from": {
+     "xyz": [
+      -0.115,
+      0.01,
+      1.39
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.145,
+      0.026,
+      1.362
+     ]
+    },
+    "width": 0.0045000000000000005,
+    "thick": 0.0036,
+    "kind": "nerve"
+   },
+   {
+    "name": "Division I posterior",
+    "from": {
+     "xyz": [
+      -0.115,
+      0.01,
+      1.376
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.145,
+      0.026,
+      1.362
+     ]
+    },
+    "width": 0.0045000000000000005,
+    "thick": 0.0036,
+    "kind": "nerve"
+   },
+   {
+    "name": "Cord lateral",
+    "from": {
+     "xyz": [
+      -0.145,
+      -0.002,
+      1.372
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.16,
+      -0.004,
+      1.325
+     ]
+    },
+    "width": 0.0069,
+    "thick": 0.00552,
+    "kind": "nerve"
+   },
+   {
+    "name": "Cord medial",
+    "from": {
+     "xyz": [
+      -0.145,
+      0.004,
+      1.352
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.158,
+      0.004,
+      1.318
+     ]
+    },
+    "width": 0.0069,
+    "thick": 0.00552,
+    "kind": "nerve"
+   },
+   {
+    "name": "Cord posterior",
+    "from": {
+     "xyz": [
+      -0.145,
+      0.026,
+      1.362
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.165,
+      0.028,
+      1.322
+     ]
+    },
+    "width": 0.0069,
+    "thick": 0.00552,
+    "kind": "nerve"
+   },
+   {
+    "name": "Musculocutaneous nerve",
+    "from": {
+     "xyz": [
+      -0.16,
+      -0.004,
+      1.325
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.195,
+      -0.01,
+      1.2
+     ]
+    },
+    "width": 0.006,
+    "thick": 0.0048,
+    "kind": "nerve"
+   },
+   {
+    "name": "Median nerve",
+    "from": {
+     "xyz": [
+      -0.158,
+      0.004,
+      1.318
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.178,
+      0.0,
+      1.15
+     ]
+    },
+    "width": 0.006,
+    "thick": 0.0048,
+    "kind": "nerve"
+   },
+   {
+    "name": "Ulnar nerve",
+    "from": {
+     "xyz": [
+      -0.158,
+      0.004,
+      1.318
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.16,
+      0.012,
+      1.14
+     ]
+    },
+    "width": 0.006,
+    "thick": 0.0048,
+    "kind": "nerve"
+   },
+   {
+    "name": "Radial nerve",
+    "from": {
+     "xyz": [
+      -0.165,
+      0.028,
+      1.322
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.205,
+      0.04,
+      1.18
+     ]
+    },
+    "width": 0.006,
+    "thick": 0.0048,
+    "kind": "nerve"
+   },
+   {
+    "name": "Axillary nerve",
+    "from": {
+     "xyz": [
+      -0.165,
+      0.028,
+      1.322
+     ]
+    },
+    "to": {
+     "xyz": [
+      -0.192,
+      0.03,
+      1.352
+     ]
+    },
+    "width": 0.006,
+    "thick": 0.0048,
+    "kind": "nerve"
+   }
+  ],
+  "frame": [
+   [
+    -0.25,
+    -0.06,
+    1.12
+   ],
+   [
+    0.03,
+    0.09,
+    1.5
+   ]
+  ],
+  "pin": {
+   "xyz": [
+    -0.1,
+    0.01,
+    1.35
+   ]
+  },
+  "zoom": 0.6
+ },
+ "cam": {
+  "zoom": 0.78,
+  "focus": [
+   -0.1,
+   0.01,
+   1.35
+  ],
+  "turn": [
+   0,
+   12,
+   1
+  ]
+ },
+ "wave": {
+  "groups": [
+   [
+    "Root C5",
+    "Root C6",
+    "Root C7",
+    "Root C8",
+    "Root T1"
+   ],
+   [
+    "Trunk superior",
+    "Trunk middle",
+    "Trunk inferior"
+   ],
+   [
+    "Division S anterior",
+    "Division M anterior",
+    "Division I anterior",
+    "Division S posterior",
+    "Division M posterior",
+    "Division I posterior"
+   ],
+   [
+    "Cord lateral",
+    "Cord medial",
+    "Cord posterior"
+   ],
+   [
+    "Musculocutaneous nerve",
+    "Median nerve",
+    "Ulnar nerve",
+    "Radial nerve",
+    "Axillary nerve"
+   ]
+  ],
+  "color": [
+   1.0,
+   0.5,
+   0.0
+  ],
+  "strength": 6.0,
+  "width": 0.2
+ },
+ "shift": [
+  0,
+  450
+ ],
+ "backdrop": {
+  "light": [
+   [
+    96,
+    116,
+    156
+   ],
+   [
+    36,
+    48,
+    80
+   ]
+  ]
+ },
+ "stage": {
+  "exposure": -0.9
+ },
  "caption": {
   "mnemonics": [
-   "The brachial plexus in order: Roots, Trunks, Divisions, Cords, Branches 🧠"
+   "Order: Roots, Trunks, Divisions, Cords, Branches 🧠"
   ],
   "lists": [
    {
     "items": [
-     "Roots: C5 to T1, the front (anterior) branches of those spinal nerves",
+     "Roots: C5 to T1 (front branches of spinal nerves)",
      "Trunks: superior (C5, C6), middle (C7), inferior (C8, T1)",
-     "Divisions: each trunk splits into an anterior and a posterior division (6 in all)",
-     "Cords: lateral, posterior and medial, named for where they sit around the axillary artery",
-     "Branch: musculocutaneous nerve, elbow flexors (biceps, brachialis)",
-     "Branch: axillary nerve, deltoid and teres minor",
-     "Branch: radial nerve, the extensors at the back of the arm and forearm (injury: wrist drop)",
-     "Branch: median nerve, most forearm flexors and the thumb muscles (squeezed in carpal tunnel syndrome)",
-     "Branch: ulnar nerve, most of the small muscles of the hand (injury: claw hand)"
+     "Divisions: each trunk splits anterior/posterior (6 in all)",
+     "Cords: named lateral, posterior, medial by the axillary artery",
+     "Musculocutaneous nerve: biceps, brachialis (elbow flexors)",
+     "Axillary nerve: deltoid and teres minor",
+     "Radial nerve: arm/forearm extensors; injury: wrist drop",
+     "Median: most forearm flexors, thumb; squeezed in carpal tunnel",
+     "Ulnar nerve: most small hand muscles; injury: claw hand"
     ]
    }
   ],
