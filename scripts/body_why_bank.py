@@ -1,0 +1,604 @@
+"""Writes the "Why does your body do that?" series (Dec 19, 2026): everyday body mysteries asked as a question and
+answered with real anatomy, in the studio 3D look.
+
+    python scripts/body_why_bank.py
+
+Evidence (~/virality-research/outlier-scout/instagram-outliers-2026-12-19.md): zhscience "Why does your leg bounce when
+you sit?" (26x its followers), yesyouexplain (563K sends), "secret hole in your eyelid" (241K likes), "white spots on
+your lips" (128K). We copy the FORMAT only: a relatable question at 0 s (spoken and the big title), the mechanism shown
+in 3D, the payoff, one closing line.
+
+Regular slots (banks/types/why_*.json): fmt-types-144 tears (why your nose runs when you cry), 145 a foot falling asleep
+(the common fibular nerve pressed against the fibula), 146 goosebumps (arrector pili muscles). Each is a one-shot story
+(anatomy/types.py STORY_KEYS, as fmt-types-105/106 in scripts/exp_claim_bank.py): one long shot, the camera following
+"cam" keys, every move and glow timed to the line that names it, notes instead of step labels, "end_on_shot".
+
+Loop trials (banks/loops/loop-why-*.json, anatomy/loop.py): stomach growls, brain freeze, contagious yawns. The whole
+answer is a numbered list in the caption.
+
+Every spoken line, note and caption line was blind fact-checked (~/.anatomy-studio/checks/<id>-facts.json).
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from value_b_bank import compact  # noqa: E402
+from writer_bank import BANK, CREDIT, pt, ty  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+LOOPS_DIR = ROOT / "banks" / "loops"
+SERIES = {"series_name": "Why does your body do that?", "experiment": "body mystery", "goal": "study", "value": True}
+WHITE, GOLD_N, BLUE_N, RED_N = (255, 255, 255), (255, 220, 120), (150, 205, 255), (255, 140, 120)
+
+
+def plus(t, dt):
+    """A line time moved on by dt seconds: plus("L5+0.1", 0.5) == "L5+0.6"."""
+    base, _, off = t.partition("+")
+    v = round(float(off or 0) + dt, 3)
+    return f"{base}+{v:g}" if v > 0 else f"{base}{v:g}" if v < 0 else base
+
+
+def note(text, when, pin, place, color=GOLD_N):
+    """A note (anatomy/types.py draws it at place, 1080 x 1920) with a leader to its pin; pin None: no leader."""
+    return {"text": text, "when": when, "pins": [pin] if pin else [], "place": list(place), "color": list(color)}
+
+
+def item(id_, file, title, chart, hook, hook_title, lines, show, outro, send, why, sources, tags, who, caption_first, **kw):
+    """A one-shot story in the series: one type with no yellow name, opening straight on the question."""
+    q = {
+        "id": id_, "scene": "parts", "for": who, "title": title, "question": outro,
+        "hook": hook, "hook_title": hook_title, "intro": "Here's what's happening inside.",  # not said (skip_intro)
+        "flash": ["why"], "flash_single": True, "flash_close": True, "flash_mystery": ["why"],
+        "types": [ty("why", "", [chart], "none", lines, show)],
+        "outro": [outro], "end_on_shot": True, "grid_title": hook_title,
+        "why": why, "hashtags": tags, "sources": sources, "credit": CREDIT, "send": send, "music": "ambient-1",
+        "caption_first": caption_first, "caption_extra": "Follow for the next one",
+        "line_gap": 0.3, "caption_clear": True, "skip_intro": True, **SERIES, **kw,
+    }
+    return file, q
+
+
+# =====================================================================================================================
+# fmt-types-146: goosebumps. Model "skin" (render/types_scene.py skin_library: a block of skin, z up, 0 at the surface,
+# front cut face at y -0.03; epidermis to about z -0.0035, dermis to -0.0165). Its own 26 random hairs are one joined
+# mesh that can't move hair by hair, so they are left out and drawn here: each hair (a "hair" band), its follicle (a
+# "follicle" band around the root and a bulb blob) and its arrector pili (a "muscle" band from the follicle's side up
+# to the dermis) ride a move of their own that turns the hair upright about the point where it leaves the skin; the
+# muscle's top end stays in the dermis, so the band shortens as it pulls. A flat blob under each exit point rises
+# 0.9 mm when the hair stands: the goosebump.
+# =====================================================================================================================
+SKIN_D = 0.03
+LEAN = 50.0  # degrees from vertical at rest (hairs lie at a slant)
+UP = 40.0  # how far the arrector pili turns each one (to 10 degrees from vertical)
+ROOT_DEPTH = 0.0105  # the bulb's depth below the surface, at rest
+SHAFT = 0.011  # how far the hair sticks out of the skin
+
+
+def hair_rig(i, x, y, t_on, cut_face):
+    """One hair at surface point (x, y): bands, blobs and its move (group i + 1). t_on: when its muscle pulls (a line
+    time); cut_face: on the block's front face, with its follicle and muscle showing (else only the shaft and bump)."""
+    g = i + 1
+    s, c = math.sin(math.radians(LEAN)), math.cos(math.radians(LEAN))
+    exit_ = [x, y, 0.0]
+    root_len = ROOT_DEPTH / c
+    bulb = [round(x - s * root_len, 5), y, -ROOT_DEPTH]
+    tip = [round(x + s * SHAFT, 5), y, round(c * SHAFT, 5)]
+    name = f"Hair {i + 1}"
+    bands = [{"name": name, "from": {"xyz": bulb, "group": g}, "to": {"xyz": tip, "group": g}, "width": 0.00048,
+              "thick": 0.00048, "kind": "hair"}]
+    blobs = [{"name": f"Goosebump {i + 1}", "at": {"xyz": [x + 0.0004, y + (0.0032 if cut_face else 0.0), -0.0019],
+                                                    "group": g + 100},  # under the surface at rest
+              "size": [0.0032, 0.0028, 0.0011], "kind": "epidermis"}]
+    if cut_face:
+        mid = [round(x - s * root_len * 0.55, 5), y, round(-ROOT_DEPTH * 0.55, 5)]
+        anchor = [round(x + 0.0055, 5), y, -0.0042]  # the muscle's top: the upper dermis, on the side the hair leans to
+        bands += [{"name": f"Follicle {i + 1}", "from": {"xyz": bulb, "group": g}, "to": {"xyz": exit_, "group": g},
+                   "width": 0.0008, "thick": 0.0008, "kind": "follicle"},
+                  {"name": f"Arrector pili {i + 1}", "from": {"xyz": mid, "group": g}, "to": {"xyz": anchor},
+                   "width": 0.0012, "thick": 0.0007, "kind": "muscle"}]
+        blobs.append({"name": f"Bulb {i + 1}", "at": {"xyz": bulb, "group": g}, "size": [0.0008, 0.0008, 0.0009],
+                      "kind": "follicle"})
+    return bands, blobs, None
+
+
+FACE_Y = -SKIN_D + 0.0001
+# (x, delay): the cut-face hairs stand on line 5 ("Each muscle contracts"), the ones further back on line 6 (the
+# bumps), each a little after the last; all relax at the end of line 6 and stand again on line 7 (music)
+CUT = [(-0.024, 0.1), (-0.010, 0.35), (0.004, 0.2), (0.018, 0.5)]
+BACK = [(-0.030, -0.012, 0.1), (-0.015, -0.004, 0.3), (0.000, -0.016, 0.2), (0.012, -0.002, 0.45),
+        (0.026, -0.013, 0.15), (-0.004, 0.008, 0.55), (0.020, 0.010, 0.35), (-0.022, 0.012, 0.5)]
+
+
+def stand(first, d, up):
+    """Keys for a hair (rotation up) or a bump (lift up, in metres): rest, rise on its line, relax after line 6, rise
+    again with the music (line 7)."""
+    def k(t, f):
+        return [t, 0, f * up[0], 0, 0, 0, f * up[1]]
+    return [k(0, 0), k(plus(first, d), 0), k(plus(first, d + 0.5), 1), k("E6+0.3", 1), k("L7+0.3", 0),
+            k(plus("L7+0.9", d), 0), k(plus("L7+0.9", d + 0.5), 1)]
+
+
+def goose_parts():
+    bands, blobs, moves = [], [], []
+    rigs = [(x, FACE_Y, "L5", d, True) for x, d in CUT] + [(x, y, "L6", d, False) for x, y, d in BACK]
+    for i, (x, y, first, d, face) in enumerate(rigs):
+        b, bl, _ = hair_rig(i, x, y, "L5", face)
+        bands += b
+        blobs += bl
+        moves.append({"parts": [], "pivot": {"xyz": [x, y, 0.0]}, "keys": stand(first, d, (-UP, 0))})
+    for i, (x, y, first, d, face) in enumerate(rigs):  # the bumps: each its own group, lifting 0.9 mm
+        bump = next(b for b in blobs if b["name"] == f"Goosebump {i + 1}")
+        bump["at"]["group"] = len(rigs) + i + 1
+        moves.append({"parts": [], "pivot": {"xyz": bump["at"]["xyz"]}, "keys": stand(first, d + 0.1, (0, 0.0012))})
+    return bands, blobs, moves
+
+
+GOOSE_BANDS, GOOSE_BLOBS, GOOSE_MOVES = goose_parts()
+SKIN_PARTS = ["Epidermis", "Epidermis burn", "Dermis", "Dermis burn", "Fat", "Fat burn", "Nerve", "Gland", "Artery",
+              "Artery burn", "Vein", "Vein burn"]
+H2 = [-0.010, FACE_Y, -0.0055]  # hair 2's follicle, mid-depth: the story's first focus
+MUSCLES = [b["name"] for b in GOOSE_BANDS if b["name"].startswith("Arrector")]
+FOLLICLES = [b["name"] for b in GOOSE_BANDS if b["name"].startswith("Follicle")]
+SIGNAL, CONTRACT, CHILL = (1.0, 0.85, 0.3), (1.0, 0.25, 0.1), (0.35, 0.7, 1.0)
+GOOSE_SHOW = {
+    "model": "skin", "parts": SKIN_PARTS, "orient": [12, 0, 16],
+    "frame": [[-0.042, -0.03, -0.02], [0.042, 0.03, 0.012]],
+    "bands": GOOSE_BANDS, "blobs": GOOSE_BLOBS, "moves": GOOSE_MOVES,
+    "pin": {"xyz": H2}, "focus": {"xyz": H2}, "zoom": 0.4, "chart_t": 1.0,
+    "clear_parts": FOLLICLES,
+    "flares": [
+        {"parts": FOLLICLES + ["Hair 2"], "color": [1.0, 0.8, 0.35], "strength": 1.2,
+         "keys": [[0, 0], ["L1+0.3", 0], ["L1+0.9", 1], ["E1", 1], ["E1+0.5", 0]]},
+        {"parts": MUSCLES, "color": list(CONTRACT), "strength": 1.4,
+         "keys": [[0, 0], ["L2+0.4", 0], ["L2+1.0", 0.8], ["E2", 0.8], ["E2+0.4", 0], ["L5", 0], ["L5+0.4", 1],
+                  ["E6+0.3", 1], ["L7+0.3", 0], ["L7+0.9", 1], ["E7+0.5", 1], ["E8", 0.25]]},
+        {"parts": ["Nerve"], "color": list(SIGNAL), "strength": 2.0,
+         "keys": [[0, 0], ["L4+0.3", 0], ["L4+0.6", 1], ["L4+1.0", 0.3], ["L4+1.3", 1], ["L4+1.7", 0.3],
+                  ["L4+2.0", 1], ["E4+0.3", 0], ["L7+0.4", 0], ["L7+0.7", 1], ["L7+1.2", 0]]},
+        {"parts": ["Epidermis", "Epidermis burn"], "color": list(CHILL), "strength": 0.25,
+         "keys": [[0, 0], ["L4", 0], ["L4+0.8", 0.35], ["E6", 0.35], ["E6+0.8", 0]]},
+    ],
+    "cam": [[-0.45, 0.62, -8, [0.0, -0.01, -0.004]], ["L1+1.0", 0.36, -4, H2], ["E2", 0.34, 4, H2],
+            ["E4", 0.5, 2, [0.0, -0.018, -0.006]], ["L5+1.2", 0.46, -2, [0.0, -0.018, -0.004]],
+            ["E6", 0.62, -10, [0.0, -0.008, 0.0]], ["E8", 0.7, -16, [0.0, -0.006, 0.0]],
+            ["E10", 0.66, -8, [0.0, -0.01, -0.002]], ["END+4", 0.6, 4, [0.0, -0.01, -0.002]]],
+    "flash_window": ["L5", "L6+1.5"],
+    "organ": {"notes": [
+        note("Hair follicle", ["L1+0.5", "E1+0.3"], {"xyz": [-0.0132, FACE_Y, -0.007]}, [330, 1080]),
+        note("Arrector pili\n(a tiny muscle)", ["L2+0.6", "E2+0.3"], {"xyz": [-0.0062, FACE_Y, -0.0052]}, [660, 1110],
+             RED_N),
+        note("Smooth muscle:\nworks automatically", ["L3+0.4", "E3+0.2"], [], [540, 1120], WHITE),
+        note("Fight-or-flight\nnerve signal", ["L4+0.5", "E4+0.3"], [], [540, 1120], GOLD_N),
+        note("Muscle contracts:\nhair stands up", ["L5+0.6", "E5+0.4"], [], [540, 1120], RED_N),
+        note("Goosebumps", ["L6+0.8", "E6+0.3"], {"xyz": [0.0044, FACE_Y + 0.002, 0.0006]}, [600, 1120], WHITE),
+        note("Music can do it too", ["L7+0.6", "E7+0.2"], [], [540, 1120], GOLD_N),
+        note("Furry animals:\nraised fur keeps them warm", ["L8+0.3", "E8"], [], [540, 1120], BLUE_N),
+        note("And looks bigger\nto a threat", ["L9+0.3", "E9"], [], [540, 1120], WHITE),
+        note("Same reflex as\na cat's raised fur", ["L11+0.3", "END"], [], [540, 1120], GOLD_N),
+    ]},
+}
+
+GOOSE = item(
+    "fmt-types-146", "why_goosebumps", "Why do you get goosebumps?", "Goosebumps",
+    "Why do you get goosebumps?", "WHY DO YOU GET GOOSEBUMPS?",
+    ["Every hair grows out of a tiny pocket in your skin, called a hair follicle.",
+     "Tiny muscles, the arrector pili, are attached to these follicles.",
+     "You can't tighten them on purpose: they work automatically.",
+     "Cold or fear makes your fight-or-flight nerves signal these muscles.",
+     "Each muscle contracts, and pulls its hair upright.",
+     "Each hair stands up, and your skin shows it as goosebumps.",
+     "Music and strong emotions can trigger the same reflex.",
+     "In furry animals, raised fur helps keep them warm.",
+     "It also makes them look bigger to a threat, like a cat puffing up.",
+     "Humans have little fur, so this reflex does little for us.",
+     "So goosebumps are the same reflex that puffs up a cat's fur."],
+    GOOSE_SHOW, "What gives you goosebumps?", "Send this to the friend who gets goosebumps at every song 🎶",
+    "Each hair grows from a hair follicle in the skin. Tiny smooth muscles, the arrector pili, attach to the follicles. "
+    "You can't contract them on purpose: cold, fear and other strong emotions (some people get them from music) "
+    "activate the sympathetic, fight-or-flight, nervous system, which makes the arrector pili contract and the hairs "
+    "stand up, seen in humans as goosebumps (OpenStax). In furry animals, raised fur helps keep them warm and makes "
+    "them look bigger to a threat, like a frightened cat raising its fur. Humans have little fur, so the reflex does "
+    "little for us (Cleveland Clinic; Harvard Gazette).",
+    ["https://openstax.org/books/anatomy-and-physiology-2e/pages/5-2-accessory-structures-of-the-skin",
+     "https://health.clevelandclinic.org/why-do-you-get-goosebumps", "https://news.harvard.edu/gazette/?p=309236"],
+    ["#anatomy", "#goosebumps", "#skin", "#anatomyandphysiology", "#science"],
+    "Everyone: everybody gets goosebumps and almost nobody knows there's a muscle on every hair. They send it to the "
+    "friend who gets chills at every song (\"this is you\"); A&P and nursing students keep it for the integumentary "
+    "system (arrector pili, sympathetic control, piloerection).",
+    "Why do you get goosebumps? There's a tiny muscle on your hairs, and it's an old reflex 🥶",
+    credit="3D skin layers: made in Blender for Anatomy Ace")
+
+# =====================================================================================================================
+# fmt-types-144: why your nose runs when you cry. Model "head" (the skull in body coordinates, z up, front -y; the
+# "skull" model's bones load at the origin, so it can't sit with the eye), the right eye from model "eye" ("also").
+# The tear ducts aren't in the atlas, so they're drawn: the lacrimal gland (a gold "fluid" sac, upper outer corner of
+# the eye socket), the two puncta (dark dots at the inner corner), the canaliculi and the nasolacrimal duct (organ
+# "vessels" that grow in as each is named) and the lacrimal sac (a "capsule" sac in front of the lacrimal bone); tears
+# are glowing drops ("flows", kind "air") running along those paths, faster when crying, with a stream down the cheek.
+# Landmarks measured Dec 19 from the .blend files (Blender, under the studio lock): the eye's centre (-0.0305, -0.0633,
+# 1.5907), the cornea's front at y -0.0782; the lacrimal bone's front edge at x -0.009..-0.012, y -0.074..-0.076,
+# z 1.574-1.598; the nasal cavity's side wall (the maxilla's inner face) at x about -0.012 for z 1.56-1.58.
+# =====================================================================================================================
+EYE_C = [-0.0305, -0.0633, 1.5907]
+GLAND = [-0.0405, -0.0665, 1.6015]
+P_UP, P_LO = [-0.0205, -0.0738, 1.5945], [-0.0205, -0.0738, 1.5872]
+SAC = [-0.0128, -0.0758, 1.5885]
+CANAL_UP = [P_UP, [-0.0196, -0.0745, 1.5962], [-0.0165, -0.0752, 1.5935], [-0.0138, -0.0757, 1.5905]]
+CANAL_LO = [P_LO, [-0.0196, -0.0745, 1.5858], [-0.0165, -0.0752, 1.5878], [-0.0138, -0.0757, 1.5895]]
+DUCT = [[-0.0128, -0.0752, 1.5835], [-0.0131, -0.0738, 1.5765], [-0.0133, -0.0726, 1.5695],
+        [-0.0128, -0.0722, 1.5635]]
+NOSE = [[-0.0112, -0.0745, 1.5605], [-0.0085, -0.0815, 1.5575], [-0.0072, -0.0905, 1.5565]]
+ACROSS = [GLAND, [-0.0385, -0.0735, 1.5985], [-0.0345, -0.0778, 1.5955], [-0.0290, -0.0790, 1.5915],
+          [-0.0240, -0.0772, 1.5885]]
+CHEEK = [[-0.0262, -0.0790, 1.5855], [-0.0285, -0.0815, 1.5790], [-0.0300, -0.0840, 1.5700],
+         [-0.0305, -0.0850, 1.5600], [-0.0310, -0.0850, 1.5480]]
+HEAD_PARTS = ["Frontal bone", "Nasal bone.r", "Nasal bone.l", "Maxilla.r", "Maxilla.l", "Zygomatic bone.r",
+              "Zygomatic bone.l", "Lacrimal bone.r", "Lacrimal bone.l", "Ethmoid bone", "Sphenoid bone", "Temporal bone.r",
+              "Palatine bone.r", "Palatine bone.l", "Vomer"]
+
+
+def xyz_path(*legs):
+    return [{"xyz": p} for leg in legs for p in leg]
+
+
+def tear_flow(name, path, v_cry, show, n=26, size=0.00055, open_end=False):
+    return {"name": name, "path": path, "n": n, "size": size, "kind": "air", "spread": 0.00025, "open_end": open_end,
+            "v": [[0, 0.006], ["L9", 0.006], ["L9+0.8", v_cry]], "show": show}
+
+
+TEAR_SHOW = {
+    "model": "head", "parts": HEAD_PARTS, "orient": [0, 0, 32],
+    "frame": [[-0.052, -0.095, 1.545], [0.004, -0.04, 1.612]],
+    "ghost": ["Maxilla.r", "Lacrimal bone.r", "Nasal bone.r"], "ghost_alpha": 0.45,
+    "sacs": [
+        {"name": "Lacrimal gland", "at": {"xyz": GLAND}, "axis": [{"xyz": [-0.034, -0.068, 1.605]}, {"xyz": [-0.046, -0.065, 1.598]}],
+         "size": [0.0042, 0.0032, 0.0062], "kind": "fluid",
+         "keys": [[0, 1], ["L1+0.2", 1], ["L1+0.6", 1.25], ["L1+1.2", 1], ["L9", 1], ["L9+0.4", 1.3], ["E10", 1.3],
+                  ["E11", 1]], "wobble": [["L9+0.4", 0.08]]},
+        {"name": "Lacrimal sac", "at": {"xyz": SAC}, "axis": [{"xyz": [-0.0128, -0.0756, 1.5835]}, {"xyz": [-0.0128, -0.0758, 1.5945]}],
+         "size": [0.0031, 0.0029, 0.0066], "kind": "capsule",
+         "keys": [[0, 0], ["L6+0.3", 0], ["L6+1.0", 1], ["L9", 1], ["L9+0.8", 1.2], ["E11", 1.2]]},
+    ],
+    "blobs": [{"name": "Upper punctum", "at": {"xyz": P_UP}, "size": [0.0007, 0.0007, 0.0007], "kind": "cell"},
+              {"name": "Lower punctum", "at": {"xyz": P_LO}, "size": [0.0008, 0.0008, 0.0008], "kind": "cell"}],
+    "pin": {"xyz": SAC}, "focus": {"xyz": EYE_C}, "zoom": 0.6, "chart_t": 1.0,
+    "clear_parts": ["Lacrimal sac"],
+    "cam": [[-0.45, 0.95, 4, EYE_C], ["L1+1.2", 0.5, 10, [-0.036, -0.068, 1.598]], ["E2", 0.55, 4, EYE_C],
+            ["L3+1.5", 0.42, -6, [-0.0205, -0.0738, 1.591]], ["E4", 0.4, -10, [-0.0205, -0.0738, 1.591]],
+            ["E5", 0.42, -14, [-0.016, -0.075, 1.591]], ["E6", 0.44, -16, SAC], ["E7", 0.62, -20, [-0.013, -0.074, 1.574]],
+            ["E8", 0.66, -12, [-0.016, -0.075, 1.578]], ["E10", 0.9, 0, [-0.022, -0.075, 1.578]],
+            ["END+4", 0.82, 8, [-0.02, -0.075, 1.58]]],
+    "flash_window": ["L9", "L10+2.0"],
+    "organ": {
+        "also": [{"model": "eye", "parts": ["Sclera.r"], "kind": "white"},
+                 {"model": "eye", "parts": ["Iris.r"], "kind": "food"},
+                 {"model": "eye", "parts": ["Cornea.r"], "kind": "gel", "alpha": 0.35}],
+        "vessels": [
+            {"name": "Upper canaliculus", "pts": CANAL_UP, "r": [0.0006, 0.0006], "kind": "mucosa", "alpha": 0.85,
+             "grow": [[0, 0], ["L5+0.2", 0], ["L5+1.2", 1]]},
+            {"name": "Lower canaliculus", "pts": CANAL_LO, "r": [0.0006, 0.0006], "kind": "mucosa", "alpha": 0.85,
+             "grow": [[0, 0], ["L5+0.5", 0], ["L5+1.5", 1]]},
+            {"name": "Nasolacrimal duct", "pts": DUCT + NOSE[:1], "r": [0.0013, 0.0011], "kind": "mucosa", "alpha": 0.8,
+             "grow": [[0, 0], ["L7+0.2", 0], ["L7+1.6", 1]]}],
+        "flows": [
+            tear_flow("Tears", xyz_path(ACROSS, [P_LO], CANAL_LO[1:], [SAC], DUCT, NOSE), 0.03,
+                      [[0, 0], ["L2", 0], ["L2+0.5", 1]], open_end=True),
+            tear_flow("Tears upper", xyz_path([[-0.0262, -0.079, 1.5965]], CANAL_UP, [SAC], DUCT, NOSE), 0.03,
+                      [[0, 0], ["L5+0.6", 0], ["L5+1.2", 1]], n=14, open_end=True),
+            tear_flow("Tears over", xyz_path(ACROSS[:-1], CHEEK), 0.03, [[0, 0], ["L10", 0], ["L10+0.4", 1]], n=30,
+                      size=0.0007, open_end=True)],
+        "glow": [{"parts": ["Upper canaliculus", "Lower canaliculus"], "color": [1.0, 0.45, 0.4],
+                  "keys": [[0, 0], ["L5+0.8", 0], ["L5+1.4", 0.8], ["E6", 0.3]]},
+                 {"parts": ["Nasolacrimal duct"], "color": [0.35, 0.75, 1.0],
+                  "keys": [[0, 0], ["L7+1.0", 0], ["L7+1.6", 0.8], ["E8", 0.4], ["L10+0.5", 0.4], ["L10+1.0", 1.2],
+                           ["END", 1.2]]}],
+        "notes": [
+            note("Lacrimal gland\n(makes tears)", ["L1+0.6", "E1+0.3"], {"xyz": GLAND}, [560, 1080]),
+            note("Tear film", ["L2+0.6", "E2+0.3"], {"xyz": [-0.031, -0.0785, 1.593]}, [420, 1130], BLUE_N),
+            note("Puncta\n(drain holes)", ["L3+1.0", "E4+0.3"], {"xyz": P_LO}, [600, 1110]),
+            note("Canaliculi", ["L5+0.8", "E5+0.3"], {"xyz": CANAL_LO[2]}, [420, 1130], WHITE),
+            note("Lacrimal sac", ["L6+0.8", "E6+0.4"], {"xyz": SAC}, [620, 1110]),
+            note("Nasolacrimal duct", ["L7+0.8", "L8+0.1"], {"xyz": DUCT[2]}, [600, 1120], BLUE_N),
+            note("Into the nose", ["L8+0.3", "E8+0.3"], {"xyz": NOSE[1]}, [420, 1150], WHITE),
+            note("Too many tears\nto drain", ["L9+0.5", "E9+0.3"], [], [540, 1120], GOLD_N),
+            note("Down your cheeks", ["L10+0.2", "L10+2.0"], {"xyz": CHEEK[2]}, [380, 1110], WHITE),
+            note("Into your nose", ["L10+2.0", "END"], {"xyz": NOSE[1]}, [600, 1120], BLUE_N),
+        ]},
+}
+
+def crying(lines):
+    """Kokoro says "tears" the crying way here, but the bank marks every tear (tests: it means a rip elsewhere)."""
+    import re
+    return [re.sub(r"\b([Tt]ears)\b", r"[\1](tˈɪɹz)", x) for x in lines]
+
+
+TEARS = item(
+    "fmt-types-144", "why_tears", "Why does your nose run when you cry?", "Tear drainage",
+    "Why does your nose run when you cry?", "WHY DOES YOUR NOSE RUN WHEN YOU CRY?",
+    crying(["Your tears are made by a gland above the outer corner of each eye.",
+     "Each blink helps spread the tears across your eye.",
+     "Tears drain away through tiny holes at the inner corner of your eyelids.",
+     "There's one in your upper eyelid, and one in your lower eyelid.",
+     "Each hole opens into a tiny channel that carries tears toward your nose.",
+     "The two channels empty into a small sac by your nose, the lacrimal sac.",
+     "From there, a duct runs down through the bone, into your nose.",
+     "So even on a normal day, your tears drain into your nose.",
+     "When you cry, you make far more tears than these tiny holes can drain.",
+     "Some spill down your cheeks, and the extra also drains into your nose.",
+     "That's why your nose runs when you cry: your extra tears drain into it."]),
+    TEAR_SHOW, "Send this to the friend who cries at every movie.", "Send this to the friend who cries at every movie 🎬",
+    "Tears are made mainly by the lacrimal gland, behind the upper outer corner of each eye, and blinking spreads them "
+    "across the eye. They drain through two tiny openings, the lacrimal puncta, one in the upper and one in the lower "
+    "eyelid near the inner corner of the eye. Each opens into a small channel (a canaliculus); the canaliculi empty into "
+    "the lacrimal sac, which sits in a groove formed by the lacrimal bone and the maxilla, beside the nose. From the sac, "
+    "the nasolacrimal duct runs down through a bony canal and opens into the nose, under the inferior nasal concha. When "
+    "you cry, you make more tears than the puncta can drain: some spill onto your cheeks, and the extra drains down the "
+    "duct into your nose, which is why your nose runs.",
+    ["https://my.clevelandclinic.org/health/body/24415-lacrimal-apparatus",
+     "https://my.clevelandclinic.org/health/diseases/17540-tear-system",
+     "https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception",
+     "https://www.kenhub.com/en/library/anatomy/lacrimal-apparatus",
+     "https://www.elsevier.com/resources/anatomy/eye-accessory-visual-structures/lacrimal-apparatus/nasolacrimal-duct/15206"],
+    ["#anatomy", "#tears", "#eyes", "#anatomyandphysiology", "#nursingstudent"],
+    "Everyone who has cried (the whole audience): 'your eyelids have drain holes that empty into your nose' is a "
+    "surprise people send to the friend who cries at every movie (teasing, 'this is you'), and A&P, nursing and "
+    "optometry students keep it for the lacrimal apparatus in order: gland, puncta, canaliculi, sac, nasolacrimal duct.",
+    "Why does your nose run when you cry? Your eyelids have tiny drain holes, and they empty into your nose 😢")
+
+# =====================================================================================================================
+# fmt-types-145: why your foot falls asleep. Model "leg" (the right leg in body coordinates: lateral is -x, the back +y,
+# z up). No nerves in the atlas, so the sciatic nerve and its two branches are drawn as "nerve" bands, 3 to 8 mm outside
+# the bone surfaces, as fmt-types-106 drew the ulnar nerve. Fibula sections measured Dec 19 from the .blend: the head at
+# z 0.405 (centre -0.113, 0.043; lateral edge x -0.124), the neck at z 0.385 (centre -0.109, 0.042; lateral -0.119,
+# front y 0.034, back 0.050), so the common fibular nerve wraps the neck from the back, round the outside to the front.
+# The other knee is a see-through "capsule" sac that swells against the nerve there.
+# =====================================================================================================================
+SCIATIC = [[-0.095, 0.082, 0.88], [-0.094, 0.082, 0.76], [-0.092, 0.080, 0.64], [-0.090, 0.076, 0.53]]
+TIBIAL = [[-0.090, 0.076, 0.53], [-0.084, 0.076, 0.44], [-0.080, 0.062, 0.34], [-0.074, 0.056, 0.22],
+          [-0.062, 0.056, 0.11], [-0.056, 0.046, 0.065], [-0.064, 0.02, 0.03]]
+FIBULAR = [[-0.090, 0.076, 0.53], [-0.106, 0.070, 0.47], [-0.119, 0.061, 0.425], [-0.1255, 0.050, 0.394],
+           [-0.1245, 0.039, 0.384], [-0.1205, 0.030, 0.377], [-0.119, 0.029, 0.30], [-0.113, 0.037, 0.20],
+           [-0.106, 0.031, 0.12], [-0.100, 0.006, 0.086], [-0.097, -0.028, 0.068], [-0.096, -0.058, 0.048]]
+
+
+def nerve_bands(name, pts, width, thick):
+    return [{"name": f"{name} {i + 1}", "from": {"xyz": a}, "to": {"xyz": b}, "width": width, "thick": thick,
+             "kind": "nerve"} for i, (a, b) in enumerate(zip(pts, pts[1:]))]
+
+
+LEG_BANDS = nerve_bands("Sciatic nerve", SCIATIC, 0.010, 0.008) + nerve_bands("Tibial nerve", TIBIAL, 0.006, 0.005) + \
+    nerve_bands("Common fibular nerve", FIBULAR, 0.0055, 0.0045)
+SCI = [b["name"] for b in LEG_BANDS if b["name"].startswith("Sciatic")]
+TIB = [b["name"] for b in LEG_BANDS if b["name"].startswith("Tibial")]
+FIB = [b["name"] for b in LEG_BANDS if b["name"].startswith("Common fibular")]
+SQUEEZE = FIB[2:5]  # round the fibula's neck
+BELOW = FIB[5:]  # past the squeeze: to the outside of the shin and the top of the foot
+FOOT_TOP = ["First metatarsal bone.r", "Second metatarsal bone.r", "Third metatarsal bone.r", "Fourth metatarsal bone.r",
+            "Fifth metatarsal bone.r", "Medial cuneiform bone.r", "Intermediate cuneiform bone.r",
+            "Lateral cuneiform bone.r", "Cuboid bone.r", "Navicular bone.r"]
+LEG_PARTS = ["Femur.r", "Patella.r", "Tibia.r", "Fibula.r", "Talus.r", "Calcaneus.r"] + FOOT_TOP + \
+    [f"{k} phalanx of {f} finger of foot.r" for f in ("first", "second", "third", "fourth", "fifth")
+     for k in ("Proximal", "Middle", "Distal") if not (k == "Middle" and f in ("first", "fifth"))]
+NECK = [-0.1245, 0.040, 0.385]
+KNEE_BOX = [-0.11, 0.05, 0.44]
+SIG, ZAPC, NUMB, PINS = (1.0, 0.95, 0.6), (0.95, 0.06, 0.03), (0.25, 0.35, 0.75), (1.0, 0.8, 0.2)
+
+
+def run_down(parts, line, at, step=0.12, colour=SIG, strength=2.4, up=False):
+    seq = list(reversed(parts)) if up else parts
+    return [{"parts": [n], "color": list(colour), "strength": strength,
+             "keys": [[0, 0], [f"L{line}+{at + step * i:.2f}", 0], [f"L{line}+{at + step * i + 0.12:.2f}", 1],
+                      [f"L{line}+{at + step * i + 0.55:.2f}", 0]]} for i, n in enumerate(seq)]
+
+
+def flicker(parts, line, seed):
+    """Pins and needles: each segment sparks at its own odd moments for about 3 s."""
+    out = []
+    for i, n in enumerate(parts):
+        ks, t = [[0, 0], [f"L{line}", 0]], 0.1 + ((seed + i * 7) % 5) * 0.07
+        while t < 3.0:
+            ks += [[f"L{line}+{t:.2f}", 0], [f"L{line}+{t + 0.06:.2f}", 1], [f"L{line}+{t + 0.2:.2f}", 0]]
+            t += 0.35 + ((seed + i * 3 + int(t * 10)) % 4) * 0.12
+        out.append({"parts": [n], "color": list(PINS), "strength": 2.6, "keys": ks})
+    return out
+
+
+LEG_SHOW = {
+    "model": "leg", "parts": LEG_PARTS, "orient": [0, 0, 118],
+    "frame": [[-0.15, -0.14, 0.0], [-0.03, 0.09, 0.89]],
+    "bands": LEG_BANDS, "lit": SCI + TIB + FIB,
+    "sacs": [{"name": "Other knee", "at": {"xyz": [-0.153, 0.040, 0.388]}, "axis": [{"xyz": [-0.153, 0.04, 0.36]}, {"xyz": [-0.153, 0.04, 0.42]}],
+              "size": [0.026, 0.024, 0.03], "kind": "capsule",
+              "keys": [[0, 0], ["L7+0.2", 0], ["L7+0.9", 1.0], ["L7+1.4", 1.07], ["E9", 1.07], ["L10+0.3", 1.07],
+                       ["L10+1.0", 0]], "wobble": [["L7+1.3", 0.04]]}],
+    "flares": run_down(SCI + FIB, 2, 0.5) + run_down(SCI + TIB, 3, 0.6, up=True) + [
+        {"parts": SQUEEZE, "color": list(ZAPC), "strength": 1.6,
+         "keys": [[0, 0], ["L7+1.2", 0], ["L7+1.5", 1], ["E9", 1], ["L10+0.6", 0]]},
+        {"parts": BELOW, "color": list(NUMB), "strength": 0.1,
+         "keys": [[0, 0], ["L9", 0], ["L9+1.0", 1], ["L10+0.6", 1], ["L10+1.4", 0]]},
+        {"parts": FOOT_TOP, "color": list(NUMB), "strength": 0.4,
+         "keys": [[0, 0], ["L9+0.6", 0], ["L9+1.4", 1], ["L10+0.6", 1], ["L11", 0]]},
+        {"parts": ["Fibula.r"], "color": [0.95, 0.62, 0.05], "strength": 0.4,
+         "keys": [[0, 0], ["L5+0.6", 0], ["L5+1.2", 1], ["E6", 1], ["E6+0.6", 0]]},
+    ] + flicker(BELOW, 11, 1) + flicker(SQUEEZE, 11, 4),
+    "pin": {"xyz": NECK}, "focus": {"xyz": NECK}, "zoom": 0.3, "chart_t": 1.0,
+    "clear_parts": SQUEEZE,
+    "cam": [[-0.45, 1.0, -10, [-0.09, 0.0, 0.45]], ["E1", 0.95, -4, [-0.09, 0.0, 0.45]],
+            ["E2", 0.62, 6, [-0.095, 0.06, 0.66]], ["E3", 0.5, 12, [-0.095, 0.07, 0.56]],
+            ["E4", 0.4, 16, [-0.105, 0.06, 0.48]], ["E5", 0.3, 8, NECK], ["E6", 0.26, 2, NECK],
+            ["E7", 0.3, -4, NECK], ["E8", 0.28, -8, NECK], ["E9", 0.62, -12, [-0.11, 0.02, 0.25]],
+            ["E10", 0.42, -6, [-0.115, 0.03, 0.32]], ["E11", 0.6, 0, [-0.11, 0.02, 0.25]],
+            ["END+4", 0.66, 8, [-0.11, 0.02, 0.28]]],
+    "flash_window": ["L7+0.6", "L9+1.5"],
+    "organ": {"notes": [
+        note("Sciatic nerve", ["L2+0.5", "E3"], {"xyz": SCIATIC[1]}, [560, 1080]),
+        note("Splits in two", ["L4+0.5", "E4+0.3"], {"xyz": SCIATIC[-1]}, [560, 1080], WHITE),
+        note("Common fibular nerve", ["L5+0.4", "E5"], {"xyz": FIBULAR[2]}, [560, 1100]),
+        note("Fibula", ["L5+1.4", "E5+0.3"], pt("Fibula.r", [0.5, 0.5, 0.6]), [400, 1150], WHITE),
+        note("Close to the surface", ["L6+0.4", "E6+0.3"], {"xyz": NECK}, [600, 1120], GOLD_N),
+        note("Pressure from\ncrossing your legs", ["L7+1.0", "E8"], [], [540, 1110], RED_N),
+        note("Squeezed:\nnerve + blood supply", ["L8+0.3", "E8+0.3"], {"xyz": NECK}, [560, 1110], RED_N),
+        note("Numb: top of foot,\noutside of shin", ["L9+0.8", "E9+0.5"], pt("Second metatarsal bone.r", [0.5, 0.5, 0.5]),
+             [520, 1110], BLUE_N),
+        note("Blood flows back", ["L10+0.5", "E10+0.3"], [], [540, 1120], WHITE),
+        note("Pins and needles", ["L11+0.2", "E11+0.5"], [], [540, 1120], GOLD_N),
+        note("Keeps happening?\nSee a doctor", ["L12+0.3", "END"], [], [540, 1110], WHITE),
+    ]},
+}
+
+FOOT = item(
+    "fmt-types-145", "why_foot_asleep", "Why does your foot fall asleep?", "Foot falls asleep",
+    "Why does your foot fall asleep?", "WHY DOES YOUR FOOT FALL ASLEEP?",
+    ["Your foot doesn't really fall asleep. A nerve is being squeezed.",
+     "This is your sciatic nerve, the biggest nerve in your body.",
+     "It runs down the back of your thigh, carrying signals for your leg.",
+     "In the lower back of your thigh, it usually splits in two.",
+     "One branch, the common fibular nerve, wraps around the fibula.",
+     "There, it runs close to the surface, with little padding over the bone.",
+     "Cross your legs, and your other knee can press it against the bone.",
+     "The pressure squeezes the nerve, and the tiny blood vessels that feed it.",
+     "Its signals stop getting through, so part of your leg and foot goes numb.",
+     "Uncross your legs, and blood flows back. The nerve wakes up again.",
+     "As the nerve recovers, it tingles: that's the pins and needles.",
+     "If it passes in minutes, it's harmless. If it keeps happening, see a doctor."],
+    LEG_SHOW, "Send this to the friend who always sits cross-legged.",
+    "Send this to the friend who always sits cross-legged 🦵",
+    "A foot 'falls asleep' when pressure on a nerve interferes with it and with its blood supply (Merck Manual). The "
+    "sciatic nerve, the largest nerve in the body, runs down the back of the thigh and usually splits into the tibial "
+    "and common fibular (peroneal) nerves in the lower thigh. The common fibular nerve wraps around the neck of the "
+    "fibula just below the knee, where it lies close to the surface, so habitual leg crossing can compress it "
+    "(MedlinePlus); it carries feeling from the top of the foot and the outer lower leg. When the pressure comes off, "
+    "blood flow returns and the nerve fires again, felt as pins and needles, which usually fade within minutes. See a "
+    "doctor if it keeps happening, lasts, or comes with weakness or trouble walking (Cleveland Clinic).",
+    ["https://www.merckmanuals.com/home/multimedia/table/when-the-foot-is-asleep",
+     "https://my.clevelandclinic.org/health/body/21618-sciatic-nerve",
+     "https://medlineplus.gov/ency/article/000791.htm",
+     "https://health.clevelandclinic.org/worry-pins-needles",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8567814"],
+    ["#anatomy", "#nerves", "#sciatica", "#anatomyandphysiology", "#physicaltherapy"],
+    "Everyone whose foot has fallen asleep (everyone): they send it to the friend who always sits cross-legged (teasing "
+    "plus a calm 'see a doctor if it keeps happening' line), and A&P, PT and nursing students keep it for the sciatic "
+    "nerve's split and the common fibular nerve at the fibular neck, a classic exam injury site.",
+    "Why does your foot fall asleep? It's a nerve squeezed against bone, and here's the exact spot 🦵")
+
+
+# =====================================================================================================================
+# Loop trials (anatomy/loop.py): 6.4 s seamless loops, no voice, the hook question with its arrow, the whole answer as a
+# numbered list in the caption. Hand-posted Instagram trial reels, never the studio queue.
+# =====================================================================================================================
+ZA = CREDIT
+SAVE = "Save this 📌"
+NAVY = {"light": [[96, 116, 156], [36, 48, 80]]}  # the navy studio of fmt-types-135's look test (Dec 18), as loop_bank
+GUT = ["Stomach", "Duodenum", "Ascending colon", "Transverse colon", "Descending colon", "Sigmoid colon"]
+GUT_TISSUE = {"Stomach": "mucosa", "Duodenum": "mucosa", "Ascending colon": "esophagus", "Transverse colon": "esophagus",
+              "Descending colon": "esophagus", "Sigmoid colon": "esophagus"}
+
+
+def loop(slug, hook, show, cam, caption, who, sources, shift=(0, 250), **kw):
+    return {"id": f"loop-why-{slug}", "for": who, "hook": hook, "music": "lofi-12", "beats": 8, "scene": "parts",
+            "show": show, "cam": cam, "shift": list(shift), "backdrop": NAVY, "stage": {"exposure": -0.9},
+            "caption": {**caption, "save": SAVE}, "credit": ZA, "sources": sources,
+            "series_name": "Why does your body do that?", **kw}
+
+
+STOMACH = loop(
+    "stomach-growl", "Why does your stomach growl? ↓",
+    {"model": "abdomen@world", "parts": GUT, "orient": [0, 0, 180], "frame": [[-0.12, -0.09, 0.80], [0.12, 0.075, 1.235]],
+     "organ": {"tissue": GUT_TISSUE}, "pin": {"xyz": [0.03, -0.03, 1.16]}, "zoom": 1.0},
+    {"zoom": 1.3, "focus": [0.025, -0.01, 1.06], "turn": [0, 14, 1]},
+    {"opener": "Why your stomach growls, in 1 caption 🍔",
+     "lists": [{"items": [
+         "The sound has a name: borborygmi.",
+         "Your stomach and intestines squeeze in waves to move food, fluid and gas along. This is called peristalsis.",
+         "Gas and fluid moving through those squeezing tubes make the rumble.",
+         "It can happen hungry or full, but it's usually louder when your stomach and intestines are empty, because "
+         "there's no food to muffle the sound.",
+         "Between meals, roughly every couple of hours, a wave of strong squeezing sweeps leftovers through your empty "
+         "stomach and small intestine. It's called the migrating motor complex.",
+         "The hormone motilin is thought to help start those waves.",
+         "Growling is usually normal. See a doctor if it comes with belly pain or other digestive symptoms that don't "
+         "go away."]}],
+     "send": "Send this to the friend whose stomach growls in every quiet class",
+     "hashtags": ["#anatomy", "#digestion", "#guthealth", "#anatomyandphysiology", "#science"]},
+    "Everyone (a stomach growling in a quiet room is universal); they send it to the friend whose stomach always growls "
+    "in class, and A&P students save the peristalsis and migrating motor complex lines.",
+    ["https://www.harvardhealth.org/digestive-health/stomach-growling-and-other-digestive-noise",
+     "https://www.scientificamerican.com/article/why-does-your-stomach-gro/"],
+    shift=(0, 300), wave={"groups": [[g] for g in GUT], "color": [1.0, 0.55, 0.1], "strength": 1.8, "width": 0.2})
+
+FREEZE_PARTS = ["Frontal bone", "Parietal bone.r", "Parietal bone.l", "Temporal bone.r", "Temporal bone.l",
+                "Occipital bone", "Sphenoid bone", "Ethmoid bone", "Zygomatic bone.r", "Zygomatic bone.l", "Maxilla.r",
+                "Maxilla.l", "Nasal bone.r", "Nasal bone.l", "Palatine bone.r", "Palatine bone.l", "Vomer",
+                "Lacrimal bone.r", "Lacrimal bone.l"]  # no jaw, the head tipped back: the roof of the mouth shows
+FREEZE = loop(
+    "brain-freeze", "Why does ice cream give you brain freeze? ↓",
+    {"model": "head", "parts": FREEZE_PARTS, "orient": [-12, 0, 35], "frame": [[-0.075, -0.105, 1.53], [0.075, 0.105, 1.71]],
+     "pin": {"xyz": [-0.01, -0.045, 1.56]}, "zoom": 0.9},
+    {"zoom": 0.82, "focus": [0.0, -0.03, 1.6], "turn": [0, 12, 1]},
+    {"opener": "Why ice cream gives you brain freeze, in 1 caption 🍦",
+     "lists": [{"items": [
+         "Brain freeze is a brief, sharp pain in the front of your head after something cold.",
+         "Its medical name: sphenopalatine ganglioneuralgia. It's also called an ice cream headache.",
+         "It starts when cold touches the roof of your mouth.",
+         "Scientists aren't sure of the exact cause. One idea: blood vessels react to the sudden cold, and nearby "
+         "nerves pick up the change.",
+         "Those pain signals likely travel along the trigeminal nerve, which carries feeling from your face.",
+         "Your brain then misplaces the pain, so you feel it in your forehead or temples. This is called referred "
+         "pain.",
+         "Your brain isn't actually freezing, and the pain goes away on its own.",
+         "To ease it: stop, press your tongue to the roof of your mouth, or sip something warm.",
+         "It usually lasts a few seconds to two minutes."]}],
+     "send": "Send this to the friend who eats ice cream way too fast",
+     "hashtags": ["#anatomy", "#brainfreeze", "#icecream", "#science", "#nervoussystem"]},
+    "Everyone who has had brain freeze; they send it to the friend who eats ice cream too fast, and save the tongue "
+    "trick. A&P students get referred pain and the trigeminal nerve in one example.",
+    ["https://my.clevelandclinic.org/health/symptoms/21478-brain-freeze",
+     "https://www.uclahealth.org/news/article/physiology-ice-cream-headache"],
+    wave={"groups": [["Palatine bone.r", "Palatine bone.l", "Maxilla.r", "Maxilla.l"], ["Vomer", "Sphenoid bone"],
+                     ["Ethmoid bone"], ["Frontal bone"]], "color": [0.2, 0.65, 1.0], "strength": 2.2, "width": 0.26})
+
+CONDYLES = [0.0, -0.0071, 1.5736]  # the mandible's two condyles (x +-0.0434), measured Dec 19: the jaw hinges here
+YAWN = loop(
+    "yawns-contagious", "Why are yawns contagious? ↓",
+    {"model": "head", "parts": ["Frontal bone", "Parietal bone.r", "Parietal bone.l", "Temporal bone.r",
+                                "Temporal bone.l", "Occipital bone", "Sphenoid bone", "Ethmoid bone", "Zygomatic bone.r",
+                                "Zygomatic bone.l", "Maxilla.r", "Maxilla.l", "Nasal bone.r", "Nasal bone.l",
+                                "Palatine bone.r", "Palatine bone.l", "Vomer", "Lacrimal bone.r", "Lacrimal bone.l",
+                                "Mandible"],
+     "orient": [0, 0, 50], "frame": [[-0.075, -0.105, 1.49], [0.075, 0.105, 1.71]], "lit": ["Mandible"],
+     "pin": {"xyz": CONDYLES}, "zoom": 0.9},
+    {"zoom": 0.95, "focus": [0.0, -0.02, 1.59], "turn": [0, 10, 1]},
+    {"opener": "Why yawns are contagious (did you just yawn?) 🥱",
+     "lists": [{"items": [
+         "Seeing someone yawn can make you yawn.",
+         "Scientists still don't know exactly why yawns spread.",
+         "One leading idea: it's linked to social bonding and empathy, though studies disagree.",
+         "Some studies found yawns spread more between family and close friends than between strangers.",
+         "Young children rarely catch yawns; it becomes more common from around age 4.",
+         "Chimpanzees can catch yawns too, and some studies found dogs catch human yawns.",
+         "Why we yawn at all is also debated; one idea is that yawning helps cool the brain."]}],
+     "send": "Send this to the friend who always yawns when you do",
+     "hashtags": ["#yawn", "#anatomy", "#brain", "#science", "#psychology"]},
+    "Everyone (watching a yawn makes people yawn, which they comment); they send it to the friend who always catches "
+    "their yawns. Psych and A&P students get the social-bonding and brain-cooling ideas, honestly hedged.",
+    ["https://pmc.ncbi.nlm.nih.gov/articles/PMC3233580", "https://today.uconn.edu/2010/09/when-yawning-isnt-contagious",
+     "https://www.scientificamerican.com/blog/thoughtful-animal/searching-for-the-social-in-contagious-yawning/"],
+    moves=[{"parts": ["Mandible"], "pivot": {"xyz": CONDYLES}, "cycles": 1,
+            "keys": [[0, 0, 0, 0, 0, 0, 0], [0.08, 0, 0, 0, 0, 0, 0], [0.42, 26, 0, 0, 0, -0.004, -0.002],
+                     [0.68, 26, 0, 0, 0, -0.004, -0.002], [0.94, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0]]}])
+
+LOOPS = [STOMACH, FREEZE, YAWN]
+
+
+ITEMS = [TEARS, FOOT, GOOSE]
+
+if __name__ == "__main__":
+    for file, q in ITEMS:
+        path = BANK / f"{file}.json"
+        path.write_text(compact(json.dumps([q], indent=1, ensure_ascii=False)) + "\n")
+        print(f"{path.relative_to(BANK.parent.parent)}: {q['id']} {q['title']}")
+    for q in LOOPS:
+        (LOOPS_DIR / f"{q['id']}.json").write_text(json.dumps(q, indent=1, ensure_ascii=False) + "\n")
+        print(q["id"])
