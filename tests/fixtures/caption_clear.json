@@ -286,6 +286,20 @@
   "lowest": 1108.8,
   "overlapping": 0
  },
+ "fmt-types-147": {
+  "frames": 1360,
+  "key": "c7a6c2df5e4997df",
+  "limit": 1192,
+  "lowest": 1192.0,
+  "overlapping": 0
+ },
+ "fmt-types-148": {
+  "frames": 1803,
+  "key": "35b38f0abb73f37d",
+  "limit": 1192,
+  "lowest": 1192.0,
+  "overlapping": 0
+ },
  "fmt-types-149": {
   "frames": 1153,
   "key": "42b912dd35f24599",
