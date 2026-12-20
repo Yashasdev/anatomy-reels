@@ -154,5 +154,6 @@ def test_music_bed_loops(q):
 def test_drafts_are_text_only():
     for q in ITEMS:
         assert (q.get("status") == "draft") == (q["scene"] == "draft"), q["id"]
+    draft = {**next(q for q in SHOTS if q["scene"] == "parts"), "status": "draft", "scene": "draft"}  # the renderer refuses one
     with pytest.raises(SystemExit):
-        loop.render_3d(next(q for q in ITEMS if q.get("status") == "draft"), Path("/tmp/x"), 0.5, 8)
+        loop.render_3d(draft, Path("/tmp/x"), 0.5, 8)
