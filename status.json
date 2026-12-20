@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-20T09:46:50+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50609390901",
+ "generated_at": "2026-12-20T16:21:25+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50649587894",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -95,14 +95,28 @@
    "series": "types",
    "kind": "formats",
    "post": "fmt-types-111",
-   "views": 6159,
-   "baseline": 1888,
+   "views": 34843,
+   "baseline": 528,
    "by": [
     "views"
    ],
    "date": "2026-12-20",
    "until": "2026-12-24",
    "left": 53,
+   "make_more": false
+  },
+  {
+   "series": "diagnose",
+   "kind": "formats",
+   "post": "fmt-diagnose-30",
+   "views": 1492,
+   "baseline": 1617,
+   "by": [
+    "shares"
+   ],
+   "date": "2026-12-20",
+   "until": "2026-12-24",
+   "left": 11,
    "make_more": false
   },
   {
@@ -524,7 +538,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-20T12:30:00-05:00",
@@ -594,33 +611,33 @@
   }
  ],
  "metrics": {
-  "updated_at": "2026-12-20T09:46:49Z",
+  "updated_at": "2026-12-20T16:21:19Z",
   "totals": {
-   "views": 8427169,
-   "reactions": 369398,
-   "comments": 8662,
-   "shares": 44303,
-   "saves": 29161
+   "views": 8565773,
+   "reactions": 373713,
+   "comments": 8835,
+   "shares": 44725,
+   "saves": 29333
   },
   "by_platform": [
    {
     "platform": "instagram",
-    "posts": 247,
-    "views": 3676770,
-    "watched": 23.5,
-    "watch_samples": 208
+    "posts": 248,
+    "views": 3737474,
+    "watched": 23.6,
+    "watch_samples": 209
    },
    {
     "platform": "tiktok",
-    "posts": 249,
-    "views": 4674845,
+    "posts": 250,
+    "views": 4752685,
     "watched": 22.0,
-    "watch_samples": 226
+    "watch_samples": 227
    },
    {
     "platform": "youtube",
     "posts": 142,
-    "views": 75554,
+    "views": 75614,
     "watched": null,
     "watch_samples": 0
    }
