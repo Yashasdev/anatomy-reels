@@ -24,7 +24,7 @@
    "strain",
    "tailbone",
    "slip",
-   "compress"
+   "disc_hook"
   ],
   "flash_seconds": 2.0,
   "flash_close": true,
@@ -731,6 +731,158 @@
   "caption_clear": true,
   "caption_first": "Top 5 most serious back injuries (our ranking) 😬",
   "caption_second": "Five back injuries ranked by how bad the worst case can be, where each is in the spine and how it happens.",
-  "youtube_title": "Top 5 most serious back injuries (our ranking)"
+  "youtube_title": "Top 5 most serious back injuries (our ranking)",
+  "hook_shows": {
+   "disc_hook": {
+    "of": "disc",
+    "label": "#1 HERNIATED DISC",
+    "sound": "pop",
+    "repin": true,
+    "show": {
+     "model": "spine",
+     "parts": [
+      "Vertebra T11",
+      "Vertebra T12",
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5",
+      "Sacrum",
+      "Coccyx"
+     ],
+     "orient": [0, 0, 95],
+     "frame": [
+      [-0.07, -0.03, 0.84],
+      [0.07, 0.1, 1.19]
+     ],
+     "blobs": [
+      {
+       "name": "Disc T12-L1",
+       "at": {
+        "xyz": [0, 0.007, 1.135],
+        "group": 0
+       },
+       "size": [0.021, 0.014, 0.0042],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L1-L2",
+       "at": {
+        "xyz": [0, 0.0, 1.1007],
+        "group": 0
+       },
+       "size": [0.021, 0.014, 0.0042],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L2-L3",
+       "at": {
+        "xyz": [0, -0.0035, 1.066],
+        "group": 0
+       },
+       "size": [0.021, 0.014, 0.0042],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L3-L4",
+       "at": {
+        "xyz": [0, -0.004, 1.0308],
+        "group": 0
+       },
+       "size": [0.021, 0.014, 0.0042],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L4-L5",
+       "at": {
+        "xyz": [0, 0.0, 0.9958],
+        "group": 0
+       },
+       "size": [0.021, 0.014, 0.0042],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L5-S1",
+       "at": {
+        "xyz": [0, 0.011, 0.9605],
+        "group": 0
+       },
+       "size": [0.021, 0.014, 0.0042],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Bulge",
+       "at": {
+        "xyz": [-0.016, 0.015, 0.9958]
+       },
+       "size": [0.01, 0.009, 0.0052],
+       "kind": "nucleus",
+       "grow": [0.0, 0.35]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Nerve root",
+       "from": {
+        "xyz": [-0.015, 0.022, 1.0]
+       },
+       "to": {
+        "xyz": [-0.036, 0.0, 0.94]
+       },
+       "width": 0.006,
+       "thick": 0.006,
+       "kind": "nerve"
+      },
+      {
+       "name": "Sciatic nerve",
+       "from": {
+        "xyz": [-0.036, 0.0, 0.94]
+       },
+       "to": {
+        "xyz": [-0.058, 0.012, 0.84]
+       },
+       "width": 0.008,
+       "thick": 0.008,
+       "kind": "nerve"
+      }
+     ],
+     "lit": [
+      "Bulge"
+     ],
+     "hurt": [
+      "Nerve root",
+      "Sciatic nerve"
+     ],
+     "pulse": 2.0,
+     "pin": {
+      "xyz": [-0.02, 0.015, 0.97]
+     },
+     "focus": {
+      "xyz": [-0.015, 0.015, 1.05]
+     },
+     "zoom": 0.6,
+     "chart_t": 1.5,
+     "chart_frame": [
+      [-0.07, -0.03, 0.86],
+      [0.07, 0.1, 1.08]
+     ],
+     "clear_parts": [
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5"
+     ],
+     "organ": {
+      "notes": []
+     }
+    }
+   }
+  }
  }
 ]
