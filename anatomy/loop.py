@@ -32,10 +32,12 @@ Item keys (banks/loops/<slug>.json):
   "beats" (the loop's length in beats), "scene", "show" / "fractures",
   "cam": {"zoom", "focus": [x, y, z], "turn": [centre, amplitude, cycles], "spin": degrees per loop, "push": 0-1}
          (parts; the fracture scene: {"d", "target": [x, y, z], "elev", "turn": [centre, amplitude, cycles], "push"});
-         "turn" defaults to CAM_TURN and "push" (how much closer the camera gets at mid-loop) to CAM_PUSH,
+         "turn" defaults to CAM_TURN and "push" (how much closer the camera gets at mid-loop) to CAM_PUSH;
+         "track": [[phase 0-1, x, y, z], ...] moves the focus along the subject (phase 1 the same point as phase 0,
+         eased from key to key): the camera follows the story along the gut, or from the mouth to the forehead,
   "moves": [{"parts", "pivot", "axes", "cycles", "keys": [[phase 0-1, rx, ry, rz, (tx, ty, tz)], ...]}]  phase 0 and 1
          are the same pose, so each cycle ends where the next starts,
-  "wave": {"groups": [[part or band names], ...], "color", "strength", "width"}  a glow travelling through the groups in
+  "wave": {"groups": [[part or band names], ...], "color", "strength", "width", "offset"}  a glow travelling through the groups in
          order, once a loop, wrapping from the last back to the first,
   "shift": [dx, dy]  pixels the 3D layer moves on screen (to sit under the hook), "backdrop" (as types.studio),
   "pointer": the words of the line under the hook (default POINTER_Q for a question hook, else POINTER_LIST),
@@ -141,6 +143,19 @@ def camera(q: dict) -> dict:
     return cam
 
 
+def focus_at(cam: dict, phase: float) -> list[float]:
+    """The point the camera looks at: "focus", or along "track" (cyclic phase keys, eased between them)."""
+    tr = cam.get("track")
+    if not tr:
+        return list(cam.get("focus", [0, 0, 0]))
+    for a, b in zip(tr, tr[1:]):
+        if a[0] <= phase <= b[0]:
+            f = (phase - a[0]) / max(1e-9, b[0] - a[0])
+            f = f * f * (3 - 2 * f)
+            return [round(x + (y - x) * f, 6) for x, y in zip(a[1:], b[1:])]
+    return list(tr[-1][1:])
+
+
 def push_at(cam: dict, phase: float) -> float:
     """The camera's distance at a phase, as a share of its set distance: 1 at the loop point, 1 - push at mid-loop."""
     return 1 - cam.get("push", 0.0) * (1 - math.cos(2 * math.pi * phase)) / 2
@@ -155,7 +170,8 @@ def turn_at(cam: dict, phase: float) -> float:
 def wave_at(w: dict, i: int, phase: float) -> float:
     """How lit group i of n is (0-1) at a phase: a pulse that reaches each group in turn, once a loop, wrapping round."""
     n = len(w["groups"])
-    d = (phase - i / n) % 1.0  # how long ago the pulse reached this group, in loops
+    d = (phase - i / n + w.get("offset", 0.0)) % 1.0  # how long ago the pulse reached this group, in loops ("offset":
+    # the share of a loop already gone at frame 0, so a loop can open on a later group)
     rise, hold, fall = 0.03, w.get("width", 0.14), 0.12
     top = 1.0 - 0.2 * max(0.0, d - rise) / max(1e-6, hold - rise)  # fading a little while lit, so it never holds still
     if d < hold:
@@ -170,9 +186,8 @@ def parts_spec(q: dict, out: Path, W: int, H: int, samples: int, only: list[int]
     n, length = frames(q), seconds(q)
     show = json.loads(json.dumps(q["show"]))
     cam = camera(q)
-    focus = cam.get("focus", [0, 0, 0])
-    show["cam"] = [[k / FPS, round(cam.get("zoom", 1.0) * push_at(cam, k / n), 6), turn_at(cam, k / n), focus]
-                   for k in range(n + 1)]
+    show["cam"] = [[k / FPS, round(cam.get("zoom", 1.0) * push_at(cam, k / n), 6), turn_at(cam, k / n),
+                    focus_at(cam, k / n)] for k in range(n + 1)]
     show["moves"] = [{**{k: v for k, v in mv.items() if k not in ("cycles", "keys")},
                       "keys": tile(mv["keys"], mv.get("cycles", 1), length)} for mv in q.get("moves", [])]
     if q.get("wave"):
@@ -234,6 +249,7 @@ def action(q: dict) -> list[bool]:
     channels = [mv["keys"] for mv in show.get("moves", [])] + [f["keys"] for f in show.get("flares", [])] + \
         [sc["keys"] for sc in show.get("sacs", [])] + [g["keys"] for g in o.get("glow", []) if g.get("keys")] + \
         [sw["keys"] for sw in o.get("swell", [])] + [lp["at"] for lp in o.get("lumps", [])] + \
+        [lp[k] for lp in o.get("lumps", []) for k in ("grow", "glow_keys") if lp.get(k)] + \
         [fl["open"] for fl in o.get("flaps", []) if fl.get("open")] + \
         [v["grow"] for v in o.get("vessels", []) + o.get("rings", []) if v.get("grow")]
     return [any(_changes(ch, k / FPS, (k + 1) / FPS) for ch in channels) for k in range(n)]

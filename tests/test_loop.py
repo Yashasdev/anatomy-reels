@@ -57,7 +57,7 @@ def test_caption_rules(q):
     assert len(re.findall(r"^Save this", c, re.M)) == 1 and "Save this for your exam \U0001F4CC" in c.splitlines()
     assert len(re.findall(r"^Send this", c, re.M)) == 1, "one CTA"
     assert loop.MEDICAL in c and q["credit"].rstrip(".") in c
-    assert re.match(r"loop-why-", q["id"]) is None or q["hook"].startswith("Why"), "the series asks its question"
+    assert re.match(r"loop-why-", q["id"]) is None or "why" in q["hook"].lower(), "the series answers a why"
     assert "↓" not in c
 
 

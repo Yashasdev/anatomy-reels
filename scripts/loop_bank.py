@@ -63,16 +63,16 @@ def cranial():
         "id": "loop-cranial-nerves",
         "for": "A&P, nursing and pre-med students before the nervous system exam; they save it for the mnemonics and "
                "send it to the study partner they quiz with.",
-        "hook": "A&P students: the cranial nerve mnemonic that finally stuck ↓",
+        "hook": "12 cranial nerves,\n2 mnemonics ↓",  # Dec 20 v3 (was "A&P students: the cranial nerve mnemonic that finally stuck")
         "music": "lofi-12", "beats": 8,
         "scene": "parts",
         "show": {"model": "brain", "parts": brain, "orient": [-60, 90, 0],
                  "frame": [[-0.07, -0.085, 1.535], [0.07, 0.1, 1.70]],
                  "organ": {"tissue": {n: "brain" for n in brain}},
                  "bands": bands, "pin": {"xyz": [0, -0.02, 1.59]}, "zoom": 0.6},
-        "cam": {"zoom": 0.65, "focus": [0, -0.022, 1.588], "turn": [0, 20, 1]},
-        "wave": {"groups": groups, "color": [0.0, 0.6, 1.0], "strength": 1.4, "width": 0.16},
-        "shift": [20, 330], "backdrop": NAVY, "stage": {"exposure": -1.1},
+        "cam": {"zoom": 0.7, "focus": [0, -0.022, 1.588], "turn": [30, 18, 1]},  # v3: opens turned 30 degrees
+        "wave": {"groups": groups, "color": [0.0, 0.6, 1.0], "strength": 1.4, "width": 0.16, "offset": 0.5},
+        "shift": [20, 400], "backdrop": NAVY, "stage": {"exposure": -1.1},
         "caption": {
             "mnemonics": [
                 "Order: \"Oh Oh Oh To Touch And Feel Very Good Velvet. Ah, Heaven!\"",
@@ -106,13 +106,13 @@ def fractures():
         "id": "loop-fracture-types",
         "for": "Nursing, A&P and pre-PT students facing the skeletal system or ortho exam; they save the list and send it "
                "to the classmate they study with.",
-        "hook": "Nursing students:\nthe fracture types to know,\nin 1 caption ↓",
+        "hook": "Name all 8 breaks before the loop ends ↓",  # Dec 20 v3 (was "Nursing students: the fracture types to know, in 1 caption")
         "music": "lofi-12", "beats": 8,
         "scene": "fracture",
-        "fractures": ["transverse", "spiral", "comminuted", "greenstick", "oblique", "segmental", "displaced", "stress"],
-        "cam": {"d": 2.0, "target": [0, 0, 0.026], "elev": 10, "turn": [-8, 20, 1], "roll": -38,  # the whole bone, on the diagonal
+        "fractures": ["segmental", "displaced", "stress", "transverse", "spiral", "comminuted", "greenstick", "oblique"],  # v3: opens on another break
+        "cam": {"d": 2.15, "target": [0, 0, 0.026], "elev": 10, "turn": [20, 20, 1], "roll": 38,  # v3: the other diagonal
                 "marrow": {"a": [0.95, 0.12, 0.08, 1], "b": [0.55, 0.02, 0.02, 1], "emit": 0.8}},
-        "shift": [0, 240], "backdrop": NAVY, "stage": {"exposure": -2.0},
+        "shift": [0, 300], "backdrop": NAVY, "stage": {"exposure": -2.0},
         "caption": {
             "lists": [{"items": [
                 "Transverse: a straight break across the bone",
@@ -314,42 +314,42 @@ SHOTS = {
         "scene": "parts",
         "show": {"model": "forearm", "parts": ["Radius.r", "Ulna.r"] + CARPALS, "orient": [0, 180, 0], "frame": [[-0.305, -0.05, 0.80], [-0.225, 0.0, 0.905]],
                  "pin": {"xyz": [-0.265, -0.02, 0.85]}, "zoom": 0.6},
-        "cam": {"zoom": 0.62, "focus": [-0.265, -0.02, 0.855], "turn": [0, 10, 1]},
-        "wave": pulse([[c] for c in CARPALS], GOLDW, 4.0),
-        "shift": [0, 360], "backdrop": NAVY, "stage": {"exposure": -0.9},
+        "cam": {"zoom": 0.62, "focus": [-0.265, -0.02, 0.855], "turn": [-30, 15, 1]},  # v3: opens turned -30 degrees
+        "wave": {**pulse([[c] for c in CARPALS], GOLDW, 4.0), "offset": 0.5},
+        "shift": [0, 300], "backdrop": NAVY, "stage": {"exposure": -0.9},
     },
     "rotator-cuff": {
         "scene": "parts",
         "show": {"model": "shoulder_mm", "parts": CUFF + ["Scapula.r", "Humerus.r", "Clavicle.r"], "orient": [0, 0, 180],
                  "ghost": ["Scapula.r"], "ghost_alpha": 0.3, "pin": {"part": "Scapula.r", "at": [0.5, 0.5, 0.5]}, "zoom": 0.6},
-        "cam": {"zoom": 0.8, "focus": [-0.15, 0.05, 1.31], "turn": [0, 20, 1]},
+        "cam": {"zoom": 0.88, "focus": [-0.15, 0.05, 1.31], "turn": [0, 20, 1]},
         "wave": pulse([[m] for m in CUFF], [1.0, 0.5, 0.05], 4.0, 0.2),
-        "shift": [110, 440], "backdrop": NAVY, "stage": {"exposure": -0.9},
+        "shift": [110, 520], "backdrop": NAVY, "stage": {"exposure": -0.9},
     },
     "heart-blood-flow": {
         "scene": "parts", "show": HEART_SHOW,
-        "cam": {"zoom": 0.72, "focus": [0.02, -0.02, 1.29], "turn": [0, 18, 1]},
-        "wave": pulse(HEART_GROUPS, [1.0, 0.4, 0.0], 5.0, 0.1),
-        "shift": [0, 500], "backdrop": NAVY, "stage": {"exposure": -0.9},
+        "cam": {"zoom": 0.8, "focus": [0.02, -0.02, 1.29], "turn": [35, 18, 1]},  # v3: opens turned 35 degrees
+        "wave": {**pulse(HEART_GROUPS, [1.0, 0.4, 0.0], 5.0, 0.1), "offset": 0.4},
+        "shift": [0, 560], "backdrop": NAVY, "stage": {"exposure": -0.9},
     },
     "brachial-plexus": {
         "scene": "parts",
         "show": {"model": "neck", "parts": PLEX_BONES, "orient": [0, 0, 0], "bands": PLEX_BANDS,
                  "frame": [[-0.25, -0.06, 1.12], [0.03, 0.09, 1.50]], "pin": {"xyz": [-0.1, 0.01, 1.35]}, "zoom": 0.6},
-        "cam": {"zoom": 0.78, "focus": [-0.1, 0.01, 1.35], "turn": [0, 12, 1]},
+        "cam": {"zoom": 0.86, "focus": [-0.1, 0.01, 1.35], "turn": [0, 12, 1]},
         "wave": pulse(PLEX_GROUPS, [1.0, 0.5, 0.0], 6.0, 0.2),
-        "shift": [0, 450], "backdrop": NAVY, "stage": {"exposure": -0.9},
+        "shift": [0, 530], "backdrop": NAVY, "stage": {"exposure": -0.9},
     },
     "knee-ligaments": {
         "scene": "parts",
         "show": {"model": "knee", "parts": KNEE_PARTS, "orient": [0, 0, 0], "frame": [[-0.14, -0.03, 0.34], [-0.03, 0.07, 0.53]],
                  "smooth": ["Medial meniscus.r", "Lateral meniscus.r"], "ghost": ["Femur.r", "Tibia.r", "Fibula.r"], "ghost_alpha": 0.14,
                  "pin": {"xyz": [-0.078, 0.034, 0.43]}, "zoom": 0.8},
-        "cam": {"zoom": 0.62, "focus": [-0.078, 0.034, 0.435], "turn": [-10, 25, 1]},
+        "cam": {"zoom": 0.66, "focus": [-0.078, 0.034, 0.435], "turn": [-10, 25, 1]},
         "wave": pulse([["Anterior cruciate ligament.r"], ["Posterior cruciate ligament.r"],
                        ["Superficial part of tibial collateral ligament.r"], ["Fibular collateral ligament.r"]],
                       [1.0, 0.45, 0.0], 5.0, 0.2),
-        "shift": [0, 340], "backdrop": NAVY, "stage": {"exposure": -0.9},
+        "shift": [0, 390], "backdrop": NAVY, "stage": {"exposure": -0.9},
     },
     "dorsi-plantar": {
         "scene": "parts",
@@ -370,14 +370,14 @@ SHOTS = {
         "moves": [{"parts": GLOBE, "pivot": {"xyz": EYE_C}, "cycles": 1,
                    "keys": [[0, 0, 0, 0], [0.1, 0, 0, -25], [0.2, -18, 0, -25], [0.3, 18, 0, -25], [0.4, 0, 0, -25],
                             [0.5, 0, 0, 0], [0.6, 0, 0, 20], [0.7, -18, 0, 20], [0.8, 18, 0, 20], [0.9, 0, 0, 20], [1, 0, 0, 0]]}],
-        "cam": {"zoom": 0.5, "focus": EYE_C},
-        "shift": [-50, 420], "backdrop": NAVY, "stage": {"exposure": -0.9},
+        "cam": {"zoom": 0.48, "focus": EYE_C, "turn": [0, 18, 2], "push": 0.2},
+        "shift": [-110, 480], "backdrop": NAVY, "stage": {"exposure": -0.9},
     },
 }
 
 
 DRAFTS = [
-    draft("carpal-bones", "A&P students: the carpal bones mnemonic that actually works ↓",
+    draft("carpal-bones", "8 wrist bones,\n1 sentence ↓",  # Dec 20 v3 (was "A&P students: the carpal bones mnemonic that actually works")
           ["\"She Likes To Play, Try To Catch Her\"",
            "Proximal row first, then distal, thumb side to little-finger side.",
            "Trick: the trapeziUM sits under the thUMb."],
@@ -407,7 +407,7 @@ DRAFTS = [
           ["OpenStax Anatomy and Physiology 2e, 11.5 Muscles of the Pectoral Girdle and Upper Limbs",
            "TeachMeAnatomy: The Rotator Cuff", "StatPearls: Anatomy, Shoulder and Upper Limb, Rotator Cuff"],
           "PT, kinesiology and nursing students; they send it to the study group before the upper limb practical."),
-    draft("heart-blood-flow", "Nursing students: blood through the heart, in order ↓",
+    draft("heart-blood-flow", "Trace one drop of blood through your heart ↓",  # Dec 20 v3 (was "Nursing students: blood through the heart, in order")
           ["Trick: tricuspid on the right, bicuspid (mitral) on the left.",
            "Tri comes before bi, like a tricycle before a bicycle."],
           ["Vena cavae (superior, inferior): oxygen-poor blood from body",

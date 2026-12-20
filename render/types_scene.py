@@ -3963,8 +3963,23 @@ Show.__init__, Show.pose = _sinit, _spose
 #                          length), so the last frame flows into the first
 #   several "swell"s on one part each key their own shape key ("swell", "swell.001", ...): a squeeze travelling
 #                          along a wall (peristalsis) is a row of swells with a "near" point each, keyed in turn
-# anatomy/types.py leaves this block out of the 3D cache key when no show uses it.
-_lm_build_flow = Organ.build_flow
+#   a "swell" with "axis": [x, y, z], "half": m, "radius": m, "squeeze": 0-1 pulls the wall within "half" of "near"
+#                          (along the axis, and within "radius" of it) in toward the axis by that share: a ring of
+#                          muscle squeezing a tube (peristalsis), instead of puffing along the normals
+#   a "swell" on a drawn vessel (its "name"): built after the vessels, so a vessel can widen and narrow (dilation)
+#   kinds "nerve" (a drawn nerve, yellow as atlases draw them), "ice" (a scoop of ice cream: pale, cold, glossy) and
+#                          the particle kind "chyme" (stomach contents, warm)
+# anatomy/types.py leaves this block out of the 3D cache key when no show uses it (uses_loop_motion).
+TISSUE.update({"nerve": ((0.95, 0.74, 0.22), 0.4, 0.2, 0.3), "ice": ((0.90, 0.80, 0.86), 0.32, 0.45, 0.5)})
+PARTICLE.update({"chyme": ((1.0, 0.62, 0.18), 3.5)})
+_lm_build_flow, _lm_organ_init = Organ.build_flow, Organ.__init__
+
+
+def _lm_init(self, sh, o, tag, name):
+    late = [x for x in o.get("swell", []) if x["part"] not in sh.parts]  # drawn vessels don't exist yet
+    _lm_organ_init(self, sh, {**o, "swell": [x for x in o.get("swell", []) if x not in late]} if late else o, tag, name)
+    for x in late:
+        self.build_swell(x)
 
 
 def _lm_flow(self, f):
@@ -3986,7 +4001,15 @@ def _lm_swell(self, s_):
         ob.shape_key_add(name="Basis", from_mix=False)
     sk = ob.shape_key_add(name="swell", from_mix=False)
     near = Vector(s_["near"]) if s_.get("near") else None
+    ax = Vector(s_["axis"]).normalized() if s_.get("axis") else None
     for i, v in enumerate(ob.data.vertices):
+        if ax is not None:  # a squeeze: the wall within "half" of near along the axis pulled in toward the axis
+            rel = v.co - near
+            along = rel.dot(ax)
+            perp = rel - ax * along
+            w = max(0.0, 1 - abs(along) / s_["half"]) if perp.length < s_["radius"] else 0.0
+            sk.data[i].co = v.co - perp * s_["squeeze"] * w * w * (3 - 2 * w)
+            continue
         w = 1.0
         if near is not None:
             w = max(0.0, 1 - (v.co - near).length / s_["radius"]) ** 1.5
@@ -4002,7 +4025,7 @@ def _lm_swell(self, s_):
     self.keyed.append(run)
 
 
-Organ.build_flow, Organ.build_swell = _lm_flow, _lm_swell
+Organ.build_flow, Organ.build_swell, Organ.__init__ = _lm_flow, _lm_swell, _lm_init
 # --- end loop motion
 
 # --- nerves (Dec 20, fmt-types-145): thick, glowing nerve tubes for what the atlas lacks. All opt-in; times are seconds

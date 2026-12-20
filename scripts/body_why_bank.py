@@ -614,11 +614,71 @@ def loop(slug, hook, show, cam, caption, who, sources, shift=(0, 250), **kw):
             "series_name": "Why does your body do that?", **kw}
 
 
+L = 6.4  # every loop: 8 beats of lofi-12 (75 bpm)
+
+
+def cyc(keys):
+    """Keys in seconds over one loop, checked cyclic: they start at 0 and end at L on the same value."""
+    assert keys[0][0] == 0 and keys[-1][0] == L and keys[0][1:] == keys[-1][1:], keys
+    assert all(x[0] < y[0] for x, y in zip(keys, keys[1:])), keys
+    return keys
+
+
+def phase(keys):
+    """Move keys in seconds -> anatomy/loop.py's phase keys (0-1)."""
+    return [[round(k[0] / L, 6)] + k[1:] for k in cyc(keys)]
+
+
+# --- stomach growl (rebuilt Dec 20 with the mechanism moving): the stomach and duodenum, see-through, squeezed by
+# rings of muscle that travel from the stomach's body to the pylorus and on round the duodenum, twice a loop
+# (peristalsis), pushing gas bubbles and the stomach's contents along in surges; the camera drifts along the gut.
+# Centre line measured Dec 20 (abdomen@world, slices of the atlas meshes): fundus top x 0.06 z 1.22, body down the
+# left (x 0.065-0.09), antrum across at z 1.13 (y -0.06), pylorus x -0.025; duodenum bulb x -0.035 z 1.13, down at
+# x -0.053 to z 1.09, across at z 1.056, up to x 0.026 z 1.091. Stomach about 0.035 m across the middle, duodenum 0.011.
+STOMACH_C = [[0.060, -0.028, 1.215], [0.070, -0.030, 1.190], [0.072, -0.035, 1.163], [0.065, -0.045, 1.143],
+             [0.045, -0.058, 1.133], [0.020, -0.065, 1.130], [0.000, -0.068, 1.131], [-0.015, -0.062, 1.129],
+             [-0.025, -0.057, 1.131]]
+DUODENUM_C = [[-0.033, -0.040, 1.132], [-0.042, -0.030, 1.128], [-0.050, -0.020, 1.112], [-0.053, -0.018, 1.092],
+              [-0.045, -0.025, 1.068], [-0.030, -0.032, 1.056], [-0.012, -0.039, 1.058], [0.003, -0.041, 1.072],
+              [0.014, -0.041, 1.088], [0.026, -0.040, 1.091]]
+SQUEEZE_FIRST, SQUEEZE_LAST, SQUEEZE_W = 0.45, 2.75, 0.45  # the wave crosses in 2.3 s, twice a loop, all rest at frame 0
+
+
+def squeezes():
+    """Rings along the gut from the stomach's body (no squeeze in the fundus) to the end of the duodenum, each
+    squeezing in turn as the wave passes, twice a loop."""
+    line = [(c, "Stomach", 0.050, 0.022, 0.5) for c in STOMACH_C[2:]] + \
+           [(c, "Duodenum", 0.016, 0.008, 0.45) for c in DUODENUM_C[1:-1]]
+    pts = STOMACH_C[1:] + DUODENUM_C
+    out = []
+    for i, (c, part, radius, half, sq) in enumerate(line):
+        j = pts.index(c)
+        ax = [round(pts[j + 1][k] - pts[j - 1][k], 4) for k in range(3)]
+        t = round(SQUEEZE_FIRST + (SQUEEZE_LAST - SQUEEZE_FIRST) * i / (len(line) - 1), 3)
+        keys = [[0, 0.0]] + [[round(t + d + h, 3), v] for d in (0, L / 2) for h, v in
+                             ((-SQUEEZE_W, 0.0), (0, 1.0), (SQUEEZE_W, 0.0))] + [[L, 0.0]]
+        keys = [k for n, k in enumerate(keys) if n == 0 or k[0] > keys[n - 1][0]]
+        out.append({"part": part, "near": c, "axis": ax, "radius": radius, "half": half, "squeeze": sq, "keys": cyc(keys)})
+    return out
+
+
 STOMACH = loop(
-    "stomach-growl", "Why does your stomach growl? ↓",
-    {"model": "abdomen@world", "parts": GUT, "orient": [0, 0, 180], "frame": [[-0.12, -0.09, 0.80], [0.12, 0.075, 1.235]],
-     "organ": {"tissue": GUT_TISSUE}, "pin": {"xyz": [0.03, -0.03, 1.16]}, "zoom": 1.0},
-    {"zoom": 1.5, "focus": [0.025, -0.01, 1.06], "turn": [0, 14, 1]},
+    "stomach-growl", "Stomach growling in a quiet class? Here's why ↓",
+    {"model": "abdomen@world", "parts": ["Stomach", "Duodenum"], "orient": [0, 0, 0], "smooth": ["Stomach", "Duodenum"],
+     "frame": [[-0.07, -0.09, 1.04], [0.11, 0.02, 1.235]],
+     "organ": {"tissue": {"Stomach": "mucosa", "Duodenum": "mucosa"}, "alpha": {"Stomach": 0.64, "Duodenum": 0.7},
+               "swell": squeezes(),
+               "flows": [{"name": "Gas", "kind": "air", "path": [{"xyz": c} for c in STOMACH_C + DUODENUM_C], "n": 9,
+                          "size": 0.0034, "spread": 0.004, "v": [[0, 0.06]], "osc": [[0, 0.05]], "hz": round(2 / L, 6),
+                          "period": L, "seed": 11},
+                         {"name": "Contents", "kind": "chyme", "path": [{"xyz": c} for c in STOMACH_C], "n": 40,
+                          "size": 0.0021, "spread": 0.012, "v": [[0, 0.03]], "osc": [[0, 0.025]], "hz": round(2 / L, 6),
+                          "period": L},
+                         {"name": "Contents on", "kind": "chyme", "path": [{"xyz": c} for c in DUODENUM_C], "n": 26,
+                          "size": 0.0015, "spread": 0.0035, "v": [[0, 0.035]], "osc": [[0, 0.03]], "hz": round(2 / L, 6),
+                          "period": L, "seed": 7}]},
+     "pin": {"xyz": [0.03, -0.05, 1.14]}, "zoom": 1.0},
+    {"zoom": 1.08, "track": [[0, 0.03, -0.04, 1.145], [0.5, 0.01, -0.04, 1.132], [1, 0.03, -0.04, 1.145]]},
     {"lists": [{"items": [
          "The sound's name: borborygmi",
          "Stomach and intestines squeeze food, fluid, gas along: peristalsis",
@@ -635,17 +695,56 @@ STOMACH = loop(
     "in class, and A&P students save the peristalsis and migrating motor complex lines.",
     ["https://www.harvardhealth.org/digestive-health/stomach-growling-and-other-digestive-noise",
      "https://www.scientificamerican.com/article/why-does-your-stomach-gro/"],
-    shift=(0, 250), wave={"groups": [[g] for g in GUT], "color": [1.0, 0.55, 0.1], "strength": 1.8, "width": 0.2})
+    shift=(60, 530), pointer="Answer in caption")
 
 FREEZE_PARTS = ["Frontal bone", "Parietal bone.r", "Parietal bone.l", "Temporal bone.r", "Temporal bone.l",
                 "Occipital bone", "Sphenoid bone", "Ethmoid bone", "Zygomatic bone.r", "Zygomatic bone.l", "Maxilla.r",
                 "Maxilla.l", "Nasal bone.r", "Nasal bone.l", "Palatine bone.r", "Palatine bone.l", "Vomer",
                 "Lacrimal bone.r", "Lacrimal bone.l"]  # no jaw, the head tipped back: the roof of the mouth shows
+# --- brain freeze (rebuilt Dec 20 with the mechanism moving): a scoop of ice cream rides in and presses on the roof
+# of the mouth (frame 0 is the touch), the palate glows cold, the palatine arteries on it widen and throb (one idea:
+# vessels reacting to cold), signals run up the maxillary branch of the trigeminal nerve to its ganglion, and the
+# forehead lights up, throbbing, where the pain is felt (referred pain: no signal goes out to the forehead, so the
+# forehead's own branch, V1, is drawn but stays dark). Then the scoop melts away and the next one comes in.
+# Palate measured Dec 20 (head model, body coordinates): the vault's oral surface is z 1.546-1.549 at x 0 from y
+# -0.07 to -0.035, the tooth sockets z 1.538 at x +-0.02-0.03; the head is turned so its right side (x < 0) faces us.
+PALATE_ART = {s: [[s * 0.013, -0.043, 1.5445], [s * 0.014, -0.052, 1.5442], [s * 0.0125, -0.062, 1.5445],
+                  [s * 0.009, -0.071, 1.5432], [s * 0.004, -0.078, 1.5395]] for s in (1, -1)}
+V2 = [[-0.006, -0.071, 1.5428], [-0.0095, -0.062, 1.5438], [-0.011, -0.052, 1.5437], [-0.012, -0.045, 1.5442],
+      [-0.016, -0.040, 1.553], [-0.021, -0.036, 1.562], [-0.024, -0.030, 1.572],
+      [-0.022, -0.020, 1.578], [-0.020, -0.012, 1.582]]  # along the palate (greater palatine nerve, beside the artery), up its canal, fossa, foramen rotundum, ganglion
+V1 = [[-0.020, -0.012, 1.582], [-0.017, -0.030, 1.585], [-0.019, -0.055, 1.592], [-0.022, -0.080, 1.600],
+      [-0.023, -0.089, 1.607], [-0.022, -0.091, 1.625], [-0.020, -0.089, 1.645]]  # orbit roof, supraorbital, forehead
+ICE_PATH = [{"xyz": [0, -0.16, 1.505]}, {"xyz": [0, -0.12, 1.518]}, {"xyz": [0, -0.085, 1.531]}, {"xyz": [0, -0.06, 1.537]}]
+THROB = [[0, 0.0], [0.6, 0.0], [1.0, 1.0], [1.3, 0.55], [1.6, 1.0], [1.9, 0.55], [2.2, 1.0], [2.5, 0.55], [2.8, 1.0],
+         [3.8, 0.0], [L, 0.0]]
+SIGNAL = [[0, 0.0], [1.4, 0.0], [1.8, 1.0], [3.6, 1.0], [4.0, 0.0], [L, 0.0]]
 FREEZE = loop(
-    "brain-freeze", "Why does ice cream give you brain freeze? ↓",
-    {"model": "head", "parts": FREEZE_PARTS, "orient": [-12, 0, 35], "frame": [[-0.075, -0.105, 1.53], [0.075, 0.105, 1.71]],
-     "pin": {"xyz": [-0.01, -0.045, 1.56]}, "zoom": 0.9},
-    {"zoom": 0.68, "focus": [0.0, -0.03, 1.6], "turn": [0, 12, 1]},
+    "brain-freeze", "Brain freeze isn't your brain freezing. Here's why ↓",
+    {"model": "head", "parts": FREEZE_PARTS, "orient": [-40, 0, 25],
+     "frame": [[-0.075, -0.105, 1.50], [0.075, 0.105, 1.71]], "pin": {"xyz": [0.0, -0.06, 1.545]}, "zoom": 0.9,
+     "organ": {
+         "vessels": [{"name": f"Palatine artery {'lr'[s < 0]}", "pts": PALATE_ART[s], "r": [0.0016, 0.0012],
+                      "kind": "artery"} for s in (1, -1)] +
+                    [{"name": "Trigeminal V2", "pts": V2, "r": [0.0012, 0.0014], "kind": "nerve"},
+                     {"name": "Trigeminal V1", "pts": V1, "r": [0.0013, 0.0009], "kind": "nerve"}],
+         "swell": [{"part": f"Palatine artery {x}", "by": 0.0012, "keys": cyc(THROB)} for x in "lr"],
+         "glow": [{"parts": ["Palatine artery l", "Palatine artery r"], "color": [1.0, 0.12, 0.08], "keys": cyc(THROB)},
+                  {"parts": ["Trigeminal V2"], "color": [1.0, 0.8, 0.2], "keys": cyc([[t, 1.4 * v] for t, v in SIGNAL])}],
+         "flows": [{"name": "Signal", "kind": "epi", "path": [{"xyz": p} for p in V2], "n": 7, "size": 0.0016,
+                    "v": [[0, 0.025]], "period": L, "show": cyc(SIGNAL)}],
+         "lumps": [{"name": "Ice cream", "kind": "ice", "size": [0.013, 0.013, 0.0092], "path": ICE_PATH, "frac": True,
+                    "at": cyc([[0, 1.0], [3.0, 1.0], [4.2, 0.85], [4.3, 0.0], [5.4, 0.0], [L, 1.0]]),
+                    "grow": cyc([[0, 1.0], [2.6, 1.0], [4.2, 0.0], [4.9, 0.0], [5.3, 1.0], [L, 1.0]]),
+                    "spin": round(2 * math.pi / L, 6), "glow": [0.55, 0.85, 1.0],
+                    "glow_keys": cyc([[0, 1.0], [1.2, 0.35], [4.0, 0.35], [4.2, 0.0], [5.3, 0.35], [L, 1.0]])}]},
+     "flares": [{"parts": ["Palatine bone.r", "Palatine bone.l", "Maxilla.r", "Maxilla.l"], "color": [0.3, 0.7, 1.0],
+                 "strength": 1.6, "keys": cyc([[0, 0.3], [0.5, 1.0], [2.4, 0.6], [3.4, 0.0], [5.9, 0.0], [L, 0.3]])},
+                {"parts": ["Frontal bone"], "color": [1.0, 0.04, 0.02], "strength": 3.0,
+                 "keys": cyc([[0, 0.0], [2.6, 0.0], [3.1, 1.0], [3.5, 0.65], [3.9, 1.0], [4.3, 0.65], [4.7, 0.95],
+                              [5.6, 0.0], [L, 0.0]])}]},
+    {"zoom": 0.62, "track": [[0, 0.0, -0.05, 1.565], [0.3, -0.006, -0.045, 1.575], [0.6, -0.003, -0.055, 1.592],
+                             [0.82, -0.003, -0.055, 1.59], [1, 0.0, -0.05, 1.565]]},
     {"lists": [{"items": [
          "A brief, sharp front-of-head pain after something cold",
          "Medical name: sphenopalatine ganglioneuralgia (ice cream headache)",
@@ -663,20 +762,53 @@ FREEZE = loop(
     "trick. A&P students get referred pain and the trigeminal nerve in one example.",
     ["https://my.clevelandclinic.org/health/symptoms/21478-brain-freeze",
      "https://www.uclahealth.org/news/article/physiology-ice-cream-headache"],
-    shift=(60, 345), wave={"groups": [["Palatine bone.r", "Palatine bone.l", "Maxilla.r", "Maxilla.l"], ["Vomer", "Sphenoid bone"],
-                     ["Ethmoid bone"], ["Frontal bone"]], "color": [0.2, 0.65, 1.0], "strength": 2.2, "width": 0.26})
+    shift=(110, 520), pointer="Answer in caption")
 
+# --- why yawns spread (rebuilt Dec 20): the yawn itself, on the airway model (tongue, soft palate, larynx, windpipe)
+# with the skull from the head model around it: frame 0 is the widest point, the jaw closing with a breath out, a
+# beat shut, then the long, slow opening with air rushing in over the tongue and down the windpipe, the soft palate
+# lifting and the tongue dropping with the jaw. The hook is a dare, not a claim.
 CONDYLES = [0.0, -0.0071, 1.5736]  # the mandible's two condyles (x +-0.0434), measured Dec 19: the jaw hinges here
+AIR_PARTS = ["Trachea", "Thyroid cartilage", "Cricoid cartilage", "Epiglottis", "Hyoid bone", "Tongue",
+             "Arytenoid cartilage.l", "Arytenoid cartilage.r", "Median thyrohyoid ligament", "Soft palate",
+             "Uvula of palate", "Oesophagus", "Mandible"]  # as scripts/emergency_bank.py, without the neck bones
+AIR_TISSUE = {"Trachea": "trachea", "Thyroid cartilage": "cartilage", "Cricoid cartilage": "cartilage",
+              "Epiglottis": "mucosa", "Hyoid bone": "bone", "Tongue": "tongue", "Arytenoid cartilage.l": "cartilage",
+              "Arytenoid cartilage.r": "cartilage", "Median thyrohyoid ligament": "cartilage", "Soft palate": "mucosa",
+              "Uvula of palate": "mucosa", "Oesophagus": "esophagus", "Mandible": "bone"}
+AIR_ALPHA = {"Trachea": 0.5, "Thyroid cartilage": 0.45, "Cricoid cartilage": 0.5, "Median thyrohyoid ligament": 0.4,
+             "Hyoid bone": 0.5}
+AIRWAY = [{"xyz": [0, -0.074, 1.549]}, {"xyz": [0, -0.05, 1.551]}, {"xyz": [0, -0.026, 1.546]},
+          {"xyz": [0, -0.012, 1.533]}, {"xyz": [0, -0.011, 1.514]}, {"xyz": [0, -0.013, 1.496]},
+          {"xyz": [0, -0.016, 1.479]}, {"xyz": [0, -0.012, 1.466]}, {"centre": "Trachea", "z": [1.455, 1.37], "n": 8}]
+AIRWAY_OUT = [{"centre": "Trachea", "z": [1.37, 1.455], "n": 8}] + AIRWAY[-2::-1]
+SKULL = [n for n in FREEZE_PARTS]  # the head model's bones but the jaw (the airway model's mandible moves)
+JAW = [[0, 34.0], [1.6, 5.0], [2.2, 0.0], [2.8, 6.0], [L, 34.0]]  # degrees open: widest at frame 0
+
+
+def jaw(scale, slide=(0.0, 0.0)):
+    return phase([[t, round(a * scale, 3), 0, 0, 0, round(slide[0] * a / 34, 5), round(slide[1] * a / 34, 5)]
+                  for t, a in JAW])
+
+
 YAWN = loop(
-    "yawns-contagious", "Why are yawns contagious? ↓",
-    {"model": "head", "parts": ["Frontal bone", "Parietal bone.r", "Parietal bone.l", "Temporal bone.r",
-                                "Temporal bone.l", "Occipital bone", "Sphenoid bone", "Ethmoid bone", "Zygomatic bone.r",
-                                "Zygomatic bone.l", "Maxilla.r", "Maxilla.l", "Nasal bone.r", "Nasal bone.l",
-                                "Palatine bone.r", "Palatine bone.l", "Vomer", "Lacrimal bone.r", "Lacrimal bone.l",
-                                "Mandible"],
-     "orient": [0, 0, 50], "frame": [[-0.075, -0.105, 1.49], [0.075, 0.105, 1.71]], "lit": ["Mandible"],
-     "pin": {"xyz": CONDYLES}, "zoom": 0.9},
-    {"zoom": 0.86, "focus": [0.0, -0.02, 1.59], "turn": [0, 10, 1]},
+    "yawns-contagious", "Try not to yawn. Why are yawns contagious? ↓",
+    {"model": "airway", "parts": AIR_PARTS, "orient": [0, 0, 55], "frame": [[-0.07, -0.11, 1.36], [0.07, 0.06, 1.70]],
+     "smooth": ["Tongue"], "pin": {"xyz": CONDYLES}, "zoom": 0.9,
+     "organ": {
+         "tissue": AIR_TISSUE, "alpha": AIR_ALPHA, "clip": {"Oesophagus": 1.36},
+         "also": [{"model": "head", "parts": SKULL, "kind": "bone"}],
+         "flows": [{"name": "Air in", "kind": "air", "path": AIRWAY, "n": 60, "size": 0.0015, "spread": 0.003,
+                    "open_end": True, "v": [[0, 0.09]], "period": L,
+                    "show": cyc([[0, 1.0], [0.9, 1.0], [1.5, 0.0], [2.6, 0.0], [3.2, 1.0], [L, 1.0]])},
+                   {"name": "Air out", "kind": "air", "path": AIRWAY_OUT, "n": 40, "size": 0.0012, "spread": 0.003,
+                    "v": [[0, 0.12]], "period": L, "strength": 3.0,
+                    "show": cyc([[0, 0.0], [0.8, 0.0], [1.2, 1.0], [2.2, 1.0], [2.8, 0.0], [L, 0.0]])}],
+         "glow": [{"parts": ["Trachea"], "color": [0.4, 0.8, 1.0],
+                   "keys": cyc([[0, 0.6], [1.2, 0.15], [2.8, 0.0], [L, 0.6]])}]},
+     "flares": [{"parts": ["Mandible"], "color": [1.0, 0.8, 0.2], "strength": 1.2,
+                 "keys": cyc([[0, 0.8], [1.6, 0.1], [3.0, 0.0], [L, 0.8]])}]},
+    {"zoom": 1.3, "track": [[0, 0.0, -0.05, 1.54], [0.5, 0.0, -0.035, 1.51], [1, 0.0, -0.05, 1.54]]},
     {"lists": [{"items": [
          "Seeing someone yawn can make you yawn",
          "Scientists still don't know exactly why it spreads",
@@ -691,10 +823,11 @@ YAWN = loop(
     "their yawns. Psych and A&P students get the social-bonding and brain-cooling ideas, honestly hedged.",
     ["https://pmc.ncbi.nlm.nih.gov/articles/PMC3233580", "https://today.uconn.edu/2010/09/when-yawning-isnt-contagious",
      "https://www.scientificamerican.com/blog/thoughtful-animal/searching-for-the-social-in-contagious-yawning/"],
-    shift=(110, 330),
-    moves=[{"parts": ["Mandible"], "pivot": {"xyz": CONDYLES}, "cycles": 1,
-            "keys": [[0, 0, 0, 0, 0, 0, 0], [0.42, 26, 0, 0, 0, -0.004, -0.002],  # no holds: always moving (Dec 20)
-                     [0.68, 22, 0, 0, 0, -0.0034, -0.0017], [1, 0, 0, 0, 0, 0, 0]]}])
+    shift=(0, 480), pointer="Answer in caption",
+    moves=[{"parts": ["Mandible"], "pivot": {"xyz": CONDYLES}, "cycles": 1, "keys": jaw(1.0, (-0.006, -0.003))},
+           {"parts": ["Tongue"], "pivot": {"xyz": CONDYLES}, "cycles": 1, "keys": jaw(0.55, (-0.003, -0.0015))},
+           {"parts": ["Soft palate", "Uvula of palate"], "pivot": {"xyz": [0.0, -0.040, 1.548]}, "cycles": 1,
+            "keys": jaw(12 / 34)}])
 
 LOOPS = [STOMACH, FREEZE, YAWN]
 
