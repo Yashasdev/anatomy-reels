@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T17:45:25+00:00",
+ "generated_at": "2026-12-20T18:19:32+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50658603430",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -9,9 +9,9 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 58,
- "total": 313,
- "posted": 255,
+ "unused": 55,
+ "total": 315,
+ "posted": 260,
  "ramp": [
   [
    0,
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 126
+   "posted": 128
   }
  },
  "banks": {
@@ -71,15 +71,15 @@
   },
   "spine": {
    "total": 14,
-   "unused": 5
+   "unused": 4
   },
   "hand": {
    "total": 16,
-   "unused": 7
+   "unused": 6
   },
   "shoulder": {
    "total": 7,
-   "unused": 7
+   "unused": 6
   },
   "foot": {
    "total": 4,
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-20",
    "until": "2026-12-24",
-   "left": 53,
+   "left": 52,
    "make_more": false
   },
   {
@@ -116,7 +116,7 @@
    ],
    "date": "2026-12-20",
    "until": "2026-12-24",
-   "left": 11,
+   "left": 10,
    "make_more": false
   },
   {
@@ -135,87 +135,6 @@
   }
  ],
  "posts": [
-  {
-   "slot": "2026-12-15T12:30:00-05:00",
-   "day": 226,
-   "id": "fmt-types-47",
-   "organ": null,
-   "title": "Cervical, thoracic, lumbar: 7 spine parts you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-15-1230-fmt-types-47.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-15T16:00:00-05:00",
-   "day": 227,
-   "id": "fmt-types-71",
-   "organ": null,
-   "title": "Pitcher's elbow vs tennis elbow: 6 elbow facts you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-15-1600-fmt-types-71.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-15T18:00:00-05:00",
-   "day": 228,
-   "id": "fmt-types-90",
-   "organ": null,
-   "title": "Varus vs valgus: 7 parts you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-15-1800-fmt-types-90.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-15T20:00:00-05:00",
-   "day": 229,
-   "id": "fmt-types-100",
-   "organ": null,
-   "title": "Top 5 sports hardest on your lower back (our ranking)",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-15-2000-fmt-types-100.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-16T09:30:00-05:00",
-   "day": 230,
-   "id": "thigh-09",
-   "organ": "thigh",
-   "title": "Leg Muscles",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-16-0930-thigh-09.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
   {
    "slot": "2026-12-16T12:30:00-05:00",
    "day": 231,
@@ -603,6 +522,72 @@
    "organ": null,
    "title": "Your funny bone isn't a bone: it's a nerve",
    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-0930-fmt-types-106.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-21T12:30:00-05:00",
+   "day": 256,
+   "id": "fmt-diagnose-31",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-1230-fmt-diagnose-31.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-21T16:00:00-05:00",
+   "day": 257,
+   "id": "fmt-types-60",
+   "organ": null,
+   "title": "Medial vs lateral: 6 direction traps you'll never fall for again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-1600-fmt-types-60.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-21T18:00:00-05:00",
+   "day": 258,
+   "id": "spine-10",
+   "organ": "spine",
+   "title": "The Spine",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-1800-spine-10.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-21T20:00:00-05:00",
+   "day": 259,
+   "id": "hand-10",
+   "organ": "hand",
+   "title": "The Hand",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-2000-hand-10.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-22T09:30:00-05:00",
+   "day": 260,
+   "id": "shoulder-01",
+   "organ": "shoulder",
+   "title": "The Shoulder",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-0930-shoulder-01.mp4",
    "platforms": [
     "instagram",
     "tiktok"
