@@ -125,7 +125,13 @@ def ledger_lines() -> list[dict]:
 
 # --- the queue ------------------------------------------------------------------------------------------------
 def jobs() -> list[dict]:
-    return read_json(QUEUE, [])
+    """The queue, with missing fields filled in: a job added by hand without "tries" crashed every pass from Dec 20 to
+    Dec 21, 2026, so no quiz slot was swapped for 30 hours."""
+    js = read_json(QUEUE, [])
+    for j in js:
+        j.setdefault("tries", 0)
+        j.setdefault("status", "waiting")
+    return js
 
 
 def save_jobs(js: list[dict]) -> None:
@@ -575,6 +581,21 @@ def is_sports(v: dict) -> bool:
     return t.startswith("top 5") and bool(re.search(r"\bsports?\b|athlete", t))
 
 
+def slot_goal(slot: str) -> str | None:
+    """settings.json "slot_goals" {"from", "until", "goals": {"09:30": "study", ...}}: which kind of video a slot wants
+    in that window (the Dec 22-30, 2026 3-a-day test: two study slots and one reach slot on Instagram)."""
+    sg = decisions().get("slot_goals") or {}
+    at = datetime.fromisoformat(slot).astimezone(TZ)
+    if not sg or not sg.get("from", "") <= at.date().isoformat() <= sg.get("until", "9999"):
+        return None
+    return (sg.get("goals") or {}).get(f"{at:%H:%M}")
+
+
+def goal_fits(h: dict, v: dict) -> bool:
+    want = slot_goal(h["slot"])
+    return want is None or v.get("_goal", v.get("goal", "reach")) == want
+
+
 def quiz_fallback(vids: list[dict], hist: list[dict], now: datetime, taken: set[str]) -> list[tuple[str, str]]:
     """Every queued quiz slot 2+ hours away that nothing else filled gets the next ready studio video (vids is already
     in priority order: hot, value, release), whatever the day's mix: a quiz is the one format that never wins.
@@ -584,7 +605,8 @@ def quiz_fallback(vids: list[dict], hist: list[dict], now: datetime, taken: set[
         at = datetime.fromisoformat(h["slot"])
         if h.get("kind") in series.SERIES or h.get("notify") or h["slot"] in taken or at <= now + PROMOTE_LEAD:
             continue
-        v = next((v for v in vids if v["id"] not in used), None)
+        free_v = [v for v in vids if v["id"] not in used]
+        v = next((v for v in free_v if goal_fits(h, v)), None) or next(iter(free_v), None)
         if not v:
             break
         used.add(v["id"])
@@ -636,7 +658,7 @@ def pick_slots(videos: list[dict], hist: list[dict], now: datetime, pending: dic
     for v in videos:
         local = lambda h: datetime.fromisoformat(h["slot"]).astimezone(TZ)  # noqa: E731
         options = [h for h in free if on_day.get((h["slot"][:10], v["_fmt"]), 0) < (5 if mix else 2)
-                   and not (is_exp(v) and h["slot"][:10] in exp_days) and mix_ok(h, v)]
+                   and not (is_exp(v) and h["slot"][:10] in exp_days) and mix_ok(h, v) and goal_fits(h, v)]
         if v["_fmt"] == "deepdive":
             options = sorted(options, key=lambda h: (f"{local(h):%H:%M}" not in dd, h["slot"]))
         elif deepdive_coming:

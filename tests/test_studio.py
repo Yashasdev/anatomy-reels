@@ -310,3 +310,19 @@ def test_render_order_lets_later_jobs_jump_ahead(monkeypatch):
                {"id": "fmt-types-133", "kind": "types"}]
     assert studio.next_job(waiting, 5.0, {"deepdive": 9.0})["id"] == "fmt-types-133"
     assert studio.next_job(waiting[:2], 5.0, {"deepdive": 9.0})["id"] == "fmt-types-128"
+
+
+def test_slot_goals_and_the_instagram_window(monkeypatch):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from anatomy import publish
+    monkeypatch.setattr(studio, "decisions", lambda: {"slot_goals": {"from": "2026-12-22", "until": "2026-12-30",
+                                                                    "goals": {"20:00": "reach"}}})
+    hist = [quiz("2026-12-22T20:00:00-05:00", "foot-01")]
+    vids = [{"id": "a", "_fmt": "types", "_goal": "study"}, {"id": "b", "_fmt": "types", "_goal": "reach"}]
+    assert studio.quiz_fallback(vids, hist, NOW, set()) == [("2026-12-22T20:00:00-05:00", "b")]
+    tz = ZoneInfo("America/New_York")
+    assert "instagram" not in publish.platforms_for(datetime(2026, 12, 23, 16, 0, tzinfo=tz))
+    assert "instagram" in publish.platforms_for(datetime(2026, 12, 23, 12, 30, tzinfo=tz))
+    assert "instagram" in publish.platforms_for(datetime(2026, 12, 31, 16, 0, tzinfo=tz))
+    assert "tiktok" in publish.platforms_for(datetime(2026, 12, 23, 16, 0, tzinfo=tz))
