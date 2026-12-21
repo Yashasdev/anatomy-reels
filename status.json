@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-21T02:43:54+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50716245824",
+ "generated_at": "2026-12-21T11:15:19+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50788327164",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -94,14 +94,14 @@
   {
    "series": "types",
    "kind": "formats",
-   "post": "fmt-types-111",
-   "views": 34843,
-   "baseline": 525,
+   "post": "fmt-types-109",
+   "views": 837,
+   "baseline": 514,
    "by": [
-    "views"
+    "shares"
    ],
-   "date": "2026-12-20",
-   "until": "2026-12-24",
+   "date": "2026-12-21",
+   "until": "2026-12-25",
    "left": 52,
    "make_more": false
   },
@@ -608,10 +608,10 @@
   }
  ],
  "metrics": {
-  "updated_at": "2026-12-21T02:43:53Z",
+  "updated_at": "2026-12-21T11:15:17Z",
   "totals": {
-   "views": 8573692,
-   "reactions": 373876,
+   "views": 8573708,
+   "reactions": 373877,
    "comments": 8835,
    "shares": 44768,
    "saves": 29357
@@ -634,7 +634,7 @@
    {
     "platform": "youtube",
     "posts": 142,
-    "views": 75614,
+    "views": 75630,
     "watched": null,
     "watch_samples": 0
    }
