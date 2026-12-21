@@ -312,17 +312,23 @@ def test_render_order_lets_later_jobs_jump_ahead(monkeypatch):
     assert studio.next_job(waiting[:2], 5.0, {"deepdive": 9.0})["id"] == "fmt-types-128"
 
 
-def test_slot_goals_and_the_instagram_window(monkeypatch):
+def test_the_3_a_day_test_is_one_switch(monkeypatch):
     from datetime import datetime
     from zoneinfo import ZoneInfo
     from anatomy import publish
-    monkeypatch.setattr(studio, "decisions", lambda: {"slot_goals": {"from": "2026-12-22", "until": "2026-12-30",
-                                                                    "goals": {"20:00": "reach"}}})
-    hist = [quiz("2026-12-22T20:00:00-05:00", "foot-01")]
-    vids = [{"id": "a", "_fmt": "types", "_goal": "study"}, {"id": "b", "_fmt": "types", "_goal": "reach"}]
-    assert studio.quiz_fallback(vids, hist, NOW, set()) == [("2026-12-22T20:00:00-05:00", "b")]
     tz = ZoneInfo("America/New_York")
+    on = {"enabled": True, "from": "2026-12-22", "until": "2026-12-30", "instagram_slots": ["09:30", "12:30", "20:00"],
+          "goals": {"09:30": "study", "12:30": "study", "20:00": "sports"}}
+    for cfg in (publish.CONFIG, studio.CONFIG):
+        monkeypatch.setitem(cfg, "test_3_a_day_sports", on)
+    hist = [quiz("2026-12-22T20:00:00-05:00", "foot-01")]
+    vids = [{"id": "a", "_fmt": "types", "_goal": "reach", "title": "Every way you can hurt your knee"},
+            {"id": "b", "_fmt": "types", "_goal": "study", "sports": True, "title": "Guess the sport from the injury"}]
+    assert studio.quiz_fallback(vids, hist, NOW, set()) == [("2026-12-22T20:00:00-05:00", "b")]
     assert "instagram" not in publish.platforms_for(datetime(2026, 12, 23, 16, 0, tzinfo=tz))
-    assert "instagram" in publish.platforms_for(datetime(2026, 12, 23, 12, 30, tzinfo=tz))
-    assert "instagram" in publish.platforms_for(datetime(2026, 12, 31, 16, 0, tzinfo=tz))
     assert "tiktok" in publish.platforms_for(datetime(2026, 12, 23, 16, 0, tzinfo=tz))
+    assert "instagram" in publish.platforms_for(datetime(2026, 12, 31, 16, 0, tzinfo=tz))
+    for cfg in (publish.CONFIG, studio.CONFIG):  # switched off: everything is as before the test
+        monkeypatch.setitem(cfg, "test_3_a_day_sports", {**on, "enabled": False})
+    assert "instagram" in publish.platforms_for(datetime(2026, 12, 23, 16, 0, tzinfo=tz))
+    assert studio.slot_goal("2026-12-22T20:00:00-05:00") is None
