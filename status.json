@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-21T22:32:27+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50915263301",
+ "generated_at": "2026-12-21T22:45:38+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50917709199",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -109,7 +109,7 @@
    "series": "diagnose",
    "kind": "formats",
    "post": "fmt-diagnose-30",
-   "views": 1577,
+   "views": 1587,
    "baseline": 1617,
    "by": [
     "shares"
@@ -473,7 +473,11 @@
     "tiktok",
     "youtube"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok",
+    "youtube"
+   ]
   },
   {
    "slot": "2026-12-21T18:00:00-05:00",
@@ -595,32 +599,32 @@
   }
  ],
  "metrics": {
-  "updated_at": "2026-12-21T20:28:01Z",
+  "updated_at": "2026-12-21T22:45:37Z",
   "totals": {
-   "views": 8667010,
-   "reactions": 376988,
-   "comments": 9020,
-   "shares": 45194,
-   "saves": 29558
+   "views": 8672093,
+   "reactions": 377083,
+   "comments": 9021,
+   "shares": 45203,
+   "saves": 29577
   },
   "by_platform": [
    {
     "platform": "instagram",
-    "posts": 254,
-    "views": 3796705,
+    "posts": 255,
+    "views": 3801788,
     "watched": 23.5,
-    "watch_samples": 215
+    "watch_samples": 216
    },
    {
     "platform": "tiktok",
-    "posts": 256,
+    "posts": 257,
     "views": 4794612,
     "watched": 21.9,
-    "watch_samples": 233
+    "watch_samples": 234
    },
    {
     "platform": "youtube",
-    "posts": 142,
+    "posts": 143,
     "views": 75693,
     "watched": null,
     "watch_samples": 0
