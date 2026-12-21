@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-21T22:20:17+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50905480335",
+ "generated_at": "2026-12-21T22:31:01+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50914875981",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -9,8 +9,8 @@
   "youtube"
  ],
  "per_day": 5,
- "unused": 53,
- "total": 319,
+ "unused": 57,
+ "total": 323,
  "posted": 266,
  "ramp": [
   [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 131
+   "posted": 135
   }
  },
  "banks": {
@@ -75,19 +75,19 @@
   },
   "hand": {
    "total": 16,
-   "unused": 6
+   "unused": 7
   },
   "shoulder": {
    "total": 7,
-   "unused": 6
+   "unused": 7
   },
   "foot": {
    "total": 4,
-   "unused": 3
+   "unused": 4
   },
   "neck": {
    "total": 4,
-   "unused": 3
+   "unused": 4
   }
  },
  "hot": [
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-21",
    "until": "2026-12-25",
-   "left": 50,
+   "left": 45,
    "make_more": false
   },
   {
@@ -116,7 +116,7 @@
    ],
    "date": "2026-12-20",
    "until": "2026-12-24",
-   "left": 9,
+   "left": 10,
    "make_more": false
   },
   {
@@ -491,10 +491,10 @@
   {
    "slot": "2026-12-21T20:00:00-05:00",
    "day": 259,
-   "id": "hand-10",
-   "organ": "hand",
-   "title": "The Hand",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-2000-hand-10.mp4",
+   "id": "fmt-types-148",
+   "organ": null,
+   "title": "6 basic movements of your shoulder, and a main muscle behind each",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-2000-fmt-types-148.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -504,10 +504,10 @@
   {
    "slot": "2026-12-22T09:30:00-05:00",
    "day": 260,
-   "id": "shoulder-01",
-   "organ": "shoulder",
-   "title": "The Shoulder",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-0930-shoulder-01.mp4",
+   "id": "fmt-types-149",
+   "organ": null,
+   "title": "One way surgeons fix a broken forearm bone in 7 steps",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-0930-fmt-types-149.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -517,10 +517,10 @@
   {
    "slot": "2026-12-22T12:30:00-05:00",
    "day": 261,
-   "id": "fmt-types-61",
+   "id": "fmt-types-99",
    "organ": null,
-   "title": "Sagittal vs coronal: 6 plane tricks you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-1230-fmt-types-61.mp4",
+   "title": "Every way you can hurt your knee, part 3: 5 more",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-1230-fmt-types-99.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -530,10 +530,10 @@
   {
    "slot": "2026-12-22T16:00:00-05:00",
    "day": 262,
-   "id": "fmt-diagnose-32",
+   "id": "fmt-types-140",
    "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-1600-fmt-diagnose-32.mp4",
+   "title": "Guess the sport from the injury, round 3: 5 more",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-1600-fmt-types-140.mp4",
    "platforms": [
     "instagram",
     "tiktok",
@@ -557,10 +557,10 @@
   {
    "slot": "2026-12-22T20:00:00-05:00",
    "day": 264,
-   "id": "foot-01",
-   "organ": "foot",
-   "title": "The Foot",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-2000-foot-01.mp4",
+   "id": "fmt-types-139",
+   "organ": null,
+   "title": "Guess the sport from the injury, round 2: 5 more",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-2000-fmt-types-139.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -570,10 +570,10 @@
   {
    "slot": "2026-12-23T09:30:00-05:00",
    "day": 265,
-   "id": "neck-01",
-   "organ": "neck",
-   "title": "The Neck",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-0930-neck-01.mp4",
+   "id": "fmt-types-147",
+   "organ": null,
+   "title": "6 types of joints, and how each one moves",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-0930-fmt-types-147.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -583,10 +583,10 @@
   {
    "slot": "2026-12-23T12:30:00-05:00",
    "day": 266,
-   "id": "fmt-types-62",
+   "id": "fmt-types-103",
    "organ": null,
-   "title": "Surgical vs anatomical neck: 10 arm bone landmarks in 6 steps you'll never mix up",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-1230-fmt-types-62.mp4",
+   "title": "How doctors rebuild a torn ACL in 6 steps",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-1230-fmt-types-103.mp4",
    "platforms": [
     "instagram",
     "tiktok"
