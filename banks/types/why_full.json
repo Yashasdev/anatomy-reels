@@ -1,0 +1,4251 @@
+[
+ {
+  "id": "fmt-types-150",
+  "scene": "parts",
+  "for": "Everyone (watching a yawn makes people yawn, and they say so in the comments): they send it to the friend who always catches their yawns. Psych and A&P students get the inside of a yawn plus the contagion ideas, honestly hedged as unsolved.",
+  "title": "Why are yawns contagious?",
+  "question": "Send this to the friend who always yawns when you do.",
+  "hook": "Why are yawns contagious? Watch one from the inside.",
+  "hook_title": "WHY ARE YAWNS CONTAGIOUS?",
+  "intro": "Here's what's happening inside.",
+  "flash": [
+   "why"
+  ],
+  "flash_single": true,
+  "flash_close": true,
+  "flash_mystery": [
+   "why"
+  ],
+  "types": [
+   {
+    "name": "why",
+    "label": "",
+    "chart": [
+     "Yawns"
+    ],
+    "sound": "none",
+    "lines": [
+     "In a yawn, your jaw opens wide.",
+     "Your tongue pulls back and down, and your soft palate lifts.",
+     "Your throat opens up, and you take a long, deep breath in.",
+     "Then you breathe out, and the yawn ends.",
+     "Why we yawn at all is debated.",
+     "One idea is that it helps cool the brain.",
+     "The stranger part: seeing someone yawn can make you yawn.",
+     "Scientists still don't know exactly why a yawn spreads.",
+     "One popular idea is social bonding and empathy, but studies disagree.",
+     "Some studies found yawns spread more among family and friends.",
+     "Young children rarely catch yawns.",
+     "It becomes more common from around age four.",
+     "Chimpanzees catch yawns too.",
+     "And some studies found dogs catch human yawns."
+    ],
+    "show": {
+     "model": "airway",
+     "parts": [
+      "Trachea",
+      "Thyroid cartilage",
+      "Cricoid cartilage",
+      "Epiglottis",
+      "Hyoid bone",
+      "Tongue",
+      "Arytenoid cartilage.l",
+      "Arytenoid cartilage.r",
+      "Median thyrohyoid ligament",
+      "Soft palate",
+      "Uvula of palate",
+      "Oesophagus",
+      "Mandible"
+     ],
+     "orient": [0, 0, 55],
+     "frame": [
+      [-0.07, -0.11, 1.36],
+      [0.07, 0.06, 1.7]
+     ],
+     "smooth": [
+      "Tongue"
+     ],
+     "pin": {
+      "xyz": [0.0, -0.0071, 1.5736]
+     },
+     "focus": {
+      "xyz": [0.0, -0.05, 1.54]
+     },
+     "zoom": 1.15,
+     "chart_t": 1.0,
+     "clear_parts": [
+      "Mandible"
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Mandible"
+       ],
+       "pivot": {
+        "xyz": [0.0, -0.0071, 1.5736]
+       },
+       "keys": [
+        [0, 0.0, 0, 0, 0, -0.0, -0.0],
+        [
+         "L1+0.35",
+         0.0,
+         0,
+         0,
+         0,
+         -0.0,
+         -0.0
+        ],
+        [
+         "L1+2",
+         34.0,
+         0,
+         0,
+         0,
+         -0.006,
+         -0.003
+        ],
+        [
+         "L4+0.5",
+         34.0,
+         0,
+         0,
+         0,
+         -0.006,
+         -0.003
+        ],
+        [
+         "E4+0.2",
+         0.0,
+         0,
+         0,
+         0,
+         -0.0,
+         -0.0
+        ],
+        [
+         "L7+0.35",
+         0.0,
+         0,
+         0,
+         0,
+         -0.0,
+         -0.0
+        ],
+        [
+         "L7+1.9",
+         34.0,
+         0,
+         0,
+         0,
+         -0.006,
+         -0.003
+        ],
+        [
+         "L8+0.3",
+         34.0,
+         0,
+         0,
+         0,
+         -0.006,
+         -0.003
+        ],
+        [
+         "L8+1.8",
+         0.0,
+         0,
+         0,
+         0,
+         -0.0,
+         -0.0
+        ],
+        [
+         "L13+0.3",
+         0.0,
+         0,
+         0,
+         0,
+         -0.0,
+         -0.0
+        ],
+        [
+         "L13+1.7",
+         34.0,
+         0,
+         0,
+         0,
+         -0.006,
+         -0.003
+        ],
+        [
+         "E14",
+         34.0,
+         0,
+         0,
+         0,
+         -0.006,
+         -0.003
+        ],
+        [
+         "E14+1.6",
+         0.0,
+         0,
+         0,
+         0,
+         -0.0,
+         -0.0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Tongue"
+       ],
+       "pivot": {
+        "xyz": [0.0, -0.0071, 1.5736]
+       },
+       "keys": [
+        [0, 0.0, 0, 0, 0, 0, 0],
+        [
+         "L1+1.2",
+         0.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "L2+1.4",
+         18.7,
+         0,
+         0,
+         0,
+         -0.003,
+         -0.0015
+        ],
+        [
+         "L4+0.5",
+         18.7,
+         0,
+         0,
+         0,
+         -0.003,
+         -0.0015
+        ],
+        [
+         "E4+0.2",
+         0.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "L7+0.35",
+         0.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "L7+1.9",
+         18.7,
+         0,
+         0,
+         0,
+         -0.003,
+         -0.0015
+        ],
+        [
+         "L8+0.3",
+         18.7,
+         0,
+         0,
+         0,
+         -0.003,
+         -0.0015
+        ],
+        [
+         "L8+1.8",
+         0.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "L13+0.3",
+         0.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "L13+1.7",
+         18.7,
+         0,
+         0,
+         0,
+         -0.003,
+         -0.0015
+        ],
+        [
+         "E14",
+         18.7,
+         0,
+         0,
+         0,
+         -0.003,
+         -0.0015
+        ],
+        [
+         "E14+1.6",
+         0.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Soft palate",
+        "Uvula of palate"
+       ],
+       "pivot": {
+        "xyz": [0.0, -0.04, 1.548]
+       },
+       "keys": [
+        [0, 0.0, 0, 0, 0, 0, 0],
+        [
+         "L2+0.8",
+         0.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "L2+2.4",
+         12.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "L4+0.5",
+         12.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "E4+0.2",
+         0.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "L7+0.35",
+         0.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "L7+1.9",
+         12.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "L8+0.3",
+         12.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "L8+1.8",
+         0.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "L13+0.3",
+         0.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "L13+1.7",
+         12.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "E14",
+         12.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "E14+1.6",
+         0.0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "flares": [
+      {
+       "parts": [
+        "Mandible"
+       ],
+       "color": [1.0, 0.8, 0.2],
+       "strength": 1.2,
+       "keys": [
+        [0, 0.0],
+        [
+         "L1+0.3",
+         0.0
+        ],
+        [
+         "L1+1",
+         0.8
+        ],
+        [
+         "L2",
+         0.0
+        ],
+        [
+         "L7+0.3",
+         0.0
+        ],
+        [
+         "L7+1",
+         1.0
+        ],
+        [
+         "L8+1.8",
+         0.0
+        ],
+        [
+         "L13+0.2",
+         0.0
+        ],
+        [
+         "L13+0.9",
+         1.0
+        ],
+        [
+         "E14+1.6",
+         0.0
+        ]
+       ]
+      }
+     ],
+     "cam": [
+      [
+       -0.45,
+       1.35,
+       -16,
+       [0.0, -0.05, 1.54]
+      ],
+      [
+       "L1+0.9",
+       1.1,
+       -8,
+       [0.0, -0.05, 1.54]
+      ],
+      [
+       "E1",
+       0.9,
+       0,
+       [0.0, -0.04, 1.55]
+      ],
+      [
+       "L2+1.2",
+       0.78,
+       8,
+       [0.0, -0.035, 1.55]
+      ],
+      [
+       "E2",
+       0.8,
+       12,
+       [0.0, -0.035, 1.55]
+      ],
+      [
+       "L3+1",
+       0.85,
+       16,
+       [0.0, -0.013, 1.49]
+      ],
+      [
+       "E3",
+       0.95,
+       20,
+       [0.0, -0.012, 1.43]
+      ],
+      [
+       "L4+1.2",
+       1.0,
+       14,
+       [0.0, -0.012, 1.43]
+      ],
+      [
+       "E4",
+       1.25,
+       4,
+       [0.0, -0.05, 1.54]
+      ],
+      [
+       "L5+0.8",
+       1.4,
+       -6,
+       [0.0, -0.02, 1.57]
+      ],
+      [
+       "L6+1",
+       1.5,
+       -14,
+       [0.0, -0.02, 1.57]
+      ],
+      [
+       "L7+1",
+       1.3,
+       -20,
+       [0.0, -0.05, 1.54]
+      ],
+      [
+       "L8+1.5",
+       1.4,
+       -6,
+       [0.0, -0.02, 1.57]
+      ],
+      [
+       "L9+1.5",
+       1.5,
+       10,
+       [0.0, -0.02, 1.57]
+      ],
+      [
+       "L10+1.5",
+       1.45,
+       22,
+       [0.0, -0.02, 1.57]
+      ],
+      [
+       "L12+0.6",
+       1.5,
+       26,
+       [0.0, -0.02, 1.57]
+      ],
+      [
+       "L13+1",
+       1.2,
+       26,
+       [0.0, -0.05, 1.54]
+      ],
+      [
+       "E14",
+       1.3,
+       20,
+       [0.0, -0.05, 1.54]
+      ],
+      [
+       "END+4",
+       1.4,
+       10,
+       [0.0, -0.02, 1.57]
+      ]
+     ],
+     "flash_window": [
+      "L1+0.2",
+      "L3+0.9"
+     ],
+     "organ": {
+      "tissue": {
+       "Trachea": "trachea",
+       "Thyroid cartilage": "cartilage",
+       "Cricoid cartilage": "cartilage",
+       "Epiglottis": "mucosa",
+       "Hyoid bone": "bone",
+       "Tongue": "tongue",
+       "Arytenoid cartilage.l": "cartilage",
+       "Arytenoid cartilage.r": "cartilage",
+       "Median thyrohyoid ligament": "cartilage",
+       "Soft palate": "mucosa",
+       "Uvula of palate": "mucosa",
+       "Oesophagus": "esophagus",
+       "Mandible": "bone"
+      },
+      "alpha": {
+       "Trachea": 0.5,
+       "Thyroid cartilage": 0.45,
+       "Cricoid cartilage": 0.5,
+       "Median thyrohyoid ligament": 0.4,
+       "Hyoid bone": 0.5
+      },
+      "clip": {
+       "Oesophagus": 1.36
+      },
+      "also": [
+       {
+        "model": "head",
+        "parts": [
+         "Frontal bone",
+         "Parietal bone.r",
+         "Parietal bone.l",
+         "Temporal bone.r",
+         "Temporal bone.l",
+         "Occipital bone",
+         "Sphenoid bone",
+         "Ethmoid bone",
+         "Zygomatic bone.r",
+         "Zygomatic bone.l",
+         "Maxilla.r",
+         "Maxilla.l",
+         "Nasal bone.r",
+         "Nasal bone.l",
+         "Palatine bone.r",
+         "Palatine bone.l",
+         "Vomer",
+         "Lacrimal bone.r",
+         "Lacrimal bone.l"
+        ],
+        "kind": "bone"
+       }
+      ],
+      "flows": [
+       {
+        "name": "Air in",
+        "kind": "air",
+        "path": [
+         {
+          "xyz": [0, -0.074, 1.549]
+         },
+         {
+          "xyz": [0, -0.05, 1.551]
+         },
+         {
+          "xyz": [0, -0.026, 1.546]
+         },
+         {
+          "xyz": [0, -0.012, 1.533]
+         },
+         {
+          "xyz": [0, -0.011, 1.514]
+         },
+         {
+          "xyz": [0, -0.013, 1.496]
+         },
+         {
+          "xyz": [0, -0.016, 1.479]
+         },
+         {
+          "xyz": [0, -0.012, 1.466]
+         },
+         {
+          "centre": "Trachea",
+          "z": [1.455, 1.37],
+          "n": 8
+         }
+        ],
+        "n": 60,
+        "size": 0.0015,
+        "spread": 0.003,
+        "open_end": true,
+        "v": [
+         [0, 0.09]
+        ],
+        "show": [
+         [0, 0.0],
+         [
+          "L3",
+          0.0
+         ],
+         [
+          "L3+0.6",
+          1.0
+         ],
+         [
+          "E3",
+          1.0
+         ],
+         [
+          "E3+0.6",
+          0.0
+         ],
+         [
+          "L7+1.1",
+          0.0
+         ],
+         [
+          "L7+1.7",
+          1.0
+         ],
+         [
+          "L8+0.1",
+          1.0
+         ],
+         [
+          "L8+0.7",
+          0.0
+         ],
+         [
+          "L13+1",
+          0.0
+         ],
+         [
+          "L13+1.6",
+          1.0
+         ],
+         [
+          "E14",
+          1.0
+         ],
+         [
+          "E14+0.7",
+          0.0
+         ]
+        ]
+       },
+       {
+        "name": "Air out",
+        "kind": "air",
+        "path": [
+         {
+          "centre": "Trachea",
+          "z": [1.37, 1.455],
+          "n": 8
+         },
+         {
+          "xyz": [0, -0.012, 1.466]
+         },
+         {
+          "xyz": [0, -0.016, 1.479]
+         },
+         {
+          "xyz": [0, -0.013, 1.496]
+         },
+         {
+          "xyz": [0, -0.011, 1.514]
+         },
+         {
+          "xyz": [0, -0.012, 1.533]
+         },
+         {
+          "xyz": [0, -0.026, 1.546]
+         },
+         {
+          "xyz": [0, -0.05, 1.551]
+         },
+         {
+          "xyz": [0, -0.074, 1.549]
+         }
+        ],
+        "n": 40,
+        "size": 0.0012,
+        "spread": 0.003,
+        "v": [
+         [0, 0.12]
+        ],
+        "strength": 3.0,
+        "show": [
+         [0, 0.0],
+         [
+          "L4",
+          0.0
+         ],
+         [
+          "L4+0.5",
+          1.0
+         ],
+         [
+          "L4+1.9",
+          1.0
+         ],
+         [
+          "E4+0.6",
+          0.0
+         ],
+         [
+          "L8+0.8",
+          0.0
+         ],
+         [
+          "L8+1.3",
+          1.0
+         ],
+         [
+          "L8+2.3",
+          1.0
+         ],
+         [
+          "L8+2.8",
+          0.0
+         ],
+         [
+          "E14+0.4",
+          0.0
+         ],
+         [
+          "E14+0.9",
+          1.0
+         ],
+         [
+          "E14+1.9",
+          0.0
+         ]
+        ]
+       }
+      ],
+      "glow": [
+       {
+        "parts": [
+         "Trachea"
+        ],
+        "color": [0.4, 0.8, 1.0],
+        "keys": [
+         [0, 0.0],
+         [
+          "L3",
+          0.0
+         ],
+         [
+          "L3+0.8",
+          1.0
+         ],
+         [
+          "E3",
+          1.0
+         ],
+         [
+          "L4+1.5",
+          0.0
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "Jaw opens wide",
+        "when": [
+         "L1+0.7",
+         "E1+0.5"
+        ],
+        "pins": [
+         {
+          "xyz": [0.0, -0.0071, 1.5736]
+         }
+        ],
+        "place": [560, 1110],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Soft palate lifts",
+        "when": [
+         "L2+1.4",
+         "E2+0.5"
+        ],
+        "pins": [
+         {
+          "xyz": [0.0, -0.04, 1.548]
+         }
+        ],
+        "place": [430, 1130],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Air pulled in",
+        "when": [
+         "L3+0.9",
+         "E3+0.4"
+        ],
+        "pins": [
+         {
+          "xyz": [0.0, -0.013, 1.49]
+         }
+        ],
+        "place": [620, 1120],
+        "color": [150, 205, 255]
+       },
+       {
+        "text": "One idea:\nit cools the brain",
+        "when": [
+         "L6+0.3",
+         "E6+0.4"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Yawns can spread",
+        "when": [
+         "L7+0.8",
+         "E7+0.4"
+        ],
+        "pins": [],
+        "place": [540, 1120],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Why it spreads:\nstill debated",
+        "when": [
+         "L8+0.5",
+         "E8+0.4"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 140, 120]
+       },
+       {
+        "text": "Popular idea:\nbonding + empathy",
+        "when": [
+         "L9+0.7",
+         "E9+0.4"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Some studies: family and\nfriends catch more",
+        "when": [
+         "L10+0.5",
+         "E10+0.4"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Young kids rarely catch them\n(more common from about age 4)",
+        "when": [
+         "L11+0.3",
+         "E12+0.4"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Chimps catch them too;\ndogs, in some studies",
+        "when": [
+         "L13+0.3",
+         "E14+0.4"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [150, 205, 255]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Send this to the friend who always yawns when you do."
+  ],
+  "end_on_shot": true,
+  "grid_title": "WHY ARE YAWNS CONTAGIOUS?",
+  "why": "A yawn is a wide opening of the jaw with a long, deep breath in, then a shorter breath out (Cleveland Clinic; Walusinski 2012, PMC3534187); the tongue retracts downward, the soft palate rises and the pharynx widens. Why we yawn is debated: brain cooling is one hypothesis. Seeing someone yawn can trigger one; why is not settled (Massen and Gallup 2017: 'inconsistent and inconclusive'; Gallup 2021, PMC8664845: familiarity effects 'mixed'). Social bonding and empathy is a popular idea; some studies found more contagion between kin and friends than strangers (Norscia and Palagi 2011, PMC3233580); chimpanzees catch yawns (PMC2821339) and one study found dogs catch human yawns (PMC2610100), though later work is mixed.",
+  "hashtags": [
+   "#yawn",
+   "#anatomy",
+   "#brain",
+   "#science",
+   "#psychology"
+  ],
+  "sources": [
+   "https://my.clevelandclinic.org/health/body/yawning",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3534187/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3233580",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8664845",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC2821339",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC2610100"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who always yawns when you do 🥱",
+  "music": "ambient-1",
+  "caption_first": "Why are yawns contagious? Scientists still don't know for sure, but here's the inside of a yawn and the best-known ideas 🥱",
+  "caption_extra": "Follow for the next one",
+  "line_gap": 0.3,
+  "caption_clear": true,
+  "skip_intro": true,
+  "series_name": "Why does your body do that?",
+  "experiment": "body mystery",
+  "goal": "study",
+  "value": true,
+  "backdrop": {
+   "light": [
+    [96, 116, 156],
+    [36, 48, 80]
+   ],
+   "dark": [
+    [96, 116, 156],
+    [36, 48, 80]
+   ],
+   "chart": [
+    [96, 116, 156],
+    [36, 48, 80]
+   ]
+  },
+  "stage": {
+   "exposure": -0.9
+  },
+  "speed": 1.05,
+  "hook_speed": 1.1,
+  "end_seconds": 1.5,
+  "hold": true,
+  "draft": "render when the loop trial hits",
+  "loop_of": "loop-why-yawns-contagious"
+ },
+ {
+  "id": "fmt-types-151",
+  "scene": "parts",
+  "for": "Everyone (a stomach growling in a quiet room is universal): they send it to the friend whose stomach always growls in class, and A&P students keep it for peristalsis and the migrating motor complex.",
+  "title": "Why does your stomach growl?",
+  "question": "Send this to the friend whose stomach growls in every quiet class.",
+  "hook": "Why does your stomach growl? Follow a wave through your gut.",
+  "hook_title": "WHY DOES YOUR STOMACH GROWL?",
+  "intro": "Here's what's happening inside.",
+  "flash": [
+   "why"
+  ],
+  "flash_single": true,
+  "flash_close": true,
+  "flash_mystery": [
+   "why"
+  ],
+  "types": [
+   {
+    "name": "why",
+    "label": "",
+    "chart": [
+     "Stomach growl"
+    ],
+    "sound": "none",
+    "lines": [
+     "The walls of your stomach and intestines contain muscle.",
+     "It squeezes in waves, pushing food, fluid and gas along.",
+     "That's called peristalsis.",
+     "Moving gas and fluid are thought to make the rumble.",
+     "Doctors call the rumble [borborygmi](bˌɔːɹbəɹˈɪɡmaɪ).",
+     "It happens hungry or full, but it's usually louder when empty.",
+     "Food in the way can dull the sound.",
+     "Between meals, a wave sweeps through your gut.",
+     "It comes about every hour and a half to two hours.",
+     "It's thought to help clear out leftovers.",
+     "It's called the migrating motor complex.",
+     "The hormone [motilin](moʊtˈɪlɪn) is thought to help start it.",
+     "Eating a meal pauses it.",
+     "A growl doesn't always mean you're hungry.",
+     "It's usually normal. See a doctor if you also have belly pain or vomiting."
+    ],
+    "show": {
+     "model": "abdomen@world",
+     "parts": [
+      "Stomach",
+      "Duodenum"
+     ],
+     "orient": [0, 0, 0],
+     "smooth": [
+      "Stomach",
+      "Duodenum"
+     ],
+     "frame": [
+      [-0.07, -0.09, 1.04],
+      [0.11, 0.02, 1.235]
+     ],
+     "pin": {
+      "xyz": [0.03, -0.05, 1.14]
+     },
+     "focus": {
+      "xyz": [0.02, -0.04, 1.14]
+     },
+     "zoom": 1.0,
+     "chart_t": 1.0,
+     "clear_parts": [],
+     "cam": [
+      [
+       -0.45,
+       1.25,
+       -16,
+       [0.02, -0.04, 1.14]
+      ],
+      [
+       "L1+1.3",
+       0.95,
+       -8,
+       [0.058, -0.04, 1.165]
+      ],
+      [
+       "E1",
+       0.85,
+       0,
+       [0.058, -0.04, 1.165]
+      ],
+      [
+       "L2+0.5",
+       0.72,
+       6,
+       [0.072, -0.035, 1.163]
+      ],
+      [
+       "L2+1.3",
+       0.64,
+       12,
+       [0.0, -0.068, 1.131]
+      ],
+      [
+       "L2+1.9",
+       0.62,
+       16,
+       [-0.042, -0.03, 1.128]
+      ],
+      [
+       "L2+2.5",
+       0.62,
+       10,
+       [-0.045, -0.025, 1.068]
+      ],
+      [
+       "L2+3.3",
+       0.66,
+       2,
+       [0.014, -0.041, 1.088]
+      ],
+      [
+       "L3+0.9",
+       0.9,
+       -6,
+       [-0.03, -0.03, 1.09]
+      ],
+      [
+       "L4+0.2",
+       0.8,
+       -10,
+       [0.072, -0.035, 1.163]
+      ],
+      [
+       "L4+1.129",
+       0.62,
+       -4,
+       [-0.015, -0.062, 1.129]
+      ],
+      [
+       "L4+1.871",
+       0.6,
+       6,
+       [-0.053, -0.018, 1.092]
+      ],
+      [
+       "L4+2.8",
+       0.64,
+       14,
+       [0.014, -0.041, 1.088]
+      ],
+      [
+       "L5+0.6",
+       1.05,
+       18,
+       [0.02, -0.04, 1.14]
+      ],
+      [
+       "E5",
+       1.1,
+       8,
+       [0.02, -0.04, 1.14]
+      ],
+      [
+       "L6+0.3",
+       0.95,
+       -4,
+       [0.058, -0.04, 1.165]
+      ],
+      [
+       "L6+1.543",
+       0.7,
+       0,
+       [0.0, -0.068, 1.131]
+      ],
+      [
+       "L6+2.286",
+       0.66,
+       6,
+       [-0.05, -0.02, 1.112]
+      ],
+      [
+       "L6+3.214",
+       0.7,
+       10,
+       [0.003, -0.041, 1.072]
+      ],
+      [
+       "L7+1.4",
+       1.0,
+       8,
+       [0.02, -0.04, 1.14]
+      ],
+      [
+       "L8+0.3",
+       1.2,
+       12,
+       [0.02, -0.04, 1.14]
+      ],
+      [
+       "L8+0.8",
+       0.9,
+       10,
+       [0.072, -0.035, 1.163]
+      ],
+      [
+       "L8+2.343",
+       0.78,
+       4,
+       [0.0, -0.068, 1.131]
+      ],
+      [
+       "L8+3.886",
+       0.74,
+       -4,
+       [-0.05, -0.02, 1.112]
+      ],
+      [
+       "L8+5.043",
+       0.78,
+       -10,
+       [-0.03, -0.032, 1.056]
+      ],
+      [
+       "L8+6.2",
+       0.84,
+       -14,
+       [0.014, -0.041, 1.088]
+      ],
+      [
+       "L11+0.8",
+       1.15,
+       -8,
+       [0.02, -0.04, 1.14]
+      ],
+      [
+       "L12+1",
+       1.25,
+       6,
+       [0.02, -0.04, 1.14]
+      ],
+      [
+       "L13+0.6",
+       1.0,
+       12,
+       [0.058, -0.04, 1.165]
+      ],
+      [
+       "L14+0.6",
+       1.2,
+       16,
+       [0.02, -0.04, 1.14]
+      ],
+      [
+       "L15+1.5",
+       1.3,
+       14,
+       [0.02, -0.04, 1.14]
+      ],
+      [
+       "END+4",
+       1.35,
+       18,
+       [0.02, -0.04, 1.14]
+      ]
+     ],
+     "flash_window": [
+      "L2+0.3",
+      "L2+3.3"
+     ],
+     "organ": {
+      "tissue": {
+       "Stomach": "mucosa",
+       "Duodenum": "mucosa"
+      },
+      "alpha": {
+       "Stomach": 0.64,
+       "Duodenum": 0.7
+      },
+      "swell": [
+       {
+        "part": "Stomach",
+        "near": [0.072, -0.035, 1.163],
+        "axis": [-0.005, -0.015, -0.047],
+        "radius": 0.05,
+        "half": 0.022,
+        "squeeze": 0.5,
+        "keys": [
+         [0, 0.0],
+         [
+          "L2+0.05",
+          0.0
+         ],
+         [
+          "L2+0.5",
+          1.0
+         ],
+         [
+          "L2+0.95",
+          0.0
+         ],
+         [
+          "L4-0.25",
+          0.0
+         ],
+         [
+          "L4+0.2",
+          1.0
+         ],
+         [
+          "L4+0.65",
+          0.0
+         ],
+         [
+          "L6+0.35",
+          0.0
+         ],
+         [
+          "L6+0.8",
+          1.0
+         ],
+         [
+          "L6+1.25",
+          0.0
+         ],
+         [
+          "L8+0.35",
+          0.0
+         ],
+         [
+          "L8+0.8",
+          1.0
+         ],
+         [
+          "L8+1.25",
+          0.0
+         ]
+        ]
+       },
+       {
+        "part": "Stomach",
+        "near": [0.065, -0.045, 1.143],
+        "axis": [-0.027, -0.023, -0.03],
+        "radius": 0.05,
+        "half": 0.022,
+        "squeeze": 0.5,
+        "keys": [
+         [0, 0.0],
+         [
+          "L2+0.25",
+          0.0
+         ],
+         [
+          "L2+0.7",
+          1.0
+         ],
+         [
+          "L2+1.15",
+          0.0
+         ],
+         [
+          "L4-0.064",
+          0.0
+         ],
+         [
+          "L4+0.386",
+          1.0
+         ],
+         [
+          "L4+0.836",
+          0.0
+         ],
+         [
+          "L6+0.536",
+          0.0
+         ],
+         [
+          "L6+0.986",
+          1.0
+         ],
+         [
+          "L6+1.436",
+          0.0
+         ],
+         [
+          "L8+0.736",
+          0.0
+         ],
+         [
+          "L8+1.186",
+          1.0
+         ],
+         [
+          "L8+1.636",
+          0.0
+         ]
+        ]
+       },
+       {
+        "part": "Stomach",
+        "near": [0.045, -0.058, 1.133],
+        "axis": [-0.045, -0.02, -0.013],
+        "radius": 0.05,
+        "half": 0.022,
+        "squeeze": 0.5,
+        "keys": [
+         [0, 0.0],
+         [
+          "L2+0.45",
+          0.0
+         ],
+         [
+          "L2+0.9",
+          1.0
+         ],
+         [
+          "L2+1.35",
+          0.0
+         ],
+         [
+          "L4+0.121",
+          0.0
+         ],
+         [
+          "L4+0.571",
+          1.0
+         ],
+         [
+          "L4+1.021",
+          0.0
+         ],
+         [
+          "L6+0.721",
+          0.0
+         ],
+         [
+          "L6+1.171",
+          1.0
+         ],
+         [
+          "L6+1.621",
+          0.0
+         ],
+         [
+          "L8+1.121",
+          0.0
+         ],
+         [
+          "L8+1.571",
+          1.0
+         ],
+         [
+          "L8+2.021",
+          0.0
+         ]
+        ]
+       },
+       {
+        "part": "Stomach",
+        "near": [0.02, -0.065, 1.13],
+        "axis": [-0.045, -0.01, -0.002],
+        "radius": 0.05,
+        "half": 0.022,
+        "squeeze": 0.5,
+        "keys": [
+         [0, 0.0],
+         [
+          "L2+0.65",
+          0.0
+         ],
+         [
+          "L2+1.1",
+          1.0
+         ],
+         [
+          "L2+1.55",
+          0.0
+         ],
+         [
+          "L4+0.307",
+          0.0
+         ],
+         [
+          "L4+0.757",
+          1.0
+         ],
+         [
+          "L4+1.207",
+          0.0
+         ],
+         [
+          "L6+0.907",
+          0.0
+         ],
+         [
+          "L6+1.357",
+          1.0
+         ],
+         [
+          "L6+1.807",
+          0.0
+         ],
+         [
+          "L8+1.507",
+          0.0
+         ],
+         [
+          "L8+1.957",
+          1.0
+         ],
+         [
+          "L8+2.407",
+          0.0
+         ]
+        ]
+       },
+       {
+        "part": "Stomach",
+        "near": [0.0, -0.068, 1.131],
+        "axis": [-0.035, 0.003, -0.001],
+        "radius": 0.05,
+        "half": 0.022,
+        "squeeze": 0.5,
+        "keys": [
+         [0, 0.0],
+         [
+          "L2+0.85",
+          0.0
+         ],
+         [
+          "L2+1.3",
+          1.0
+         ],
+         [
+          "L2+1.75",
+          0.0
+         ],
+         [
+          "L4+0.493",
+          0.0
+         ],
+         [
+          "L4+0.943",
+          1.0
+         ],
+         [
+          "L4+1.393",
+          0.0
+         ],
+         [
+          "L6+1.093",
+          0.0
+         ],
+         [
+          "L6+1.543",
+          1.0
+         ],
+         [
+          "L6+1.993",
+          0.0
+         ],
+         [
+          "L8+1.893",
+          0.0
+         ],
+         [
+          "L8+2.343",
+          1.0
+         ],
+         [
+          "L8+2.793",
+          0.0
+         ]
+        ]
+       },
+       {
+        "part": "Stomach",
+        "near": [-0.015, -0.062, 1.129],
+        "axis": [-0.025, 0.011, 0.0],
+        "radius": 0.05,
+        "half": 0.022,
+        "squeeze": 0.5,
+        "keys": [
+         [0, 0.0],
+         [
+          "L2+1.05",
+          0.0
+         ],
+         [
+          "L2+1.5",
+          1.0
+         ],
+         [
+          "L2+1.95",
+          0.0
+         ],
+         [
+          "L4+0.679",
+          0.0
+         ],
+         [
+          "L4+1.129",
+          1.0
+         ],
+         [
+          "L4+1.579",
+          0.0
+         ],
+         [
+          "L6+1.279",
+          0.0
+         ],
+         [
+          "L6+1.729",
+          1.0
+         ],
+         [
+          "L6+2.179",
+          0.0
+         ],
+         [
+          "L8+2.279",
+          0.0
+         ],
+         [
+          "L8+2.729",
+          1.0
+         ],
+         [
+          "L8+3.179",
+          0.0
+         ]
+        ]
+       },
+       {
+        "part": "Stomach",
+        "near": [-0.025, -0.057, 1.131],
+        "axis": [-0.018, 0.022, 0.003],
+        "radius": 0.05,
+        "half": 0.022,
+        "squeeze": 0.5,
+        "keys": [
+         [0, 0.0],
+         [
+          "L2+1.25",
+          0.0
+         ],
+         [
+          "L2+1.7",
+          1.0
+         ],
+         [
+          "L2+2.15",
+          0.0
+         ],
+         [
+          "L4+0.864",
+          0.0
+         ],
+         [
+          "L4+1.314",
+          1.0
+         ],
+         [
+          "L4+1.764",
+          0.0
+         ],
+         [
+          "L6+1.464",
+          0.0
+         ],
+         [
+          "L6+1.914",
+          1.0
+         ],
+         [
+          "L6+2.364",
+          0.0
+         ],
+         [
+          "L8+2.664",
+          0.0
+         ],
+         [
+          "L8+3.114",
+          1.0
+         ],
+         [
+          "L8+3.564",
+          0.0
+         ]
+        ]
+       },
+       {
+        "part": "Duodenum",
+        "near": [-0.042, -0.03, 1.128],
+        "axis": [-0.017, 0.02, -0.02],
+        "radius": 0.016,
+        "half": 0.008,
+        "squeeze": 0.45,
+        "keys": [
+         [0, 0.0],
+         [
+          "L2+1.45",
+          0.0
+         ],
+         [
+          "L2+1.9",
+          1.0
+         ],
+         [
+          "L2+2.35",
+          0.0
+         ],
+         [
+          "L4+1.05",
+          0.0
+         ],
+         [
+          "L4+1.5",
+          1.0
+         ],
+         [
+          "L4+1.95",
+          0.0
+         ],
+         [
+          "L6+1.65",
+          0.0
+         ],
+         [
+          "L6+2.1",
+          1.0
+         ],
+         [
+          "L6+2.55",
+          0.0
+         ],
+         [
+          "L8+3.05",
+          0.0
+         ],
+         [
+          "L8+3.5",
+          1.0
+         ],
+         [
+          "L8+3.95",
+          0.0
+         ]
+        ]
+       },
+       {
+        "part": "Duodenum",
+        "near": [-0.05, -0.02, 1.112],
+        "axis": [-0.011, 0.012, -0.036],
+        "radius": 0.016,
+        "half": 0.008,
+        "squeeze": 0.45,
+        "keys": [
+         [0, 0.0],
+         [
+          "L2+1.65",
+          0.0
+         ],
+         [
+          "L2+2.1",
+          1.0
+         ],
+         [
+          "L2+2.55",
+          0.0
+         ],
+         [
+          "L4+1.236",
+          0.0
+         ],
+         [
+          "L4+1.686",
+          1.0
+         ],
+         [
+          "L4+2.136",
+          0.0
+         ],
+         [
+          "L6+1.836",
+          0.0
+         ],
+         [
+          "L6+2.286",
+          1.0
+         ],
+         [
+          "L6+2.736",
+          0.0
+         ],
+         [
+          "L8+3.436",
+          0.0
+         ],
+         [
+          "L8+3.886",
+          1.0
+         ],
+         [
+          "L8+4.336",
+          0.0
+         ]
+        ]
+       },
+       {
+        "part": "Duodenum",
+        "near": [-0.053, -0.018, 1.092],
+        "axis": [0.005, -0.005, -0.044],
+        "radius": 0.016,
+        "half": 0.008,
+        "squeeze": 0.45,
+        "keys": [
+         [0, 0.0],
+         [
+          "L2+1.85",
+          0.0
+         ],
+         [
+          "L2+2.3",
+          1.0
+         ],
+         [
+          "L2+2.75",
+          0.0
+         ],
+         [
+          "L4+1.421",
+          0.0
+         ],
+         [
+          "L4+1.871",
+          1.0
+         ],
+         [
+          "L4+2.321",
+          0.0
+         ],
+         [
+          "L6+2.021",
+          0.0
+         ],
+         [
+          "L6+2.471",
+          1.0
+         ],
+         [
+          "L6+2.921",
+          0.0
+         ],
+         [
+          "L8+3.821",
+          0.0
+         ],
+         [
+          "L8+4.271",
+          1.0
+         ],
+         [
+          "L8+4.721",
+          0.0
+         ]
+        ]
+       },
+       {
+        "part": "Duodenum",
+        "near": [-0.045, -0.025, 1.068],
+        "axis": [0.023, -0.014, -0.036],
+        "radius": 0.016,
+        "half": 0.008,
+        "squeeze": 0.45,
+        "keys": [
+         [0, 0.0],
+         [
+          "L2+2.05",
+          0.0
+         ],
+         [
+          "L2+2.5",
+          1.0
+         ],
+         [
+          "L2+2.95",
+          0.0
+         ],
+         [
+          "L4+1.607",
+          0.0
+         ],
+         [
+          "L4+2.057",
+          1.0
+         ],
+         [
+          "L4+2.507",
+          0.0
+         ],
+         [
+          "L6+2.207",
+          0.0
+         ],
+         [
+          "L6+2.657",
+          1.0
+         ],
+         [
+          "L6+3.107",
+          0.0
+         ],
+         [
+          "L8+4.207",
+          0.0
+         ],
+         [
+          "L8+4.657",
+          1.0
+         ],
+         [
+          "L8+5.107",
+          0.0
+         ]
+        ]
+       },
+       {
+        "part": "Duodenum",
+        "near": [-0.03, -0.032, 1.056],
+        "axis": [0.033, -0.014, -0.01],
+        "radius": 0.016,
+        "half": 0.008,
+        "squeeze": 0.45,
+        "keys": [
+         [0, 0.0],
+         [
+          "L2+2.25",
+          0.0
+         ],
+         [
+          "L2+2.7",
+          1.0
+         ],
+         [
+          "L2+3.15",
+          0.0
+         ],
+         [
+          "L4+1.793",
+          0.0
+         ],
+         [
+          "L4+2.243",
+          1.0
+         ],
+         [
+          "L4+2.693",
+          0.0
+         ],
+         [
+          "L6+2.393",
+          0.0
+         ],
+         [
+          "L6+2.843",
+          1.0
+         ],
+         [
+          "L6+3.293",
+          0.0
+         ],
+         [
+          "L8+4.593",
+          0.0
+         ],
+         [
+          "L8+5.043",
+          1.0
+         ],
+         [
+          "L8+5.493",
+          0.0
+         ]
+        ]
+       },
+       {
+        "part": "Duodenum",
+        "near": [-0.012, -0.039, 1.058],
+        "axis": [0.033, -0.009, 0.016],
+        "radius": 0.016,
+        "half": 0.008,
+        "squeeze": 0.45,
+        "keys": [
+         [0, 0.0],
+         [
+          "L2+2.45",
+          0.0
+         ],
+         [
+          "L2+2.9",
+          1.0
+         ],
+         [
+          "L2+3.35",
+          0.0
+         ],
+         [
+          "L4+1.979",
+          0.0
+         ],
+         [
+          "L4+2.429",
+          1.0
+         ],
+         [
+          "L4+2.879",
+          0.0
+         ],
+         [
+          "L6+2.579",
+          0.0
+         ],
+         [
+          "L6+3.029",
+          1.0
+         ],
+         [
+          "L6+3.479",
+          0.0
+         ],
+         [
+          "L8+4.979",
+          0.0
+         ],
+         [
+          "L8+5.429",
+          1.0
+         ],
+         [
+          "L8+5.879",
+          0.0
+         ]
+        ]
+       },
+       {
+        "part": "Duodenum",
+        "near": [0.003, -0.041, 1.072],
+        "axis": [0.026, -0.002, 0.03],
+        "radius": 0.016,
+        "half": 0.008,
+        "squeeze": 0.45,
+        "keys": [
+         [0, 0.0],
+         [
+          "L2+2.65",
+          0.0
+         ],
+         [
+          "L2+3.1",
+          1.0
+         ],
+         [
+          "L2+3.55",
+          0.0
+         ],
+         [
+          "L4+2.164",
+          0.0
+         ],
+         [
+          "L4+2.614",
+          1.0
+         ],
+         [
+          "L4+3.064",
+          0.0
+         ],
+         [
+          "L6+2.764",
+          0.0
+         ],
+         [
+          "L6+3.214",
+          1.0
+         ],
+         [
+          "L6+3.664",
+          0.0
+         ],
+         [
+          "L8+5.364",
+          0.0
+         ],
+         [
+          "L8+5.814",
+          1.0
+         ],
+         [
+          "L8+6.264",
+          0.0
+         ]
+        ]
+       },
+       {
+        "part": "Duodenum",
+        "near": [0.014, -0.041, 1.088],
+        "axis": [0.023, 0.001, 0.019],
+        "radius": 0.016,
+        "half": 0.008,
+        "squeeze": 0.45,
+        "keys": [
+         [0, 0.0],
+         [
+          "L2+2.85",
+          0.0
+         ],
+         [
+          "L2+3.3",
+          1.0
+         ],
+         [
+          "L2+3.75",
+          0.0
+         ],
+         [
+          "L4+2.35",
+          0.0
+         ],
+         [
+          "L4+2.8",
+          1.0
+         ],
+         [
+          "L4+3.25",
+          0.0
+         ],
+         [
+          "L6+2.95",
+          0.0
+         ],
+         [
+          "L6+3.4",
+          1.0
+         ],
+         [
+          "L6+3.85",
+          0.0
+         ],
+         [
+          "L8+5.75",
+          0.0
+         ],
+         [
+          "L8+6.2",
+          1.0
+         ],
+         [
+          "L8+6.65",
+          0.0
+         ]
+        ]
+       }
+      ],
+      "flows": [
+       {
+        "name": "Gas",
+        "kind": "air",
+        "path": [
+         {
+          "xyz": [0.06, -0.028, 1.215]
+         },
+         {
+          "xyz": [0.07, -0.03, 1.19]
+         },
+         {
+          "xyz": [0.072, -0.035, 1.163]
+         },
+         {
+          "xyz": [0.065, -0.045, 1.143]
+         },
+         {
+          "xyz": [0.045, -0.058, 1.133]
+         },
+         {
+          "xyz": [0.02, -0.065, 1.13]
+         },
+         {
+          "xyz": [0.0, -0.068, 1.131]
+         },
+         {
+          "xyz": [-0.015, -0.062, 1.129]
+         },
+         {
+          "xyz": [-0.025, -0.057, 1.131]
+         },
+         {
+          "xyz": [-0.033, -0.04, 1.132]
+         },
+         {
+          "xyz": [-0.042, -0.03, 1.128]
+         },
+         {
+          "xyz": [-0.05, -0.02, 1.112]
+         },
+         {
+          "xyz": [-0.053, -0.018, 1.092]
+         },
+         {
+          "xyz": [-0.045, -0.025, 1.068]
+         },
+         {
+          "xyz": [-0.03, -0.032, 1.056]
+         },
+         {
+          "xyz": [-0.012, -0.039, 1.058]
+         },
+         {
+          "xyz": [0.003, -0.041, 1.072]
+         },
+         {
+          "xyz": [0.014, -0.041, 1.088]
+         },
+         {
+          "xyz": [0.026, -0.04, 1.091]
+         }
+        ],
+        "n": 9,
+        "size": 0.0034,
+        "spread": 0.004,
+        "seed": 11,
+        "v": [
+         [0, 0.01],
+         [
+          "L2+0.2",
+          0.01
+         ],
+         [
+          "L2+0.6",
+          0.1
+         ],
+         [
+          "L2+3.3",
+          0.1
+         ],
+         [
+          "L2+3.8",
+          0.01
+         ],
+         [
+          "L4-0.1",
+          0.01
+         ],
+         [
+          "L4+0.3",
+          0.1
+         ],
+         [
+          "L4+2.8",
+          0.1
+         ],
+         [
+          "L4+3.3",
+          0.01
+         ],
+         [
+          "L6+0.5",
+          0.01
+         ],
+         [
+          "L6+0.9",
+          0.1
+         ],
+         [
+          "L6+3.4",
+          0.1
+         ],
+         [
+          "L6+3.9",
+          0.01
+         ],
+         [
+          "L8+0.5",
+          0.01
+         ],
+         [
+          "L8+0.9",
+          0.1
+         ],
+         [
+          "L8+6.2",
+          0.1
+         ],
+         [
+          "L8+6.7",
+          0.01
+         ]
+        ]
+       },
+       {
+        "name": "Contents",
+        "kind": "chyme",
+        "path": [
+         {
+          "xyz": [0.06, -0.028, 1.215]
+         },
+         {
+          "xyz": [0.07, -0.03, 1.19]
+         },
+         {
+          "xyz": [0.072, -0.035, 1.163]
+         },
+         {
+          "xyz": [0.065, -0.045, 1.143]
+         },
+         {
+          "xyz": [0.045, -0.058, 1.133]
+         },
+         {
+          "xyz": [0.02, -0.065, 1.13]
+         },
+         {
+          "xyz": [0.0, -0.068, 1.131]
+         },
+         {
+          "xyz": [-0.015, -0.062, 1.129]
+         },
+         {
+          "xyz": [-0.025, -0.057, 1.131]
+         }
+        ],
+        "n": 40,
+        "size": 0.0021,
+        "spread": 0.012,
+        "v": [
+         [0, 0.012],
+         [
+          "L2+0.2",
+          0.012
+         ],
+         [
+          "L2+0.6",
+          0.07
+         ],
+         [
+          "L2+3.3",
+          0.07
+         ],
+         [
+          "L2+3.8",
+          0.012
+         ],
+         [
+          "L4-0.1",
+          0.012
+         ],
+         [
+          "L4+0.3",
+          0.07
+         ],
+         [
+          "L4+2.8",
+          0.07
+         ],
+         [
+          "L4+3.3",
+          0.012
+         ],
+         [
+          "L6+0.5",
+          0.012
+         ],
+         [
+          "L6+0.9",
+          0.07
+         ],
+         [
+          "L6+3.4",
+          0.07
+         ],
+         [
+          "L6+3.9",
+          0.012
+         ],
+         [
+          "L8+0.5",
+          0.012
+         ],
+         [
+          "L8+0.9",
+          0.07
+         ],
+         [
+          "L8+6.2",
+          0.07
+         ],
+         [
+          "L8+6.7",
+          0.012
+         ]
+        ],
+        "show": [
+         [0, 1.0],
+         [
+          "L7+0.1",
+          1.0
+         ],
+         [
+          "L7+1.2",
+          0.0
+         ],
+         [
+          "L13+0.2",
+          0.0
+         ],
+         [
+          "L13+1.4",
+          1.0
+         ]
+        ]
+       },
+       {
+        "name": "Contents on",
+        "kind": "chyme",
+        "path": [
+         {
+          "xyz": [-0.033, -0.04, 1.132]
+         },
+         {
+          "xyz": [-0.042, -0.03, 1.128]
+         },
+         {
+          "xyz": [-0.05, -0.02, 1.112]
+         },
+         {
+          "xyz": [-0.053, -0.018, 1.092]
+         },
+         {
+          "xyz": [-0.045, -0.025, 1.068]
+         },
+         {
+          "xyz": [-0.03, -0.032, 1.056]
+         },
+         {
+          "xyz": [-0.012, -0.039, 1.058]
+         },
+         {
+          "xyz": [0.003, -0.041, 1.072]
+         },
+         {
+          "xyz": [0.014, -0.041, 1.088]
+         },
+         {
+          "xyz": [0.026, -0.04, 1.091]
+         }
+        ],
+        "n": 26,
+        "size": 0.0015,
+        "spread": 0.0035,
+        "seed": 7,
+        "v": [
+         [0, 0.012],
+         [
+          "L2+0.2",
+          0.012
+         ],
+         [
+          "L2+0.6",
+          0.07
+         ],
+         [
+          "L2+3.3",
+          0.07
+         ],
+         [
+          "L2+3.8",
+          0.012
+         ],
+         [
+          "L4-0.1",
+          0.012
+         ],
+         [
+          "L4+0.3",
+          0.07
+         ],
+         [
+          "L4+2.8",
+          0.07
+         ],
+         [
+          "L4+3.3",
+          0.012
+         ],
+         [
+          "L6+0.5",
+          0.012
+         ],
+         [
+          "L6+0.9",
+          0.07
+         ],
+         [
+          "L6+3.4",
+          0.07
+         ],
+         [
+          "L6+3.9",
+          0.012
+         ],
+         [
+          "L8+0.5",
+          0.012
+         ],
+         [
+          "L8+0.9",
+          0.07
+         ],
+         [
+          "L8+6.2",
+          0.07
+         ],
+         [
+          "L8+6.7",
+          0.012
+         ]
+        ],
+        "show": [
+         [0, 1.0],
+         [
+          "L7+0.1",
+          1.0
+         ],
+         [
+          "L7+1.2",
+          0.0
+         ],
+         [
+          "L13+0.2",
+          0.0
+         ],
+         [
+          "L13+1.4",
+          1.0
+         ]
+        ]
+       },
+       {
+        "name": "Leftovers",
+        "kind": "chyme",
+        "path": [
+         {
+          "xyz": [0.06, -0.028, 1.215]
+         },
+         {
+          "xyz": [0.07, -0.03, 1.19]
+         },
+         {
+          "xyz": [0.072, -0.035, 1.163]
+         },
+         {
+          "xyz": [0.065, -0.045, 1.143]
+         },
+         {
+          "xyz": [0.045, -0.058, 1.133]
+         },
+         {
+          "xyz": [0.02, -0.065, 1.13]
+         },
+         {
+          "xyz": [0.0, -0.068, 1.131]
+         },
+         {
+          "xyz": [-0.015, -0.062, 1.129]
+         },
+         {
+          "xyz": [-0.025, -0.057, 1.131]
+         },
+         {
+          "xyz": [-0.033, -0.04, 1.132]
+         },
+         {
+          "xyz": [-0.042, -0.03, 1.128]
+         },
+         {
+          "xyz": [-0.05, -0.02, 1.112]
+         },
+         {
+          "xyz": [-0.053, -0.018, 1.092]
+         },
+         {
+          "xyz": [-0.045, -0.025, 1.068]
+         },
+         {
+          "xyz": [-0.03, -0.032, 1.056]
+         },
+         {
+          "xyz": [-0.012, -0.039, 1.058]
+         },
+         {
+          "xyz": [0.003, -0.041, 1.072]
+         },
+         {
+          "xyz": [0.014, -0.041, 1.088]
+         },
+         {
+          "xyz": [0.026, -0.04, 1.091]
+         }
+        ],
+        "n": 9,
+        "size": 0.0017,
+        "spread": 0.004,
+        "seed": 3,
+        "v": [
+         [0, 0.004],
+         [
+          "L2+0.2",
+          0.004
+         ],
+         [
+          "L2+0.6",
+          0.11
+         ],
+         [
+          "L2+3.3",
+          0.11
+         ],
+         [
+          "L2+3.8",
+          0.004
+         ],
+         [
+          "L4-0.1",
+          0.004
+         ],
+         [
+          "L4+0.3",
+          0.11
+         ],
+         [
+          "L4+2.8",
+          0.11
+         ],
+         [
+          "L4+3.3",
+          0.004
+         ],
+         [
+          "L6+0.5",
+          0.004
+         ],
+         [
+          "L6+0.9",
+          0.11
+         ],
+         [
+          "L6+3.4",
+          0.11
+         ],
+         [
+          "L6+3.9",
+          0.004
+         ],
+         [
+          "L8+0.5",
+          0.004
+         ],
+         [
+          "L8+0.9",
+          0.11
+         ],
+         [
+          "L8+6.2",
+          0.11
+         ],
+         [
+          "L8+6.7",
+          0.004
+         ]
+        ],
+        "show": [
+         [0, 0.0],
+         [
+          "L7+1",
+          0.0
+         ],
+         [
+          "L7+1.8",
+          1.0
+         ],
+         [
+          "L11+0.5",
+          1.0
+         ],
+         [
+          "L11+1.3",
+          0.0
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "Stomach and\nintestines",
+        "when": [
+         "L1+0.8",
+         "E1+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [0.07, -0.035, 1.165]
+         }
+        ],
+        "place": [560, 1110],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Peristalsis:\nwaves of squeezing",
+        "when": [
+         "L2+0.9",
+         "E3+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [0.045, -0.058, 1.133]
+         }
+        ],
+        "place": [500, 1120],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Gas and fluid\nmoving along",
+        "when": [
+         "L4+0.4",
+         "E4+0.4"
+        ],
+        "pins": [
+         {
+          "xyz": [0.0, -0.068, 1.131]
+         }
+        ],
+        "place": [580, 1120],
+        "color": [150, 205, 255]
+       },
+       {
+        "text": "Borborygmi\n(the rumble)",
+        "when": [
+         "L5+0.4",
+         "E5+0.4"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Usually louder\nwhen empty",
+        "when": [
+         "L6+0.8",
+         "E6+0.4"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Food can dull\nthe sound",
+        "when": [
+         "L7+0.2",
+         "E7+0.5"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [150, 205, 255]
+       },
+       {
+        "text": "Between meals:\na sweeping wave",
+        "when": [
+         "L8+0.3",
+         "E8+0.5"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "About every 1.5\nto 2 hours",
+        "when": [
+         "L9+0.3",
+         "E9+0.4"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Thought to clear\nout leftovers",
+        "when": [
+         "L10+0.2",
+         "E10+0.4"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [150, 205, 255]
+       },
+       {
+        "text": "Migrating\nmotor complex",
+        "when": [
+         "L11+0.3",
+         "E11+0.4"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Hormone motilin:\nthought to help start it",
+        "when": [
+         "L12+0.2",
+         "E12+0.4"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Eating pauses\nthe sweep",
+        "when": [
+         "L13+0.2",
+         "E13+0.4"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [150, 205, 255]
+       },
+       {
+        "text": "Growling doesn't\nalways mean hunger",
+        "when": [
+         "L14+0.3",
+         "E14+0.4"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Pain or other symptoms\nwith it? See a doctor",
+        "when": [
+         "L15+0.8",
+         "END"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 255, 255]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Send this to the friend whose stomach growls in every quiet class."
+  ],
+  "end_on_shot": true,
+  "grid_title": "WHY DOES YOUR STOMACH GROWL?",
+  "why": "The muscular walls of the stomach and small intestine squeeze in waves (peristalsis) that push food, fluid and gas along; the rumble (borborygmi) is thought to come from gas and fluid moving through the gut (Harvard Health). It happens whether you are hungry or full but is typically louder when the stomach and intestines are empty (Scientific American); food in the stomach lowers the volume (Medical News Today). Between meals the migrating motor complex sweeps through at about 80 to 120 minutes (PMC3174087), thought to clear undigested material; motilin is thought to initiate it. See a doctor if growling comes with abdominal pain or persists.",
+  "hashtags": [
+   "#anatomy",
+   "#digestion",
+   "#guthealth",
+   "#anatomyandphysiology",
+   "#science"
+  ],
+  "sources": [
+   "https://www.harvardhealth.org/digestive-health/stomach-growling-and-other-digestive-noise",
+   "https://www.scientificamerican.com/article/why-does-your-stomach-gro/",
+   "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3174087/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend whose stomach growls in every quiet class 🤫",
+  "music": "ambient-1",
+  "caption_first": "Why does your stomach growl? Squeezing waves push gas and fluid along, and it's usually louder when you're empty 🤫",
+  "caption_extra": "Follow for the next one",
+  "line_gap": 0.3,
+  "caption_clear": true,
+  "skip_intro": true,
+  "series_name": "Why does your body do that?",
+  "experiment": "body mystery",
+  "goal": "study",
+  "value": true,
+  "backdrop": {
+   "light": [
+    [96, 116, 156],
+    [36, 48, 80]
+   ],
+   "dark": [
+    [96, 116, 156],
+    [36, 48, 80]
+   ],
+   "chart": [
+    [96, 116, 156],
+    [36, 48, 80]
+   ]
+  },
+  "stage": {
+   "exposure": -0.9
+  },
+  "speed": 1.05,
+  "hook_speed": 1.1,
+  "hold": true,
+  "draft": "render when the loop trial hits",
+  "loop_of": "loop-why-stomach-growl"
+ },
+ {
+  "id": "fmt-types-152",
+  "scene": "parts",
+  "for": "Everyone who has had brain freeze: they send it to the friend who eats ice cream too fast, and save the tongue trick. A&P students get referred pain and the trigeminal nerve in one example.",
+  "title": "Why does brain freeze happen?",
+  "question": "Send this to the friend who eats ice cream way too fast.",
+  "hook": "Why does ice cream make your forehead hurt? Follow the pain.",
+  "hook_title": "WHY DOES BRAIN FREEZE HAPPEN?",
+  "intro": "Here's what's happening inside.",
+  "flash": [
+   "why"
+  ],
+  "flash_single": true,
+  "flash_close": true,
+  "flash_mystery": [
+   "why"
+  ],
+  "types": [
+   {
+    "name": "why",
+    "label": "",
+    "chart": [
+     "Brain freeze"
+    ],
+    "sound": "none",
+    "lines": [
+     "It starts when something cold touches the roof of your mouth.",
+     "Scientists aren't sure of the exact cause.",
+     "One idea is that the blood vessels there tighten, then quickly widen.",
+     "Nearby nerves notice the change.",
+     "The signal likely travels along the trigeminal nerve.",
+     "It carries feeling from your face and mouth.",
+     "Your brain misplaces the pain, so you feel it in your forehead.",
+     "That's called referred pain.",
+     "Your brain isn't freezing.",
+     "The pain fades on its own, usually within a minute or two.",
+     "It's also called an ice cream headache.",
+     "To ease it, stop eating and try pressing your tongue to the roof of your mouth.",
+     "Or try sipping something warm.",
+     "No fix is proven, but these are common tips."
+    ],
+    "show": {
+     "model": "head",
+     "parts": [
+      "Frontal bone",
+      "Parietal bone.r",
+      "Parietal bone.l",
+      "Temporal bone.r",
+      "Temporal bone.l",
+      "Occipital bone",
+      "Sphenoid bone",
+      "Ethmoid bone",
+      "Zygomatic bone.r",
+      "Zygomatic bone.l",
+      "Maxilla.r",
+      "Maxilla.l",
+      "Nasal bone.r",
+      "Nasal bone.l",
+      "Palatine bone.r",
+      "Palatine bone.l",
+      "Vomer",
+      "Lacrimal bone.r",
+      "Lacrimal bone.l"
+     ],
+     "orient": [-40, 0, 25],
+     "frame": [
+      [-0.075, -0.105, 1.5],
+      [0.075, 0.105, 1.71]
+     ],
+     "pin": {
+      "xyz": [0.0, -0.06, 1.545]
+     },
+     "focus": {
+      "xyz": [0.0, -0.05, 1.575]
+     },
+     "zoom": 0.7,
+     "chart_t": 1.0,
+     "clear_parts": [],
+     "flares": [
+      {
+       "parts": [
+        "Palatine bone.r",
+        "Palatine bone.l",
+        "Maxilla.r",
+        "Maxilla.l"
+       ],
+       "color": [0.3, 0.7, 1.0],
+       "strength": 1.6,
+       "keys": [
+        [0, 0.0],
+        [
+         "L1+0.9",
+         0.0
+        ],
+        [
+         "L1+2",
+         1.0
+        ],
+        [
+         "L3",
+         0.7
+        ],
+        [
+         "L7",
+         0.5
+        ],
+        [
+         "L12+0.4",
+         0.5
+        ],
+        [
+         "L12+1.6",
+         0.0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Frontal bone"
+       ],
+       "color": [1.0, 0.04, 0.02],
+       "strength": 3.0,
+       "keys": [
+        [0, 0.0],
+        [
+         "L7+1",
+         0.0
+        ],
+        [
+         "L7+1.8",
+         1.0
+        ],
+        [
+         "L7+2.2",
+         1.0
+        ],
+        [
+         "L7+2.55",
+         0.65
+        ],
+        [
+         "L7+2.9",
+         1.0
+        ],
+        [
+         "L8+0.05",
+         0.65
+        ],
+        [
+         "L8+0.4",
+         1.0
+        ],
+        [
+         "L8+0.75",
+         0.65
+        ],
+        [
+         "L8+1.1",
+         1.0
+        ],
+        [
+         "L9+0.15",
+         0.65
+        ],
+        [
+         "L9+0.5",
+         1.0
+        ],
+        [
+         "L10+0.4",
+         0.5
+        ],
+        [
+         "E10",
+         0.0
+        ]
+       ]
+      }
+     ],
+     "cam": [
+      [
+       -0.45,
+       0.95,
+       -18,
+       [0.0, -0.05, 1.585]
+      ],
+      [
+       "L1+1",
+       0.72,
+       -8,
+       [0.0, -0.06, 1.55]
+      ],
+      [
+       "E1",
+       0.62,
+       0,
+       [0.0, -0.058, 1.545]
+      ],
+      [
+       "L2+0.6",
+       0.78,
+       8,
+       [-0.005, -0.05, 1.56]
+      ],
+      [
+       "E2",
+       0.7,
+       10,
+       [-0.003, -0.054, 1.55]
+      ],
+      [
+       "L3+0.4",
+       0.56,
+       12,
+       [0.0, -0.057, 1.545]
+      ],
+      [
+       "L3+2.6",
+       0.54,
+       14,
+       [0.0, -0.057, 1.545]
+      ],
+      [
+       "E3",
+       0.6,
+       8,
+       [-0.008, -0.05, 1.55]
+      ],
+      [
+       "L4+0.2",
+       0.6,
+       4,
+       [-0.0095, -0.062, 1.5438]
+      ],
+      [
+       "L5+0.6",
+       0.6,
+       0,
+       [-0.012, -0.045, 1.5442]
+      ],
+      [
+       "L5+2",
+       0.6,
+       -6,
+       [-0.021, -0.036, 1.562]
+      ],
+      [
+       "L6+0.6",
+       0.62,
+       -8,
+       [-0.022, -0.02, 1.578]
+      ],
+      [
+       "E6",
+       0.66,
+       -10,
+       [-0.02, -0.012, 1.582]
+      ],
+      [
+       "L7+0.5",
+       0.82,
+       -14,
+       [-0.02, -0.06, 1.6]
+      ],
+      [
+       "L7+2.2",
+       0.9,
+       -10,
+       [-0.021, -0.087, 1.635]
+      ],
+      [
+       "E8",
+       1.0,
+       -4,
+       [-0.01, -0.05, 1.6]
+      ],
+      [
+       "L9+0.5",
+       1.1,
+       6,
+       [0.0, -0.04, 1.6]
+      ],
+      [
+       "E10",
+       1.1,
+       10,
+       [0.0, -0.04, 1.6]
+      ],
+      [
+       "L12+0.8",
+       0.9,
+       14,
+       [0.0, -0.055, 1.56]
+      ],
+      [
+       "L14+0.5",
+       1.0,
+       18,
+       [0.0, -0.05, 1.58]
+      ],
+      [
+       "END+4",
+       1.05,
+       22,
+       [0.0, -0.05, 1.58]
+      ]
+     ],
+     "flash_window": [
+      "L7+1",
+      "L8+2.8"
+     ],
+     "organ": {
+      "vessels": [
+       {
+        "name": "Palatine artery l",
+        "pts": [
+         [0.013, -0.043, 1.5445],
+         [0.014, -0.052, 1.5442],
+         [0.0125, -0.062, 1.5445],
+         [0.009, -0.071, 1.5432],
+         [0.004, -0.078, 1.5395]
+        ],
+        "r": [0.0016, 0.0012],
+        "kind": "artery"
+       },
+       {
+        "name": "Palatine artery r",
+        "pts": [
+         [-0.013, -0.043, 1.5445],
+         [-0.014, -0.052, 1.5442],
+         [-0.0125, -0.062, 1.5445],
+         [-0.009, -0.071, 1.5432],
+         [-0.004, -0.078, 1.5395]
+        ],
+        "r": [0.0016, 0.0012],
+        "kind": "artery"
+       },
+       {
+        "name": "Trigeminal V2",
+        "pts": [
+         [-0.006, -0.071, 1.5428],
+         [-0.0095, -0.062, 1.5438],
+         [-0.011, -0.052, 1.5437],
+         [-0.012, -0.045, 1.5442],
+         [-0.016, -0.04, 1.553],
+         [-0.021, -0.036, 1.562],
+         [-0.024, -0.03, 1.572],
+         [-0.022, -0.02, 1.578],
+         [-0.02, -0.012, 1.582]
+        ],
+        "r": [0.0012, 0.0014],
+        "kind": "nerve"
+       },
+       {
+        "name": "Trigeminal V1",
+        "pts": [
+         [-0.02, -0.012, 1.582],
+         [-0.017, -0.03, 1.585],
+         [-0.019, -0.055, 1.592],
+         [-0.022, -0.08, 1.6],
+         [-0.023, -0.089, 1.607],
+         [-0.022, -0.091, 1.625],
+         [-0.02, -0.089, 1.645]
+        ],
+        "r": [0.0013, 0.0009],
+        "kind": "nerve"
+       }
+      ],
+      "swell": [
+       {
+        "part": "Palatine artery l",
+        "by": -0.0007,
+        "keys": [
+         [0, 0.0],
+         [
+          "L3+0.2",
+          0.0
+         ],
+         [
+          "L3+1.2",
+          1.0
+         ],
+         [
+          "L3+2",
+          1.0
+         ],
+         [
+          "L3+2.8",
+          0.0
+         ]
+        ]
+       },
+       {
+        "part": "Palatine artery r",
+        "by": -0.0007,
+        "keys": [
+         [0, 0.0],
+         [
+          "L3+0.2",
+          0.0
+         ],
+         [
+          "L3+1.2",
+          1.0
+         ],
+         [
+          "L3+2",
+          1.0
+         ],
+         [
+          "L3+2.8",
+          0.0
+         ]
+        ]
+       },
+       {
+        "part": "Palatine artery l",
+        "by": 0.0012,
+        "keys": [
+         [0, 0.0],
+         [
+          "L3+2",
+          0.0
+         ],
+         [
+          "L3+2.8",
+          1.0
+         ],
+         [
+          "L3+3.1",
+          0.55
+         ],
+         [
+          "L3+3.4",
+          1.0
+         ],
+         [
+          "L3+3.7",
+          0.55
+         ],
+         [
+          "L4+0.3",
+          1.0
+         ],
+         [
+          "L4+0.6",
+          0.55
+         ],
+         [
+          "L4+0.9",
+          1.0
+         ],
+         [
+          "L4+1.2",
+          0.55
+         ],
+         [
+          "L4+1.5",
+          1.0
+         ],
+         [
+          "L5+0.1",
+          0.55
+         ],
+         [
+          "L5+0.4",
+          1.0
+         ],
+         [
+          "L5+0.7",
+          0.55
+         ],
+         [
+          "L5+1",
+          1.0
+         ],
+         [
+          "L5+1.3",
+          0.55
+         ],
+         [
+          "L5+1.6",
+          1.0
+         ],
+         [
+          "L5+1.9",
+          0.55
+         ],
+         [
+          "L5+2.2",
+          1.0
+         ],
+         [
+          "L5+2.5",
+          0.55
+         ],
+         [
+          "L5+2.8",
+          1.0
+         ],
+         [
+          "L6+0.2",
+          0.55
+         ],
+         [
+          "L6+0.5",
+          1.0
+         ],
+         [
+          "L6+0.8",
+          0.55
+         ],
+         [
+          "L6+1.1",
+          1.0
+         ],
+         [
+          "L6+1.4",
+          0.55
+         ],
+         [
+          "L6+1.7",
+          1.0
+         ],
+         [
+          "L7+0.1",
+          0.55
+         ],
+         [
+          "L7+0.4",
+          1.0
+         ],
+         [
+          "L7+0.7",
+          0.55
+         ],
+         [
+          "L7+1",
+          1.0
+         ],
+         [
+          "L7+1.3",
+          0.55
+         ],
+         [
+          "L7+1.6",
+          1.0
+         ],
+         [
+          "L7+1.9",
+          0.55
+         ],
+         [
+          "L7+2.2",
+          1.0
+         ],
+         [
+          "L7+2.5",
+          0.55
+         ],
+         [
+          "L7+2.8",
+          1.0
+         ],
+         [
+          "L7+3.1",
+          0.55
+         ],
+         [
+          "L8+0.2",
+          1.0
+         ],
+         [
+          "L8+0.5",
+          0.55
+         ],
+         [
+          "L8+0.8",
+          1.0
+         ],
+         [
+          "L8+1.1",
+          0.55
+         ],
+         [
+          "L9+0.1",
+          1.0
+         ],
+         [
+          "L9+0.4",
+          0.55
+         ],
+         [
+          "L9+0.7",
+          1.0
+         ],
+         [
+          "L10+0.5",
+          0.7
+         ],
+         [
+          "L12+0.8",
+          0.0
+         ]
+        ]
+       },
+       {
+        "part": "Palatine artery r",
+        "by": 0.0012,
+        "keys": [
+         [0, 0.0],
+         [
+          "L3+2",
+          0.0
+         ],
+         [
+          "L3+2.8",
+          1.0
+         ],
+         [
+          "L3+3.1",
+          0.55
+         ],
+         [
+          "L3+3.4",
+          1.0
+         ],
+         [
+          "L3+3.7",
+          0.55
+         ],
+         [
+          "L4+0.3",
+          1.0
+         ],
+         [
+          "L4+0.6",
+          0.55
+         ],
+         [
+          "L4+0.9",
+          1.0
+         ],
+         [
+          "L4+1.2",
+          0.55
+         ],
+         [
+          "L4+1.5",
+          1.0
+         ],
+         [
+          "L5+0.1",
+          0.55
+         ],
+         [
+          "L5+0.4",
+          1.0
+         ],
+         [
+          "L5+0.7",
+          0.55
+         ],
+         [
+          "L5+1",
+          1.0
+         ],
+         [
+          "L5+1.3",
+          0.55
+         ],
+         [
+          "L5+1.6",
+          1.0
+         ],
+         [
+          "L5+1.9",
+          0.55
+         ],
+         [
+          "L5+2.2",
+          1.0
+         ],
+         [
+          "L5+2.5",
+          0.55
+         ],
+         [
+          "L5+2.8",
+          1.0
+         ],
+         [
+          "L6+0.2",
+          0.55
+         ],
+         [
+          "L6+0.5",
+          1.0
+         ],
+         [
+          "L6+0.8",
+          0.55
+         ],
+         [
+          "L6+1.1",
+          1.0
+         ],
+         [
+          "L6+1.4",
+          0.55
+         ],
+         [
+          "L6+1.7",
+          1.0
+         ],
+         [
+          "L7+0.1",
+          0.55
+         ],
+         [
+          "L7+0.4",
+          1.0
+         ],
+         [
+          "L7+0.7",
+          0.55
+         ],
+         [
+          "L7+1",
+          1.0
+         ],
+         [
+          "L7+1.3",
+          0.55
+         ],
+         [
+          "L7+1.6",
+          1.0
+         ],
+         [
+          "L7+1.9",
+          0.55
+         ],
+         [
+          "L7+2.2",
+          1.0
+         ],
+         [
+          "L7+2.5",
+          0.55
+         ],
+         [
+          "L7+2.8",
+          1.0
+         ],
+         [
+          "L7+3.1",
+          0.55
+         ],
+         [
+          "L8+0.2",
+          1.0
+         ],
+         [
+          "L8+0.5",
+          0.55
+         ],
+         [
+          "L8+0.8",
+          1.0
+         ],
+         [
+          "L8+1.1",
+          0.55
+         ],
+         [
+          "L9+0.1",
+          1.0
+         ],
+         [
+          "L9+0.4",
+          0.55
+         ],
+         [
+          "L9+0.7",
+          1.0
+         ],
+         [
+          "L10+0.5",
+          0.7
+         ],
+         [
+          "L12+0.8",
+          0.0
+         ]
+        ]
+       }
+      ],
+      "glow": [
+       {
+        "parts": [
+         "Palatine artery l",
+         "Palatine artery r"
+        ],
+        "color": [1.0, 0.12, 0.08],
+        "keys": [
+         [0, 0.0],
+         [
+          "L3+2.2",
+          0.0
+         ],
+         [
+          "L3+3.1",
+          0.55
+         ],
+         [
+          "L3+3.4",
+          1.0
+         ],
+         [
+          "L3+3.7",
+          0.55
+         ],
+         [
+          "L4+0.3",
+          1.0
+         ],
+         [
+          "L4+0.6",
+          0.55
+         ],
+         [
+          "L4+0.9",
+          1.0
+         ],
+         [
+          "L4+1.2",
+          0.55
+         ],
+         [
+          "L4+1.5",
+          1.0
+         ],
+         [
+          "L5+0.1",
+          0.55
+         ],
+         [
+          "L5+0.4",
+          1.0
+         ],
+         [
+          "L5+0.7",
+          0.55
+         ],
+         [
+          "L5+1",
+          1.0
+         ],
+         [
+          "L5+1.3",
+          0.55
+         ],
+         [
+          "L5+1.6",
+          1.0
+         ],
+         [
+          "L5+1.9",
+          0.55
+         ],
+         [
+          "L5+2.2",
+          1.0
+         ],
+         [
+          "L5+2.5",
+          0.55
+         ],
+         [
+          "L5+2.8",
+          1.0
+         ],
+         [
+          "L6+0.2",
+          0.55
+         ],
+         [
+          "L6+0.5",
+          1.0
+         ],
+         [
+          "L6+0.8",
+          0.55
+         ],
+         [
+          "L6+1.1",
+          1.0
+         ],
+         [
+          "L6+1.4",
+          0.55
+         ],
+         [
+          "L6+1.7",
+          1.0
+         ],
+         [
+          "L7+0.1",
+          0.55
+         ],
+         [
+          "L7+0.4",
+          1.0
+         ],
+         [
+          "L7+0.7",
+          0.55
+         ],
+         [
+          "L7+1",
+          1.0
+         ],
+         [
+          "L7+1.3",
+          0.55
+         ],
+         [
+          "L7+1.6",
+          1.0
+         ],
+         [
+          "L7+1.9",
+          0.55
+         ],
+         [
+          "L7+2.2",
+          1.0
+         ],
+         [
+          "L7+2.5",
+          0.55
+         ],
+         [
+          "L7+2.8",
+          1.0
+         ],
+         [
+          "L7+3.1",
+          0.55
+         ],
+         [
+          "L8+0.2",
+          1.0
+         ],
+         [
+          "L8+0.5",
+          0.55
+         ],
+         [
+          "L8+0.8",
+          1.0
+         ],
+         [
+          "L8+1.1",
+          0.55
+         ],
+         [
+          "L9+0.1",
+          1.0
+         ],
+         [
+          "L9+0.4",
+          0.55
+         ],
+         [
+          "L9+0.7",
+          1.0
+         ],
+         [
+          "L10+0.5",
+          0.7
+         ],
+         [
+          "L12+0.8",
+          0.0
+         ]
+        ]
+       },
+       {
+        "parts": [
+         "Trigeminal V2"
+        ],
+        "color": [1.0, 0.8, 0.2],
+        "keys": [
+         [0, 0.0],
+         [
+          "L4+0.3",
+          0.0
+         ],
+         [
+          "L4+0.9",
+          1.4
+         ],
+         [
+          "E6",
+          1.4
+         ],
+         [
+          "E6+0.6",
+          0.0
+         ]
+        ]
+       }
+      ],
+      "flows": [
+       {
+        "name": "Signal",
+        "kind": "epi",
+        "path": [
+         {
+          "xyz": [-0.006, -0.071, 1.5428]
+         },
+         {
+          "xyz": [-0.0095, -0.062, 1.5438]
+         },
+         {
+          "xyz": [-0.011, -0.052, 1.5437]
+         },
+         {
+          "xyz": [-0.012, -0.045, 1.5442]
+         },
+         {
+          "xyz": [-0.016, -0.04, 1.553]
+         },
+         {
+          "xyz": [-0.021, -0.036, 1.562]
+         },
+         {
+          "xyz": [-0.024, -0.03, 1.572]
+         },
+         {
+          "xyz": [-0.022, -0.02, 1.578]
+         },
+         {
+          "xyz": [-0.02, -0.012, 1.582]
+         }
+        ],
+        "n": 7,
+        "size": 0.0016,
+        "v": [
+         [0, 0.025]
+        ],
+        "show": [
+         [0, 0.0],
+         [
+          "L4+0.3",
+          0.0
+         ],
+         [
+          "L4+0.9",
+          1.0
+         ],
+         [
+          "E6",
+          1.0
+         ],
+         [
+          "E6+0.6",
+          0.0
+         ]
+        ]
+       }
+      ],
+      "lumps": [
+       {
+        "name": "Ice cream",
+        "kind": "ice",
+        "size": [0.013, 0.013, 0.0092],
+        "path": [
+         {
+          "xyz": [0, -0.16, 1.505]
+         },
+         {
+          "xyz": [0, -0.12, 1.518]
+         },
+         {
+          "xyz": [0, -0.085, 1.531]
+         },
+         {
+          "xyz": [0, -0.06, 1.537]
+         }
+        ],
+        "frac": true,
+        "at": [
+         [-1, 0.0],
+         [
+          "L1+0.5",
+          0.0
+         ],
+         [
+          "L1+2",
+          1.0
+         ],
+         [
+          "L12+0.4",
+          1.0
+         ],
+         [
+          "L12+1.5",
+          0.0
+         ]
+        ],
+        "grow": [
+         [-1, 0.0],
+         [
+          "L1+0.3",
+          1.0
+         ],
+         [
+          "L12+1.5",
+          1.0
+         ],
+         [
+          "L12+1.9",
+          0.0
+         ]
+        ],
+        "spin": 0.5,
+        "glow": [0.55, 0.85, 1.0],
+        "glow_keys": [
+         [0, 1.0],
+         [
+          "L1+2",
+          0.35
+         ],
+         [
+          "L12+0.4",
+          0.35
+         ],
+         [
+          "L12+1.5",
+          0.0
+         ]
+        ]
+       }
+      ],
+      "notes": [
+       {
+        "text": "Cold on the roof\nof your mouth",
+        "when": [
+         "L1+1.2",
+         "E1+0.4"
+        ],
+        "pins": [
+         {
+          "xyz": [0.0, -0.06, 1.545]
+         }
+        ],
+        "place": [540, 1120],
+        "color": [150, 205, 255]
+       },
+       {
+        "text": "Exact cause\nisn't certain",
+        "when": [
+         "L2+0.2",
+         "E2+0.4"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Blood vessels tighten,\nthen widen (one idea)",
+        "when": [
+         "L3+0.9",
+         "E3+0.4"
+        ],
+        "pins": [
+         {
+          "xyz": [0.013, -0.05, 1.5443]
+         }
+        ],
+        "place": [480, 1130],
+        "color": [255, 140, 120]
+       },
+       {
+        "text": "Trigeminal nerve\n(feeling from face + mouth)",
+        "when": [
+         "L5+0.3",
+         "E6+0.4"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.016, -0.04, 1.553]
+         }
+        ],
+        "place": [560, 1130],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Pain felt in the forehead:\nreferred pain",
+        "when": [
+         "L7+1",
+         "E8+0.4"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.02, -0.089, 1.645]
+         }
+        ],
+        "place": [540, 1130],
+        "color": [255, 140, 120]
+       },
+       {
+        "text": "Fades on its own",
+        "when": [
+         "L10+0.2",
+         "E10+0.4"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Tongue to roof of mouth, or a\nwarm sip: common tips, not proven",
+        "when": [
+         "L12+0.6",
+         "END"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [150, 205, 255]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Send this to the friend who eats ice cream way too fast."
+  ],
+  "end_on_shot": true,
+  "grid_title": "WHY DOES BRAIN FREEZE HAPPEN?",
+  "why": "Brain freeze (cold-stimulus headache; also called ice cream headache or sphenopalatine ganglioneuralgia) is a brief pain triggered by something cold touching the roof of the mouth. The cause is debated: one idea is that small vessels in the palate tighten and then rapidly widen (Harvard Health), with signals carried by the trigeminal nerve (its maxillary branch serves the palate) and felt in the forehead or temples as referred pain. It typically lasts under two minutes. Cleveland Clinic suggests stopping the cold item, pressing the tongue or a thumb to the roof of the mouth, or sipping warm water; no remedy is proven.",
+  "hashtags": [
+   "#anatomy",
+   "#brainfreeze",
+   "#icecream",
+   "#science",
+   "#nervoussystem"
+  ],
+  "sources": [
+   "https://my.clevelandclinic.org/health/diseases/21478-brain-freeze",
+   "https://www.harvardhealth.org/pain/what-happens-during-a-brain-freeze-and-is-it-harmful",
+   "https://my.clevelandclinic.org/health/body/21581-trigeminal-nerve",
+   "https://www.houstonmethodist.org/blog/articles/2020/jun/what-causes-brain-freeze/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10144624/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who eats ice cream way too fast 🍦",
+  "music": "ambient-1",
+  "caption_first": "Why does brain freeze happen? Scientists aren't sure, but one idea starts with cold on the roof of your mouth, and your brain misplaces the pain 🍦",
+  "caption_extra": "Follow for the next one",
+  "line_gap": 0.35,
+  "caption_clear": true,
+  "skip_intro": true,
+  "series_name": "Why does your body do that?",
+  "experiment": "body mystery",
+  "goal": "study",
+  "value": true,
+  "backdrop": {
+   "light": [
+    [96, 116, 156],
+    [36, 48, 80]
+   ],
+   "dark": [
+    [96, 116, 156],
+    [36, 48, 80]
+   ],
+   "chart": [
+    [96, 116, 156],
+    [36, 48, 80]
+   ]
+  },
+  "stage": {
+   "exposure": -0.9
+  },
+  "speed": 1.05,
+  "hook_speed": 1.1,
+  "end_seconds": 1.5,
+  "hold": true,
+  "draft": "render when the loop trial hits",
+  "loop_of": "loop-why-brain-freeze"
+ }
+]

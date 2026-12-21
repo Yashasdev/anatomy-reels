@@ -244,6 +244,9 @@ def test_focus_track_and_push_loop(q):
         assert 0 <= q["wave"].get("offset", 0) < 1
 
 
+FULL_WHY = {"fmt-types-150", "fmt-types-151", "fmt-types-152"}  # scripts/why_full_bank.py
+
+
 def test_loop_motion_block_only_for_shows_that_use_it():
     """render/types_scene.py's "loop motion" block stays out of every other video's 3D cache key."""
     from anatomy import types
@@ -251,4 +254,6 @@ def test_loop_motion_block_only_for_shows_that_use_it():
     assert all(types.uses_loop_motion([sh]) for sh in why)
     for q in types.items() if hasattr(types, "items") else []:
         for t in q.get("types", []):
+            if q["id"] in FULL_WHY:  # Dec 21: the full versions of the why-loops reuse the loops' 3D on purpose
+                continue
             assert not types.uses_loop_motion([t.get("show", {})]), q["id"]
