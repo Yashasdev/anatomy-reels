@@ -34,8 +34,12 @@ def platforms_for(at: datetime) -> list[str]:
     """The platforms a post at `at` goes to. Buffer refuses more than 2 YouTube posts a day per channel (from about
     Nov 22, 2026 every daily run failed on the 3rd-5th), so config "platform_slots" keeps YouTube to its two best
     times (16:00 and 20:00 by views). Instagram and TikTok get every slot."""
-    rules = CONFIG.get("platform_slots", {})
-    hhmm = at.astimezone(ZoneInfo("America/New_York")).strftime("%H:%M")
+    rules = dict(CONFIG.get("platform_slots", {}))
+    local = at.astimezone(ZoneInfo("America/New_York"))
+    hhmm, day = local.strftime("%H:%M"), local.date().isoformat()
+    t = CONFIG.get("test_3_a_day_sports") or {}  # Dec 22-30, 2026: Instagram 3 a day; "enabled": false reverts it
+    if t.get("enabled") and t["from"] <= day <= t["until"]:
+        rules["instagram"] = t["instagram_slots"]
     return [p for p in CONFIG["platforms"] if p not in rules or hhmm in rules[p]]
 
 

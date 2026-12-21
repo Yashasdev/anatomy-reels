@@ -4245,7 +4245,10 @@
     "format": "types",
     "music": "lofi-3",
     "promoted": "2026-12-20",
-    "replaced": "fmt-diagnose-31"
+    "replaced": "fmt-diagnose-31",
+    "gave_up": [
+      "youtube"
+    ]
   },
   {
     "slot": "2026-12-20T18:00:00-05:00",
@@ -4351,31 +4354,144 @@
   {
     "slot": "2026-12-21T20:00:00-05:00",
     "day": 259,
-    "id": "hand-10",
-    "organ": "hand",
-    "title": "The Hand",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-2000-hand-10.mp4",
-    "video_seconds": 21.2,
+    "id": "fmt-types-148",
+    "organ": null,
+    "title": "6 basic movements of your shoulder, and a main muscle behind each",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-2000-fmt-types-148.mp4",
+    "video_seconds": 54.1,
     "buffer": {
       "instagram": "6b281c21d041768ecbcbc46c",
       "tiktok": "6b281c221ade8fa540b43aa6"
     },
-    "music": "ambient-2",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-3",
+    "promoted": "2026-12-21",
+    "replaced": "hand-10"
   },
   {
     "slot": "2026-12-22T09:30:00-05:00",
     "day": 260,
-    "id": "shoulder-01",
-    "organ": "shoulder",
-    "title": "The Shoulder",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-0930-shoulder-01.mp4",
-    "video_seconds": 20.36,
+    "id": "fmt-types-149",
+    "organ": null,
+    "title": "One way surgeons fix a broken forearm bone in 7 steps",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-0930-fmt-types-149.mp4",
+    "video_seconds": 48.0,
     "buffer": {
       "instagram": "6b281c24cdca2b4c2aa2b03a",
       "tiktok": "6b281c25cdca2b4c2aa2b0d6"
     },
-    "music": "house-4",
-    "look": "classic"
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-3",
+    "promoted": "2026-12-21",
+    "replaced": "shoulder-01"
+  },
+  {
+    "slot": "2026-12-22T12:30:00-05:00",
+    "day": 261,
+    "id": "fmt-types-79",
+    "organ": null,
+    "title": "High vs low ankle sprain: 6 ankle ideas you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-1230-fmt-types-79.mp4",
+    "video_seconds": 70.63,
+    "buffer": {
+      "instagram": "6b29a605ea0c81de375c2e1c",
+      "tiktok": "6b29a605de49ca2bc5fccea4"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-3",
+    "promoted": "2026-12-21",
+    "replaced": "fmt-types-99"
+  },
+  {
+    "slot": "2026-12-22T16:00:00-05:00",
+    "day": 262,
+    "id": "fmt-types-98",
+    "organ": null,
+    "title": "What a burn destroys, layer by layer: 6 things",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-1600-fmt-types-98.mp4",
+    "video_seconds": 74.43,
+    "buffer": {
+      "instagram": "6b29a607bbee64b456526ce4",
+      "tiktok": "6b29a607de49ca2bc5fccf8e",
+      "youtube": "6b29a608de49ca2bc5fccf8f"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-4",
+    "promoted": "2026-12-21",
+    "replaced": "fmt-types-140"
+  },
+  {
+    "slot": "2026-12-22T18:00:00-05:00",
+    "day": 263,
+    "id": "dd-onetake-grow",
+    "organ": null,
+    "title": "How a muscle actually grows. One take.",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-1800-dd-onetake-grow.mp4",
+    "video_seconds": 50.15,
+    "buffer": {
+      "instagram": "6b29a60c715798936f80c57e",
+      "tiktok": "6b29a60dbbee64b456526cfa"
+    },
+    "kind": "deepdive",
+    "music": "drone-A",
+    "hot": "onetake"
+  },
+  {
+    "slot": "2026-12-22T20:00:00-05:00",
+    "day": 264,
+    "id": "fmt-types-139",
+    "organ": null,
+    "title": "Guess the sport from the injury, round 2: 5 more",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-2000-fmt-types-139.mp4",
+    "video_seconds": 69.4,
+    "buffer": {
+      "instagram": "6b29a60e715798936f80c584",
+      "tiktok": "6b29a60fbbee64b456526e59"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-5",
+    "promoted": "2026-12-21",
+    "replaced": "foot-01"
+  },
+  {
+    "slot": "2026-12-23T09:30:00-05:00",
+    "day": 265,
+    "id": "fmt-types-147",
+    "organ": null,
+    "title": "6 types of joints, and how each one moves",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-0930-fmt-types-147.mp4",
+    "video_seconds": 48.93,
+    "buffer": {
+      "instagram": "6b29a611df84f6ddc5e85eee",
+      "tiktok": "6b29a613ea0c81de375c36af"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-3",
+    "promoted": "2026-12-21",
+    "replaced": "neck-01"
+  },
+  {
+    "slot": "2026-12-23T12:30:00-05:00",
+    "day": 266,
+    "id": "fmt-types-103",
+    "organ": null,
+    "title": "How doctors rebuild a torn ACL in 6 steps",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-1230-fmt-types-103.mp4",
+    "video_seconds": 52.3,
+    "buffer": {
+      "instagram": "6b29a615715798936f80d19a",
+      "tiktok": "6b29a616df84f6ddc5e863c5"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-2",
+    "promoted": "2026-12-21",
+    "replaced": "fmt-types-62"
   }
 ]
