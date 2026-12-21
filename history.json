@@ -4390,29 +4390,29 @@
   {
     "slot": "2026-12-22T12:30:00-05:00",
     "day": 261,
-    "id": "fmt-types-99",
+    "id": "fmt-types-79",
     "organ": null,
-    "title": "Every way you can hurt your knee, part 3: 5 more",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-1230-fmt-types-99.mp4",
-    "video_seconds": 72.17,
+    "title": "High vs low ankle sprain: 6 ankle ideas you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-1230-fmt-types-79.mp4",
+    "video_seconds": 70.63,
     "buffer": {
       "instagram": "6b29a605ea0c81de375c2e1c",
       "tiktok": "6b29a605de49ca2bc5fccea4"
     },
     "kind": "formats",
     "format": "types",
-    "music": "ambient-2",
+    "music": "lofi-3",
     "promoted": "2026-12-21",
-    "replaced": "fmt-types-61"
+    "replaced": "fmt-types-99"
   },
   {
     "slot": "2026-12-22T16:00:00-05:00",
     "day": 262,
-    "id": "fmt-types-140",
+    "id": "fmt-types-98",
     "organ": null,
-    "title": "Guess the sport from the injury, round 3: 5 more",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-1600-fmt-types-140.mp4",
-    "video_seconds": 70.03,
+    "title": "What a burn destroys, layer by layer: 6 things",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-1600-fmt-types-98.mp4",
+    "video_seconds": 74.43,
     "buffer": {
       "instagram": "6b29a607bbee64b456526ce4",
       "tiktok": "6b29a607de49ca2bc5fccf8e",
@@ -4420,9 +4420,9 @@
     },
     "kind": "formats",
     "format": "types",
-    "music": "lofi-3",
+    "music": "ambient-4",
     "promoted": "2026-12-21",
-    "replaced": "fmt-diagnose-32"
+    "replaced": "fmt-types-140"
   },
   {
     "slot": "2026-12-22T18:00:00-05:00",
