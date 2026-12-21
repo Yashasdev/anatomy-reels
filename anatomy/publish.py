@@ -37,9 +37,9 @@ def platforms_for(at: datetime) -> list[str]:
     rules = dict(CONFIG.get("platform_slots", {}))
     local = at.astimezone(ZoneInfo("America/New_York"))
     hhmm, day = local.strftime("%H:%M"), local.date().isoformat()
-    for w in CONFIG.get("platform_slot_windows", []):  # a dated limit, e.g. Instagram 3 a day Dec 22-30, 2026
-        if w["from"] <= day <= w["until"]:
-            rules[w["platform"]] = w["slots"]
+    t = CONFIG.get("test_3_a_day_sports") or {}  # Dec 22-30, 2026: Instagram 3 a day; "enabled": false reverts it
+    if t.get("enabled") and t["from"] <= day <= t["until"]:
+        rules["instagram"] = t["instagram_slots"]
     return [p for p in CONFIG["platforms"] if p not in rules or hhmm in rules[p]]
 
 
