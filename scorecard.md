@@ -1,6 +1,6 @@
 # Anatomy Ace scorecard
 
-Updated 2026-12-20T22:54:12Z. Averages per post at the same age (Buffer's numbers). Types: quiz (3D bone/organ quiz), deepdive, and the rotating formats (missing, zoom, diagnose, myth, rank, types). YouTube reports only views, likes and comments through Buffer.
+Updated 2026-12-21T02:43:53Z. Averages per post at the same age (Buffer's numbers). Types: quiz (3D bone/organ quiz), deepdive, and the rotating formats (missing, zoom, diagnose, myth, rank, types). YouTube reports only views, likes and comments through Buffer.
 
 **Main score: shares per person reached** (people who send a reel on are what carries it past its first test audience). Instagram benchmarks: about 0.8% for an average Reel, 2.5% for the top quarter. Tables are sorted by it; judge a type or format by it first, then by views and the share of the video watched.
 
@@ -10,7 +10,7 @@ Updated 2026-12-20T22:54:12Z. Averages per post at the same age (Buffer's number
 
 | Type | Posts | Shares / reach | Saves / reach | Views | Likes | Comments | Shares | Saves | Avg watch (s) | Watched |
 |---|---|---|---|---|---|---|---|---|---|---|
-| types | 180 | 1.06% | 0.78% | 17,395 | 645 | 20.5 | 98.3 | 136 | 13.3 | 21% |
+| types | 184 | 1.06% | 0.78% | 17,039 | 631 | 20.0 | 95.8 | 132 | 13.3 | 21% |
 | deepdive | 85 | 0.69% | 0.82% | 611 | 15.4 | 0.1 | 3.4 | 7.7 | 7.3 | 15% |
 | diagnose | 79 | 0.61% | 0.55% | 964 | 19.0 | 0.2 | 4.7 | 8.1 | 7.2 | 24% |
 | missing | 14 | 0.33% | 0.18% | 708 | 10.8 | 0.3 | 2.1 | 2.4 | 7.2 | 35% |
@@ -23,7 +23,7 @@ Updated 2026-12-20T22:54:12Z. Averages per post at the same age (Buffer's number
 
 | Type | Posts | Shares / reach | Saves / reach | Views | Likes | Comments | Shares | Saves | Avg watch (s) | Watched |
 |---|---|---|---|---|---|---|---|---|---|---|
-| types | 77 | 0.70% | 0.78% | 20,463 | 621 | 14.9 | 121 | 136 | 13.8 | 22% |
+| types | 79 | 0.70% | 0.78% | 19,976 | 606 | 14.5 | 118 | 132 | 13.8 | 22% |
 | deepdive | 35 | 0.63% | 0.82% | 1,140 | 25.2 | 0.2 | 6.0 | 7.7 | 8.2 | 17% |
 | diagnose | 29 | 0.60% | 0.55% | 1,740 | 29.2 | 0.2 | 8.8 | 8.1 | 7.0 | 23% |
 | missing | 5 | 0.30% | 0.18% | 1,676 | 22.0 | 0.8 | 4.0 | 2.4 | 7.9 | 38% |
@@ -37,7 +37,7 @@ Updated 2026-12-20T22:54:12Z. Averages per post at the same age (Buffer's number
 | Type | Posts | Shares / reach | Saves / reach | Views | Likes | Comments | Shares | Saves | Avg watch (s) | Watched |
 |---|---|---|---|---|---|---|---|---|---|---|
 | missing | 6 | 40.00% | – | 233 | 6.7 | 0.0 | 0.5 | – | 6.6 | 32% |
-| types | 77 | 35.86% | – | 20,044 | 880 | 32.6 | 75.7 | – | 12.9 | 20% |
+| types | 79 | 35.86% | – | 19,555 | 858 | 31.8 | 73.8 | – | 12.9 | 20% |
 | deepdive | 36 | 3.20% | – | 303 | 11.2 | 0.1 | 0.9 | – | 6.4 | 13% |
 | diagnose | 29 | 0.67% | – | 522 | 18.7 | 0.3 | 0.5 | – | 7.5 | 25% |
 | quiz | 74 | 0.56% | – | 269 | 8.1 | 0.0 | 0.3 | – | 5.5 | 26% |
@@ -120,10 +120,10 @@ Our original background tracks by style, per post type (hand-finished trending-s
 |---|---|---|---|---|---|---|---|---|---|---|
 | diagnose / pop | 8 | 1.44% | 1.09% | 1,424 | 32.5 | 0.1 | 15.0 | 22.5 | 6.6 | 23% |
 | deepdive / ambient | 24 | 1.10% | 1.35% | 832 | 25.4 | 0.3 | 6.4 | 15.0 | 7.8 | 15% |
-| types / ambient | 92 | 1.09% | 0.75% | 32,456 | 1,219 | 39.4 | 160 | 207 | 15.3 | 25% |
+| types / ambient | 94 | 1.09% | 0.75% | 31,787 | 1,193 | 38.6 | 157 | 203 | 15.2 | 25% |
 | deepdive / lofi | 10 | 0.91% | 0.71% | 488 | 9.9 | 0.0 | 2.7 | 5.2 | 7.6 | 16% |
 | diagnose / lofi | 16 | 0.55% | 0.41% | 930 | 17.5 | 0.1 | 3.7 | 5.2 | 7.5 | 24% |
-| types / lofi | 54 | 0.50% | 1.37% | 2,160 | 59.6 | 0.7 | 6.4 | 29.0 | 10.2 | 15% |
+| types / lofi | 56 | 0.49% | 1.35% | 2,124 | 58.5 | 0.7 | 6.2 | 28.0 | 10.4 | 15% |
 | diagnose / ambient | 16 | 0.49% | 0.56% | 1,335 | 34.4 | 0.5 | 3.8 | 7.8 | 7.3 | 24% |
 | missing / pop | 6 | 0.41% | 0.11% | 970 | 15.0 | 0.7 | 3.2 | 1.7 | 7.6 | 35% |
 | types / pop | 4 | 0.39% | 1.08% | 1,392 | 32.0 | 0.8 | 4.5 | 25.0 | 13.1 | 21% |
@@ -154,7 +154,7 @@ The 8 PM quiz goes out as Buffer 'Notify me' and is finished by hand with an Ins
 
 | Type / sound | Posts | Shares / reach | Saves / reach | Views | Likes | Comments | Shares | Saves | Avg watch (s) | Watched |
 |---|---|---|---|---|---|---|---|---|---|---|
-| types / original track | 77 | 0.70% | 0.78% | 20,463 | 621 | 14.9 | 121 | 136 | 13.8 | 22% |
+| types / original track | 79 | 0.70% | 0.78% | 19,976 | 606 | 14.5 | 118 | 132 | 13.8 | 22% |
 | deepdive / original track | 34 | 0.63% | 0.82% | 1,140 | 25.2 | 0.2 | 6.0 | 7.7 | 8.2 | 17% |
 | diagnose / original track | 29 | 0.60% | 0.55% | 1,740 | 29.2 | 0.2 | 8.8 | 8.1 | 7.0 | 23% |
 | missing / original track | 5 | 0.30% | 0.18% | 1,676 | 22.0 | 0.8 | 4.0 | 2.4 | 7.9 | 38% |
