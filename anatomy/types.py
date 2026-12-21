@@ -1462,6 +1462,7 @@ def word_check(q: dict) -> list[tuple[str, str]]:
             "segon": "segond", "maisonerve": "maisonneuve",  # fmt-types-136: Segond's d is silent (seɪɡˈɔːn), and whisper spells the rare surname Maisonneuve (said may-zon-NERV) as it sounds
             "soul": "sole", "plain": "plane", "conduloid": "condyloid", "condeloid": "condyloid",
             "sack": "sac", "erector": "arrector", "pilli": "pili",
+            "borboregmae": "borborygmi",  # fmt-types-151: borborygmi (bˌɔːɹbəɹˈɪɡmaɪ, said right) is written "Borboregmae"
             "for": "four", "to": "two"}  # fmt-types-147/148: "[4/6](fˈɔːɹ), saddle" is heard "for saddle", "[2/6](tˈuː), extension" "to extension" (same sounds, both sides mapped); fmt-types-144: sac/sack are homophones; 146: arrector is said right, written "erector"  # fmt-types-114: sole/soul, plane/plain are homophones; condyloid (said right) heard "conduloid"  # fmt-types-112: Tailor/Taylor and bunion/Bunyan are homophones  # fmt-types-108: tail and tale are homophones  # fmt-types-102: occipital (said right, "ox-") is written "oxipital"  # (fmt-types-85: cords/chords and miter/mitre are exact homophones; fmt-types-90: halex/hallux; fmt-types-91: cranial nerves, vagus is said right)
     # (fmt-diagnose-26; the surname Osgood, fmt-diagnose-31; palmar, plantar and parasagittal, fmt-types-60 and 61;
     # whisper writes "versus" as "vs.", fmt-types-74; it spells the hamstrings' -osus as the commoner -osis whatever
