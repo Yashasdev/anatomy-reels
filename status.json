@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-21T11:15:19+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50788327164",
+ "generated_at": "2026-12-21T20:28:08+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50891769405",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -94,11 +94,11 @@
   {
    "series": "types",
    "kind": "formats",
-   "post": "fmt-types-109",
-   "views": 837,
-   "baseline": 514,
+   "post": "fmt-types-136",
+   "views": 10046,
+   "baseline": 528,
    "by": [
-    "shares"
+    "views"
    ],
    "date": "2026-12-21",
    "until": "2026-12-25",
@@ -109,7 +109,7 @@
    "series": "diagnose",
    "kind": "formats",
    "post": "fmt-diagnose-30",
-   "views": 1531,
+   "views": 1577,
    "baseline": 1617,
    "by": [
     "shares"
@@ -538,7 +538,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-21T12:30:00-05:00",
@@ -551,7 +554,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-21T16:00:00-05:00",
@@ -608,33 +614,33 @@
   }
  ],
  "metrics": {
-  "updated_at": "2026-12-21T11:15:17Z",
+  "updated_at": "2026-12-21T20:28:01Z",
   "totals": {
-   "views": 8573708,
-   "reactions": 373877,
-   "comments": 8835,
-   "shares": 44768,
-   "saves": 29357
+   "views": 8667010,
+   "reactions": 376988,
+   "comments": 9020,
+   "shares": 45194,
+   "saves": 29558
   },
   "by_platform": [
    {
     "platform": "instagram",
-    "posts": 252,
-    "views": 3745393,
+    "posts": 254,
+    "views": 3796705,
     "watched": 23.5,
-    "watch_samples": 213
+    "watch_samples": 215
    },
    {
     "platform": "tiktok",
-    "posts": 254,
-    "views": 4752685,
+    "posts": 256,
+    "views": 4794612,
     "watched": 21.9,
-    "watch_samples": 231
+    "watch_samples": 233
    },
    {
     "platform": "youtube",
     "posts": 142,
-    "views": 75630,
+    "views": 75693,
     "watched": null,
     "watch_samples": 0
    }
