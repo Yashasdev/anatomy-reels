@@ -97,6 +97,9 @@ def test_a_retried_instagram_post_keeps_its_comment(on, monkeypatch, tmp_path):
     slot = (datetime.now(ZoneInfo("UTC")) - timedelta(hours=2)).isoformat()
     hist = [{"slot": slot, "day": 3, "id": "leg-03", "organ": "leg", "title": "The Leg", "video_url": "https://x/v.mp4",
              "video_seconds": 20.0, "buffer": {"instagram": "old"}, "first_comment": "Hint: x"}]
+    # the slot is "2 hours ago", whatever time the test runs; since the 3-a-day test (Dec 22, 2026) Instagram only
+    # posts in some slots (platform_slot_windows), so the fake slot must count as an Instagram one
+    monkeypatch.setattr(publish, "platforms_for", lambda at: ["instagram", "tiktok", "youtube"])
     monkeypatch.setattr(buffer, "post_status", lambda pid: {"status": "error" if pid == "old" else "sent"})
     monkeypatch.setattr(buffer, "channel_for", lambda s, c, p: {"id": "c", "service": s})
     monkeypatch.setattr(buffer, "first_comment", lambda pid: "Hint: x")
