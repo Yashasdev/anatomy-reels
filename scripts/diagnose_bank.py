@@ -1838,9 +1838,67 @@ jumpers = {
     **STUDY,
 }
 
+# --- 42: an 11-year-old's sore heel after games (Sever's disease, the heel growth plate), the Achilles the trap. Dec 22.
+# The heel sibling of 31 (Osgood-Schlatter); the foot shots of 19 (Achilles), with a thin disc at the back of the heel
+# bone for the growth plate where the tendon attaches.
+SEV = pt("Calcaneus.r", [0.5, 0.97, 0.5])  # the back of the heel bone, where the Achilles tendon attaches
+ACH_MID = pt(ACH, [0.5, 0.6, 0.45])  # the tendon itself, above the heel
+PLATE = {"blobs": [{"name": "Growth plate", "at": SEV, "size": [0.012, 0.0035, 0.013], "kind": "disc"}]}
+severs = {
+    "id": "fmt-diagnose-42",
+    "subtitle": "The kid's sore heel",
+    "for": "Parents of kids who play soccer, basketball and other running sports (ages about 8 to 14), coaches, plus "
+           "nursing, PT, pre-med and A&P students (Sever's vs Achilles tendinitis is a classic pediatric pair, the heel "
+           "sibling of Osgood-Schlatter). Parents send it to the parent whose kid limps after running (help: it names "
+           "the pain and says it's the growth plate), and students send it to their study group before the peds exam.",
+    "hook_title": "AN 11-YEAR-OLD WITH HEEL PAIN AFTER EVERY GAME",
+    "lines": {
+        "case": ["An eleven-year-old plays soccer four days a week.",
+                 "Now the back of the heel hurts after games, and they limp."],
+        "ask": ["Where is the problem?", "Comment your answer."],
+        "reveal": ["It's A, the heel growth plate.",
+                   "In a growth spurt, the Achilles tendon pulls on it, and it gets sore.",
+                   "This is called [Sever's](sˈivɚz) disease."],
+        "trap": ["The Achilles tendon is the trap.",
+                 "It does the pulling, but the sore spot is the growth plate."],
+        "send": ["Send this to the parent whose kid limps after running."],
+        "close": CLOSE,
+    },
+    "question": "Where is the problem?",
+    "choices": ["Heel growth plate", "Achilles tendon", "Plantar fascia", "Ankle ligament"],
+    "answer": "A", "trap": "B",
+    "symptom_label": "BACK OF THE HEEL HURTS AFTER GAMES",
+    "answer_label": "HEEL GROWTH PLATE (SEVER'S)",
+    "trap_label": "TRAP: ACHILLES TENDON",
+    "shows": {
+        "case": show("foot", orient=[0, 0, -140], frame=FOOT_FRAME, ghost=[PF],
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=SEV, zoom=0.5, **pain(SEV, 0.009)),
+        "question": show("foot", orient=[0, 0, -125], frame=FOOT_FRAME, ghost=[PF], pin=SEV, zoom=0.85),
+        "answer": show("foot", orient=[0, 0, -140], frame=FOOT_FRAME, ghost=[PF], lit=["Growth plate"],
+                       hurt=["Growth plate"], pin=SEV, focus=SEV, zoom=0.55, **PLATE),
+        "trap": show("foot", orient=[0, 0, -140], frame=FOOT_FRAME, ghost=[PF], lit=[ACH], hurt=[ACH], pin=ACH_MID,
+                     focus=pt(ACH, [0.5, 0.5, 0.4]), zoom=0.6),
+        "send": show("foot", orient=[0, 0, -130], frame=FOOT_FRAME, ghost=[PF], lit=["Growth plate"], pin=SEV, zoom=0.9,
+                     **PLATE),
+    },
+    "why": "Sever's disease (calcaneal apophysitis) is irritation of the growth plate at the back of the heel bone, where "
+           "the Achilles tendon attaches, in active, growing children, most often around ages 8 to 14. During growth "
+           "spurts the Achilles tendon pulls on the growth plate, which gets sore; running and jumping sports such as soccer make "
+           "it worse, it can cause limping, and it usually goes away once the growth plate closes. The Achilles tendon "
+           "(B) is the trap: it does the pulling, but in a growing child heel pain at that spot usually comes from the "
+           "growth plate.",
+    "hashtags": ["#seversdisease", "#heelpain", "#youthsoccer", "#anatomy", "#physicaltherapy"],
+    "sources": ["https://www.orthoinfo.org/diseases--conditions/severs-disease/",
+                "https://my.clevelandclinic.org/health/diseases/21176-severs-disease-calcaneal-apophysitis",
+                "https://www.msdmanuals.com/home/children-s-health-issues/bone-disorders-in-children/sever-disease",
+                "https://www.nemours.org/kidshealth/parents/articles/severs-disease.html"],
+    "send": "Send this to the parent whose kid limps after running ⚽",
+    **STUDY,
+}
+
 items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles, runners_knee, shin,
          impingement, pop, groin, rolled, funny, itband,
-         scaphoid, locking, golfer, osgood, spot, sciatica, kneecap, separated, skier, tennis_leg, jumpers]
+         scaphoid, locking, golfer, osgood, spot, sciatica, kneecap, separated, skier, tennis_leg, jumpers, severs]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)
