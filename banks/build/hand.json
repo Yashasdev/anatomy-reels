@@ -1,0 +1,134 @@
+[
+ {
+  "id": "fmt-types-156",
+  "series_name": "build",
+  "build": "hand",
+  "for": "Anatomy, pre-med, PT and OT students (the whole hand in about 50 seconds: bones, tendons, pulleys, the thumb's saddle joint, digital arteries and nerves) and anyone curious. They send it to a study partner: the whole hand in one video.",
+  "title": "Build a human hand from scratch",
+  "headline": "BUILD A HAND",
+  "question": "Which part surprised you most?",
+  "hook": "Let's build a human hand from scratch.",
+  "hook_lines": [
+   "Let's build a human hand from scratch."
+  ],
+  "steps": [
+   {
+    "name": "carpals",
+    "label": "CARPALS",
+    "lines": [
+     "Start with a wrist: eight small carpal bones."
+    ]
+   },
+   {
+    "name": "metacarpals",
+    "label": "METACARPALS",
+    "lines": [
+     "Add five long bones for the palm: the metacarpals."
+    ]
+   },
+   {
+    "name": "phalanges",
+    "label": "PHALANGES",
+    "lines": [
+     "Then three small bones for each finger, two for the thumb: the phalanges.",
+     "Punch a wall, and this one usually breaks: the pinky's metacarpal."
+    ]
+   },
+   {
+    "name": "tendons",
+    "label": "TENDONS",
+    "lines": [
+     "Fingers have no muscles inside, so big forearm muscles pull them with long tendons, like cables."
+    ]
+   },
+   {
+    "name": "pulleys",
+    "label": "PULLEYS",
+    "lines": [
+     "Bend a finger, and that cable would lift off like a bowstring.",
+     "So rings called pulleys hold it down.",
+     "If the first ring thickens, the tendon catches: that's trigger finger."
+    ]
+   },
+   {
+    "name": "thumb",
+    "label": "SADDLE JOINT",
+    "lines": [
+     "The thumb's base is a saddle-shaped joint.",
+     "So it swings across to meet your fingertips. That's how you hold a pen."
+    ]
+   },
+   {
+    "name": "nerves",
+    "label": "ARTERIES & NERVES",
+    "lines": [
+     "Last: blood and feeling.",
+     "An artery and a nerve run down each side of every finger.",
+     "So a cut on one side can numb just that side."
+    ]
+   }
+  ],
+  "outro": [
+   "Send this to someone studying anatomy."
+  ],
+  "speed": 1.19,
+  "line_gap": 0.26,
+  "music": "lofi-3",
+  "backdrop": {
+   "light": [
+    [
+     96,
+     116,
+     156
+    ],
+    [
+     36,
+     48,
+     80
+    ]
+   ],
+   "dark": [
+    [
+     72,
+     88,
+     124
+    ],
+    [
+     14,
+     20,
+     40
+    ]
+   ],
+   "chart": [
+    [
+     42,
+     54,
+     84
+    ],
+    [
+     4,
+     6,
+     14
+    ]
+   ]
+  },
+  "why": "1) Wrist: 8 carpal bones. 2) Palm: 5 metacarpals. A punch most often breaks the pinky's one (a \"boxer's fracture\"). 3) Fingers: 3 phalanges each, thumb 2. That makes 27 bones in total, not counting the small sesamoid bones. 4) The big finger muscles sit in the forearm and pull the fingers with long tendons. 5) Rings called pulleys hold the tendons against the bone. When the first one thickens, the tendon catches: trigger finger. 6) The thumb's saddle-shaped base joint lets it swing across to touch each fingertip. 7) A nerve and an artery run down each side of every finger, so a cut on one side can numb just that side.",
+  "hashtags": [
+   "#hand",
+   "#handanatomy",
+   "#anatomy",
+   "#premed",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
+   "https://teachmeanatomy.info/upper-limb/misc/flexor-system-hand/",
+   "https://www.orthoinfo.org/en/diseases--conditions/trigger-finger/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3088367/",
+   "https://www.kenhub.com/en/library/anatomy/trapeziometacarpal-joint",
+   "https://www.hey.nhs.uk/patient-leaflet/hand-therapy-digital-nerve-injuries-pifu-information-for-patients-following-repair/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to someone studying anatomy 🖐️"
+ }
+]

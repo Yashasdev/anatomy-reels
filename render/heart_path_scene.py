@@ -37,6 +37,14 @@ way through line 2), "END" (the shot's end), each with an optional "+0.3" / "-0.
 The hook ("flash") pushes in fast on the beating heart while the blood rushes through and the path lights up in
 order; the intro settles on the whole heart.
 
+Build mode (opt-in, Dec 21, 2026: "Build a heart", fmt-types-157; videos without spec "build" render exactly as before):
+  spec "build": true                  after the hook (the finished heart, beating), the heart is built piece by piece:
+                                      everything starts hidden and each thing fades in when a show's "appear" names it
+  show "appear": [[time, [names]]]    names: PARTS, the four VALVES, "blood" (the cells) and "pacemaker" (a glowing
+                                      spark where the superior vena cava meets the right atrium: the SA node)
+  show "beat": time                   the heart starts beating then (still before, after the hook)
+  spec "stage_rgb": {"mid", "edge"}   the backdrop's centre and edge colours (linear RGB), e.g. a lighter navy
+
 spec: {"root", "out", "fps", "width", "height", "samples", "frames", "timeline", "shows": {name: show + "beats",
        "end"}, "only": [frames]}
 """
@@ -64,6 +72,7 @@ SC = W / 1080
 TL = spec.get("timeline", [])
 TOTAL = spec.get("frames", 1)
 SHOWS = spec.get("shows", {})
+BUILD = bool(spec.get("build"))
 FR = json.loads((ROOT / "assets" / "models" / "heart_cutaway.json").read_text())
 PARTS = FR["parts"]
 if spec.get("papillary"):  # opt-in (fmt-types-85 v2): the papillary muscles become a part of their own
@@ -202,6 +211,18 @@ def hl_group():
         term = m("MULTIPLY", eq.outputs[0], val(name, 0.0))
         tot = term if tot is None else m("ADD", tot, term)
     g.links.new(tot, out.inputs["Lit"])
+    if BUILD:  # build mode: how much of each part is there yet (1 = fully shown)
+        g.interface.new_socket("Show", in_out="OUTPUT", socket_type="NodeSocketFloat")
+        shw = None
+        for name, pid in PARTS.items():
+            eq = n.new("ShaderNodeMath")
+            eq.operation = "COMPARE"
+            g.links.new(at.outputs["Fac"], eq.inputs[0])
+            eq.inputs[1].default_value = pid
+            eq.inputs[2].default_value = 0.25
+            term = m("MULTIPLY", eq.outputs[0], val("show:" + name, 1.0))
+            shw = term if shw is None else m("ADD", shw, term)
+        g.links.new(shw, out.inputs["Show"])
     g.links.new(val("dim", 0.0), out.inputs["Dim"])
     rgb = n.new("ShaderNodeRGB")
     rgb.outputs[0].default_value = (*GOLD, 1)
@@ -301,7 +322,9 @@ def tissue(name, rgb, grp, rough=0.32, sss=0.25, coat=0.7, scale=0.0015, bump=0.
     ramp.color_ramp.elements[0].color = (*[c * (1 - var) for c in rgb], 1)
     ramp.color_ramp.elements[1].color = (*[min(1.0, c * (1 + var)) for c in rgb], 1)
     nt.links.new(nz2.outputs["Fac"], ramp.inputs["Fac"])
-    lit_wiring(nt, b, ramp.outputs["Color"], grp)
+    gn = lit_wiring(nt, b, ramp.outputs["Color"], grp)
+    if BUILD:
+        nt.links.new(gn.outputs["Show"], b.inputs["Alpha"])
     return m
 
 
@@ -354,7 +377,10 @@ def glossy_skin(name, grp):
     # alpha: a faint body, solid-ish at the rim; less of it while something inside is lit
     a = nodes_math(nt, "ADD", 0.05, nodes_math(nt, "MULTIPLY", r, 0.22))
     keep = nodes_math(nt, "SUBTRACT", 1.0, nodes_math(nt, "MULTIPLY", gn.outputs["Dim"], 0.55))
-    nt.links.new(nodes_math(nt, "MULTIPLY", a, keep), b.inputs["Alpha"])
+    alpha = nodes_math(nt, "MULTIPLY", a, keep)
+    if BUILD:
+        alpha = nodes_math(nt, "MULTIPLY", alpha, gn.outputs["Show"])
+    nt.links.new(alpha, b.inputs["Alpha"])
     return m
 
 
@@ -670,6 +696,8 @@ def backdrop():
     r = np.sqrt(((x - W * 0.5) / (W * 0.62)) ** 2 + ((y - H * 0.47) / (H * 0.5)) ** 2)
     k = np.clip(r, 0, 1)[..., None] ** 1.3
     mid, edge = np.array([0.020, 0.024, 0.060]), np.array([0.002, 0.002, 0.006])
+    if spec.get("stage_rgb"):  # opt-in: e.g. the lighter navy of the Build it series
+        mid, edge = np.array(spec["stage_rgb"]["mid"]), np.array(spec["stage_rgb"]["edge"])
     img = mid * (1 - k) + edge * k
     warm = np.exp(-(((x - W * 0.5) / (W * 0.3)) ** 2 + ((y - H * 0.5) / (H * 0.2)) ** 2))[..., None]
     img += warm * np.array([0.035, 0.004, 0.012])
@@ -770,6 +798,9 @@ VIEWS = {
     # fmt-types-85 v2
     "strings": ((0.3, 0.8, -0.4), 44.0, 0.0, 10.0),      # both ventricles, their cords and papillary muscles
     "semilunar": ((1.0, 0.4, 2.9), 32.0, 0.0, 38.0),     # the two exits, from above and in front
+    # Build a heart (Dec 21, 2026): the half-built heart, framed while there's no vessels above it yet
+    "build_low": ((0.4, 0.8, -0.2), 46.0, -6.0, 6.0),     # the ventricles
+    "build_mid": ((0.4, 0.9, 1.6), 54.0, -6.0, 6.0),      # four chambers and the valves
 }
 
 
@@ -798,6 +829,39 @@ def T(x, sh):
         s, e = beats[min(int(m.group(3)) - 1, len(beats) - 1)]
         v = s + (e - s) * float(m.group(4)) if m.group(4) else (s if m.group(2) == "L" else e)
     return v + (float(m.group(5)) if m.group(5) else 0.0)
+
+
+# --- build mode (opt-in) ----------------------------------------------------------------------------------------------------
+APPEAR, BEAT0, FLASH_END = {}, None, 0.0
+if BUILD:
+    for sg_ in TL:
+        if sg_["kind"] == "flash":
+            FLASH_END = sg_["end"]
+        if sg_["kind"] != "type":
+            continue
+        sh_ = SHOWS.get(sg_["name"], {})
+        ev_ = sg_["start"] + 0.45
+        for tm, names in sh_.get("appear", []):
+            for nm in names:
+                APPEAR.setdefault(nm, ev_ + T(tm, sh_))
+        if "beat" in sh_ and BEAT0 is None:
+            BEAT0 = ev_ + T(sh_["beat"], sh_)
+    _phases_free = phases
+
+    def phases(t, rate=1.0):  # noqa: F811  the hook beats; then still until the show's "beat", then beating again
+        if t < FLASH_END:
+            return _phases_free(t, rate)
+        if BEAT0 is None or t < BEAT0:
+            return dict(atria=0.0, vent=0.0, av=1.0, sl=0.0)
+        return _phases_free(t - BEAT0, rate)
+
+
+def shown_level(name, t):
+    """Build mode: how much of a thing is there at video time t (all of it during the hook)."""
+    if not BUILD or t < FLASH_END:
+        return 1.0
+    a = APPEAR.get(name)
+    return 0.0 if a is None else span(t, a, a + 0.45)
 
 
 # --- main ---------------------------------------------------------------------------------------------------------------------
@@ -963,6 +1027,49 @@ def main():
         "cords_r": (T_ + cmv(FR["paps"]["rv_ant"]["tip"])) / 2, "cords_l": (M_ + cmv(FR["paps"]["lv_al"]["tip"])) / 2,
     }
 
+
+    spark = None
+    if BUILD:  # the SA node: a glowing spot in the right atrium's wall where the superior vena cava opens into it
+        sa = V(FR["svc"][0]) + V((-0.004, -0.006, 0.0))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0042, segments=24, ring_count=12, location=sa)
+        spark = bpy.context.active_object
+        spark.name = "pacemaker"
+        spark.data.materials.append(principled("pacemaker", GOLD, 0.3, emit=6.0, coat=0.0))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0095, segments=24, ring_count=12, location=sa)
+        halo = bpy.context.active_object
+        halo.name = "pacemaker halo"
+        halo.data.materials.append(halo_mat("pacemaker halo", GOLD, 4.0))
+        halo.parent = spark
+        halo.matrix_parent_inverse = spark.matrix_world.inverted()
+        ANCH["pacemaker"] = sa / CM
+
+    def build_apply(t):
+        """Build mode: fade each part in as it's named; valves, cords, blood and the spark show when they're there."""
+        if not BUILD:
+            return
+        for n in PARTS:
+            HL["show:" + n].default_value = shown_level(n, t)
+        for v in VALVES:
+            lv_ = shown_level(v, t)
+            leaf_mats[v].node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = lv_
+            LEAF[v].o.hide_render = lv_ < 0.02
+        for v, nm in (("mitral valve", "mitral ring"), ("tricuspid valve", "tricuspid ring")):
+            o_ = bpy.data.objects.get(nm)
+            if o_:
+                o_.hide_render = shown_level(v, t) < 0.5
+        chords.o.hide_render = max(shown_level("mitral valve", t), shown_level("tricuspid valve", t)) < 0.5
+        if shown_level("blood", t) < 0.5:
+            for o_ in cells:
+                o_.hide_render = True
+        lv_ = shown_level("pacemaker", t)
+        spark.hide_render = lv_ < 0.02
+        for ch_ in spark.children:
+            ch_.hide_render = lv_ < 0.02
+        ph_ = phases(t)
+        pulse = 1.0 if BEAT0 is None or t < BEAT0 else 0.4 + 2.2 * (1 - span(((t - BEAT0) % BEAT) / BEAT, 0.0, 0.12))
+        b_ = spark.data.materials[0].node_tree.nodes["Principled BSDF"]
+        b_.inputs["Emission Strength"].default_value = 6.0 * lv_ * pulse
+        b_.inputs["Alpha"].default_value = lv_
 
     def anchor(name):
         if name[:-1] in ("tri", "mit", "pulv", "aov") and name[-1].isdigit():
@@ -1287,6 +1394,7 @@ def main():
         place_cells(k, la > 0.3)
         lit = lit_at(t)
         apply_lights(lit)
+        build_apply(t)
         frame_camera(t)
         if CLEAR:  # the picture moved up (and, if needed, shrunk) clear of the captions
             f_c, d_c = fits.get(k, (1.0, 0.0))
