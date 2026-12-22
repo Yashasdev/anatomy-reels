@@ -1,0 +1,1143 @@
+[
+ {
+  "id": "fmt-types-160",
+  "scene": "parts",
+  "for": "Gymnasts, their parents and coaches, and PT, athletic-training and anatomy students: the six injuries gymnastics is known for, each with the structure and the mechanism. A viewer request (Ask the Ace #3: kay_2_xo, 'can u do gymnastics'), so the asker shares it; gymnasts send it to their team group chat.",
+  "title": "Ask the Ace #3: 6 gymnastics injuries, and the anatomy behind each one",
+  "ask": {
+   "episode": 3,
+   "handle": "@kay_2_xo",
+   "request": "can u do gymnastics",
+   "topic": "6 gymnastics injuries"
+  },
+  "question": "6 gymnastics injuries. Which one have you had?",
+  "hook": "Gymnastics: 6 injuries, and the anatomy behind each one.",
+  "hook_title": "6 GYMNASTICS INJURIES",
+  "intro": "Here are the 6 big ones.",
+  "flash": [
+   "wrist",
+   "lysis",
+   "rolled",
+   "acl"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "types": [
+   {
+    "name": "wrist",
+    "label": "GYMNAST'S WRIST",
+    "chart": [
+     "Gymnast's wrist",
+     "growth plate"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Gymnast's wrist. Your whole weight goes through your hands.",
+     "In young gymnasts, that pounding can injure the growth plate",
+     "at the end of the radius."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [
+      0,
+      0,
+      60
+     ],
+     "frame": [
+      [
+       -0.335,
+       -0.1,
+       0.7
+      ],
+      [
+       -0.2,
+       0.065,
+       1.0
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.2707,
+         -0.0119,
+         0.8786
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.16,
+         20,
+         0,
+         0,
+         0,
+         0.004,
+         0
+        ],
+        [
+         1.6,
+         20,
+         0,
+         0,
+         0,
+         0.004,
+         0
+        ]
+       ]
+      }
+     ],
+     "lit": [
+      "Radius.r"
+     ],
+     "hurt": [
+      "Radius.r"
+     ],
+     "pin": {
+      "part": "Radius.r",
+      "at": [
+       0.4,
+       0.5,
+       0.1
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "lysis",
+    "label": "SPONDYLOLYSIS",
+    "chart": [
+     "Spondylolysis",
+     "L5 crack"
+    ],
+    "sound": "none",
+    "lines": [
+     "[Spondylolysis](spˌɑːndɪlˈɑːləsɪs). Bending backward again and again",
+     "can crack the thin bridge at the back of a vertebra.",
+     "It's usually L5,",
+     "and gymnasts get it about twice as often as most people."
+    ],
+    "show": {
+     "model": "spine",
+     "parts": [
+      "Vertebra T11",
+      "Vertebra T12",
+      "Vertebra L1",
+      "Vertebra L2",
+      "Vertebra L3",
+      "Vertebra L4",
+      "Vertebra L5",
+      "Sacrum",
+      "Coccyx"
+     ],
+     "orient": [
+      0,
+      0,
+      205
+     ],
+     "frame": [
+      [
+       -0.07,
+       -0.03,
+       0.84
+      ],
+      [
+       0.07,
+       0.1,
+       1.19
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Vertebra T11",
+        "Vertebra T12",
+        "Vertebra L1",
+        "Vertebra L2",
+        "Vertebra L3",
+        "Vertebra L4",
+        "Vertebra L5"
+       ],
+       "pivot": {
+        "xyz": [
+         0,
+         0.011,
+         0.9605
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.15,
+         -7,
+         0,
+         0
+        ],
+        [
+         0.3,
+         0,
+         0,
+         0
+        ],
+        [
+         0.45,
+         -7,
+         0,
+         0
+        ],
+        [
+         0.6,
+         0,
+         0,
+         0
+        ],
+        [
+         0.75,
+         -8,
+         0,
+         0
+        ],
+        [
+         0.95,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "blobs": [
+      {
+       "name": "Disc T12-L1",
+       "at": {
+        "xyz": [
+         0,
+         0.007,
+         1.135
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L1-L2",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         1.1007
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L2-L3",
+       "at": {
+        "xyz": [
+         0,
+         -0.0035,
+         1.066
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L3-L4",
+       "at": {
+        "xyz": [
+         0,
+         -0.004,
+         1.0308
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L4-L5",
+       "at": {
+        "xyz": [
+         0,
+         0.0,
+         0.9958
+        ],
+        "group": 1
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      },
+      {
+       "name": "Disc L5-S1",
+       "at": {
+        "xyz": [
+         0,
+         0.011,
+         0.9605
+        ],
+        "group": 0
+       },
+       "size": [
+        0.021,
+        0.014,
+        0.0042
+       ],
+       "kind": "disc",
+       "square": 0.6
+      }
+     ],
+     "tears": [
+      {
+       "part": "Vertebra L5",
+       "at": {
+        "part": "Vertebra L5",
+        "at": [
+         0.3,
+         0.62,
+         0.45
+        ]
+       },
+       "normal": [
+        0.2,
+        0.5,
+        0.85
+       ],
+       "groups": [
+        1,
+        1
+       ],
+       "gap": 0.0008,
+       "delay": 0.75,
+       "chips": 10
+      }
+     ],
+     "lit": [
+      "Vertebra L5"
+     ],
+     "hurt": [
+      "Vertebra L5"
+     ],
+     "pin": {
+      "part": "Vertebra L5",
+      "at": [
+       0.3,
+       0.65,
+       0.45
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.5,
+     "chart_frame": [
+      [
+       -0.07,
+       -0.03,
+       0.9
+      ],
+      [
+       0.07,
+       0.1,
+       1.06
+      ]
+     ]
+    }
+   },
+   {
+    "name": "rolled",
+    "label": "ROLLED ANKLE",
+    "chart": [
+     "Rolled ankle",
+     "outer ligaments"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Rolled ankle. Land a vault or dismount wrong,",
+     "and the ligaments on the outside of the ankle stretch or [tear](tˈɛɹ)."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Calcaneus.r",
+      "Cuboid bone.r",
+      "Distal phalanx of fifth finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Fibula.r",
+      "Fifth metatarsal bone.r",
+      "First metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Medial cuneiform bone.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Navicular bone.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Second metatarsal bone.r",
+      "Talus.r",
+      "Third metatarsal bone.r",
+      "Tibia.r"
+     ],
+     "orient": [
+      0,
+      0,
+      40
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.2
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.6
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.18,
+         0,
+         -30,
+         0
+        ],
+        [
+         1.4,
+         0,
+         -28,
+         0
+        ],
+        [
+         2.4,
+         0,
+         -12,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "ATFL",
+       "from": {
+        "part": "Fibula.r",
+        "at": [
+         0.25,
+         0.1,
+         0.02
+        ]
+       },
+       "to": {
+        "part": "Talus.r",
+        "at": [
+         0.05,
+         0.12,
+         0.55
+        ]
+       },
+       "width": 0.008,
+       "thick": 0.003
+      }
+     ],
+     "tears": [
+      {
+       "part": "ATFL",
+       "at": {
+        "part": "ATFL",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0.3,
+        -0.9,
+        0.2
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.002,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "ATFL"
+     ],
+     "hurt": [
+      "ATFL"
+     ],
+     "pin": {
+      "part": "ATFL",
+      "at": [
+       0.5,
+       0.5,
+       0.5
+      ]
+     },
+     "zoom": 0.42,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.15
+      ]
+     ]
+    }
+   },
+   {
+    "name": "acl",
+    "label": "ACL TEAR",
+    "chart": [
+     "ACL tear",
+     "bad landing"
+    ],
+    "sound": "pop",
+    "lines": [
+     "ACL [tear](tˈɛɹ). Land with the knee caving inward,",
+     "and you can [tear](tˈɛɹ) the ligament that stops the shin sliding forward."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Medial meniscus.r",
+      "Lateral meniscus.r",
+      "Anterior cruciate ligament.r",
+      "Posterior cruciate ligament.r"
+     ],
+     "smooth": [
+      "Medial meniscus.r",
+      "Lateral meniscus.r"
+     ],
+     "orient": [
+      0,
+      0,
+      -25
+     ],
+     "frame": [
+      [
+       -0.14,
+       -0.02,
+       0.35
+      ],
+      [
+       -0.03,
+       0.07,
+       0.53
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Medial meniscus.r",
+        "Lateral meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [
+         -0.088,
+         0.028,
+         0.455
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.22,
+         6,
+         6,
+         16,
+         0,
+         -0.008,
+         0
+        ],
+        [
+         1.4,
+         6,
+         6,
+         16,
+         0,
+         -0.008,
+         0
+        ],
+        [
+         2.4,
+         3,
+         3,
+         8,
+         0,
+         -0.004,
+         0
+        ]
+       ]
+      }
+     ],
+     "spans": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "from": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.2,
+         0.9,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.6,
+         0.1,
+         0.0
+        ],
+        "group": 1
+       }
+      },
+      {
+       "part": "Posterior cruciate ligament.r",
+       "from": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.7,
+         0.2,
+         1.0
+        ]
+       },
+       "to": {
+        "part": "Posterior cruciate ligament.r",
+        "at": [
+         0.4,
+         0.9,
+         0.0
+        ],
+        "group": 1
+       }
+      }
+     ],
+     "tears": [
+      {
+       "part": "Anterior cruciate ligament.r",
+       "at": {
+        "part": "Anterior cruciate ligament.r",
+        "at": [
+         0.5,
+         0.5,
+         0.5
+        ]
+       },
+       "normal": [
+        0,
+        -0.6,
+        -0.8
+       ],
+       "groups": [
+        1,
+        0
+       ],
+       "gap": 0.003,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "Anterior cruciate ligament.r"
+     ],
+     "hurt": [
+      "Anterior cruciate ligament.r"
+     ],
+     "pin": {
+      "part": "Anterior cruciate ligament.r",
+      "at": [
+       0.5,
+       0.3,
+       0.6
+      ]
+     },
+     "zoom": 0.4,
+     "ghost": [
+      "Femur.r"
+     ]
+    }
+   },
+   {
+    "name": "achilles",
+    "label": "ACHILLES RUPTURE",
+    "chart": [
+     "Achilles rupture",
+     "takeoff"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Achilles rupture. A tumbling takeoff pushes through this tendon,",
+     "and it can snap."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Calcaneus.r",
+      "Cuboid bone.r",
+      "Distal phalanx of fifth finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Fibula.r",
+      "Fifth metatarsal bone.r",
+      "First metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Medial cuneiform bone.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Navicular bone.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Second metatarsal bone.r",
+      "Talus.r",
+      "Third metatarsal bone.r",
+      "Tibia.r"
+     ],
+     "orient": [
+      0,
+      0,
+      95
+     ],
+     "frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.3
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [
+         0.5,
+         0.5,
+         0.6
+        ],
+        "snap": false
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0.3,
+         18,
+         0,
+         0
+        ],
+        [
+         0.5,
+         18,
+         0,
+         0
+        ],
+        [
+         1.2,
+         4,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Achilles tendon",
+       "from": {
+        "xyz": [
+         -0.074,
+         0.088,
+         0.27
+        ]
+       },
+       "to": {
+        "part": "Calcaneus.r",
+        "at": [
+         0.5,
+         1.0,
+         0.6
+        ]
+       },
+       "width": 0.017,
+       "thick": 0.009
+      }
+     ],
+     "tears": [
+      {
+       "part": "Achilles tendon",
+       "at": {
+        "part": "Achilles tendon",
+        "at": [
+         0.5,
+         0.5,
+         0.35
+        ]
+       },
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "groups": [
+        0,
+        1
+       ],
+       "gap": 0.007,
+       "delay": 0.3
+      }
+     ],
+     "lit": [
+      "Achilles tendon"
+     ],
+     "hurt": [
+      "Achilles tendon"
+     ],
+     "pin": {
+      "part": "Achilles tendon",
+      "at": [
+       0.5,
+       0.5,
+       0.35
+      ]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [
+       -0.15,
+       -0.135,
+       0.0
+      ],
+      [
+       -0.03,
+       0.095,
+       0.22
+      ]
+     ]
+    }
+   },
+   {
+    "name": "labrum",
+    "label": "LABRAL TEAR",
+    "chart": [
+     "Labral tear",
+     "shoulder rim"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Labral [tear](tˈɛɹ). Swinging on the bars loads the shoulder,",
+     "and the ring of cartilage around the socket can [tear](tˈɛɹ)."
+    ],
+    "show": {
+     "model": "shoulder",
+     "parts": [
+      "Scapula.r",
+      "Humerus.r",
+      "Glenoid labrum.r"
+     ],
+     "smooth": [
+      "Glenoid labrum.r"
+     ],
+     "orient": [
+      0,
+      0,
+      90
+     ],
+     "frame": [
+      [
+       -0.17,
+       -0.0,
+       1.31
+      ],
+      [
+       -0.12,
+       0.075,
+       1.44
+      ]
+     ],
+     "ghost": [
+      "Humerus.r"
+     ],
+     "tears": [
+      {
+       "part": "Glenoid labrum.r",
+       "at": {
+        "part": "Glenoid labrum.r",
+        "at": [
+         0.5,
+         0.15,
+         0.25
+        ]
+       },
+       "normal": [
+        0,
+        -0.5,
+        0.85
+       ],
+       "gap": 0.0035,
+       "delay": 0.05
+      }
+     ],
+     "lit": [
+      "Glenoid labrum.r"
+     ],
+     "hurt": [
+      "Glenoid labrum.r"
+     ],
+     "pin": {
+      "part": "Glenoid labrum.r",
+      "at": [
+       0.3,
+       0.1,
+       0.25
+      ]
+     },
+     "zoom": 0.6
+    }
+   }
+  ],
+  "outro": [
+   "Which one have *you* had?",
+   "Send this to your gymnastics friend."
+  ],
+  "grid_title": "GYMNASTICS INJURIES",
+  "speed": 1.19,
+  "line_gap": 0.26,
+  "why": "Gymnast's wrist: a stress injury to the growth plate at the end of the radius, from years of putting weight on bent-back wrists. Spondylolysis: a stress fracture of the pars interarticularis, usually at L5, linked to repeated backward bending. Rolled ankle: the foot rolls inward and stretches or tears the ligaments on the outside of the ankle. ACL tear: the ACL stops the shin bone sliding forward under the thigh bone, and a bad landing can tear it. Achilles rupture: in college gymnasts, most ruptures happened on floor, mostly at a back-tumbling takeoff. Labral tear: the labrum is a rim of cartilage that deepens the shoulder socket; tears are documented in gymnasts on rings and bars. Anatomy only, not medical advice.",
+  "hashtags": [
+   "#gymnastics",
+   "#gymnast",
+   "#sportsinjury",
+   "#anatomy",
+   "#physicaltherapy"
+  ],
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446364",
+   "https://pubmed.ncbi.nlm.nih.gov/32950218/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6963352",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4629945",
+   "https://pubmed.ncbi.nlm.nih.gov/34338076/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7361489",
+   "https://www.orthoinfo.org/en/diseases--conditions/anterior-cruciate-ligament-acl-injuries/",
+   "https://www.orthoinfo.org/en/diseases--conditions/sprained-ankle/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to your gymnastics friend 🤸",
+  "music": "ambient-4",
+  "sports": true
+ }
+]
