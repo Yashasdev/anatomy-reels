@@ -211,155 +211,242 @@ GOOSE = item(
     credit="3D skin layers: made in Blender for Anatomy Ace")
 
 # =====================================================================================================================
-# fmt-types-144: why your nose runs when you cry. Model "head" (the skull in body coordinates, z up, front -y; the
-# "skull" model's bones load at the origin, so it can't sit with the eye), the right eye from model "eye" ("also").
-# The tear ducts aren't in the atlas, so they're drawn: the lacrimal gland (a gold "fluid" sac, upper outer corner of
-# the eye socket), the two puncta (dark dots at the inner corner), the canaliculi and the nasolacrimal duct (organ
-# "vessels" that grow in as each is named) and the lacrimal sac (a "capsule" sac in front of the lacrimal bone); tears
-# are glowing drops ("flows", kind "air") running along those paths, faster when crying, with a stream down the cheek.
-# Landmarks measured Dec 19 from the .blend files (Blender, under the studio lock): the eye's centre (-0.0305, -0.0633,
-# 1.5907), the cornea's front at y -0.0782; the lacrimal bone's front edge at x -0.009..-0.012, y -0.074..-0.076,
-# z 1.574-1.598; the nasal cavity's side wall (the maxilla's inner face) at x about -0.012 for z 1.56-1.58.
+# fmt-types-144: why your nose runs when you cry. REBUILT Dec 21 after Yashas's review of the PR #191 cut ("the modeling
+# is very subpar... you can barely tell it's an eye... as detailed and as visually stimulating as possible"): model
+# "tears" (scripts/extract_organ.py: the atlas's face skin, eyelids, lacrimal apparatus, nasal lining, inferior concha
+# and the bones around them, body coordinates: z up, front -y, the right eye at x < 0) drawn by render/types_scene.py's
+# opt-in "macro" block: a procedural eye (wet sclera with vessels, a refracting cornea, a fibred iris, the lens), the
+# atlas's eyelid skin turned into real lids that blink, the drain as hollow wet tubes the camera rides inside behind one
+# tear drop ("flycam": punctum, canaliculus, sac, nasolacrimal duct, out under the inferior turbinate), x-ray windows
+# through the skin for the gland and the crying overview. The lines and note texts are the fact-checked ones of PR #191.
+# Landmarks from the atlas (measured Dec 21 under the studio lock): the eye's centre about (-0.0305, -0.065, 1.591),
+# radius 13 mm, looking along -y; the eyelid opening's medial end x -0.0166; the canaliculus at z 1.586-1.590 running
+# medially to the sac (x -0.011, y -0.070, z 1.574-1.592); the duct down and back to its opening at about (-0.0089,
+# -0.061, 1.556), under the inferior concha (its lower edge about z 1.560 there); the gland at (-0.043, -0.065, 1.604).
 # =====================================================================================================================
-EYE_C = [-0.0305, -0.0633, 1.5907]
-GLAND = [-0.0405, -0.0665, 1.6015]
-P_UP, P_LO = [-0.0205, -0.0738, 1.5945], [-0.0205, -0.0738, 1.5872]
-SAC = [-0.0128, -0.0758, 1.5885]
-CANAL_UP = [P_UP, [-0.0196, -0.0745, 1.5962], [-0.0165, -0.0752, 1.5935], [-0.0138, -0.0757, 1.5905]]
-CANAL_LO = [P_LO, [-0.0196, -0.0745, 1.5858], [-0.0165, -0.0752, 1.5878], [-0.0138, -0.0757, 1.5895]]
-DUCT = [[-0.0128, -0.0752, 1.5835], [-0.0131, -0.0738, 1.5765], [-0.0133, -0.0726, 1.5695],
-        [-0.0128, -0.0722, 1.5635]]
-NOSE = [[-0.0112, -0.0745, 1.5605], [-0.0085, -0.0815, 1.5575], [-0.0072, -0.0905, 1.5565]]
-ACROSS = [GLAND, [-0.0385, -0.0735, 1.5985], [-0.0345, -0.0778, 1.5955], [-0.0290, -0.0790, 1.5915],
-          [-0.0240, -0.0772, 1.5885]]
-CHEEK = [[-0.0262, -0.0790, 1.5855], [-0.0285, -0.0815, 1.5790], [-0.0300, -0.0840, 1.5700],
-         [-0.0305, -0.0850, 1.5600], [-0.0310, -0.0850, 1.5480]]
-HEAD_PARTS = ["Frontal bone", "Nasal bone.r", "Nasal bone.l", "Maxilla.r", "Maxilla.l", "Zygomatic bone.r",
-              "Zygomatic bone.l", "Lacrimal bone.r", "Lacrimal bone.l", "Ethmoid bone", "Sphenoid bone", "Temporal bone.r",
-              "Palatine bone.r", "Palatine bone.l", "Vomer"]
-
-
-def xyz_path(*legs):
-    return [{"xyz": p} for leg in legs for p in leg]
-
-
-def tear_flow(name, path, v_cry, show, n=26, size=0.00055, open_end=False):
-    return {"name": name, "path": path, "n": n, "size": size, "kind": "air", "spread": 0.00025, "open_end": open_end,
-            "strength": 2.6,
-            "v": [[0, 0.006], ["L9", 0.006], ["L9+0.8", v_cry]], "show": show}
-
-
-# Dec 20 rework (Yashas: the first cut felt "kind of scary"; make it immersive and appealing to everyone): a ride that
-# FOLLOWS one glowing tear drop (a "lumps" drop on HERO, the camera's "cam" keys aimed at the same point at the same
-# times, from ride()), a warm peach studio ("backdrop") and warm lights ("stage"), the skull a smooth warm see-through
-# "skin" glass (organ "tissue"/"alpha": the bone "ghost" looked grainy and white), the drain paths soft pink tissue that
-# glows blue as the drop passes, the drop a bright blue bead (pale blue tubes hid it). Notes in plain words.
-WARM = {"light": [[246, 206, 172], [196, 128, 98]], "dark": [[246, 206, 172], [196, 128, 98]]}
+EYE_C, EYE_R = [-0.0305, -0.0650, 1.5910], 0.0130
+WARM = {"light": [[246, 206, 172], [196, 128, 98]], "dark": [[246, 206, 172], [196, 128, 98]]}  # PR #191's warm studio
 WARM_STAGE = {"key": 150, "fill": 40, "rim": 200, "world": 0.35, "exposure": -0.55, "key_rgb": [1.0, 0.86, 0.72],
               "fill_rgb": [1.0, 0.9, 0.82], "rim_rgb": [1.0, 0.8, 0.62], "world_rgb": [0.42, 0.33, 0.28]}
-WIDE_C = [-0.025, -0.075, 1.584]  # between the eye and the nose: the crying part's framing
-HOOK_C = [-0.025, -0.075, 1.600]  # the hook's: a little higher, so the eye sits below the big title
-HERO = [GLAND] + ACROSS[1:] + [P_LO] + CANAL_LO[1:] + [SAC] + DUCT + NOSE
 
 
-def along(pts):
-    """Metres along a polyline to each of its points."""
-    out, d = [0.0], 0.0
-    for p0, p1 in zip(pts, pts[1:]):
-        d += math.dist(p0, p1)
-        out.append(round(d, 5))
+def eye_dir(az, el):
+    """A direction from the eye: az degrees toward the nose (+x) from straight ahead (-y), el degrees up."""
+    a, e = math.radians(az), math.radians(el)
+    return [math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)]
+
+
+def eye_pt(az, el, r=EYE_R):
+    return [round(c + r * d, 5) for c, d in zip(EYE_C, eye_dir(az, el))]
+
+
+def onto(p, r):
+    """The point on the sphere of radius r about the eye's centre in p's direction."""
+    d = [a - c for a, c in zip(p, EYE_C)]
+    n = math.sqrt(sum(x * x for x in d))
+    return [round(c + r * x / n, 5) for c, x in zip(EYE_C, d)]
+
+
+def off(p, d, r):
+    """p moved r metres in direction d."""
+    return [round(a + r * b, 5) for a, b in zip(p, d)]
+
+
+LID_SHELL, LID_THICK = EYE_R + 0.0022, 0.0018
+# the lid margins as measured on the atlas's eyelid opening ([az, el] degrees about the eye's centre), where the lashes
+# grow: the upper lid from the outer corner to just short of its punctum, the lower lid likewise
+UPPER_MARGIN = [[-64, 3], [-54, 7], [-43, 12], [-25, 17], [-9, 19], [3, 19], [19, 16], [31, 10], [38, 6]]
+LOWER_MARGIN = [[-64, -6], [-59, -11], [-46, -20], [-32, -24], [-17, -28], [6, -26], [23, -22], [32, -18], [38, -14]]
+
+
+def margin(m, az):
+    """A lid margin's elevation at az (straight lines between the measured points)."""
+    for (a0, e0), (a1, e1) in zip(m, m[1:]):
+        if a0 <= az <= a1:
+            return e0 + (e1 - e0) * (az - a0) / (a1 - a0)
+    return m[0][1] if az < m[0][0] else m[-1][1]
+P_LO = eye_pt(35, margin(LOWER_MARGIN, 35) + 0.4, EYE_R + 0.0013)  # the puncta, on the margins near the inner corner
+P_UP = eye_pt(35, margin(UPPER_MARGIN, 35) - 0.4, EYE_R + 0.0013)
+GLAND = [-0.0420, -0.0655, 1.6050]
+CARUNCLE = eye_pt(45, -4, EYE_R + 0.0007)
+ACROSS = [eye_pt(-40, 30, EYE_R + 0.0009), eye_pt(-30, 18, EYE_R + 0.0008), eye_pt(-16, 4, EYE_R + 0.0007),
+          eye_pt(0, -10, EYE_R + 0.0007), eye_pt(16, -19, EYE_R + 0.0008), eye_pt(30, -21, EYE_R + 0.0010)]
+SAC_IN = [-0.0116, -0.0704, 1.5874]
+CANAL_LO = [P_LO, off(P_LO, [0.1, 0.15, -1.0], 0.0016), [-0.0176, -0.0748, 1.5846], [-0.0152, -0.0730, 1.5858],
+            [-0.0130, -0.0714, 1.5869], SAC_IN]
+CANAL_UP = [P_UP, off(P_UP, [0.1, 0.15, 1.0], 0.0016), [-0.0176, -0.0750, 1.5946], [-0.0152, -0.0732, 1.5916],
+            [-0.0130, -0.0714, 1.5886], SAC_IN]
+# The atlas's nasal lining is open where the duct ends, so the inferior meatus (the passage along the nose's floor,
+# under the inferior turbinate) is drawn: a hollow passage (MEATUS, radius 5 mm, its floor at z ~1.555 like the atlas
+# lining's) with the turbinate's rounded edge hanging along its upper outer side (TURBINATE), and the duct's last
+# millimetres turn in through the passage's outer wall just under it (OPENING; a hole is cut there).
+SAC_DUCT = [[-0.0115, -0.0698, 1.5845], [-0.0116, -0.0693, 1.5800], [-0.0118, -0.0690, 1.5752],
+            [-0.0120, -0.0686, 1.5700], [-0.0123, -0.0676, 1.5650], [-0.0126, -0.0660, 1.5612],
+            [-0.0127, -0.0640, 1.5590], [-0.0120, -0.0626, 1.5583], [-0.0110, -0.0620, 1.5579]]
+OPENING = SAC_DUCT[-1]
+TUBE = CANAL_LO + SAC_DUCT
+TUBE_R = [0.00034, 0.00055, 0.00045, 0.00045, 0.0005, 0.0012, 0.0021, 0.0023, 0.0019, 0.0014, 0.0013, 0.0013,
+          0.0012, 0.0013, 0.0018]  # the duct's mouth flares out inside the passage's wall, wider than the hole
+HOLE = [-0.0106, -0.0620, 1.5581]  # where the duct's mouth opens in the passage's wall
+FALL = [[-0.0099, -0.0618, 1.5579], [-0.0090, -0.0615, 1.5570], [-0.0082, -0.0613, 1.5561],
+        [-0.0078, -0.0613, 1.5558]]
+P_LO_AXIS = [-0.1, -0.15, 1.0]  # the lower punctum opens upward, in line with its ampulla (the ride drops straight in)
+DRAIN = [off(P_LO, [x / math.sqrt(sum(a * a for a in P_LO_AXIS)) for x in P_LO_AXIS], 0.0015)] + TUBE + FALL  # the ride drops into the hole
+MEATUS = [[-0.0062, -0.0420, 1.5605], [-0.0061, -0.0520, 1.5600], [-0.0061, -0.0620, 1.5600],
+          [-0.0060, -0.0730, 1.5600], [-0.0057, -0.0850, 1.5603], [-0.0052, -0.0980, 1.5610]]
+MEATUS_R = [0.0030, 0.0048, 0.0050, 0.0050, 0.0047, 0.0034]
+TURBINATE = [[-0.0090, -0.0400, 1.5640], [-0.0089, -0.0500, 1.5644], [-0.0088, -0.0620, 1.5648],
+             [-0.0085, -0.0740, 1.5646], [-0.0080, -0.0850, 1.5640], [-0.0076, -0.0900, 1.5636]]
+TURBINATE_R = [0.0009, 0.0024, 0.0026, 0.0025, 0.0020, 0.0008]
+NOSE_OUT = [HOLE, [-0.0086, -0.0630, 1.5560], [-0.0078, -0.0700, 1.5557], [-0.0072, -0.0820, 1.5555],
+            [-0.0072, -0.0950, 1.5545], [-0.0075, -0.1040, 1.5520], [-0.0078, -0.1075, 1.5480],
+            [-0.0080, -0.1080, 1.5420]]  # along the nose's floor, out of the nostril, a drip
+CHEEK = [eye_pt(-8, -30, EYE_R + 0.0028), [-0.0318, -0.0838, 1.5775], [-0.0323, -0.0866, 1.5705],
+         [-0.0326, -0.0880, 1.5630], [-0.0328, -0.0886, 1.5545]]
+SKIN = ["Nasal region.r", "Nasal region.l"]  # the atlas's nose; around the eye, the procedural "Face skin"
+TEAR_PARTS = SKIN + ["Lacrimal gland.r"]
+
+
+def plen(pts):
+    """Cumulative polyline lengths (the renderer's smooth path is a hair longer; positions use fractions of it)."""
+    out = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        out.append(out[-1] + math.dist(a, b))
     return out
 
 
-HS = along(HERO)
-STOP = {"gland": 0.0, "eye": HS[3], "corner": HS[5], "canal": HS[8], "sac": HS[9], "duct": HS[13], "nose": HS[-1]}
-
-
-def at_s(s):
-    """The body point s metres along HERO (as the renderer's resampled path, to a fraction of a millimetre)."""
-    for p0, p1, s0, s1 in zip(HERO, HERO[1:], HS, HS[1:]):
-        if s <= s1 + 1e-9:
-            f = (s - s0) / max(1e-9, s1 - s0)
-            return [round(p0[i] + (p1[i] - p0[i]) * f, 5) for i in range(3)]
-    return HERO[-1]
-
-
-# The ride: (time, where the drop is, camera zoom, camera turn). The drop and the camera share every key, so the camera
-# keeps the drop in the same spot on screen while it travels (both ease key to key, render/types_scene.py).
-RIDE = [("L1+0.6", "gland", 0.86, 4), ("L1+2.0", "gland", 0.72, 12), ("L2+0.2", "gland", 0.72, 12),
-        ("E2", "eye", 0.74, 4), ("L3+0.3", "eye", 0.74, 4), ("L3+2.2", "corner", 0.66, -6), ("E4", "corner", 0.68, -8),
-        ("L5+0.3", "corner", 0.66, -10), ("E5", "canal", 0.62, -14), ("L6+0.1", "canal", 0.62, -14),
-        ("L6+1.6", "sac", 0.64, -16), ("L7+0.1", "sac", 0.64, -16), ("E7", "duct", 0.70, -20), ("L8+0.1", "duct", 0.70, -20),
-        ("L8+1.8", "nose", 0.78, -16)]
-
-
-def ride():
-    """The drop's "at" keys and the camera's keys from RIDE: the camera starts on the hook's wide framing, follows the
-    drop, then pulls back for the crying part."""
-    at = [[t, STOP[w]] for t, w, _, _ in RIDE]
-    cam = [[-0.45, 0.83, 0, HOOK_C]] + [[t, z, turn, at_s(STOP[w])] for t, w, z, turn in RIDE] + [
-        ["L9+0.2", 0.84, -12, WIDE_C], ["L9+2.0", 1.0, -2, WIDE_C], ["E10", 1.02, 2, WIDE_C], ["END+4", 0.96, 8, WIDE_C]]
-    return at, cam
-
-
-DROP_AT, TEAR_CAM = ride()
+DL = plen(DRAIN)
+FR = {n: round(DL[i] / DL[-1], 4) for n, i in (("punctum", 1), ("canal", 3), ("sac", len(CANAL_LO)),
+                                               ("sac_low", len(CANAL_LO) + 3), ("duct", len(CANAL_LO) + 6),
+                                               ("opening", len(TUBE)), ("floor", len(DRAIN) - 1))}
+LEAD = round(0.0026 / DL[-1], 4)  # the drop rides this far ahead of the camera
+# the ride inside the drain: (time, where the camera is, as a fraction of the drain's length)
+RIDE_S = [["L5+0.5", 0.0], ["L5+1.0", FR["punctum"]], ["L5+2.6", FR["canal"]], ["E5", round(FR["sac"] - 0.02, 4)], ["L6+1.8", FR["sac"]],
+          ["E6", FR["sac_low"]], ["L7+1.6", FR["duct"]], ["E7", round(FR["opening"] - LEAD - 0.012, 4)],
+          ["L8+0.3", round(FR["opening"] - 0.004, 4)]]
+DROP_S = [[t, round(min(1.0, s + LEAD), 4)] for t, s in RIDE_S] + [["L8+1.6", FR["floor"]]]
+XRAY = [["L1-0.3", 1], ["L1+0.1", 1], ["L1+0.8", 0.2], ["E1", 0.2], ["L2+0.3", 1], ["L9+1.4", 1], ["L9+2.2", 1],
+        ["L10+1.6", 1], ["L10+2.4", 0.45], ["L11+0.4", 0.45], ["L11+1.2", 1], ["END", 1]]
+HOOK_LOOK = eye_pt(4, -2, 0.0)  # the eye's centre (r 0: eye_pt returns the centre)
+TEAR_CAM = [
+    [-0.45, eye_pt(-10, 6, 0.135), EYE_C, 70],
+    ["L1+0.2", eye_pt(-20, 14, 0.16), [-0.035, -0.068, 1.597], 70],
+    ["L1+1.6", off([-0.037, -0.067, 1.598], eye_dir(-28, 18), 0.15), [-0.037, -0.067, 1.598], 70],
+    ["E1", off([-0.036, -0.067, 1.597], eye_dir(-20, 14), 0.145), [-0.036, -0.067, 1.597], 70],
+    ["L2+0.5", eye_pt(-10, 8, 0.15), EYE_C, 70],
+    ["E2", eye_pt(6, 5, 0.13), [-0.029, -0.066, 1.5905], 70],
+    ["L3+1.2", off(CARUNCLE, eye_dir(10, 22), 0.075), [-0.0215, -0.0760, 1.5890], 70],
+    ["E3", off(P_LO, eye_dir(12, 36), 0.05), P_LO, 70],
+    ["L4+0.6", off(P_UP, eye_dir(14, -26), 0.046), P_UP, 70],
+    ["E4", off(P_LO, eye_dir(10, 44), 0.036), P_LO, 70],
+    ["L5+0.2", off(P_LO, [x / math.sqrt(sum(a * a for a in P_LO_AXIS)) for x in P_LO_AXIS], 0.008), P_LO, 40],
+    ["L8+0.4", [-0.0092, -0.0617, 1.5576], [-0.0070, -0.0640, 1.5570], 18],
+    ["L8+1.1", [-0.0048, -0.0680, 1.5566], [-0.0088, -0.0615, 1.5569], 18],
+    ["E8", [-0.0042, -0.0708, 1.5568], [-0.0082, -0.0613, 1.5562], 20],
+    ["L9+0.4", [-0.0062, -0.0900, 1.5590], [-0.0072, -0.1100, 1.5520], 20],
+    ["L9+1.0", [-0.0260, -0.1500, 1.5560], [-0.0290, -0.0700, 1.5850], 30],
+    ["L9+2.6", eye_pt(-6, 4, 0.15), EYE_C, 70],
+    ["E9", eye_pt(-12, -2, 0.14), [-0.0305, -0.0700, 1.5880], 70],
+    ["L10+1.0", eye_pt(-14, -12, 0.15), [-0.0300, -0.0760, 1.5780], 70],
+    ["E10", off([-0.020, -0.084, 1.570], eye_dir(30, 6), 0.17), [-0.020, -0.084, 1.570], 70],
+    ["E11", off([-0.018, -0.086, 1.566], eye_dir(38, 2), 0.165), [-0.018, -0.086, 1.566], 70],
+    ["END+1", off([-0.017, -0.087, 1.565], eye_dir(46, 0), 0.16), [-0.017, -0.087, 1.565], 70]]
+HOOK_CAM = [[0.0, eye_pt(-14, 8, 0.16), EYE_C, 70], [4.5, eye_pt(-10, 6, 0.135), EYE_C, 70]]
 TEAR_SHOW = {
-    "model": "head", "parts": HEAD_PARTS, "orient": [0, 0, 32],
+    "model": "tears", "parts": TEAR_PARTS, "orient": [0, 0, 32], "smooth": [n for n in SKIN if n != "Orbital region.r"] +
+    ["Lacrimal gland.r"],
     "frame": [[-0.052, -0.095, 1.545], [0.004, -0.04, 1.612]],
-    "sacs": [
-        {"name": "Lacrimal gland", "at": {"xyz": GLAND}, "axis": [{"xyz": [-0.034, -0.068, 1.605]}, {"xyz": [-0.046, -0.065, 1.598]}],
-         "size": [0.0042, 0.0032, 0.0062], "kind": "fluid",
-         "keys": [[0, 1], ["L1+0.2", 1], ["L1+0.6", 1.25], ["L1+1.2", 1], ["L9", 1], ["L9+0.4", 1.3], ["E10", 1.3],
-                  ["E11", 1]], "wobble": [["L9+0.4", 0.08]]},
-        {"name": "Lacrimal sac", "at": {"xyz": SAC}, "axis": [{"xyz": [-0.0128, -0.0756, 1.5835]}, {"xyz": [-0.0128, -0.0758, 1.5945]}],
-         "size": [0.0031, 0.0029, 0.0066], "kind": "gas",
-         "keys": [[0, 0], ["L6+0.3", 0], ["L6+1.0", 1], ["L9", 1], ["L9+0.8", 1.2], ["E11", 1.2]]},
-    ],
-    "blobs": [{"name": "Upper punctum", "at": {"xyz": P_UP}, "size": [0.0007, 0.0007, 0.0007], "kind": "cell"},
-              {"name": "Lower punctum", "at": {"xyz": P_LO}, "size": [0.0008, 0.0008, 0.0008], "kind": "cell"}],
-    "pin": {"xyz": SAC}, "focus": {"xyz": HOOK_C}, "zoom": 0.86, "chart_t": 1.0,
-    "clear_parts": ["Tear drop"],
-    "cam": TEAR_CAM,
-    "flash_window": ["L9", "L10+2.0"],
+    "pin": {"xyz": EYE_C}, "focus": {"xyz": EYE_C}, "zoom": 0.86, "chart_t": 1.0,
+    "clear_parts": ["Tear", "Tear drop"],  # the drop the story follows stays above the captions
+    "cam": [[0, 0.86, 0, EYE_C]],  # a story (one long shot); the flown camera ("macro" "cam") replaces it
+    "flash_window": ["L9+0.5", "L10+2.5"],
+    "macro": {
+        "eye": {"centre": EYE_C, "r": EYE_R, "gaze": [0.0, -1.0, 0.0], "up": [0, 0, 1], "pupil": 0.0017,
+                "iris": [[0.80, 0.46, 0.13], [0.20, 0.52, 0.55]]},
+        "face": {"centre": EYE_C, "lid": LID_SHELL, "upper": UPPER_MARGIN, "lower": LOWER_MARGIN, "face_y": -0.0845,
+                 "brow": 0.006, "crease": 0.0016, "cheek": -0.002, "nose": 0.005, "nose_x": -0.0135, "temple": 0.014},
+        "skin": {"parts": ["Face skin"] + SKIN, "lids": {"part": "Face skin", "thick": LID_THICK, "levels": 0}},
+        "menisci": [{"name": "Tear meniscus", "path": "meniscus", "r": [0.0001] + [0.00022] * 5 + [0.0001]}],
+        "lashes": {"centre": EYE_C, "r": LID_SHELL, "n": [95, 45], "len": [0.0095, 0.0060],
+                   "upper": UPPER_MARGIN[:-1], "lower": LOWER_MARGIN[:-1]},
+        "blink": {"parts": ["Face skin", "Lashes"], "times": ["L2+0.5", "L2+1.6", "L9+1.4"], "centre": EYE_C,
+                  "split": 1.5895, "upper": 20, "lower": -26, "angle": 40, "reach": 30,
+                  "upper_margin": UPPER_MARGIN, "lower_margin": LOWER_MARGIN},
+        "tissue": {"Lacrimal gland.r": "gland"},
+        "bumps": [{"name": "Deep tissue", "at": [-0.0100, -0.0700, 1.5660], "size": [0.0125, 0.0360, 0.0290],
+                   "kind": "mucosa", "inside": True, "axis": [0, 0, 1], "show": [[0, 0], ["L5+0.5", 0], ["L5+0.5", 1], ["L9+0.6", 1],
+                                                            ["L9+0.6", 0]]},  # what a ride sees through any gap
+                  {"name": "Caruncle", "at": CARUNCLE, "size": [0.0012, 0.0009, 0.0008], "axis": eye_dir(52, 0)},
+                  {"name": "Lower papilla", "at": P_LO, "size": [0.00048, 0.00048, 0.0003], "axis": P_LO_AXIS,
+                   "kind": "caruncle", "hole": 0.00024},
+                  {"name": "Upper papilla", "at": P_UP, "size": [0.00048, 0.00048, 0.0003], "axis": [0.1, -0.5, -1.0],
+                   "kind": "caruncle", "hole": 0.00024}],
+        "paths": {"drain": DRAIN, "tube": TUBE, "upper": CANAL_UP, "across": [GLAND] + ACROSS + [P_LO],
+                  "cheek": CHEEK, "nose": NOSE_OUT, "meatus": MEATUS, "turbinate": TURBINATE,
+                  "meniscus": [eye_pt(az, el + 0.9, EYE_R + 0.0004) for az, el in LOWER_MARGIN[1:-1]]},
+        "lumens": [{"name": "Tear drain", "path": "tube", "r": TUBE_R, "wall": 0.00028, "kind": "mucosa", "folds": 7,
+                    "glow": [[0, 0], ["L10+1.6", 0], ["L10+2.4", 0.8], ["END", 0.8]]},
+                   {"name": "Upper canaliculus", "path": "upper", "r": [0.00034, 0.00055, 0.00045, 0.00045, 0.0005,
+                                                                         0.0011], "wall": 0.00025, "kind": "mucosa",
+                    "glow": [[0, 0], ["L10+1.6", 0], ["L10+2.4", 0.8], ["END", 0.8]]},
+                   {"name": "Inferior meatus", "path": "meatus", "r": MEATUS_R, "wall": 0.0006, "kind": "mucosa",
+                    "outside": "mucosa", "folds": 5, "holes": [HOLE + [0.0014]], "wobble": 0.5,
+                    "show": [[0, 0], ["L7", 0], ["L7", 1], ["L9+1.6", 1], ["L9+1.6", 0]]},
+                   {"name": "Inferior turbinate", "path": "turbinate", "r": TURBINATE_R, "wall": 0.0004,
+                    "kind": "concha", "outside": "concha", "folds": 3, "wobble": 0.35}],
+        "fades": [{"parts": SKIN, "keys": XRAY[:5] + [["L9", 1], ["L9+0.3", 0.25], ["L9+1.3", 0.25], ["L9+1.8", 1]]
+                   + XRAY[7:]},  # the nose's skin, see-through as the camera leaves by the nostril
+                  {"parts": ["Face skin", "Lashes", "Caruncle", "Upper papilla", "Upper papilla hole",
+                             "Tear meniscus"],  # (the canaliculus runs through the lid: gone while the camera is inside)
+                   "keys": XRAY[:5] + [["L5+0.85", 1], ["L5+0.9", 0], ["L9+0.2", 0], ["L9+0.25", 1]] + XRAY[5:]},
+                  {"parts": ["Lower papilla", "Lower papilla hole"],  # gone as the camera dives into it
+                   "keys": [["L1-0.3", 1], ["L1+0.1", 1], ["L1+0.8", 0.2], ["E1", 0.2], ["L2+0.3", 1], ["L5+0.45", 1],
+                            ["L5+0.5", 0], ["END", 0]]},
+                  {"parts": ["Tear drain", "Upper canaliculus"],  # see the tears flowing inside in the overview
+                   "keys": [["L1-0.3", 1], ["L10+1.6", 1], ["L10+2.4", 0.55], ["L11+0.4", 0.55], ["L11+1.2", 1],
+                            ["END", 1]]}],
+        "glows": [{"parts": ["Lacrimal gland.r"], "keys": [[0, 0], ["L1+0.6", 0], ["L1+1.2", 0.35], ["E1", 0.15],
+                                                           ["L9", 0.15], ["L9+0.6", 0.4], ["END", 0.4]]}],
+        "drops": [{"name": "Tear", "path": "across", "frac": True, "size": 0.0009,
+                   "at": [["L1+0.9", 0.0], ["L2+0.2", 0.06], ["E2", 0.5], ["L3+2.6", 0.93], ["L5+0.2", 0.95],
+                          ["L5+0.7", 1.0]],
+                   "grow": [[0, 0], ["L1+0.9", 0], ["L1+1.5", 1], ["L5+0.4", 1], ["L5+0.8", 0]]},
+                  {"name": "Tear drop", "path": "drain", "frac": True, "size": 0.00042,
+                   "at": DROP_S, "grow": [[0, 0], ["L5+0.5", 0], ["L5+0.8", 1], ["L8+2.6", 1], ["L8+3.0", 0]]}],
+        "trains": [{"name": "Tear film", "path": "across", "n": 10, "v": 0.006, "size": 0.00055, "rim": 4.0,
+                    "show": [[0, 0], ["L9", 0], ["L9+0.8", 1], ["END", 1]]},
+                   {"name": "Tears down", "path": "drain", "n": 26, "v": 0.010, "size": 0.0004, "rim": 4.0,
+                    "show": [[0, 0], ["L8+2.6", 0], ["L9+0.8", 1], ["END", 1]]},
+                   {"name": "Tears up", "path": "upper", "n": 6, "v": 0.006, "size": 0.0004, "rim": 4.0,
+                    "show": [[0, 0], ["L9+0.4", 0], ["L9+1.2", 1], ["END", 1]]},
+                   {"name": "Tears over", "path": "cheek", "n": 7, "v": 0.012, "size": 0.0009, "open_end": True, "rim": 4.0,
+                    "show": [[0, 0], ["L10", 0], ["L10+0.4", 1], ["END", 1]]},
+                   {"name": "Runny nose", "path": "nose", "n": 12, "v": 0.012, "size": 0.0006, "open_end": True, "rim": 4.0,
+                    "show": [[0, 0], ["L10+1.0", 0], ["L10+1.6", 1], ["END", 1]]}],
+        "lights": [{"type": "AREA", "at": eye_pt(-28, 24, 0.07), "aim": EYE_C,
+                    "diffuse": 0.0, "rgb": [1.0, 0.97, 0.93], "size": 0.02, "power": 0.4},  # a crisp window catchlight in the wet eye, nothing else
+                   {"at": [-0.0050, -0.0700, 1.5585], "power": 0.0025, "rgb": [1.0, 0.80, 0.66], "size": 0.002,
+                    "keys": [[0, 0], ["L7+2.0", 0], ["L8+0.3", 1], ["L9+0.8", 1], ["L9+1.4", 0]]},
+                   {"at": [-0.0055, -0.0560, 1.5590], "power": 0.0012, "rgb": [0.75, 0.85, 1.0], "size": 0.002,
+                    "keys": [[0, 0], ["L7+2.0", 0], ["L8+0.3", 1], ["L9+0.8", 1], ["L9+1.4", 0]]}],
+        "cam": TEAR_CAM, "hook_cam": HOOK_CAM,
+        "rides": [{"path": "drain", "frac": True, "t": ["L5+0.5", "L8+0.3"], "s": RIDE_S, "lead": 0.003, "lens": 18,
+                   "up": [0, -1, 0.2], "blend": 0.6}],
+        "cam_light": {"power": 0.0008, "rgb": [1.0, 0.86, 0.74], "keys": [[0, 0], ["L5+0.4", 0], ["L5+1.0", 1],
+                                                                          ["L8+0.6", 1], ["L8+1.2", 0]]}},
     "organ": {
-        "tissue": {n: "skin" for n in HEAD_PARTS}, "alpha": {n: 0.2 for n in HEAD_PARTS},  # a smooth, warm glass face
-        "also": [{"model": "eye", "parts": ["Sclera.r"], "kind": "white"},
-                 {"model": "eye", "parts": ["Iris.r"], "kind": "food"},
-                 {"model": "eye", "parts": ["Cornea.r"], "kind": "gel", "alpha": 0.35}],
-        "vessels": [
-            {"name": "Upper canaliculus", "pts": CANAL_UP, "r": [0.0007, 0.0007], "kind": "cartilage", "alpha": 1.0,
-             "grow": [[0, 0], ["L4+0.2", 0], ["L4+1.2", 1]]},
-            {"name": "Lower canaliculus", "pts": CANAL_LO, "r": [0.0007, 0.0007], "kind": "cartilage", "alpha": 1.0,
-             "grow": [[0, 0], ["L4+0.5", 0], ["L4+1.5", 1]]},
-            {"name": "Nasolacrimal duct", "pts": DUCT + NOSE[:1], "r": [0.0014, 0.0012], "kind": "cartilage", "alpha": 1.0,
-             "grow": [[0, 0], ["L6+0.8", 0], ["L7+0.6", 1]]}],
-        "lumps": [{"name": "Tear drop", "kind": "vein", "size": [0.0019, 0.0019, 0.0025], "path": xyz_path(HERO),
-                   "at": DROP_AT, "grow": [[0, 0], ["L1+0.7", 0], ["L1+1.5", 1], ["L8+1.5", 1], ["L8+2.2", 0]],
-                   "glow": [0.1, 0.55, 1.0], "glow_keys": [[0, 2.6]]}],
-        "flows": [
-            tear_flow("Tears", xyz_path(ACROSS, [P_LO], CANAL_LO[1:], [SAC], DUCT, NOSE), 0.03,
-                      [[0, 0], ["L8+0.4", 0], ["L8+1.2", 1]], open_end=True),
-            tear_flow("Tears upper", xyz_path([[-0.0262, -0.079, 1.5965]], CANAL_UP, [SAC], DUCT, NOSE), 0.03,
-                      [[0, 0], ["L8+0.6", 0], ["L8+1.4", 1]], n=14, open_end=True),
-            tear_flow("Tears over", xyz_path(ACROSS[:-1], CHEEK), 0.03, [[0, 0], ["L10", 0], ["L10+0.4", 1]], n=30,
-                      size=0.0007, open_end=True)],
-        "glow": [{"parts": ["Upper canaliculus", "Lower canaliculus"], "color": [0.0, 0.45, 1.0],
-                  "keys": [[0, 0], ["L5+0.3", 0], ["L5+0.9", 0.9], ["E6", 0.3], ["L9+0.5", 0.3], ["L9+1.0", 0.9],
-                           ["END", 0.9]]},
-                 {"parts": ["Nasolacrimal duct"], "color": [0.0, 0.45, 1.0],
-                  "keys": [[0, 0], ["L7+0.1", 0], ["L7+0.8", 0.9], ["E8", 0.3], ["L10+0.5", 0.3], ["L10+1.0", 1.0],
-                           ["END", 1.0]]}],
         "notes": [
             note("Tear gland\n(makes your tears)", ["L1+0.8", "E1+0.3"], {"xyz": GLAND}, [560, 1080]),
-            note("Tears spread\nacross your eye", ["L2+0.6", "E2+0.3"], {"xyz": [-0.031, -0.0785, 1.593]}, [420, 1130], BLUE_N),
+            note("Tears spread\nacross your eye", ["L2+0.6", "E2+0.3"], {"xyz": eye_pt(2, -6, EYE_R + 0.0008)},
+                 [420, 1130], BLUE_N),
             note("Tiny drain holes\n(one in each eyelid)", ["L3+1.6", "E4+0.3"], {"xyz": P_LO}, [600, 1110]),
-            note("Tiny drain channels", ["L5+0.8", "E5+0.3"], {"xyz": CANAL_LO[2]}, [420, 1130], WHITE),
-            note("Tear sac\n(lacrimal sac)", ["L6+1.0", "E6+0.4"], {"xyz": SAC}, [620, 1110]),
-            note("Tear duct\n(nasolacrimal duct)", ["L7+0.8", "L8+0.1"], {"xyz": DUCT[2]}, [600, 1120], BLUE_N),
-            note("Into your nose", ["L8+0.6", "E8+0.3"], {"xyz": NOSE[1]}, [420, 1150], WHITE),
-            note("More tears than\nthe drain can handle", ["L9+0.5", "E9+0.3"], [], [540, 1120], GOLD_N),
+            note("Tiny drain channels", ["L5+0.8", "E5+0.3"], None, [540, 1130], WHITE),
+            note("Tear sac\n(lacrimal sac)", ["L6+1.0", "E6+0.4"], None, [540, 1110]),
+            note("Tear duct\n(nasolacrimal duct)", ["L7+0.8", "L8+0.1"], None, [540, 1120], BLUE_N),
+            note("Into your nose", ["L8+0.6", "E8+0.3"], {"obj": "Tear drop"}, [420, 1150], WHITE),
+            note("More tears than\nthe drain can handle", ["L9+0.5", "E9+0.3"], None, [540, 1120], GOLD_N),
             note("Down your cheeks", ["L10+0.2", "L10+2.0"], {"xyz": CHEEK[2]}, [380, 1110], WHITE),
-            note("Into your nose", ["L10+2.0", "END"], {"xyz": NOSE[1]}, [600, 1120], BLUE_N),
+            note("Into your nose", ["L10+2.0", "END"], {"xyz": NOSE_OUT[2]}, [600, 1120], BLUE_N),
         ]},
 }
 

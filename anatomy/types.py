@@ -939,7 +939,9 @@ def clear_spec(q: dict) -> dict:
 STAGE_KEYS = ("key", "fill", "rim", "world", "exposure", "look", "key_rgb", "fill_rgb", "rim_rgb", "world_rgb")
 STAGE_RGB = ("key_rgb", "fill_rgb", "rim_rgb", "world_rgb")  # render/types_scene.py's "stage colours" block
 
-SURGERY_SHAPES, SURGERY_KINDS = ("drill", "screw"), ("chrome", "titanium", "graft", "tunnel", "suture")
+MACRO_BLOCKS = ("macro", "flycam", "flylens")  # render/types_scene.py's opt-in blocks for a show's "macro" (Dec 21)
+
+SURGERY_SHAPES, SURGERY_KINDS =("drill", "screw"), ("chrome", "titanium", "graft", "tunnel", "suture")
 SURGERY_KEYS = ("spin", "grow", "leave", "sweep", "glow")
 
 
@@ -1072,6 +1074,9 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- stage colours .*?# --- end stage colours\n\n", "", text, flags=re.S)
     if not any(sg.get("hold") for sg in segs):
         text = re.sub(r"# --- hold .*?# --- end hold\n\n", "", text, flags=re.S)
+    if not any(sh.get("macro") for sh in shows):  # Dec 21 (fmt-types-144): the detailed close-ups and the flown camera
+        for block in MACRO_BLOCKS:
+            text = re.sub(rf"# --- {block} .*?# --- end {block}\n\n", "", text, flags=re.S)
     key = hashlib.sha256((json.dumps({**spec, "out": ""}, sort_keys=True) + text).encode()).hexdigest()
     if cache:
         keep = Path(cache).expanduser() / q["id"]

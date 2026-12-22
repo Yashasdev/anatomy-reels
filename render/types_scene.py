@@ -4245,6 +4245,1137 @@ def _npose(self, t_event, k=None):
 Show.__init__, Show.pose = _ninit, _npose
 # --- end nerves
 
+# --- macro (Dec 21, fmt-types-144 rebuilt after Yashas's review: "the modeling is very subpar... you can barely tell
+# it's an eye... as detailed and as visually stimulating as possible"). A show's opt-in "macro" block draws close-up
+# anatomy in detail (all procedural shaders, no image files) and flies a free camera through it ("flycam" below):
+#   "eye": {"centre", "r", "gaze", "up", "iris": [[r, g, b] by the pupil, [r, g, b] outside], "pupil": m}   a
+#           real-looking eye in body coordinates: a wet sclera with faint red vessels and a dark limbal ring, a clear
+#           cornea dome (IOR 1.376) with sharp highlights, a fibred iris with crypts and a collarette, the black pupil,
+#           the lens behind it, a tear film
+#   "face": {"centre", "lid", "upper", "lower", "face_y", "brow", "crease", "cheek", "nose", "nose_x", "temple"}
+#           one seamless procedural skin around the eye ("Face skin", mx_face), its lids hugging the eye
+#   "blink": {"parts", "times": [t], "centre", "split", "upper", "lower", "angle", ...}   the eyelid skin (and lashes)
+#           closes over the eye and opens at each time (mx_blink; "upper_margin"/"lower_margin" follow the margins)
+#   "skin": {"parts": [names]} the atlas skin around it, "tissue": {part: kind}   detailed materials (MACRO_KINDS)
+#   "fades": [{"parts": [names], "keys": [[t, alpha]]}]   x-ray windows: a part (atlas or drawn) turns see-through,
+#           rim first, while alpha < 1 (a blended twin swaps in for it)
+#   "paths": {name: [[x, y, z], ...]}   smooth centre lines (drops, trains, lumens and the camera's rides use them)
+#   "lumens": [{"name", "path", "r": [r at each path point], "wall": m, "kind", "outside", "folds", "show": [[t, 0/1]],
+#           "glow": [[t, g]], "holes": [[x, y, z, r]]}]   hollow tubes the camera can ride inside: a wet, folded
+#           lining inside, smooth tissue outside, openings cut in the wall where another tube comes in
+#   "menisci": [{"name", "path", "r": [r per point]}]   the tear film's wet bead along a lid margin
+#   "bumps": [{"name", "at", "size", "axis", "kind", "hole": r, "inside": true, "show": [[t, 0/1]]}]   small mounds
+#           (the caruncle, the papillae with their puncta), or with "inside" a closed shell seen only from within
+#   "lashes": {"centre", "r", "upper": [[az, el]], "lower": [[az, el]], "n": [up, low], "len": [up, low]}   eyelashes
+#           ("Lashes", blinks with the lid when named in "blink")
+#   "drops": [{"name", "path", "at": [[t, s]], "size": m, "grow": [[t, f]], "light": W}]   a clear water drop moved
+#           along a path (s: metres along it, eased with no stops), a soft light inside it lighting the walls around it
+#   "trains": [{"name", "path", "n", "v": m/s, "size", "show": [[t, f]]}]   many drops streaming along a path
+#   "lights": [{"type", "at": [x, y, z], "aim", "power": W, "rgb", "size", "diffuse", "keys": [[t, f]]}]   extra lights
+#           (body coordinates); "diffuse": 0 lights nothing, only its reflection shows (the eye's catchlight)
+# Times are the organ block's ("L2+0.5"). anatomy/types.py leaves this block (and "flycam", "flylens") out of the 3D cache
+# key when no show has "macro".
+MACRO_KINDS = {  # base colour (linear), second colour, subsurface, roughness, coat, subsurface radius (body m)
+    "skin": ((0.56, 0.33, 0.24), (0.60, 0.27, 0.20), 1.0, 0.44, 0.12, 0.0016),
+    "lid": ((0.55, 0.32, 0.235), (0.60, 0.27, 0.205), 1.0, 0.40, 0.15, 0.0012),
+    "margin": ((0.66, 0.33, 0.29), (0.56, 0.22, 0.21), 0.8, 0.3, 0.8, 0.0008),
+    "gland": ((0.90, 0.42, 0.28), (0.66, 0.16, 0.14), 0.85, 0.26, 1.0, 0.0012),
+    "duct": ((0.80, 0.36, 0.34), (0.62, 0.19, 0.21), 0.8, 0.28, 1.0, 0.0010),
+    "mucosa": ((0.78, 0.26, 0.24), (0.48, 0.08, 0.09), 0.7, 0.32, 1.0, 0.0012),
+    "concha": ((0.80, 0.30, 0.28), (0.52, 0.10, 0.10), 0.7, 0.30, 1.0, 0.0014),
+    "bone": ((0.80, 0.70, 0.56), (0.66, 0.54, 0.40), 0.25, 0.5, 0.1, 0.0010),
+    "caruncle": ((0.86, 0.38, 0.36), (0.70, 0.22, 0.22), 0.8, 0.25, 1.0, 0.0008),
+    "hair": ((0.030, 0.018, 0.012), (0.012, 0.008, 0.006), 0.0, 0.35, 0.3, 0.0005),
+}
+
+
+def mx_node(nt, typ, **ins):
+    n = nt.nodes.new(typ)
+    for k, v in ins.items():
+        n.inputs[k].default_value = v
+    return n
+
+
+def mx_math(nt, op, a, b=None, clamp=False):
+    n = nt.nodes.new("ShaderNodeMath")
+    n.operation, n.use_clamp = op, clamp
+    for i, x in enumerate((a, b)):
+        if x is None:
+            continue
+        if isinstance(x, (int, float)):
+            n.inputs[i].default_value = x
+        else:
+            nt.links.new(x, n.inputs[i])
+    return n.outputs[0]
+
+
+def mx_mix(nt, fac, a, b, blend="MIX"):
+    """Colour mix: a where fac is 0, b where 1 (fac, a, b: sockets or values)."""
+    n = nt.nodes.new("ShaderNodeMix")
+    n.data_type, n.blend_type = "RGBA", blend
+    for sock, x in (("Factor", fac), ("A", a), ("B", b)):
+        if isinstance(x, (int, float)):
+            n.inputs[sock].default_value = x
+        elif isinstance(x, tuple):
+            n.inputs[sock].default_value = (*x[:3], 1)
+        else:
+            nt.links.new(x, n.inputs[sock])
+    return n.outputs["Result"]
+
+
+def mx_smooth(nt, x, lo, hi):
+    """Smoothstep of a socket from lo to hi (lo > hi flips it)."""
+    n = nt.nodes.new("ShaderNodeMapRange")
+    n.interpolation_type = "SMOOTHSTEP"
+    n.inputs["From Min"].default_value, n.inputs["From Max"].default_value = lo, hi
+    nt.links.new(x, n.inputs["Value"])
+    return n.outputs["Result"]
+
+
+def mx_new(tag):
+    m = bpy.data.materials.new(tag)
+    m.use_nodes = True
+    nt = m.node_tree
+    return m, nt, nt.nodes["Principled BSDF"]
+
+
+def mx_coord(nt, kind="Object", scale=(1, 1, 1)):
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    if scale == (1, 1, 1):
+        return tc.outputs[kind]
+    mp = mx_node(nt, "ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = scale
+    nt.links.new(tc.outputs[kind], mp.inputs["Vector"])
+    return mp.outputs[0]
+
+
+def mx_glow_input(nt, b, rgb=(0.35, 0.65, 1.0)):
+    """A keyed emission wash (Value "G"): the drain lighting up as tears pass."""
+    g = nt.nodes.new("ShaderNodeValue")
+    g.name = g.label = "G"
+    g.outputs[0].default_value = 0.0
+    b.inputs["Emission Color"].default_value = (*rgb, 1)
+    nt.links.new(g.outputs[0], b.inputs["Emission Strength"])
+
+
+def mx_tissue(tag, kind, sc, uv_folds=0):
+    """Wet living tissue in detail: two-tone colour that darkens in the creases, subsurface glow, a clear wet coat with
+    sharp highlights, small bumps (lobules for the gland, pores for the skin, folds along a lumen's lining)."""
+    rgb, rgb2, sss, rough, coat, rad = MACRO_KINDS[kind]
+    m, nt, b = mx_new(tag)
+    co = mx_coord(nt)
+    big = mx_node(nt, "ShaderNodeTexNoise", Scale=160.0, Detail=4.0, Roughness=0.55)
+    nt.links.new(co, big.inputs["Vector"])
+    fine = mx_node(nt, "ShaderNodeTexNoise", Scale=1400.0, Detail=6.0, Roughness=0.6)
+    nt.links.new(co, fine.inputs["Vector"])
+    height = mx_math(nt, "MULTIPLY", fine.outputs["Fac"], 0.5)
+    crease = None
+    if kind == "gland":  # lobules: rounded cells with creases between them
+        vor = mx_node(nt, "ShaderNodeTexVoronoi", Scale=650.0, Randomness=0.9)
+        nt.links.new(co, vor.inputs["Vector"])
+        lob = mx_math(nt, "SUBTRACT", 1.0, mx_math(nt, "POWER", vor.outputs["Distance"], 2.0))
+        crease = mx_smooth(nt, vor.outputs["Distance"], 0.55, 0.95)
+        height = mx_math(nt, "ADD", mx_math(nt, "MULTIPLY", lob, 1.2), height)
+    elif kind in ("skin", "lid"):  # pores and a fine crease pattern
+        vor = mx_node(nt, "ShaderNodeTexVoronoi", Scale=2600.0)
+        nt.links.new(co, vor.inputs["Vector"])
+        pore = mx_smooth(nt, vor.outputs["Distance"], 0.28, 0.0)
+        wr = mx_node(nt, "ShaderNodeTexWave", Scale=420.0, Distortion=6.0, **{"Detail": 3.0})
+        nt.links.new(co, wr.inputs["Vector"])
+        height = mx_math(nt, "SUBTRACT", height, mx_math(nt, "ADD", mx_math(nt, "MULTIPLY", pore, 0.18),
+                                                         mx_math(nt, "MULTIPLY", wr.outputs["Fac"], 0.10)))
+        crease = mx_math(nt, "MULTIPLY", pore, 0.25)
+    if uv_folds:  # a lumen's lining: soft folds along it, a few rings across, from its UVs (u around, v along in mm)
+        uv = mx_coord(nt, "UV")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(uv, sep.inputs[0])
+        wob = mx_node(nt, "ShaderNodeTexNoise", Scale=3.0, Detail=2.0)
+        nt.links.new(uv, wob.inputs["Vector"])
+        ang = mx_math(nt, "ADD", mx_math(nt, "MULTIPLY", sep.outputs["X"], 2 * math.pi * uv_folds),
+                      mx_math(nt, "MULTIPLY", wob.outputs["Fac"], 2.5))
+        fold = mx_math(nt, "MULTIPLY", mx_math(nt, "ADD", mx_math(nt, "SINE", ang), 1.0), 0.5)
+        ring = mx_math(nt, "MULTIPLY", mx_math(nt, "ADD", mx_math(nt, "SINE", mx_math(nt, "MULTIPLY", sep.outputs["Y"], 2.2)), 1.0), 0.5)
+        height = mx_math(nt, "ADD", height, mx_math(nt, "ADD", mx_math(nt, "MULTIPLY", fold, 1.4), mx_math(nt, "MULTIPLY", ring, 0.35)))
+        crease = mx_smooth(nt, fold, 0.35, 0.0)
+    col = mx_mix(nt, big.outputs["Fac"], rgb, rgb2)
+    col = mx_mix(nt, mx_smooth(nt, big.outputs["Fac"], 0.35, 0.7), rgb, col)
+    if crease is not None:
+        col = mx_mix(nt, mx_math(nt, "MULTIPLY", crease, 0.55), col, tuple(x * 0.45 for x in rgb2))
+    ao = mx_node(nt, "ShaderNodeAmbientOcclusion", Distance=0.004)
+    nt.links.new(col, ao.inputs["Color"])
+    col = mx_mix(nt, mx_math(nt, "POWER", ao.outputs["AO"], 1.5), mx_mix(nt, 0.55, col, (0, 0, 0)), col)
+    nt.links.new(col, b.inputs["Base Color"])
+    bump = mx_node(nt, "ShaderNodeBump", Strength=0.55 if kind in ("skin", "lid") else 0.5,
+                   Distance=0.00012 * sc if kind in ("skin", "lid") else 0.00025 * sc)
+    nt.links.new(height, bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Subsurface Weight"].default_value = sss
+    b.inputs["Subsurface Radius"].default_value = (1.0, 0.35, 0.2)
+    b.inputs["Subsurface Scale"].default_value = rad * sc
+    b.inputs["Specular IOR Level"].default_value = 0.5 if kind in ("skin", "lid", "bone") else 0.62
+    b.inputs["Coat Weight"].default_value = coat
+    b.inputs["Coat Roughness"].default_value = 0.035 if coat > 0.5 else 0.3
+    nt.links.new(bump.outputs["Normal"], b.inputs["Coat Normal"])
+    if kind in ("skin", "lid"):
+        b.inputs["Sheen Weight"].default_value = 0.2
+        b.inputs["Sheen Tint"].default_value = (1.0, 0.85, 0.75, 1)
+    if kind in ("gland", "duct", "mucosa", "concha"):
+        mx_glow_input(nt, b, (1.0, 0.62, 0.32) if kind == "gland" else (0.35, 0.65, 1.0))
+    return m
+
+
+def mx_ghost(m, tag):
+    """The see-through twin of a material (an x-ray window): Value "A" is how solid it is; the rim stays more solid
+    than the middle, so the shape still reads; blended, front faces only."""
+    g = m.copy()
+    g.name = tag
+    nt = g.node_tree
+    b = nt.nodes["Principled BSDF"]
+    a = nt.nodes.new("ShaderNodeValue")
+    a.name = a.label = "A"
+    a.outputs[0].default_value = 1.0
+    lw = mx_node(nt, "ShaderNodeLayerWeight", Blend=0.4)
+    rim = mx_math(nt, "POWER", lw.outputs["Facing"], 1.6)
+    alpha = mx_math(nt, "ADD", a.outputs[0], mx_math(nt, "MULTIPLY", mx_math(nt, "SUBTRACT", 1.0, a.outputs[0]),
+                                                      mx_math(nt, "MULTIPLY", rim, 0.4)), clamp=True)
+    nt.links.new(alpha, b.inputs["Alpha"])
+    g.surface_render_method = "BLENDED"
+    g.use_transparency_overlap = False
+    g.use_backface_culling = True
+    return g
+
+
+# --- the eye
+def mx_sclera(tag, R, z_limbus):
+    """The white: warm ivory, pinker toward the back and the corners, faint branching vessels that fade out toward the
+    cornea, a soft grey-blue limbal shadow at the cornea's edge, a wet coat (the tear film)."""
+    m, nt, b = mx_new(tag)
+    co = mx_coord(nt)
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(co, sep.inputs[0])
+    zr = mx_math(nt, "DIVIDE", sep.outputs["Z"], R)  # 1 at the front pole
+    # vessels: the edges of a noise-warped Voronoi, two sizes, thin
+    warp = mx_node(nt, "ShaderNodeTexNoise", Scale=90.0, Detail=3.0)
+    nt.links.new(co, warp.inputs["Vector"])
+    wv = nt.nodes.new("ShaderNodeVectorMath")
+    wv.operation = "MULTIPLY_ADD"
+    nt.links.new(warp.outputs["Color"], wv.inputs[0])
+    wv.inputs[1].default_value = (0.004, 0.004, 0.004)
+    nt.links.new(co, wv.inputs[2])
+    lines = None
+    for scale, w, gain in ((180.0, 0.035, 1.0), (520.0, 0.05, 0.6)):
+        v = mx_node(nt, "ShaderNodeTexVoronoi", Scale=scale)
+        v.feature = "DISTANCE_TO_EDGE"
+        nt.links.new(wv.outputs[0], v.inputs["Vector"])
+        ln = mx_math(nt, "MULTIPLY", mx_smooth(nt, v.outputs["Distance"], w, 0.0), gain)
+        lines = ln if lines is None else mx_math(nt, "MAXIMUM", lines, ln)
+    mask = mx_smooth(nt, zr, 0.78, 0.25)  # none near the cornea, most toward the equator and the corners
+    side = mx_smooth(nt, mx_math(nt, "ABSOLUTE", mx_math(nt, "DIVIDE", sep.outputs["X"], R)), 0.2, 0.85)
+    ves = mx_math(nt, "MULTIPLY", lines, mx_math(nt, "MULTIPLY", mask, mx_math(nt, "ADD", 0.35, mx_math(nt, "MULTIPLY", side, 0.65))))
+    ves = mx_math(nt, "MULTIPLY", ves, 0.85, clamp=True)
+    base = mx_mix(nt, mx_smooth(nt, zr, 0.6, -0.2), (0.80, 0.74, 0.68), (0.78, 0.55, 0.48))
+    blot = mx_node(nt, "ShaderNodeTexNoise", Scale=60.0, Detail=2.0)
+    nt.links.new(co, blot.inputs["Vector"])
+    base = mx_mix(nt, mx_math(nt, "MULTIPLY", mx_math(nt, "MULTIPLY", blot.outputs["Fac"], mask), 0.45), base, (0.80, 0.52, 0.44))
+    col = mx_mix(nt, ves, base, (0.50, 0.035, 0.03))
+    lim = mx_smooth(nt, sep.outputs["Z"], z_limbus - 0.0011 * R / 0.012, z_limbus)  # the limbal shadow
+    col = mx_mix(nt, mx_math(nt, "MULTIPLY", lim, 0.55), col, (0.22, 0.26, 0.30))
+    nt.links.new(col, b.inputs["Base Color"])
+    bump = mx_node(nt, "ShaderNodeBump", Strength=0.15, Distance=0.0002)
+    nt.links.new(ves, bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    b.inputs["Roughness"].default_value = 0.32
+    b.inputs["Subsurface Weight"].default_value = 0.45
+    b.inputs["Subsurface Radius"].default_value = (1.0, 0.5, 0.35)
+    b.inputs["Subsurface Scale"].default_value = 0.0015
+    b.inputs["Coat Weight"].default_value = 1.0
+    b.inputs["Coat Roughness"].default_value = 0.02
+    b.inputs["Coat IOR"].default_value = 1.336
+    b.inputs["Specular IOR Level"].default_value = 0.55
+    return m
+
+
+def mx_iris(tag, r_in, r_out, inner, outer):
+    """The iris, flat in its own x-y: fibres running out from the pupil (noise stretched around it), a warm ring by the
+    pupil and a cooler outside, the bright collarette, dark crypts, a dark ruff at the pupil, a near-black limbal ring."""
+    m, nt, b = mx_new(tag)
+    co = mx_coord(nt)
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(co, sep.inputs[0])
+    rr = nt.nodes.new("ShaderNodeVectorMath")
+    rr.operation = "LENGTH"
+    flat = nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(sep.outputs["X"], flat.inputs["X"])
+    nt.links.new(sep.outputs["Y"], flat.inputs["Y"])
+    nt.links.new(flat.outputs[0], rr.inputs[0])
+    r = rr.outputs["Value"]
+    u = mx_math(nt, "DIVIDE", mx_math(nt, "SUBTRACT", r, r_in), r_out - r_in)  # 0 at the pupil, 1 at the edge
+    dirn = nt.nodes.new("ShaderNodeVectorMath")
+    dirn.operation = "NORMALIZE"
+    nt.links.new(flat.outputs[0], dirn.inputs[0])
+    fib_v = nt.nodes.new("ShaderNodeCombineXYZ")  # direction (fast around) + radius (slow out): radial streaks
+    sd = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(dirn.outputs[0], sd.inputs[0])
+    nt.links.new(mx_math(nt, "MULTIPLY", sd.outputs["X"], 26.0), fib_v.inputs["X"])
+    nt.links.new(mx_math(nt, "MULTIPLY", sd.outputs["Y"], 26.0), fib_v.inputs["Y"])
+    nt.links.new(mx_math(nt, "MULTIPLY", u, 2.2), fib_v.inputs["Z"])
+    fib = mx_node(nt, "ShaderNodeTexNoise", Scale=1.0, Detail=8.0, Roughness=0.62)
+    nt.links.new(fib_v.outputs[0], fib.inputs["Vector"])
+    fib2_v = nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(mx_math(nt, "MULTIPLY", sd.outputs["X"], 70.0), fib2_v.inputs["X"])
+    nt.links.new(mx_math(nt, "MULTIPLY", sd.outputs["Y"], 70.0), fib2_v.inputs["Y"])
+    nt.links.new(mx_math(nt, "MULTIPLY", u, 5.0), fib2_v.inputs["Z"])
+    fib2 = mx_node(nt, "ShaderNodeTexNoise", Scale=1.0, Detail=4.0)
+    nt.links.new(fib2_v.outputs[0], fib2.inputs["Vector"])
+    streak = mx_math(nt, "ADD", mx_math(nt, "MULTIPLY", fib.outputs["Fac"], 0.65), mx_math(nt, "MULTIPLY", fib2.outputs["Fac"], 0.35))
+    streak = mx_smooth(nt, streak, 0.3, 0.72)
+    # zones: warm by the pupil, the outer colour beyond the collarette
+    zone = mx_smooth(nt, u, 0.28, 0.5)
+    col = mx_mix(nt, zone, inner, outer)
+    col = mx_mix(nt, streak, mx_mix(nt, 0.6, col, (0, 0, 0)), mx_mix(nt, 0.35, col, (1, 1, 1)))
+    coll = mx_math(nt, "MULTIPLY", mx_smooth(nt, mx_math(nt, "ABSOLUTE", mx_math(nt, "SUBTRACT", u, 0.36)), 0.06, 0.0), streak)
+    col = mx_mix(nt, mx_math(nt, "MULTIPLY", coll, 0.5), col, (0.75, 0.55, 0.30))
+    crypt = mx_node(nt, "ShaderNodeTexVoronoi", Scale=1400.0, Randomness=1.0)
+    nt.links.new(co, crypt.inputs["Vector"])
+    holes = mx_math(nt, "MULTIPLY", mx_smooth(nt, crypt.outputs["Distance"], 0.32, 0.12),
+                    mx_math(nt, "MULTIPLY", mx_smooth(nt, u, 0.32, 0.42), mx_smooth(nt, u, 0.85, 0.65)))
+    col = mx_mix(nt, mx_math(nt, "MULTIPLY", holes, 0.75), col, (0.02, 0.015, 0.01))
+    ruff = mx_smooth(nt, u, 0.06, 0.0)
+    col = mx_mix(nt, ruff, col, (0.03, 0.015, 0.008))
+    ring = mx_smooth(nt, u, 0.78, 1.0)  # the limbal ring
+    col = mx_mix(nt, mx_math(nt, "MULTIPLY", ring, 0.92), col, (0.01, 0.015, 0.02))
+    nt.links.new(col, b.inputs["Base Color"])
+    h = mx_math(nt, "SUBTRACT", streak, mx_math(nt, "MULTIPLY", holes, 0.8))
+    bump = mx_node(nt, "ShaderNodeBump", Strength=0.6, Distance=0.00012)
+    nt.links.new(h, bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    b.inputs["Roughness"].default_value = 0.45
+    b.inputs["Specular IOR Level"].default_value = 0.35
+    return m
+
+
+def mx_glass(tag, ior, tint=(1, 1, 1), rough=0.0, rim=None, rim_rgb=(0.6, 0.85, 1.0), thin=False):
+    """Clear wet glass (the cornea, a tear drop, the lens): full transmission, raytraced refraction, sharp highlights;
+    "rim": a soft glow at the outline so a drop reads against anything."""
+    m, nt, b = mx_new(tag)
+    b.inputs["Base Color"].default_value = (*tint, 1)
+    b.inputs["Transmission Weight"].default_value = 1.0
+    b.inputs["IOR"].default_value = ior
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Specular IOR Level"].default_value = 1.0
+    if rim:
+        lw = mx_node(nt, "ShaderNodeLayerWeight", Blend=0.25)
+        b.inputs["Emission Color"].default_value = (*rim_rgb, 1)
+        nt.links.new(mx_math(nt, "MULTIPLY", mx_math(nt, "POWER", lw.outputs["Facing"], 2.0), rim), b.inputs["Emission Strength"])
+    m.use_raytrace_refraction = True
+    m.thickness_mode = "SLAB" if thin else "SPHERE"
+    m.surface_render_method = "DITHERED"
+    return m
+
+
+def mx_plain(tag, rgb, rough=0.4, emit=0.0):
+    m, nt, b = mx_new(tag)
+    b.inputs["Base Color"].default_value = (*rgb, 1)
+    b.inputs["Roughness"].default_value = rough
+    if emit:
+        b.inputs["Emission Color"].default_value = (*rgb, 1)
+        b.inputs["Emission Strength"].default_value = emit
+    return m
+
+
+def mx_lathe(name, prof, seg=128):
+    """A surface of revolution about z: prof is [(r, z), ...] from one end to the other."""
+    bm = bmesh.new()
+    rows = []
+    for r, z in prof:
+        if r < 1e-7:
+            rows.append([bm.verts.new((0, 0, z))])
+            continue
+        rows.append([bm.verts.new((r * math.cos(2 * math.pi * j / seg), r * math.sin(2 * math.pi * j / seg), z))
+                     for j in range(seg)])
+    for p, q in zip(rows, rows[1:]):
+        if len(p) == 1:
+            for j in range(seg):
+                bm.faces.new((p[0], q[(j + 1) % seg], q[j]))
+        elif len(q) == 1:
+            for j in range(seg):
+                bm.faces.new((p[j], p[(j + 1) % seg], q[0]))
+        else:  # normals point away from the axis when the profile runs toward +z
+            for j in range(seg):
+                bm.faces.new((p[j], p[(j + 1) % seg], q[(j + 1) % seg], q[j]))
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for f in me.polygons:
+        f.use_smooth = True
+    o = bpy.data.objects.new(name, me)
+    scene.collection.objects.link(o)
+    return o
+
+
+def mx_eye(sh, e, tag):
+    """The eye's parts under one holder at its centre (z along the gaze, y up), in body metres. Returns (holder,
+    {name: object}, the limbus's z)."""
+    R = e.get("r", 0.012)
+    k = R / 0.012
+    r_l = 0.0058 * k  # the limbus
+    z_l = math.sqrt(R * R - r_l * r_l)
+    Rc = 0.0078 * k  # the cornea's curve
+    z_c = z_l - math.sqrt(Rc * Rc - r_l * r_l)
+    z_i = z_l - 0.0006 * k  # the iris's plane, just behind the limbus
+    rp = e.get("pupil", 0.0016)
+    holder = bpy.data.objects.new(f"{tag}:eye", None)
+    scene.collection.objects.link(holder)
+    sh.attach(holder, 0)
+    holder.location = Vector(e["centre"])
+    gz = Vector(e["gaze"]).normalized()
+    gx = Vector(e.get("up", [0, 0, 1])).cross(gz).normalized()
+    gy = gz.cross(gx).normalized()
+    holder.rotation_euler = Matrix((gx, gy, gz)).transposed().to_euler()
+    parts = {}
+    n = 96
+    sclera = [(R * math.sin(math.radians(a)), R * math.cos(math.radians(a))) for a in
+              [180 - 180 * i / n for i in range(n + 1)] if R * math.cos(math.radians(a)) < z_l]
+    sclera.append((r_l, z_l))
+    parts["Sclera"] = mx_lathe(f"{tag}:Sclera", sclera, 160)
+    parts["Sclera"].data.materials.append(mx_sclera(f"{tag}:Sclera", R, z_l))
+    cap = [(Rc * math.sin(a), z_c + Rc * math.cos(a)) for a in
+           [math.asin(r_l / Rc) * (1 - i / 40) for i in range(41)]]
+    parts["Cornea"] = mx_lathe(f"{tag}:Cornea", cap, 160)
+    parts["Cornea"].data.materials.append(mx_glass(f"{tag}:Cornea", 1.376, thin=True))
+    parts["Cornea"].visible_shadow = False
+    bulge = 0.00035 * k  # the iris rides forward on the lens at the pupil
+    iris = [(rp + (r_l * 0.985 - rp) * i / 24, z_i + bulge * (1 - i / 24) ** 2) for i in range(25)]
+    parts["Iris"] = mx_lathe(f"{tag}:Iris", iris[::-1], 192)
+    parts["Iris"].data.materials.append(mx_iris(f"{tag}:Iris", rp, r_l * 0.985, tuple(e.get("iris", [[0.32, 0.16, 0.05], [0.10, 0.32, 0.30]])[0]),
+                                                 tuple(e.get("iris", [[0.32, 0.16, 0.05], [0.10, 0.32, 0.30]])[1])))
+    back = [(rp * 1.02, z_i - 0.0001 * k), (r_l * 0.99, z_i - 0.0001 * k)]
+    parts["Iris back"] = mx_lathe(f"{tag}:Iris back", back, 96)
+    parts["Iris back"].data.materials.append(mx_plain(f"{tag}:Iris back", (0.02, 0.012, 0.01), 0.6))
+    lr, lt = 0.0046 * k, 0.0019 * k
+    lens = [(lr * math.sin(math.radians(a)), z_i - lt * 1.05 + lt * math.cos(math.radians(a))) for a in range(180, -1, -6)]
+    parts["Lens"] = mx_lathe(f"{tag}:Lens", lens, 96)
+    parts["Lens"].data.materials.append(mx_glass(f"{tag}:Lens", 1.41, (0.95, 0.88, 0.72), 0.05))
+    inside = [(R * 0.97 * math.sin(math.radians(a)), R * 0.97 * math.cos(math.radians(a))) for a in range(180, -1, -3)
+              if R * 0.97 * math.cos(math.radians(a)) < z_i - 0.0012 * k]  # the dark inside, all behind the iris and lens
+    inside.append((0.0, inside[-1][1]))
+    parts["Inside"] = mx_lathe(f"{tag}:Inside", inside, 64)
+    parts["Inside"].data.materials.append(mx_plain(f"{tag}:Inside", (0.012, 0.003, 0.003), 0.9))
+    for o in parts.values():
+        o.parent = holder
+    return holder, parts, z_l
+
+
+# --- the blink: the atlas's eyelid skin turns about the eye's centre, so the upper lid slides down over the eye
+def mx_blink(sh, part, bl):
+    """A "blink" shape key on an atlas part: each point of the upper lid (above "split" z, in front of the eye, near
+    it) turns about the eye's horizontal axis through "centre" by up to "angle" degrees, fully at the lid's margin
+    ("upper": its elevation, degrees up from the gaze) and less further up (none past "reach" degrees above it); the
+    lower lid rises a little ("lower")."""
+    o = sh.parts[part]
+    c = Vector(bl["centre"])
+    gz = Vector(bl.get("gaze", (0, -1, 0))).normalized()
+    ax = Vector(bl.get("axis", (1, 0, 0))).normalized()
+    up = gz.cross(ax).normalized() if gz.cross(ax).dot(Vector((0, 0, 1))) > 0 else ax.cross(gz).normalized()
+    if not o.data.shape_keys:
+        o.shape_key_add(name="Basis", from_mix=False)
+    sk = o.shape_key_add(name="blink", from_mix=False)
+    R = bl.get("r", 0.0128)
+    for i, v in enumerate(o.data.vertices):
+        rel = v.co - c
+        if rel.length > R + bl.get("near", 0.006) or rel.dot(gz) < bl.get("front", 0.002):
+            continue
+        el = math.degrees(math.atan2(rel.dot(up), rel.dot(gz)))
+        if bl.get("upper_margin"):  # the margins measured per azimuth; none past the corners
+            az = math.degrees(math.atan2(rel.dot(gz.cross(up)) * -1, rel.dot(gz)))
+            mu = mx_pchip(sorted(bl["upper_margin"]), az)
+            ml = mx_pchip(sorted(bl["lower_margin"]), az)
+            amin, amax = bl["upper_margin"][0][0], bl["upper_margin"][-1][0]
+            taper = smooth((az - amin + 8) / 14) * smooth((amax + 10 - az) / 14)
+            if el > (mu + ml) / 2:
+                ang = bl["angle"] * (1.0 - smooth((el - mu) / bl.get("reach", 40))) * taper
+            else:
+                ang = -bl.get("rise", 0.15) * bl["angle"] * (1.0 - smooth((ml - el) / bl.get("reach", 40))) * taper
+        elif v.co.z > bl["split"]:
+            w = 1.0 - smooth((el - bl["upper"]) / bl.get("reach", 40))
+            ang = bl["angle"] * w
+        else:
+            w = 1.0 - smooth((bl["lower"] - el) / bl.get("reach", 40))
+            ang = -bl.get("rise", 0.15) * bl["angle"] * w
+        if abs(ang) < 1e-3:
+            continue
+        rot = Matrix.Rotation(math.radians(ang), 3, ax if up.dot(Vector((0, 0, 1))) > 0 else -ax)
+        sk.data[i].co = c + rot @ rel
+    return sk
+
+
+def mx_conform(o, cf):
+    """Pull the skin around the eye onto a shell that hugs it ("shell" from "centre", fully within "near", none past
+    "far"; the same field for every skin part, so their seams stay closed). Returns how the skin moved near a point."""
+    c = Vector(cf["centre"])
+    before = [v.co.copy() for v in o.data.vertices]
+    for v in o.data.vertices:
+        rel = v.co - c
+        d = rel.length
+        if d < 1e-6:
+            continue
+        w = 1.0 - smooth((d - cf["near"]) / max(1e-6, cf["far"] - cf["near"]))
+        if w > 0:
+            v.co = v.co.lerp(c + rel / d * cf["shell"], w)
+    for p_ in o.data.polygons:
+        p_.use_smooth = True
+    tree = kdtree.KDTree(len(before))
+    for i, co in enumerate(before):
+        tree.insert(co, i)
+    tree.balance()
+
+    def moved(p):
+        i = tree.find(p)[1]
+        return p + (o.data.vertices[i].co - before[i])
+    return moved
+
+
+def mx_face(name, fc, seg=220, rows=90):
+    """One seamless skin surface around the eye (body coordinates), built about the eye's "centre" in directions
+    (az degrees toward the nose, el up): open between the lid margins ("upper"/"lower": [[az, el], ...], closed past the
+    corners), the lids hugging the eye on a shell ("lid": radius), easing out into the face: a plane "face_y" in front
+    of the eye, fuller under the brow ("brow" m forward), the upper lid's crease ("crease" m deep), the cheek, the side of
+    the nose (no further toward it than x "nose_x"), the temple falling back. Rows are dense at the margins."""
+    c = Vector(fc["centre"])
+    up, lo = sorted(fc["upper"]), sorted(fc["lower"])
+    a0, a1 = fc.get("az", (-86, 58))
+    e0, e1 = fc.get("el", (-74, 62))
+    cin, cout = up[-1][0] + fc.get("inner_corner", 9), up[0][0] - fc.get("outer_corner", 5)
+
+    def margins(az):
+        if az <= cout or az >= cin:
+            m = (mx_pchip(up, min(max(az, up[0][0]), up[-1][0])) + mx_pchip(lo, min(max(az, lo[0][0]), lo[-1][0]))) / 2
+            return m, m
+        # the opening narrows to nothing at each corner
+        w_in = smooth((cin - az) / max(1e-6, cin - up[-1][0])) if az > up[-1][0] else 1.0
+        w_out = smooth((az - cout) / max(1e-6, up[0][0] - cout)) if az < up[0][0] else 1.0
+        u = mx_pchip(up, min(max(az, up[0][0]), up[-1][0]))
+        l_ = mx_pchip(lo, min(max(az, lo[0][0]), lo[-1][0]))
+        mid = (u + l_) / 2
+        w = min(w_in, w_out)
+        return mid + (u - mid) * w, mid + (l_ - mid) * w
+
+    def radius(az, el, dm, upper):
+        a, e = math.radians(az), math.radians(el)
+        d = Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
+        fy = fc["face_y"] - fc.get("brow", 0.0) * smooth((el - 30) / 25) + fc.get("cheek", 0.0) * smooth((-el - 40) / 30) \
+            + fc.get("temple", 0.0) * smooth((-az - 55) / 30) - fc.get("nose", 0.0) * smooth((az - 25) / 30)
+        r_face = (c.y - fy) / max(0.05, -d.y)
+        if d.x > 1e-4:  # the side of the nose: no further than nose_x
+            r_wall = (fc["nose_x"] - c.x) / d.x
+            k = 0.003
+            h = max(0.0, min(1.0, 0.5 + 0.5 * (r_wall - r_face) / k))
+            r_face = r_wall + (r_face - r_wall) * h - k * h * (1 - h)
+        r_lid = fc["lid"]
+        s_ = smooth((dm - 1.0) / (24.0 if upper else 16.0))
+        r = r_lid + (max(r_face, r_lid) - r_lid) * s_
+        if upper:
+            r -= fc.get("crease", 0.0) * math.exp(-((dm - 13.0) / 4.5) ** 2) * smooth((az - cout) / 12) * smooth((cin - az) / 12)
+        return c + d * r
+
+    verts, faces, shut = [], [], []
+    for part, upper in (("upper", True), ("lower", False)):
+        base = len(verts)
+        for i in range(seg + 1):
+            az = a0 + (a1 - a0) * i / seg
+            mu, ml = margins(az)
+            m = mu if upper else ml
+            gap = mu - ml  # how far the lids must travel to meet (none past the corners)
+            for j in range(rows + 1):
+                v = (j / rows) ** 1.7
+                el = m + ((e1 if upper else e0) - m) * v
+                dm = abs(el - m)
+                p_ = radius(az, el, dm, upper)
+                verts.append(p_)
+                # the blink: the lid slides along the eye (its margin all the way, less further from it), the upper
+                # lid most of the way down, the lower a little up
+                w = 1.0 - smooth(dm / (26.0 if upper else 14.0))
+                de = -0.86 * gap * w if upper else 0.14 * gap * w
+                rr = (p_ - c).length
+                e2 = math.radians(el + de)
+                a_ = math.radians(az)
+                shut.append(c + Vector((math.sin(a_) * math.cos(e2), -math.cos(a_) * math.cos(e2), math.sin(e2))) * rr)
+        for i in range(seg):
+            for j in range(rows):
+                a_, b_ = base + i * (rows + 1) + j, base + (i + 1) * (rows + 1) + j
+                f = (a_, b_, b_ + 1, a_ + 1) if upper else (a_, a_ + 1, b_ + 1, b_)
+                faces.append(f)
+    # the two halves meet past the corners: weld them (the same point in both)
+    key = {}
+    remap = []
+    for i, p_ in enumerate(verts):
+        k_ = (round(p_.x, 7), round(p_.y, 7), round(p_.z, 7))
+        remap.append(key.setdefault(k_, i))
+    keep = sorted(set(remap))
+    idx = {o_: n_ for n_, o_ in enumerate(keep)}
+    faces = [tuple(idx[remap[a]] for a in f) for f in faces]
+    faces = [f for f in faces if len(set(f)) == 4]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(verts[i]) for i in keep], [], faces)
+    for f in me.polygons:
+        f.use_smooth = True
+    o = bpy.data.objects.new(name, me)
+    scene.collection.objects.link(o)
+    if sum((o.data.polygons[i].normal.y for i in range(0, len(o.data.polygons), 97))) > 0:  # out of the face (-y)
+        o.data.flip_normals()
+    o.shape_key_add(name="Basis", from_mix=False)
+    sk = o.shape_key_add(name="blink", from_mix=False)
+    for n_, i in enumerate(keep):
+        sk.data[n_].co = shut[i]
+    return o
+
+
+def mx_lids(o, ld):
+    """The atlas's eyelid skin made into real lids: a thickness ("thick") whose inner face and rounded margin take the
+    second material (the wet pink lining)."""
+    so = o.modifiers.new("lid", "SOLIDIFY")
+    so.thickness, so.offset, so.use_rim, so.use_even_offset = ld.get("thick", 0.0016), -1.0, True, True
+    so.material_offset, so.material_offset_rim = 1, 1
+    sm = o.modifiers.new("round", "SUBSURF")
+    sm.levels = sm.render_levels = 1
+
+
+def mx_bump(sh, b, tag, sc):
+    """A small rounded mound (the caruncle, a lacrimal papilla): an ellipsoid along "axis", with "hole" a dark opening
+    on its top (a punctum)."""
+    o = sac_mesh(f"{tag}:{b['name']}", b["size"], 48, 24)
+    o.visible_shadow = not b.get("inside")
+    o.data.materials.append(mx_tissue(f"{tag}:{b['name']}", b.get("kind", "caruncle"), sc))
+    if b.get("inside"):  # seen only from within (deep tissue around a ride): normals in, the outside culled
+        o.data.flip_normals()
+        o.data.materials[0].use_backface_culling = True
+    holder = bpy.data.objects.new(f"{tag}:{b['name']}:at", None)
+    scene.collection.objects.link(holder)
+    sh.attach(holder, 0)
+    holder.location = Vector(b["at"])
+    holder.rotation_euler = Vector(b.get("axis", (0, -1, 0))).to_track_quat("Z", "Y").to_euler()
+    o.parent = holder
+    objs = [o]
+    if b.get("hole"):
+        bm = bmesh.new()
+        bmesh.ops.create_circle(bm, cap_ends=True, segments=32, radius=b["hole"])
+        me = bpy.data.meshes.new(f"{tag}:{b['name']}:hole")
+        bm.to_mesh(me)
+        bm.free()
+        h = bpy.data.objects.new(f"{tag}:{b['name']}:hole", me)
+        scene.collection.objects.link(h)
+        h.parent = holder
+        h.location = (0, 0, b["size"][2] * 1.002)
+        h.data.materials.append(mx_plain(f"{tag}:{b['name']}:hole", (0.008, 0.002, 0.002), 0.25))
+        objs.append(h)
+        sh.parts[f"{b['name']} hole"] = h
+    return o, objs
+
+
+def mx_lashes(name, ls):
+    """Eyelashes along both lid margins: "upper"/"lower" are the margin as [[az, el], ...] (degrees about "centre": az
+    toward the nose from straight ahead, el up), the roots on the lid's outer edge ("r"), "n" lashes each, "len"
+    metres long, curving away from the eye (up for the upper lid, down for the lower), tapering to a point."""
+    c = Vector(ls["centre"])
+    rng = random.Random(7)
+    verts, faces, shut = [], [], []
+
+    def at(az, el, r):
+        a, e = math.radians(az), math.radians(el)
+        return c + Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))) * r
+
+    for which, sgn in (("upper", 1), ("lower", -1)):
+        mg = sorted(ls[which])
+        n = ls["n"][0 if sgn > 0 else 1]
+        L0 = ls["len"][0 if sgn > 0 else 1]
+        for i in range(n):
+            az = mg[0][0] + (mg[-1][0] - mg[0][0]) * (i + rng.uniform(-0.4, 0.4)) / max(1, n - 1)
+            el = mx_pchip(mg, az)
+            mid = 1 - abs((az - (mg[0][0] + mg[-1][0]) / 2) / ((mg[-1][0] - mg[0][0]) / 2)) ** 2  # longer mid-lid
+            L = L0 * (0.55 + 0.45 * mid) * rng.uniform(0.8, 1.05)
+            root = at(az, el, ls["r"] - rng.uniform(0.0, 0.0006))
+            radial = (root - c).normalized()
+            upv = Vector((0, 0, sgn))
+            d0 = (radial * 0.75 + upv * 0.35 + Vector((rng.uniform(-0.1, 0.1), 0, 0))).normalized()
+            side = d0.cross(upv).normalized()
+            if side.length < 0.5:
+                side = Vector((1, 0, 0))
+            nrm = side.cross(d0).normalized()
+            r0 = ls.get("thick", 0.00005)
+            ring0 = len(verts)
+            gap = mx_pchip(sorted(ls["upper"]), az) - mx_pchip(sorted(ls["lower"]), az)
+            turn = Matrix.Rotation(math.radians(0.86 * gap if sgn > 0 else -0.14 * gap), 3, Vector((1, 0, 0)))
+            segs = 6
+            for j in range(segs + 1):
+                t = j / segs
+                p_ = root + d0 * (L * t) + upv * (L * 0.45 * t * t)
+                rr = r0 * (1 - 0.85 * t)
+                for k_ in range(4):
+                    a_ = math.pi / 2 * k_
+                    q_ = p_ + (side * math.cos(a_) + nrm * math.sin(a_)) * rr
+                    verts.append(q_)
+                    shut.append(c + turn @ (q_ - c))  # the blink: the lash turns down with its lid
+            for j in range(segs):
+                for k_ in range(4):
+                    a0, b0 = ring0 + j * 4 + k_, ring0 + j * 4 + (k_ + 1) % 4
+                    faces.append((a0, b0, b0 + 4, a0 + 4))
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(v) for v in verts], [], faces)
+    for f in me.polygons:
+        f.use_smooth = True
+    o = bpy.data.objects.new(name, me)
+    scene.collection.objects.link(o)
+    o.shape_key_add(name="Basis", from_mix=False)
+    sk = o.shape_key_add(name="blink", from_mix=False)
+    for i, q_ in enumerate(shut):
+        sk.data[i].co = q_
+    return o
+
+
+# --- paths, lumens and drops
+def mx_spline(pts, step):
+    """A smooth curve through the points (centripetal Catmull-Rom), resampled every `step` metres."""
+    P = [Vector(p) for p in pts]
+    if len(P) < 2:
+        return P
+    ext = [P[0] + (P[0] - P[1])] + P + [P[-1] + (P[-1] - P[-2])]
+    dense = []
+    for i in range(1, len(ext) - 2):
+        p0, p1, p2, p3 = ext[i - 1], ext[i], ext[i + 1], ext[i + 2]
+        t0 = 0.0
+        t1 = t0 + max(1e-9, (p1 - p0).length ** 0.5)
+        t2 = t1 + max(1e-9, (p2 - p1).length ** 0.5)
+        t3 = t2 + max(1e-9, (p3 - p2).length ** 0.5)
+        for j in range(24):
+            t = t1 + (t2 - t1) * j / 24
+            a1 = p0 * ((t1 - t) / (t1 - t0)) + p1 * ((t - t0) / (t1 - t0))
+            a2 = p1 * ((t2 - t) / (t2 - t1)) + p2 * ((t - t1) / (t2 - t1))
+            a3 = p2 * ((t3 - t) / (t3 - t2)) + p3 * ((t - t2) / (t3 - t2))
+            b1 = a1 * ((t2 - t) / (t2 - t0)) + a2 * ((t - t0) / (t2 - t0))
+            b2 = a2 * ((t3 - t) / (t3 - t1)) + a3 * ((t - t1) / (t3 - t1))
+            dense.append(b1 * ((t2 - t) / (t2 - t1)) + b2 * ((t - t1) / (t2 - t1)))
+    dense.append(P[-1])
+    out, acc = [dense[0]], 0.0
+    for a, b in zip(dense, dense[1:]):
+        d = (b - a).length
+        while acc + d >= step:
+            f = (step - acc) / d
+            a = a + (b - a) * f
+            d = (b - a).length
+            out.append(a.copy())
+            acc = 0.0
+        acc += d
+    if (out[-1] - P[-1]).length > step * 0.3:
+        out.append(P[-1])
+    return out
+
+
+class MxPath:
+    """A centre line: points every `step` metres, its length, the point and direction s metres along it, and the
+    fraction of the way past each original point (for radii given per point)."""
+
+    def __init__(self, pts, step=0.0002):
+        self.src = [Vector(p) for p in pts]
+        self.pts = mx_spline(pts, step)
+        self.s = [0.0]
+        for a, b in zip(self.pts, self.pts[1:]):
+            self.s.append(self.s[-1] + (b - a).length)
+        self.length = self.s[-1]
+        self.src_s = [min(range(len(self.pts)), key=lambda i: (self.pts[i] - p).length) for p in self.src]
+        self.src_s = [self.s[i] for i in self.src_s]
+
+    def at(self, s):
+        s = min(self.length, max(0.0, s))
+        lo, hi = 0, len(self.s) - 1
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            if self.s[mid] <= s:
+                lo = mid
+            else:
+                hi = mid
+        f = (s - self.s[lo]) / max(1e-12, self.s[hi] - self.s[lo])
+        p = self.pts[lo].lerp(self.pts[hi], f)
+        d = (self.pts[hi] - self.pts[lo]).normalized()
+        return p, d
+
+    def radius(self, rs, s):
+        """A radius given at each source point, eased between them."""
+        if len(rs) != len(self.src_s):
+            rs = [rs[0] + (rs[-1] - rs[0]) * i / max(1, len(self.src_s) - 1) for i in range(len(self.src_s))]
+        for (s0, r0), (s1, r1) in zip(zip(self.src_s, rs), zip(self.src_s[1:], rs[1:])):
+            if s <= s1:
+                return r0 + (r1 - r0) * smooth((s - s0) / max(1e-9, s1 - s0))
+        return rs[-1]
+
+
+def mx_frames(path):
+    """Parallel-transport frames (normal, binormal) along a path, so a tube's rings don't twist."""
+    ts = [(b - a).normalized() for a, b in zip(path.pts, path.pts[1:])]
+    ts.append(ts[-1])
+    n = ts[0].orthogonal().normalized()
+    out = []
+    for i, t in enumerate(ts):
+        if i:
+            n = (n - t * n.dot(t)).normalized()
+        out.append((t, n, t.cross(n).normalized()))
+    return out
+
+
+def mx_lumen_mesh(name, path, rs, wall, seg=56, seed=3, holes=(), wobble=1.0):
+    """A hollow tube along a path: the lining (normals in, UVs: u around, v along in mm) and the outside (normals out),
+    joined at the open ends by a rounded lip. Its radius wobbles a little, so it reads as soft tissue."""
+    rng = random.Random(seed)
+    ph = [rng.uniform(0, 6.28) for _ in range(4)]
+    bm = bmesh.new()
+    uvl = bm.loops.layers.uv.new("UVMap")
+    fr = mx_frames(path)
+    inner, outer = [], []
+    for i, (p, s) in enumerate(zip(path.pts, path.s)):
+        t, nn, bb = fr[i]
+        r = path.radius(rs, s)
+        ri, ro = [], []
+        for j in range(seg):
+            a = 2 * math.pi * j / seg
+            w = 1 + wobble * (0.07 * math.sin(3 * a + ph[0] + s * 900) + 0.05 * math.sin(5 * a + ph[1] - s * 1400))
+            d = nn * math.cos(a) + bb * math.sin(a)
+            ri.append(bm.verts.new(p + d * r * w))
+            ro.append(bm.verts.new(p + d * (r * w + wall)))
+        inner.append(ri)
+        outer.append(ro)
+    for i in range(len(inner) - 1):
+        for j in range(seg):
+            j2 = (j + 1) % seg
+            f = bm.faces.new((inner[i][j], inner[i][j2], inner[i + 1][j2], inner[i + 1][j]))
+            for lp, (u, v) in zip(f.loops, ((j, i), (j + 1, i), (j + 1, i + 1), (j, i + 1))):
+                lp[uvl].uv = (u / seg, path.s[min(v, len(path.s) - 1)] * 1000)
+            f.material_index = 0
+            g = bm.faces.new((outer[i][j], outer[i + 1][j], outer[i + 1][j2], outer[i][j2]))
+            g.material_index = 1
+    for i in (0, len(inner) - 1):
+        for j in range(seg):
+            j2 = (j + 1) % seg
+            f = bm.faces.new((inner[i][j], outer[i][j], outer[i][j2], inner[i][j2]))
+            f.material_index = 1
+    for hx, hy, hz, hr in holes:  # a round opening in the wall (where another tube comes in), its edge a soft lip
+        hc = Vector((hx, hy, hz))
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if (f.calc_center_median() - hc).length < hr], context="FACES")
+        i_ax = min(range(len(path.pts)), key=lambda i: (path.pts[i] - hc).length)
+        axis_p = path.pts[i_ax]
+        nrm = (hc - axis_p).normalized()  # the wall's outward normal at the hole
+        for v in [v for v in bm.verts if v.is_boundary and (v.co - hc).length < hr * 1.6]:
+            rel = v.co - hc
+            tang = rel - nrm * rel.dot(nrm)
+            if tang.length > 1e-9:
+                v.co = hc + nrm * rel.dot(nrm) + tang.normalized() * hr - nrm * 0.00025  # round, raised inward
+        for v in bm.verts:  # the wall swells a little toward the opening, as a lip around it
+            d = (v.co - hc).length
+            if hr < d < hr * 2.2:
+                v.co -= nrm * 0.00022 * (1 - (d - hr) / (hr * 1.2))
+    bmesh.ops.recalc_face_normals(bm, faces=[f for f in bm.faces if f.material_index == 1])
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    # the lining faces inward: recalc_face_normals on a closed-ish surface may flip them, so point them at the axis
+    for f in me.polygons:
+        f.use_smooth = True
+    o = bpy.data.objects.new(name, me)
+    scene.collection.objects.link(o)
+    return o
+
+
+def mx_drop_mesh(name, r, seg=48, rings=24):
+    """A tear drop: a sphere drawn out into a short tail behind it (-z), so it reads as moving."""
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=seg, v_segments=rings, radius=r)
+    for v in bm.verts:
+        if v.co.z < 0:
+            f = (-v.co.z / r)
+            v.co.z *= 1.0 + 0.9 * f ** 1.5
+            k = 1.0 - 0.35 * f ** 2
+            v.co.x *= k
+            v.co.y *= k
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for f in me.polygons:
+        f.use_smooth = True
+    o = bpy.data.objects.new(name, me)
+    scene.collection.objects.link(o)
+    o.visible_shadow = False
+    return o
+
+
+def mx_pchip(keys, t):
+    """Monotone cubic through [[t, v], ...] (no overshoot, no stop at a key unless the values level off)."""
+    if t <= keys[0][0]:
+        return keys[0][1]
+    if t >= keys[-1][0]:
+        return keys[-1][1]
+    xs, ys = [k[0] for k in keys], [k[1] for k in keys]
+    n = len(xs)
+    h = [xs[i + 1] - xs[i] for i in range(n - 1)]
+    d = [(ys[i + 1] - ys[i]) / max(1e-9, h[i]) for i in range(n - 1)]
+    m = [d[0]] + [0.0 if d[i - 1] * d[i] <= 0 else
+                  (3 * (h[i - 1] + h[i])) / ((2 * h[i] + h[i - 1]) / d[i - 1] + (h[i] + 2 * h[i - 1]) / d[i])
+                  for i in range(1, n - 1)] + [d[-1]]
+    i = max(j for j in range(n - 1) if xs[j] <= t)
+    u = (t - xs[i]) / max(1e-9, h[i])
+    h00, h10, h01, h11 = 2 * u ** 3 - 3 * u ** 2 + 1, u ** 3 - 2 * u ** 2 + u, -2 * u ** 3 + 3 * u ** 2, u ** 3 - u ** 2
+    return h00 * ys[i] + h10 * h[i] * m[i] + h01 * ys[i + 1] + h11 * h[i] * m[i + 1]
+
+
+_macro_init, _macro_visible, _macro_pose, _macro_all = Show.__init__, Show.visible, Show.pose, Show.all_objects
+
+
+def _minit(self, name, s, tag):
+    _macro_init(self, name, s, tag)
+    mc = s.get("macro")
+    self.macro = None
+    if not mc:
+        return
+    org = self.organ
+    sc = self.scale
+    M = {"objs": [], "twins": [], "drops": [], "trains": [], "lights": [], "glows": [], "lumens": [], "blink": None}
+    self.macro = M
+    T = org.T
+    keys = lambda ks: sorted([[T(k[0])] + list(k[1:]) for k in ks], key=lambda k: k[0])  # noqa: E731
+    mats = {}
+    for n, kind in mc.get("tissue", {}).items():  # the atlas parts in detail
+        if n in self.parts:
+            m = mx_tissue(f"{tag}:{n}:mx", kind, sc)
+            self.parts[n].data.materials.clear()
+            self.parts[n].data.materials.append(m)
+            self.mats[n] = mats[n] = m
+    if mc.get("eye"):
+        holder, eparts, z_l = mx_eye(self, mc["eye"], tag)
+        M["eye"] = (holder, eparts)
+        for n, o in eparts.items():
+            self.parts[n] = o
+            self.mats[n] = mats[n] = o.data.materials[0]
+            M["objs"].append(o)
+    if mc.get("face"):  # the procedural skin around the eye ("Face skin")
+        o = mx_face(f"{tag}:Face skin", mc["face"])
+        self.attach(o, 0)
+        self.parts["Face skin"] = o
+        M["objs"].append(o)
+    ld, cf = mc.get("skin", {}).get("lids"), mc.get("skin", {}).get("conform")
+    for n in mc.get("skin", {}).get("parts", []):
+        if n not in self.parts:
+            continue
+        o = self.parts[n]
+        m = mx_tissue(f"{tag}:{n}:skin", "lid" if ld and n == ld["part"] else "skin", sc)
+        o.data.materials.clear()
+        o.data.materials.append(m)
+        self.mats[n] = mats[n] = m
+        if ld and n == ld["part"]:
+            o.data.materials.append(mx_tissue(f"{tag}:{n}:lining", "margin", sc))
+            if ld.get("levels", 3):
+                sub = o.modifiers.new("smooth", "SUBSURF")
+                sub.levels = sub.render_levels = ld.get("levels", 3)
+                bake(o)
+        moved = mx_conform(o, cf) if cf and n in cf["parts"] else None
+        if ld and n == ld["part"]:
+            mx_lids(o, ld)
+            for f in ld.get("follow", []):  # the lashes ride along with the lid's margin
+                if f in self.parts and moved:
+                    for v in self.parts[f].data.vertices:
+                        v.co = moved(v.co)
+    if mc.get("lashes"):
+        o = mx_lashes(f"{tag}:Lashes", mc["lashes"])
+        o.data.materials.append(mx_tissue(f"{tag}:Lashes", "hair", sc))
+        self.attach(o, 0)
+        self.parts["Lashes"] = o
+        self.mats["Lashes"] = mats["Lashes"] = o.data.materials[0]
+        M["objs"].append(o)
+    for b in mc.get("bumps", []):
+        o, objs = mx_bump(self, b, tag, sc)
+        self.parts[b["name"]] = o
+        self.mats[b["name"]] = mats[b["name"]] = o.data.materials[0]
+        M["objs"] += objs
+        if b.get("show"):
+            M["lumens"] += [(x, keys(b["show"])) for x in objs]
+    if mc.get("blink"):
+        M["blink"] = ([self.parts[n].data.shape_keys.key_blocks["blink"] if self.parts[n].data.shape_keys and
+                       "blink" in self.parts[n].data.shape_keys.key_blocks else mx_blink(self, n, mc["blink"])
+                       for n in mc["blink"]["parts"] if n in self.parts],
+                      [T(b) for b in mc["blink"]["times"]])
+    paths = {n: MxPath(p) for n, p in mc.get("paths", {}).items()}
+    M["paths"] = paths
+    for lu in mc.get("lumens", []):
+        path = paths[lu["path"]]
+        o = mx_lumen_mesh(f"{tag}:{lu['name']}", path, lu["r"], lu.get("wall", 0.0003), holes=lu.get("holes", ()),
+                          wobble=lu.get("wobble", 1.0))
+        sh_ = self
+        o.data.materials.append(mx_tissue(f"{tag}:{lu['name']}:in", lu.get("kind", "mucosa"), sc, uv_folds=lu.get("folds", 7)))
+        o.data.materials.append(mx_tissue(f"{tag}:{lu['name']}:out", lu.get("outside", "duct"), sc))
+        sh_.attach(o, 0)
+        self.parts[lu["name"]] = o
+        self.mats[lu["name"]] = mats[lu["name"]] = o.data.materials[1]
+        M["objs"].append(o)
+        M["lumens"].append((o, keys(lu.get("show", [[0, 1]]))))
+        if lu.get("glow"):
+            M["glows"].append(([o.data.materials[0], o.data.materials[1]], keys(lu["glow"])))
+    for mn in mc.get("menisci", []):  # the tear film's wet bead along a lid margin: thin clear water
+        o = mx_lumen_mesh(f"{tag}:{mn['name']}", paths[mn["path"]], mn["r"], mn["r"][0] * 0.3, seg=16)
+        wm = mx_glass(f"{tag}:{mn['name']}", 1.333, (0.95, 0.98, 1.0), 0.0)
+        o.data.materials.append(wm)
+        o.data.materials.append(wm)
+        o.visible_shadow = False
+        self.attach(o, 0)
+        self.parts[mn["name"]] = o
+        M["objs"].append(o)
+    for g in mc.get("glows", []):
+        M["glows"].append(([mats[n] for n in g["parts"] if n in mats], keys(g["keys"])))
+    for d in mc.get("drops", []):
+        o = mx_drop_mesh(f"{tag}:{d['name']}", d.get("size", 0.0006))
+        o.data.materials.append(mx_glass(f"{tag}:{d['name']}", 1.333, (0.9, 0.96, 1.0), 0.0, rim=d.get("rim", 1.2)))
+        self.attach(o, 0)
+        lt = None
+        if d.get("light"):
+            ld_ = bpy.data.lights.new(f"{tag}:{d['name']}:light", "POINT")
+            ld_.color, ld_.shadow_soft_size, ld_.use_shadow = (0.62, 0.82, 1.0), 0.00003 * sc, False
+            lt = bpy.data.objects.new(f"{tag}:{d['name']}:light", ld_)
+            scene.collection.objects.link(lt)
+            lt.parent = o
+            M["objs"].append(lt)
+        self.parts[d["name"]] = o
+        M["drops"].append((o, lt, d, paths[d["path"]], keys(d["at"]), keys(d.get("grow", [[0, 1]]))))
+        M["objs"].append(o)
+    for tr in mc.get("trains", []):
+        mesh_o = mx_drop_mesh(f"{tag}:{tr['name']}:0", tr.get("size", 0.0005))
+        mesh_o.data.materials.append(mx_glass(f"{tag}:{tr['name']}", 1.333, (0.9, 0.96, 1.0), 0.0, rim=tr.get("rim", 1.2)))
+        objs = [mesh_o]
+        for i in range(1, tr.get("n", 10)):
+            o = bpy.data.objects.new(f"{tag}:{tr['name']}:{i}", mesh_o.data)
+            scene.collection.objects.link(o)
+            o.visible_shadow = False
+            objs.append(o)
+        for o in objs:
+            self.attach(o, 0)
+            M["objs"].append(o)
+        M["trains"].append((objs, tr, paths[tr["path"]], keys(tr.get("show", [[0, 1]]))))
+    for f in mc.get("fades", []):
+        ks = keys(f["keys"])
+        for n in f["parts"]:
+            if n not in self.parts:
+                continue
+            o = self.parts[n]
+            tw = o.copy()  # its modifiers (the lids' thickness) and place come along
+            tw.data = o.data.copy()
+            tw.name = o.name + ":xray"
+            scene.collection.objects.link(tw)
+            tw.data.materials.clear()
+            for m in o.data.materials:
+                tw.data.materials.append(mx_ghost(m, m.name + ":xray"))
+            M["twins"].append((o, tw, ks))
+            M["objs"].append(tw)
+    for i, li in enumerate(mc.get("lights", [])):
+        l_ = bpy.data.lights.new(f"{tag}:mxl{i}", li.get("type", "POINT"))
+        l_.color = tuple(li.get("rgb", (1, 1, 1)))
+        if l_.type == "AREA":
+            l_.size = li.get("size", 0.002) * sc
+        else:
+            l_.shadow_soft_size = li.get("size", 0.002) * sc
+        l_.diffuse_factor = li.get("diffuse", 1.0)  # 0: only its reflection shows (a catchlight)
+        lo = bpy.data.objects.new(f"{tag}:mxl{i}", l_)
+        scene.collection.objects.link(lo)
+        self.attach(lo, 0)
+        lo.location = Vector(li["at"])
+        if li.get("aim"):
+            lo.rotation_euler = (Vector(li["aim"]) - Vector(li["at"])).to_track_quat("-Z", "Y").to_euler()
+        M["lights"].append((lo, li, keys(li.get("keys", [[0, 1]]))))
+        M["objs"].append(lo)
+
+
+def _mvisible(self, t_event):
+    out = _macro_visible(self, t_event)
+    M = getattr(self, "macro", None)
+    if not M:
+        return out
+    hide = set()
+    for o, tw, ks in M["twins"]:
+        a = mx_pchip(ks, t_event)
+        hide.add(id(tw) if a >= 0.995 else id(o))
+        if a <= 0.005:  # fully gone
+            hide.add(id(tw))
+    for o, ks in M["lumens"]:
+        if curve(ks, t_event) < 0.5:
+            hide.add(id(o))
+    extra = [o for o in M["objs"] if o not in out]
+    return [o for o in out + extra if id(o) not in hide]
+
+
+def _mall(self):
+    M = getattr(self, "macro", None)
+    base = _macro_all(self)
+    return base + [o for o in M["objs"] if o not in base] if M else base
+
+
+def _mkey(node, k, v):
+    node.outputs[0].default_value = v
+    if k is not None:
+        kf(node.id_data, f'nodes["{node.name}"].outputs[0].default_value', 0, k, v)
+
+
+def _mpose(self, t_event, k=None):
+    _macro_pose(self, t_event, k)
+    M = getattr(self, "macro", None)
+    if not M:
+        return
+    te = t_event
+    for o, tw, ks in M["twins"]:
+        a = min(1.0, max(0.0, mx_pchip(ks, te)))
+        for m in tw.data.materials:
+            _mkey(m.node_tree.nodes["A"], k, a)
+    for ms, ks in M["glows"]:
+        g = max(0.0, curve(ks, te))
+        for m in ms:
+            if "G" in m.node_tree.nodes:
+                _mkey(m.node_tree.nodes["G"], k, g)
+    for o, lt, d, path, at, grow in M["drops"]:
+        s_ = mx_pchip(at, te) * (path.length if d.get("frac") else 1.0)
+        p, dirn = path.at(s_)
+        _, d2 = path.at(s_ + 0.0008)
+        f = max(0.0, mx_pchip(grow, te))
+        put(o, "location", p, k)
+        put(o, "rotation_euler", (dirn + d2).normalized().to_track_quat("Z", "Y").to_euler(), k)  # tail behind
+        put(o, "scale", (max(1e-4, f),) * 3, k)
+        if lt is not None:
+            put(lt.data, "energy", d["light"] * f, k)
+    for objs, tr, path, show in M["trains"]:
+        f = max(0.0, curve(show, te))
+        L = path.length
+        for i, o in enumerate(objs):
+            s_ = (tr.get("v", 0.01) * te + L * i / len(objs) + tr.get("phase", 0.0)) % L
+            p, dirn = path.at(s_)
+            edge = min(1.0, s_ / 0.0008, (L - s_) / 0.0008) if not tr.get("open_end") else min(1.0, s_ / 0.0008)
+            put(o, "location", p, k)
+            put(o, "rotation_euler", dirn.to_track_quat("Z", "Y").to_euler(), k)
+            put(o, "scale", (max(1e-4, f * edge * (0.75 + 0.25 * math.sin(i * 2.3))),) * 3, k)
+    for lo, li, ks in M["lights"]:
+        put(lo.data, "energy", li["power"] * max(0.0, curve(ks, te)), k)
+    if M.get("blink"):  # each blink closes and opens the lid in 0.3 s
+        sks, times = M["blink"]
+        c = 0.0
+        for b in times:
+            u = (te - b) / 0.3
+            if 0 <= u <= 1:
+                c = max(c, math.sin(math.pi * u) ** 0.7)
+        for sk in sks:
+            sk.value = c
+            if k is not None:
+                kf(sk.id_data, f'key_blocks["{sk.name}"].value', 0, k, c)
+
+
+Show.__init__, Show.visible, Show.pose, Show.all_objects = _minit, _mvisible, _mpose, _mall
+if any(sh_.get("macro") for sh_ in SHOWS.values()):  # raytraced refraction (the cornea, the drops), sharp shadows
+    for _k, _v in (("use_raytracing", True), ("use_shadows", True), ("shadow_ray_count", 2), ("use_fast_gi", True)):
+        if hasattr(scene.eevee, _k):
+            setattr(scene.eevee, _k, _v)
+    scene.eevee.ray_tracing_options.resolution_scale = "1"
+# --- end macro
+
 SHOWN = {n: Show(n, s, n) for n, s in SHOWS.items()}
 
 
@@ -4466,6 +5597,113 @@ for seg in TL:
         cams[k] = look(aim(Matrix.Rotation(ang, 4, "Z") @ (sh.root_rest @ Vector(p)), d), d)
         pivots[k] = ang
 # --- end cam path
+
+# --- flycam (Dec 21, fmt-types-144): a show whose "macro" block has "cam" gets a free camera for its whole shot (and,
+# with "hook_cam", for the hook montage), flown through the anatomy instead of circling it:
+#   "cam": [[t, [x, y, z] camera, [x, y, z] looking at, lens mm, ([x, y, z] up)], ...]   body coordinates; a smooth
+#           spline through the keys (it doesn't stop at them), the lens eased key to key
+#   "rides": [{"path", "t": [t0, t1], "s": [[t, s], ...], "lead": m, "lens", "up", "blend": s}]   from t0 to t1 the
+#           camera rides along a path's centre line (inside a lumen) at s, looking "lead" metres ahead, blended in and
+#           out of the free camera over "blend" seconds
+#   "hook_cam": the same keys for the hook montage, t in seconds from its start; "fstop": depth of field (focused on
+#           what it looks at). The near clip comes in to 0.3 mm so the camera fits inside a tear duct.
+#   "cam_light": {"power": W, "rgb", "keys": [[t, f]]}   a soft light that rides with the camera (inside a duct)
+# anatomy/types.py leaves this block out of the 3D cache key when no show has "macro".
+def _fly_herm(keys, t, idx):
+    """Value idx of [[t, ...], ...] at t: a cubic Hermite spline with Catmull-Rom tangents (vectors or numbers)."""
+    ts = [k[0] for k in keys]
+    vs = [Vector(k[idx]) if isinstance(k[idx], (list, tuple)) else k[idx] for k in keys]
+    if t <= ts[0]:
+        return vs[0]
+    if t >= ts[-1]:
+        return vs[-1]
+    i = max(j for j in range(len(ts) - 1) if ts[j] <= t)
+    h = ts[i + 1] - ts[i]
+
+    def tan(j):
+        a, b = max(0, j - 1), min(len(ts) - 1, j + 1)
+        return (vs[b] - vs[a]) / max(1e-9, ts[b] - ts[a])
+    u = (t - ts[i]) / max(1e-9, h)
+    h00, h10, h01, h11 = 2 * u ** 3 - 3 * u ** 2 + 1, u ** 3 - 2 * u ** 2 + u, -2 * u ** 3 + 3 * u ** 2, u ** 3 - u ** 2
+    return vs[i] * h00 + tan(i) * (h10 * h) + vs[i + 1] * h01 + tan(i + 1) * (h11 * h)
+
+
+def _fly_at(sh, keys, rides, t):
+    """(camera, target, up) in body coordinates and the lens at t."""
+    pos, tgt = _fly_herm(keys, t, 1), _fly_herm(keys, t, 2)
+    lens = mx_pchip([[k[0], k[3]] for k in keys], t)
+    up = Vector(keys[0][4] if len(keys[0]) > 4 else (0, 0, 1))
+    if any(len(k) > 4 for k in keys):
+        up = _fly_herm([[k[0], k[4] if len(k) > 4 else [0, 0, 1]] for k in keys], t, 1)
+    for r in rides or []:
+        t0, t1 = sh.organ.T(r["t"][0]), sh.organ.T(r["t"][1])
+        bl = r.get("blend", 0.5)
+        w = min(smooth((t - t0 + bl) / bl), smooth((t1 + bl - t) / bl))
+        if w <= 0:
+            continue
+        path = sh.macro["paths"][r["path"]]
+        sk = [[sh.organ.T(x[0]), x[1]] for x in r["s"]]
+        s_ = mx_pchip(sk, t) * (path.length if r.get("frac") else 1.0)
+        p, _ = path.at(s_)
+        q, _ = path.at(s_ + r.get("lead", 0.002))
+        pos, tgt = pos.lerp(p, w), tgt.lerp(q, w)
+        lens = lens + (r.get("lens", lens) - lens) * w
+        up = up.lerp(Vector(r.get("up", up)), w)
+    return pos, tgt, up, lens
+
+
+def _fly_matrix(sh, pos, tgt, up):
+    m3 = sh.root_rest.to_3x3()
+    P, Q = sh.root_rest @ pos, sh.root_rest @ tgt
+    fwd = (Q - P).normalized()
+    u = (m3 @ up).normalized()
+    if abs(fwd.dot(u)) > 0.995:
+        u = fwd.orthogonal()
+    x = fwd.cross(u).normalized()
+    y = x.cross(fwd).normalized()
+    rot = Matrix((x, y, -fwd)).transposed().to_4x4()
+    return Matrix.Translation(P) @ rot, (Q - P).length
+
+
+FLY = {}  # frame -> (lens, focus distance)
+for seg in TL:
+    a, b = F(seg["start"]), F(seg["end"])
+    if seg["kind"] == "flash":
+        names = seg["types"][:1] if seg.get("single") else seg["types"]
+        for i, n in enumerate(names):
+            sh = SHOWN[n]
+            mc = sh.s.get("macro") or {}
+            if not mc.get("hook_cam"):
+                continue
+            fa, fb = shot(seg, a, b, i, len(names))
+            hk = [[sh.organ.T(k[0])] + list(k[1:]) for k in mc["hook_cam"]]
+            for k in range(fa, fb):
+                pos, tgt, up, lens = _fly_at(sh, hk, [], (k - a) / FPS)
+                cams[k], dist = _fly_matrix(sh, pos, tgt, up)
+                pivots[k] = 0.0
+                FLY[k] = (lens, dist, sh, None)
+    elif seg["kind"] == "type":
+        sh = SHOWN[seg["name"]]
+        mc = sh.s.get("macro") or {}
+        if not mc.get("cam"):
+            continue
+        nxt = TL[TL.index(seg) + 1] if TL.index(seg) + 1 < len(TL) else None
+        if nxt and nxt["kind"] == "outro":
+            b = F(nxt["end"])
+        event = a + F(seg.get("crack", 0.45))
+        ck = [[sh.organ.T(k[0])] + list(k[1:]) for k in mc["cam"]]
+        for k in range(a, b):
+            pos, tgt, up, lens = _fly_at(sh, ck, mc.get("rides"), (k - event) / FPS)
+            cams[k], dist = _fly_matrix(sh, pos, tgt, up)
+            pivots[k] = 0.0
+            FLY[k] = (lens, dist, sh, (k - event) / FPS)
+if FLY:
+    cam.data.clip_start = 0.0003
+    fst = next((sh.s["macro"].get("fstop") for sh in SHOWN.values() if (sh.s.get("macro") or {}).get("fstop")), None)
+    if fst:
+        cam.data.dof.use_dof = True
+        cam.data.dof.aperture_fstop = fst
+# --- end flycam
 
 # the closing chart: anatomy/types.py lays it out in 2D from one still per type (thumb_<name>.png: a second copy of
 # the type after its event, alone, in its wide shot), so long bones are cropped the way the wide shot crops them
@@ -4831,6 +6069,42 @@ if CLEAR or spec.get("measure"):
         (out_m / "bounds.json").write_text(json.dumps({"height": H_c, "frames": BOUNDS}))
         raise SystemExit(0)
 # --- end clear
+
+# --- flylens (Dec 21, fmt-types-144): the flown camera's lens and focus, keyed after the "clear" framing: a key at the
+# standard lens keeps the clear framing's fit (it measured at that lens), a ride's wide lens its own framing (the drop
+# it follows on the centre line). anatomy/types.py leaves this block out of the 3D cache key when no show has "macro".
+_prev, _cl = None, {}
+for k, (lens, dist, sh, te) in sorted(FLY.items()):
+    cl = (sh.s.get("macro") or {}).get("cam_light")
+    if cl and te is not None:
+        if sh.name not in _cl:
+            ld_ = bpy.data.lights.new(f"{sh.name}:camlight", "POINT")
+            ld_.color, ld_.shadow_soft_size, ld_.use_shadow = tuple(cl.get("rgb", (1.0, 0.86, 0.74))), 0.002, False
+            lo_ = bpy.data.objects.new(f"{sh.name}:camlight", ld_)
+            scene.collection.objects.link(lo_)
+            lo_.parent = cam
+            _cl[sh.name] = (lo_, sh.organ.keys(cl.get("keys", [[0, 1]])))
+        lo_, ks_ = _cl[sh.name]
+        lo_.data.energy = cl["power"] * max(0.0, curve(ks_, te))
+        lo_.data.keyframe_insert("energy", frame=k)
+    _prev = cams[k].to_euler("XYZ", _prev) if _prev is not None else cams[k].to_euler("XYZ")  # no flips mid-shot
+    cam.rotation_euler = _prev
+    cam.keyframe_insert("rotation_euler", frame=k)
+    f_, d_ = (1.0, 0.0)
+    if spec.get("clear") and abs(lens - globals().get("LENS0", 70.0)) < 1e-6:  # at the lens "clear" measured with,
+        f_, d_ = globals().get("plan_", {}).get(k, (1.0, 0.0))  # its fit holds; a ride's wide lens keeps its own framing
+    cam.data.lens, cam.data.shift_y = lens * f_, -d_ / max(scene.render.resolution_x, scene.render.resolution_y)
+    cam.data.keyframe_insert("lens", frame=k)
+    cam.data.keyframe_insert("shift_y", frame=k)
+    if cam.data.dof.use_dof:
+        cam.data.dof.focus_distance = dist
+        cam.data.dof.keyframe_insert("focus_distance", frame=k)
+for idb in (cam, cam.data):
+    if idb.animation_data and idb.animation_data.action:
+        for fc in idb.animation_data.action.fcurves:
+            for kp in fc.keyframe_points:
+                kp.interpolation = "LINEAR"
+# --- end flylens
 
 # where each label pin lands on screen, per frame
 W_, H_ = scene.render.resolution_x, scene.render.resolution_y
