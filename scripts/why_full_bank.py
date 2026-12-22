@@ -1,6 +1,6 @@
 """Writes the three full, immersive versions of the "Why does your body do that?" loop trials (Dec 21, 2026) into
-banks/types/why_full.json. WRITTEN, NOT RENDERED: every item carries "hold": true and "draft": "render when the loop
-trial hits", and no queue job exists for them. Nothing renders a bank item by itself (anatomy/studio.py renders only
+banks/types/why_full.json. Every item carries "hold": true (rendered and queued with keep_hold on Dec 21, so they
+wait for a trial hit). Nothing renders a bank item by itself (anatomy/studio.py renders only
 queued jobs, `python -m anatomy.types release` only the ids it is given), so they sit until someone queues one.
 
     python scripts/why_full_bank.py
@@ -34,7 +34,7 @@ from writer_bank import BANK  # noqa: E402
 
 STAGE = {"exposure": -0.9}
 LOOK = {"backdrop": {"light": NAVY["light"], "dark": NAVY["light"], "chart": NAVY["light"]}, "stage": STAGE}
-DRAFT = {"hold": True, "draft": "render when the loop trial hits"}
+DRAFT = {"hold": True}  # held until a trial hit (Dec 21: the "draft" flag is gone so the clearance record test applies)
 SAY = {"speed": 1.05, "hook_speed": 1.1, "line_gap": 0.3}
 END_1_5 = {"end_seconds": 1.5}  # the yawn plans at 45.8 s without it: the queue refuses under 45
 
@@ -92,12 +92,14 @@ def jaw_pose(t, a, scale=1.0):
 Y1 = (L(1, 0.35), L(1, 2.0), L(4, 0.5), E(4, 0.2))
 Y2 = (L(7, 0.35), L(7, 1.9), L(8, 0.3), L(8, 1.8))
 Y3 = (L(13, 0.3), L(13, 1.7), E(14, 0.0), E(14, 1.6))
+Y4 = (L(10, 0.2), L(10, 1.2), L(10, 1.9), L(10, 2.8))  # a smaller yawn that spreads (line 10: family and friends)
+YAWNS = [(Y1, 1.0), (Y2, 1.0), (Y4, 0.8), (Y3, 1.0)]  # in time order
 
 
 def yawn_keys(scale):
     k = [jaw_pose(0, 0, scale)]
-    for a, b, c, d in (Y1, Y2, Y3):
-        k += [jaw_pose(a, 0, scale), jaw_pose(b, OPEN, scale), jaw_pose(c, OPEN, scale), jaw_pose(d, 0, scale)]
+    for (a, b, c, d), sc in YAWNS:
+        k += [jaw_pose(a, 0, scale * sc), jaw_pose(b, OPEN, scale * sc), jaw_pose(c, OPEN, scale * sc), jaw_pose(d, 0, scale * sc)]
     return k
 
 
@@ -106,42 +108,53 @@ TONGUE = [[0, 0.0, 0, 0, 0, 0, 0], [L(1, 1.2), 0.0, 0, 0, 0, 0, 0], [L(2, 1.4), 
           [L(4, 0.5), 18.7, 0, 0, 0, -0.003, -0.0015], [E(4, 0.2), 0.0, 0, 0, 0, 0, 0]]
 PALATE = [[0, 0.0, 0, 0, 0, 0, 0], [L(2, 0.8), 0.0, 0, 0, 0, 0, 0], [L(2, 2.4), 12.0, 0, 0, 0, 0, 0],
           [L(4, 0.5), 12.0, 0, 0, 0, 0, 0], [E(4, 0.2), 0.0, 0, 0, 0, 0, 0]]
-for _y in (Y2, Y3):
-    TONGUE += [[_y[0], 0.0, 0, 0, 0, 0, 0], [_y[1], 18.7, 0, 0, 0, -0.003, -0.0015], [_y[2], 18.7, 0, 0, 0, -0.003, -0.0015],
-               [_y[3], 0.0, 0, 0, 0, 0, 0]]
-    PALATE += [[_y[0], 0.0, 0, 0, 0, 0, 0], [_y[1], 12.0, 0, 0, 0, 0, 0], [_y[2], 12.0, 0, 0, 0, 0, 0],
+for _y, _s in YAWNS[1:]:
+    TONGUE += [[_y[0], 0.0, 0, 0, 0, 0, 0], [_y[1], round(18.7 * _s, 2), 0, 0, 0, -0.003 * _s, -0.0015 * _s],
+               [_y[2], round(18.7 * _s, 2), 0, 0, 0, -0.003 * _s, -0.0015 * _s], [_y[3], 0.0, 0, 0, 0, 0, 0]]
+    PALATE += [[_y[0], 0.0, 0, 0, 0, 0, 0], [_y[1], round(12.0 * _s, 2), 0, 0, 0, 0, 0], [_y[2], round(12.0 * _s, 2), 0, 0, 0, 0, 0],
                [_y[3], 0.0, 0, 0, 0, 0, 0]]
 
 BREATH_IN = [[0, 0.0], [L(3, 0.0), 0.0], [L(3, 0.6), 1.0], [E(3, 0.0), 1.0], [E(3, 0.6), 0.0],
              [L(7, 1.1), 0.0], [L(7, 1.7), 1.0], [L(8, 0.1), 1.0], [L(8, 0.7), 0.0],
+             [L(10, 0.8), 0.0], [L(10, 1.3), 1.0], [L(10, 1.9), 1.0], [L(10, 2.3), 0.0],
              [L(13, 1.0), 0.0], [L(13, 1.6), 1.0], [E(14, 0.0), 1.0], [E(14, 0.7), 0.0]]
 BREATH_OUT = [[0, 0.0], [L(4, 0.0), 0.0], [L(4, 0.5), 1.0], [L(4, 1.9), 1.0], [E(4, 0.6), 0.0],
               [L(8, 0.8), 0.0], [L(8, 1.3), 1.0], [L(8, 2.3), 1.0], [L(8, 2.8), 0.0],
+              [L(10, 2.0), 0.0], [L(10, 2.4), 1.0], [L(10, 3.0), 0.0],
               [E(14, 0.4), 0.0], [E(14, 0.9), 1.0], [E(14, 1.9), 0.0]]
 
 F_MOUTH, F_JAW, F_PAL = [0.0, -0.05, 1.54], [0.0, -0.04, 1.55], [0.0, -0.035, 1.55]
 F_THROAT, F_PIPE, F_HEAD = [0.0, -0.013, 1.49], [0.0, -0.012, 1.43], [0.0, -0.02, 1.57]
+F_TOP, F_CHIN = [0.0, -0.015, 1.64], [0.0, -0.045, 1.53]
 # the camera: always moving. In on the jaw as it drops, round to the soft palate, down the windpipe with the air, back out
 # to the whole head, then a slow orbit while the science is told
 YAWN_CAM = [
     [-0.45, 1.35, -16, F_MOUTH], [L(1, 0.9), 1.1, -8, F_MOUTH], [E(1, 0.0), 0.9, 0, F_JAW],
-    [L(2, 1.2), 0.78, 8, F_PAL], [E(2, 0.0), 0.8, 12, F_PAL], [L(3, 1.0), 0.85, 16, F_THROAT],
-    [E(3, 0.0), 0.95, 20, F_PIPE], [L(4, 1.2), 1.0, 14, F_PIPE], [E(4, 0.0), 1.25, 4, F_MOUTH],
-    [L(5, 0.8), 1.4, -6, F_HEAD], [L(6, 1.0), 1.5, -14, F_HEAD],
-    [L(7, 1.0), 1.3, -20, F_MOUTH], [L(8, 1.5), 1.4, -6, F_HEAD], [L(9, 1.5), 1.5, 10, F_HEAD],
-    [L(10, 1.5), 1.45, 22, F_HEAD], [L(12, 0.6), 1.5, 26, F_HEAD], [L(13, 1.0), 1.2, 26, F_MOUTH], [E(14, 0.0), 1.3, 20, F_MOUTH],
+    [L(2, 1.2), 0.78, 8, F_PAL], [E(2, 0.0), 0.8, 12, F_PAL], [L(3, 1.0), 0.95, 16, F_THROAT],
+    [E(3, 0.0), 1.1, 20, F_PIPE], [L(4, 1.2), 1.2, 14, F_PIPE], [E(4, 0.0), 1.25, 4, F_MOUTH],
+    # the science half: every beat gets its own angle, distance and focus (wide front, the top of the skull, the jaw in
+    # profile, a pull-back, the far side of the face, ...) so no two beats look alike, and a smaller yawn answers line 10
+    [L(5, 0.1), 1.5, 0, F_HEAD], [L(6, 0.2), 1.2, 30, F_TOP], [E(6, 0.0), 1.15, 45, F_TOP],
+    [L(7, 0.2), 1.0, -42, F_MOUTH], [E(7, 0.0), 0.95, -45, F_MOUTH],
+    [L(8, 0.9), 1.5, -12, F_HEAD], [E(8, 0.0), 1.5, 4, F_HEAD],
+    [L(9, 0.6), 1.3, 24, F_CHIN], [E(9, 0.0), 1.4, 36, F_CHIN],
+    [L(10, 0.0), 0.98, 45, F_MOUTH], [E(10, 0.0), 1.0, 40, F_MOUTH],
+    [L(11, 0.4), 1.5, -30, F_HEAD], [E(11, 0.0), 1.45, -44, F_HEAD],
+    [L(12, 0.4), 1.2, -45, F_TOP], [E(12, 0.0), 1.3, -34, F_HEAD],
+    [L(13, 0.0), 1.1, -20, F_MOUTH], [E(14, 0.0), 1.3, 18, F_MOUTH],
     ["END+4", 1.4, 10, F_HEAD],
 ]
 YAWN_SHOW = {
     "model": "airway", "parts": B.AIR_PARTS, "orient": [0, 0, 55], "frame": [[-0.07, -0.11, 1.36], [0.07, 0.06, 1.70]],
     "smooth": ["Tongue"], "pin": {"xyz": B.CONDYLES}, "focus": {"xyz": F_MOUTH}, "zoom": 1.15, "chart_t": 1.0,
-    "clear_parts": ["Mandible"],
+    "clear_parts": B.AIR_PARTS,  # the whole airway (Dec 21: was only the Mandible, so the windpipe ran behind the captions; the skull may leave the top in close-ups instead)
     "moves": [{"parts": ["Mandible"], "pivot": {"xyz": B.CONDYLES}, "keys": yawn_keys(1.0)},
               {"parts": ["Tongue"], "pivot": {"xyz": B.CONDYLES}, "keys": TONGUE},
               {"parts": ["Soft palate", "Uvula of palate"], "pivot": PALATE_PIVOT, "keys": PALATE}],
     "flares": [{"parts": ["Mandible"], "color": [1.0, 0.8, 0.2], "strength": 1.2,
                 "keys": [[0, 0.0], [L(1, 0.3), 0.0], [L(1, 1.0), 0.8], [L(2, 0.0), 0.0],
                          [L(7, 0.3), 0.0], [L(7, 1.0), 1.0], [L(8, 1.8), 0.0],
+                         [L(10, 0.1), 0.0], [L(10, 0.9), 0.8], [L(10, 2.6), 0.0],
                          [L(13, 0.2), 0.0], [L(13, 0.9), 1.0], [E(14, 1.6), 0.0]]}],
     "cam": YAWN_CAM,
     "flash_window": [L(1, 0.2), L(3, 0.9)],
@@ -199,6 +212,7 @@ YAWN = item(
 # rings of muscle travelling from the stomach's body to the pylorus and round the duodenum (peristalsis). The camera
 # rides the front of each wave. Beats: the muscle wall squeezing, the wave carrying food, fluid and gas, the rumble,
 # the stomach emptying, the sweep between meals (the migrating motor complex: a longer, slower pass).
+# Notes 2 and 3 carry no pins: the camera rides the wave, so a fixed pin would leave the frame (Dec 21 stills).
 # Centre line measured Dec 20 (see scripts/body_why_bank.py).
 # =====================================================================================================================
 STOMACH_LINES = [
@@ -271,11 +285,11 @@ C_ALL, C_STOM = [0.02, -0.04, 1.14], [0.058, -0.04, 1.165]
 C_NEAR = [0.0, -0.06, 1.12]
 STOMACH_CAM = (
     [[-0.45, 1.25, -16, C_ALL], [L(1, 1.3), 0.95, -8, C_STOM], [E(1, 0.0), 0.85, 0, C_STOM]]
-    + [front(2, 0.5, 2.8, i, z, t) for i, z, t in ((0, 0.72, 6), (4, 0.64, 12), (7, 0.62, 16), (10, 0.62, 10), (14, 0.66, 2))]
+    + [front(2, 0.5, 2.8, i, z, t) for i, z, t in ((0, 0.82, 6), (4, 0.74, 12), (7, 0.72, 16), (10, 0.72, 10), (14, 0.76, 2))]
     + [[L(3, 0.9), 0.9, -6, [-0.03, -0.03, 1.09]]]
-    + [front(4, 0.2, 2.6, i, z, t) for i, z, t in ((0, 0.8, -10), (5, 0.62, -4), (9, 0.6, 6), (14, 0.64, 14))]
+    + [front(4, 0.2, 2.6, i, z, t) for i, z, t in ((0, 0.85, -10), (5, 0.72, -4), (9, 0.7, 6), (14, 0.74, 14))]
     + [[L(5, 0.6), 1.05, 18, C_ALL], [E(5, 0.0), 1.1, 8, C_ALL], [L(6, 0.3), 0.95, -4, C_STOM]]
-    + [front(6, 0.8, 2.6, i, z, t) for i, z, t in ((4, 0.7, 0), (8, 0.66, 6), (13, 0.7, 10))]
+    + [front(6, 0.8, 2.6, i, z, t) for i, z, t in ((4, 0.8, 0), (8, 0.76, 6), (13, 0.8, 10))]
     + [[L(7, 1.4), 1.0, 8, C_ALL], [L(8, 0.3), 1.2, 12, C_ALL]]
     + [front(8, 0.8, 5.4, i, z, t) for i, z, t in ((0, 0.9, 10), (4, 0.78, 4), (8, 0.74, -4), (11, 0.78, -10), (14, 0.84, -14))]
     + [[L(11, 0.8), 1.15, -8, C_ALL], [L(12, 1.0), 1.25, 6, C_ALL], [L(13, 0.6), 1.0, 12, C_STOM], [L(14, 0.6), 1.2, 16, C_ALL],
@@ -283,7 +297,7 @@ STOMACH_CAM = (
 STOMACH_SHOW = {
     "model": "abdomen@world", "parts": ["Stomach", "Duodenum"], "orient": [0, 0, 0], "smooth": ["Stomach", "Duodenum"],
     "frame": [[-0.07, -0.09, 1.04], [0.11, 0.02, 1.235]],
-    "pin": {"xyz": [0.03, -0.05, 1.14]}, "focus": {"xyz": C_ALL}, "zoom": 1.0, "chart_t": 1.0, "clear_parts": [],
+    "pin": {"xyz": [0.03, -0.05, 1.14]}, "focus": {"xyz": C_ALL}, "zoom": 1.0, "chart_t": 1.0, "clear_parts": ["Stomach", "Duodenum"],
     "cam": STOMACH_CAM,
     "flash_window": [L(2, 0.3), L(2, 3.3)],
     "organ": {
@@ -300,8 +314,8 @@ STOMACH_SHOW = {
                    "show": [[0, 0.0], [L(7, 1.0), 0.0], [L(7, 1.8), 1.0], [L(11, 0.5), 1.0], [L(11, 1.3), 0.0]]}],
         "notes": [
             note("Stomach and\nintestines", [L(1, 0.8), E(1, 0.3)], {"xyz": [0.07, -0.035, 1.165]}, [560, 1110]),
-            note("Peristalsis:\nwaves of squeezing", [L(2, 0.9), E(3, 0.3)], {"xyz": [0.045, -0.058, 1.133]}, [500, 1120], WHITE),
-            note("Gas and fluid\nmoving along", [L(4, 0.4), E(4, 0.4)], {"xyz": [0.0, -0.068, 1.131]}, [580, 1120], BLUE_N),
+            note("Peristalsis:\nwaves of squeezing", [L(2, 0.9), E(3, 0.3)], [], [500, 1120], WHITE),
+            note("Gas and fluid\nmoving along", [L(4, 0.4), E(4, 0.4)], [], [580, 1120], BLUE_N),
             note("Borborygmi\n(the rumble)", [L(5, 0.4), E(5, 0.4)], [], [540, 1110]),
             note("Usually louder\nwhen empty", [L(6, 0.8), E(6, 0.4)], [], [540, 1110], WHITE),
             note("Food can dull\nthe sound", [L(7, 0.2), E(7, 0.5)], [], [540, 1110], BLUE_N),
@@ -356,10 +370,10 @@ FREEZE_LINES = [
     "Your brain misplaces the pain, so you feel it in your forehead.",
     "That's called referred pain.",
     "Your brain isn't freezing.",
-    "The pain fades on its own, usually within a minute or two.",
+    "The pain usually fades in seconds to a couple of minutes.",
     "It's also called an ice cream headache.",
-    "To ease it, stop eating and try pressing your tongue to the roof of your mouth.",
-    "Or try sipping something warm.",
+    "Stop eating and press your tongue to the roof of your mouth.",
+    "Some sources also suggest a warm or room-temperature drink.",
     "No fix is proven, but these are common tips.",
 ]
 # line lengths in seconds (measured with `python -m anatomy.types say` at speed 1.05, Dec 21); only used to space the
@@ -383,17 +397,17 @@ def throb(n0, o0, n1, o1, period=0.6, hi=1.0, lo=0.55):
 
 ART = B.PALATE_ART
 V2, V1 = B.V2, B.V1
-THROBS = throb(3, 2.8, 9, 0.8)
+THROBS = throb(3, 3.7, 9, 0.8)
 # the cold tightens the vessels, then they widen and throb; both come back to rest when the scoop leaves (line 12)
-TIGHT = [[0, 0.0], [L(3, 0.2), 0.0], [L(3, 1.2), 1.0], [L(3, 2.0), 1.0], [L(3, 2.8), 0.0]]
-WIDEN = [[0, 0.0], [L(3, 2.0), 0.0], [L(3, 2.8), 1.0]] + THROBS[1:] + [[L(10, 0.5), 0.7], [L(12, 0.8), 0.0]]
+TIGHT = [[0, 0.0], [L(3, 0.3), 0.0], [L(3, 1.7), 1.0], [L(3, 3.0), 1.0], [L(3, 3.6), 0.0]]  # pinched thin as "tighten" is said
+WIDEN = [[0, 0.0], [L(3, 3.0), 0.0], [L(3, 3.7), 1.0]] + THROBS[1:] + [[L(10, 0.5), 0.7], [L(12, 0.8), 0.0]]
 PAIN = [[0, 0.0], [L(7, 1.0), 0.0], [L(7, 1.8), 1.0]] + throb(7, 2.2, 9, 0.8, 0.7, 1.0, 0.65) + [[L(10, 0.4), 0.5], [E(10, 0.0), 0.0]]
 SIGNAL_ON = [[0, 0.0], [L(4, 0.3), 0.0], [L(4, 0.9), 1.0], [E(6, 0.0), 1.0], [E(6, 0.6), 0.0]]
 F_HEAD2, F_PALATE, F_ART = [0.0, -0.05, 1.585], [0.0, -0.058, 1.545], [0.0, -0.057, 1.545]
 FREEZE_CAM = [
     [-0.45, 0.95, -18, F_HEAD2], [L(1, 1.0), 0.72, -8, [0.0, -0.06, 1.55]], [E(1, 0.0), 0.62, 0, F_PALATE],
     [L(2, 0.6), 0.78, 8, [-0.005, -0.05, 1.56]], [E(2, 0.0), 0.7, 10, [-0.003, -0.054, 1.55]],
-    [L(3, 0.4), 0.56, 12, F_ART], [L(3, 2.6), 0.54, 14, F_ART], [E(3, 0.0), 0.6, 8, [-0.008, -0.05, 1.55]],
+    [L(3, 0.4), 0.56, 12, F_ART], [L(3, 3.3), 0.5, 14, F_ART], [E(3, 0.0), 0.6, 8, [-0.008, -0.05, 1.55]],
     [L(4, 0.2), 0.6, 4, V2[1]], [L(5, 0.6), 0.6, 0, V2[3]], [L(5, 2.0), 0.6, -6, V2[5]], [L(6, 0.6), 0.62, -8, V2[7]],
     [E(6, 0.0), 0.66, -10, V2[8]],
     [L(7, 0.5), 0.82, -14, [-0.02, -0.06, 1.60]], [L(7, 2.2), 0.9, -10, [-0.021, -0.087, 1.635]],
@@ -404,7 +418,7 @@ FREEZE_CAM = [
 FREEZE_SHOW = {
     "model": "head", "parts": B.FREEZE_PARTS, "orient": [-40, 0, 25], "frame": [[-0.075, -0.105, 1.50], [0.075, 0.105, 1.71]],
     "pin": {"xyz": [0.0, -0.06, 1.545]}, "focus": {"xyz": [0.0, -0.05, 1.575]}, "zoom": 0.7, "chart_t": 1.0,
-    "clear_parts": [],
+    "clear_parts": B.FREEZE_PARTS,
     "flares": [{"parts": ["Palatine bone.r", "Palatine bone.l", "Maxilla.r", "Maxilla.l"], "color": [0.3, 0.7, 1.0],
                 "strength": 1.6, "keys": [[0, 0.0], [L(1, 0.9), 0.0], [L(1, 2.0), 1.0], [L(3, 0.0), 0.7], [L(7, 0.0), 0.5],
                                           [L(12, 0.4), 0.5], [L(12, 1.6), 0.0]]},
@@ -417,10 +431,10 @@ FREEZE_SHOW = {
                     for s in (1, -1)] +
                    [{"name": "Trigeminal V2", "pts": V2, "r": [0.0012, 0.0014], "kind": "nerve"},
                     {"name": "Trigeminal V1", "pts": V1, "r": [0.0013, 0.0009], "kind": "nerve"}],
-        "swell": [{"part": f"Palatine artery {x}", "by": -0.0007, "keys": TIGHT} for x in "lr"] +
+        "swell": [{"part": f"Palatine artery {x}", "by": -0.0012, "keys": TIGHT} for x in "lr"] +
                  [{"part": f"Palatine artery {x}", "by": 0.0012, "keys": WIDEN} for x in "lr"],
         "glow": [{"parts": ["Palatine artery l", "Palatine artery r"], "color": [1.0, 0.12, 0.08],
-                  "keys": [[0, 0.0], [L(3, 2.2), 0.0]] + [[t, v] for t, v in WIDEN[3:]]},
+                  "keys": [[0, 0.0], [L(3, 3.1), 0.0]] + [[t, v] for t, v in WIDEN[2:]]},
                  {"parts": ["Trigeminal V2"], "color": [1.0, 0.8, 0.2],
                   "keys": [[t, 1.4 * v] for t, v in SIGNAL_ON]}],
         "flows": [{"name": "Signal", "kind": "epi", "path": [{"xyz": p} for p in V2], "n": 7, "size": 0.0016,
@@ -437,7 +451,7 @@ FREEZE_SHOW = {
             note("Trigeminal nerve\n(feeling from face + mouth)", [L(5, 0.3), E(6, 0.4)], {"xyz": V2[4]}, [560, 1130]),
             note("Pain felt in the forehead:\nreferred pain", [L(7, 1.0), E(8, 0.4)], {"xyz": V1[-1]}, [540, 1130], RED_N),
             note("Fades on its own", [L(10, 0.2), E(10, 0.4)], [], [540, 1110], WHITE),
-            note("Tongue to roof of mouth, or a\nwarm sip: common tips, not proven", [L(12, 0.6), "END"], [], [540, 1110], BLUE_N),
+            note("Tongue to roof of mouth,\nor a warm drink:\ncommon tips, not proven", [L(12, 0.6), "END"], [], [540, 1110], BLUE_N),
         ]},
 }
 FREEZE = item(
@@ -449,8 +463,8 @@ FREEZE = item(
     "brief pain triggered by something cold touching the roof of the mouth. The cause is debated: one idea is "
     "that small vessels in the palate tighten and then rapidly widen (Harvard Health), with signals carried by the "
     "trigeminal nerve (its maxillary branch serves the palate) and felt in the forehead or temples as referred pain. It "
-    "typically lasts under two minutes. Cleveland Clinic suggests stopping the cold item, pressing the tongue or a "
-    "thumb to the roof of the mouth, or sipping warm water; no remedy is proven.",
+    "typically lasts a few seconds to about two minutes (Harvard: under five). Cleveland Clinic suggests stopping the cold item, pressing the tongue or a "
+    "thumb to the roof of the mouth, or a warm or room-temperature drink; no remedy is proven.",
     ["https://my.clevelandclinic.org/health/diseases/21478-brain-freeze",
      "https://www.harvardhealth.org/pain/what-happens-during-a-brain-freeze-and-is-it-harmful",
      "https://my.clevelandclinic.org/health/body/21581-trigeminal-nerve",
