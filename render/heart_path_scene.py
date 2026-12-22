@@ -798,6 +798,9 @@ VIEWS = {
     # fmt-types-85 v2
     "strings": ((0.3, 0.8, -0.4), 44.0, 0.0, 10.0),      # both ventricles, their cords and papillary muscles
     "semilunar": ((1.0, 0.4, 2.9), 32.0, 0.0, 38.0),     # the two exits, from above and in front
+    # Build a heart (Dec 21, 2026): the half-built heart, framed while there's no vessels above it yet
+    "build_low": ((0.4, 0.8, -0.2), 46.0, -6.0, 6.0),     # the ventricles
+    "build_mid": ((0.4, 0.9, 1.6), 54.0, -6.0, 6.0),      # four chambers and the valves
 }
 
 
@@ -1028,10 +1031,16 @@ def main():
     spark = None
     if BUILD:  # the SA node: a glowing spot in the right atrium's wall where the superior vena cava opens into it
         sa = V(FR["svc"][0]) + V((-0.004, -0.006, 0.0))
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0028, segments=24, ring_count=12, location=sa)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0042, segments=24, ring_count=12, location=sa)
         spark = bpy.context.active_object
         spark.name = "pacemaker"
         spark.data.materials.append(principled("pacemaker", GOLD, 0.3, emit=6.0, coat=0.0))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0095, segments=24, ring_count=12, location=sa)
+        halo = bpy.context.active_object
+        halo.name = "pacemaker halo"
+        halo.data.materials.append(halo_mat("pacemaker halo", GOLD, 4.0))
+        halo.parent = spark
+        halo.matrix_parent_inverse = spark.matrix_world.inverted()
         ANCH["pacemaker"] = sa / CM
 
     def build_apply(t):
@@ -1054,6 +1063,8 @@ def main():
                 o_.hide_render = True
         lv_ = shown_level("pacemaker", t)
         spark.hide_render = lv_ < 0.02
+        for ch_ in spark.children:
+            ch_.hide_render = lv_ < 0.02
         ph_ = phases(t)
         pulse = 1.0 if BEAT0 is None or t < BEAT0 else 0.4 + 2.2 * (1 - span(((t - BEAT0) % BEAT) / BEAT, 0.0, 0.12))
         b_ = spark.data.materials[0].node_tree.nodes["Principled BSDF"]

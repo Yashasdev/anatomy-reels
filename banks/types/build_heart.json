@@ -33,7 +33,7 @@
      "views": [
       [
        0,
-       "lv"
+       "build_low"
       ]
      ],
      "appear": [
@@ -51,7 +51,7 @@
        ],
        "when": [
         0.2,
-        "END"
+        1.2
        ],
        "color": "gold"
       }
@@ -94,7 +94,7 @@
      "views": [
       [
        0,
-       "strings"
+       "build_low"
       ]
      ],
      "appear": [
@@ -118,7 +118,7 @@
        ],
        "when": [
         0,
-        "E1"
+        1.0
        ],
        "color": "blue"
       },
@@ -128,7 +128,7 @@
        ],
        "when": [
         "L2",
-        "END"
+        "L2+1.0"
        ],
        "color": "gold"
       }
@@ -174,7 +174,7 @@
      "views": [
       [
        0,
-       "wide"
+       "build_mid"
       ]
      ],
      "appear": [
@@ -199,7 +199,7 @@
        ],
        "when": [
         0,
-        "E1"
+        1.0
        ],
        "color": "gold"
       }
@@ -281,7 +281,7 @@
        ],
        "when": [
         0,
-        "END"
+        1.0
        ],
        "color": "gold"
       }
@@ -351,7 +351,7 @@
        ],
        "when": [
         0,
-        "E1"
+        1.0
        ],
        "color": "blue"
       },
@@ -361,7 +361,7 @@
        ],
        "when": [
         "L2",
-        "END"
+        "L2+1.0"
        ],
        "color": "red"
       }
@@ -437,7 +437,7 @@
        ],
        "when": [
         0,
-        "E1"
+        1.0
        ],
        "color": "blue"
       },
@@ -447,7 +447,7 @@
        ],
        "when": [
         "L2",
-        "END"
+        "L2+1.0"
        ],
        "color": "red"
       }
@@ -493,6 +493,10 @@
      "views": [
       [
        0,
+       "cava"
+      ],
+      [
+       "L2",
        "wide"
       ]
      ],
@@ -545,14 +549,14 @@
   "music": "lofi-3",
   "stage_rgb": {
    "mid": [
-    0.075,
-    0.11,
-    0.22
+    0.16,
+    0.24,
+    0.48
    ],
    "edge": [
-    0.012,
-    0.02,
-    0.05
+    0.03,
+    0.05,
+    0.12
    ]
   },
   "why": "1) One pump: the left ventricle, the thickest-walled chamber, pumps blood to the body. 2) Two pumps: the right ventricle pumps blood to the lungs, and a wall called the septum separates the two. 3) Atria: two upper chambers that fill with blood while the ventricles contract. 4) Valves: four one-way valves; their closing makes the \"lub-dub\" sound. 5) Veins in: the venae cavae bring blood from the body, and the pulmonary veins bring it from the lungs. 6) Arteries out: the pulmonary artery (pulmonary trunk) carries blood to the lungs, and the aorta, the largest artery, carries it to the body. 7) Pacemaker: the SA node in the right atrium starts each normal heartbeat, about 100,000 beats a day at a normal resting rate. Blue = oxygen-poor blood, red = oxygen-rich (the usual diagram colours).",
@@ -574,6 +578,11 @@
    "https://health.clevelandclinic.org/facts-about-the-heart"
   ],
   "credit": "3D heart: our own model; lungs: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
-  "send": "Send this to someone studying anatomy ❤️"
+  "send": "Send this to someone studying anatomy ❤️",
+  "hook_views": [
+   "wide",
+   "hook"
+  ],
+  "caption_clear": true
  }
 ]
