@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-21T22:45:38+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50917709199",
+ "generated_at": "2026-12-22T04:22:09+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/50971335946",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -95,14 +95,14 @@
    "series": "types",
    "kind": "formats",
    "post": "fmt-types-136",
-   "views": 10046,
+   "views": 10846,
    "baseline": 528,
    "by": [
     "views"
    ],
    "date": "2026-12-21",
    "until": "2026-12-25",
-   "left": 45,
+   "left": 48,
    "make_more": false
   },
   {
@@ -490,7 +490,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-21T20:00:00-05:00",
@@ -503,7 +506,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-22T09:30:00-05:00",
@@ -539,7 +545,6 @@
    "title": "What a burn destroys, layer by layer: 6 things",
    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-1600-fmt-types-98.mp4",
    "platforms": [
-    "instagram",
     "tiktok",
     "youtube"
    ],
@@ -553,7 +558,6 @@
    "title": "How a muscle actually grows. One take.",
    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-1800-dd-onetake-grow.mp4",
    "platforms": [
-    "instagram",
     "tiktok"
    ],
    "sent": []
@@ -599,28 +603,28 @@
   }
  ],
  "metrics": {
-  "updated_at": "2026-12-21T22:45:37Z",
+  "updated_at": "2026-12-22T04:22:08Z",
   "totals": {
-   "views": 8672093,
-   "reactions": 377083,
-   "comments": 9021,
-   "shares": 45203,
+   "views": 8675324,
+   "reactions": 377237,
+   "comments": 9022,
+   "shares": 45214,
    "saves": 29577
   },
   "by_platform": [
    {
     "platform": "instagram",
-    "posts": 255,
+    "posts": 257,
     "views": 3801788,
-    "watched": 23.5,
-    "watch_samples": 216
+    "watched": 23.4,
+    "watch_samples": 218
    },
    {
     "platform": "tiktok",
-    "posts": 257,
-    "views": 4794612,
-    "watched": 21.9,
-    "watch_samples": 234
+    "posts": 259,
+    "views": 4797843,
+    "watched": 21.8,
+    "watch_samples": 236
    },
    {
     "platform": "youtube",
