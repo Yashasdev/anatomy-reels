@@ -209,3 +209,18 @@ def replace_video(post_id: str, service: str, video_url: str, thumbnail_ms: int,
     if "post" not in result:
         raise BufferError(f"Buffer refused the edit to post {post_id}: {result.get('message')}")
     return result["post"]["id"]
+
+
+DELETE_POST = """
+mutation DeletePost($input: DeletePostInput!) {
+  deletePost(input: $input) { __typename }
+}
+"""
+
+
+def delete_post(post_id: str) -> None:
+    """Delete a queued post (deletePost(input: {id: PostId!}), from Buffer's schema via describe-buffer, Dec 21, 2026).
+    The payload's union members aren't listed in that dump, so only __typename is asked; an error type is a refusal."""
+    kind = _gql(DELETE_POST, {"input": {"id": post_id}})["deletePost"]["__typename"]
+    if "error" in kind.lower():
+        raise BufferError(f"Buffer refused to delete post {post_id}: {kind}")

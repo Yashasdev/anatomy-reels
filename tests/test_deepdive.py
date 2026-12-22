@@ -97,6 +97,7 @@ def test_two_formats_a_day_cycling_through_all_five(formats):
 
 
 def test_the_format_slots_post_in_rotation_and_fall_through(formats, monkeypatch):
+    monkeypatch.setattr(publish, "NO_QUIZ_FROM", "2099-01-01")  # the rotation itself; the no-quiz rule is tested below
     plan = publish.plan(datetime(2030, 1, 1, 6, 0, tzinfo=TZ))
     fmts = [(f"{at:%m-%d %H:%M}", q["format"]) for at, q in plan if q.get("kind") == "formats"]
     assert fmts[:2] == [("01-01 12:30", "missing"), ("01-01 16:00", "zoom")]
@@ -109,6 +110,22 @@ def test_the_format_slots_post_in_rotation_and_fall_through(formats, monkeypatch
     monkeypatch.setitem(series._INDEX, "formats", [v for v in FORMATS if v["format"] == "myth"])
     plan = publish.plan(datetime(2030, 1, 1, 6, 0, tzinfo=TZ))
     assert [q["format"] for at, q in plan if q.get("kind") == "formats"][:2] == ["myth", "myth"]
+
+
+def test_from_no_quiz_from_every_slot_takes_a_studio_video_before_a_quiz(formats, monkeypatch):
+    """Dec 21, 2026: a quiz posted in an unowned slot (an off-day 18:00). From NO_QUIZ_FROM, slots no series owns
+    (09:30, 20:00, an off-day 18:00) take a ready studio video; a quiz only when no studio video is ready at all."""
+    monkeypatch.setattr(publish, "NO_QUIZ_FROM", "2030-01-01")
+    plan = publish.plan(datetime(2030, 1, 1, 6, 0, tzinfo=TZ))
+    studio = [q for _, q in plan if q.get("kind") in ("formats", "deepdive")]
+    quizzes = [f"{at:%m-%d %H:%M}" for at, q in plan if q.get("kind") not in ("formats", "deepdive")]
+    left = sum(series.left("formats", [q["id"] for q in studio]).values())
+    assert studio and (not quizzes or left == 0), f"quizzes planned at {quizzes} with {left} studio videos left"
+    assert plan[0][0].strftime("%H:%M") == "09:30" and plan[0][1].get("kind") == "formats"
+    # no studio video ready at all: the slot still posts (a quiz) rather than going empty
+    monkeypatch.setitem(series._INDEX, "formats", [])
+    monkeypatch.setitem(series._INDEX, "deepdive", [])
+    assert all(q.get("organ") for _, q in publish.plan(datetime(2030, 1, 1, 6, 0, tzinfo=TZ)))
 
 
 def test_a_hook_that_repeats_the_question_isnt_printed_twice():

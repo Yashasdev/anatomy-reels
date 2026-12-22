@@ -101,6 +101,9 @@ def due_slots(now: datetime, hist: list[dict], unused: int) -> list[datetime]:
     return out[: max(0, CONFIG["max_queued"] - waiting)]
 
 
+NO_QUIZ_FROM = "2026-12-22"  # planned slots from this day never default to a quiz
+
+
 def plan_now() -> datetime:
     """One clock for every job of a run (PLAN_NOW), so the render jobs and the posting job agree on the plan."""
     fixed = os.environ.get("PLAN_NOW")
@@ -117,6 +120,10 @@ def plan(now: datetime | None = None) -> list[tuple[datetime, dict]]:
     hit_data = hits.load()
     for at in due_slots(now, hist, unused):
         name = series.series_for(at)
+        if not name and series.settings("formats") and at.date().isoformat() >= NO_QUIZ_FROM:
+            # Dec 21, 2026: quizzes are a dead format. A slot no series owns (09:30, 20:00, an off-day 18:00) takes a
+            # ready studio video; it falls back to a quiz only when no studio video is ready at all.
+            name = "formats"
         if name:
             today = tuple(q2.get("format") for at2, q2 in out if at2.date() == at.date() and q2.get("format"))
             # a series with a recent hit goes first (anatomy/hits.py); a hot format at most once a day
@@ -598,7 +605,9 @@ def promote(spec: str, now: datetime | None = None) -> int:
 
 def fill_missing(now: datetime | None = None) -> int:
     """Queued posts missing a platform in CONFIG["platforms"] (a network refused it, or its channel was down): schedule
-    that platform now with the post's own video, caption and time. History gets the new post id."""
+    that platform now with the post's own video, caption and time. History gets the new post id. Posts on a platform
+    their slot no longer uses (platforms_for changed after they were queued) are deleted; history keeps the old id
+    under "dropped"."""
     from . import buffer
     now = now or datetime.now(ZoneInfo("UTC"))
     hist, channels, failed = history(), buffer.channels(), 0
@@ -606,8 +615,19 @@ def fill_missing(now: datetime | None = None) -> int:
         at = datetime.fromisoformat(h["slot"])
         if at <= now + timedelta(minutes=20):
             continue
+        extra = [s for s in h["buffer"] if s in CONFIG["platforms"] and s not in platforms_for(at)]
+        for service in extra:  # a slot rule changed after it was queued (the 3-a-day test): that post comes out
+            try:
+                buffer.delete_post(h["buffer"][service])
+                h.setdefault("dropped", {})[service] = h["buffer"].pop(service)
+                print(f"removed {service} from Day {h['day']} {h['id']} at {at:%a %b %d %I:%M %p} (not a {service} slot)")
+            except Exception as e:
+                failed += 1
+                print(f"::error::couldn't remove {service} from {h['id']}: {e}", file=sys.stderr)
         missing = [s for s in platforms_for(at) if s not in h["buffer"]]
         if not missing:
+            if extra:
+                HISTORY.write_text(json.dumps(hist, indent=2) + "\n")
             continue
         q = queued_question(h)
         cover_ms = int((h["video_seconds"] - 0.25) * 1000)
