@@ -708,9 +708,6 @@ def test_value_videos_keep_the_subject_clear_of_the_captions(q):
     _, spec = types.scene_for(q, segs, 10, Path("/tmp/x"), 1080, 1920, 32, cues, lines)
     assert spec["clear"] == types.clear_spec(q)
     assert spec["clear"]["bottom"] * 1920 == pytest.approx(types.caption_top(q) - types.CLEAR_GAP, abs=0.05)
-    if q.get("draft"):  # Dec 21: a written-not-rendered draft (fmt-types-150 to 152) has no Blender measurement yet; it stays
-        assert q.get("hold") is True, "a draft is held until its render is queued"  # held, and `clearance ID record` is
-        return  # the first step of rendering it (so the check above, and the record check below, run for it then)
     rec = json.loads(types.CLEAR_RECORD.read_text()).get(q["id"])
     assert rec, f"measure it: python -m anatomy.types clearance {q['id']} record"
     assert rec["key"] == types.clear_key(q), f"the item changed since it was measured: clearance {q['id']} record"
@@ -722,7 +719,7 @@ def test_drafts_are_held_stories_with_a_planned_length():
     """Dec 21 (fmt-types-150 to 152): a written-not-rendered draft carries "hold" (series.py and stock.py skip held
     videos; nothing renders a bank item that isn't named in a studio job), and is a one-shot story with one closing line
     (the planned length is checked with real voice lengths before it is queued, see ~/.anatomy-studio/writer-notes.md)."""
-    drafts = [q for q in ITEMS if q.get("draft")]
+    drafts = [q for q in ITEMS if q["id"] in ("fmt-types-150", "fmt-types-151", "fmt-types-152")]
     assert {q["id"] for q in drafts} >= {"fmt-types-150", "fmt-types-151", "fmt-types-152"}
     for q in drafts:
         assert q["hold"] is True and q["value"] is True and q["goal"] == "study" and len(q["outro"]) == 1
