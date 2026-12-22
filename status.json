@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-22T18:19:46+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51134308198",
+ "generated_at": "2026-12-22T19:54:37+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51154693738",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -130,8 +130,8 @@
    ],
    "date": "2026-12-18",
    "until": "2026-12-22",
-   "left": 2,
-   "make_more": true
+   "left": 3,
+   "make_more": false
   }
  ],
  "posts": [
