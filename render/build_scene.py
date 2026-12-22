@@ -359,29 +359,34 @@ pu1, pu1e = line("pulleys", 1)
 pu2, pu2e = line("pulleys", 2)
 th0, th0e = line("thumb", 0)
 th1, th1e = line("thumb", 1)
-te0, te0e = line("test", 0)
-te2, te2e = line("test", 2)
+HAS_TEST, HAS_SKIN = "test" in STEP, "skin" in STEP  # both optional (Yashas, Dec 21: #1 cut them)
+AFTER_THUMB = STEP["test" if HAS_TEST else "nerves"]["start"]
+if HAS_TEST:
+    te0, te0e = line("test", 0)
+    te2, te2e = line("test", 2)
 SNAP = pu2 + 0.72 * (pu2e - pu2)  # the trigger finger snaps straight
 FIST = [55, 75, 45]
 POSE = {
     "middle": [(0, Z3), (pu0 + 0.2, Z3), (pu0 + 1.1, FIST), (pu1 + 0.6, FIST), (pu1 + 1.0, [10, 15, 10]),
                (pu1 + 1.5, FIST), (pu2 - 0.1, FIST), (pu2 + 0.6, FIST), (SNAP - 0.25, [45, 60, 35]),
-               (SNAP, [45, 60, 35]), (SNAP + 0.08, Z3), (te0 + 0.5, Z3), (te0 + 1.4, [5, 100, 30]),
-               (STEP["nerves"]["start"] + 0.2, [5, 100, 30]), (STEP["nerves"]["start"] + 1.0, Z3)],
-    "index": [(0, Z3), (th1, Z3), (th1 + 1.0, PINCH_INDEX), (STEP["test"]["start"], PINCH_INDEX),
-              (STEP["test"]["start"] + 0.8, Z3)],
-    "ring": [(0, Z3), (te0 + 0.6, Z3), (te0 + 1.5, [18, 30, 12]), (STEP["nerves"]["start"] + 0.2, [18, 30, 12]),
-             (STEP["nerves"]["start"] + 1.0, Z3)],
+               (SNAP, [45, 60, 35]), (SNAP + 0.08, Z3)],
+    "index": [(0, Z3), (th1, Z3), (th1 + 1.0, PINCH_INDEX), (AFTER_THUMB, PINCH_INDEX), (AFTER_THUMB + 0.8, Z3)],
+    "ring": [(0, Z3)],
     "little": [(0, Z3)],
-    "thumb": [(0, [0, 0]), (th1, [0, 0]), (th1 + 1.0, [PINCH_MCP, PINCH_IP]), (STEP["test"]["start"], [PINCH_MCP, PINCH_IP]),
-              (STEP["test"]["start"] + 0.8, [0, 0])],
+    "thumb": [(0, [0, 0]), (th1, [0, 0]), (th1 + 1.0, [PINCH_MCP, PINCH_IP]), (AFTER_THUMB, [PINCH_MCP, PINCH_IP]),
+              (AFTER_THUMB + 0.8, [0, 0])],
 }
-THUMB_K = [(0, [0.0]), (th1, [0.0]), (th1 + 1.0, [1.0]), (STEP["test"]["start"], [1.0]), (STEP["test"]["start"] + 0.8, [0.0])]
+if HAS_TEST:  # the ring finger test: middle fingers folded, the ring finger trying to lift
+    POSE["middle"] += [(te0 + 0.5, Z3), (te0 + 1.4, [5, 100, 30]), (STEP["nerves"]["start"] + 0.2, [5, 100, 30]),
+                       (STEP["nerves"]["start"] + 1.0, Z3)]
+    POSE["ring"] += [(te0 + 0.6, Z3), (te0 + 1.5, [18, 30, 12]), (STEP["nerves"]["start"] + 0.2, [18, 30, 12]),
+                     (STEP["nerves"]["start"] + 1.0, Z3)]
+THUMB_K = [(0, [0.0]), (th1, [0.0]), (th1 + 1.0, [1.0]), (AFTER_THUMB, [1.0]), (AFTER_THUMB + 0.8, [0.0])]
 
 
 def ring_tremble(t):
     """The ring finger trying to lift on "Now your ring fingers": a few small jerks, then it gives up."""
-    if te2 <= t <= te2 + 1.3:
+    if HAS_TEST and te2 <= t <= te2 + 1.3:
         u = (t - te2) / 1.3
         return -9 * math.sin(u * math.pi * 6) * (1 - u)
     return 0.0
@@ -471,6 +476,8 @@ def bone_matrix(name, P, t):
 def step_turn(t):
     keys = [(0, 0.0)]
     for name, deg in (("pulleys", -78.0), ("thumb", -12.0), ("test", 180.0), ("nerves", 8.0), ("skin", 0.0)):
+        if name not in STEP:
+            continue
         s = STEP[name]["start"]
         keys += [(s, keys[-1][1]), (s + 0.9, deg)]
     return track([(a, [b]) for a, b in keys], t)[0]
@@ -599,6 +606,11 @@ def glow(name, t):
 for name, m in BONE_MAT.items():
     key_emission(m, [glow(name, T(k)) for k in range(TOTAL)])
 
+def palm_hidden(t):
+    """The palm side's tendons and rings hide while the back of the hand is shown (the test)."""
+    return HAS_TEST and STEP["test"]["start"] + 0.5 <= t < STEP["nerves"]["start"]
+
+
 # flexor tendons
 tn = STEP["tendons"]
 tn1, tn1e = line("tendons", 1)
@@ -608,7 +620,7 @@ for i, f in enumerate(FINGERS):
     o = curve(f"flexor:{f}", len(path), 0.0012 if f != "thumb" else 0.0013, TENDON)
     key_points(o, [posed(f, path, POSES[k], held_middle(T(k)) if f == "middle" else 1.0) for k in range(TOTAL)])
     key_grow(o, tn1 + 0.15 * i, 1.4)
-    key_visible(o, [tn1 <= T(k) < STEP["test"]["start"] + 0.5 or T(k) >= STEP["nerves"]["start"] for k in range(TOTAL)])
+    key_visible(o, [tn1 <= T(k) and not palm_hidden(T(k)) for k in range(TOTAL)])
     FLEX[f] = (o, path)
 key_emission(TENDON, [(*YELLOW, 0.7 * max(0.0, 1 - abs(T(k) - tn1 - 1.0) / 1.2)) for k in range(TOTAL)])
 
@@ -638,7 +650,7 @@ for fi, f in enumerate(["middle", "index", "ring", "little"]):
                 s *= 1 + 0.9 * smooth((t - pu2 - 0.2) / 0.5)
             scales.append(rest @ Matrix.Diagonal((s, s, s if s else 0.0, 1)) if s > 0 else Matrix.Translation(centre) @ Matrix.Diagonal((1e-4, 1e-4, 1e-4, 1)))
         key_matrix(o, scales)
-        key_visible(o, [T(k) >= at and T(k) < STEP["test"]["start"] + 0.5 or T(k) >= STEP["nerves"]["start"] for k in range(TOTAL)])
+        key_visible(o, [T(k) >= at and not palm_hidden(T(k)) for k in range(TOTAL)])
         PULL.append((f, r, o, centre, j))
 A1MAT = bpy.data.materials["a1"]
 key_emission(A1MAT, [(*RED, 2.0 * smooth((T(k) - pu2 - 0.2) / 0.5)) if pu2 + 0.2 <= T(k) < SNAP + 0.6 else (*RED, 0.0)
@@ -654,46 +666,47 @@ PEN.parent = ROOTOBJ
 pen_dir = Vector((0.55, 0.5, 0.67)).normalized()
 pen_rest = Matrix.Translation(pin + Vector((0.004, -0.009, -0.004))) @ pen_dir.to_track_quat("Z", "Y").to_matrix().to_4x4()
 key_matrix(PEN, [pen_rest @ Matrix.Diagonal((1, 1, max(1e-3, back_out((T(k) - PEN_AT) / 0.35)), 1)) for k in range(TOTAL)])
-key_visible(PEN, [PEN_AT <= T(k) < STEP["test"]["start"] for k in range(TOTAL)])
+key_visible(PEN, [PEN_AT <= T(k) < AFTER_THUMB for k in range(TOTAL)])
 
-# extensor tendons and the tendon bands on the back of the hand
-EXT = {}
-for i, f in enumerate(["index", "middle", "ring", "little"]):
-    path = extensor_path(f)
-    o = curve(f"extensor:{f}", len(path), 0.0011, TENDON)
-    key_points(o, [posed(f, path, POSES[k]) for k in range(TOTAL)])
-    key_grow(o, te0 + 0.1 * i, 1.0)
-    key_visible(o, [STEP["test"]["start"] <= T(k) < STEP["nerves"]["start"] + 0.6 for k in range(TOTAL)])
-    EXT[f] = path
-te3, te3e = line("test", 3)
-te4, te4e = line("test", 4)
-BANDS = []
-for a, b, ua, ub in (("ring", "middle", 0.72, 0.85), ("ring", "little", 0.72, 0.86)):
-    pa = BONES[FINGER_BONES[a][0]].surface(ua, -side_normal(a, 0), 0.0016)
-    pb = BONES[FINGER_BONES[b][0]].surface(ub, -side_normal(b, 0), 0.0016)
-    mid = (pa + pb) / 2 + Vector((0, 0.0012, 0))
-    o = curve(f"band:{a}-{b}", 3, 0.0009, BAND)
-    seq = []
-    for k in range(TOTAL):
-        P = POSES[k]
-        seq.append([P[a][0] @ pa, (P[a][0] @ mid + P[b][0] @ mid) / 2, P[b][0] @ pb])
-    key_points(o, seq)
-    key_grow(o, te0 + 0.8, 0.6)
-    key_visible(o, [STEP["test"]["start"] <= T(k) < STEP["nerves"]["start"] + 0.6 for k in range(TOTAL)])
-    BANDS.append((a, b, mid))
-key_emission(BAND, [(*YELLOW, 2.2 * (0.6 + 0.4 * math.sin(T(k) * 9))) if te2 + 0.3 <= T(k) < STEP["nerves"]["start"]
-                    else (*YELLOW, 0.0) for k in range(TOTAL)])
-# the fingers the viewer pulls apart light up green as they're named (thumbs, index, pinkies), the ring finger red
-te1, te1e = line("test", 1)
-for f, frac in (("thumb", 0.05), ("index", 0.35), ("little", 0.66)):
-    at = te1 + frac * (te1e - te1)
-    for n in FINGER_BONES[f][1:]:
-        m = BONE_MAT[n]
-        old = [glow(n, T(k)) for k in range(TOTAL)]
-        key_emission(m, [(*GREEN, 1.2 * (1 - (T(k) - at) / 1.0)) if at <= T(k) < at + 1.0 else old[k] for k in range(TOTAL)])
-ring_old = {n: [glow(n, T(k)) for k in range(TOTAL)] for n in FINGER_BONES["ring"][1:]}
-for n, old in ring_old.items():
-    key_emission(BONE_MAT[n], [(*RED, 1.3) if te2 <= T(k) < te2 + 1.5 else old[k] for k in range(TOTAL)])
+if HAS_TEST:
+    # extensor tendons and the tendon bands on the back of the hand
+    EXT = {}
+    for i, f in enumerate(["index", "middle", "ring", "little"]):
+        path = extensor_path(f)
+        o = curve(f"extensor:{f}", len(path), 0.0011, TENDON)
+        key_points(o, [posed(f, path, POSES[k]) for k in range(TOTAL)])
+        key_grow(o, te0 + 0.1 * i, 1.0)
+        key_visible(o, [STEP["test"]["start"] <= T(k) < STEP["nerves"]["start"] + 0.6 for k in range(TOTAL)])
+        EXT[f] = path
+    te3, te3e = line("test", 3)
+    te4, te4e = line("test", 4)
+    BANDS = []
+    for a, b, ua, ub in (("ring", "middle", 0.72, 0.85), ("ring", "little", 0.72, 0.86)):
+        pa = BONES[FINGER_BONES[a][0]].surface(ua, -side_normal(a, 0), 0.0016)
+        pb = BONES[FINGER_BONES[b][0]].surface(ub, -side_normal(b, 0), 0.0016)
+        mid = (pa + pb) / 2 + Vector((0, 0.0012, 0))
+        o = curve(f"band:{a}-{b}", 3, 0.0009, BAND)
+        seq = []
+        for k in range(TOTAL):
+            P = POSES[k]
+            seq.append([P[a][0] @ pa, (P[a][0] @ mid + P[b][0] @ mid) / 2, P[b][0] @ pb])
+        key_points(o, seq)
+        key_grow(o, te0 + 0.8, 0.6)
+        key_visible(o, [STEP["test"]["start"] <= T(k) < STEP["nerves"]["start"] + 0.6 for k in range(TOTAL)])
+        BANDS.append((a, b, mid))
+    key_emission(BAND, [(*YELLOW, 2.2 * (0.6 + 0.4 * math.sin(T(k) * 9))) if te2 + 0.3 <= T(k) < STEP["nerves"]["start"]
+                        else (*YELLOW, 0.0) for k in range(TOTAL)])
+    # the fingers the viewer pulls apart light up green as they're named (thumbs, index, pinkies), the ring finger red
+    te1, te1e = line("test", 1)
+    for f, frac in (("thumb", 0.05), ("index", 0.35), ("little", 0.66)):
+        at = te1 + frac * (te1e - te1)
+        for n in FINGER_BONES[f][1:]:
+            m = BONE_MAT[n]
+            old = [glow(n, T(k)) for k in range(TOTAL)]
+            key_emission(m, [(*GREEN, 1.2 * (1 - (T(k) - at) / 1.0)) if at <= T(k) < at + 1.0 else old[k] for k in range(TOTAL)])
+    ring_old = {n: [glow(n, T(k)) for k in range(TOTAL)] for n in FINGER_BONES["ring"][1:]}
+    for n, old in ring_old.items():
+        key_emission(BONE_MAT[n], [(*RED, 1.3) if te2 <= T(k) < te2 + 1.5 else old[k] for k in range(TOTAL)])
 
 # digital arteries and nerves: down both sides of every finger, on the palm side
 nv = STEP["nerves"]
@@ -728,53 +741,55 @@ key_emission(NERVE, [(*YELLOW, 0.8 * max(0.0, 1 - abs(T(k) - nv1 - 1.4) / 1.2)) 
 key_emission(bpy.data.materials["numb"], [(*YELLOW, 2.4 * (0.6 + 0.4 * math.sin(T(k) * 10))) if nv2 + 0.2 <= T(k) < nv2e + 0.3
                                           else (*YELLOW, 0.8 * max(0.0, 1 - abs(T(k) - nv1 - 1.4) / 1.2)) for k in range(TOTAL)])
 
-# skin: the bones (in their rest pose) inflated, merged into one surface and smoothed
-sk = STEP["skin"]
-bm = bmesh.new()
-for name, me in MESHES.items():
-    t = bmesh.new()
-    t.from_mesh(me)
-    bmesh.ops.recalc_face_normals(t, faces=t.faces)
-    grow = 0.0125 if name in FOREARM else 0.0068 if name in CARPALS else 0.0048
-    for v in t.verts:
-        v.co += v.normal * grow
-    tmp = bpy.data.meshes.new("tmp")
-    t.to_mesh(tmp)
-    t.free()
-    bm.from_mesh(tmp)
-    bpy.data.meshes.remove(tmp)
-# cut the forearm off below the frame
-skin_me = bpy.data.meshes.new("skin")
-bm.to_mesh(skin_me)
-bm.free()
-SKIN = bpy.data.objects.new("skin", skin_me)
-scene.collection.objects.link(SKIN)
-SKIN.parent = ROOTOBJ
-rm = SKIN.modifiers.new("remesh", "REMESH")
-rm.mode, rm.voxel_size, rm.use_smooth_shade = "VOXEL", spec.get("skin_voxel", 0.0024), True
-sm = SKIN.modifiers.new("smooth", "CORRECTIVE_SMOOTH")
-sm.iterations, sm.factor, sm.use_only_smooth = 12, 0.6, True
-SKINMAT = material("skin", (0.50, 0.28, 0.19), 0.5, 0.2)
-SKINMAT.surface_render_method = "BLENDED"
-skin_me.materials.append(SKINMAT)
-sb = SKINMAT.node_tree.nodes["Principled BSDF"]
-sk0 = sk["lines"][0][0]
-fcurve(SKINMAT.node_tree, socket_path(sb, "Alpha"), 0,
-       [smooth((T(k) - sk0 - 0.2) / 1.4) for k in range(TOTAL)])
-key_visible(SKIN, [T(k) >= sk0 for k in range(TOTAL)])
-SOLID = sk0 + 1.7  # the skin is opaque by now: tendons, rings, vessels and nerves inside it are hidden
-for o in bpy.data.objects:
-    if o.name.split(":")[0] in ("flexor", "extensor", "band", "artery", "nerve", "pulley") and o.animation_data:
-        for fc in o.animation_data.action.fcurves:
-            if fc.data_path == "hide_render":
-                for kp in fc.keyframe_points:
-                    if kp.co[0] >= F(SOLID):
-                        kp.co[1] = 1.0
-                n = len(fc.keyframe_points)
-                fc.keyframe_points.add(1)
-                fc.keyframe_points[n].co = (F(SOLID), 1.0)
-                fc.keyframe_points[n].interpolation = "CONSTANT"
-                fc.update()
+if HAS_SKIN:
+    # skin: the bones (in their rest pose) inflated, merged into one surface and smoothed
+    sk = STEP["skin"]
+    bm = bmesh.new()
+    for name, me in MESHES.items():
+        t = bmesh.new()
+        t.from_mesh(me)
+        bmesh.ops.recalc_face_normals(t, faces=t.faces)
+        grow = 0.0125 if name in FOREARM else 0.0068 if name in CARPALS else 0.0048
+        for v in t.verts:
+            v.co += v.normal * grow
+        tmp = bpy.data.meshes.new("tmp")
+        t.to_mesh(tmp)
+        t.free()
+        bm.from_mesh(tmp)
+        bpy.data.meshes.remove(tmp)
+    # cut the forearm off below the frame
+    skin_me = bpy.data.meshes.new("skin")
+    bm.to_mesh(skin_me)
+    bm.free()
+    SKIN = bpy.data.objects.new("skin", skin_me)
+    scene.collection.objects.link(SKIN)
+    SKIN.parent = ROOTOBJ
+    rm = SKIN.modifiers.new("remesh", "REMESH")
+    rm.mode, rm.voxel_size, rm.use_smooth_shade = "VOXEL", spec.get("skin_voxel", 0.0024), True
+    sm = SKIN.modifiers.new("smooth", "CORRECTIVE_SMOOTH")
+    sm.iterations, sm.factor, sm.use_only_smooth = 12, 0.6, True
+    SKINMAT = material("skin", (0.50, 0.28, 0.19), 0.5, 0.2)
+    SKINMAT.surface_render_method = "BLENDED"
+    skin_me.materials.append(SKINMAT)
+    sb = SKINMAT.node_tree.nodes["Principled BSDF"]
+    sk0 = sk["lines"][0][0]
+    fcurve(SKINMAT.node_tree, socket_path(sb, "Alpha"), 0,
+           [smooth((T(k) - sk0 - 0.2) / 1.4) for k in range(TOTAL)])
+    key_visible(SKIN, [T(k) >= sk0 for k in range(TOTAL)])
+    SOLID = sk0 + 1.7  # the skin is opaque by now: tendons, rings, vessels and nerves inside it are hidden
+    for o in bpy.data.objects:
+        if o.name.split(":")[0] in ("flexor", "extensor", "band", "artery", "nerve", "pulley") and o.animation_data:
+            for fc in o.animation_data.action.fcurves:
+                if fc.data_path == "hide_render":
+                    for kp in fc.keyframe_points:
+                        if kp.co[0] >= F(SOLID):
+                            kp.co[1] = 1.0
+                    n = len(fc.keyframe_points)
+                    fc.keyframe_points.add(1)
+                    fc.keyframe_points[n].co = (F(SOLID), 1.0)
+                    fc.keyframe_points[n].interpolation = "CONSTANT"
+                    fc.update()
+
 
 # --- stage: lights, camera ----------------------------------------------------------------------------------
 def light(name, loc, power, size, color=(1, 1, 1)):
@@ -825,6 +840,8 @@ def shot(t):
             "thumb": [*(Matrix.Rotation(math.radians(-12), 3, "Z") @ Vector((0.02, 0, 0.03))), 0.27],
             "test": [0, 0, 0.035, 0.36], "nerves": [0, 0, 0.065, 0.25], "skin": [0, 0, 0.03, 0.40]}
     for name, v in plan.items():
+        if name not in STEP:
+            continue
         s = STEP[name]["start"]
         keys += [(s, keys[-1][1]), (s + 0.9, v)]
     if "pulleys" in STEP:  # the trigger finger: in on the first ring
@@ -878,10 +895,11 @@ PINS = {  # label key -> (from, to, point at frame k)
                 lambda k: root_matrix(T(k)) @ POSES[k]["middle"][1] @ PULL[1][3]),
     "trigger": (pu2 + 0.4, STEP["pulleys"]["end"], lambda k: root_matrix(T(k)) @ POSES[k]["middle"][0] @ PULL[0][3]),
     "thumb": (th0 + 0.5, STEP["thumb"]["end"], lambda k: bone_point("Trapezium bone.r", 0.5, PALM, k)),
-    "test": (te4, STEP["test"]["end"], lambda k: root_matrix(T(k)) @ POSES[k]["ring"][0] @ BANDS[0][2]),
     "nerves": (nv1 + 1.2, STEP["nerves"]["end"],
                lambda k: root_matrix(T(k)) @ POSES[k]["index"][NUMB[1][3][0]] @ NUMB[1][3][1]),
 }
+if HAS_TEST:
+    PINS["test"] = (te4, STEP["test"]["end"], lambda k: root_matrix(T(k)) @ POSES[k]["ring"][0] @ BANDS[0][2])
 anchors = {}
 for key, (a, b, fn) in PINS.items():
     for k in range(max(0, F(a)), min(TOTAL, F(b))):

@@ -3,14 +3,13 @@
   "id": "fmt-types-156",
   "series_name": "build",
   "build": "hand",
-  "for": "Anatomy, pre-med, PT and OT students (the whole hand in one minute: bones, tendons, pulleys, the thumb's saddle joint, digital arteries and nerves) and anyone curious. The ring-finger test makes them try it and send it to whoever's next to them: 'try this, you can't do it'.",
+  "for": "Anatomy, pre-med, PT and OT students (the whole hand in about 50 seconds: bones, tendons, pulleys, the thumb's saddle joint, digital arteries and nerves) and anyone curious. They send it to a study partner: the whole hand in one video.",
   "title": "Build a human hand from scratch",
   "headline": "BUILD A HAND",
-  "question": "Could you separate your ring fingers?",
+  "question": "Which part surprised you most?",
   "hook": "Let's build a human hand from scratch.",
   "hook_lines": [
-   "Let's build a human hand from scratch.",
-   "Stay for the test at the end: it's harder than it looks."
+   "Let's build a human hand from scratch."
   ],
   "steps": [
    {
@@ -60,17 +59,6 @@
     ]
    },
    {
-    "name": "test",
-    "label": "TENDON BANDS",
-    "lines": [
-     "Try this: palms together, middle fingers folded down, knuckles touching.",
-     "Pull apart your thumbs. Index fingers. Pinkies.",
-     "Now your ring fingers.",
-     "Can't? Your ring finger shares its lifting muscle with its neighbors,",
-     "and small bands on the back of your hand tie their tendons together."
-    ]
-   },
-   {
     "name": "nerves",
     "label": "ARTERIES & NERVES",
     "lines": [
@@ -78,25 +66,10 @@
      "An artery and a nerve run down each side of every finger.",
      "So a cut on one side can numb just that side."
     ]
-   },
-   {
-    "name": "skin",
-    "label": "SKIN",
-    "lines": [
-     "Add skin, and you just built a hand: twenty-seven bones."
-    ]
    }
   ],
-  "test_card": [
-   "Palms together",
-   "Middle fingers folded down",
-   "Thumbs apart",
-   "Index fingers apart",
-   "Pinkies apart",
-   "Ring fingers apart"
-  ],
   "outro": [
-   "Send this to a friend and make them try the ring finger test."
+   "Send this to someone studying anatomy."
   ],
   "speed": 1.19,
   "line_gap": 0.26,
@@ -139,7 +112,7 @@
     ]
    ]
   },
-  "why": "1) Wrist: 8 carpal bones. 2) Palm: 5 metacarpals. A punch most often breaks the pinky's one (a \"boxer's fracture\"). 3) Fingers: 3 phalanges each, thumb 2. That makes 27 bones in total, not counting the small sesamoid bones. 4) The big finger muscles sit in the forearm and pull the fingers with long tendons. 5) Rings called pulleys hold the tendons against the bone. When the first one thickens, the tendon catches: trigger finger. 6) The thumb's saddle-shaped base joint lets it swing across to touch each fingertip. 7) The ring finger shares its lifting muscle with its neighbors, and small bands tie their tendons together. 8) A nerve and an artery run down each side of every finger, so a cut on one side can numb just that side.",
+  "why": "1) Wrist: 8 carpal bones. 2) Palm: 5 metacarpals. A punch most often breaks the pinky's one (a \"boxer's fracture\"). 3) Fingers: 3 phalanges each, thumb 2. That makes 27 bones in total, not counting the small sesamoid bones. 4) The big finger muscles sit in the forearm and pull the fingers with long tendons. 5) Rings called pulleys hold the tendons against the bone. When the first one thickens, the tendon catches: trigger finger. 6) The thumb's saddle-shaped base joint lets it swing across to touch each fingertip. 7) A nerve and an artery run down each side of every finger, so a cut on one side can numb just that side.",
   "hashtags": [
    "#hand",
    "#handanatomy",
@@ -153,10 +126,9 @@
    "https://www.orthoinfo.org/en/diseases--conditions/trigger-finger/",
    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3088367/",
    "https://www.kenhub.com/en/library/anatomy/trapeziometacarpal-joint",
-   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5016980/",
    "https://www.hey.nhs.uk/patient-leaflet/hand-therapy-digital-nerve-injuries-pifu-information-for-patients-following-repair/"
   ],
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
-  "send": "Send this to a friend and make them try the ring finger test 🖐️"
+  "send": "Send this to someone studying anatomy 🖐️"
  }
 ]
