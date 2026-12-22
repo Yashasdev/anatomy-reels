@@ -42,7 +42,7 @@ as before, tests/fixtures/types_timelines.json):
            check hears what the render says. (`stills` and `clearance` don't voice: 2.2 s a line, as before.)
   "end_seconds": the closing chart lasts this long after the outro's last line ends (replacing the 4.0 s minimum and
            the 1.6 s pad), plus the 0.5 s cover tail, so a one-line outro ends on a 1-2 s end screen.
-  "end_on_shot": true = no closing chart (parts scene only): the outro lines are said over the last type's shot, which
+  "end_on_shot": true = no closing chart (parts or heart scene): the outro lines are said over the last type's shot, which
            holds (no whip out, its label stays up) for "end_seconds" (default 1.0) after the last line; the cover tail
            repeats that shot's last frame, which is also the cover.
 "backdrop" (Dec 18, 2026, fmt-types-135's look test of 113): {"light": [centre, corners], "dark": [...], "chart": [...]},
@@ -971,7 +971,7 @@ def uses_surgery(shows) -> bool:
 def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int, samples: int,
               cues: list[dict] | None = None, lines: list | None = None) -> tuple[Path, dict]:
     """The Blender script and its spec. The fracture item (no "scene") gets exactly what it always got."""
-    if q.get("end_on_shot") and q.get("scene") != "parts":
+    if q.get("end_on_shot") and q.get("scene") not in ("parts", "heart"):  # the heart holds its last shot by itself
         raise ValueError(f"{q['id']}: \"end_on_shot\" needs \"scene\": \"parts\" (render/types_scene.py's hold block)")
     spec = {"root": str(ROOT), "out": str(out), "fps": FPS, "width": W, "height": H,
             "samples": samples, "frames": frames, "timeline": segs}
@@ -980,7 +980,7 @@ def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int,
     if q.get("scene") == "heart":  # fmt-types-84 v2: the cut-open translucent heart, its valves and the blood's path
         spec["shows"] = {t["name"]: {**t["show"], **beats(q, segs, cues, lines, every=True).get(t["name"], {})}
                          for t in q["types"]}
-        for k in ("hook_lights", "hook_views", "papillary", "valve_glow"):  # fmt-types-85 v2's opt-ins (84 sets none)
+        for k in ("hook_lights", "hook_views", "papillary", "valve_glow", "build", "stage_rgb"):  # opt-ins (84 sets none)
             if q.get(k) is not None:
                 spec[k] = q[k]
         if q.get("caption_clear"):
@@ -1181,6 +1181,11 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             callout(img, a["xy"], text, age, fade, scale, clamp=q.get("scene") in PARTS_LIKE, place=spot)
             for n in a.get("notes", []):  # fmt-types-50: a label for everything else that appears
                 note(img, n, scale)
+        if q.get("step_header") and sg["kind"] == "type":  # Build it (Dec 21, 2026): the step pill under the title
+            from .build import header
+            names = [ty["name"] for ty in q["types"]]
+            header(img, {"headline": q["step_header"]}, {"n": names.index(sg["name"]) + 1, "of": len(names),
+                                                       "label": sg["label"]}, 0, 0.0, scale)
         if q.get("hook_title") and sg["kind"] in ("flash", "intro"):  # the title over the hook (fmt-types-14)
             banner(img, q["hook_title"], min(1.0, max(0.0, (hook_end(segs) - t) / 0.3)), scale)
         if q.get("ask") and sg["kind"] == "flash":  # Ask the Ace's title card, until the opener has been said

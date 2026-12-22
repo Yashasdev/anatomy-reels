@@ -612,6 +612,8 @@ HEART_SCENE = (ROOT / "render" / "heart_path_scene.py").read_text()
 HEART_VIEWS = set(re.findall(r'^    "(\w+)": ', HEART_SCENE.split("VIEWS = {")[1].split("\n}")[0], re.M))
 HEART_ANCHORS = set(re.findall(r'"(\w+)": ', HEART_SCENE.split("ANCH = {")[1].split("\n    }")[0]))
 HEART_ANCHORS |= {f"{v}{i}" for v, n in (("tri", 3), ("mit", 2), ("pulv", 3), ("aov", 3)) for i in range(1, n + 1)}
+BUILD_ANCHORS = {"pacemaker"}  # build mode only (spec "build", Dec 21, 2026)
+BUILD_NAMES = {"blood", "pacemaker"}
 HEART_PARTS = json.loads((ROOT / "assets" / "models" / "heart_cutaway.json").read_text())["parts"]
 HEART_NAMES = set(HEART_PARTS) | {"tricuspid valve", "pulmonary valve", "mitral valve", "aortic valve", "lungs"}
 OPT_IN_NAMES = {"chordae", "papillary muscles"}  # lit only with the item's "papillary": true (fmt-types-85 v2)
@@ -638,7 +640,13 @@ def test_heart_shows_name_what_the_scene_draws_and_fit_the_phone(q):
             assert set(L["what"]) <= HEART_NAMES | (OPT_IN_NAMES if q.get("papillary") else set())
             assert L.get("color", "gold") in ("gold", "blue", "red")
             assert all(heart_time(x, n) for x in L["when"])
-        assert all(a in HEART_ANCHORS and heart_time(tm, n) for tm, a in s["pin"])
+        assert all(a in HEART_ANCHORS | (BUILD_ANCHORS if q.get("build") else set()) and heart_time(tm, n) for tm, a in s["pin"])
+        if q.get("build"):  # build mode: what appears is something the scene can show, at a time it knows
+            for tm, names in s.get("appear", []):
+                assert set(names) <= HEART_NAMES - {"lungs"} | BUILD_NAMES and heart_time(tm, n)
+            assert "beat" not in s or heart_time(s["beat"], n)
+        else:
+            assert "appear" not in s and "beat" not in s, "appear and beat need the item's \"build\": true"
         assert set(s["chart"]["lights"]) <= HEART_NAMES | (OPT_IN_NAMES if q.get("papillary") else set())
         assert s["chart"]["view"] in HEART_VIEWS
         (x, y), side = s["place"]
