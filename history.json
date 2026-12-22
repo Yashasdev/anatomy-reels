@@ -4534,18 +4534,20 @@
   {
     "slot": "2026-12-23T20:00:00-05:00",
     "day": 269,
-    "id": "fmt-diagnose-34",
+    "id": "fmt-types-138",
     "organ": null,
-    "title": "Diagnose this",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-2000-fmt-diagnose-34.mp4",
-    "video_seconds": 40.83,
+    "title": "Top 5 most painful ligaments to tear (our ranking)",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-2000-fmt-types-138.mp4",
+    "video_seconds": 65.33,
     "buffer": {
       "instagram": "6b2ad5dc8eb991d92974b580",
       "tiktok": "6b2ad5dd12a5a7357cf58cc2"
     },
     "kind": "formats",
-    "format": "diagnose",
-    "music": "house-1"
+    "format": "types",
+    "music": "ambient-3",
+    "promoted": "2026-12-22",
+    "replaced": "fmt-diagnose-34"
   },
   {
     "slot": "2026-12-24T09:30:00-05:00",
