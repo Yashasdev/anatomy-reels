@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T19:54:37+00:00",
+ "generated_at": "2026-12-22T19:56:31+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51154693738",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -10,8 +10,8 @@
  ],
  "per_day": 5,
  "unused": 57,
- "total": 323,
- "posted": 266,
+ "total": 327,
+ "posted": 270,
  "ramp": [
   [
    0,
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 135
+   "posted": 139
   }
  },
  "banks": {
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-22",
    "until": "2026-12-26",
-   "left": 11,
+   "left": 8,
    "make_more": false
   },
   {
@@ -116,7 +116,7 @@
    ],
    "date": "2026-12-22",
    "until": "2026-12-26",
-   "left": 51,
+   "left": 50,
    "make_more": false
   },
   {
@@ -135,72 +135,6 @@
   }
  ],
  "posts": [
-  {
-   "slot": "2026-12-17T16:00:00-05:00",
-   "day": 237,
-   "id": "fmt-diagnose-28",
-   "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-1600-fmt-diagnose-28.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-12-17T18:00:00-05:00",
-   "day": 238,
-   "id": "fmt-types-96",
-   "organ": null,
-   "title": "Top 5 most painful tendons to tear (our ranking)",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-1800-fmt-types-96.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-17T20:00:00-05:00",
-   "day": 239,
-   "id": "fmt-types-64",
-   "organ": null,
-   "title": "Sphenoid vs ethmoid: 8 skull bone names you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-17-2000-fmt-types-64.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-18T09:30:00-05:00",
-   "day": 240,
-   "id": "fmt-diagnose-29",
-   "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-18-0930-fmt-diagnose-29.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
   {
    "slot": "2026-12-18T12:30:00-05:00",
    "day": 241,
@@ -601,6 +535,57 @@
    "organ": null,
    "title": "How doctors rebuild a torn ACL in 6 steps",
    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-1230-fmt-types-103.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-23T16:00:00-05:00",
+   "day": 267,
+   "id": "fmt-diagnose-32",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-1600-fmt-diagnose-32.mp4",
+   "platforms": [
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-23T18:00:00-05:00",
+   "day": 268,
+   "id": "fmt-types-61",
+   "organ": null,
+   "title": "Sagittal vs coronal: 6 plane tricks you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-1800-fmt-types-61.mp4",
+   "platforms": [
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-23T20:00:00-05:00",
+   "day": 269,
+   "id": "fmt-diagnose-34",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-2000-fmt-diagnose-34.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-24T09:30:00-05:00",
+   "day": 270,
+   "id": "fmt-diagnose-35",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-24-0930-fmt-diagnose-35.mp4",
    "platforms": [
     "instagram",
     "tiktok"
