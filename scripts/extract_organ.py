@@ -121,6 +121,21 @@ EMERGENCY = {
                        "Vertebral artery.l"],
 }
 MODELS.update(EMERGENCY)
+# fmt-types-144 rebuilt (Dec 21): the right eye's surroundings in detail, the face's skin (the "Regions of human body"
+# shells: the orbital region carries the eyelids), the whole lacrimal apparatus, the nose's lining and its inferior
+# concha, the bones around them. The skin shells and the nasal mucosa are drawn by modifiers in the atlas (subdivision,
+# a mirror), so their meshes are saved as evaluated, without the solidify shell or boolean cuts (BAKED).
+TEARS = {
+    "tears": ["Orbital region.r", "Infra-orbital region.r", "Nasal region.r", "Nasal region.l", "Frontal region.r",
+              "Zygomatic region.r", "Buccal region.r", "Nasolabial sulcus.r", "Eyebrow.r", "Hairs of eyebrow.r",
+              "Eyelashes.r", "Eyelashes.l", "Lacrimal gland.r", "Lacrimal canaliculus.r",
+              "Ampulla of lacrimal canaliculus.r", "Lacrimal sac.r", "Nasolacrimal duct.r",
+              "Inferior nasal concha bone.r", "Mucosa of nasal cavity", "Nasal septal cartilage", "Maxilla.r",
+              "Lacrimal bone.r", "Nasal bone.r", "Zygomatic bone.r", "Frontal bone", "Ethmoid bone",
+              "Palpebral part of orbicularis oculi.r", "Superior tarsus.r", "Inferior tarsus.r"],
+}
+MODELS.update(TEARS)
+BAKED = {"tears"}
 
 import re
 for name, pat in PATTERNS.items():
@@ -177,6 +192,12 @@ for name, wanted in MODELS.items():
         # bake the full world transform into the mesh: some atlas parts carry a hidden delta scale (x10) that a
         # plain copy of the object transform loses, shrinking them to a tenth of their size
         mw = o.matrix_world.copy()
+        if name in BAKED and o.modifiers:  # the evaluated mesh, without the shell or cuts
+            for md in o.modifiers:
+                if md.type in ("SOLIDIFY", "BOOLEAN"):
+                    md.show_viewport = md.show_render = False
+            bpy.context.view_layer.update()
+            o.data = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
         o.parent = None
         o.constraints.clear()
         o.modifiers.clear()

@@ -2,6 +2,7 @@
 the published fracture video still renders to exactly what it did."""
 
 import hashlib
+import math
 import json
 import re
 import sys
@@ -83,6 +84,17 @@ def test_item(q):
     assert set(q.get("flash_mystery", [])) <= set(q["flash"])
     if "?" in types.shown(q["hook"]) or "guess" in q["hook"].lower():  # a hook that asks never shows the answer
         assert q.get("flash_mystery"), "name the asked-about type in flash_mystery so the montage shows '?'"
+
+
+MACRO_EYE = {"Sclera", "Cornea", "Iris", "Iris back", "Lens", "Inside"}  # render/types_scene.py's mx_eye
+
+
+def macro_built(show: dict) -> set:
+    """The objects a show's "macro" block (Dec 21, fmt-types-144) draws by itself, so a note or clear_parts may name them."""
+    mc = show.get("macro") or {}
+    return (MACRO_EYE if mc.get("eye") else set()) | ({"Lashes"} if mc.get("lashes") else set()) | \
+        ({"Face skin"} if mc.get("face") else set()) | \
+        {x["name"] for k in ("lumens", "drops", "bumps", "menisci") for x in mc.get(k, [])}
 
 
 def story_shows(q: dict) -> dict:
@@ -552,6 +564,7 @@ def test_organ_notes_fit_the_phone_and_pin_real_things(q):
         bc = o.get("bone_cells") or {}  # fmt-types-67's bone cells
         built |= ({"Bone", "Osteoclast", "Osteoid", "New bone"} | {f"Osteoblast {i}" for i in range(9)}
                   | {f"Osteocyte {i}" for i in range(9)}) if bc else set()
+        built |= macro_built(t["show"])  # Dec 21: what a "macro" block draws (fmt-types-144's eye, drain and drops)
         parts = set(t["show"].get("parts") or PARTS[t["show"]["model"]]) | {n for a in o.get("also", []) for n in a["parts"]}
         for n in o.get("notes", []):
             rows = n["text"].split("\n")
@@ -1032,7 +1045,7 @@ def test_a_story_is_one_shot_with_well_formed_keys(q):
         assert set(x["parts"]) <= known and all(0 <= c <= 1 for c in x["color"]), x["parts"]
     assert all(k[1] in ("pop", "thud", "snap") for k in s.get("sounds", []))
     lumps = {x["name"] for x in s.get("organ", {}).get("lumps", [])}  # a ride's subject may be the drop it follows (144)
-    assert set(s["clear_parts"]) <= known | {x["name"] for x in s.get("sacs", [])} | lumps
+    assert set(s["clear_parts"]) <= known | {x["name"] for x in s.get("sacs", [])} | lumps | macro_built(s)
 
 
 def test_only_stories_get_story_keys_and_empty_labels():
@@ -1177,3 +1190,92 @@ def test_stage_is_opt_in(tmp_path):
             assert x.get("scene") == "parts" and set(x["stage"]) <= set(types.STAGE_KEYS), x["id"]
             for k in types.STAGE_RGB:
                 assert k not in x["stage"] or (len(x["stage"][k]) == 3 and all(0 <= v <= 1 for v in x["stage"][k]))
+
+
+MACRO_ITEMS = {"fmt-types-144"}
+MACRO_KEYS = {"eye", "face", "skin", "blink", "lashes", "tissue", "bumps", "paths", "lumens", "menisci", "fades", "glows", "drops", "trains", "lights",
+              "cam", "hook_cam", "rides", "cam_light", "fstop"}
+
+
+def test_only_fmt_144_uses_the_macro_blocks_and_others_keep_their_keys():
+    """Dec 21 (fmt-types-144 rebuilt in detail): render/types_scene.py's "macro", "flycam" and "flylens" blocks run only
+    for a show with "macro"; build() strips all three from every other video's 3D cache key, and the script with them
+    stripped is exactly the script before they existed (so no earlier video re-renders or changes)."""
+    users = {q["id"] for q in PARTS_ITEMS for t in q["types"] if t["show"].get("macro")}
+    users |= {q["id"] for q in PARTS_ITEMS for h in q.get("hook_shows", {}).values() if h["show"].get("macro")}
+    assert users == MACRO_ITEMS
+    text = (ROOT / "render" / "types_scene.py").read_text()
+    for block in types.MACRO_BLOCKS:
+        assert len(re.findall(rf"# --- {block} .*?# --- end {block}\n\n", text, re.S)) == 1, block
+    stripped = text
+    for block in types.MACRO_BLOCKS:
+        stripped = re.sub(rf"# --- {block} .*?# --- end {block}\n\n", "", stripped, flags=re.S)
+    assert "mx_" not in stripped and "FLY" not in stripped and '"macro"' not in stripped
+    src = (ROOT / "anatomy" / "types.py").read_text()
+    assert 'if not any(sh.get("macro") for sh in shows):' in src and "for block in MACRO_BLOCKS:" in src
+
+
+@pytest.mark.parametrize("qid", sorted(MACRO_ITEMS))
+def test_macro_keys_are_well_formed(qid):
+    """A "macro" block uses only the keys the renderer reads; its times are line references of its own lines or
+    numbers; every path it names exists and has at least two points; positions along a path are fractions in order;
+    camera keys carry a camera point, a target and a lens; rides stay inside their window."""
+    q = next(x for x in ITEMS if x["id"] == qid)
+    t = q["types"][0]
+    mc, n = t["show"]["macro"], len(t["lines"])
+    assert set(mc) <= MACRO_KEYS, set(mc) - MACRO_KEYS
+    paths = mc["paths"]
+    assert all(len(p) >= 2 and all(len(x) == 3 for x in p) for p in paths.values())
+    lines = [(Path("x"), 0.3 + 0.3 * len(types.shown(x).split())) for x in q["script"]]  # as story_shows voices them
+    beat = types.beats(q, *types.plan(q, lines)[:2], lines, every=True)[t["name"]]
+
+    def secs(x):
+        if isinstance(x, str):
+            assert TIME.fullmatch(x), x
+            m = re.match(r"[LE](\d+)", x)
+            assert not m or 1 <= int(m.group(1)) <= n, x
+        return types.story_time(x, beat)
+
+    for d in mc.get("drops", []):
+        assert d["path"] in paths and d.get("frac")
+        ts, vs = [secs(k[0]) for k in d["at"]], [k[1] for k in d["at"]]
+        assert ts == sorted(ts) and vs == sorted(vs) and 0 <= vs[0] and vs[-1] <= 1.0, d["name"]
+        assert [secs(k[0]) for k in d["grow"]] == sorted(secs(k[0]) for k in d["grow"])
+    for x in mc.get("trains", []) + mc.get("lumens", []):
+        assert x["path"] in paths, x["name"]
+    for lu in mc.get("lumens", []):
+        assert len(lu["r"]) == len(paths[lu["path"]]) and all(0 < r < 0.008 for r in lu["r"])
+    for f in mc.get("fades", []):
+        ts = [secs(k[0]) for k in f["keys"]]
+        assert ts == sorted(ts) and all(0 <= k[1] <= 1 for k in f["keys"])
+    for key in ("cam", "hook_cam"):
+        ks = mc.get(key, [])
+        ts = [secs(k[0]) if key == "cam" else k[0] for k in ks]
+        assert ts == sorted(ts) and len(set(ts)) == len(ts), key
+        for k in ks:
+            assert len(k) in (4, 5) and len(k[1]) == 3 and len(k[2]) == 3 and 10 <= k[3] <= 200, k
+            assert math.dist(k[1], k[2]) > 0.003, k  # the camera isn't on top of what it looks at
+    for r in mc.get("rides", []):
+        t0, t1 = secs(r["t"][0]), secs(r["t"][1])
+        ss = [(secs(k[0]), k[1]) for k in r["s"]]
+        assert r["path"] in paths and t0 < t1 and all(t0 - 1e-6 <= a <= t1 + 1e-6 for a, _ in ss)
+        assert [v for _, v in ss] == sorted(v for _, v in ss) and all(0 <= v <= 1 for _, v in ss)
+    if mc.get("blink"):
+        assert set(mc["blink"]["parts"]) <= set(t["show"]["parts"]) | macro_built(t["show"]) and 0 < mc["blink"]["angle"] <= 60
+    assert set(mc.get("tissue", {})) <= set(t["show"]["parts"])
+    assert set(mc["skin"]["parts"]) <= set(t["show"]["parts"]) | macro_built(t["show"])
+
+
+def test_macro_show_without_macro_is_unchanged(tmp_path):
+    """The engine passes a "macro" block through untouched (the scene resolves its times), so a show without one gets
+    exactly the spec it got before (covered for every recorded item by test_items_without_skip_intro_render_as_before)
+    and one with it differs only by that key."""
+    q = next(x for x in ITEMS if x["id"] == "fmt-types-144")
+    lines = [(Path("x"), 2.0)] * len(q["script"])
+    segs, cues, length = types.plan(q, lines)
+    _, spec = types.scene_for(q, segs, 10, tmp_path, 1080, 1920, 8, cues, lines)
+    bare = {**q, "types": [{**q["types"][0], "show": {k: v for k, v in q["types"][0]["show"].items() if k != "macro"}}]}
+    _, spec0 = types.scene_for(bare, segs, 10, tmp_path, 1080, 1920, 8, cues, lines)
+    name = q["types"][0]["name"]
+    assert {k: v for k, v in spec["shows"][name].items() if k != "macro"} == spec0["shows"][name]
+    assert spec["shows"][name]["macro"] == q["types"][0]["show"]["macro"]
