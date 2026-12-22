@@ -1,0 +1,735 @@
+[
+ {
+  "id": "fmt-types-153",
+  "scene": "parts",
+  "experiment": "guess the cause",
+  "sports": true,
+  "for": "Athletes, coaches and A&P, PT and athletic-training students: round 5 of the guessing game that did best on Dec 19 (fmt-types-111, rounds 2-4 follow). Viewers type their guess and their score; each reveal teaches the structure and how it gets hurt. They send it to the teammate who got all five, and the closing chart is a screenshot of all five.",
+  "title": "Guess the sport from the injury, round 5: 5 more",
+  "question": "How many did you get? Comment your score.",
+  "hook": "Guess the sport from the injury. Round five: five new ones.",
+  "hook_title": "GUESS THE SPORT, ROUND 5",
+  "intro": "5 injuries, 5 sports.",
+  "skip_intro": true,
+  "flash": [
+   "climb",
+   "cycle",
+   "row",
+   "jersey"
+  ],
+  "flash_mystery": [
+   "climb",
+   "cycle",
+   "row",
+   "jersey"
+  ],
+  "types": [
+   {
+    "name": "climb",
+    "label": "FINGER PULLEY",
+    "label2": "ROCK CLIMBING",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Climber's finger",
+     "A2 pulley tear"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Finger pulley, torn at the base of the finger.",
+     "Which sport?",
+     "Rock climbing. Crimping a tiny edge",
+     "can [tear](tˈɛɹ) the A2 pulley, the band holding your tendon to the bone."
+    ],
+    "show": {
+     "model": "hand",
+     "parts": [
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Capitate bone.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r"
+     ],
+     "ghost": [
+      "Second metacarpal bone.r",
+      "Fifth metacarpal bone.r"
+     ],
+     "orient": [0, 0, 90],
+     "focus": {
+      "part": "Proximal phalanx of third finger of hand.r",
+      "at": [0.5, 0.0, 0.6]
+     },
+     "moves": [
+      {
+       "parts": [
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r"
+       ],
+       "pivot": {
+        "part": "Proximal phalanx of third finger of hand.r",
+        "at": [0.5, 0.5, 0.0],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.3, -70, 0, 0],
+        [3.0, -70, 0, 0],
+        [3.8, -25, 0, 0]
+       ],
+       "axes": {
+        "x": [
+         {
+          "part": "Second metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Fifth metacarpal bone.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         }
+        ],
+        "z": [
+         {
+          "part": "Distal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 0.0],
+          "snap": false
+         },
+         {
+          "part": "Capitate bone.r",
+          "at": [0.5, 0.5, 0.5],
+          "snap": false
+         }
+        ]
+       }
+      }
+     ],
+     "bands": [
+      {
+       "name": "A2 pulley",
+       "from": {
+        "part": "Proximal phalanx of third finger of hand.r",
+        "at": [0.0, 0.0, 0.7]
+       },
+       "to": {
+        "part": "Proximal phalanx of third finger of hand.r",
+        "at": [1.0, 0.0, 0.7]
+       },
+       "width": 0.012,
+       "thick": 0.0018
+      }
+     ],
+     "tears": [
+      {
+       "part": "A2 pulley",
+       "at": {
+        "part": "A2 pulley",
+        "at": [0.5, 0.5, 0.5]
+       },
+       "normal": [1, 0, 0],
+       "gap": 0.004,
+       "delay": 0.15
+      }
+     ],
+     "lit": [
+      "A2 pulley"
+     ],
+     "hurt": [
+      "A2 pulley"
+     ],
+     "pin": {
+      "part": "A2 pulley",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.2,
+     "organ": {
+      "notes": [
+       {
+        "text": "A2 PULLEY\nstrap at the finger base",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Proximal phalanx of third finger of hand.r",
+          "at": [0.5, 0.0, 0.7]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "CRIMPING A\nTINY EDGE",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Proximal phalanx of third finger of hand.r",
+          "at": [0.5, 0.0, 0.7]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "cycle",
+    "label": "WRIST NERVE",
+    "label2": "CYCLING",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Handlebar palsy",
+     "ulnar nerve, wrist"
+    ],
+    "sound": "none",
+    "lines": [
+     "Wrist nerve, squeezed until the little finger tingles.",
+     "Which sport?",
+     "Cycling. Long rides leaning on the handlebars",
+     "can press the ulnar nerve at the base of your palm."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Humerus.r",
+      "Ulna.r",
+      "Radius.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [0, 0, -105],
+     "frame": [
+      [-0.3, -0.09, 0.72],
+      [-0.14, 0.07, 1.42]
+     ],
+     "bands": [
+      {
+       "name": "Ulnar nerve 1",
+       "from": {
+        "xyz": [-0.172, 0.03, 1.33]
+       },
+       "to": {
+        "xyz": [-0.1895, 0.043, 1.25]
+       },
+       "width": 0.0075,
+       "thick": 0.006,
+       "kind": "nerve"
+      },
+      {
+       "name": "Ulnar nerve 2",
+       "from": {
+        "xyz": [-0.1895, 0.043, 1.25]
+       },
+       "to": {
+        "xyz": [-0.196, 0.049, 1.17]
+       },
+       "width": 0.0075,
+       "thick": 0.006,
+       "kind": "nerve"
+      },
+      {
+       "name": "Ulnar nerve 3",
+       "from": {
+        "xyz": [-0.196, 0.049, 1.17]
+       },
+       "to": {
+        "xyz": [-0.195, 0.046, 1.105]
+       },
+       "width": 0.0075,
+       "thick": 0.006,
+       "kind": "nerve"
+      },
+      {
+       "name": "Ulnar nerve 4",
+       "from": {
+        "xyz": [-0.195, 0.046, 1.105]
+       },
+       "to": {
+        "xyz": [-0.214, 0.04, 1.04]
+       },
+       "width": 0.0075,
+       "thick": 0.006,
+       "kind": "nerve"
+      },
+      {
+       "name": "Ulnar nerve 5",
+       "from": {
+        "xyz": [-0.214, 0.04, 1.04]
+       },
+       "to": {
+        "xyz": [-0.226, 0.012, 0.95]
+       },
+       "width": 0.0075,
+       "thick": 0.006,
+       "kind": "nerve"
+      },
+      {
+       "name": "Ulnar nerve 6",
+       "from": {
+        "xyz": [-0.226, 0.012, 0.95]
+       },
+       "to": {
+        "xyz": [-0.234, -0.012, 0.865]
+       },
+       "width": 0.0075,
+       "thick": 0.006,
+       "kind": "nerve"
+      },
+      {
+       "name": "Ulnar nerve 7",
+       "from": {
+        "xyz": [-0.234, -0.012, 0.865]
+       },
+       "to": {
+        "xyz": [-0.2395, -0.044, 0.8]
+       },
+       "width": 0.0075,
+       "thick": 0.006,
+       "kind": "nerve"
+      },
+      {
+       "name": "Ulnar nerve 8",
+       "from": {
+        "xyz": [-0.2395, -0.044, 0.8]
+       },
+       "to": {
+        "xyz": [-0.2365, -0.066, 0.757]
+       },
+       "width": 0.0075,
+       "thick": 0.006,
+       "kind": "nerve"
+      },
+      {
+       "name": "Ulnar nerve 9",
+       "from": {
+        "xyz": [-0.2365, -0.066, 0.757]
+       },
+       "to": {
+        "xyz": [-0.231, -0.0865, 0.728]
+       },
+       "width": 0.0075,
+       "thick": 0.006,
+       "kind": "nerve"
+      }
+     ],
+     "lit": [
+      "Ulnar nerve 7",
+      "Ulnar nerve 8",
+      "Ulnar nerve 9"
+     ],
+     "pin": {
+      "xyz": [-0.2365, -0.066, 0.757]
+     },
+     "focus": {
+      "xyz": [-0.2365, -0.066, 0.757]
+     },
+     "zoom": 0.3,
+     "chart_t": 1.0,
+     "clear_parts": [
+      "Ulnar nerve 3",
+      "Ulnar nerve 4"
+     ],
+     "hurt": [
+      "Ulnar nerve 9"
+     ],
+     "pulse": 1.2,
+     "organ": {
+      "notes": [
+       {
+        "text": "ULNAR NERVE\nat the wrist",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.2365, -0.066, 0.757]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "LEANING ON\nTHE HANDLEBARS",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.2365, -0.066, 0.757]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "row",
+    "label": "RIB CRACK",
+    "label2": "ROWING",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Rib stress crack",
+     "overuse"
+    ],
+    "sound": "snap",
+    "lines": [
+     "Rib crack, from repeated strain.",
+     "Which sport?",
+     "Rowing. Stroke after stroke, hard pulls",
+     "can slowly crack a rib."
+    ],
+    "show": {
+     "model": "chest",
+     "orient": [0, 0, 80],
+     "lit": [
+      "Seventh rib.r"
+     ],
+     "hurt": [
+      "Seventh rib.r"
+     ],
+     "tears": [
+      {
+       "part": "Seventh rib.r",
+       "at": {
+        "part": "Seventh rib.r",
+        "at": [0.5, 0.5, 0.5]
+       },
+       "normal": [0, 1, 0],
+       "jagged": 0.0008,
+       "seed": 5,
+       "gap": 0.004,
+       "delay": 0.1,
+       "chips": 12
+      }
+     ],
+     "pin": {
+      "part": "Seventh rib.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "focus": {
+      "part": "Seventh rib.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.6,
+     "chart_t": 1.0,
+     "organ": {
+      "notes": [
+       {
+        "text": "RIB\nstress crack",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Seventh rib.r",
+          "at": [0.5, 0.5, 0.5]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "STROKE AFTER STROKE",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Seventh rib.r",
+          "at": [0.5, 0.5, 0.5]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "jersey",
+    "label": "FINGER TENDON",
+    "label2": "RUGBY",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Jersey finger",
+     "bending tendon torn"
+    ],
+    "sound": "pop",
+    "lines": [
+     "Finger tendon, torn off the bone: the fingertip won't bend.",
+     "Which sport?",
+     "Rugby and football. It's called jersey finger: a player grabs a jersey,",
+     "the finger is pulled straight, and the tendon that bends the tip [tears](tˈɛɹz)."
+    ],
+    "show": {
+     "model": "hand",
+     "orient": [15, -25, 165],
+     "frame": [
+      [-0.3, -0.1, 0.7],
+      [-0.22, -0.01, 0.86]
+     ],
+     "lit": [
+      "Distal phalanx of fourth finger of hand.r"
+     ],
+     "hurt": [
+      "Finger bending tendon"
+     ],
+     "zoom": 0.4,
+     "chart_t": 1.0,
+     "pulse": 1.2,
+     "moves": [
+      {
+       "parts": [
+        "Distal phalanx of fourth finger of hand.r"
+       ],
+       "pivot": {
+        "part": "Distal phalanx of fourth finger of hand.r",
+        "at": [0.5, 0.5, 0.5],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Finger bending tendon",
+       "from": {
+        "part": "Distal phalanx of fourth finger of hand.r",
+        "at": [0.5, 0.5, 0.5],
+        "group": 1
+       },
+       "to": {
+        "part": "Middle phalanx of fourth finger of hand.r",
+        "at": [0.5, 0.5, 0.5]
+       },
+       "width": 0.005,
+       "thick": 0.003
+      }
+     ],
+     "tears": [
+      {
+       "part": "Finger bending tendon",
+       "at": {
+        "part": "Finger bending tendon",
+        "at": [0.3, 0.5, 0.5]
+       },
+       "normal": [0, 0, 1],
+       "groups": [0, 1],
+       "gap": 0.006,
+       "delay": 0.15
+      }
+     ],
+     "pin": {
+      "part": "Distal phalanx of fourth finger of hand.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "focus": {
+      "part": "Middle phalanx of fourth finger of hand.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "organ": {
+      "notes": [
+       {
+        "text": "FINGERTIP TENDON\nthe one that bends it",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Distal phalanx of fourth finger of hand.r",
+          "at": [0.5, 0.5, 0.5]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "A GRABBED JERSEY",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Distal phalanx of fourth finger of hand.r",
+          "at": [0.5, 0.5, 0.5]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "name": "surf",
+    "label": "EAR CANAL BONE",
+    "label2": "SURFING",
+    "switch_line": 2,
+    "guess_pause": 1.0,
+    "chart": [
+     "Surfer's ear",
+     "ear canal bumps"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Ear canal bone, with new bumps narrowing the opening.",
+     "Which sport?",
+     "Surfing. It's called surfer's ear: repeated cold water and [wind](wˈɪnd)",
+     "can grow bone bumps in the ear canal."
+    ],
+    "show": {
+     "model": "head",
+     "orient": [0, 0, 90],
+     "frame": [
+      [-0.075, -0.101, 1.496],
+      [0.075, 0.104, 1.706]
+     ],
+     "ghost": [],
+     "pin": {
+      "part": "Temporal bone.r",
+      "at": [0.0, 0.45, 0.4]
+     },
+     "focus": {
+      "part": "Temporal bone.r",
+      "at": [0.0, 0.45, 0.4]
+     },
+     "zoom": 0.5,
+     "chart_t": 1.0,
+     "lit": [
+      "Temporal bone.r"
+     ],
+     "hurt": [
+      "Bone bumps"
+     ],
+     "pulse": 1.2,
+     "blobs": [
+      {
+       "name": "Bone bumps",
+       "at": {
+        "part": "Temporal bone.r",
+        "at": [0.0, 0.45, 0.4],
+        "group": 0
+       },
+       "size": [0.008, 0.008, 0.008],
+       "kind": "disc",
+       "grow": [0.2, 1.2]
+      }
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "EAR CANAL BONE\nbumps narrowing the opening",
+        "when": [
+         "L1+0.5",
+         "L3-0.05"
+        ],
+        "pins": [
+         {
+          "part": "Temporal bone.r",
+          "at": [0.0, 0.45, 0.4]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [120, 200, 255]
+       },
+       {
+        "text": "COLD WATER\nAND WIND",
+        "when": [
+         "L3+0.25",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Temporal bone.r",
+          "at": [0.0, 0.45, 0.4]
+         }
+        ],
+        "place": [480, 1080],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Send this to the teammate who got all five."
+  ],
+  "grid_title": "GUESS THE SPORT, ROUND 5",
+  "why": "Climber's finger: a tear of a finger pulley, most often the A2 pulley, the band of tissue that holds the flexor tendons against the finger bone, from crimping small edges. Handlebar neuropathy (cyclist's palsy): compression of the ulnar nerve at the wrist and base of the palm (Guyon's canal) from pressure on the handlebars, causing tingling or numbness of the little and ring finger side. Rib stress fracture: a stress fracture of a rib, most often along the side of the rib cage, from repeated forceful rowing strokes. Jersey finger: the flexor digitorum profundus tendon tears off the fingertip bone when a flexed finger is forced straight, as when grabbing a jersey; the ring finger is most often hurt and the tip can no longer bend. Surfer's ear: exostoses, bony growths in the ear canal, from repeated exposure to cold water and wind over time.",
+  "hashtags": [
+   "#anatomy",
+   "#sportsmedicine",
+   "#physicaltherapy",
+   "#athletictraining",
+   "#anatomyandphysiology"
+  ],
+  "sources": [
+   "https://www.ncbi.nlm.nih.gov/books/NBK541130/",
+   "https://www.orthoinfo.org/en/diseases--conditions/jersey-finger/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK544254/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK430847/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the teammate who got all five 🏆",
+  "music": "lofi-3",
+  "caption_first": "Guess the sport from the injury, round 5: 5 more, each shown on the 3D body. Comment your score 🏆",
+  "caption_extra": "Follow for the next round",
+  "line_gap": 0.32,
+  "flash_close": true,
+  "caption_clear": true,
+  "value": true,
+  "goal": "study",
+  "end_seconds": 1.0
+ }
+]

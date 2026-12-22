@@ -1,0 +1,469 @@
+[
+ {
+  "id": "fmt-types-155",
+  "scene": "parts",
+  "for": "Athletes in five elbow-heavy sports (tennis, baseball, weightlifting, skateboarding, football) plus anyone whose elbow hurts: each sees their own sport and argues the order in the comments. They send it to the friend whose elbow always aches. Each entry names the structure, where it is and how the sport hurts it.",
+  "goal": "reach",
+  "sports": true,
+  "value": true,
+  "experiment": {
+   "variable": "a new category for the ranking that went hot (fmt-types-96), with its ranking basis said in the intro; 61+ s for TikTok Creator Rewards",
+   "compare_with": [
+    "fmt-types-54 (Top 5 sports hardest on your shoulders)",
+    "fmt-types-142 / 143 (the rankings with a stated basis)"
+   ],
+   "hypothesis": "The 'most painful' ranking pattern travels to new body-part categories when the order is argued in the comments, and a stated basis keeps it honest.",
+   "judge": "TikTok at 1 and 3 days: views and % watched against TikTok's own median (anatomy/hits.py per platform), then shares; Instagram judged separately."
+  },
+  "title": "Top 5 sports hardest on your elbows (our ranking)",
+  "question": "What would you put at number one?",
+  "hook": "Top 5 sports hardest on your elbows. Our [#1](nˈʌmbɚ wˈʌn) might surprise you.",
+  "hook_title": "SPORTS HARDEST ON YOUR ELBOWS",
+  "intro": "Here's our ranking, from 5 to 1, by how bad the worst case can be.",
+  "flash": [
+   "tennis",
+   "baseball",
+   "lifting",
+   "skate"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "pop",
+  "types": [
+   {
+    "name": "tennis",
+    "label": "#5 TENNIS",
+    "chart": [
+     "#5 Tennis",
+     "tendon, outer elbow"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#5](nˈʌmbɚ fˈaɪv), tennis. Swing again and again,",
+     "and the outer elbow tendon gets overworked.",
+     "It's called tennis elbow, and it usually gets better without surgery."
+    ],
+    "show": {
+     "model": "elbow",
+     "orient": [0, 0, 90],
+     "frame": [
+      [-0.3, -0.04, 0.96],
+      [-0.14, 0.07, 1.26]
+     ],
+     "lit": [
+      "Extensor carpi radialis brevis muscle.r"
+     ],
+     "ghost": [
+      "Extensor carpi radialis longus muscle.r",
+      "Brachioradialis muscle.r",
+      "Flexor carpi radialis muscle.r"
+     ],
+     "pin": {
+      "part": "Extensor carpi radialis brevis muscle.r",
+      "at": [0.2, 0.6, 1.0]
+     },
+     "zoom": 0.62,
+     "chart_t": 1.0,
+     "hurt": [
+      "Extensor carpi radialis brevis muscle.r"
+     ],
+     "pulse": 1.2
+    }
+   },
+   {
+    "name": "baseball",
+    "label": "#4 BASEBALL",
+    "chart": [
+     "#4 Baseball",
+     "UCL, inner elbow"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#4](nˈʌmbɚ fˈɔːɹ), baseball. Throw hard again and again,",
+     "and the ligament on the inside of your elbow, the UCL, can [tear](tˈɛɹ).",
+     "Many complete [tears](tˈɛɹz) are fixed with a surgery called Tommy John."
+    ],
+    "show": {
+     "model": "forearm",
+     "orient": [0, 0, -90],
+     "frame": [
+      [-0.31, -0.08, 0.98],
+      [-0.16, 0.07, 1.22]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Distal phalanx of fifth finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Fifth metacarpal bone.r",
+        "First metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Pisiform bone.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Radius.r",
+        "Scaphoid bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "Ulna.r"
+       ],
+       "pivot": {
+        "part": "Humerus.r",
+        "at": [0.5, 0.5, 0.04],
+        "snap": false
+       },
+       "keys": [
+        [0, -70, 0, 0],
+        [0.45, -105, 0, -30],
+        [0.8, -40, 0, -5],
+        [1.3, -108, 0, -38],
+        [2.8, -108, 0, -38],
+        [3.8, -80, 0, -20]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "UCL",
+       "from": {
+        "part": "Humerus.r",
+        "at": [1.0, 0.5, 0.04]
+       },
+       "to": {
+        "part": "Ulna.r",
+        "at": [1.0, 0.3, 0.93]
+       },
+       "width": 0.012,
+       "thick": 0.003
+      }
+     ],
+     "tears": [
+      {
+       "part": "UCL",
+       "at": {
+        "part": "UCL",
+        "at": [0.5, 0.5, 0.5]
+       },
+       "normal": [0, 0, 1],
+       "groups": [0, 1],
+       "gap": 0.006,
+       "delay": 1.3
+      }
+     ],
+     "lit": [
+      "UCL"
+     ],
+     "hurt": [
+      "UCL"
+     ],
+     "pin": {
+      "part": "UCL",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.45,
+     "chart_t": 2.0
+    }
+   },
+   {
+    "name": "lifting",
+    "label": "#3 WEIGHTLIFTING",
+    "chart": [
+     "#3 Weightlifting",
+     "biceps tendon"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[#3](nˈʌmbɚ θɹˈiː), weightlifting. A heavy load forces your bent elbow straight,",
+     "and the biceps tendon can [tear](tˈɛɹ) off your forearm bone.",
+     "Your biceps bunches up toward your shoulder."
+    ],
+    "show": {
+     "model": "forearm",
+     "orient": [0, 0, 70],
+     "frame": [
+      [-0.3, -0.1, 0.96],
+      [-0.16, 0.05, 1.18]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Radius.r",
+        "Ulna.r",
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "part": "Humerus.r",
+        "at": [0.5, 0.5, 0.04],
+        "snap": false
+       },
+       "keys": [
+        [0, -75, 0, 0],
+        [0.3, -15, 0, 0],
+        [2.0, -15, 0, 0]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Biceps tendon",
+       "from": {
+        "part": "Humerus.r",
+        "at": [0.5, 0.0, 0.16]
+       },
+       "to": {
+        "part": "Radius.r",
+        "at": [0.5, 0.0, 0.86]
+       },
+       "width": 0.011,
+       "thick": 0.005
+      }
+     ],
+     "tears": [
+      {
+       "part": "Biceps tendon",
+       "at": {
+        "part": "Biceps tendon",
+        "at": [0.5, 0.5, 0.3]
+       },
+       "normal": [0, 0, 1],
+       "groups": [0, 1],
+       "gap": 0.008,
+       "delay": 0.3
+      }
+     ],
+     "lit": [
+      "Biceps tendon"
+     ],
+     "hurt": [
+      "Biceps tendon"
+     ],
+     "pin": {
+      "part": "Biceps tendon",
+      "at": [0.5, 0.0, 0.5]
+     },
+     "focus": {
+      "part": "Humerus.r",
+      "at": [0.5, 0.5, 0.05]
+     },
+     "zoom": 0.4,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [-0.3, -0.1, 0.96],
+      [-0.16, 0.05, 1.18]
+     ]
+    }
+   },
+   {
+    "name": "skate",
+    "label": "#2 SKATEBOARDING",
+    "chart": [
+     "#2 Skateboard",
+     "radial head"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[#2](nˈʌmbɚ tˈuː), skateboarding. A fall onto your hand",
+     "drives the force up your forearm to the elbow.",
+     "The top of the radius, the radial head, can break."
+    ],
+    "show": {
+     "model": "forearm",
+     "orient": [0, 0, 70],
+     "frame": [
+      [-0.31, -0.08, 0.98],
+      [-0.16, 0.07, 1.22]
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "part": "Radius.r",
+        "at": [0.5, 0.5, 0.94]
+       },
+       "normal": [0, 0.2, 1],
+       "jagged": 0.0015,
+       "seed": 7,
+       "gap": 0.003,
+       "delay": 0.05,
+       "chips": 16
+      }
+     ],
+     "lit": [
+      "Radius.r"
+     ],
+     "hurt": [
+      "Radius.r"
+     ],
+     "pin": {
+      "part": "Radius.r",
+      "at": [0.0, 0.5, 0.94]
+     },
+     "focus": {
+      "part": "Radius.r",
+      "at": [0.5, 0.5, 0.94]
+     },
+     "zoom": 0.42,
+     "chart_t": 1.0
+    }
+   },
+   {
+    "name": "football",
+    "label": "#1 FOOTBALL",
+    "chart": [
+     "#1 Football",
+     "dislocated elbow"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#1](nˈʌmbɚ wˈʌn), football. A fall onto your hand",
+     "can force the forearm bones out of place.",
+     "Nerves and blood vessels run right past it,",
+     "and severe cases can hurt them."
+    ],
+    "show": {
+     "model": "forearm",
+     "orient": [0, 0, 70],
+     "frame": [
+      [-0.31, -0.08, 0.98],
+      [-0.16, 0.07, 1.22]
+     ],
+     "lit": [
+      "Ulna.r",
+      "Radius.r"
+     ],
+     "hurt": [
+      "Ulna.r"
+     ],
+     "pin": {
+      "part": "Ulna.r",
+      "at": [0.5, 0.95, 0.5]
+     },
+     "focus": {
+      "part": "Radius.r",
+      "at": [0.5, 0.5, 0.94]
+     },
+     "zoom": 0.42,
+     "chart_t": 1.0,
+     "clear_parts": [
+      "Humerus.r"
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Distal phalanx of fifth finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Fifth metacarpal bone.r",
+        "First metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Pisiform bone.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Radius.r",
+        "Scaphoid bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "Ulna.r"
+       ],
+       "pivot": {
+        "xyz": [-0.216, 0.034, 1.097]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [0.2, -25, 0, 0, 0, 0.022, 0.014],
+        [1.8, -25, 0, 0, 0, 0.022, 0.014]
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "outro": [
+   "Send this to the friend whose elbow always aches."
+  ],
+  "grid_title": "SPORTS HARDEST ON YOUR ELBOWS",
+  "why": "Our ranking basis, said in the video: how bad a sport's classic elbow injury can be (our judgment, not how often it happens; every fact is sourced). Tennis elbow: overuse of the tendon on the outside of the elbow, lateral epicondylitis; most people improve without surgery. Baseball: repeated throwing can tear the ulnar collateral ligament (UCL) on the inside of the elbow, often fixed with UCL reconstruction (Tommy John surgery). Weightlifting: a heavy load forcing a bent elbow straight can tear the distal biceps tendon off the radius. Skateboarding: a fall onto the hand can break the radial head. Football: a fall onto the hand can dislocate the elbow, and nerves and blood vessels run next to the joint.",
+  "hashtags": [
+   "#elbow",
+   "#sportsinjury",
+   "#anatomy",
+   "#sportsmedicine",
+   "#orthopedics"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/tennis-elbow-lateral-epicondylitis/",
+   "https://www.orthoinfo.org/en/diseases--conditions/ulnar-collateral-ligament-injuries/",
+   "https://www.orthoinfo.org/en/diseases--conditions/distal-biceps-tendon-tears/",
+   "https://www.orthoinfo.org/en/diseases--conditions/radial-head-fractures-of-the-elbow/",
+   "https://www.orthoinfo.org/en/diseases--conditions/elbow-dislocation/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend whose elbow always aches 💪",
+  "music": "ambient-3",
+  "line_gap": 0.32,
+  "type_tail": 0.15,
+  "speed": 1.1,
+  "end_seconds": 1.0,
+  "caption_clear": true,
+  "caption_first": "Top 5 sports hardest on your elbows (our ranking) 😬",
+  "caption_second": "Five sports ranked by how bad their classic elbow injury can be, with the structure and how it gets hurt.",
+  "youtube_title": "Top 5 sports hardest on your elbows (our ranking)"
+ }
+]

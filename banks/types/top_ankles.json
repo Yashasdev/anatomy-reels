@@ -1,0 +1,759 @@
+[
+ {
+  "id": "fmt-types-154",
+  "scene": "parts",
+  "for": "Athletes and ex-athletes in five college sports (basketball, soccer, football, lacrosse, volleyball) plus anyone who has rolled an ankle: each sees their own sport and argues the order in the comments. They send it to the friend who keeps rolling their ankle. Each entry names the sport's rate, the ankle structure that gets hurt and how.",
+  "goal": "reach",
+  "sports": true,
+  "value": true,
+  "experiment": {
+   "variable": "a new category for the ranking that went hot (fmt-types-96), with its ranking basis said in the intro; 61+ s for TikTok Creator Rewards",
+   "compare_with": [
+    "fmt-types-54 (Top 5 sports hardest on your shoulders)",
+    "fmt-types-142 / 143 (the rankings with a stated basis)"
+   ],
+   "hypothesis": "The 'most painful' ranking pattern travels to new body-part categories when the order is argued in the comments, and a stated basis keeps it honest.",
+   "judge": "TikTok at 1 and 3 days: views and % watched against TikTok's own median (anatomy/hits.py per platform), then shares; Instagram judged separately."
+  },
+  "title": "Top 5 sports hardest on your ankles (our ranking)",
+  "question": "What would you put at number one?",
+  "hook": "Top 5 sports hardest on your ankles. Our [#1](nˈʌmbɚ wˈʌn) might surprise you.",
+  "hook_title": "SPORTS HARDEST ON YOUR ANKLES",
+  "intro": "Here's our ranking, from 5 to 1, by each sport's top college ankle injury rate.",
+  "flash": [
+   "volley",
+   "lax",
+   "football",
+   "soccer"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "pop",
+  "types": [
+   {
+    "name": "volley",
+    "label": "#5 VOLLEYBALL",
+    "chart": [
+     "#5 Volleyball",
+     "8.1 per 10,000"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[#5](nˈʌmbɚ fˈaɪv), volleyball. Women's teams: about 8 per 10,000.",
+     "Land on an opponent's foot, and your foot can roll inward.",
+     "A chip can pull off the base of the fifth metatarsal, a foot bone."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Calcaneus.r",
+      "Cuboid bone.r",
+      "Distal phalanx of fifth finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Fibula.r",
+      "Fifth metatarsal bone.r",
+      "First metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Medial cuneiform bone.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Navicular bone.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Second metatarsal bone.r",
+      "Talus.r",
+      "Third metatarsal bone.r",
+      "Tibia.r"
+     ],
+     "orient": [0, 0, 75],
+     "frame": [
+      [-0.15, -0.135, 0.0],
+      [-0.03, 0.095, 0.2]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [0.5, 0.5, 0.6],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.18, 0, -24, 0],
+        [1.4, 0, -24, 0],
+        [2.4, 0, -10, 0]
+       ]
+      },
+      {
+       "parts": [],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [0.5, 0.5, 0.6],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, -24, 0],
+        [0.18, 0, -24, 0],
+        [0.3, 0, -24, 0, 0.0, 0.004, 0.003],
+        [1.4, 0, -24, 0, 0.0, 0.004, 0.003],
+        [2.4, 0, -10, 0, 0.0, 0.004, 0.003]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Lateral band",
+       "from": {
+        "part": "Calcaneus.r",
+        "at": [0.0, 0.25, 0.4]
+       },
+       "to": {
+        "part": "Fifth metatarsal bone.r",
+        "at": [0.1, 0.95, 0.5],
+        "group": 2
+       },
+       "width": 0.007,
+       "thick": 0.003
+      }
+     ],
+     "tears": [
+      {
+       "part": "Fifth metatarsal bone.r",
+       "at": {
+        "part": "Fifth metatarsal bone.r",
+        "at": [0.3, 0.86, 0.5]
+       },
+       "normal": [0.2, 1, 0.2],
+       "groups": [2, 1],
+       "gap": 0.0008,
+       "delay": 0.18,
+       "chips": 10
+      }
+     ],
+     "lit": [
+      "Fifth metatarsal bone.r"
+     ],
+     "hurt": [
+      "Fifth metatarsal bone.r"
+     ],
+     "pin": {
+      "part": "Fifth metatarsal bone.r",
+      "at": [0.2, 0.95, 0.5]
+     },
+     "zoom": 0.42,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [-0.15, -0.135, 0.0],
+      [-0.03, 0.095, 0.15]
+     ]
+    }
+   },
+   {
+    "name": "lax",
+    "label": "#4 LACROSSE",
+    "chart": [
+     "#4 Lacrosse",
+     "8.3 per 10,000"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#4](nˈʌmbɚ fˈɔːɹ), lacrosse. Women's teams: about 8 per 10,000.",
+     "Ankle sprains are common in sports with sharp cuts.",
+     "The [peroneal](pɛɹoʊnˈiəl) tendons run behind the outer ankle bone and steady it."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Calcaneus.r",
+      "Cuboid bone.r",
+      "Distal phalanx of fifth finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Fibula.r",
+      "Fifth metatarsal bone.r",
+      "First metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Medial cuneiform bone.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Navicular bone.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Second metatarsal bone.r",
+      "Talus.r",
+      "Third metatarsal bone.r",
+      "Tibia.r"
+     ],
+     "orient": [0, 0, 100],
+     "frame": [
+      [-0.15, -0.135, 0.0],
+      [-0.03, 0.095, 0.3]
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [-0.1015, 0.064, 0.05]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.22, 0, 0, 0, -0.012, -0.016, 0.006],
+        [1.6, 0, 0, 0, -0.012, -0.016, 0.006],
+        [2.6, 0, 0, 0, -0.01, -0.013, 0.005]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Peroneal tendons",
+       "from": {
+        "xyz": [-0.1035, 0.066, 0.21]
+       },
+       "to": {
+        "xyz": [-0.1015, 0.064, 0.05],
+        "group": 1
+       },
+       "width": 0.012,
+       "thick": 0.005
+      },
+      {
+       "name": "Brevis to foot",
+       "from": {
+        "xyz": [-0.1015, 0.064, 0.05],
+        "group": 1
+       },
+       "to": {
+        "part": "Fifth metatarsal bone.r",
+        "at": [0.1, 0.97, 0.5]
+       },
+       "width": 0.007,
+       "thick": 0.004
+      },
+      {
+       "name": "Longus to foot",
+       "from": {
+        "xyz": [-0.1015, 0.064, 0.05],
+        "group": 1
+       },
+       "to": {
+        "part": "Cuboid bone.r",
+        "at": [0.1, 0.6, 0.05]
+       },
+       "width": 0.007,
+       "thick": 0.004
+      }
+     ],
+     "lit": [
+      "Peroneal tendons",
+      "Brevis to foot",
+      "Longus to foot"
+     ],
+     "hurt": [
+      "Peroneal tendons"
+     ],
+     "pin": {
+      "part": "Fibula.r",
+      "at": [0.3, 0.85, 0.06]
+     },
+     "focus": {
+      "xyz": [-0.1, 0.055, 0.08]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [-0.15, -0.135, 0.0],
+      [-0.03, 0.095, 0.22]
+     ]
+    }
+   },
+   {
+    "name": "football",
+    "label": "#3 FOOTBALL",
+    "chart": [
+     "#3 Football",
+     "12.4 per 10,000"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#3](nˈʌmbɚ θɹˈiː), football. About 12 per 10,000.",
+     "A tackle that twists your foot outward",
+     "can injure the ligaments between your two shin bones: a high ankle sprain."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Calcaneus.r",
+      "Cuboid bone.r",
+      "Distal phalanx of fifth finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Fibula.r",
+      "Fifth metatarsal bone.r",
+      "First metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Medial cuneiform bone.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Navicular bone.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Second metatarsal bone.r",
+      "Talus.r",
+      "Third metatarsal bone.r",
+      "Tibia.r"
+     ],
+     "orient": [0, 0, 25],
+     "frame": [
+      [-0.15, -0.135, 0.0],
+      [-0.03, 0.095, 0.3]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [0.5, 0.5, 0.6],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.2, 0, 0, -28],
+        [1.4, 0, 0, -28],
+        [2.4, 0, 0, -12]
+       ]
+      },
+      {
+       "parts": [
+        "Fibula.r"
+       ],
+       "pivot": {
+        "part": "Fibula.r",
+        "at": [0.5, 0.5, 0.9]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.2, 0, 0, -6, -0.0035, -0.001, 0],
+        [1.4, 0, 0, -6, -0.0035, -0.001, 0],
+        [2.4, 0, 0, -3, -0.002, 0, 0]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "AITFL",
+       "from": {
+        "part": "Fibula.r",
+        "at": [0.75, 0.05, 0.1]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [0.05, 0.1, 0.04]
+       },
+       "width": 0.009,
+       "thick": 0.0028
+      },
+      {
+       "name": "Syndesmosis",
+       "from": {
+        "part": "Fibula.r",
+        "at": [0.8, 0.2, 0.17]
+       },
+       "to": {
+        "part": "Tibia.r",
+        "at": [0.05, 0.3, 0.12]
+       },
+       "width": 0.012,
+       "thick": 0.0025
+      }
+     ],
+     "tears": [
+      {
+       "part": "AITFL",
+       "at": {
+        "part": "AITFL",
+        "at": [0.5, 0.5, 0.5]
+       },
+       "normal": [1, 0, 0],
+       "groups": [2, 0],
+       "gap": 0.0015,
+       "delay": 0.12
+      }
+     ],
+     "lit": [
+      "AITFL",
+      "Syndesmosis"
+     ],
+     "hurt": [
+      "AITFL",
+      "Syndesmosis"
+     ],
+     "pin": {
+      "part": "AITFL",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "focus": {
+      "part": "AITFL",
+      "at": [0.5, 0.5, 0.9]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [-0.15, -0.135, 0.0],
+      [-0.03, 0.095, 0.22]
+     ]
+    }
+   },
+   {
+    "name": "soccer",
+    "label": "#2 SOCCER",
+    "chart": [
+     "#2 Soccer",
+     "13.9 per 10,000"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#2](nˈʌmbɚ tˈuː), soccer. Women's teams: about 14 per 10,000.",
+     "Roll your ankle inward, as when landing on a player,",
+     "and the outside ligaments can stretch.",
+     "That includes the CFL: heel bone to outer shin bone."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Calcaneus.r",
+      "Cuboid bone.r",
+      "Distal phalanx of fifth finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Fibula.r",
+      "Fifth metatarsal bone.r",
+      "First metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Medial cuneiform bone.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Navicular bone.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Second metatarsal bone.r",
+      "Talus.r",
+      "Third metatarsal bone.r",
+      "Tibia.r"
+     ],
+     "orient": [0, 0, 75],
+     "frame": [
+      [-0.15, -0.135, 0.0],
+      [-0.03, 0.095, 0.2]
+     ],
+     "bands": [
+      {
+       "name": "ATFL",
+       "from": {
+        "part": "Fibula.r",
+        "at": [0.25, 0.1, 0.02]
+       },
+       "to": {
+        "part": "Talus.r",
+        "at": [0.05, 0.12, 0.55]
+       },
+       "width": 0.008,
+       "thick": 0.003
+      },
+      {
+       "name": "CFL",
+       "from": {
+        "part": "Fibula.r",
+        "at": [0.3, 0.6, 0.0]
+       },
+       "to": {
+        "part": "Calcaneus.r",
+        "at": [0.02, 0.6, 0.6]
+       },
+       "width": 0.007,
+       "thick": 0.003
+      },
+      {
+       "name": "PTFL",
+       "from": {
+        "part": "Fibula.r",
+        "at": [0.6, 0.95, 0.04]
+       },
+       "to": {
+        "part": "Talus.r",
+        "at": [0.3, 1.0, 0.35]
+       },
+       "width": 0.007,
+       "thick": 0.003
+      }
+     ],
+     "lit": [
+      "CFL"
+     ],
+     "pin": {
+      "part": "CFL",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.45,
+     "chart_t": 0.0,
+     "chart_frame": [
+      [-0.15, -0.135, 0.0],
+      [-0.03, 0.095, 0.15]
+     ],
+     "ghost": []
+    }
+   },
+   {
+    "name": "basket",
+    "label": "#1 BASKETBALL",
+    "chart": [
+     "#1 Basketball",
+     "16.2 per 10,000"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#1](nˈʌmbɚ wˈʌn), basketball. Men's teams: about 16 per 10,000.",
+     "Contact with another player causes about half of these injuries,",
+     "often as they land from a rebound.",
+     "The [ATFL](ˈeɪ tˈi ˈɛf ˈɛl), a ligament on the outside of your ankle, can [tear](tˈɛɹ)."
+    ],
+    "show": {
+     "model": "leg",
+     "parts": [
+      "Calcaneus.r",
+      "Cuboid bone.r",
+      "Distal phalanx of fifth finger of foot.r",
+      "Distal phalanx of first finger of foot.r",
+      "Distal phalanx of fourth finger of foot.r",
+      "Distal phalanx of second finger of foot.r",
+      "Distal phalanx of third finger of foot.r",
+      "Fibula.r",
+      "Fifth metatarsal bone.r",
+      "First metatarsal bone.r",
+      "Fourth metatarsal bone.r",
+      "Intermediate cuneiform bone.r",
+      "Lateral cuneiform bone.r",
+      "Medial cuneiform bone.r",
+      "Middle phalanx of fourth finger of foot.r",
+      "Middle phalanx of second finger of foot.r",
+      "Middle phalanx of third finger of foot.r",
+      "Navicular bone.r",
+      "Proximal phalanx of fifth finger of foot.r",
+      "Proximal phalanx of first finger of foot.r",
+      "Proximal phalanx of fourth finger of foot.r",
+      "Proximal phalanx of second finger of foot.r",
+      "Proximal phalanx of third finger of foot.r",
+      "Second metatarsal bone.r",
+      "Talus.r",
+      "Third metatarsal bone.r",
+      "Tibia.r"
+     ],
+     "orient": [0, 0, 40],
+     "frame": [
+      [-0.15, -0.135, 0.0],
+      [-0.03, 0.095, 0.2]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Talus.r",
+        "Calcaneus.r",
+        "Navicular bone.r",
+        "Cuboid bone.r",
+        "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r",
+        "Lateral cuneiform bone.r",
+        "First metatarsal bone.r",
+        "Second metatarsal bone.r",
+        "Third metatarsal bone.r",
+        "Fourth metatarsal bone.r",
+        "Fifth metatarsal bone.r",
+        "Proximal phalanx of first finger of foot.r",
+        "Distal phalanx of first finger of foot.r",
+        "Proximal phalanx of second finger of foot.r",
+        "Middle phalanx of second finger of foot.r",
+        "Distal phalanx of second finger of foot.r",
+        "Proximal phalanx of third finger of foot.r",
+        "Middle phalanx of third finger of foot.r",
+        "Distal phalanx of third finger of foot.r",
+        "Proximal phalanx of fourth finger of foot.r",
+        "Middle phalanx of fourth finger of foot.r",
+        "Distal phalanx of fourth finger of foot.r",
+        "Proximal phalanx of fifth finger of foot.r",
+        "Distal phalanx of fifth finger of foot.r"
+       ],
+       "pivot": {
+        "part": "Talus.r",
+        "at": [0.5, 0.5, 0.6],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [0.18, 0, -30, 0],
+        [1.4, 0, -28, 0],
+        [2.4, 0, -12, 0]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "ATFL",
+       "from": {
+        "part": "Fibula.r",
+        "at": [0.25, 0.1, 0.02]
+       },
+       "to": {
+        "part": "Talus.r",
+        "at": [0.05, 0.12, 0.55]
+       },
+       "width": 0.008,
+       "thick": 0.003
+      }
+     ],
+     "tears": [
+      {
+       "part": "ATFL",
+       "at": {
+        "part": "ATFL",
+        "at": [0.5, 0.5, 0.5]
+       },
+       "normal": [0.3, -0.9, 0.2],
+       "groups": [1, 0],
+       "gap": 0.002,
+       "delay": 0.1
+      }
+     ],
+     "lit": [
+      "ATFL"
+     ],
+     "hurt": [
+      "ATFL"
+     ],
+     "pin": {
+      "part": "ATFL",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.42,
+     "chart_t": 1.0,
+     "chart_frame": [
+      [-0.15, -0.135, 0.0],
+      [-0.03, 0.095, 0.15]
+     ]
+    }
+   }
+  ],
+  "outro": [
+   "Send this to the friend who keeps rolling their ankle."
+  ],
+  "grid_title": "SPORTS HARDEST ON YOUR ANKLES",
+  "why": "Our ranking basis, said in the video: ankle injuries per 10,000 college athlete-exposures (games and practices), NCAA Injury Surveillance Program, 2009-10 to 2013-14 (Wiersma et al., Injury Epidemiology 2018, Table 2), each sport shown at its highest team rate: men's basketball 16.2, women's soccer 13.9, football 12.4, women's lacrosse 8.3, women's volleyball 8.1. Only 12 sports are in that table, ranks 2 to 4 are close, and high school and non-college play can differ. Basketball: lateral ligament complex injuries were about 80% of ankle injuries in NCAA basketball; the ATFL is on the outside of the ankle and a rolled ankle (inversion) strains it; contact with another player caused 50.4% (women) and 57.6% (men) of those injuries. Soccer: an inward roll can stretch the ligaments on the outside; the CFL joins the heel bone to the fibula. Football: a high ankle sprain is a tear of the ligaments between the tibia and fibula (syndesmosis). Each sport is shown at its highest team rate (men's soccer 13.0 and women's basketball 12.2 are the same sports' other teams). Lacrosse: ankle sprains are common in sports with sharp cuts. Volleyball: landing on an opponent's foot can roll the ankle.",
+  "hashtags": [
+   "#ankle",
+   "#sportsinjury",
+   "#anatomy",
+   "#sportsmedicine",
+   "#basketball"
+  ],
+  "sources": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6119677",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240983",
+   "https://www.orthoinfo.org/en/diseases--conditions/sprained-ankle/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who keeps rolling their ankle 🦶",
+  "music": "ambient-3",
+  "line_gap": 0.32,
+  "type_tail": 0.15,
+  "speed": 1.15,
+  "end_seconds": 1.0,
+  "caption_clear": true,
+  "caption_first": "Top 5 sports hardest on your ankles (our ranking) 😬",
+  "caption_second": "Five sports ranked by college ankle injury rates (12 sports in one NCAA study), with the ankle structure each one hurts and how.",
+  "youtube_title": "Top 5 sports hardest on your ankles (our ranking)"
+ }
+]
