@@ -4245,6 +4245,1158 @@ def _npose(self, t_event, k=None):
 Show.__init__, Show.pose = _ninit, _npose
 # --- end nerves
 
+# --- deep (Dec 22, fmt-types-158 and 159: the premium immersive look, after PR #200's eye; Yashas reviews it). A show's
+# opt-in "deep" block draws a structure in detail, all procedural (no image files), for the "macro" block's flown camera
+# ("flycam") to ride through. Times are the organ block's ("L2+0.5"); [[t, v], ...] keys are eased (mx_pchip).
+#   "bone": {...}   model "longbone" (no atlas file: library() returns nothing and this block builds every part): a long
+#           bone in body metres (z along it, 0 at the break, front -y) with a quarter cut away (the wedge facing -y),
+#           built layer by layer as closed solids (dp_solid): the "Periosteum" (a thin wet membrane), "Compact bone"
+#           (osteon rings and canals on its cut faces), the "Marrow" in the shaft, "Spongy bone upper" (a lattice of
+#           beams) in the top end, "Cartilage" caps, the "Vessels" on the periosteum and the "Marrow vessels" of the nutrient
+#           artery. Every part except the callus is split at the break (dp_crack_z, a jagged line around the shaft):
+#           "<name>" is the lower piece, "<name> upper" the upper one (a "moves" group may carry the upper pieces).
+#           Keys: "crack": [[t, 0-1]] how far the "Crack" has run (a glowing line around the shaft and across both
+#           cut faces), "crack_glow": [[t, w]] its brightness, "grow": [[t, 0-1]] the "Callus" (hematoma, soft and
+#           hard callus in one) swelling out of the break, "stage": [[t, 0-3]] what it is made of (0 blood clot,
+#           1 cartilage, 2 new spongy bone, 3 bone again; the outer ends change first), "remodel": [[t, 0-1]] the bump
+#           shrinking back, "show": {part: [[t, 0/1]]} when a part is on screen, "bleed": [[t, g]] the torn vessel
+#           ends glowing red
+#   "acl": {"part", "femur", "tibia", "fascicles": n, "per": n, "r": m, "twist": degrees, "crimp": [amplitude m,
+#           wavelength m], "tear": {"groups": [t, ...], "at": [u0, u1]}, "load": [[t, 0-1]], "show": [[t, 0/1]],
+#           "graft": {"r": m, "show": [[t, 0-1]]}}   the atlas ligament ("part") redrawn as collagen fibres in twisted
+#           fascicles ("ACL fibres"), each crimped at rest; "load" straightens the crimp and heats them, each tear
+#           group snaps at its time (both ends recoil and fray); the tibial ends follow the tibia's move group (hooks).
+#           With "graft": a tendon graft ("Graft") grows in along the same line.
+#   "bones": {part: [facing parts]}   atlas bones in detail (dp_bone_mat): wet ivory with pores, and glossy articular
+#           cartilage wherever the bone faces another one (within a few mm)
+#   "soft": {part: kind}   other atlas parts in detail: "meniscus" or "ligament" (fibre striations)
+# anatomy/types.py leaves this block out of the 3D cache key when no show has "deep".
+import bisect  # noqa: E402
+
+DP_TH0, DP_TH1 = math.radians(-45), math.radians(225)  # the long bone keeps these angles: the cut-away quarter faces -y
+DP_TIP, DP_SHAFT, DP_HEAD, DP_FLARE0, DP_FLARE1 = 0.198, 0.0135, 0.0255, 0.10, 0.175
+DP_WIN = -0.045  # the cut-away window runs from here up through the top end
+DP_WALL, DP_WALL_END, DP_GAP = 0.0053, 0.0016, 0.0012  # the cortex's thickness in the shaft and the ends; the break's gap
+DP_BONE_PARTS = ("Compact bone", "Compact bone upper", "Marrow", "Marrow upper", "Periosteum", "Periosteum upper",
+                 "Spongy bone upper", "Cartilage", "Cartilage upper", "Vessels", "Vessels upper",
+                 "Marrow vessels", "Marrow vessels upper", "Callus", "Crack")
+_library_deep = library
+
+
+def library(model):
+    if model == "longbone":  # every part is built by the deep block
+        return {}
+    return _library_deep(model)
+
+
+def dp_tri(x):
+    return math.asin(math.sin(x)) * 2 / math.pi
+
+
+def dp_crack_z(th, q=1.0):
+    """The break's height at angle th, q through the wall (0 inside, 1 outside): a jagged, slightly spiral line."""
+    return (0.0034 * math.sin(th + 0.6) + 0.0011 * math.sin(3 * th + 1.7) + 0.0006 * dp_tri(9 * th + 1.1)
+            + 0.00025 * math.sin(23 * th + 2.0) + 0.0005 * math.sin(4.0 * q + 2 * th) * (0.6 + 0.4 * math.sin(5 * th)))
+
+
+class DpProfile:
+    """The long bone's outline (r, z) from tip to tip, sampled by arc length, with its outward normals."""
+
+    def __init__(self):
+        dome = DP_HEAD * 0.9
+        pts = [(max(0.0004, DP_HEAD * math.cos(a)), -DP_FLARE1 + dome * math.sin(a))
+               for a in [-math.pi / 2 + math.pi / 2 * i / 80 for i in range(80)]]  # the bottom dome
+        pts += [(self.r_of(z), z) for z in [-DP_FLARE1 + 2 * DP_FLARE1 * i / 699 for i in range(700)]]
+        pts += [(max(0.0004, DP_HEAD * math.cos(a)), DP_FLARE1 + dome * math.sin(a))
+                for a in [math.pi / 2 * i / 80 for i in range(1, 81)]]
+        self.raw = pts
+        self.s = [0.0]
+        for a, b in zip(pts, pts[1:]):
+            self.s.append(self.s[-1] + math.dist(a, b))
+        self.z = [p[1] for p in pts]
+        self.length = self.s[-1]
+
+    @staticmethod
+    def r_of(z):
+        a = abs(z)
+        if a <= DP_FLARE0:
+            return DP_SHAFT
+        if a >= DP_FLARE1:
+            return DP_HEAD
+        f = smooth((a - DP_FLARE0) / (DP_FLARE1 - DP_FLARE0))
+        return DP_SHAFT + (DP_HEAD - DP_SHAFT) * f ** 1.2
+
+    def at(self, sg):
+        """(r, z, nr, nz) at arc length sg."""
+        sg = min(self.length, max(0.0, sg))
+        hi = min(len(self.s) - 1, max(1, bisect.bisect_right(self.s, sg)))
+        lo = hi - 1
+        f = (sg - self.s[lo]) / max(1e-12, self.s[hi] - self.s[lo])
+        (r0, z0), (r1, z1) = self.raw[lo], self.raw[hi]
+        dr, dz = r1 - r0, z1 - z0
+        n = math.hypot(dr, dz) or 1.0
+        return r0 + dr * f, z0 + dz * f, dz / n, -dr / n
+
+    def s_of_z(self, z):
+        """Arc length where the outline reaches height z (z rises along the outline)."""
+        hi = min(len(self.z) - 1, max(1, bisect.bisect_right(self.z, z)))
+        lo = hi - 1
+        f = (z - self.z[lo]) / max(1e-12, self.z[hi] - self.z[lo])
+        return self.s[lo] + (self.s[hi] - self.s[lo]) * min(1.0, max(0.0, f))
+
+
+def dp_rmul(th, z):
+    """The shaft isn't a perfect tube: a ridge down the back (like the femur's linea aspera) and a slight oval."""
+    shaft = 1 - smooth((abs(z) - DP_FLARE0 * 0.8) / (DP_FLARE1 - DP_FLARE0))
+    d = math.atan2(math.sin(th - math.pi / 2), math.cos(th - math.pi / 2))
+    return 1 + shaft * (0.16 * math.exp(-(d / 0.28) ** 2) + 0.035 * math.cos(2 * (th - 0.4))) \
+        + 0.012 * math.sin(3 * th + z * 40) + 0.006 * math.sin(7 * th - z * 90)
+
+
+def dp_wall(z):
+    a = abs(z)
+    return DP_WALL + (DP_WALL_END - DP_WALL) * smooth((a - DP_FLARE0 * 0.85) / (DP_FLARE1 - DP_FLARE0 * 0.85))
+
+
+def dp_solid_data(nth, ns, nq, keys, mats=(0, 1, 2, 2, 3, 3), th=(DP_TH0, DP_TH1), attrs=None):
+    """A closed solid over (th, s, q) in [th0, th1] x [0, 1] x [0, 1]: keys[0](th, s, q) -> (x, y, z) is its shape,
+    keys[1:] its shape keys (name, function, relative-to name or None). Sides: outer (q 1), inner (q 0), the cut faces
+    (th0, th1), the ends (s 0, s 1), each its material slot (mats); edges between sides are sharp. attrs: {name:
+    f(th, s, q)} per point."""
+    idx, par = {}, []
+    for i in range(nth):
+        for j in range(ns):
+            for k in range(nq):
+                if i in (0, nth - 1) or j in (0, ns - 1) or k in (0, nq - 1):
+                    idx[(i, j, k)] = len(par)
+                    par.append((th[0] + (th[1] - th[0]) * i / (nth - 1), j / (ns - 1), k / (nq - 1),
+                                (i in (0, nth - 1)) + (j in (0, ns - 1)) + (k in (0, nq - 1))))
+    faces, fmat = [], []
+
+    def quads(side, n1, n2, at):
+        for a in range(n1 - 1):
+            for b in range(n2 - 1):
+                faces.append((idx[at(a, b)], idx[at(a + 1, b)], idx[at(a + 1, b + 1)], idx[at(a, b + 1)]))
+                fmat.append(mats[side])
+    quads(0, nth, ns, lambda a, b: (a, b, nq - 1))
+    quads(1, nth, ns, lambda a, b: (a, b, 0))
+    quads(2, ns, nq, lambda a, b: (0, a, b))
+    quads(3, ns, nq, lambda a, b: (nth - 1, a, b))
+    quads(4, nth, nq, lambda a, b: (a, 0, b))
+    quads(5, nth, nq, lambda a, b: (a, ns - 1, b))
+    return {"co": [keys[0](t, s, q) for t, s, q, _ in par], "faces": faces, "mats": fmat,
+            "edge": [p[3] >= 2 for p in par],
+            "keys": [(kn, [fn(t, s, q) for t, s, q, _ in par], rel) for kn, fn, rel in keys[1:]],
+            "attrs": {an: [fn(t, s, q) for t, s, q, _ in par] for an, fn in (attrs or {}).items()}}
+
+
+def dp_solid_obj(name, datas):
+    """One object from dp_solid_data pieces (the same shape keys and attributes in each)."""
+    co, faces, fmat, edge = [], [], [], []
+    keys, attrs = {}, {}
+    for d in datas:
+        off = len(co)
+        co += d["co"]
+        faces += [tuple(i + off for i in f) for f in d["faces"]]
+        fmat += d["mats"]
+        edge += d["edge"]
+        for kn, pts, rel in d["keys"]:
+            keys.setdefault(kn, ([], rel))[0].extend(pts)
+        for an, vals in d["attrs"].items():
+            attrs.setdefault(an, []).extend(vals)
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(co, [], faces)
+    me.polygons.foreach_set("material_index", fmat)
+    me.polygons.foreach_set("use_smooth", [True] * len(faces))
+    sharp = [edge[a] and edge[b] for a, b in (e.vertices for e in me.edges)]
+    at_ = me.attributes.new("sharp_edge", "BOOLEAN", "EDGE")
+    at_.data.foreach_set("value", sharp)
+    for an, vals in attrs.items():
+        a_ = me.attributes.new(an, "FLOAT", "POINT")
+        a_.data.foreach_set("value", vals)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    scene.collection.objects.link(o)
+    if keys:
+        o.shape_key_add(name="Basis", from_mix=False)
+        made = {}
+        for kn, (pts, rel) in keys.items():
+            sk = o.shape_key_add(name=kn, from_mix=False)
+            sk.data.foreach_set("co", [c for p in pts for c in p])
+            if rel:
+                sk.relative_key = made[rel]
+            made[kn] = sk
+    return o
+
+
+def dp_solid(name, nth, ns, nq, keys, mats=(0, 1, 2, 2, 3, 3), th=(DP_TH0, DP_TH1), attrs=None):
+    return dp_solid_obj(name, [dp_solid_data(nth, ns, nq, keys, mats, th, attrs)])
+
+
+def dp_tube(name, pts, radius, seg=10, uv=None):
+    """A closed tube through pts (Vectors) with radius(u) (u 0-1 along); UV x = u (or uv(u)), y around."""
+    n = len(pts)
+    ts = [(pts[min(n - 1, i + 1)] - pts[max(0, i - 1)]).normalized() for i in range(n)]
+    nn = ts[0].orthogonal().normalized()
+    rows, co, uvs = [], [], []
+    for i, (p, t) in enumerate(zip(pts, ts)):
+        if i:
+            nn = (nn - t * nn.dot(t)).normalized()
+        bb = t.cross(nn).normalized()
+        u = i / max(1, n - 1)
+        r = radius(u)
+        rows.append(len(co))
+        for j in range(seg):
+            a = 2 * math.pi * j / seg
+            co.append(p + (nn * math.cos(a) + bb * math.sin(a)) * r)
+    faces, fuv = [], []
+    for i in range(n - 1):
+        for j in range(seg):
+            j2 = (j + 1) % seg
+            faces.append((rows[i] + j, rows[i] + j2, rows[i + 1] + j2, rows[i + 1] + j))
+            u0, u1 = i / max(1, n - 1), (i + 1) / max(1, n - 1)
+            fuv.append(((u0, j / seg), (u0, (j + 1) / seg), (u1, (j + 1) / seg), (u1, j / seg)))
+    c0, c1 = len(co), len(co) + 1
+    co += [pts[0], pts[-1]]
+    for j in range(seg):
+        j2 = (j + 1) % seg
+        faces.append((c0, rows[0] + j2, rows[0] + j))
+        fuv.append(((0, 0.5), (0, 0.5), (0, 0.5)))
+        faces.append((c1, rows[-1] + j, rows[-1] + j2))
+        fuv.append(((1, 0.5), (1, 0.5), (1, 0.5)))
+    if uv:
+        fuv = [tuple((uv(a), b) for a, b in f) for f in fuv]
+    return co, faces, fuv
+
+
+def dp_mesh(name, parts):
+    """One object from [(co, faces, uvs), ...]."""
+    co, faces, uvs = [], [], []
+    for c, f, u in parts:
+        off = len(co)
+        co += [tuple(x) for x in c]
+        faces += [tuple(i + off for i in fc) for fc in f]
+        uvs += u
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(co, [], faces)
+    me.polygons.foreach_set("use_smooth", [True] * len(faces))
+    lay = me.uv_layers.new(name="UVMap")
+    flat = [c for f in uvs for v in f for c in v]
+    lay.data.foreach_set("uv", flat)
+    o = bpy.data.objects.new(name, me)
+    scene.collection.objects.link(o)
+    return o
+
+
+# --- materials (procedural)
+def dp_val(nt, name, v=0.0):
+    n = nt.nodes.new("ShaderNodeValue")
+    n.name = n.label = name
+    n.outputs[0].default_value = v
+    return n.outputs[0]
+
+
+def dp_key(m, name, k, v):
+    node = m.node_tree.nodes[name]
+    node.outputs[0].default_value = v
+    if k is not None:
+        kf(m.node_tree, f'nodes["{name}"].outputs[0].default_value', 0, k, v)
+
+
+def dp_finish(nt, b, col, height, rough, sss, coat, rad, bump_d, sss_rgb=(1.0, 0.4, 0.25)):
+    ao = mx_node(nt, "ShaderNodeAmbientOcclusion", Distance=0.003)
+    nt.links.new(col, ao.inputs["Color"])
+    col = mx_mix(nt, mx_math(nt, "POWER", ao.outputs["AO"], 1.4), mx_mix(nt, 0.5, col, (0, 0, 0)), col)
+    nt.links.new(col, b.inputs["Base Color"])
+    bump = mx_node(nt, "ShaderNodeBump", Strength=0.6, Distance=bump_d * DP_SC)
+    nt.links.new(height, bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    nt.links.new(bump.outputs["Normal"], b.inputs["Coat Normal"])
+    for k_, v in (("Roughness", rough), ("Subsurface Weight", sss), ("Coat Weight", coat)):
+        if isinstance(v, (int, float)):
+            b.inputs[k_].default_value = v
+        else:
+            nt.links.new(v, b.inputs[k_])
+    b.inputs["Subsurface Radius"].default_value = sss_rgb
+    b.inputs["Subsurface Scale"].default_value = rad * DP_SC
+    b.inputs["Coat Roughness"].default_value = 0.06
+
+
+def dp_osteons(nt, co, scale=850.0):
+    """Compact bone in section: osteons (rings of lamellae around a dark central canal, cement lines between), long
+    along z. Returns (colour, height)."""
+    mp = mx_node(nt, "ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (scale, scale, scale * 0.16)
+    nt.links.new(co, mp.inputs["Vector"])
+    vor = mx_node(nt, "ShaderNodeTexVoronoi", Scale=1.0, Randomness=0.85)
+    nt.links.new(mp.outputs[0], vor.inputs["Vector"])
+    edge = mx_node(nt, "ShaderNodeTexVoronoi", Scale=1.0, Randomness=0.85)
+    edge.feature = "DISTANCE_TO_EDGE"
+    nt.links.new(mp.outputs[0], edge.inputs["Vector"])
+    d = vor.outputs["Distance"]
+    rings = mx_math(nt, "MULTIPLY", mx_math(nt, "ADD", mx_math(nt, "SINE", mx_math(nt, "MULTIPLY", d, 52.0)), 1.0), 0.5)
+    rings = mx_math(nt, "POWER", rings, 2.2)
+    canal = mx_smooth(nt, d, 0.13, 0.08)
+    cement = mx_smooth(nt, edge.outputs["Distance"], 0.03, 0.0)
+    fine = mx_node(nt, "ShaderNodeTexNoise", Scale=4000.0, Detail=3.0)
+    nt.links.new(co, fine.inputs["Vector"])
+    col = mx_mix(nt, rings, (0.80, 0.70, 0.54), (0.44, 0.32, 0.21))
+    col = mx_mix(nt, mx_math(nt, "MULTIPLY", fine.outputs["Fac"], 0.35), col, (0.62, 0.52, 0.40))
+    col = mx_mix(nt, mx_math(nt, "MULTIPLY", cement, 0.9), col, (0.36, 0.24, 0.16))
+    col = mx_mix(nt, mx_smooth(nt, d, 0.21, 0.13), col, (0.60, 0.30, 0.22))  # a pink halo around each canal
+    col = mx_mix(nt, canal, col, (0.22, 0.02, 0.02))
+    height = mx_math(nt, "SUBTRACT", mx_math(nt, "MULTIPLY", rings, 0.25),
+                     mx_math(nt, "ADD", mx_math(nt, "MULTIPLY", canal, 1.0), mx_math(nt, "MULTIPLY", cement, 0.5)))
+    return col, height
+
+
+def dp_cortex_mats(tag):
+    """[outer surface, inner surface, cut faces, broken ends] of compact bone."""
+    out = []
+    for kind in ("outer", "inner", "cut", "break"):
+        m, nt, b = mx_new(f"{tag}:{kind}")
+        co = mx_coord(nt)
+        if kind in ("cut", "break"):
+            col, h = dp_osteons(nt, co)
+            if kind == "break":  # torn, rough, blood in it
+                big = mx_node(nt, "ShaderNodeTexNoise", Scale=700.0, Detail=6.0, Roughness=0.7)
+                nt.links.new(co, big.inputs["Vector"])
+                col = mx_mix(nt, mx_math(nt, "MULTIPLY", big.outputs["Fac"], 0.75), col, (0.45, 0.06, 0.05))
+                h = mx_math(nt, "ADD", h, mx_math(nt, "MULTIPLY", big.outputs["Fac"], 2.0))
+            dp_finish(nt, b, col, h, 0.42, 0.12, 0.45, 0.0012, 0.00012)
+        else:
+            vor = mx_node(nt, "ShaderNodeTexVoronoi", Scale=1500.0)
+            nt.links.new(co, vor.inputs["Vector"])
+            pore = mx_smooth(nt, vor.outputs["Distance"], 0.16, 0.05)
+            nz = mx_node(nt, "ShaderNodeTexNoise", Scale=300.0, Detail=5.0)
+            nt.links.new(co, nz.inputs["Vector"])
+            base = (0.80, 0.70, 0.55) if kind == "outer" else (0.62, 0.36, 0.28)
+            col = mx_mix(nt, mx_math(nt, "MULTIPLY", nz.outputs["Fac"], 0.6), base, tuple(x * 0.82 for x in base))
+            col = mx_mix(nt, mx_math(nt, "MULTIPLY", pore, 0.85), col, (0.36, 0.10, 0.08))
+            h = mx_math(nt, "SUBTRACT", nz.outputs["Fac"], mx_math(nt, "MULTIPLY", pore, 1.2))
+            dp_finish(nt, b, col, h, 0.5 if kind == "outer" else 0.65, 0.15, 0.25, 0.0012, 0.0001)
+        out.append(m)
+    return out
+
+
+def dp_marrow_mat(tag):
+    """Yellow marrow: fat cells with red streaks of blood vessels between, soft light inside it."""
+    m, nt, b = mx_new(tag)
+    co = mx_coord(nt)
+    vor = mx_node(nt, "ShaderNodeTexVoronoi", Scale=1300.0, Randomness=1.0)
+    nt.links.new(co, vor.inputs["Vector"])
+    edge = mx_node(nt, "ShaderNodeTexVoronoi", Scale=1300.0, Randomness=1.0)
+    edge.feature = "DISTANCE_TO_EDGE"
+    nt.links.new(co, edge.inputs["Vector"])
+    streak = mx_node(nt, "ShaderNodeTexNoise", Scale=180.0, Detail=6.0, Roughness=0.65)
+    nt.links.new(co, streak.inputs["Vector"])
+    red = mx_smooth(nt, streak.outputs["Fac"], 0.50, 0.66)
+    cellc = mx_mix(nt, vor.outputs["Distance"], (0.92, 0.58, 0.10), (0.80, 0.42, 0.06))
+    col = mx_mix(nt, mx_smooth(nt, edge.outputs["Distance"], 0.07, 0.0), cellc, (0.55, 0.16, 0.05))
+    col = mx_mix(nt, mx_math(nt, "MULTIPLY", red, 0.95), col, (0.45, 0.03, 0.03))
+    h = mx_math(nt, "ADD", mx_math(nt, "MULTIPLY", mx_smooth(nt, edge.outputs["Distance"], 0.0, 0.12), 1.0),
+                mx_math(nt, "MULTIPLY", red, -0.3))
+    dp_finish(nt, b, col, h, 0.3, 0.6, 0.7, 0.002, 0.00018, (1.0, 0.55, 0.25))
+    return m
+
+
+def dp_membrane_mat(tag):
+    """The periosteum: a thin, wet, whitish-pink membrane with fibres running along the bone."""
+    m, nt, b = mx_new(tag)
+    co = mx_coord(nt)
+    mp = mx_node(nt, "ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (1.0, 1.0, 0.12)  # fibres running along the bone
+    nt.links.new(co, mp.inputs["Vector"])
+    fib = mx_node(nt, "ShaderNodeTexNoise", Scale=2600.0, Detail=3.0, Roughness=0.5)
+    nt.links.new(mp.outputs[0], fib.inputs["Vector"])
+    nz = mx_node(nt, "ShaderNodeTexNoise", Scale=140.0, Detail=5.0)
+    nt.links.new(co, nz.inputs["Vector"])
+    cap = mx_node(nt, "ShaderNodeTexVoronoi", Scale=420.0)
+    nt.links.new(co, cap.inputs["Vector"])
+    caps = mx_smooth(nt, cap.outputs["Distance"], 0.05, 0.0)  # tiny capillary dots
+    col = mx_mix(nt, mx_smooth(nt, fib.outputs["Fac"], 0.4, 0.7), (0.80, 0.52, 0.46), (0.93, 0.74, 0.66))
+    col = mx_mix(nt, mx_smooth(nt, nz.outputs["Fac"], 0.45, 0.75), col, (0.74, 0.36, 0.34))
+    col = mx_mix(nt, mx_math(nt, "MULTIPLY", caps, 0.6), col, (0.55, 0.08, 0.08))
+    h = mx_math(nt, "ADD", mx_math(nt, "MULTIPLY", fib.outputs["Fac"], 0.5), mx_math(nt, "MULTIPLY", nz.outputs["Fac"], 0.6))
+    dp_finish(nt, b, col, h, 0.32, 0.6, 0.9, 0.0016, 0.00004, (1.0, 0.45, 0.35))
+    return m
+
+
+def dp_glossy(tag, rgb, rgb2, sss, rough, coat, scale=600.0, stripes=None):
+    """Smooth wet tissue (cartilage, a meniscus, a vessel): two tones, fine noise, optional stripes (a ligament's
+    fibres) from the UV map's x (along) or along an object axis."""
+    m, nt, b = mx_new(tag)
+    co = mx_coord(nt)
+    nz = mx_node(nt, "ShaderNodeTexNoise", Scale=scale, Detail=4.0)
+    nt.links.new(co, nz.inputs["Vector"])
+    col = mx_mix(nt, mx_smooth(nt, nz.outputs["Fac"], 0.35, 0.7), rgb, rgb2)
+    h = nz.outputs["Fac"]
+    if stripes:
+        wv = mx_node(nt, "ShaderNodeTexWave", Scale=stripes, Distortion=3.0, **{"Detail": 3.0})
+        wv.bands_direction = "X"
+        nt.links.new(co, wv.inputs["Vector"])
+        col = mx_mix(nt, mx_math(nt, "MULTIPLY", wv.outputs["Fac"], 0.3), col, tuple(x * 0.8 for x in rgb2))
+        h = mx_math(nt, "ADD", h, wv.outputs["Fac"])
+    dp_finish(nt, b, col, h, rough, sss, coat, 0.0015, 0.00008, (1.0, 0.5, 0.35))
+    return m
+
+
+def dp_vessel_mat(tag, rgb=(0.42, 0.015, 0.02)):
+    m = dp_glossy(tag, rgb, tuple(x * 0.6 for x in rgb), 0.3, 0.25, 0.9, 900.0)
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Emission Color"].default_value = (1.0, 0.12, 0.06, 1)
+    nt.links.new(dp_val(nt, "BL"), b.inputs["Emission Strength"])  # torn ends bleeding: keyed glow
+    return m
+
+
+def dp_callus_mats(tag):
+    """[outer surface, cut faces] of the callus: what it's made of follows Value "ST" (0 blood clot, 1 cartilage,
+    2 new spongy bone, 3 bone), the ends ahead of the middle (point attribute "dn": 0 in the break, 1 at the ends)."""
+    out = []
+    for kind in ("out", "cut"):
+        m, nt, b = mx_new(f"{tag}:{kind}")
+        co = mx_coord(nt)
+        st = dp_val(nt, "ST")
+        dn = nt.nodes.new("ShaderNodeAttribute")
+        dn.attribute_name = "dn"
+        ls = mx_math(nt, "ADD", st, mx_math(nt, "MULTIPLY", mx_math(nt, "SUBTRACT", dn.outputs["Fac"], 0.45), 0.9))
+        clot_n = mx_node(nt, "ShaderNodeTexNoise", Scale=900.0, Detail=6.0, Roughness=0.7)
+        nt.links.new(co, clot_n.inputs["Vector"])
+        clot = mx_mix(nt, mx_smooth(nt, clot_n.outputs["Fac"], 0.4, 0.75), (0.16, 0.006, 0.01), (0.34, 0.015, 0.02))
+        wv = mx_node(nt, "ShaderNodeTexWave", Scale=600.0, Distortion=8.0, **{"Detail": 4.0})
+        nt.links.new(co, wv.inputs["Vector"])
+        soft = mx_mix(nt, mx_math(nt, "MULTIPLY", wv.outputs["Fac"], 0.4), (0.70, 0.78, 0.84), (0.86, 0.90, 0.93))
+        vor = mx_node(nt, "ShaderNodeTexVoronoi", Scale=900.0, Randomness=1.0)
+        nt.links.new(co, vor.inputs["Vector"])
+        pores = mx_smooth(nt, vor.outputs["Distance"], 0.42, 0.22)
+        hard = mx_mix(nt, mx_math(nt, "MULTIPLY", pores, 0.85), (0.82, 0.70, 0.52), (0.48, 0.16, 0.10))
+        if kind == "cut":
+            final, fh = dp_osteons(nt, co)
+        else:
+            fz = mx_node(nt, "ShaderNodeTexWave", Scale=420.0, Distortion=5.0, **{"Detail": 4.0})
+            fz.bands_direction = "Z"
+            nt.links.new(co, fz.inputs["Vector"])
+            final = mx_mix(nt, mx_math(nt, "MULTIPLY", fz.outputs["Fac"], 0.35), (0.86, 0.66, 0.60), (0.95, 0.80, 0.74))
+            fh = fz.outputs["Fac"]
+        f1, f2, f3 = mx_smooth(nt, ls, 0.55, 1.0), mx_smooth(nt, ls, 1.55, 2.0), mx_smooth(nt, ls, 2.55, 3.0)
+        col = mx_mix(nt, f3, mx_mix(nt, f2, mx_mix(nt, f1, clot, soft), hard), final)
+        h = mx_mix(nt, f3, mx_mix(nt, f2, mx_mix(nt, f1, clot_n.outputs["Fac"], wv.outputs["Fac"]),
+                                   mx_math(nt, "MULTIPLY", pores, -1.5)), fh)
+        sep = nt.nodes.new("ShaderNodeRGBToBW")
+        nt.links.new(h, sep.inputs[0])
+        rough = mx_math(nt, "ADD", 0.12, mx_math(nt, "MULTIPLY", f2, 0.4))
+        coat = mx_math(nt, "SUBTRACT", 1.0, mx_math(nt, "MULTIPLY", f2, 0.6))
+        dp_finish(nt, b, col, sep.outputs[0], rough, mx_math(nt, "ADD", 0.12, mx_math(nt, "MULTIPLY", f1, 0.3)), coat, 0.0015,
+                  0.00012, (1.0, 0.35, 0.25))
+        out.append(m)
+    return out
+
+
+def dp_crack_mat(tag):
+    """The crack running: hot light along the line up to Value "P" (UV x: how far along), Value "E" its brightness."""
+    m, nt, b = mx_new(tag)
+    uv = mx_coord(nt, "UV")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(uv, sep.inputs[0])
+    p = dp_val(nt, "P")
+    nt.links.new(mx_math(nt, "LESS_THAN", sep.outputs["X"], p), b.inputs["Alpha"])
+    b.inputs["Base Color"].default_value = (0.2, 0.05, 0.02, 1)
+    b.inputs["Emission Color"].default_value = (1.0, 0.62, 0.30, 1)
+    head = mx_smooth(nt, mx_math(nt, "SUBTRACT", p, sep.outputs["X"]), 0.06, 0.0)  # brighter at the running tip
+    nt.links.new(mx_math(nt, "MULTIPLY", mx_math(nt, "MULTIPLY", dp_val(nt, "E"), 0.22), mx_math(nt, "ADD", 1.0, mx_math(nt, "MULTIPLY", head, 3.0))),
+                 b.inputs["Emission Strength"])
+    m.surface_render_method = "DITHERED"
+    return m
+
+
+def dp_spongy_mat(tag):
+    m = dp_glossy(tag, (0.84, 0.74, 0.58), (0.70, 0.56, 0.42), 0.25, 0.4, 0.4, 2500.0)
+    return m
+
+
+def dp_bone_mat(tag, cart_attr=True):
+    """An atlas bone in detail: warm ivory with pores and fine noise; glossy blue-white articular cartilage where the
+    point attribute "cart" is 1 (faces another bone)."""
+    m, nt, b = mx_new(tag)
+    co = mx_coord(nt)
+    vor = mx_node(nt, "ShaderNodeTexVoronoi", Scale=1200.0)
+    nt.links.new(co, vor.inputs["Vector"])
+    pore = mx_smooth(nt, vor.outputs["Distance"], 0.13, 0.04)
+    nz = mx_node(nt, "ShaderNodeTexNoise", Scale=220.0, Detail=6.0, Roughness=0.6)
+    nt.links.new(co, nz.inputs["Vector"])
+    col = mx_mix(nt, mx_smooth(nt, nz.outputs["Fac"], 0.3, 0.75), (0.68, 0.57, 0.42), (0.60, 0.48, 0.34))
+    col = mx_mix(nt, mx_math(nt, "MULTIPLY", pore, 0.35), col, (0.50, 0.34, 0.26))
+    h = mx_math(nt, "SUBTRACT", mx_math(nt, "MULTIPLY", nz.outputs["Fac"], 0.5), mx_math(nt, "MULTIPLY", pore, 0.6))
+    rough, coat, sss = 0.5, 0.2, 0.15
+    if cart_attr:
+        at = nt.nodes.new("ShaderNodeAttribute")
+        at.attribute_name = "cart"
+        c = mx_smooth(nt, at.outputs["Fac"], 0.05, 0.6)
+        col = mx_mix(nt, c, col, (0.62, 0.72, 0.80))
+        h = mx_mix(nt, c, h, (0.5, 0.5, 0.5))
+        sep = nt.nodes.new("ShaderNodeRGBToBW")
+        nt.links.new(h, sep.inputs[0])
+        h = sep.outputs[0]
+        rough = mx_math(nt, "SUBTRACT", 0.5, mx_math(nt, "MULTIPLY", c, 0.32))
+        coat = mx_math(nt, "ADD", 0.2, mx_math(nt, "MULTIPLY", c, 0.7))
+        sss = mx_math(nt, "ADD", 0.15, mx_math(nt, "MULTIPLY", c, 0.35))
+    dp_finish(nt, b, col, h, rough, sss, coat, 0.0015, 0.00012)
+    return m
+
+
+def dp_fibre_mat(tag):
+    """Collagen fibres: glossy cream with fine crimp bands along them (UV x); Value "S" heats them under load (orange
+    glow), "R" reddens their torn ends (UV y: how near the tear)."""
+    m, nt, b = mx_new(tag)
+    uv = mx_coord(nt, "UV")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(uv, sep.inputs[0])
+    band = mx_math(nt, "MULTIPLY", mx_math(nt, "ADD", mx_math(nt, "SINE", mx_math(nt, "MULTIPLY", sep.outputs["X"], 260.0)), 1.0), 0.5)
+    co = mx_coord(nt)
+    nz = mx_node(nt, "ShaderNodeTexNoise", Scale=1500.0, Detail=3.0)
+    nt.links.new(co, nz.inputs["Vector"])
+    col = mx_mix(nt, mx_math(nt, "MULTIPLY", band, 0.4), (0.80, 0.72, 0.56), (0.60, 0.50, 0.36))
+    col = mx_mix(nt, mx_math(nt, "MULTIPLY", nz.outputs["Fac"], 0.3), col, (0.70, 0.62, 0.52))
+    s = dp_val(nt, "S")
+    r = dp_val(nt, "R")
+    near = mx_smooth(nt, sep.outputs["Y"], 0.12, 0.0)
+    col = mx_mix(nt, mx_math(nt, "MULTIPLY", near, r), col, (0.62, 0.10, 0.08))
+    b.inputs["Emission Color"].default_value = (1.0, 0.42, 0.12, 1)
+    nt.links.new(mx_math(nt, "MULTIPLY", s, 3.5), b.inputs["Emission Strength"])
+    dp_finish(nt, b, col, mx_math(nt, "ADD", band, nz.outputs["Fac"]), 0.3, 0.35, 0.6, 0.0008, 0.00003, (1.0, 0.6, 0.45))
+    return m
+
+
+def dp_reveal_mat(tag, rgb, rgb2):
+    """A tendon graft: glossy with stripes along it, shown up to Value "P" along it (UV x), Value "G" a soft glow."""
+    m = dp_glossy(tag, rgb, rgb2, 0.35, 0.3, 0.7, 1200.0)
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    uv = mx_coord(nt, "UV")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(uv, sep.inputs[0])
+    wv = mx_math(nt, "MULTIPLY", mx_math(nt, "ADD", mx_math(nt, "SINE", mx_math(nt, "MULTIPLY", sep.outputs["Y"], 90.0)), 1.0), 0.5)
+    nt.links.new(mx_math(nt, "LESS_THAN", sep.outputs["X"], dp_val(nt, "P")), b.inputs["Alpha"])
+    b.inputs["Emission Color"].default_value = (1.0, 0.78, 0.42, 1)
+    nt.links.new(mx_math(nt, "MULTIPLY", dp_val(nt, "G"), mx_math(nt, "ADD", 0.6, mx_math(nt, "MULTIPLY", wv, 0.4))),
+                 b.inputs["Emission Strength"])
+    m.surface_render_method = "DITHERED"
+    return m
+
+
+# --- the long bone (fmt-types-158)
+def dp_lattice(name, zs, sign, seed, cut_r):
+    """Spongy bone: beams between nearby points filling the bone's ends inside the cortex (zs: [z0, z1] of |z|),
+    thinning out toward the marrow cavity; points inside the kept angles only."""
+    rng = random.Random(seed)
+    prof = DP_PROF
+    pts, cell = [], 0.0026
+    grid = {}
+    tries = 0
+    while tries < 60000:
+        tries += 1
+        z = rng.uniform(*zs)
+        dens = smooth((z - zs[0]) / 0.035)
+        if rng.random() > 0.25 + 0.75 * dens:
+            continue
+        sgz = prof.s_of_z(sign * z) if abs(z) < DP_FLARE1 else None
+        if sgz is None:  # the dome: the inner radius from the outline at this height
+            a = (z - DP_FLARE1) / (DP_HEAD * 0.9)
+            if a >= 0.97:
+                continue
+            r_out = DP_HEAD * math.sqrt(max(0.0, 1 - a * a))
+        else:
+            r_out = prof.at(sgz)[0]
+        r_in = r_out - dp_wall(sign * z) - 0.0005
+        if r_in < 0.002:
+            continue
+        r = r_in * math.sqrt(rng.random())
+        th = rng.uniform(DP_TH0 + 0.03, DP_TH1 - 0.03)
+        p = Vector((r * math.cos(th), r * math.sin(th), sign * z))
+        key = tuple(int(c // cell) for c in p)
+        if any((p - o).length < cell * 0.95 for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)
+               for o in grid.get((key[0] + dx, key[1] + dy, key[2] + dz), ())):
+            continue
+        grid.setdefault(key, []).append(p)
+        pts.append(p)
+    kd = kdtree.KDTree(len(pts))
+    for i, p in enumerate(pts):
+        kd.insert(p, i)
+    kd.balance()
+    edges = set()
+    for i, p in enumerate(pts):
+        for q, j, d in kd.find_n(p, 5)[1:]:
+            if d < cell * 1.9:
+                mid = (p + q) / 2
+                th = math.atan2(mid.y, mid.x)
+                if th < DP_TH0 - 0.0:
+                    th += 2 * math.pi
+                if DP_TH0 <= th <= DP_TH1 or mid.xy.length < 0.001:
+                    edges.add((min(i, j), max(i, j)))
+    parts = []
+    for i, j in edges:
+        a, b = pts[i], pts[j]
+        r0 = 0.00028 + 0.00018 * rng.random()
+        bend = (b - a).orthogonal().normalized() * (b - a).length * 0.08 * rng.uniform(-1, 1)
+        line = [a.lerp(b, f) + bend * math.sin(math.pi * f) for f in (0, 0.25, 0.5, 0.75, 1)]
+        parts.append(dp_tube(name, line, lambda u, r0=r0: r0 * (1.45 - 0.9 * math.sin(math.pi * u)), seg=6))
+    for p in pts:  # the joints: small knots where beams meet
+        r = 0.00042 + 0.0002 * rng.random()
+        bm = bmesh.new()
+        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r)
+        co = [tuple(v.co + p) for v in bm.verts]
+        faces = [tuple(v.index for v in f.verts) for f in bm.faces]
+        bm.free()
+        parts.append((co, faces, [tuple((0.5, 0.5) for _ in f) for f in faces]))
+    return dp_mesh(name, parts)
+
+
+def dp_bone_build(sh, bs, tag):
+    """Every part of the long bone, in body metres; returns {name: object} and the callus/crack handles."""
+    prof = DP_PROF
+    out = {}
+    S_end = prof.length
+
+    TH_ALL = (DP_TH0 - math.pi / 2, DP_TH1)  # below the window the bone is whole (all the way round)
+    za = DP_WIN  # the cut-away window's floor: a cross-section of the whole shaft shows there
+
+    def zfix(z):
+        return lambda th, q: z
+
+    def cortex(zlo, zhi):
+        """Compact bone between heights zlo(th, q) and zhi(th, q) (None: the bone's tip)."""
+        def pos(th, s, q):
+            z0, z1 = (zlo(th, q) if zlo else None), (zhi(th, q) if zhi else None)
+            s0 = 0.0 if z0 is None else prof.s_of_z(z0)
+            s1 = S_end if z1 is None else prof.s_of_z(z1)
+            r, z, nr, nz = prof.at(s0 + (s1 - s0) * s)
+            T_ = dp_wall(z)
+            ro, ri, zi = r * dp_rmul(th, z), max(0.0003, r - nr * T_), z - nz * T_
+            rr, zz = ri + (ro - ri) * q, zi + (z - zi) * q
+            if s == 0.0 and z0 is not None:
+                zz = z0
+            if s == 1.0 and z1 is not None:
+                zz = z1
+            return (rr * math.cos(th), rr * math.sin(th), zz)
+        return pos
+    crack = lambda th, q: dp_crack_z(th, q)  # noqa: E731
+    mats_c = dp_cortex_mats(f"{tag}:cortex")
+    out["Compact bone"] = dp_solid_obj(f"{tag}:Compact bone", [
+        dp_solid_data(220, 120, 9, [cortex(None, zfix(za))], (0, 1, 2, 2, 0, 2), TH_ALL),
+        dp_solid_data(150, 60, 9, [cortex(zfix(za), crack)], (0, 1, 2, 2, 2, 3))])
+    out["Compact bone upper"] = dp_solid(f"{tag}:Compact bone upper", 150, 230, 9, [cortex(crack, None)],
+                                         mats=(0, 1, 2, 2, 3, 0))
+    for n in ("Compact bone", "Compact bone upper"):
+        for m in mats_c:
+            out[n].data.materials.append(m)
+    z_m = DP_FLARE0 + 0.015  # the marrow cavity's ends
+
+    def marrow(zlo, zhi):
+        def pos(th, s, q):
+            z0, z1 = zlo(th, 0.0), zhi(th, 0.0)
+            z = z0 + (z1 - z0) * s
+            r_in = DP_PROF.r_of(z) - dp_wall(z) - 0.00008
+            end = smooth((z_m - abs(z)) / 0.018) ** 0.5
+            r = 0.0003 + (max(0.0006, r_in * end) - 0.0003) * q
+            return (r * math.cos(th), r * math.sin(th), z)
+        return pos
+    mm = dp_marrow_mat(f"{tag}:marrow")
+    out["Marrow"] = dp_solid_obj(f"{tag}:Marrow", [
+        dp_solid_data(160, 40, 8, [marrow(zfix(-z_m), zfix(za))], (0, 0, 0, 0, 0, 0), TH_ALL),
+        dp_solid_data(110, 40, 8, [marrow(zfix(za), crack)], (0, 0, 0, 0, 0, 0))])
+    out["Marrow upper"] = dp_solid(f"{tag}:Marrow upper", 110, 120, 8, [marrow(crack, zfix(z_m))])
+    for n in ("Marrow", "Marrow upper"):
+        out[n].data.materials.append(mm)
+    z_p = DP_FLARE1 + 0.004  # the periosteum stops where the cartilage starts
+
+    def membrane(zlo, zhi, torn_lo=False, torn_hi=False):
+        def pos(th, s, q):
+            s0, s1 = prof.s_of_z(zlo(th, 1.0)), prof.s_of_z(zhi(th, 1.0))
+            r, z, nr, nz = prof.at(s0 + (s1 - s0) * s)
+            ro = r * dp_rmul(th, z)
+            d = 0.00004 + 0.00055 * q
+            if (torn_hi and s > 0.999) or (torn_lo and s < 0.001):  # its torn edge, ragged
+                d *= 0.6 + 0.4 * math.sin(th * 37)
+            rr = ro + nr * d
+            return (rr * math.cos(th), rr * math.sin(th), z + nz * d)
+        return pos
+    pm = dp_membrane_mat(f"{tag}:periosteum")
+    th_p = (DP_TH0 + 0.05, DP_TH1 - 0.05)
+    out["Periosteum"] = dp_solid_obj(f"{tag}:Periosteum", [
+        dp_solid_data(220, 120, 3, [membrane(zfix(-z_p), zfix(za - 0.0008))], (0, 0, 0, 0, 0, 0), TH_ALL),
+        dp_solid_data(150, 60, 3, [membrane(zfix(za + 0.0012), lambda th, q: dp_crack_z(th, 1.0) - 0.0003, torn_hi=True)],
+                      (0, 0, 0, 0, 0, 0), th_p)])
+    out["Periosteum upper"] = dp_solid(f"{tag}:Periosteum upper", 150, 220, 3,
+                                       [membrane(lambda th, q: dp_crack_z(th, 1.0) + 0.0003, zfix(z_p), torn_lo=True)], th=th_p)
+    for n in ("Periosteum", "Periosteum upper"):
+        out[n].data.materials.append(pm)
+
+    def cartilage(lower):
+        def pos(th, s, q):
+            sa = prof.s_of_z(DP_FLARE1 - 0.004)
+            s0, s1 = (0.0, prof.length - sa) if lower else (sa, prof.length)
+            sg = s0 + (s1 - s0) * s
+            r, z, nr, nz = prof.at(sg)
+            edge = smooth(((prof.length - sa) - (sg if lower else prof.length - sg)) / 0.006)
+            d = -0.0002 + 0.0024 * q * edge
+            ro = r * dp_rmul(th, z) + nr * d
+            return (ro * math.cos(th), ro * math.sin(th), z + nz * d)
+        return pos
+    cm = dp_glossy(f"{tag}:cartilage", (0.74, 0.80, 0.86), (0.62, 0.70, 0.78), 0.45, 0.18, 0.9, 500.0)
+    for lower, n in ((True, "Cartilage"), (False, "Cartilage upper")):
+        o = dp_solid(f"{tag}:{n}", 150 if not lower else 200, 50, 3, [cartilage(lower)], th=TH_ALL if lower else (DP_TH0, DP_TH1))
+        o.data.materials.append(cm)
+        out[n] = o
+    sm = dp_spongy_mat(f"{tag}:spongy")
+    o = dp_lattice(f"{tag}:Spongy bone upper", (DP_FLARE0 - 0.002, DP_FLARE1 + DP_HEAD * 0.82), 1, 7, 0)
+    o.data.materials.append(sm)
+    out["Spongy bone upper"] = o  # (the lower end is never cut open: no lattice drawn there)
+    # vessels on the periosteum (split at the break) and the nutrient artery's branches in the marrow
+    rng = random.Random(5)
+    lo_v, up_v = [], []
+
+    def on_bone(th, z, lift):
+        s_ = prof.s_of_z(max(-z_p, min(z_p, z)))
+        r, zz, nr, nz = prof.at(s_)
+        rr = r * dp_rmul(th, zz) + nr * lift
+        return Vector((rr * math.cos(th), rr * math.sin(th), zz + nz * lift))
+    for v in range(14):
+        th0 = DP_TH0 + 0.2 + (DP_TH1 - DP_TH0 - 0.4) * (v + 0.5) / 14 + rng.uniform(-0.06, 0.06)
+        rad = rng.uniform(0.00018, 0.00036)
+        ph, amp = rng.uniform(0, 6.28), rng.uniform(0.04, 0.12)
+        zs = [-0.16 + 0.32 * i / 400 for i in range(401)]
+        path = [(th0 + amp * math.sin(z * 38 + ph) + 0.03 * math.sin(z * 140 + ph * 2), z) for z in zs]
+        for side in (True, False):
+            seg_ = [(t, z) for t, z in path if (z < dp_crack_z(t) - 0.0007 if side else z > dp_crack_z(t) + 0.0007)]
+            if len(seg_) > 3:
+                pts = [on_bone(t, z, 0.00066 + rad * 0.55) for t, z in seg_]
+                (lo_v if side else up_v).append(dp_tube("v", pts, lambda u, r=rad: r * (0.85 + 0.15 * math.sin(u * 40)), seg=10))
+        for b_ in range(5):  # side branches
+            zb = rng.uniform(-0.15, 0.15)
+            if abs(zb) < 0.01:
+                continue
+            tb = th0 + amp * math.sin(zb * 38 + ph)
+            dirn = rng.choice((-1, 1))
+            br = [(tb + dirn * 0.22 * f + 0.05 * math.sin(f * 9), zb + 0.012 * f * rng.uniform(-1, 1)) for f in
+                  [i / 30 for i in range(31)]]
+            pts = [on_bone(t, z, 0.00066 + rad * 0.35) for t, z in br]
+            side = zb < dp_crack_z(tb)
+            (lo_v if side else up_v).append(dp_tube("b", pts, lambda u, r=rad: r * 0.55 * (1 - 0.6 * u), seg=8))
+    art = dp_vessel_mat(f"{tag}:vessel")
+    for n, parts_ in (("Vessels", lo_v), ("Vessels upper", up_v)):
+        o = dp_mesh(f"{tag}:{n}", parts_)
+        o.data.materials.append(art)
+        out[n] = o
+    lo_m, up_m = [], []
+    for th_c in (DP_TH0 + 0.012, DP_TH1 - 0.012):  # the nutrient artery's branches, along each cut face of the marrow
+        for sgn in (-1, 1):
+            zs = [z for z in (sgn * (0.002 + 0.11 * i / 200) for i in range(201)) if z > DP_WIN + 0.0015]
+            pts = [Vector(((DP_RI * (0.45 + 0.12 * math.sin(z * 60))) * math.cos(th_c + 0.004 * math.sin(z * 300)),
+                           (DP_RI * (0.45 + 0.12 * math.sin(z * 60))) * math.sin(th_c + 0.004 * math.sin(z * 300)), z))
+                   for z in zs]
+            keep = [p for p in pts if abs(p.z - dp_crack_z(th_c, 0.0)) > 0.0008]
+            lo, up = [p for p in keep if p.z < dp_crack_z(th_c, 0.0)], [p for p in keep if p.z > dp_crack_z(th_c, 0.0)]
+            for grp, seg_ in ((lo_m, lo), (up_m, up)):
+                if len(seg_) > 3:
+                    grp.append(dp_tube("m", seg_, lambda u: 0.00042, seg=10))
+    for n, parts_ in (("Marrow vessels", lo_m), ("Marrow vessels upper", up_m)):
+        o = dp_mesh(f"{tag}:{n}", parts_)
+        o.data.materials.append(art)
+        out[n] = o
+    # the callus: outside the shaft, inside the cavity and in the gap, one object; shape keys "grow" and "remodel"
+    L, bulge, fill = 0.017, 0.0058, 0.92
+
+    def ext(Lh, bg):
+        def pos(th, s, q):
+            d = 2 * s - 1
+            zc = dp_crack_z(th, 1.0)
+            z = zc + d * Lh
+            bump = math.cos(math.pi * d / 2) ** 2
+            rb = DP_PROF.r_of(z) * dp_rmul(th, z)
+            lump = 1 + 0.22 * math.sin(th * 7 + z * 500) * math.sin(th * 3 - z * 230)
+            r = rb - 0.0002 + (0.001 + bg * bump * lump) * q
+            return (r * math.cos(th), r * math.sin(th), z)
+        return pos
+
+    def inner(Lh, fl):
+        def pos(th, s, q):
+            d = 2 * s - 1
+            z = dp_crack_z(th, 0.0) + d * Lh
+            bump = math.cos(math.pi * d / 2) ** 2
+            ri = DP_PROF.r_of(z) - dp_wall(z)
+            r = ri * (1 - fl * bump) + (ri + 0.0002 - ri * (1 - fl * bump)) * q
+            return (r * math.cos(th), r * math.sin(th), z)
+        return pos
+
+    def gap(g):
+        def pos(th, s, q):
+            ri = DP_PROF.r_of(0.0) - dp_wall(0.0)
+            r = ri - 0.0001 + (DP_PROF.r_of(0.0) * dp_rmul(th, 0.0) - ri + 0.0002) * q
+            zc = dp_crack_z(th, q)
+            return (r * math.cos(th), r * math.sin(th), zc - 0.0001 + (g + 0.0002) * s)
+        return pos
+    th_c = (DP_TH0 - 0.026, DP_TH1 + 0.026)
+    dn = lambda t, s, q: abs(2 * s - 1)  # noqa: E731
+    callus = dp_solid_obj(f"{tag}:Callus", [
+        dp_solid_data(150, 60, 4, [ext(0.0018, 0.0), ("grow", ext(L, bulge), None), ("remodel", ext(L, 0.0), "grow")],
+                      (0, 0, 1, 1, 0, 0), th_c, {"dn": dn}),
+        dp_solid_data(110, 50, 4, [inner(0.0018, 0.03), ("grow", inner(L * 0.8, fill), None),
+                                   ("remodel", inner(L * 0.8, 0.0), "grow")], (0, 0, 1, 1, 0, 0), th_c, {"dn": dn}),
+        dp_solid_data(150, 4, 6, [gap(DP_GAP), ("grow", gap(DP_GAP), None), ("remodel", gap(0.0), "grow")],
+                      (0, 0, 1, 1, 0, 0), th_c, {"dn": lambda t, s, q: 0.0})])
+    for m in dp_callus_mats(f"{tag}:callus"):
+        callus.data.materials.append(m)
+    out["Callus"] = callus
+    # the crack: across the first cut face, around the shaft, back across the other cut face
+    line = [Vector((r_ * math.cos(DP_TH0), r_ * math.sin(DP_TH0), dp_crack_z(DP_TH0, (r_ - DP_RI) / (DP_SHAFT - DP_RI))))
+            for r_ in [DP_RI + (DP_SHAFT + 0.0007 - DP_RI) * i / 20 for i in range(21)]]
+    line += [on_bone(DP_TH0 + (DP_TH1 - DP_TH0) * i / 600, dp_crack_z(DP_TH0 + (DP_TH1 - DP_TH0) * i / 600), 0.0007)
+             for i in range(601)]
+    line += [Vector((r_ * math.cos(DP_TH1), r_ * math.sin(DP_TH1), dp_crack_z(DP_TH1, (r_ - DP_RI) / (DP_SHAFT - DP_RI))))
+             for r_ in [DP_SHAFT + 0.0007 - (DP_SHAFT + 0.0007 - DP_RI) * i / 20 for i in range(21)]]
+    crack = dp_mesh(f"{tag}:Crack", [dp_tube("c", line, lambda u: 0.00032, seg=8)])
+    crack.data.materials.append(dp_crack_mat(f"{tag}:crack"))
+    crack.visible_shadow = False
+    out["Crack"] = crack
+    return out
+
+
+DP_PROF, DP_SC = None, 1.0
+DP_RI = DP_SHAFT - DP_WALL
+
+
+# --- the ACL (fmt-types-159)
+def dp_acl_build(sh, ac, tag, name="ACL fibres"):
+    """The atlas ACL redrawn as fibres in fascicles; returns (object, per-fibre data, groups, centre line)."""
+    src = sh.parts[ac["part"]]
+    fem, tib = sh.parts[ac["femur"]], sh.parts[ac["tibia"]]
+
+    def tree(o):
+        t_ = kdtree.KDTree(len(o.data.vertices))
+        for i, v in enumerate(o.data.vertices):
+            t_.insert(v.co, i)
+        t_.balance()
+        return t_
+    tf, tt = tree(fem), tree(tib)
+    vs = [v.co.copy() for v in src.data.vertices]
+    df, dt = [tf.find(v)[2] for v in vs], [tt.find(v)[2] for v in vs]
+    foot_f = [v for v, d in zip(vs, df) if d < min(df) + 0.0025]
+    foot_t = [v for v, d in zip(vs, dt) if d < min(dt) + 0.0025]
+    a, b = sum(foot_t, Vector()) / len(foot_t), sum(foot_f, Vector()) / len(foot_f)
+    ax = (b - a).normalized()
+    L = (b - a).length
+    e1 = ax.cross(Vector((0, 0, 1))).normalized() if abs(ax.z) < 0.95 else ax.orthogonal().normalized()
+    e2 = ax.cross(e1).normalized()
+    nb = 12
+    bins = [[] for _ in range(nb)]
+    for v in vs:
+        u = (v - a).dot(ax) / L
+        bins[min(nb - 1, max(0, int(u * nb)))].append(v)
+    cen, rad = [], []
+    for i, bv in enumerate(bins):
+        if len(bv) < 6:
+            cen.append(None)
+            rad.append(None)
+            continue
+        c = sum(bv, Vector()) / len(bv)
+        xs = [((v - c).dot(e1), (v - c).dot(e2)) for v in bv]
+        sxx = sum(x * x for x, _ in xs) / len(xs)
+        syy = sum(y * y for _, y in xs) / len(xs)
+        sxy = sum(x * y for x, y in xs) / len(xs)
+        tr, det = sxx + syy, sxx * syy - sxy * sxy
+        l1 = tr / 2 + math.sqrt(max(0.0, tr * tr / 4 - det))
+        l2 = max(1e-10, tr - l1)
+        ang = 0.5 * math.atan2(2 * sxy, sxx - syy)
+        cen.append(c)
+        rad.append((1.3 * math.sqrt(l1), 1.3 * math.sqrt(l2), ang))
+    good = [i for i in range(nb) if cen[i] is not None]
+    for i in range(nb):
+        if cen[i] is None:
+            j = min(good, key=lambda g: abs(g - i))
+            cen[i], rad[i] = cen[j], rad[j]
+    us = [(i + 0.5) / nb for i in range(nb)]
+
+    def smooth_list(xs):
+        return [sum(xs[max(0, i - 1): i + 2], type(xs[0])() if not isinstance(xs[0], float) else 0.0) /
+                len(xs[max(0, i - 1): i + 2]) for i in range(len(xs))]
+    cen = smooth_list(cen)
+    r1 = smooth_list([r[0] for r in rad])
+    r2 = smooth_list([r[1] for r in rad])
+    angs = smooth_list([r[2] for r in rad])
+    cp = [a + (cen[0] - a) * 0.0 - ax * 0.0015] + cen + [b + ax * 0.0015]  # dig into both bones
+    up = [-0.06] + us + [1.06]
+    r1 = [r1[0] * 1.15] + r1 + [r1[-1] * 1.15]
+    r2 = [r2[0] * 1.15] + r2 + [r2[-1] * 1.15]
+    angs = [angs[0]] + angs + [angs[-1]]
+
+    def interp(xs, u):
+        if u <= up[0]:
+            return xs[0]
+        for i in range(len(up) - 1):
+            if u <= up[i + 1]:
+                f = smooth((u - up[i]) / (up[i + 1] - up[i]))
+                return xs[i] + (xs[i + 1] - xs[i]) * f
+        return xs[-1]
+    rng = random.Random(ac.get("seed", 4))
+    nf, per = ac.get("fascicles", 10), ac.get("per", 18)
+    golden = math.pi * (3 - math.sqrt(5))
+    fibres = []
+    for f in range(nf):
+        rr = 0.62 * math.sqrt((f + 0.5) / nf)
+        fa, fb = rr * math.cos(f * golden), rr * math.sin(f * golden)
+        for p in range(per):
+            pr = 0.24 * math.sqrt((p + 0.5) / per)
+            fibres.append((f, fa + pr * math.cos(p * golden + f), fb + pr * math.sin(p * golden + f)))
+    twist = math.radians(ac.get("twist", 80))
+    amp, lam = ac.get("crimp", [0.00012, 0.0018])
+    r_f = ac.get("r", 0.00026)
+    tr = ac.get("tear") or {}
+    groups = tr.get("groups") or [None]
+    ng = len(groups)
+    t_at = tr.get("at", [0.38, 0.62])
+    data = []
+    parts_geo = []
+    snaps = [g for g in range(ng) if groups[g] is not None]
+    keys = {"taut": [], **{f"snap{g}": [] for g in snaps}}
+    weights = []
+    N = 110
+    for fi, (fasc, fa, fb) in enumerate(fibres):
+        g = min(ng - 1, int(ng * fasc / nf))
+        ut = rng.uniform(*t_at)
+        ph = rng.uniform(0, 6.28)
+        cdir = rng.uniform(0, 6.28)
+        splay = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))).normalized()
+
+        def centre(u, crimp, fa=fa, fb=fb, ph=ph, cdir=cdir):
+            c = interp(cp, u)
+            phi = twist * (u - 0.5)
+            x, y = fa * math.cos(phi) - fb * math.sin(phi), fa * math.sin(phi) + fb * math.cos(phi)
+            an = interp(angs, u)
+            ex = e1 * math.cos(an) + e2 * math.sin(an)
+            ey = -e1 * math.sin(an) + e2 * math.cos(an)
+            p = c + ex * (x * interp(r1, u)) + ey * (y * interp(r2, u))
+            w = crimp * amp * math.sin(2 * math.pi * u * L / lam + ph)
+            return p + (ex * math.cos(cdir) + ey * math.sin(cdir)) * w
+        for half in (0, 1):
+            u0, u1 = (-0.06, ut) if half == 0 else (ut, 1.06)
+            us_ = [u0 + (u1 - u0) * i / (N // 2) for i in range(N // 2 + 1)]
+            rest = [centre(u, 1.0) for u in us_]
+            taut = [centre(u, 0.0) for u in us_]
+            snap = []
+            for u in us_:  # recoil toward its own bone, the torn end splaying and curling (a mop end)
+                anchor = -0.06 if half == 0 else 1.06
+                u2 = anchor + (u - anchor) * 0.74
+                tip = (1 - abs(u - ut) / abs(anchor - ut)) ** 2
+                pnt = centre(u2, 0.0) + splay * (0.0016 * tip) + (ax.cross(splay)).normalized() * 0.0009 * tip * math.sin(u * 60 + ph)
+                snap.append(pnt)
+            rad_f = lambda u, ut=ut, half=half: r_f * (0.85 + 0.15 * math.sin(u * 31 + fi))  # noqa: E731
+            co, faces, uv = dp_tube("f", rest, lambda s: rad_f(s), seg=7)
+            uvx = lambda s, u0=u0, u1=u1: u0 + (u1 - u0) * s  # noqa: E731
+            uv = [tuple((uvx(x), abs(uvx(x) - ut)) for x, _ in f) for f in uv]
+            parts_geo.append((co, faces, uv))
+            for kname, line in (("taut", taut), *((f"snap{gg}", snap if gg == g else taut) for gg in snaps)):
+                c2, _, _ = dp_tube("f", line, lambda s: rad_f(s), seg=7)
+                keys[kname].append(c2)
+            for i_ in range(len(co)):
+                ring = min(len(us_) - 1, i_ // 7) if i_ < len(us_) * 7 else (0 if i_ == len(us_) * 7 else len(us_) - 1)
+                weights.append(smooth(min(1.0, max(0.0, us_[ring]))))
+            data.append((fi, g, half))
+    o = dp_mesh(f"{tag}:{name}", parts_geo)
+    o.shape_key_add(name="Basis", from_mix=False)
+    sks = {}
+    for kname in ["taut"] + [f"snap{g}" for g in snaps]:
+        sk = o.shape_key_add(name=kname, from_mix=False)
+        sk.data.foreach_set("co", [c for chunk in keys[kname] for v in chunk for c in v])
+        if kname != "taut":
+            sk.relative_key = sks["taut"]
+        sks[kname] = sk
+    vg = o.vertex_groups.new(name="T")
+    for i, w in enumerate(weights):
+        vg.add([i], 1.0 - w, "REPLACE")  # "T" holds the FEMUR's share: hooks below give the tibia the rest
+    return o, sks, (a, b, ax, cp, up, r1, r2, interp), weights
+
+
+def dp_cartilage_attr(sh, n, facing, reach=0.0055):
+    """Point attribute "cart" on part n: 1 where it faces one of the facing parts within reach (articular cartilage)."""
+    o = sh.parts[n]
+    trees = []
+    for f in facing:
+        if f in sh.parts:
+            t_ = kdtree.KDTree(len(sh.parts[f].data.vertices))
+            for i, v in enumerate(sh.parts[f].data.vertices):
+                t_.insert(v.co, i)
+            t_.balance()
+            trees.append(t_)
+    vals = []
+    for v in o.data.vertices:
+        d = min((t_.find(v.co)[2] for t_ in trees), default=1.0)
+        vals.append(smooth(1 - (d - 0.0015) / reach))
+    at = o.data.attributes.get("cart") or o.data.attributes.new("cart", "FLOAT", "POINT")
+    at.data.foreach_set("value", vals)
+
+
+_deep_init, _deep_visible, _deep_pose, _deep_all = Show.__init__, Show.visible, Show.pose, Show.all_objects
+
+
+def _dinit(self, name, s, tag):
+    global DP_PROF, DP_SC
+    _deep_init(self, name, s, tag)
+    dp = s.get("deep")
+    self.deep = None
+    if not dp:
+        return
+    DP_SC = self.scale
+    T = self.organ.T
+    keys = lambda ks: sorted([[T(k[0])] + list(k[1:]) for k in ks], key=lambda k: k[0])  # noqa: E731
+    D = {"objs": [], "show": [], "mats": {}, "sk": [], "vals": []}
+    self.deep = D
+    for n, facing in dp.get("bones", {}).items():
+        if n in self.parts:
+            dp_cartilage_attr(self, n, facing)
+            m = dp_bone_mat(f"{tag}:{n}:dp")
+            self.parts[n].data.materials.clear()
+            self.parts[n].data.materials.append(m)
+            self.mats[n] = m
+    for n, kind in dp.get("soft", {}).items():
+        if n in self.parts:
+            m = dp_glossy(f"{tag}:{n}:dp", (0.62, 0.66, 0.68), (0.50, 0.54, 0.58), 0.45, 0.24, 0.8, 700.0) if kind == "meniscus" \
+                else dp_glossy(f"{tag}:{n}:dp", (0.90, 0.86, 0.76), (0.76, 0.70, 0.60), 0.3, 0.3, 0.6, 900.0, stripes=1400.0)
+            self.parts[n].data.materials.clear()
+            self.parts[n].data.materials.append(m)
+            self.mats[n] = m
+    if dp.get("bone"):
+        bs = dp["bone"]
+        if DP_PROF is None:
+            DP_PROF = DpProfile()
+        built = dp_bone_build(self, bs, tag)
+        for n, o in built.items():
+            g = self.group_of.get(n, 0)
+            self.attach(o, g)
+            self.parts[n] = o
+            self.mats[n] = o.data.materials[0]
+            self.group_of[n] = g
+            D["objs"].append(o)
+        for n, ks in bs.get("show", {}).items():
+            if n in built:
+                D["show"].append((built[n], keys(ks)))
+        cal = built["Callus"]
+        kb = cal.data.shape_keys.key_blocks
+        D["sk"] += [(kb["grow"], keys(bs.get("grow", [[0, 0]]))), (kb["remodel"], keys(bs.get("remodel", [[0, 0]])))]
+        D["vals"] += [(m, "ST", keys(bs.get("stage", [[0, 0]]))) for m in cal.data.materials]
+        cm = built["Crack"].data.materials[0]
+        D["vals"] += [(cm, "P", keys(bs.get("crack", [[0, 0]]))), (cm, "E", keys(bs.get("crack_glow", [[0, 6]])))]
+        vm = built["Vessels"].data.materials[0]
+        D["vals"].append((vm, "BL", keys(bs.get("bleed", [[0, 0]]))))
+    for key_, name_ in (("acl", "ACL fibres"), ("pcl", "PCL fibres")):  # the PCL: the same fibres, never torn
+        if not dp.get(key_):
+            continue
+        ac = dp[key_]
+        o, sks, geo, _ = dp_acl_build(self, ac, tag, name_)
+        D["show"].append((self.parts[ac["part"]], [[0.0, 0.0]]))  # the atlas ligament itself never shows
+        g_t = self.group_of.get(ac["tibia"], 0)
+        self.attach(o, 0)
+        if g_t:  # the tibial ends ride the tibia's group: a hook with the femur's share taken out
+            vg = o.vertex_groups["T"]
+            vt = o.vertex_groups.new(name="Tib")
+            for v in o.data.vertices:
+                w = 1.0 - vg.weight(v.index)
+                vt.add([v.index], w, "REPLACE")
+            e = bpy.data.objects.new(o.name + ":hook", None)
+            scene.collection.objects.link(e)
+            e.parent = self.groups[g_t]
+            e.matrix_parent_inverse = self.inverse(g_t)
+            hm = o.modifiers.new("hookT", "HOOK")
+            hm.object, hm.vertex_group, hm.falloff_type = e, "Tib", "NONE"
+            bpy.context.view_layer.update()
+            hm.matrix_inverse = e.matrix_world.inverted() @ o.matrix_world
+        groups = (ac.get("tear") or {}).get("groups") or [None]
+        ms = [dp_fibre_mat(f"{tag}:{key_}{g}") for g in range(len(groups))]
+        for m in ms:
+            o.data.materials.append(m)
+        # each fibre's faces take its tear group's material
+        nper = len(o.data.polygons) // max(1, 2 * ac.get("fascicles", 10) * ac.get("per", 18))
+        ng = len(groups)
+        nf = ac.get("fascicles", 10)
+        per = ac.get("per", 18)
+        mi = []
+        for fi in range(nf * per):
+            fasc = fi // per
+            g = min(ng - 1, int(ng * fasc / nf))
+            mi += [g] * (2 * nper)
+        o.data.polygons.foreach_set("material_index", mi[:len(o.data.polygons)])
+        self.parts[name_] = o
+        self.mats[name_] = ms[0]
+        D["objs"].append(o)
+        D["show"].append((o, keys(ac.get("show", [[0, 1]]))))
+        load = keys(ac.get("load", [[0, 0]]))
+        D["sk"].append((sks["taut"], [[t, min(1.0, v * 1.6)] for t, v in load]))
+        for g, t0 in enumerate(groups):
+            if t0 is None:
+                D["vals"].append((ms[g], "S", [[t, v * 0.0] for t, v in load]))
+                continue
+            tg = T(t0)
+            D["sk"].append((sks[f"snap{g}"], [[tg - 0.01, 0.0], [tg + 0.12, 1.0]]))
+            D["vals"].append((ms[g], "S", [[t, v] for t, v in load if t < tg] + [[tg, curve(load, tg)], [tg + 0.25, 0.0]]))
+            D["vals"].append((ms[g], "R", [[tg, 0.0], [tg + 0.4, 0.8]]))
+        if ac.get("graft"):
+            gr = ac["graft"]
+            a, b, ax, cp, up, r1, r2, interp = geo
+            Lg = (b - a).length
+
+            def gline(u):  # straight from one footprint to the other (a graft is pulled taut through bone tunnels)
+                return a + (b - a) * u
+            line = [gline(u) for u in [-0.25 + 1.5 * i / 80 for i in range(81)]]
+            rg = gr.get("r", 0.0034)
+            gobj = dp_mesh(f"{tag}:Graft", [dp_tube("g", line, lambda u: rg * (1.0 - 0.06 * math.sin(math.pi * u)), seg=28)])
+            gm = dp_reveal_mat(f"{tag}:graft", (0.92, 0.88, 0.80), (0.80, 0.74, 0.64))
+            gobj.data.materials.append(gm)
+            self.attach(gobj, 0)
+            self.parts["Graft"] = gobj
+            self.mats["Graft"] = gm
+            D["objs"].append(gobj)
+            sk_ = keys(gr["show"])
+            D["show"].append((gobj, [[t, 1.0 if v > 0.001 else 0.0] for t, v in sk_]))
+            D["vals"] += [(gm, "P", sk_), (gm, "G", keys(gr.get("glow", [[0, 0.0]])))]
+
+
+def _dvisible(self, t_event):
+    out = _deep_visible(self, t_event)
+    D = getattr(self, "deep", None)
+    if not D:
+        return out
+    hide = {id(o) for o, ks in D["show"] if curve(ks, t_event) < 0.5}
+    extra = [o for o in D["objs"] if o not in out]
+    return [o for o in out + extra if id(o) not in hide]
+
+
+def _dall(self):
+    D = getattr(self, "deep", None)
+    base = _deep_all(self)
+    return base + [o for o in D["objs"] if o not in base] if D else base
+
+
+def _dpose(self, t_event, k=None):
+    _deep_pose(self, t_event, k)
+    D = getattr(self, "deep", None)
+    if not D:
+        return
+    for sk, ks in D["sk"]:
+        v = min(1.0, max(0.0, mx_pchip(ks, t_event)))
+        sk.value = v
+        if k is not None:
+            kf(sk.id_data, f'key_blocks["{sk.name}"].value', 0, k, v)
+    for m, node, ks in D["vals"]:
+        dp_key(m, node, k, max(0.0, mx_pchip(ks, t_event)))
+
+
+Show.__init__, Show.visible, Show.pose, Show.all_objects = _dinit, _dvisible, _dpose, _dall
+# --- end deep
+
 # --- macro (Dec 21, fmt-types-144 rebuilt after Yashas's review: "the modeling is very subpar... you can barely tell
 # it's an eye... as detailed and as visually stimulating as possible"). A show's opt-in "macro" block draws close-up
 # anatomy in detail (all procedural shaders, no image files) and flies a free camera through it ("flycam" below):

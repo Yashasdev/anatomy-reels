@@ -1,0 +1,636 @@
+[
+ {
+  "id": "fmt-types-158",
+  "scene": "parts",
+  "for": "Everyone who has broken a bone, and the 11-types-of-fracture audience: the inside of a bone (periosteum, osteons, marrow, spongy bone) and the four healing stages in order, for A&P and nursing students (hematoma, soft callus, hard callus, remodelling); sent to the friend who's broken a bone.",
+  "title": "What actually happens inside a bone when it breaks, and how it heals",
+  "question": "Send this to the friend who's broken a bone.",
+  "hook": "This is what happens inside a bone when it breaks, and how it heals.",
+  "hook_title": "WHAT HAPPENS INSIDE A BONE WHEN IT BREAKS",
+  "intro": "Here's what happens inside.",
+  "flash": [
+   "inside"
+  ],
+  "flash_single": true,
+  "flash_close": true,
+  "types": [
+   {
+    "name": "inside",
+    "label": "",
+    "chart": [
+     "Inside a break"
+    ],
+    "sound": "none",
+    "lines": [
+     "A long bone, like your thigh bone, is wrapped in the [periosteum](pˌɛɹiˈɑːstiəm).",
+     "It's a thin layer full of blood vessels that help feed the bone.",
+     "Under it is hard compact bone, built from tiny rings called [osteons](ˈɑːstiˌɑːnz).",
+     "The shaft is filled with marrow.",
+     "The ends are spongy bone: a lattice of tiny beams.",
+     "When a bone breaks, the crack runs right through it.",
+     "Torn blood vessels bleed, and the blood clots into a [hematoma](hˌiːməˈtoʊmə).",
+     "Within days, a soft callus of cartilage forms between the broken ends.",
+     "It forms inside and around the break, and holds it steady.",
+     "Over several weeks, it's turned into a hard callus of new bone.",
+     "Then the bone remodels, and the extra bone is slowly reshaped.",
+     "Often, the break ends up hard to see."
+    ],
+    "show": {
+     "model": "longbone",
+     "parts": [],
+     "frame": [
+      [-0.03, -0.03, -0.2],
+      [0.03, 0.03, 0.2]
+     ],
+     "pin": {
+      "xyz": [0, 0, 0]
+     },
+     "focus": {
+      "xyz": [0, 0, 0]
+     },
+     "zoom": 0.8,
+     "chart_t": 1.0,
+     "clear_parts": [
+      "Callus"
+     ],
+     "cam": [
+      [
+       0,
+       0.86,
+       0,
+       [0, 0, 0]
+      ]
+     ],
+     "flash_window": [
+      "L6+0.2",
+      "L7+2.0"
+     ],
+     "sounds": [
+      [
+       "L6+0.5",
+       "snap"
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Compact bone upper",
+        "Marrow upper",
+        "Periosteum upper",
+        "Spongy bone upper",
+        "Cartilage upper",
+        "Vessels upper",
+        "Marrow vessels upper"
+       ],
+       "pivot": {
+        "xyz": [0, 0, 0]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [
+         "L6+1.1",
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "L6+1.35",
+         0,
+         0,
+         0,
+         0,
+         -0.0002,
+         0.0012
+        ],
+        [
+         "L10+0.5",
+         0,
+         0,
+         0,
+         0,
+         -0.0002,
+         0.0012
+        ],
+        [
+         "E10",
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     ],
+     "deep": {
+      "bone": {
+       "crack": [
+        [0, 0],
+        [
+         "L6+0.4",
+         0
+        ],
+        [
+         "L6+1.1",
+         1
+        ]
+       ],
+       "crack_glow": [
+        [0, 0],
+        [
+         "L6+0.3",
+         0
+        ],
+        [
+         "L6+0.5",
+         9
+        ],
+        [
+         "L6+1.3",
+         6
+        ],
+        [
+         "L7+0.6",
+         0
+        ]
+       ],
+       "bleed": [
+        [0, 0],
+        [
+         "L6+1.2",
+         0
+        ],
+        [
+         "L6+1.6",
+         2.5
+        ],
+        [
+         "L7+2.0",
+         1.0
+        ],
+        [
+         "E7",
+         0
+        ]
+       ],
+       "grow": [
+        [0, 0],
+        [
+         "L7+0.2",
+         0
+        ],
+        [
+         "L7+2.4",
+         1
+        ]
+       ],
+       "stage": [
+        [0, 0],
+        [
+         "L8+0.3",
+         0
+        ],
+        [
+         "L8+2.6",
+         1
+        ],
+        [
+         "L10+0.5",
+         1
+        ],
+        [
+         "L10+3.0",
+         2
+        ],
+        [
+         "L11+0.3",
+         2
+        ],
+        [
+         "L11+3.0",
+         3
+        ]
+       ],
+       "remodel": [
+        [0, 0],
+        [
+         "L11+0.3",
+         0
+        ],
+        [
+         "E12",
+         1
+        ]
+       ],
+       "show": {
+        "Callus": [
+         [0, 0],
+         [
+          "L7",
+          0
+         ],
+         [
+          "L7",
+          1
+         ],
+         [
+          "E12",
+          1
+         ],
+         [
+          "E12",
+          0
+         ]
+        ],
+        "Crack": [
+         [0, 0],
+         [
+          "L6+0.35",
+          0
+         ],
+         [
+          "L6+0.35",
+          1
+         ],
+         [
+          "L7+1.0",
+          1
+         ],
+         [
+          "L7+1.0",
+          0
+         ]
+        ]
+       }
+      }
+     },
+     "macro": {
+      "cam": [
+       [
+        -0.4,
+        [-0.00285, 0.0203, -0.105],
+        [-0.00052, 0.01479, -0.062],
+        24
+       ],
+       [
+        "L1+1.6",
+        [0.0015, 0.02145, -0.085],
+        [0.00153, 0.01452, -0.04],
+        24
+       ],
+       [
+        "E1",
+        [0.00787, 0.02161, -0.07],
+        [0.00594, 0.01334, -0.03],
+        24
+       ],
+       [
+        "L2+1.5",
+        [0.02222, 0.01864, -0.06],
+        [0.01316, 0.00479, -0.034],
+        30
+       ],
+       [
+        "E2",
+        [0.042, 0.0, -0.03],
+        [0.01039, -0.006, -0.044],
+        40
+       ],
+       [
+        "L3+1.2",
+        [0.0, -0.03, -0.016],
+        [0.0, -0.008, -0.045],
+        50
+       ],
+       [
+        "E3",
+        [0.0046, -0.01844, -0.03],
+        [0.00359, -0.00987, -0.045],
+        50
+       ],
+       [
+        "L4+1.0",
+        [-0.00052, -0.01499, -0.02],
+        [0.0, -0.003, 0.04],
+        24
+       ],
+       [
+        "E4",
+        [-0.00059, -0.01699, 0.04],
+        [7e-05, -0.002, 0.11],
+        24
+       ],
+       [
+        "L5+1.0",
+        [-0.00028, -0.0158, 0.074],
+        [0.00017, -0.00249, 0.13],
+        24
+       ],
+       [
+        "E5",
+        [0.0, -0.015, 0.1],
+        [0.00052, -0.00295, 0.15],
+        24
+       ],
+       [
+        "L6",
+        [0.01455, -0.06847, 0.06],
+        [0.0, -0.0, 0.01],
+        40
+       ],
+       [
+        "L6+0.6",
+        [0.1, -0.17321, 0.03],
+        [0.0, -0.0, -0.004],
+        70
+       ],
+       [
+        "E6",
+        [0.044, -0.16421, 0.012],
+        [0.0, -0.0, -0.005],
+        70
+       ],
+       [
+        "E7",
+        [-0.02605, -0.14772, 0.01],
+        [-0.0, -0.0, -0.005],
+        70
+       ],
+       [
+        "L8+1.5",
+        [-0.00349, -0.09994, 0.008],
+        [0.0, -0.004, -0.004],
+        70
+       ],
+       [
+        "E9",
+        [-0.05164, -0.09712, 0.006],
+        [-0.00068, -0.00188, -0.005],
+        70
+       ],
+       [
+        "E10",
+        [0.15035, -0.05472, 0.012],
+        [0.0, -0.0, -0.006],
+        70
+       ],
+       [
+        "E11",
+        [0.17321, 0.1, 0.016],
+        [0.0, 0.0, -0.008],
+        70
+       ],
+       [
+        "E12",
+        [0.05953, 0.22216, 0.02],
+        [0.0, 0.0, -0.008],
+        70
+       ],
+       [
+        "END+1",
+        [-0.08208, 0.22553, 0.02],
+        [-0.0, 0.0, -0.008],
+        70
+       ]
+      ],
+      "hook_cam": [
+       [
+        0.0,
+        [0.16383, -0.11472, 0.024],
+        [0.0, -0.0, -0.006],
+        70
+       ],
+       [
+        4.6,
+        [-0.01307, -0.14943, 0.012],
+        [-0.0, -0.0, -0.005],
+        70
+       ]
+      ],
+      "cam_light": {
+       "power": 0.0006,
+       "rgb": [1.0, 0.9, 0.8],
+       "keys": [
+        [0, 0.4],
+        [
+         "L4",
+         1
+        ],
+        [
+         "E5",
+         1
+        ],
+        [
+         "L6+0.4",
+         0.2
+        ]
+       ]
+      }
+     },
+     "organ": {
+      "notes": [
+       {
+        "text": "Periosteum",
+        "when": [
+         "L1+0.8",
+         "E1+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [0.0005, 0.01419, -0.012]
+         }
+        ],
+        "place": [560, 1080],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Blood vessels",
+        "when": [
+         "L2+0.2",
+         "E2+0.2"
+        ],
+        "pins": [
+         {
+          "xyz": [0.00388, 0.01449, 0.01]
+         }
+        ],
+        "place": [480, 1110],
+        "color": [255, 140, 120]
+       },
+       {
+        "text": "Compact bone",
+        "when": [
+         "L3+0.4",
+         "E3"
+        ],
+        "pins": [
+         {
+          "xyz": [0.00813, -0.00813, 0.04]
+         }
+        ],
+        "place": [520, 1060],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Osteons",
+        "when": [
+         "L3+1.8",
+         "E3+0.3"
+        ],
+        "pins": [],
+        "place": [540, 1150],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Marrow",
+        "when": [
+         "L4+0.2",
+         "E4+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [0.00283, -0.00283, 0.085]
+         }
+        ],
+        "place": [460, 1080],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Spongy bone",
+        "when": [
+         "L5+0.2",
+         "E5+0.3"
+        ],
+        "pins": [],
+        "place": [540, 1120],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Fracture",
+        "when": [
+         "L6+0.8",
+         "E6+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [0.0068, -0.01178, 0.003]
+         }
+        ],
+        "place": [520, 1100],
+        "color": [255, 140, 120]
+       },
+       {
+        "text": "Hematoma\n(blood clot)",
+        "when": [
+         "L7+1.0",
+         "E7+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [0.00581, -0.01597, 0.0]
+         }
+        ],
+        "place": [520, 1100],
+        "color": [255, 140, 120]
+       },
+       {
+        "text": "Soft callus\n(cartilage)",
+        "when": [
+         "L8+0.8",
+         "E9+0.2"
+        ],
+        "pins": [
+         {
+          "xyz": [0.0055, -0.00953, 0.001]
+         }
+        ],
+        "place": [520, 1100],
+        "color": [150, 205, 255]
+       },
+       {
+        "text": "Hard callus\n(new bone)",
+        "when": [
+         "L10+1.5",
+         "E10+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [0.01871, -0.0033, 0.001]
+         }
+        ],
+        "place": [520, 1100],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Remodeling",
+        "when": [
+         "L11+0.5",
+         "E12"
+        ],
+        "pins": [],
+        "place": [540, 1130],
+        "color": [255, 255, 255]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Send this to the friend who's broken a bone."
+  ],
+  "end_on_shot": true,
+  "grid_title": "WHAT HAPPENS INSIDE A BONE WHEN IT BREAKS",
+  "why": "A long bone is covered by the periosteum, a membrane with blood vessels and nerves. Under it is compact bone, made of osteons (rings of bone around a central canal that carries blood vessels). The shaft's hollow middle (the medullary cavity) holds marrow, and the ends are spongy bone, a lattice of trabeculae. When a bone breaks, torn blood vessels bleed and the blood clots into a fracture hematoma. Within about two days, a soft callus of fibrocartilage forms between the broken ends. Over the next several weeks, bone-building cells (osteoblasts) replace the cartilage with spongy bone, a hard (bony) callus. Then the bone remodels and the extra bone is reshaped; often little or no sign of the break remains. Healing time varies with the bone, the break and the person.",
+  "hashtags": [
+   "#anatomy",
+   "#brokenbone",
+   "#fracture",
+   "#anatomyandphysiology",
+   "#nursingstudent"
+  ],
+  "sources": [
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-5-fractures-bone-repair",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure"
+  ],
+  "credit": "3D bone: made in Blender for Anatomy Ace",
+  "send": "Send this to the friend who's broken a bone 🦴",
+  "music": "ambient-1",
+  "caption_first": "What actually happens inside a bone when it breaks, and how it heals itself 🦴",
+  "caption_extra": "Follow for the next one",
+  "line_gap": 0.3,
+  "caption_clear": true,
+  "skip_intro": true,
+  "value": true,
+  "goal": "study",
+  "experiment": "premium immersive",
+  "backdrop": {
+   "light": [
+    [34, 52, 92],
+    [8, 13, 30]
+   ],
+   "dark": [
+    [34, 52, 92],
+    [8, 13, 30]
+   ]
+  },
+  "stage": {
+   "key": 170,
+   "fill": 30,
+   "rim": 240,
+   "world": 0.3,
+   "exposure": -1.15,
+   "key_rgb": [1.0, 0.95, 0.88],
+   "fill_rgb": [0.75, 0.84, 1.0],
+   "rim_rgb": [0.7, 0.82, 1.0],
+   "world_rgb": [0.16, 0.22, 0.36]
+  },
+  "speed": 1.05,
+  "hook_speed": 1.08,
+  "end_seconds": 1.5
+ }
+]

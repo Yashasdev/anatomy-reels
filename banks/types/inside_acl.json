@@ -1,0 +1,766 @@
+[
+ {
+  "id": "fmt-types-159",
+  "scene": "parts",
+  "for": "Athletes, players and fans (basketball, soccer, football, skiing) who've seen or had an ACL tear: the moment it happens, shown inside the knee, and why it gets rebuilt; sent to the friend who plays every game like it's the final. The anatomy (ACL, femur, tibia, collagen fibres) is the lesson; the sport is the hook.",
+  "title": "What happens inside your knee when you tear your ACL",
+  "question": "Send this to the friend who plays every game like it's the final.",
+  "hook": "One wrong cut can [tear](tˈɛɹ) your [ACL](ˌeɪsˌiːˈɛl). Here's what happens inside your knee.",
+  "hook_title": "WHAT HAPPENS WHEN YOU TEAR YOUR ACL",
+  "intro": "Here's what happens inside.",
+  "flash": [
+   "inside"
+  ],
+  "flash_single": true,
+  "flash_close": true,
+  "types": [
+   {
+    "name": "inside",
+    "label": "",
+    "chart": [
+     "Torn ACL"
+    ],
+    "sound": "none",
+    "lines": [
+     "Your [ACL](ˌeɪsˌiːˈɛl) is a ligament in the middle of your knee.",
+     "It connects your thigh bone to your shin bone.",
+     "It's made of tough collagen fibers, packed into bundles.",
+     "It stops your shin bone sliding forward, and helps control twisting.",
+     "Most [ACL](ˌeɪsˌiːˈɛl) [tears](tˈɛɹz) happen without a hit.",
+     "Like when you plant your foot to cut, or land from a jump.",
+     "Often, your knee caves inward as your shin bone twists and slides forward.",
+     "The ligament is stretched past its limit, and its fibers [tear](tˈɛɹ).",
+     "Many people hear a pop, and the knee swells within a day.",
+     "A completely torn [ACL](ˌeɪsˌiːˈɛl) usually can't heal on its own.",
+     "Its torn ends sit in the joint's fluid, part of why it heals poorly.",
+     "So surgeons often rebuild it with a tendon graft."
+    ],
+    "show": {
+     "model": "knee",
+     "parts": [
+      "Femur.r",
+      "Patella.r",
+      "Anterior cruciate ligament.r",
+      "Posterior cruciate ligament.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Lateral meniscus.r",
+      "Medial meniscus.r"
+     ],
+     "smooth": [
+      "Femur.r",
+      "Tibia.r",
+      "Patella.r",
+      "Fibula.r",
+      "Lateral meniscus.r",
+      "Medial meniscus.r"
+     ],
+     "frame": [
+      [-0.125, -0.03, 0.36],
+      [-0.025, 0.08, 0.52]
+     ],
+     "pin": {
+      "xyz": [-0.0773, 0.0349, 0.4396]
+     },
+     "focus": {
+      "xyz": [-0.0773, 0.0349, 0.4396]
+     },
+     "zoom": 0.8,
+     "chart_t": 1.0,
+     "clear_parts": [
+      "ACL fibres",
+      "Graft"
+     ],
+     "cam": [
+      [
+       0,
+       0.86,
+       0,
+       [-0.0773, 0.0349, 0.4396]
+      ]
+     ],
+     "flash_window": [
+      "L8+0.3",
+      "L9+0.4"
+     ],
+     "sounds": [
+      [
+       "L8+1.0",
+       "pop"
+      ]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Tibia.r",
+        "Fibula.r",
+        "Lateral meniscus.r",
+        "Medial meniscus.r"
+       ],
+       "pivot": {
+        "xyz": [-0.08, 0.032, 0.433]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [
+         "L4+0.6",
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "L4+1.4",
+         0,
+         0,
+         0,
+         0,
+         -0.0025,
+         0
+        ],
+        [
+         "L4+2.2",
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "L5+1.0",
+         0,
+         0,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         "L7+0.4",
+         0,
+         3,
+         4,
+         0,
+         -0.002,
+         0
+        ],
+        [
+         "E7",
+         0,
+         7,
+         10,
+         0,
+         -0.0045,
+         0
+        ],
+        [
+         "L8+0.9",
+         0,
+         8,
+         12,
+         0,
+         -0.0055,
+         -0.0006
+        ],
+        [
+         "L8+1.9",
+         0,
+         10,
+         16,
+         0,
+         -0.0105,
+         -0.0008
+        ],
+        [
+         "L9+0.6",
+         0,
+         4,
+         6,
+         0,
+         -0.004,
+         0
+        ],
+        [
+         "L9+1.6",
+         0,
+         0,
+         0,
+         0,
+         -0.0015,
+         0
+        ],
+        [
+         "E9",
+         0,
+         0,
+         0,
+         0,
+         -0.001,
+         0
+        ]
+       ]
+      }
+     ],
+     "deep": {
+      "bones": {
+       "Femur.r": [
+        "Tibia.r",
+        "Patella.r",
+        "Lateral meniscus.r",
+        "Medial meniscus.r"
+       ],
+       "Tibia.r": [
+        "Femur.r",
+        "Lateral meniscus.r",
+        "Medial meniscus.r"
+       ],
+       "Patella.r": [
+        "Femur.r"
+       ],
+       "Fibula.r": [
+        "Tibia.r"
+       ]
+      },
+      "soft": {
+       "Lateral meniscus.r": "meniscus",
+       "Medial meniscus.r": "meniscus"
+      },
+      "pcl": {
+       "part": "Posterior cruciate ligament.r",
+       "femur": "Femur.r",
+       "tibia": "Tibia.r",
+       "fascicles": 8,
+       "per": 16,
+       "r": 0.00028,
+       "twist": 40,
+       "crimp": [0.0001, 0.0018],
+       "seed": 9
+      },
+      "acl": {
+       "part": "Anterior cruciate ligament.r",
+       "femur": "Femur.r",
+       "tibia": "Tibia.r",
+       "fascicles": 10,
+       "per": 18,
+       "r": 0.00026,
+       "twist": 80,
+       "crimp": [0.00012, 0.0018],
+       "tear": {
+        "groups": [
+         "L8+1.0",
+         "L8+1.25",
+         "L8+1.45",
+         "L8+1.6",
+         "L8+1.8"
+        ],
+        "at": [0.36, 0.62]
+       },
+       "load": [
+        [0, 0],
+        [
+         "L4+0.6",
+         0
+        ],
+        [
+         "L4+1.4",
+         0.35
+        ],
+        [
+         "L4+2.2",
+         0
+        ],
+        [
+         "L7+0.4",
+         0
+        ],
+        [
+         "E7",
+         0.6
+        ],
+        [
+         "L8+0.9",
+         1.0
+        ]
+       ],
+       "show": [
+        [0, 1],
+        [
+         "L12+1.0",
+         1
+        ],
+        [
+         "L12+1.0",
+         0
+        ]
+       ],
+       "graft": {
+        "r": 0.0032,
+        "show": [
+         [0, 0],
+         [
+          "L12+0.8",
+          0
+         ],
+         [
+          "L12+2.6",
+          1
+         ]
+        ],
+        "glow": [
+         [0, 0],
+         [
+          "L12+0.8",
+          0
+         ],
+         [
+          "L12+1.6",
+          0.8
+         ],
+         [
+          "E12+0.5",
+          0.15
+         ]
+        ]
+       }
+      }
+     },
+     "macro": {
+      "cam": [
+       [
+        -0.4,
+        [0.15176, -0.36449, 0.50202],
+        [-0.076, 0.03, 0.438],
+        70
+       ],
+       [
+        "L1+1.8",
+        [0.19827, -0.20014, 0.47563],
+        [-0.076, 0.032, 0.44],
+        70
+       ],
+       [
+        "E2",
+        [0.14133, -0.00054, 0.45335],
+        [-0.0773, 0.0349, 0.4396],
+        70
+       ],
+       [
+        "L3+1.0",
+        [-0.00395, 0.01069, 0.44584],
+        [-0.0773, 0.0349, 0.4396],
+        70
+       ],
+       [
+        "E3",
+        [-0.01498, 0.04076, 0.44016],
+        [-0.078, 0.036, 0.442],
+        70
+       ],
+       [
+        "L4+1.2",
+        [0.04325, 0.04043, 0.44637],
+        [-0.0773, 0.0349, 0.4396],
+        70
+       ],
+       [
+        "E4",
+        [0.13071, -0.08934, 0.46309],
+        [-0.076, 0.03, 0.438],
+        70
+       ],
+       [
+        "E5",
+        [-0.00378, -0.37959, 0.49645],
+        [-0.076, 0.03, 0.438],
+        70
+       ],
+       [
+        "E6",
+        [-0.17896, -0.35425, 0.47981],
+        [-0.076, 0.03, 0.438],
+        70
+       ],
+       [
+        "E7",
+        [0.01695, -0.31689, 0.46311],
+        [-0.076, 0.03, 0.438],
+        70
+       ],
+       [
+        "L8+0.6",
+        [-0.00568, 0.1138, 0.4495],
+        [-0.0773, 0.0349, 0.4396],
+        70
+       ],
+       [
+        "E8",
+        [0.00768, 0.07449, 0.44463],
+        [-0.0773, 0.0349, 0.4396],
+        70
+       ],
+       [
+        "E9",
+        [0.05368, 0.03, 0.44707],
+        [-0.0773, 0.0349, 0.4396],
+        70
+       ],
+       [
+        "E10",
+        [-0.00129, 0.03654, 0.438],
+        [-0.0773, 0.0349, 0.4396],
+        70
+       ],
+       [
+        "E11",
+        [0.00368, 0.001, 0.43207],
+        [-0.0773, 0.0349, 0.4396],
+        70
+       ],
+       [
+        "L12+1.5",
+        [0.04325, 0.01957, 0.44637],
+        [-0.0773, 0.0349, 0.4396],
+        70
+       ],
+       [
+        "E12",
+        [0.06232, -0.02588, 0.45368],
+        [-0.0773, 0.0349, 0.4396],
+        70
+       ],
+       [
+        "END+1",
+        [0.07812, -0.07792, 0.46444],
+        [-0.0773, 0.0349, 0.4396],
+        70
+       ]
+      ],
+      "hook_cam": [
+       [
+        0.0,
+        [-0.00216, 0.10384, 0.44898],
+        [-0.0773, 0.0349, 0.4396],
+        70
+       ],
+       [
+        4.6,
+        [0.01187, 0.0655, 0.44463],
+        [-0.0773, 0.0349, 0.4396],
+        70
+       ]
+      ],
+      "fades": [
+       {
+        "parts": [
+         "Femur.r"
+        ],
+        "keys": [
+         [0, 1],
+         [
+          "E2-0.4",
+          1
+         ],
+         [
+          "E2+0.2",
+          0.2
+         ],
+         [
+          "E4-0.6",
+          0.2
+         ],
+         [
+          "E4",
+          1
+         ],
+         [
+          "E7",
+          1
+         ],
+         [
+          "L8+0.3",
+          0.2
+         ],
+         [
+          "E12+0.4",
+          0.2
+         ],
+         [
+          "END",
+          0.55
+         ]
+        ]
+       },
+       {
+        "parts": [
+         "Patella.r"
+        ],
+        "keys": [
+         [0, 1],
+         [
+          "E2-0.4",
+          1
+         ],
+         [
+          "E2+0.2",
+          0
+         ],
+         [
+          "E4-0.6",
+          0
+         ],
+         [
+          "E4",
+          1
+         ],
+         [
+          "E7",
+          1
+         ],
+         [
+          "L8+0.3",
+          0
+         ],
+         [
+          "END",
+          0
+         ]
+        ]
+       }
+      ],
+      "paths": {
+       "fluid": [
+        [-0.07, 0.02, 0.433],
+        [-0.076, 0.028, 0.436],
+        [-0.082, 0.036, 0.442],
+        [-0.085, 0.044, 0.447],
+        [-0.08, 0.047, 0.442],
+        [-0.074, 0.04, 0.435],
+        [-0.069, 0.03, 0.432]
+       ]
+      },
+      "trains": [
+       {
+        "name": "Joint fluid",
+        "path": "fluid",
+        "n": 16,
+        "v": 0.006,
+        "size": 0.0006,
+        "rim": 3.0,
+        "show": [
+         [0, 0],
+         [
+          "L10+0.5",
+          0
+         ],
+         [
+          "L11+0.2",
+          1
+         ],
+         [
+          "L12+1.0",
+          1
+         ],
+         [
+          "L12+1.6",
+          0
+         ]
+        ]
+       }
+      ],
+      "lights": [
+       {
+        "type": "AREA",
+        "at": [0.2225, 0.08263, 0.613],
+        "aim": [-0.0773, 0.0349, 0.4396],
+        "power": 3.0,
+        "rgb": [1.0, 0.93, 0.85],
+        "size": 0.1
+       }
+      ]
+     },
+     "organ": {
+      "notes": [
+       {
+        "text": "ACL\n(anterior cruciate ligament)",
+        "when": [
+         "L1+0.4",
+         "E1+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.0773, 0.0349, 0.4396]
+         }
+        ],
+        "place": [560, 1080],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Thigh bone\n(femur)",
+        "when": [
+         "L2+0.1",
+         "E2+0.2"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.075, 0.02, 0.5]
+         }
+        ],
+        "place": [300, 780],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Shin bone\n(tibia)",
+        "when": [
+         "L2+0.9",
+         "E2+0.2"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.07, 0.02, 0.4]
+         }
+        ],
+        "place": [700, 1120],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Collagen fibers",
+        "when": [
+         "L3+0.4",
+         "E3+0.3"
+        ],
+        "pins": [],
+        "place": [540, 1120],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Stops the shin bone\nsliding forward",
+        "when": [
+         "L4+0.4",
+         "E4+0.3"
+        ],
+        "pins": [],
+        "place": [540, 1110],
+        "color": [255, 255, 255]
+       },
+       {
+        "text": "Plant and cut",
+        "when": [
+         "L6+0.1",
+         "E6+0.2"
+        ],
+        "pins": [],
+        "place": [540, 1120],
+        "color": [255, 220, 120]
+       },
+       {
+        "text": "Knee caves in",
+        "when": [
+         "L7+0.3",
+         "E7+0.2"
+        ],
+        "pins": [],
+        "place": [540, 1120],
+        "color": [255, 140, 120]
+       },
+       {
+        "text": "Torn ACL",
+        "when": [
+         "L8+1.3",
+         "E10+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.0773, 0.0349, 0.4396]
+         }
+        ],
+        "place": [560, 1100],
+        "color": [255, 140, 120]
+       },
+       {
+        "text": "Joint fluid",
+        "when": [
+         "L11+0.3",
+         "E11+0.3"
+        ],
+        "pins": [],
+        "place": [540, 1120],
+        "color": [150, 205, 255]
+       },
+       {
+        "text": "Tendon graft",
+        "when": [
+         "L12+1.0",
+         "END"
+        ],
+        "pins": [
+         {
+          "xyz": [-0.0773, 0.0349, 0.4396]
+         }
+        ],
+        "place": [560, 1100],
+        "color": [255, 220, 120]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Send this to the friend who plays every game like it's the final."
+  ],
+  "end_on_shot": true,
+  "grid_title": "WHAT HAPPENS WHEN YOU TEAR YOUR ACL",
+  "why": "The anterior cruciate ligament (ACL) runs diagonally in the middle of the knee, from the femur (thigh bone) to the tibia (shin bone), and is made of bundles of collagen fibers (often described as two bundles). It keeps the tibia from sliding too far forward and helps control rotation. Most ACL tears happen without a direct hit: changing direction fast (plant and cut), stopping suddenly, or landing badly from a jump. The knee often caves inward while the shin bone twists and is pushed forward. Many people hear a pop, and the knee usually swells within about 24 hours. A completely torn ACL usually doesn't heal on its own (its torn ends sit in the joint's fluid), so surgeons often rebuild it with a tendon graft, from your own body (such as the patellar, hamstring or quadriceps tendon) or from a donor.",
+  "hashtags": [
+   "#acl",
+   "#acltear",
+   "#kneeinjury",
+   "#sportsmedicine",
+   "#anatomy"
+  ],
+  "sources": [
+   "https://orthoinfo.aaos.org/en/diseases--conditions/anterior-cruciate-ligament-acl-injuries/",
+   "https://www.ncbi.nlm.nih.gov/books/NBK499848/"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who plays every game like it's the final 🏀",
+  "music": "ambient-1",
+  "caption_first": "What happens inside your knee when you tear your ACL 🦵",
+  "caption_extra": "Follow for the next one",
+  "line_gap": 0.3,
+  "caption_clear": true,
+  "skip_intro": true,
+  "value": true,
+  "goal": "study",
+  "experiment": "premium immersive",
+  "caption_second": "How surgeons rebuild it, step by step: our video \"How doctors rebuild a torn ACL in 6 steps\" 👉 on our page",
+  "backdrop": {
+   "light": [
+    [34, 52, 92],
+    [8, 13, 30]
+   ],
+   "dark": [
+    [34, 52, 92],
+    [8, 13, 30]
+   ]
+  },
+  "stage": {
+   "key": 170,
+   "fill": 30,
+   "rim": 240,
+   "world": 0.3,
+   "exposure": -1.15,
+   "key_rgb": [1.0, 0.95, 0.88],
+   "fill_rgb": [0.75, 0.84, 1.0],
+   "rim_rgb": [0.7, 0.82, 1.0],
+   "world_rgb": [0.16, 0.22, 0.36]
+  },
+  "speed": 1.05,
+  "hook_speed": 1.08,
+  "end_seconds": 1.5,
+  "sports": true
+ }
+]
