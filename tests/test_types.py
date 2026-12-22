@@ -26,6 +26,8 @@ ITEMS = types.items()
 FRACTURE = next(q for q in ITEMS if q["id"] == "fmt-types-01")
 PARTS_ITEMS = [q for q in ITEMS if q.get("scene") == "parts"]
 CELL_TYPES = re.search(r"CELL_TYPES = (\{.*?\})", (ROOT / "render" / "types_scene.py").read_text()).group(1)
+LONGBONE = list(eval(re.search(r"DP_BONE_PARTS = (\(.*?\))", (ROOT / "render" / "types_scene.py").read_text(), re.S).group(1)))  # noqa: S307
+PARTS["longbone"] = LONGBONE  # Dec 22 (fmt-types-158): no atlas file, render/types_scene.py's "deep" block builds them
 SKIN = [n for layer in ("Epidermis", "Dermis", "Fat", "Muscle", "Bone") for n in (layer, layer + " burn")] + ["Nerve", "Gland"] + \
     [n for k in ("Hair", "Follicle", "Artery", "Vein") for n in (k, k + " burn")]
 CELLS = [f"{t} {k}{m}" for t, marks in eval(CELL_TYPES).items() for k in range(1, 5)  # noqa: S307
@@ -94,7 +96,16 @@ def macro_built(show: dict) -> set:
     mc = show.get("macro") or {}
     return (MACRO_EYE if mc.get("eye") else set()) | ({"Lashes"} if mc.get("lashes") else set()) | \
         ({"Face skin"} if mc.get("face") else set()) | \
-        {x["name"] for k in ("lumens", "drops", "bumps", "menisci") for x in mc.get(k, [])}
+        {x["name"] for k in ("lumens", "drops", "bumps", "menisci") for x in mc.get(k, [])} | deep_built(show)
+
+
+def deep_built(show: dict) -> set:
+    """The objects a show's "deep" block (Dec 22, fmt-types-158 and 159) draws: the long bone's parts, the ACL's fibres
+    and the graft."""
+    dp = show.get("deep") or {}
+    return (set(LONGBONE) if dp.get("bone") else set()) | ({"ACL fibres"} if dp.get("acl") else set()) | \
+        ({"PCL fibres"} if dp.get("pcl") else set()) | \
+        ({"Graft"} if (dp.get("acl") or {}).get("graft") else set())
 
 
 def story_shows(q: dict) -> dict:
@@ -140,8 +151,8 @@ def test_parts_items_name_real_parts(q):
     """Every part a show uses is in its model (assets/models/parts.json) or is one of its own straps."""
     for t in q["types"]:
         s = t["show"]
-        model = {"cells": CELLS, "skeleton": SKELETON, "skin": SKIN}.get(s["model"]) or PARTS[s["model"]]  # built in the scene
-        assert s["model"] in ("cells", "skeleton", "skin") or (ROOT / "assets" / "models" / f"{s['model'].removesuffix('@world')}.blend").exists()
+        model = {"cells": CELLS, "skeleton": SKELETON, "skin": SKIN, "longbone": LONGBONE}.get(s["model"]) or PARTS[s["model"]]  # built in the scene
+        assert s["model"] in ("cells", "skeleton", "skin", "longbone") or (ROOT / "assets" / "models" / f"{s['model'].removesuffix('@world')}.blend").exists()
         parts = set(s.get("parts") or model)
         assert parts <= set(model), t["name"]
         bands = {b["name"] for b in s.get("bands", [])} | {b["name"] for b in s.get("blobs", [])}
@@ -186,6 +197,7 @@ def test_parts_items_name_real_parts(q):
             assert d.textlength(row, font=types.BOLD(30) if j == 0 else types.CAPTION(23)) < 270, row
     assert q["credit"] == ("3D red blood cells: made in Blender for Anatomy Ace" if s["model"] == "cells"
                            else "3D skin layers: made in Blender for Anatomy Ace" if s["model"] == "skin"
+                           else "3D bone: made in Blender for Anatomy Ace" if s["model"] == "longbone"
                            else "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)")
 
 
@@ -259,7 +271,7 @@ def test_the_chart_stays_in_the_phone_safe_area(n):
 
 
 def test_the_caption_has_no_answer_key_and_credits_the_model():
-    for q, credit in [(FRACTURE, "NIH 3D")] + [(x, "made in Blender" if x["id"] == "fmt-types-09" or x["types"][0]["show"]["model"] == "skin" else "Z-Anatomy")
+    for q, credit in [(FRACTURE, "NIH 3D")] + [(x, "made in Blender" if x["id"] == "fmt-types-09" or x["types"][0]["show"]["model"] in ("skin", "longbone") else "Z-Anatomy")
                                                for x in PARTS_ITEMS]:
         info = types.info({**q, "music": "lofi-1"}, 64.0)
         text = publish.caption({**info, "kind": "formats", "series": "formats"})
@@ -494,7 +506,7 @@ def test_organ_shows_use_real_parts_and_well_formed_times(q):
         o = s.get("organ")
         if not o:
             continue
-        model = {"cells": CELLS, "skeleton": SKELETON, "skin": SKIN}.get(s["model"]) or PARTS[s["model"]]  # built in the scene
+        model = {"cells": CELLS, "skeleton": SKELETON, "skin": SKIN, "longbone": LONGBONE}.get(s["model"]) or PARTS[s["model"]]  # built in the scene
         parts = set(s.get("parts") or model)
         assert set(o.get("tissue", {})) <= set(model) and set(o.get("alpha", {})) <= set(o.get("tissue", {}))
         for sw in o.get("swell", []):
@@ -1189,7 +1201,7 @@ def test_stage_is_opt_in(tmp_path):
                 assert k not in x["stage"] or (len(x["stage"][k]) == 3 and all(0 <= v <= 1 for v in x["stage"][k]))
 
 
-MACRO_ITEMS = {"fmt-types-144"}
+MACRO_ITEMS = {"fmt-types-144", "fmt-types-158", "fmt-types-159"}  # 158, 159: with "deep" (Dec 22)
 MACRO_KEYS = {"eye", "face", "skin", "blink", "lashes", "tissue", "bumps", "paths", "lumens", "menisci", "fades", "glows", "drops", "trains", "lights",
               "cam", "hook_cam", "rides", "cam_light", "fstop"}
 
@@ -1205,7 +1217,7 @@ def test_only_fmt_144_uses_the_macro_blocks_and_others_keep_their_keys():
     for block in types.MACRO_BLOCKS:
         assert len(re.findall(rf"# --- {block} .*?# --- end {block}\n\n", text, re.S)) == 1, block
     stripped = text
-    for block in types.MACRO_BLOCKS:
+    for block in types.MACRO_BLOCKS + types.DEEP_BLOCKS:  # the deep block (Dec 22) builds on the macro helpers
         stripped = re.sub(rf"# --- {block} .*?# --- end {block}\n\n", "", stripped, flags=re.S)
     assert "mx_" not in stripped and "FLY" not in stripped and '"macro"' not in stripped
     src = (ROOT / "anatomy" / "types.py").read_text()
@@ -1221,7 +1233,7 @@ def test_macro_keys_are_well_formed(qid):
     t = q["types"][0]
     mc, n = t["show"]["macro"], len(t["lines"])
     assert set(mc) <= MACRO_KEYS, set(mc) - MACRO_KEYS
-    paths = mc["paths"]
+    paths = mc.get("paths", {})
     assert all(len(p) >= 2 and all(len(x) == 3 for x in p) for p in paths.values())
     lines = [(Path("x"), 0.3 + 0.3 * len(types.shown(x).split())) for x in q["script"]]  # as story_shows voices them
     beat = types.beats(q, *types.plan(q, lines)[:2], lines, every=True)[t["name"]]
@@ -1260,7 +1272,7 @@ def test_macro_keys_are_well_formed(qid):
     if mc.get("blink"):
         assert set(mc["blink"]["parts"]) <= set(t["show"]["parts"]) | macro_built(t["show"]) and 0 < mc["blink"]["angle"] <= 60
     assert set(mc.get("tissue", {})) <= set(t["show"]["parts"])
-    assert set(mc["skin"]["parts"]) <= set(t["show"]["parts"]) | macro_built(t["show"])
+    assert set(mc.get("skin", {}).get("parts", [])) <= set(t["show"]["parts"]) | macro_built(t["show"])
 
 
 def test_macro_show_without_macro_is_unchanged(tmp_path):
@@ -1276,3 +1288,90 @@ def test_macro_show_without_macro_is_unchanged(tmp_path):
     name = q["types"][0]["name"]
     assert {k: v for k, v in spec["shows"][name].items() if k != "macro"} == spec0["shows"][name]
     assert spec["shows"][name]["macro"] == q["types"][0]["show"]["macro"]
+
+
+DEEP_ITEMS = {"fmt-types-158", "fmt-types-159"}
+
+
+def test_only_the_premium_videos_use_the_deep_block_and_others_keep_their_keys():
+    """Dec 22 (fmt-types-158 and 159, the premium immersive look): render/types_scene.py's "deep" block (the procedural
+    long bone, the ACL's fibres, detailed atlas bones) runs only for a show with "deep"; build() strips it from every
+    other video's 3D cache key, and with it stripped the script is exactly the one before it existed (no "dp_" code or
+    "longbone" model left), so no earlier video (fmt-types-144's eye included) re-renders or changes."""
+    users = {q["id"] for q in PARTS_ITEMS for t in q["types"] if t["show"].get("deep")}
+    users |= {q["id"] for q in PARTS_ITEMS for h in q.get("hook_shows", {}).values() if h["show"].get("deep")}
+    assert users == DEEP_ITEMS
+    text = (ROOT / "render" / "types_scene.py").read_text()
+    for block in types.DEEP_BLOCKS:
+        assert len(re.findall(rf"# --- {block} .*?# --- end {block}\n\n", text, re.S)) == 1, block
+    stripped = text
+    for block in types.DEEP_BLOCKS:
+        stripped = re.sub(rf"# --- {block} .*?# --- end {block}\n\n", "", stripped, flags=re.S)
+    assert "dp_" not in stripped and "longbone" not in stripped and '"deep"' not in stripped
+    assert "# --- end nerves\n\n# --- macro" in stripped  # it sits whole between two blocks
+    src = (ROOT / "anatomy" / "types.py").read_text()
+    assert 'if not any(sh.get("deep") for sh in shows):' in src and "for block in DEEP_BLOCKS:" in src
+    for q in PARTS_ITEMS:  # the procedural long bone belongs to the deep block
+        if q["id"] not in DEEP_ITEMS:
+            assert all(t["show"]["model"] != "longbone" for t in q["types"]), q["id"]
+
+
+DEEP_KEYS = {"bone", "acl", "pcl", "bones", "soft"}
+BONE_KEYS = {"crack", "crack_glow", "grow", "stage", "remodel", "show", "bleed"}
+ACL_KEYS = {"part", "femur", "tibia", "fascicles", "per", "r", "twist", "crimp", "tear", "load", "show", "graft", "seed"}
+
+
+@pytest.mark.parametrize("qid", sorted(DEEP_ITEMS))
+def test_deep_keys_are_well_formed(qid):
+    """A "deep" block uses only the keys the renderer reads; every time is a number or a line reference to one of its
+    own lines and the keys run in time order; values stay in range (crack and grow 0-1, the callus's stage 0-3); the
+    parts it names exist (the long bone's own, or the atlas model's); the ACL's tear groups snap in order."""
+    q = next(x for x in ITEMS if x["id"] == qid)
+    t = q["types"][0]
+    s, dp, n = t["show"], t["show"]["deep"], len(t["lines"])
+    assert set(dp) <= DEEP_KEYS, set(dp) - DEEP_KEYS
+    lines = [(Path("x"), 0.3 + 0.3 * len(types.shown(x).split())) for x in q["script"]]
+    beat = types.beats(q, *types.plan(q, lines)[:2], lines, every=True)[t["name"]]
+
+    def secs(x):
+        if isinstance(x, str):
+            assert TIME.fullmatch(x), x
+            m = re.match(r"[LE](\d+)", x)
+            assert not m or 1 <= int(m.group(1)) <= n, x
+        return types.story_time(x, beat)
+
+    def ordered(ks, lo=0.0, hi=1.0):
+        ts = [secs(k[0]) for k in ks]
+        assert ts == sorted(ts) and all(lo <= k[1] <= hi for k in ks), ks
+
+    parts = set(s.get("parts") or (LONGBONE if s["model"] == "longbone" else PARTS[s["model"]]))
+    if dp.get("bone"):
+        b = dp["bone"]
+        assert s["model"] == "longbone" and set(b) <= BONE_KEYS, set(b) - BONE_KEYS
+        for k in ("crack", "grow", "remodel"):
+            ordered(b.get(k, []))
+        ordered(b.get("stage", []), 0.0, 3.0)
+        ordered(b.get("crack_glow", []), 0.0, 20.0)
+        ordered(b.get("bleed", []), 0.0, 10.0)
+        assert set(b.get("show", {})) <= set(LONGBONE)
+        for ks in b.get("show", {}).values():
+            ordered(ks)
+        for mv in s.get("moves", []):
+            assert set(mv["parts"]) <= set(LONGBONE)
+    if dp.get("pcl"):  # never torn: the same fibres without a tear
+        assert set(dp["pcl"]) <= ACL_KEYS - {"tear", "load", "graft", "show"} and dp["pcl"]["part"] in parts
+    if dp.get("acl"):
+        a = dp["acl"]
+        assert set(a) <= ACL_KEYS, set(a) - ACL_KEYS
+        assert {a["part"], a["femur"], a["tibia"]} <= parts
+        gs = [secs(x) for x in a["tear"]["groups"]]
+        assert gs == sorted(gs) and len(set(gs)) == len(gs) and 0 < a["tear"]["at"][0] < a["tear"]["at"][1] < 1
+        ordered(a.get("load", []))
+        ordered(a.get("show", []))
+        if a.get("graft"):
+            ordered(a["graft"]["show"])
+            ordered(a["graft"].get("glow", []), 0.0, 3.0)
+        assert 0 < a["r"] < 0.001 and 0 <= a["twist"] <= 180
+    for n_, facing in dp.get("bones", {}).items():
+        assert n_ in parts and set(facing) <= parts
+    assert set(dp.get("soft", {})) <= parts and set(dp.get("soft", {}).values()) <= {"meniscus", "ligament"}

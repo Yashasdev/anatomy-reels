@@ -940,6 +940,7 @@ STAGE_KEYS = ("key", "fill", "rim", "world", "exposure", "look", "key_rgb", "fil
 STAGE_RGB = ("key_rgb", "fill_rgb", "rim_rgb", "world_rgb")  # render/types_scene.py's "stage colours" block
 
 MACRO_BLOCKS = ("macro", "flycam", "flylens")  # render/types_scene.py's opt-in blocks for a show's "macro" (Dec 21)
+DEEP_BLOCKS = ("deep",)  # render/types_scene.py's opt-in block for a show's "deep" (Dec 22, fmt-types-158 and 159)
 
 SURGERY_SHAPES, SURGERY_KINDS =("drill", "screw"), ("chrome", "titanium", "graft", "tunnel", "suture")
 SURGERY_KEYS = ("spin", "grow", "leave", "sweep", "glow")
@@ -1076,6 +1077,9 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- hold .*?# --- end hold\n\n", "", text, flags=re.S)
     if not any(sh.get("macro") for sh in shows):  # Dec 21 (fmt-types-144): the detailed close-ups and the flown camera
         for block in MACRO_BLOCKS:
+            text = re.sub(rf"# --- {block} .*?# --- end {block}\n\n", "", text, flags=re.S)
+    if not any(sh.get("deep") for sh in shows):  # Dec 22 (fmt-types-158, 159): the procedural long bone and ACL fibres
+        for block in DEEP_BLOCKS:
             text = re.sub(rf"# --- {block} .*?# --- end {block}\n\n", "", text, flags=re.S)
     key = hashlib.sha256((json.dumps({**spec, "out": ""}, sort_keys=True) + text).encode()).hexdigest()
     if cache:
