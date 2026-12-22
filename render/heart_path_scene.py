@@ -44,6 +44,15 @@ Build mode (opt-in, Dec 21, 2026: "Build a heart", fmt-types-157; videos without
                                       spark where the superior vena cava meets the right atrium: the SA node)
   show "beat": time                   the heart starts beating then (still before, after the hook)
   spec "stage_rgb": {"mid", "edge"}   the backdrop's centre and edge colours (linear RGB), e.g. a lighter navy
+  spec "look": {...}                  Build a heart v2 (Dec 22, Yashas: "too light, hard to tell which part is which"):
+      "side_tint": [right_k, left_k]  the right side (atrium, ventricle, venae cavae, pulmonary arteries) tinted deep
+                                      blue and the left (atrium, ventricle, pulmonary veins, aorta) deep red, by that much
+      "reveal": true                  a part appears by materializing (a noise dissolve with a glowing edge), over "fade" s
+      "fade": seconds                 how long a part takes to appear (default 0.45)
+      "bump_k": x                     the tissue's surface texture, x times as strong
+      "shell": x                      the see-through front wall's opacity, x times (0 hides it)
+      "glare_mix": x                  the compositor's glow mix (default -0.55)
+      "drift": [yaw deg, pitch deg]   the camera's constant drift (default [3, 1.5])
 
 spec: {"root", "out", "fps", "width", "height", "samples", "frames", "timeline", "shows": {name: show + "beats",
        "end"}, "only": [frames]}
@@ -73,6 +82,8 @@ TL = spec.get("timeline", [])
 TOTAL = spec.get("frames", 1)
 SHOWS = spec.get("shows", {})
 BUILD = bool(spec.get("build"))
+LOOK = spec.get("look") or {}
+RIGHT_IDS, LEFT_IDS = (1, 2, 6, 7, 8, 9, 10), (3, 4, 11, 12)  # heart_cutaway.json part ids by side (5 = septum)
 FR = json.loads((ROOT / "assets" / "models" / "heart_cutaway.json").read_text())
 PARTS = FR["parts"]
 if spec.get("papillary"):  # opt-in (fmt-types-85 v2): the papillary muscles become a part of their own
@@ -243,6 +254,34 @@ def nodes_math(nt, op, a, b):
     return x.outputs[0]
 
 
+def part_in(nt, part, ids):
+    """1 where the face's part is one of ids."""
+    tot = None
+    for pid in ids:
+        eq = nt.nodes.new("ShaderNodeMath")
+        eq.operation = "COMPARE"
+        nt.links.new(part, eq.inputs[0])
+        eq.inputs[1].default_value = pid
+        eq.inputs[2].default_value = 0.25
+        tot = eq.outputs[0] if tot is None else nodes_math(nt, "ADD", tot, eq.outputs[0])
+    return tot
+
+
+def reveal(nt, show):
+    """Build look "reveal": (visible, edge) for a part showing `show` (0..1): it materializes through a noise dissolve,
+    a thin glowing edge running ahead of it."""
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 90.0
+    nz.inputs["Detail"].default_value = 2.0
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    thr = nodes_math(nt, "SUBTRACT", nodes_math(nt, "MULTIPLY", show, 1.3), 0.15)
+    vis = nodes_math(nt, "LESS_THAN", nz.outputs["Fac"], thr)
+    edge = nodes_math(nt, "MULTIPLY", vis, nodes_math(nt, "GREATER_THAN", nz.outputs["Fac"],
+                                                       nodes_math(nt, "SUBTRACT", thr, 0.045)))
+    return vis, nodes_math(nt, "MULTIPLY", edge, nodes_math(nt, "LESS_THAN", show, 0.999))
+
+
 def rim(nt, power=2.5):
     """1 at the silhouette, 0 facing the camera."""
     lw = nt.nodes.new("ShaderNodeLayerWeight")
@@ -299,7 +338,7 @@ def tissue(name, rgb, grp, rough=0.32, sss=0.25, coat=0.7, scale=0.0015, bump=0.
     nz.inputs["Detail"].default_value = 6
     nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
     bp = nt.nodes.new("ShaderNodeBump")
-    bp.inputs["Strength"].default_value = bump
+    bp.inputs["Strength"].default_value = bump * LOOK.get("bump_k", 1.0)
     bp.inputs["Distance"].default_value = 0.0004
     if fibres:  # muscle fibres on the cut face
         mp = nt.nodes.new("ShaderNodeMapping")
@@ -322,8 +361,25 @@ def tissue(name, rgb, grp, rough=0.32, sss=0.25, coat=0.7, scale=0.0015, bump=0.
     ramp.color_ramp.elements[0].color = (*[c * (1 - var) for c in rgb], 1)
     ramp.color_ramp.elements[1].color = (*[min(1.0, c * (1 + var)) for c in rgb], 1)
     nt.links.new(nz2.outputs["Fac"], ramp.inputs["Fac"])
-    gn = lit_wiring(nt, b, ramp.outputs["Color"], grp)
-    if BUILD:
+    base = ramp.outputs["Color"]
+    if LOOK.get("side_tint"):  # the diagram colours: right side blue, left side red
+        gp = nt.nodes.new("ShaderNodeGroup")
+        gp.node_tree = grp
+        kr, kl = LOOK["side_tint"]
+        for ids, k, rgb in ((RIGHT_IDS, kr, (0.035, 0.075, 0.42)), (LEFT_IDS, kl, (0.45, 0.012, 0.02))):
+            mx = nt.nodes.new("ShaderNodeMix")
+            mx.data_type = "RGBA"
+            nt.links.new(nodes_math(nt, "MULTIPLY", part_in(nt, gp.outputs["Part"], ids), k), mx.inputs["Factor"])
+            nt.links.new(base, mx.inputs["A"])
+            mx.inputs["B"].default_value = (*rgb, 1)
+            base = mx.outputs["Result"]
+    gn = lit_wiring(nt, b, base, grp)
+    if BUILD and LOOK.get("reveal"):
+        vis, edge = reveal(nt, gn.outputs["Show"])
+        nt.links.new(vis, b.inputs["Alpha"])
+        old = b.inputs["Emission Strength"].links[0].from_socket
+        nt.links.new(nodes_math(nt, "ADD", old, nodes_math(nt, "MULTIPLY", edge, 8.0)), b.inputs["Emission Strength"])
+    elif BUILD:
         nt.links.new(gn.outputs["Show"], b.inputs["Alpha"])
     return m
 
@@ -378,7 +434,11 @@ def glossy_skin(name, grp):
     a = nodes_math(nt, "ADD", 0.05, nodes_math(nt, "MULTIPLY", r, 0.22))
     keep = nodes_math(nt, "SUBTRACT", 1.0, nodes_math(nt, "MULTIPLY", gn.outputs["Dim"], 0.55))
     alpha = nodes_math(nt, "MULTIPLY", a, keep)
-    if BUILD:
+    if "shell" in LOOK:
+        alpha = nodes_math(nt, "MULTIPLY", alpha, LOOK["shell"])
+    if BUILD and LOOK.get("reveal"):
+        alpha = nodes_math(nt, "MULTIPLY", alpha, reveal(nt, gn.outputs["Show"])[0])
+    elif BUILD:
         alpha = nodes_math(nt, "MULTIPLY", alpha, gn.outputs["Show"])
     nt.links.new(alpha, b.inputs["Alpha"])
     return m
@@ -736,7 +796,7 @@ def setup():
     ct.links.new(bg.outputs[0], a1.inputs[1])
     ct.links.new(rl.outputs["Image"], a1.inputs[2])
     gl = ct.nodes.new("CompositorNodeGlare")
-    gl.glare_type, gl.quality, gl.threshold, gl.size, gl.mix = "FOG_GLOW", "HIGH", 0.75, 8, -0.55
+    gl.glare_type, gl.quality, gl.threshold, gl.size, gl.mix = "FOG_GLOW", "HIGH", 0.75, 8, LOOK.get("glare_mix", -0.55)
     ct.links.new(a1.outputs[0], gl.inputs["Image"])
     comp = ct.nodes.new("CompositorNodeComposite")
     comp.use_alpha = False
@@ -861,7 +921,7 @@ def shown_level(name, t):
     if not BUILD or t < FLASH_END:
         return 1.0
     a = APPEAR.get(name)
-    return 0.0 if a is None else span(t, a, a + 0.45)
+    return 0.0 if a is None else span(t, a, a + LOOK.get("fade", 0.45))
 
 
 # --- main ---------------------------------------------------------------------------------------------------------------------
@@ -1230,8 +1290,9 @@ def main():
     def frame_camera(t):
         sv = camera_at(t)
         sv = sv.copy()
-        sv[4] += 3.0 * math.sin(t * 0.35)  # a slow drift, so the heart always turns a little
-        sv[5] += 1.5 * math.sin(t * 0.27 + 1.0)
+        dy, dp = LOOK.get("drift", (3.0, 1.5))
+        sv[4] += dy * math.sin(t * 0.35)  # a slow drift, so the heart always turns a little
+        sv[5] += dp * math.sin(t * 0.27 + 1.0)
         tgt, eye = eye_of(sv)
         aim(cam, eye * CM, (tgt - V((0, 0, LIFT * sv[3]))) * CM)  # the subject sits above the captions
         d = sv[3] * CM
