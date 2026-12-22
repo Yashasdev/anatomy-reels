@@ -4414,7 +4414,6 @@
     "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-1600-fmt-types-98.mp4",
     "video_seconds": 74.43,
     "buffer": {
-      "instagram": "6b29a607bbee64b456526ce4",
       "tiktok": "6b29a607de49ca2bc5fccf8e",
       "youtube": "6b29a608de49ca2bc5fccf8f"
     },
@@ -4422,7 +4421,10 @@
     "format": "types",
     "music": "ambient-4",
     "promoted": "2026-12-21",
-    "replaced": "fmt-types-140"
+    "replaced": "fmt-types-140",
+    "dropped": {
+      "instagram": "6b29a607bbee64b456526ce4"
+    }
   },
   {
     "slot": "2026-12-22T18:00:00-05:00",
@@ -4433,12 +4435,14 @@
     "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-22-1800-dd-onetake-grow.mp4",
     "video_seconds": 50.15,
     "buffer": {
-      "instagram": "6b29a60c715798936f80c57e",
       "tiktok": "6b29a60dbbee64b456526cfa"
     },
     "kind": "deepdive",
     "music": "drone-A",
-    "hot": "onetake"
+    "hot": "onetake",
+    "dropped": {
+      "instagram": "6b29a60c715798936f80c57e"
+    }
   },
   {
     "slot": "2026-12-22T20:00:00-05:00",
