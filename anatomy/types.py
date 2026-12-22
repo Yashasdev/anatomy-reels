@@ -1308,10 +1308,10 @@ def release(folder: Path, ids: list[str], scale: float = 1.0) -> None:
         ids = [i for i in ids if i not in clock]
         if not ids:
             return
-    from . import build  # Build it videos (banks/build/) post as Types too
-    built = [i for i in ids if i in {q["id"] for q in build.items()}]
+    from . import build as build_it  # Build it videos (banks/build/) post as Types too (not "build": that's this
+    built = [i for i in ids if i in {q["id"] for q in build_it.items()}]  # module's render function)
     if built:
-        build.release(folder, built, scale)
+        build_it.release(folder, built, scale)
         ids = [i for i in ids if i not in built]
         if not ids:
             return

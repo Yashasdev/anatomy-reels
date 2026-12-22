@@ -63,3 +63,13 @@ def test_the_published_json_and_caption():
     assert info["format"] == "types" and info["series_name"] == "build"
     text = series.caption({**info, "kind": "formats", "series": "formats"})
     assert text.count("#") <= 5 and "27" in text and "ring finger" not in text
+
+
+def test_types_release_still_renders_types_items(monkeypatch, tmp_path):
+    """Dec 21, 2026: importing anatomy.build inside types.release shadowed types.build(), so every plain Types render
+    through release() failed. A Types id must reach types.build, a Build it id build.release."""
+    seen = []
+    monkeypatch.setattr(types, "build", lambda q, out, scale=1.0, samples=32: seen.append(("types", q["id"])) or 50.0)
+    monkeypatch.setattr(build, "release", lambda folder, ids, scale=1.0: seen.append(("build", tuple(ids))))
+    types.release(tmp_path, ["fmt-types-157", ITEMS[0]["id"]])
+    assert ("types", "fmt-types-157") in seen and ("build", (ITEMS[0]["id"],)) in seen
