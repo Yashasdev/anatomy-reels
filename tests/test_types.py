@@ -898,7 +898,7 @@ def test_line_speeds():
     phrased = next(x for x in ITEMS if x.get("hook_lines"))
     m = len(phrased["hook_lines"])
     assert types.line_speeds({**phrased, "hook_speed": 1.1}) == [1.1] * m + [types.SPEED] * (len(phrased["script"]) - m)
-    ace = next((x for x in ITEMS if x.get("opener") and not x.get("hook_lines")), None)
+    ace = next((x for x in ITEMS if x.get("opener") and not x.get("hook_lines") and "speed" not in x), None)
     if ace:
         assert types.line_speeds({**ace, "hook_speed": 1.1})[:3] == [types.SPEED, 1.1, types.SPEED]
 
