@@ -1509,6 +1509,7 @@ def word_check(q: dict) -> list[tuple[str, str]]:
               "knee cap": "kneecap", "knee-cap": "kneecap", "take downs": "takedowns", "take-downs": "takedowns",
               "collar bone": "collarbone", "pro traction": "protraction", "for raymond": "foramen", "for rayman": "foramen",
               "carp eye": "carpi",  # fmt-types-163
+              "erect or spiny": "erector spinae", "erector spiny": "erector spinae",  # fmt-types-167: SPY-nee, said right
               "pro nation": "pronation", "brain stem": "brainstem", "forego": "four go",
               "semi lunar": "semilunar", "semi alunar": "semilunar", "semi-lunar": "semilunar", "semi-alunar": "semilunar",
               "cordy tendini": "chordae tendineae", "cordy tendineae": "chordae tendineae",

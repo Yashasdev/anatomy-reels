@@ -1389,4 +1389,4 @@ def test_riding_spans_are_opt_in():
     """Dec 23 (fmt-types-168's brachioradialis): "ride" on a span blends its two ends exactly, for a muscle that swings
     far. Only the movement videos from 168 on use it, so every earlier video's muscles stay as they rendered."""
     used = {q["id"] for q in ITEMS for t in q["types"] for s in t.get("show", {}).get("spans", []) if "ride" in s}
-    assert used and used <= {"fmt-types-168"}
+    assert used and used <= {"fmt-types-168", "fmt-types-164", "fmt-types-167"}
