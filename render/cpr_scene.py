@@ -1039,9 +1039,11 @@ def draw(shot):
     lights(s)
     camera(s["cam"])
     scene.view_settings.exposure = s.get("exposure", 0.0)
-    scene.render.filepath = shot["out"]
+    part = shot["out"][:-4] + ".part.png"        # renamed once whole, so a run cut short never leaves half a picture
+    scene.render.filepath = part
     t1 = time.time()
     bpy.ops.render.render(write_still=True)
+    os.replace(part, shot["out"])
     print(f"SHOT {shot['out']} setup {t1 - t0:.1f}s render {time.time() - t1:.1f}s", flush=True)
 
 

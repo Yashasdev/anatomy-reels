@@ -7,6 +7,7 @@ the rest pose to the posed one ("body": F x V x 3, "bt": triangles) and the shir
 shirt, one subdivision finer, after it has settled (and at every later frame when "keep" is set, for moving shots).
 """
 import json
+import os
 import sys
 import time
 
@@ -106,5 +107,6 @@ for job in JOBS:
             fv = np.empty(len(me.loops), np.int32)
             me.loops.foreach_get("vertex_index", fv)
             e.to_mesh_clear()
-    np.savez_compressed(job["out"], co=np.array(kept), fc=fc, fv=fv, rest=rest.reshape(-1, 3))
+    np.savez_compressed(job["out"][:-4] + ".part.npz", co=np.array(kept), fc=fc, fv=fv, rest=rest.reshape(-1, 3))
+    os.replace(job["out"][:-4] + ".part.npz", job["out"])
     print(f"CLOTH {job['out']} {end} frames {len(kept[0])} verts {time.time() - t0:.1f}s", flush=True)

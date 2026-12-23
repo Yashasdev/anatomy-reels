@@ -1170,6 +1170,8 @@ def exports(name, folder, every=1, first=0, step=1, draw=None):
         if f.exists():
             tees[who] = dict(np.load(f))
     for i in range(first * every, count(act), every * step):
+        if not draw and (folder / f"{i:03d}.npz").exists() and (folder / f"{i:03d}.json").exists():
+            continue
         t = i / FPS
         sc = scene(act, t)
         for p in sc["people"]:
@@ -1178,7 +1180,9 @@ def exports(name, folder, every=1, first=0, step=1, draw=None):
         if draw:
             draw(sc, folder / f"{i:03d}")
         else:
-            export(f"{name}-{i:03d}", sc, folder / f"{i:03d}.npz")
+            part = folder / f"{i:03d}.part.npz"
+            export(f"{name}-{i:03d}", sc, part)
+            part.replace(folder / f"{i:03d}.npz")
         v = View(sc["cam"])
         m = {k: ([v(x) for x in q] if isinstance(q, list) else v(q)) for k, q in marks(act, sc, t).items()}
         (folder / f"{i:03d}.json").write_text(json.dumps(dict(marks=m, push=float(sc["people"][0].push), gasp=sc.get("gasp", 0), shock=sc.get("shock", 0))))
