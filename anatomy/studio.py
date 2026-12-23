@@ -847,7 +847,10 @@ def promote_pass(state: dict, now: datetime | None = None) -> None:
     left = [v for v in vids if v["id"] not in {i for _, i in pairs}]
     # a pin whose videos are all held, vetoed or used (none ready, none rendering) protects nothing: fill its slot too
     alive = {v["id"] for v in pinnable} | (rendering - review)
-    dead = {slot for slot, ids in decisions().get("pins", {}).items() if not any(i in alive for i in ids)}
+    # a slot already holding one of its pin's videos is done, not dead (its pick is "used" once it lands; Dec 23, 2026)
+    holds = {h["slot"]: pending.get(h["slot"], h["id"]) for h in hist}
+    dead = {slot for slot, ids in decisions().get("pins", {}).items()
+            if not any(i in alive for i in ids) and holds.get(slot) not in ids}
     pairs += quiz_fallback(left, hist, now, taken | (avoid - dead))
     # and a dead pin's slot gets a video that fits its goal (a study slot: a ready, approved study video)
     left = [v for v in left if v["id"] not in {i for _, i in pairs}]

@@ -362,3 +362,28 @@ def test_a_pin_never_posts_a_video_under_review_and_its_slot_gets_a_study_video(
     # the rejected video itself landed there: swapped out
     assert studio.dead_pin_pairs({slot}, left, [vid(slot, "fmt-types-157")], now, set(), goals, review) == \
         [(slot, "fmt-types-71")]
+
+
+def test_a_pinned_video_that_landed_is_never_swapped_back_out(monkeypatch):
+    """Once a pin's video is in its slot it counts as used, so the pin looked dead and dead_pin_pairs could swap it
+    for a better-fitting one (Dec 23, 2026: the LEGO video pinned to 12:30). A landed pin is done, not dead."""
+    slot = "2030-01-03T12:30:00-05:00"
+    hist = [{**vid(slot, "dd-lego-vessels", kind="deepdive"), "buffer": {"instagram": "p"}},
+            quiz("2030-01-03T20:00:00-05:00", "arm-12")]
+    idx = {"formats": [{"id": "fmt-types-71", "format": "types", "goal": "study"}],
+           "deepdive": [{"id": "dd-lego-vessels", "goal": "reach"}]}
+    monkeypatch.setattr(studio.stock, "remote_history", lambda: hist)
+    monkeypatch.setattr(studio.stock, "remote_index", lambda n: idx.get(n, []))
+    monkeypatch.setattr(studio, "decisions", lambda: {"pins": {slot: ["dd-lego-vessels"]}, "approved": []})
+    monkeypatch.setattr(studio, "jobs", lambda: [])
+    monkeypatch.setattr(studio, "ledger_lines", lambda: [])
+    monkeypatch.setattr(studio, "hit_watch", lambda *a, **k: None)
+    monkeypatch.setattr(studio, "hot_series", lambda now: {})
+    monkeypatch.setattr(studio, "ledger", lambda *a, **k: None)
+    monkeypatch.setattr(studio, "alert", lambda *a, **k: None)
+    monkeypatch.setitem(studio.CONFIG, "test_3_a_day_sports", {"enabled": True, "from": "2030-01-01",
+                                                               "until": "2030-01-09", "goals": {"12:30": "study"}})
+    sent = []
+    monkeypatch.setattr(studio, "dispatch", lambda pairs: (sent.extend(pairs), False)[1])
+    studio.promote_pass({}, now=datetime(2030, 1, 1, tzinfo=timezone.utc))
+    assert slot not in {s for s, _ in sent}, sent
