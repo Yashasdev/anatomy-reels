@@ -41,10 +41,10 @@
   ],
   "platform_slots": {
     "youtube": [
-      "16:00",
-      "20:00"
+      "16:00"
     ]
   },
+  "platform_slots_note": "Dec 23, 2026: one YouTube Short a day, 16:00. Buffer's limit for this channel went from 2 a day to 1 on Dec 15, so every 20:00 Short was refused and the daily run failed. 16:00 was the one going out. If Buffer allows 2 again, add \"20:00\" back.",
   "channels": {
     "instagram": "6ae1203a2f1f5ed648f190d3",
     "tiktok": "6ae120752f1f5ed648f198f2",

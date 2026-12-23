@@ -95,6 +95,12 @@ mutation CreatePost($input: CreatePostInput!) {
 """
 
 
+def youtube_safe(text: str) -> str:
+    """YouTube rejects titles and descriptions containing < or > (act-reels lost a post to it on Oct 28, 2026), so they
+    become the full-width look-alikes, which read the same."""
+    return text.replace("<", "\uff1c").replace(">", "\uff1e")
+
+
 def post_metadata(service: str, title: str, first_comment: str | None = None) -> dict | None:
     """Per-network settings. `first_comment` goes on Instagram only (InstagramPostMetadataInput.firstComment)."""
     service = service.lower()
@@ -104,7 +110,7 @@ def post_metadata(service: str, title: str, first_comment: str | None = None) ->
     if service == "youtube":
         # Vertical videos under 3 minutes are published as Shorts automatically.
         return {"youtube": {
-            "title": title[:100], "privacy": "public", "categoryId": "27",  # 27 = Education
+            "title": youtube_safe(title)[:100], "privacy": "public", "categoryId": "27",  # 27 = Education
             "madeForKids": False, "notifySubscribers": True, "embeddable": True,
         }}
     return None
@@ -122,7 +128,7 @@ def schedule_video(channel: dict, text: str, video_url: str, due_at_utc_iso: str
     video = {"url": video_url, "metadata": {"thumbnailOffset": thumbnail_ms}}
     post_input = {
         "channelId": channel["id"],
-        "text": text,
+        "text": youtube_safe(text) if channel["service"].lower() == "youtube" else text,
         "schedulingType": "notification" if notify else "automatic",
         "mode": "customScheduled",
         "dueAt": due_at_utc_iso,
@@ -201,7 +207,7 @@ def replace_video(post_id: str, service: str, video_url: str, thumbnail_ms: int,
     sends the metadata again, so an Instagram post's first comment is passed back in to keep it."""
     edit = {"id": post_id, "assets": [{"video": {"url": video_url, "metadata": {"thumbnailOffset": thumbnail_ms}}}]}
     if text is not None:
-        edit["text"] = text
+        edit["text"] = youtube_safe(text) if service.lower() == "youtube" else text
     metadata = post_metadata(service, title, first_comment)
     if metadata:
         edit["metadata"] = metadata
