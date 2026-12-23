@@ -892,7 +892,7 @@ def where():
     sc = hands()
     r = sc["people"][1]
     G, P = r.fk()
-    for s, off in (("R", [0.0, 0.135, 0.075]), ("L", [0.05, 0.235, 0.13])):
+    for s, off in (("R", [0.0, 0.135, 0.075]), ("L", [0.175, 0.13, 0.10])):
         w, R = P[r.ix[f"wrist.{s}"]], G[r.ix[f"wrist.{s}"]]
         r.arm(s, w + np.array(off), rot(X, 12) @ R, bend=(0.6 if s == "L" else -0.6, -0.5, 0.4))
     r.fingers("R", {k: (4, 8, 4) for k in (2, 3, 4, 5)}, 3, (6, -10, 4, 4))

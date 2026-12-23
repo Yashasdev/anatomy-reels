@@ -170,15 +170,14 @@ def cues(n, sc, v, img, beat=0.0, count=5):
         top = pt.touch()
         pt.push = now
         bot = top - np.array([0, 0, DEPTH * now])
-        off = np.array([-0.02, -0.20, 0])                    # on the camera's side of the hands, over his ribs
-        a0, a1 = v(top + off), v(bot + off)
-        x0 = max(130, a0[0] - 150)
-        dashes(d, [(x0, a0[1]), (a0[0] + 40, a0[1])], (255, 255, 255), 6, 16, 11)
-        dashes(d, [(x0, a1[1]), (a0[0] + 40, a1[1])], YELLOW, 6, 16, 11)
-        x = x0 + 30
-        arrow(d, [(x, a0[1] - 120), (x, a0[1] - 60), (x, a0[1] - 4)], (255, 96, 64), 15)
-        arrow(d, [(x, a1[1] + 120), (x, a1[1] + 60), (x, a1[1] + 4)], (255, 255, 255), 11)
-        k["depth"] = (x, a0[1] - 142)
+        a0, a1 = v(top), v(bot)                               # right beside the heel of the hand, over his upper chest
+        x0, x1 = a0[0] + 42, a0[0] + 232
+        dashes(d, [(x0, a0[1]), (x1, a0[1])], (255, 255, 255), 6, 16, 11)
+        dashes(d, [(x0, a1[1]), (x1, a1[1])], YELLOW, 6, 16, 11)
+        x = a0[0] + 104                                       # down to the lower line, and back up to the upper one
+        arrow(d, [(x, a1[1] - 170), (x, a1[1] - 80), (x, a1[1] - 4)], (255, 96, 64), 15)
+        arrow(d, [(x + 74, a1[1] - 6), (x + 74, a1[1] - 80), (x + 74, a1[1] - 170)], (255, 255, 255), 12)
+        k["depth"] = (x + 84, a1[1] - 192)
         r = person(sc, "rescuer")
         G, P = r.fk()
         s0 = P[r.ix["upperarm01.L"]] * 0.5 + P[r.ix["upperarm01.R"]] * 0.5
@@ -270,7 +269,7 @@ def words(n, img, k, step, said=0):
     if n == "3a":
         tag(img, k["low"], "LOWER HALF OF BREASTBONE", (k["low"][0] + 40, 1330), -1)
     if n == "4":
-        tag(img, k["elbow"], "ARMS STRAIGHT", (k["elbow"][0] - 90, k["elbow"][1] - 40), -1)
+        tag(img, k["elbow"], "ARMS STRAIGHT", (k["elbow"][0] - 100, k["elbow"][1] - 90), -1)
         im, d = layer(img)
         x, y = k["depth"]
         d.text((max(x, 185), y), "2+ INCHES", font=font("Teko.ttf", 74, 560), fill=(*YELLOW, 255), anchor="ms", stroke_width=5, stroke_fill=(*DARK, 255))
