@@ -11,6 +11,7 @@ fmt-types-163 (banks/types/wrist_forearm_moves.json): the wrist and forearm. Mod
     its forearm movers, the biceps, brachialis and triceps).
 fmt-types-166 (banks/types/ankle_moves.json): the ankle and foot, with the big toe. Model "leg_mm".
 fmt-types-165 (banks/types/knee_moves.json): the knee, bending and (bent) turning. Model "leg_mm".
+fmt-types-168 (banks/types/elbow_moves.json): the elbow bending in three grips, and straightening. Model "arm_mm".
 
 Adding a joint: extract its model (MOVES in scripts/extract_organ.py), write its lines and one move_show() per movement
 (swings() for the timing, view() for the camera, span() to hook each muscle, slide() to make room for the labels), give
@@ -665,6 +666,95 @@ def knee_types():
                                                "external": KNEE_OUT}, KNEE_PLACES)
 
 
+# ==================================================================================================== fmt-types-168
+PH_BRACH = "[brachialis](bɹˌeɪkiˈælɪs)"
+PH_BRAD = "[brachioradialis](bɹˌeɪkioʊɹˌeɪdiˈælɪs)"
+PH_ULNA = "[ulna](ˈʌlnə)"
+PH_ANC = "[anconeus](æŋkˈoʊniəs)"
+
+
+def elbow_lines():
+    return {
+        "up": [f"{nth(1, 4)}, flexion with your palm up.", "Your elbow bends, like in a normal curl.",
+               "A main mover is your biceps,", "which pulls better with your palm up than down."],
+        "down": [f"{nth(2, 4)}, flexion with your palm down.", "Like in a reverse curl, your biceps loses some leverage.",
+                 f"But the {PH_BRACH} underneath keeps pulling,",
+                 f"because it's attached to the {PH_ULNA}, the bone that doesn't turn."],
+        "thumb": [f"{nth(3, 4)}, flexion with your thumb up.", "Your elbow bends, like in a hammer curl.",
+                  f"A key muscle is the {PH_BRAD},", "on the thumb side of your forearm."],
+        "extension": [f"{nth(4, 4)}, extension.", "The opposite: your elbow straightens, like in a push-up.",
+                      "The main mover is your triceps, on the back of your arm,",
+                      f"with a little help from the {PH_ANC}."],
+    }
+
+
+BRACH, BRAD, ANC = "Brachialis muscle.r", "Brachioradialis muscle.r", "Anconeus muscle.r"
+TRI = [f"{k} head of triceps brachii muscle.r" for k in ("Long", "Lateral", "Medial")]
+# where each elbow muscle starts and ends, and whether its end rides the radius (which turns with the palm) or the ulna
+ELBOW_ENDS = {BICEPS[0]: ((-0.183, 0.010, 1.38), (-0.236, 0.020, 1.055), "radius"),
+              BICEPS[1]: ((-0.150, 0.000, 1.38), (-0.232, 0.018, 1.060), "radius"),
+              BRACH: ((-0.212, 0.031, 1.26), (-0.221, 0.028, 1.057), "ulna"),
+              BRAD: ((-0.221, 0.043, 1.20), (-0.287, -0.017, 0.865), "radius"),
+              TRI[0]: ((-0.150, 0.050, 1.35), (-0.214, 0.056, 1.100), "ulna"),
+              TRI[1]: ((-0.194, 0.057, 1.33), (-0.219, 0.055, 1.100), "ulna"),
+              TRI[2]: ((-0.180, 0.037, 1.30), (-0.212, 0.051, 1.095), "ulna"),
+              ANC: ((-0.234, 0.052, 1.115), (-0.219, 0.050, 1.030), "ulna")}
+
+
+def elbow_show(orient, muscles, bend, palm, pts, peak, notes, pin, focus, zoom, chart_t=3.0, **extra):
+    """The upper arm still, the forearm bending at the elbow (`bend`: 0 straight), the palm turned by `palm` degrees all
+    along (PALM_UP, THUMB_UP or PALM_DOWN). Each muscle swings on its own pair of helper groups."""
+    end, f = pts[-1][0], frame_of(ARM_F[:, 0], F_AXIS)
+    ride = {"ulna": lambda t: about(ELBOW, rot(ARM_F[:, 0], -track(t, bend))),
+            "radius": lambda t: about(ELBOW, rot(ARM_F[:, 0], -track(t, bend))) @ about(U_HEAD, rot(F_AXIS, palm))}
+    moves = [{"parts": parts, "pivot": xyz(ELBOW), "axes": axes_json(ELBOW, f), "keys": keys_t(ride[k], end, ELBOW, f)}
+             for k, parts in (("ulna", ["Ulna.r"]), ("radius", ["Radius.r", *HAND_ONLY]))]
+    spans = []
+    for m in muscles:
+        o, i, bone = ELBOW_ENDS[m]
+        spans.append({**span(m, o, i, len(moves) + 1, len(moves) + 2), "ride": True})  # the brachioradialis swings 80 degrees
+        moves += swing_groups(o, i, ride[bone], end)
+    return move_show("arm_mm", ["Scapula.r", *ARM_BONES, *HAND_ONLY, *muscles], orient, [[-0.3, -0.3, 0.72], [-0.1, 0.09, 1.42]],
+                     moves, muscles, muscles, pts, peak, notes, pin, focus, zoom, chart_t,
+                     **{"clear_parts": [*ARM_BONES, *HAND_ONLY], "spans": spans, **extra})
+
+
+# 1 to 3: the same bend in three grips, seen from the outer side and the front; 4: straightening, from the outer side
+#    and behind. The bend stops at 95 degrees, which keeps the top right free for the names
+PALM_UP, THUMB_UP, PALM_DOWN = 0, 77, 150  # degrees of turn; the palm then faces up, inward, down (measured)
+E_UP = swings(15, 95, (1.6, 5.4), out=1.3)
+E_THUMB = swings(15, 95, (1.6, 4.4), out=1.2)  # bent again by the time the note points at the muscle
+ELBOW_PIN, ELBOW_AIM = xyz((-0.23, 0.0, 1.1)), xyz((-0.2, -0.05, 1.12))
+# the brachioradialis's middle once the elbow is bent and the thumb up (a pin stays with the resting pose)
+BRAD_END = about(ELBOW, rot(ARM_F[:, 0], -95)) @ about(U_HEAD, rot(F_AXIS, THUMB_UP)) @ np.array([*ELBOW_ENDS[BRAD][1], 1.0])
+BRAD_PIN = (np.array(ELBOW_ENDS[BRAD][0]) + BRAD_END[:3]) / 2
+
+
+def curl(muscles, pts, palm, text, since, pin, x):
+    return slide(elbow_show(view(52, 5), muscles, pts, palm, shifted(pts, 15), 80,
+                            [note(text, [since, "END"], xyz(pin), [x, 470], CREAM)], ELBOW_PIN, ELBOW_AIM, 1.05), 52, -0.02)
+
+
+ELBOW_UP = curl(BICEPS, E_UP, PALM_UP, "BICEPS", "L3", (-0.2, -0.01, 1.24), 770)
+ELBOW_DOWN = curl([BRACH], E_UP, PALM_DOWN, "BRACHIALIS", "L3", (-0.215, 0.015, 1.17), 735)
+ELBOW_THUMB = curl([BRAD], E_THUMB, THUMB_UP, "BRACHIORADIALIS", "L3+1.0", BRAD_PIN, 665)
+E_EXT = swings(100, 5, (1.6, 5.4), out=1.3)
+ELBOW_EXT = elbow_show(view(118, 5), [*TRI, ANC], E_EXT, THUMB_UP, shifted(E_EXT, 100), 95,
+                       [note("TRICEPS", ["L3", "END"], xyz((-0.21, 0.08, 1.22)), [775, 470], CREAM),
+                        note("ANCONEUS", ["L4", "END"], xyz((-0.228, 0.056, 1.09)), [275, 930], BLUE)],
+                       xyz((-0.23, 0.04, 1.1)), ELBOW_AIM, 0.95)
+
+ELBOW_CHART = {"up": ["1/4 PALM UP", "Flex, palm up", "biceps"], "down": ["2/4 PALM DOWN", "Flex, palm down", "brachialis"],
+               "thumb": ["3/4 THUMB UP", "Flex, thumb up", "brachioradialis"],
+               "extension": ["4/4 EXTENSION", "Extension", "triceps"]}
+ELBOW_PLACES = {"up": [[590, 360], 1], "down": [[536, 360], 1], "thumb": [[586, 360], 1], "extension": [[568, 360], 1]}
+
+
+def elbow_types():
+    return types_of(ELBOW_CHART, elbow_lines(), {"up": ELBOW_UP, "down": ELBOW_DOWN, "thumb": ELBOW_THUMB,
+                                                 "extension": ELBOW_EXT}, ELBOW_PLACES)
+
+
 # ==================================================================================================== the items
 OPENSTAX_MOVES = "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements"
 
@@ -762,6 +852,26 @@ KNEE_ITEM = ("knee_moves", item(
     "Every way your knee moves, and a main muscle behind each one 💪",
     "Gym-goers, physical-therapy, nursing and A&P students who have to name the knee's movements and the muscle behind "
     "each.", shape="Two opposite pairs", second="Two pairs of opposite movements."))
+ELBOW_ITEM = ("elbow_moves", item(
+    "fmt-types-168", "elbow", "elbow", "Four basic elbow moves. Learn a main muscle behind each.", "4 ELBOW MOVES",
+    elbow_types(), ["up", "down", "thumb", "extension"],
+    "ELBOW MOVES AND THEIR MAIN MOVERS",
+    "The elbow's hinge only bends (flexion) and straightens (extension); turning your palm happens at the radioulnar "
+    "joints. Your grip changes how much each flexor can help. Palm up: the biceps brachii, which works better palm up than "
+    "palm down. Palm down: the brachialis, often called the elbow's main flexor. It attaches to the ulna, so turning your "
+    "palm doesn't change its pull, and it works in every grip. Thumb up: the brachioradialis helps too. Extension: the "
+    "triceps brachii, with a little help from the anconeus. These muscles work together; which one leads depends on "
+    "position and load.",
+    ["#anatomy", "#elbow", "#anatomyandphysiology", "#physicaltherapy", "#gymtok"],
+    ["https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+     "https://www.kenhub.com/en/library/anatomy/brachialis-muscle",
+     "https://www.kenhub.com/en/library/anatomy/brachioradialis-muscle"],
+    "3 ways to bend your elbow, 1 way to straighten it, and a main muscle behind each 💪",
+    "Gym-goers (a regular, reverse and hammer curl), physical-therapy, nursing and A&P students who have to name the "
+    "elbow's muscles.", title="4 basic elbow moves, and a main muscle behind each",
+    shape="The elbow bending in three grips, then straightening",
+    second="Your elbow only bends and straightens, but your grip changes how much your biceps can help."))
+
 # the hook montage: the same shots, pulled back and aimed so the joint and its yellow label sit under the big title
 hook_copies(HIP_ITEM[1], {"extension": (xyz((-0.121, 0.031, 0.8)), (-0.08, 0.04, 0.8), 1.45),
                           "abduction": (xyz((-0.13, 0.03, 0.88)), (-0.1, 0.03, 0.8), 1.35),
@@ -781,8 +891,12 @@ hook_copies(KNEE_ITEM[1], {"extension": (xyz((-0.06, -0.1, 0.36)), (-0.09, 0.12,
                            "flexion": (xyz((-0.09, -0.1, 0.45)), (-0.09, 0.06, 0.46), 1.95),
                            "internal": (xyz((-0.05, 0.2, 0.42)), (-0.09, 0.17, 0.6), 1.95),
                            "external": (xyz((-0.05, 0.2, 0.3)), (-0.09, 0.17, 0.6), 1.95)}, True)
+hook_copies(ELBOW_ITEM[1], {"up": (xyz((-0.23, -0.05, 1.05)), (-0.2, -0.05, 1.18), 1.6),
+                            "down": (xyz((-0.23, -0.05, 1.05)), (-0.2, -0.05, 1.18), 1.6),
+                            "thumb": (xyz((-0.23, -0.05, 1.05)), (-0.2, -0.05, 1.18), 1.6),
+                            "extension": (xyz((-0.23, -0.05, 1.05)), (-0.2, -0.05, 1.18), 1.6)}, True)
 
-ITEMS = [HIP_ITEM, WRIST_ITEM, ANKLE_ITEM, KNEE_ITEM]
+ITEMS = [HIP_ITEM, WRIST_ITEM, ANKLE_ITEM, KNEE_ITEM, ELBOW_ITEM]
 
 if __name__ == "__main__":
     for file, q in ITEMS:
