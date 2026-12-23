@@ -595,6 +595,8 @@ def goal_fits(h: dict, v: dict) -> bool:
     want = slot_goal(h["slot"])
     if want == "sports":  # a sports-anatomy video (the sport is the hook, the anatomy is taught)
         return is_sports(v)
+    if want == "study" and is_sports(v):  # a sports video tagged study ("Guess the sport") isn't a study slot's (1 a day)
+        return False
     return want is None or v.get("_goal", v.get("goal", "reach")) == want
 
 
@@ -689,6 +691,37 @@ def dispatch(pairs: list[tuple[str, str]]) -> bool:
     return r.returncode == 0
 
 
+def under_review(state: dict, approved: set[str]) -> set[str]:
+    """Videos waiting on Yashas's yes to the exact version: settings "yashas_reviews" and "dont_post", and keep_hold
+    jobs, unless "approved" lists them. They never post, not even through a pin (Dec 23, 2026: Build a heart 157 was
+    rejected while still pinned to Dec 26 12:30, and its v2 had published without hold)."""
+    held_jobs = {j["id"] for j in jobs() if j.get("keep_hold")}
+    return (set(state.get("yashas_reviews", [])) | set(state.get("dont_post", [])) | held_jobs) - approved
+
+
+def dead_pin_pairs(dead: set[str], vids: list[dict], hist: list[dict], now: datetime, taken: set[str],
+                   goals: dict[str, str], review: set[str]) -> list[tuple[str, str]]:
+    """A pinned slot whose pick can't post (held for review, vetoed, used) keeps what the daily plan put there only if
+    that fits the slot's goal (a study slot gets a study video); a quiz, a video under review or a misfit is swapped
+    for the next ready video that fits. Never a quiz."""
+    out, used = [], set()
+    for h in sorted(hist, key=lambda x: x["slot"]):
+        if h["slot"] not in dead or h["slot"] in taken or datetime.fromisoformat(h["slot"]) <= now + PROMOTE_LEAD:
+            continue
+        cur = {**h, "_goal": goals.get(h["id"], h.get("goal", "reach"))}
+        if h.get("kind") in series.SERIES and h["id"] not in review and goal_fits(h, cur):
+            continue
+        free = [v for v in vids if v["id"] not in used]
+        v = next((v for v in free if goal_fits(h, v)), None)
+        must_go = h.get("kind") not in series.SERIES or h["id"] in review  # a quiz, or a video he hasn't approved
+        if v is None and must_go:
+            v = next(iter(free), None)
+        if v:
+            used.add(v["id"])
+            out.append((h["slot"], v["id"]))
+    return out
+
+
 def approved_after(state: dict, lines: list[dict]) -> set[str]:
     """settings.json "approve_after": {id: time}: approved once the video is published again after that time (a fix
     Yashas asked for before it may post)."""
@@ -778,20 +811,23 @@ def promote_pass(state: dict, now: datetime | None = None) -> None:
     # Buffer requests); it shows as an attention event instead
     gave_up = gave_up_pairs(lines, hist, now)
     approved = set(decisions().get("approved", [])) | approved_after(decisions(), lines)
+    review = under_review(decisions(), approved)
     hot = hot_series(now)
     hit_watch(state, indexes, hist, hot, now)
-    vids = promotable(indexes, hist, approved, pending, hot)
+    vids = [v for v in promotable(indexes, hist, approved, pending, hot) if v["id"] not in review]
     study = set(decisions().get("study", []))
     goals = {v["id"]: goal_of({**v, "kind": n}, study) for n in indexes for v in indexes[n]}
     for v in vids:
         v["_goal"] = goal_of(v, study)
     # a pin is an explicit decision, so a pinned video posts even while held ("hold" keeps it out of automatic slots,
-    # e.g. a part 1 / part 2 pair that must post on consecutive days), but never while it's re-rendering
+    # e.g. a part 1 / part 2 pair that must post on consecutive days), but never while it's re-rendering, and a held
+    # one only once Yashas approved it (Dec 23, 2026: a pin never posts a video under his review)
     used_ids = {h["id"] for h in hist} | set(pending.values())
     rendering = {j["id"] for j in jobs() if j["status"] in ("waiting", "rendering")}
     pin_ids = {i for ids in decisions().get("pins", {}).values() for i in ids}
     pinnable = vids + [{**v, "_fmt": stock.format_of(n, v)} for n in indexes for v in indexes[n]
-                       if v.get("hold") and v["id"] in pin_ids and v["id"] not in used_ids and not series.is_trial(v)]
+                       if v.get("hold") and v["id"] in pin_ids and v["id"] not in used_ids and not series.is_trial(v)
+                       and v["id"] in approved and v["id"] not in review]
     pinnable = [v for v in pinnable if v["id"] not in rendering]
     pinned = pin_pairs(decisions(), pinnable, hist, now, pending)
     pinned += sports_cap_pairs(decisions(), vids, hist, now, {**pending, **dict(pinned)}, {i for _, i in pinned})
@@ -810,9 +846,12 @@ def promote_pass(state: dict, now: datetime | None = None) -> None:
     taken = {s for s, _ in pairs} | set(pending)
     left = [v for v in vids if v["id"] not in {i for _, i in pairs}]
     # a pin whose videos are all held, vetoed or used (none ready, none rendering) protects nothing: fill its slot too
-    alive = {v["id"] for v in pinnable} | rendering
+    alive = {v["id"] for v in pinnable} | (rendering - review)
     dead = {slot for slot, ids in decisions().get("pins", {}).items() if not any(i in alive for i in ids)}
     pairs += quiz_fallback(left, hist, now, taken | (avoid - dead))
+    # and a dead pin's slot gets a video that fits its goal (a study slot: a ready, approved study video)
+    left = [v for v in left if v["id"] not in {i for _, i in pairs}]
+    pairs += dead_pin_pairs(dead, left, hist, now, {s for s, _ in pairs} | set(pending), goals, review)
     if not pairs:
         log(f"promote: nothing to do ({len(vids)} ready, no free quiz slot for them)" if vids else "promote: no ready studio video")
         return
