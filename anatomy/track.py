@@ -126,9 +126,9 @@ def saves_per_1k(numbers: dict) -> float | None:
 
 
 def is_follower_winner(numbers: dict) -> bool:
-    """Buffer never reports follows, but saves per view stand in for them: across 11 Instagram posts with follows read
-    by hand in Business Suite (Dec 2026) the two ranked almost the same (rank correlation 0.92), from the shoulder
-    movements video (49 saves and 18 follows per 1,000 views) to the sports rankings (2 and 0.4)."""
+    """Buffer never reports follows, but saves per view are a usable stand-in. In Business Suite's export of 248 Instagram
+    posts (Dec 23, 2026) the two move together only moderately (rank correlation 0.45; an earlier 0.92 came from 11
+    posts), but posts over this line brought about ten times the follows per view of the rest."""
     rate = saves_per_1k(numbers)
     return rate is not None and rate >= FOLLOW_SAVES and numbers["saves"] >= FOLLOW_MIN_SAVES
 
@@ -138,9 +138,9 @@ def follower_winners(recs: list[dict]) -> list[str]:
     if not won:
         return []
     out = ["## Follower winners (Instagram): make sequels of these first", "",
-           f"Saves per 1,000 views at 1 day old, {FOLLOW_SAVES} or more with at least {FOLLOW_MIN_SAVES} saves. Saves track "
-           "follows closely (Buffer doesn't report follows); views don't: the 980K sports ranking had 2 saves and 0.4 "
-           "follows per 1,000 views.", "",
+           f"Saves per 1,000 views at 1 day old, {FOLLOW_SAVES} or more with at least {FOLLOW_MIN_SAVES} saves. Posts over "
+           "this line bring about ten times the follows per view (Buffer doesn't report follows); views alone don't: the "
+           "980K sports ranking had 2 saves and 0.4 follows per 1,000 views.", "",
            "| Posted | Post | Id | Saves / 1K views | Views at 1 day | Views now |", "|---|---|---|---|---|---|"]
     for r in sorted(won, key=lambda r: -saves_per_1k(r["snapshots"]["1d"])):
         day = r["snapshots"]["1d"]
