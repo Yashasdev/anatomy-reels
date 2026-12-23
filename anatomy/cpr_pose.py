@@ -292,6 +292,21 @@ class Person:
         """A world point in the figure's own pose space."""
         return self.stand[0].T @ (np.asarray(q, float) - self.stand[1])
 
+    def partway(self, f):
+        """This pose's skeleton a fraction f of the way from standing at rest."""
+        G, P = self.fk()
+        q = Person.__new__(Person)
+        q.__dict__.update(self.__dict__)
+        q.local, q.G = {}, [None] * len(self.names)
+        for i in self.order:
+            p = self.parent[i]
+            if p < 0:
+                q.G[i] = part(G[i], f)
+            else:
+                q.local[self.names[i]] = part(G[p].T @ G[i], f)
+        q.T = self.h("root") * (1 - f) + self.T * f
+        return q
+
     def world(self, n):
         return self.stand[0] @ self.at(n) + self.stand[1]
 
@@ -312,28 +327,46 @@ class Person:
 
 @lru_cache(None)
 def rest(mesh):
-    """A mesh's rest vertices; skin that clothes cover is drawn in 9 mm so it can't poke through a bent sleeve."""
+    """A mesh's rest vertices; skin that clothes cover is drawn in so it can't poke through a bent sleeve or knee."""
     s = store()
     co = s[f"{mesh}|co"].astype(float)
     who, kind = mesh.split(".")
-    if not kind.startswith("body") or kind == "bodyfull":
-        return co if kind != "bodyfull" else tuck(co, mesh, ["shoes"], cloth_below=1.0)
-    return tuck(co, mesh, ["suit", "shoes"])
+    if kind == "body":
+        return tuck(co, mesh, ["suit", "shoes"])
+    if kind == "bodyfull":                      # trousers and shoes only: the shirt may be open, or hang loose
+        return tuck(co, mesh, ["shoes"], suit=trousers(who.split("_")[0]), by=0.022)
+    if kind == "shoes":                         # the socks, under the trouser legs
+        return tuck(co, mesh, [], suit=trousers(who.split("_")[0]), by=0.012)
+    return co
 
 
-def tuck(co, mesh, cloths, cloth_below=9.0, by=0.009, reach=0.035):
+def trousers(who):
+    """Which of a suit's triangles always lie close: the trousers, and for the patient's one-piece shirt its sleeves."""
+    s = store()
+    name = f"{who}.suit"
+    co, lab = s[f"{name}|co"], s[f"{name}|island"]
+    _, t = ring(name)
+    tops = {u: co[lab == u][:, 2].max() for u in np.unique(lab)}
+    if len(tops) == 1:
+        c = co[t].mean(1)
+        return t[(c[:, 2] < 1.0) | (np.abs(c[:, 0]) > 0.24)]
+    low = min(tops, key=tops.get)
+    return t[lab[t[:, 0]] == low]
+
+
+def tuck(co, mesh, cloths, suit=None, by=0.009, reach=0.035):
     from scipy.spatial import cKDTree
     s = store()
     A, tris = ring(mesh)
     n = normals(co, tris)
     who = mesh.split(".")[0].split("_")[0]
     pts, nrm = [], []
-    for c in cloths + (["suit"] if cloth_below < 9 else []):
+    for c in cloths + (["suit"] if suit is not None else []):
         name = f"{who}.{c}"
         v = s[f"{name}|co"].astype(float)
         _, t = ring(name)
-        if c == "suit":
-            t = t[v[t].max(1)[:, 2] < cloth_below]
+        if c == "suit" and suit is not None:
+            t = suit
         for w in ((1 / 3, 1 / 3, 1 / 3), (0.6, 0.2, 0.2), (0.2, 0.6, 0.2), (0.2, 0.2, 0.6)):
             pts.append(sum(k * v[t[:, i]] for i, k in enumerate(w)))
             nrm.append(np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]))
@@ -349,6 +382,8 @@ def tuck(co, mesh, cloths, cloth_below=9.0, by=0.009, reach=0.035):
     w = np.minimum(covered, A @ covered)
     for _ in range(2):
         w = np.minimum(w, 0.4 * w + 0.6 * (A @ w))
+    if by > 0.02:                                # deeper in the legs, where knees fold
+        by = by + 0.014 * np.clip((0.86 - co[:, 2]) / 0.06, 0, 1) * np.clip((co[:, 2] - 0.30) / 0.05, 0, 1)
     return co - n * (by * w)[:, None]
 
 
@@ -390,7 +425,6 @@ def mush(mesh, rest, posed, times=14):
     A, tris = ring(mesh)
     def frames(co):
         n = normals(co, tris)
-        t = (A @ co) - co if False else None
         e = np.zeros_like(co)
         np.add.at(e, tris[:, 0], co[tris[:, 1]] - co[tris[:, 0]])
         np.add.at(e, tris[:, 1], co[tris[:, 2]] - co[tris[:, 1]])
@@ -471,6 +505,9 @@ def draw_parts(posed: dict):
     out = []
     s = store()
     for name, v in posed.items():
+        if isinstance(v, dict):
+            out.append((v["co"], v["tris"], SUIT[name.split(".")[0]][0]))
+            continue
         base = name.split("@")[0]
         who, kind = base.split(".")
         who = who.split("_")[0]
@@ -483,7 +520,7 @@ def draw_parts(posed: dict):
             hi = max(top.values())
             up = np.array([top[l] > hi - 0.02 and len(top) > 1 for l in lab])
             for m, c in ((up, SUIT[who][0]), (~up, SUIT[who][1])):
-                if m.any():
+                if m.any() and not (m is up and f"{who}.tee" in posed):
                     out.append((v, t[m[t[:, 0]]], c))
         else:
             out.append((v, t, COLORS[kind]))

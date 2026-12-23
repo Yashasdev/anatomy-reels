@@ -32,7 +32,7 @@ PEOPLE = {
         "macros": {"gender": 1.0, "age": 0.66, "muscle": 0.52, "weight": 0.60, "height": 0.52, "proportions": 0.55,
                    "race": {"caucasian": 1.0, "asian": 0.0, "african": 0.0}},
         "skin": "middleage_caucasian_male", "eyes": "grey", "eyebrows": "eyebrow006", "eyelashes": "eyelashes01",
-        "hair": "short02", "clothes": ["male_casualsuit01"], "shoes": "shoes01", "keep_body": True,
+        "hair": "short02", "clothes": ["male_casualsuit01"], "shoes": "shoes01",
         "face": {"eye-left-closure": 1.0, "eye-right-closure": 1.0, "mouth-parling": 0.25},
     },
     "rescuer": {
@@ -40,15 +40,15 @@ PEOPLE = {
                    "race": {"caucasian": 0.25, "asian": 0.0, "african": 0.75}},
         "skin": "young_african_female", "eyes": "brown", "eyebrows": "eyebrow010", "eyelashes": "eyelashes03",
         "hair": "short03", "clothes": ["female_casualsuit01"], "shoes": "shoes06",
-        "face": {"eyebrows-left-down": 0.35, "eyebrows-right-down": 0.35},
-        "variants": {"shout": {"mouth-open": 0.85, "eyebrows-left-inner-up": 0.6, "eyebrows-right-inner-up": 0.6}},
+        "face": {"eyebrows-left-inner-up": 0.35, "eyebrows-right-inner-up": 0.35},
+        "variants": {"shout": {"mouth-open": 0.75, "eyebrows-left-inner-up": 0.5, "eyebrows-right-inner-up": 0.5, "eye-left-opened-up": 0.25, "eye-right-opened-up": 0.25}},
     },
     "bystander": {
         "macros": {"gender": 1.0, "age": 0.52, "muscle": 0.58, "weight": 0.47, "height": 0.60, "proportions": 0.7,
                    "race": {"caucasian": 0.0, "asian": 1.0, "african": 0.0}},
         "skin": "young_asian_male", "eyes": "brown", "eyebrows": "eyebrow003", "eyelashes": "eyelashes01",
         "hair": "short01", "clothes": ["male_casualsuit04"], "shoes": "shoes05",
-        "face": {"eyebrows-left-down": 0.25, "eyebrows-right-down": 0.25},
+        "face": {"eyebrows-left-inner-up": 0.3, "eyebrows-right-inner-up": 0.3},
     },
     "medic": {
         "macros": {"gender": 1.0, "age": 0.56, "muscle": 0.62, "weight": 0.52, "height": 0.62, "proportions": 0.7,
@@ -148,17 +148,11 @@ for who, spec in PEOPLE.items():
         print(tag, "modifiers", [(m.name, m.type) for m in body.modifiers])
         for k, o in parts.items():
             keep[f"{tag}.{k}"] = (baked(o), [g.name for g in o.vertex_groups])
-        if spec.get("keep_body"):  # the open-shirt body: only what the trousers and shoes hide is cut away later
-            for m in body.modifiers:
-                if m.type == "MASK" and "helper" not in m.name.lower():
-                    print("  mask", m.name, m.vertex_group)
-            hidden = [m for m in body.modifiers if m.type == "MASK" and "helper" not in m.name.lower() and "suit" in (m.name + m.vertex_group).lower()]
-            keep[f"{tag}.body"] = (baked(body), [g.name for g in body.vertex_groups])
-            for m in hidden:
+        keep[f"{tag}.body"] = (baked(body), [g.name for g in body.vertex_groups])
+        if True:  # the whole body too: for the open shirt, and for cloth to fall against
+            for m in [m for m in body.modifiers if m.type == "MASK" and "helper" not in m.name.lower()]:
                 body.modifiers.remove(m)
             keep[f"{tag}.bodyfull"] = (baked(body), [g.name for g in body.vertex_groups])
-        else:
-            keep[f"{tag}.body"] = (baked(body), [g.name for g in body.vertex_groups])
 
 data = {}
 for o in list(bpy.data.objects):

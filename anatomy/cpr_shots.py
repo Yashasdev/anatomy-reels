@@ -9,6 +9,7 @@ from __future__ import annotations
 import math
 
 import numpy as np
+import scipy.sparse as sp
 from scipy.optimize import least_squares
 
 from .cpr_pose import OUT, X, Y, Z, Person, rest, ring, normals, relax, rot, store, turn, unit, part
@@ -367,17 +368,110 @@ def collapsing(p):
     return p
 
 
+def tee_piece(who):
+    """The T-shirt's own vertices and polygons out of the suit mesh."""
+    s = store()
+    name = f"{who}.suit"
+    co, lab, fc, fv = (s[f"{name}|{k}"] for k in ("co", "island", "fc", "fv"))
+    tops = {u: co[lab == u][:, 2].max() for u in np.unique(lab)}
+    up = lab == max(tops, key=tops.get)
+    st = np.cumsum(fc) - fc
+    keep = up[fv[st]]
+    new = np.cumsum(up) - 1
+    co = co.astype(float).copy()
+    co[:, 2] -= 0.045 * smooth((1.20 - co[:, 2]) / 0.20) * up          # a slightly longer cut, so it stays over the waistband
+    return co[up], fc[keep], new[np.concatenate([fv[a:a + n] for a, n in zip(st[keep], fc[keep])])], up
+
+
+TEES = ("rescuer", "bystander")
+
+
+def cloth_job(p, path, frames=40, after=None):
+    """The body on its way from standing to this pose, for render/cpr_cloth.py to drop the T-shirt on. after: more poses
+    (a moving shot's frames) to follow it with."""
+    m = f"{p.who}.bodyfull"
+    r = store()[f"{m}|co"].astype(float)
+    _, t = ring(m)
+    n = normals(r, t)
+    jeans = smooth((1.07 - r[:, 2]) / 0.03) * (np.abs(r[:, 0]) < 0.30) * (r[:, 2] > 0.4)
+    r2 = r + n * (0.007 * jeans)[:, None]
+    B, T = [], []
+    seq = [p.partway(smooth(f)) for f in np.linspace(0, 1, frames)] + list(after or [])
+    keep = np.where((r[:, 2] > 0.45) & (r[:, 2] < 1.62))[0]          # only the part the shirt can touch
+    new = np.full(len(r), -1)
+    new[keep] = np.arange(len(keep))
+    t2 = t[(new[t] >= 0).all(1)]
+    co, fc, fv, up = tee_piece(p.who)
+    suit = f"{p.who}.suit"
+    stand = p.stand
+    for q in seq:
+        q.stand = (np.eye(3), np.zeros(3))
+        B.append(q.skin(m, r2)[keep].astype(np.float32))
+        T.append(q.skin(suit)[up].astype(np.float32))                 # where a stiff shirt would be: the collar follows this
+    p.stand = stand
+    neck = np.linalg.norm((co - np.array([0, -0.02, p.h("neck01")[2] - 0.02])) * [1, 1, 1.3], axis=1)
+    pin = 1.0 * (1 - smooth((neck - 0.085) / 0.05)) + 0.0
+    top = smooth((co[:, 2] - (p.h("upperarm01.L")[2] + 0.028)) / 0.03)  # along the top of the shoulders, held a little
+    np.savez_compressed(path, body=np.array(B), bt=new[t2], co=co, fc=fc, fv=fv, pin=np.clip(np.maximum(pin, 0.55 * top), 0, 1), tee=np.array(T))
+    return len(seq)
+
+
+def outside(co, p, gap=0.0035):
+    """Lift any cloth still inside the skin (or the jeans) back out of it, and smooth over the lift."""
+    from scipy.spatial import cKDTree
+    m = f"{p.who}.bodyfull"
+    keep_stand, p.stand = p.stand, (np.eye(3), np.zeros(3))
+    r = store()[f"{m}|co"].astype(float)
+    v = p.skin(m, r)
+    p.stand = keep_stand
+    _, t = ring(m)
+    jeans = smooth((1.07 - r[:, 2]) / 0.03) * (np.abs(r[:, 0]) < 0.30) * (r[:, 2] > 0.4)
+    n = normals(v, t)
+    v = v + n * (0.006 * jeans)[:, None]
+    c = v[t].mean(1)
+    fn = np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]])
+    fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-15)
+    tree = cKDTree(c)
+    for _ in range(3):
+        d, i = tree.query(co, k=6)
+        h = np.einsum("vkj,vkj->vk", co[:, None] - c[i], fn[i])
+        w = 1 / (d + 1e-4) ** 2
+        w /= w.sum(1, keepdims=True)
+        hh = (h * w).sum(1)
+        nn = (fn[i] * w[..., None]).sum(1)
+        nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-9)
+        lift = np.where((hh < gap) & (hh > -0.05), gap - hh, 0)
+        co = co + nn * lift[:, None]
+    return co
+
+
+def wear(p, z, frame=-1):
+    """The settled T-shirt, as {vertices, polygons, rest} in the world."""
+    fc, fv = z["fc"], z["fv"]
+    e = tri(fc, fv)
+    n = len(z["rest"])
+    A = sp.coo_matrix((np.ones(6 * len(e)), (np.r_[e[:, 0], e[:, 1], e[:, 2], e[:, 1], e[:, 2], e[:, 0]], np.r_[e[:, 1], e[:, 2], e[:, 0], e[:, 0], e[:, 1], e[:, 2]])), shape=(n, n)).tocsr()
+    A = sp.diags(1 / np.asarray(A.sum(1)).ravel()) @ A
+    co = outside(relax(A, z["co"][frame].astype(float), 4, 0.6), p)
+    return dict(co=co @ p.stand[0].T + p.stand[1], fc=fc, fv=fv, rest=z["rest"], tris=tri(fc, fv))
+
+
 def posed(p):
     if hasattr(p, "posed"):
         return p.posed()
     out = {}
     for k, m in p.meshes.items():
+        loose = getattr(p, "tee", None) is not None
+        if k == ("body" if loose else "bodyfull"):
+            continue
         name = m
-        if k in p.face:
-            name = f"{p.who}_{p.face[k]}.{k}"
-        v = p.skin(name, smooth=k in ("suit", "body"))
+        if k.replace("full", "") in p.face:
+            name = f"{p.who}_{p.face[k.replace('full', '')]}.{k}"
+        v = p.skin(name, smooth=k in ("suit", "body", "bodyfull"))
         v[:, 2] = np.maximum(v[:, 2], 0.001)
         out[name] = v
+    if loose:
+        out[f"{p.who}.tee"] = p.tee
     return out
 
 
@@ -801,7 +895,11 @@ def export(name, sc, path):
     d = {}
     v = parts_of(sc)
     for k, q in v.items():
-        d[f"mesh|{k}"] = q.astype(np.float32)
+        if isinstance(q, dict):
+            for e in ("co", "fc", "fv", "rest"):
+                d[f"tee|{k.split('.')[0]}|{e}"] = np.asarray(q[e], np.float32 if e in ("co", "rest") else np.int32)
+        else:
+            d[f"mesh|{k}"] = q.astype(np.float32)
     for k, (w, fc, fv, kind, r0) in (sc.get("insides") or {}).items():
         d[f"in|{k}|{kind}|co"], d[f"in|{k}|{kind}|fc"], d[f"in|{k}|{kind}|fv"] = w.astype(np.float32), fc, fv
         d[f"in|{k}|{kind}|rest"] = r0.astype(np.float32)
@@ -836,6 +934,15 @@ def export(name, sc, path):
     spec = {k: q for k, q in sc.items() if k not in ("people", "insides", "blood")} | {"name": name, "bones": heads}
     np.savez_compressed(path, spec=json.dumps(spec), **d)
     return spec
+
+
+def dress(sc, n):
+    """Put the settled T-shirts on (render/cpr_cloth.py must have run for this shot)."""
+    for p in sc["people"]:
+        f = OUT / f"tee_{n}_{p.who}.npz"
+        if p.who in TEES and f.exists():
+            p.tee = wear(p, np.load(f))
+    return sc
 
 
 def parts_of(sc):

@@ -338,6 +338,62 @@ def piece_labels(name):
     return _people_npz[f"{name}|island"]
 
 
+def place_tees(z):
+    """The simulated T-shirts, and the stiff originals hidden under them."""
+    for who in SUITS:
+        o = PEOPLE.get(f"{who}.suit")
+        if o is None or not o.data.materials:
+            continue
+        mods = [m for m in o.modifiers if m.type == "MASK"]
+        if f"tee|{who}|co" not in z.files:
+            for m in mods:
+                o.modifiers.remove(m)
+            continue
+        if not mods:
+            lab = piece_labels(f"{who}.suit")
+            r = np.empty(len(o.data.vertices) * 3, np.float32)
+            o.data.attributes["rest"].data.foreach_get("vector", r)
+            r = r.reshape(-1, 3)
+            tops = {u: r[lab == u][:, 2].max() for u in np.unique(lab)}
+            low = np.where(lab != max(tops, key=tops.get))[0]
+            g = o.vertex_groups.new(name="trousers")
+            g.add([int(i) for i in low], 1.0, "REPLACE")
+            m = o.modifiers.new("trousers", "MASK")
+            m.vertex_group = "trousers"
+            o.modifiers.move(len(o.modifiers) - 1, 0)
+        co, fc, fv, r0 = (z[f"tee|{who}|{e}"] for e in ("co", "fc", "fv", "rest"))
+        me = bpy.data.meshes.new(f"tee {who}")
+        me.vertices.add(len(co))
+        me.vertices.foreach_set("co", co.ravel())
+        me.loops.add(len(fv))
+        me.loops.foreach_set("vertex_index", fv)
+        me.polygons.add(len(fc))
+        me.polygons.foreach_set("loop_start", np.cumsum(fc) - fc)
+        me.polygons.foreach_set("loop_total", fc)
+        me.polygons.foreach_set("use_smooth", np.ones(len(fc), bool))
+        me.update(calc_edges=True)
+        me.attributes.new("rest", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", r0.ravel())
+        me.materials.append(_mats.setdefault((who, "tee"), tee_mat(who)))
+        t = link(bpy.data.objects.new(f"tee {who}", me))
+        k = t.modifiers.new("thick", "SOLIDIFY")
+        k.thickness, k.offset = 0.0016, 0
+        k = t.modifiers.new("smooth", "SUBSURF")
+        k.levels, k.render_levels = 1, 1
+
+
+def tee_mat(who):
+    """Jersey: a flat dye, fine knit, a little fuzz at the edges."""
+    m = Mat(f"tee {who}")
+    p = m.rest()
+    c = SUITS[who]["top"]
+    knit = m.noise(m.scaled(p, (1, 1, 0.3)), 1600, 2)
+    col = m.mix(m.rng(knit, 0.35, 0.65, 0, 0.4), c, tuple(q * 0.72 for q in c))
+    col = m.mix(m.rng(m.noise(p, 11, 3), 0.35, 0.7, 0, 0.18), col, tuple(q * 0.8 for q in c))
+    m.set(Base_Color=col, Roughness=0.9, Specular_IOR_Level=0.18, Sheen_Weight=0.10, Sheen_Roughness=0.5)
+    m.bump(m.noise(p, 1000, 2), 0.35, 0.0004)
+    return m.m
+
+
 def place_people(z, s):
     shown = set()
     want = {"skin": s.get("window"), "cloth": s.get("window") if s.get("glass_shirt") else None}
@@ -628,6 +684,68 @@ def prop_bag(t, z, s):
 PROPS = {k[5:]: v for k, v in list(globals().items()) if k.startswith("prop_")}
 
 
+# --- hair -----------------------------------------------------------------------------------------------------------------------
+HAIR_LOOK = {"patient": dict(melanin=0.72, red=0.35, rough=0.35, gray=0.16), "bystander": dict(melanin=0.97, red=0.3, rough=0.3, gray=0.0),
+             "medic": dict(melanin=0.62, red=0.6, rough=0.32, gray=0.0), "rescuer": dict(melanin=0.95, red=0.5, rough=0.42, gray=0.0)}
+_hair = {}
+
+
+def hair_mat(who):
+    k = HAIR_LOOK[who]
+    m = Mat(f"strands {who}")
+    n = m.nt.nodes.new("ShaderNodeBsdfHairPrincipled")
+    n.parametrization = "MELANIN"
+    n.inputs["Melanin"].default_value = k["melanin"]
+    n.inputs["Melanin Redness"].default_value = k["red"]
+    n.inputs["Roughness"].default_value = k["rough"]
+    n.inputs["Radial Roughness"].default_value = 0.45
+    n.inputs["Random Color"].default_value = 0.25
+    n.inputs["Random Roughness"].default_value = 0.2
+    if k["gray"]:
+        info = m.nt.nodes.new("ShaderNodeHairInfo")
+        m.nt.links.new(m.rng(info.outputs["Random"], 1 - k["gray"], 1 - k["gray"] * 0.6, k["melanin"], 0.18), n.inputs["Melanin"])
+    m.nt.links.new(n.outputs[0], m.out.inputs["Surface"])
+    return m.m
+
+
+def place_hair(z, s):
+    """Strand hair rides on the head bone; MakeHuman's own hair shell stays hidden."""
+    for who in SUITS:
+        shell = PEOPLE.get(f"{who}.hair")
+        path = os.path.join(os.path.dirname(SPEC["people"]), f"hair_{who}.npz")
+        if shell is None or shell.hide_render or not os.path.exists(path):
+            continue
+        shell.hide_render = shell.hide_viewport = True
+        if who in s.get("bald", []):
+            continue
+        if who not in _hair:
+            q = np.load(path)
+            objs = []
+            for i in (0, 1):
+                if f"p{i}" not in q.files:
+                    continue
+                p, r = q[f"p{i}"], q[f"r{i}"]
+                N, K, _ = p.shape
+                c = bpy.data.hair_curves.new(f"strands {who} {i}")
+                c.add_curves([K] * N)
+                c.position_data.foreach_set("vector", p.astype(np.float32).ravel())
+                taper = np.interp(np.linspace(0, 1, K), [0, 0.6, 1], [1, 0.9, 0.35])
+                a = c.attributes.get("radius") or c.attributes.new("radius", "FLOAT", "POINT")
+                a.data.foreach_set("value", (r[:, None] * taper).astype(np.float32).ravel())
+                c.materials.append(_mats.setdefault((who, "strands"), hair_mat(who)))
+                objs.append(c)
+            _hair[who] = (objs, (q["band"], q["axis"]) if "band" in q.files else None)
+        M = Matrix(s["bones"][who])
+        objs, band = _hair[who]
+        for c in objs:
+            link(bpy.data.objects.new(c.name, c)).matrix_world = M
+        if band:
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.019, minor_radius=0.006, major_segments=40, minor_segments=12)
+            t = bpy.context.active_object
+            t.matrix_world = M @ (Matrix.Translation(Vector(band[0])) @ Vector((0, 0, 1)).rotation_difference(Vector(band[1])).to_matrix().to_4x4())
+            t.data.materials.append(solid("band", (0.55, 0.05, 0.04), 0.7))
+
+
 # --- anatomy --------------------------------------------------------------------------------------------------------------------
 def tissue(kind, s):
     m = Mat(f"in {kind}")
@@ -776,6 +894,8 @@ for shot in SPEC["shots"]:
     z = np.load(shot["npz"], allow_pickle=False)
     s = json.loads(str(z["spec"])) | shot.get("over", {})
     place_people(z, s)
+    place_tees(z)
+    place_hair(z, s)
     studio_room(s)
     place_insides(z, s)
     for t in s.get("things", []):
