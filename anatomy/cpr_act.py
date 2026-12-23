@@ -415,11 +415,11 @@ class Listen(Act):
         return clone(r)
 
     def at(self, t):
-        u = go(t, 0.0, 0.85) * (1 - 0.45 * go(t, 2.55, 3.3))
+        u = (0.38 + 0.62 * go(t, -0.3, 1.45)) * (1 - 0.28 * go(t, 2.55, 3.3))
         r = mix(self.up, self.dn, u)
         kneel(r, 0.38, x=0.36)
         G, _ = r.fk()
-        nod = 2.5 * math.sin(t * 2.6)
+        nod = 4.5 * math.sin(t * 2.9)
         r.g("head", rot(Z, nod) @ G[r.ix["head"]])
         r.look(self.pt.touch() if t < self.GASP + 0.25 else self.pt.world("head"))
         g = go(t, self.GASP, self.GASP + 0.22) * (1 - go(t, self.GASP + 0.42, self.GASP + 0.85))
@@ -446,7 +446,7 @@ class Phone(Act):
     length = 3.1
     move = ((0.660, 0.075, 0.05), 0.42, 24, 48), ((0.655, 0.075, 0.05), 0.37, 30, 45)
     lens, camkw = 60, dict(fstop=5.6, focus_at=PHONE["at"].tolist())
-    TAPS = ((0.42, "9"), (0.74, "1"), (0.98, "1"), (1.36, "call"), (2.30, "speaker"))
+    TAPS = ((0.42, "9"), (0.74, "1"), (0.98, "1"), (1.30, "call"), (2.08, "speaker"))
 
     def setup(self):
         self.pt = lying("closed", arm="side")
@@ -462,13 +462,13 @@ class Phone(Act):
     def at(self, t):
         r, lean, hips = self.r, (58, 76.5, 46), (0.40, 0.46, 0.45)
         r.reset()
-        away = 1 - go(t, 0.0, 0.34) + 0.55 * go(t, 2.62, 3.0)
+        away = 1 - go(t, 0.0, 0.34) + 0.55 * go(t, 2.36, 2.8)
         r.trunk(rot(Z, 14) @ rot(X, lean[0] - 4 * away), rot(Z, 32) @ rot(X, lean[1] - 7 * away), rot(Z, 36) @ rot(X, lean[2]), hips=hips)
         kneel(r, 0.32, x=hips[0])
         stops = [(0.0, on_screen("9", 0.07) + [0.03, 0.05, 0.03])]
         for a, k in self.TAPS:
             stops += [(a - 0.11, on_screen(k, 0.020)), (a, on_screen(k)), (a + 0.07, on_screen(k)), (a + 0.15, on_screen(k, 0.020))]
-        stops += [(3.0, on_screen("speaker", 0.075) + [0.02, 0.05, 0.02])]
+        stops += [(2.8, on_screen("speaker", 0.075) + [0.02, 0.05, 0.02])]
         tip = keys(t, *stops)
         r.fingers("L", {2: (10, 14, 8), 3: (38, 50, 26), 4: (46, 56, 28), 5: (50, 56, 28)}, 0, (24, 16, 22, 20))
         fingertip(r, "L", 2, tip, (unit([0.30, -0.80, -0.55]), [-0.25, -0.60, -0.78]), (0.9, -0.1, 0.5))
@@ -687,7 +687,7 @@ class Along(Depth):
     length = 16 * BEAT
     CUT = 10 * BEAT                                                             # half way through the count, the other side
     move = ((0.05, 0, 0.32), 1.18, -9, 8), ((0.05, 0, 0.31), 1.04, 4, 11)
-    move2 = ((-0.02, 0.10, 0.36), 0.98, 38, 20), ((-0.02, 0.10, 0.36), 0.88, 48, 16)
+    move2 = ((-0.02, 0.10, 0.35), 1.12, 38, 20), ((-0.02, 0.10, 0.35), 1.02, 48, 16)
     camkw = dict(fstop=8, shift=0.05)
 
     def cam(self, t):
@@ -831,7 +831,7 @@ WAYS = {"right": ((0.10, 0.0), (0.105, -0.17), (0.22, -0.31), (0.50, -0.27), (0.
 class Shock(Act):
     """Hands off, the button, the shock, and straight back to pushing."""
     length = 2.0 + 2.6 * BEAT
-    move = ((0.36, 0.03, 0.36), 1.72, -12, 30), ((0.35, 0.03, 0.36), 1.62, -5, 32)
+    move = ((0.36, 0.03, 0.43), 1.72, -12, 28), ((0.35, 0.03, 0.43), 1.64, -5, 30)
     lens, camkw = 40, dict(fstop=8, shift=0.10)
     HIT, BACK = 1.32, 2.0
 
@@ -897,7 +897,7 @@ def beacon(t):
 class Swap(Act):
     """She lifts off and shuffles aside as he shuffles in, and he takes over the pushing."""
     length = 2 * BEAT + 1.15 + 3 * BEAT
-    move = ((0.05, 0.22, 0.44), 1.74, -10, 16), ((0.05, 0.22, 0.44), 1.62, -2, 18)
+    move = ((0.05, 0.22, 0.51), 1.74, -10, 16), ((0.05, 0.22, 0.51), 1.64, -2, 18)
     camkw = dict(fstop=8, shift=0.06)
     GO, IN = 2 * BEAT, 2 * BEAT + 1.15
     lamps, far = 0.45, 0.58
@@ -1093,6 +1093,9 @@ def marks(act, sc, t):
     if "bystander" in ps:
         for s in "LR":
             k["bwrist" + s] = w(ps["bystander"], f"wrist.{s}")
+    if isinstance(act, Phone):
+        i = r.ix["finger2-3.L"]
+        k["tip"] = P2[i] + G2[i] @ (r.tail[i] - r.head[i])
     return k
 
 
@@ -1149,7 +1152,13 @@ def cloth(name, folder):
     print(j, count(act), "frames", flush=True)
 
 
-def exports(name, folder, every=1, first=0, step=1):
+def draft(name, folder, every=1, first=0, step=1):
+    """exports(), but plain gray pictures from the graphics card instead of files for Blender: for checking movement and timing."""
+    from .cpr_shots import quick
+    exports(name, folder, every, first, step, lambda sc, f: quick(sc, str(f.with_suffix(".png"))))
+
+
+def exports(name, folder, every=1, first=0, step=1, draw=None):
     """Frames first, first + every * step, ... of a shot, and where its marks are on screen (marks/NNN.json, 1080 x 1920)."""
     from .cpr_stills import View
     folder = Path(folder) / name
@@ -1166,7 +1175,10 @@ def exports(name, folder, every=1, first=0, step=1):
         for p in sc["people"]:
             if p.who in tees:
                 p.tee = wear(p, tees[p.who], i)
-        export(f"{name}-{i:03d}", sc, folder / f"{i:03d}.npz")
+        if draw:
+            draw(sc, folder / f"{i:03d}")
+        else:
+            export(f"{name}-{i:03d}", sc, folder / f"{i:03d}.npz")
         v = View(sc["cam"])
         m = {k: ([v(x) for x in q] if isinstance(q, list) else v(q)) for k, q in marks(act, sc, t).items()}
         (folder / f"{i:03d}.json").write_text(json.dumps(dict(marks=m, push=float(sc["people"][0].push), gasp=sc.get("gasp", 0), shock=sc.get("shock", 0))))
@@ -1181,3 +1193,5 @@ if __name__ == "__main__":
         cloth(a[1], a[2])
     elif a[0] == "export":
         exports(a[1], a[2], *map(int, a[3:]))
+    elif a[0] == "draft":
+        draft(a[1], a[2], *map(int, a[3:]))
