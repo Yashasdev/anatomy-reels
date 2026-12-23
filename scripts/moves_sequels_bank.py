@@ -10,6 +10,7 @@ fmt-types-162 (banks/types/hip_moves.json): the hip. Model "leg_mm" (extracted f
 fmt-types-163 (banks/types/wrist_forearm_moves.json): the wrist and forearm. Model "arm_mm" (the right arm's bones and
     its forearm movers, the biceps, brachialis and triceps).
 fmt-types-166 (banks/types/ankle_moves.json): the ankle and foot, with the big toe. Model "leg_mm".
+fmt-types-165 (banks/types/knee_moves.json): the knee, bending and (bent) turning. Model "leg_mm".
 
 Adding a joint: extract its model (MOVES in scripts/extract_organ.py), write its lines and one move_show() per movement
 (swings() for the timing, view() for the camera, span() to hook each muscle, slide() to make room for the labels), give
@@ -560,6 +561,110 @@ def ankle_types():
         "toe_up": ANKLE_UP, "toe_down": ANKLE_DOWN}, ANKLE_PLACES)
 
 
+# ==================================================================================================== fmt-types-165
+PH_SEMIT = "[semitendinosus](sˌɛmitˌɛndɪnˈoʊsʌs)"
+PH_SEMIM = "[semimembranosus](sˌɛmimˌɛmbɹənˈoʊsʌs)"
+PH_FEM = "[femoris](fˈɛmɚɹɪs)"
+
+
+def nth(i, of):
+    """n() for a set that isn't six: the on-screen "i/of", voiced as the number alone."""
+    return f"[{i}/{of}]({NUM[i]})"
+
+
+def knee_lines():
+    return {
+        "flexion": [f"{nth(1, 4)}, flexion.", "Your knee bends, and your heel comes toward your buttock.",
+                    "Main movers are your hamstrings,", "the muscles on the back of your thigh."],
+        "extension": [f"{nth(2, 4)}, extension.", "The opposite: your knee straightens, like kicking a ball.",
+                      "The main movers are your quadriceps,", "on the front of your thigh, pulling through your kneecap."],
+        "internal": [f"{nth(3, 4)}, internal rotation.", "This one only works with your knee bent.",
+                     "Your shin turns in, so your toes point inward.", "Main movers include your inner hamstrings,",
+                     f"the {PH_SEMIT} and {PH_SEMIM}."],
+        "external": [f"{nth(4, 4)}, external rotation.", "The opposite: your shin turns out, so your toes point outward.",
+                     "The main mover is your outer hamstring,", f"the biceps {PH_FEM}."],
+    }
+
+
+SEMIT, SEMIM = "Semitendinosus muscle.r", "Semimembranosus muscle.r"
+BFL, BFS = "Long head of biceps femoris muscle.r", "Short head of biceps femoris muscle.r"
+QUADS = ["Rectus femoris muscle.r", "Vastus lateralis muscle.r", "Vastus medialis muscle.r", "Vastus intermedius muscle.r"]
+# where each hamstring starts (the sit bone, or the back of the thigh bone) and ends (just below the knee)
+HAMS = {SEMIT: ((-0.053, 0.047, 0.80), (-0.059, 0.028, 0.375)), SEMIM: ((-0.045, 0.037, 0.80), (-0.055, 0.03, 0.40)),
+        BFL: ((-0.062, 0.055, 0.80), (-0.122, 0.044, 0.40)), BFS: ((-0.10, 0.021, 0.66), (-0.121, 0.045, 0.405))}
+
+
+def knee_show(orient, frame, muscles, bend, spin, pts, peak, notes, pin, focus, zoom, chart_t=3.0, **extra):
+    """The thigh still, the shin and foot bending (`bend`, degrees) and turning about their own length (`spin`, +
+    inward) at the knee, the kneecap gliding round the thigh bone's rounded end about three
+    quarters as far. Each hamstring swings on its own pair of helper groups."""
+    end, ax = pts[-1][0], LEG_F[:, 0]
+
+    def shin(t):
+        return about(KNEE, rot(ax, track(t, bend))) @ about(KNEE, rot(LEG_F[:, 2], track(t, spin)))
+
+    def kneecap(t):  # it sinks 17 mm toward the joint as the knee bends, staying on the bone
+        b = track(t, bend)
+        r = rot(ax, 0.75 * b)
+        return about(KNEE, r, r @ np.array([0.0, 0.017, 0.0]) * min(1.0, b / 80))
+    moves = [{"parts": SHIN, "pivot": xyz(KNEE), "axes": axes_json(KNEE, LEG_F), "keys": keys_t(shin, end, KNEE, LEG_F)},
+             {"parts": [PATELLA], "pivot": xyz(KNEE), "axes": axes_json(KNEE, LEG_F),
+              "keys": keys_t(kneecap, end, KNEE, LEG_F)}]
+    spans = []
+    for m in muscles:
+        if m in HAMS:
+            spans.append(span(m, *HAMS[m], len(moves) + 1, len(moves) + 2))
+            moves += swing_groups(*HAMS[m], shin, end)
+        else:  # the quadriceps' tendon bends over the front of the knee
+            spans.append(span(m, (-0.086, -0.008, 0.475), (-0.083, -0.004, 0.385), 0, 1))
+    return move_show("leg_mm", [*LEG, *muscles], orient, frame, moves, muscles, muscles, pts, peak, notes, pin, focus,
+                     zoom, chart_t, **{"clear_parts": LEG, "spans": spans, **extra})
+
+
+# 1. flexion: standing, the heel comes up behind (seen from the outer side and a little behind)
+K_STILL = [(0, 0)]
+K_FLEX = swings(8, 112, (1.4, 5.2), out=1.3)
+KNEE_FLEX = slide(knee_show(view(98, 4), [[-0.16, -0.12, 0.08], [-0.02, 0.4, 0.9]], [BFL, BFS, SEMIT, SEMIM], K_FLEX,
+                            K_STILL, shifted(K_FLEX, 8), 104,
+                            [note("HAMSTRINGS", ["L3", "END"], xyz((-0.1, 0.07, 0.66)), [290, 380], CREAM)],
+                            xyz((-0.11, 0.065, 0.56)), xyz((-0.09, 0.1, 0.5)), 0.95), 98, 0.12)
+# 2. extension: sitting, the thigh level, the shin kicks up (seen from the outer side and the front)
+K_EXT = swings(90, 3, (1.4, 5.2), out=1.3)
+KNEE_EXT = slide(knee_show(view(42, 8, -90), [[-0.16, -0.05, 0.0], [-0.02, 0.45, 0.88]], QUADS, K_EXT, K_STILL,
+                     shifted(K_EXT, 90), 87,
+                     [note("QUADRICEPS", ["L3", "END"], xyz((-0.12, -0.05, 0.65)), [294, 830], CREAM)],
+                     xyz((-0.09, -0.02, 0.44)), xyz((-0.09, 0.12, 0.4)), 0.95), 42, 0.04, -90)
+# 3 and 4. the bent knee turns: sitting, the foot swings in (seen from the inner side) and out (from the outer side),
+#    both from the front and above, so the turn shows
+K_BENT = [(0, 90)]
+SHIN_PIN = xyz((about(KNEE, rot(LEG_F[:, 0], 90)) @ np.array([-0.08, 0.02, 0.17, 1.0]))[:3])  # on the bent shin
+RIGHT_OUT = (rot(Z, 36) @ rot(X, -90))[0]  # screen right in shot 4, where only this line stays on the shin all along
+SHIN_PIN_OUT = xyz(np.array(SHIN_PIN["xyz"]) + (-0.331 - RIGHT_OUT @ np.array(SHIN_PIN["xyz"])) * RIGHT_OUT)
+K_IN = swings(-10, 30, (3.0, 6.4))
+KNEE_IN = slide(knee_show(view(-36, 22, -90), [[-0.16, -0.05, 0.4], [-0.02, 0.45, 0.88]], [SEMIT, SEMIM], K_BENT, K_IN,
+                    shifted(K_IN, -10), 40,
+                    [note("SEMITENDINOSUS", ["L5", "END"], xyz((-0.05, 0.1, 0.6)), [674, 740], CREAM),
+                     note("SEMIMEMBRANOSUS", ["L5+0.6", "END"], xyz((-0.03, 0.05, 0.65)), [642, 860], BLUE)],
+                    SHIN_PIN, xyz((-0.09, 0.15, 0.6)), 0.95, 4.3), -36, -0.015, -90)
+K_OUT = swings(20, -40, (1.6, 6.0))
+KNEE_OUT = slide(knee_show(view(36, 22, -90), [[-0.16, -0.05, 0.4], [-0.02, 0.45, 0.88]], [BFL, BFS], K_BENT, K_OUT,
+                     shifted(K_OUT, 20), 60,
+                     [note("BICEPS\nFEMORIS", ["L4", "END"], xyz((-0.11, 0.09, 0.6)), [230, 800], CREAM)],
+                     SHIN_PIN_OUT, xyz((-0.09, 0.15, 0.6)), 0.95), 36, 0.015, -90)
+
+KNEE_CHART = {"flexion": ["1/4 FLEXION", "Flexion", "hamstrings"],
+              "extension": ["2/4 EXTENSION", "Extension", "quadriceps"],
+              "internal": ["3/4 INTERNAL", "Int. rotation", "inner hamstrings"],
+              "external": ["4/4 EXTERNAL", "Ext. rotation", "biceps femoris"]}
+KNEE_PLACES = {"flexion": [[431, 560], -1], "extension": [[573, 430], 1], "internal": [[603, 1020], 1],
+               "external": [[492, 1020], -1]}
+
+
+def knee_types():
+    return types_of(KNEE_CHART, knee_lines(), {"flexion": KNEE_FLEX, "extension": KNEE_EXT, "internal": KNEE_IN,
+                                               "external": KNEE_OUT}, KNEE_PLACES)
+
+
 # ==================================================================================================== the items
 OPENSTAX_MOVES = "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements"
 
@@ -641,6 +746,22 @@ ANKLE_ITEM = ("ankle_moves", item(
     "Runners, physical-therapy, nursing and A&P students who have to name the ankle and foot movements and the muscle "
     "behind each."))
 
+KNEE_ITEM = ("knee_moves", item(
+    "fmt-types-165", "knee", "knee", "Four basic knee moves. Learn a main muscle behind each.", "4 KNEE MOVEMENTS",
+    knee_types(), ["extension", "flexion", "internal", "external"],
+    "KNEE MOVEMENTS AND THEIR MAIN MOVERS",
+    "Two pairs of opposite movements at the knee joint, with main (prime) movers for each. Which muscle leads depends on "
+    "position and load. Flexion: the hamstrings (biceps femoris, semitendinosus, semimembranosus). Extension: the "
+    "quadriceps femoris (rectus femoris and the three vasti), through the patella. Internal (medial) rotation of the bent "
+    "knee: the semitendinosus and semimembranosus, with the popliteus, gracilis and sartorius. External (lateral) rotation "
+    "of the bent knee: the biceps femoris. The knee can turn like this when it is bent, not when it is straight.",
+    ["#anatomy", "#knee", "#anatomyandphysiology", "#physicaltherapy", "#gymtok"],
+    ["https://teachmeanatomy.info/lower-limb/joints/knee-joint/",
+     "https://www.kenhub.com/en/library/anatomy/the-knee-joint",
+     "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints"],
+    "Every way your knee moves, and a main muscle behind each one 💪",
+    "Gym-goers, physical-therapy, nursing and A&P students who have to name the knee's movements and the muscle behind "
+    "each.", shape="Two opposite pairs", second="Two pairs of opposite movements."))
 # the hook montage: the same shots, pulled back and aimed so the joint and its yellow label sit under the big title
 hook_copies(HIP_ITEM[1], {"extension": (xyz((-0.121, 0.031, 0.8)), (-0.08, 0.04, 0.8), 1.45),
                           "abduction": (xyz((-0.13, 0.03, 0.88)), (-0.1, 0.03, 0.8), 1.35),
@@ -656,8 +777,12 @@ hook_copies(ANKLE_ITEM[1], {"dorsi": (xyz((-0.09, -0.05, 0.21)), (-0.09, -0.05, 
                             "inversion": (xyz((-0.045, 0.0, 0.21)), (-0.075, 0.0, 0.2), 1.75),
                             "eversion": (xyz((-0.045, 0.0, 0.21)), (-0.075, 0.0, 0.2), 1.75),
                             "toe_up": (xyz((-0.075, -0.09, 0.029)), (-0.09, -0.05, 0.18), 1.7)}, True)
+hook_copies(KNEE_ITEM[1], {"extension": (xyz((-0.06, -0.1, 0.36)), (-0.09, 0.12, 0.47), 1.15),
+                           "flexion": (xyz((-0.09, -0.1, 0.45)), (-0.09, 0.06, 0.46), 1.95),
+                           "internal": (xyz((-0.05, 0.2, 0.42)), (-0.09, 0.17, 0.6), 1.95),
+                           "external": (xyz((-0.05, 0.2, 0.3)), (-0.09, 0.17, 0.6), 1.95)}, True)
 
-ITEMS = [HIP_ITEM, WRIST_ITEM, ANKLE_ITEM]
+ITEMS = [HIP_ITEM, WRIST_ITEM, ANKLE_ITEM, KNEE_ITEM]
 
 if __name__ == "__main__":
     for file, q in ITEMS:
