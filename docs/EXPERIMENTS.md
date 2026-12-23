@@ -7,7 +7,7 @@ them. Judge each one on **Instagram** at **1 day** and **3 days** old, against t
 1. **% of the video watched**: the clearest gap so far (hits 29-36%, flops 11-17%).
 2. Views.
 3. Shares per person reached (reach).
-4. **Follows per 1,000 views** (the goal is 10K followers by Dec 31) and **saves as % of views**. Follows per video
+4. **Follows per 1,000 views** (the goal is 10K followers by Feb 28, 2027) and **saves as % of views**. Follows per video
    come from Instagram's Edits app (Insights), not Buffer, so they're filled in by hand. Saves are in `metrics.json`.
 
 **Two kinds of winner (Dec 1, 2026, Edits Insights):** reach videos and follow videos are different formats.
