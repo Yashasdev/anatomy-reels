@@ -136,7 +136,7 @@ def cues(n, sc, v, img, beat=0.0, count=5):
         m = v(jaw)
         him = v(P[pt.ix["head"]] + np.array([0.05, 0, 0.1]))
         face = math.degrees(math.atan2(-(him[1] - m[1]), him[0] - m[0]))
-        arcs(d, m, face + 4, (96, 134, 172), 24, YELLOW, 9)
+        arcs(d, m, face + 4, (138, 178, 218), 20, YELLOW, 9)
         k["chest"] = v(pt.touch())
     if n == "2a":
         ph = sc["things"][0]
@@ -284,7 +284,7 @@ def words(n, img, k, step, said=0):
         d.text((k["ring"][0] + 330, k["ring"][1] - 330), "5", font=heavy(190), fill=(*YELLOW, 255), anchor="mm", stroke_width=9, stroke_fill=(*DARK, 255))
         lay(img, im)
     if n == "6":
-        tag(img, k["right"], "PADS ON BARE CHEST", (k["right"][0] - 60, 1500), 1)
+        tag(img, k["left"], "PADS ON BARE CHEST", (k["left"][0] - 40, 1520), 1)
     if n == "7":
         im, d = layer(img)
         d.text((max(k["swap"][0], 200), k["swap"][1] - 26), "SWAP", font=font("Teko.ttf", 78, 560), fill=(*YELLOW, 255), anchor="ms", stroke_width=5, stroke_fill=(*DARK, 255))
@@ -310,7 +310,7 @@ def still(n, src, labelled=True, **kw):
     return img
 
 
-CROPS = {"1": (0.5, 0.42, 0.98), "2a": (0.52, 0.52, 0.9), "3": (0.5, 0.52, 0.95), "4": (0.5, 0.49, 1.0), "6": (0.5, 0.47, 1.0), "7": (0.46, 0.55, 1.0)}
+CROPS = {"1": (0.5, 0.445, 1.0), "2a": (0.52, 0.52, 0.9), "3": (0.5, 0.52, 0.95), "4": (0.5, 0.49, 1.0), "6": (0.5, 0.425, 1.0), "7": (0.46, 0.55, 1.0)}
 
 
 def card(src: Path):

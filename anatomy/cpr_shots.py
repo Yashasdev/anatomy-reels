@@ -423,6 +423,7 @@ def tee_piece(who):
 
 
 TEES = ("rescuer", "bystander")
+PIT = (0.11, 0.07, 0.05, 14)                 # the armpit: how far under the shoulder joint, full strength within, fading over, times
 
 
 def cloth_job(p, path, frames=40, after=None):
@@ -455,8 +456,9 @@ def cloth_job(p, path, frames=40, after=None):
     return len(seq)
 
 
-def outside(co, p, gap=0.0035):
-    """Lift any cloth still inside the skin (or the jeans) back out of it, and smooth over the lift."""
+def outside(co, p, rest, gap=0.0035):
+    """Lift any cloth still inside the skin (or the jeans) back out of it: sleeves out of the arm, the rest out of the trunk.
+    (Where the arm folds against the chest their skins cross, and lifting out of both at once tears the cloth.)"""
     m = f"{p.who}.bodyfull"
     keep_stand, p.stand = p.stand, (np.eye(3), np.zeros(3))
     r = store()[f"{m}|co"].astype(float)
@@ -466,7 +468,11 @@ def outside(co, p, gap=0.0035):
     jeans = smooth((1.07 - r[:, 2]) / 0.03) * (np.abs(r[:, 0]) < 0.30) * (r[:, 2] > 0.4)
     n = normals(v, t)
     v = v + n * (0.006 * jeans)[:, None]
-    return lift(co, v, t, gap)
+    x, c = np.abs(r[t, 0]), abs(p.h("upperarm01.L")[0]) - 0.008
+    sleeve, out = np.abs(rest[:, 0]) > c, co.copy()
+    out[sleeve] = lift(co[sleeve], v, t[(x > c - 0.03).any(1)], gap)
+    out[~sleeve] = lift(co[~sleeve], v, t[(x < c + 0.02).any(1)], gap)
+    return out
 
 
 def lift(co, v, t, gap=0.0035, rounds=3):
@@ -506,14 +512,30 @@ def wear(p, z, frame=-1):
     w = 1 / (q + 1e-4) ** 2
     d = (d[i] * (w / w.sum(1, keepdims=True))[..., None]).sum(1)
     co = co + d * (0.85 * smooth((np.abs(z["rest"][:, 0]) - 0.150) / 0.05))[:, None]
-    co = outside(relax(A, co, 4, 0.6), p)
+    co = outside(relax(A, co, 4, 0.6), p, z["rest"])
     # how far each point is from an edge of the cloth, for the stitched hems
     a, b = e[:, [0, 1, 2]].ravel(), e[:, [1, 2, 0]].ravel()
     key = np.minimum(a, b) * n + np.maximum(a, b)
     u, k = np.unique(key, return_counts=True)
     rim = np.unique(np.r_[u[k == 1] // n, u[k == 1] % n])
     hem = cKDTree(z["rest"][rim]).query(z["rest"])[0]
+    # and the armpit is pulled smooth, hems left alone (the skin under it isn't drawn, see covered)
+    pit = np.array([p.h(f"upperarm01.{s}") - [0, 0, PIT[0]] for s in "LR"])
+    near = (1 - smooth((cKDTree(pit).query(z["rest"])[0] - PIT[1]) / PIT[2])) * smooth((hem - 0.004) / 0.03)
+    for _ in range(PIT[3]):
+        co = co + (0.6 * near)[:, None] * (A @ co - co)
     return dict(co=co @ p.stand[0].T + p.stand[1], fc=fc, fv=fv, rest=z["rest"], hem=hem, tris=e)
+
+
+def covered(p):
+    """The skin's polygons well under the T-shirt, away from its hems: not drawn, so none of it can show through a fold."""
+    from scipy.spatial import cKDTree
+    s = store()
+    r, fc, fv = (s[f"{p.who}.bodyfull|{k}"] for k in ("co", "fc", "fv"))
+    d, i = cKDTree(p.tee["rest"]).query(r)
+    pit = np.array([p.h(f"upperarm01.{s}") - [0, 0, PIT[0]] for s in "LR"])
+    deep = (d < 0.05) & (p.tee["hem"][i] > np.where(cKDTree(pit).query(r)[0] < 0.1, 0.012, 0.035)) & (r[:, 2] > 1.12)     # (a strip of back may show at the waist)
+    return np.logical_and.reduceat(deep[fv], np.cumsum(fc) - fc)
 
 
 def posed(p):
@@ -896,7 +918,7 @@ def aed():
     r = hands_up(Person("rescuer"), -0.02, 0.50, (0, -1), look=(0.1, 0, 0.2))
     b = hands_up(Person("bystander"), 0.74, 0.44, (-0.5, -1), look=(0.1, 0, 0.2), height=0.06)
     return dict(people=[pt, r, b], things=[dict(kind="aed", at=[0.70, -0.40, 0.0], turn=14, shock=1, lid=128), dict(kind="pads", lit=1.0)],
-                cam=shot((0.29, 0.02, 0.33), 1.52, -8, 34, 36, fstop=8, shift=0.095))
+                cam=shot((0.29, 0.02, 0.33), 1.60, -8, 34, 36, fstop=8, shift=0.115))
 
 
 def swap():
@@ -965,6 +987,8 @@ def export(name, sc, path):
     for p in sc["people"]:
         if p.who == "patient" and p.shirt == "open":
             d["hide|patient.suit"] = p.gap(v["patient.suit"])
+        if getattr(p, "tee", None) is not None:
+            d[f"hide|{p.who}.bodyfull"] = covered(p)
     for k, (w, fc, fv, kind, r0) in (sc.get("insides") or {}).items():
         d[f"in|{k}|{kind}|co"], d[f"in|{k}|{kind}|fc"], d[f"in|{k}|{kind}|fv"] = w.astype(np.float32), fc, fv
         d[f"in|{k}|{kind}|rest"] = r0.astype(np.float32)

@@ -469,14 +469,14 @@ def place_people(z, s):
         o = PEOPLE[name]
         dress(o, name)
         o.data.vertices.foreach_set("co", np.asarray(z[k], np.float32).ravel())
-        if name == "patient.suit":                       # the polygons bridging his open shirt aren't drawn
+        if name == "patient.suit" or name.endswith(".bodyfull"):   # not drawn: polygons bridging his open shirt, skin deep under a T-shirt
             if len(o.data.materials) < 2:
                 clear_ = bpy.data.materials.new("nothing")
                 clear_.use_nodes = True
                 nt = clear_.node_tree
                 nt.links.new(nt.nodes.new("ShaderNodeBsdfTransparent").outputs[0], nt.nodes["Material Output"].inputs["Surface"])
                 o.data.materials.append(clear_)
-            gone = z["hide|patient.suit"] if "hide|patient.suit" in z.files else np.zeros(len(o.data.polygons), bool)
+            gone = z[f"hide|{name}"] if f"hide|{name}" in z.files else np.zeros(len(o.data.polygons), bool)
             o.data.polygons.foreach_set("material_index", gone.astype(np.int32))
             me = o.data                                   # and their edge is creased, or smoothing would drag it across the gap
             le = np.empty(len(me.loops), np.int32)
