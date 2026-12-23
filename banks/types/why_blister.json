@@ -1,0 +1,719 @@
+[
+ {
+  "id": "fmt-types-161",
+  "scene": "parts",
+  "for": "Everyone who's ever had a blister (new shoes, a long run, a rowing or gym callus): the urge to pop it is universal and the reason not to is visible in one cross-section. They send it to the friend who always pops theirs; A&P and nursing students keep it for the epidermis's barrier role.",
+  "title": "Why you shouldn't pop a blister",
+  "question": "Be honest: do you pop them?",
+  "hook": "If you pop a blister, germs can get into the raw skin under it.",
+  "hook_title": "WHY YOU SHOULDN'T POP A BLISTER",
+  "intro": "Here's what's happening inside.",
+  "flash": [
+   "blister"
+  ],
+  "flash_single": true,
+  "flash_close": true,
+  "flash_mystery": [
+   "blister"
+  ],
+  "types": [
+   {
+    "name": "blister",
+    "label": "",
+    "chart": [
+     "Blister"
+    ],
+    "sound": "none",
+    "lines": [
+     "Rub the same spot again and again, and the top layers of skin pull apart.",
+     "Fluid from the tissue below seeps into the gap and fills a bubble.",
+     "That fluid is a lot like the clear part of your blood, minus the cells.",
+     "That bubble is a cushion, and its roof is your own skin.",
+     "Underneath it, new skin starts to grow.",
+     "The roof keeps the new skin covered, which helps it heal.",
+     "Pop it and rip the roof, and germs can get straight to the raw skin.",
+     "A covered roof also means less pain for the raw skin.",
+     "Leave it closed, and the fluid slowly soaks back in.",
+     "The old roof dries and peels off over brand new skin.",
+     "So a blister's own roof is its natural bandage."
+    ],
+    "show": {
+     "model": "skin",
+     "parts": [
+      "Epidermis",
+      "Epidermis burn",
+      "Dermis",
+      "Dermis burn",
+      "Fat",
+      "Fat burn",
+      "Nerve",
+      "Artery",
+      "Artery burn",
+      "Vein",
+      "Vein burn"
+     ],
+     "orient": [
+      12,
+      0,
+      16
+     ],
+     "frame": [
+      [
+       -0.042,
+       -0.03,
+       -0.02
+      ],
+      [
+       0.042,
+       0.03,
+       0.014
+      ]
+     ],
+     "bands": [],
+     "blobs": [
+      {
+       "name": "Blister 1",
+       "at": {
+        "xyz": [
+         0.0,
+         -0.006,
+         -0.0012
+        ]
+       },
+       "size": [
+        0.0105,
+        0.008,
+        0.0034
+       ],
+       "kind": "blister",
+       "grow": [
+        "L2+0.1",
+        "E2+0.2"
+       ]
+      },
+      {
+       "name": "Germ 1",
+       "at": {
+        "xyz": [
+         -0.002,
+         -0.006,
+         0.016
+        ],
+        "group": 1
+       },
+       "size": [
+        0.0008,
+        0.0008,
+        0.0008
+       ],
+       "kind": "cell"
+      },
+      {
+       "name": "Germ 2",
+       "at": {
+        "xyz": [
+         0.0015,
+         -0.005,
+         0.0175
+        ],
+        "group": 1
+       },
+       "size": [
+        0.0008,
+        0.0008,
+        0.0008
+       ],
+       "kind": "cell"
+      },
+      {
+       "name": "Germ 3",
+       "at": {
+        "xyz": [
+         0.0,
+         -0.0075,
+         0.019
+        ],
+        "group": 1
+       },
+       "size": [
+        0.0008,
+        0.0008,
+        0.0008
+       ],
+       "kind": "cell"
+      },
+      {
+       "name": "Germ 4",
+       "at": {
+        "xyz": [
+         -0.001,
+         -0.004,
+         0.0205
+        ],
+        "group": 1
+       },
+       "size": [
+        0.0008,
+        0.0008,
+        0.0008
+       ],
+       "kind": "cell"
+      },
+      {
+       "name": "Germ 5",
+       "at": {
+        "xyz": [
+         0.0025,
+         -0.006500000000000001,
+         0.022
+        ],
+        "group": 1
+       },
+       "size": [
+        0.0008,
+        0.0008,
+        0.0008
+       ],
+       "kind": "cell"
+      },
+      {
+       "name": "Germ 6",
+       "at": {
+        "xyz": [
+         -0.0025,
+         -0.005,
+         0.0235
+        ],
+        "group": 1
+       },
+       "size": [
+        0.0008,
+        0.0008,
+        0.0008
+       ],
+       "kind": "cell"
+      },
+      {
+       "name": "Germ 7",
+       "at": {
+        "xyz": [
+         0.001,
+         -0.006,
+         0.025
+        ],
+        "group": 1
+       },
+       "size": [
+        0.0008,
+        0.0008,
+        0.0008
+       ],
+       "kind": "cell"
+      }
+     ],
+     "moves": [
+      {
+       "parts": [],
+       "pivot": {
+        "xyz": [
+         0,
+         -0.006,
+         0.016
+        ]
+       },
+       "keys": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0.0
+        ],
+        [
+         "L7+0.6",
+         0,
+         0,
+         0,
+         0,
+         0,
+         0.0
+        ],
+        [
+         "L7+1.8",
+         0,
+         0,
+         0,
+         0,
+         0,
+         -0.0165
+        ]
+       ]
+      }
+     ],
+     "pin": {
+      "xyz": [
+       0.006,
+       -0.006,
+       0.001
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.0,
+       -0.006,
+       -0.002
+      ]
+     },
+     "zoom": 0.45,
+     "chart_t": 1.0,
+     "clear_parts": [],
+     "flares": [
+      {
+       "parts": [
+        "Epidermis"
+       ],
+       "color": [
+        1.0,
+        0.55,
+        0.3
+       ],
+       "strength": 0.9,
+       "keys": [
+        [
+         0,
+         0
+        ],
+        [
+         "L1+0.2",
+         0
+        ],
+        [
+         "L1+0.6",
+         0.9
+        ],
+        [
+         "E1",
+         0.9
+        ],
+        [
+         "E1+0.4",
+         0
+        ]
+       ]
+      },
+      {
+       "parts": [
+        "Dermis"
+       ],
+       "color": [
+        0.4,
+        1.0,
+        0.55
+       ],
+       "strength": 0.8,
+       "keys": [
+        [
+         0,
+         0
+        ],
+        [
+         "L5",
+         0
+        ],
+        [
+         "L5+0.5",
+         0.9
+        ],
+        [
+         "E6",
+         0.9
+        ],
+        [
+         "E6+0.4",
+         0
+        ],
+        [
+         "L10",
+         0
+        ],
+        [
+         "L10+0.5",
+         0.9
+        ],
+        [
+         "END",
+         0.9
+        ]
+       ]
+      }
+     ],
+     "cam": [
+      [
+       -0.45,
+       0.62,
+       -8,
+       [
+        0.0,
+        -0.008,
+        -0.004
+       ]
+      ],
+      [
+       "L1+1.0",
+       0.46,
+       -4,
+       [
+        0.0,
+        -0.006,
+        -0.002
+       ]
+      ],
+      [
+       "E2",
+       0.36,
+       6,
+       [
+        0.0,
+        -0.006,
+        -0.001
+       ]
+      ],
+      [
+       "E4",
+       0.4,
+       -6,
+       [
+        0.0,
+        -0.006,
+        -0.002
+       ]
+      ],
+      [
+       "E6",
+       0.44,
+       8,
+       [
+        0.0,
+        -0.006,
+        -0.003
+       ]
+      ],
+      [
+       "L7+0.5",
+       0.34,
+       4,
+       [
+        0.0,
+        -0.006,
+        0.003
+       ]
+      ],
+      [
+       "E8",
+       0.4,
+       -8,
+       [
+        0.0,
+        -0.006,
+        -0.004
+       ]
+      ],
+      [
+       "E10",
+       0.46,
+       -10,
+       [
+        0.0,
+        -0.006,
+        -0.002
+       ]
+      ],
+      [
+       "END+4",
+       0.58,
+       6,
+       [
+        0.0,
+        -0.008,
+        -0.004
+       ]
+      ]
+     ],
+     "flash_window": [
+      "L5",
+      "L6+1.5"
+     ],
+     "tint": [
+      {
+       "parts": [
+        "Germ 1",
+        "Germ 2",
+        "Germ 3",
+        "Germ 4",
+        "Germ 5",
+        "Germ 6",
+        "Germ 7"
+       ],
+       "to": [
+        0.25,
+        0.85,
+        0.3
+       ],
+       "at": [
+        -1,
+        0
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Epidermis",
+       "at": {
+        "xyz": [
+         0.0,
+         -0.006,
+         0.0
+        ]
+       },
+       "normal": [
+        1.0,
+        0.0,
+        0.15
+       ],
+       "gap": 0.0012,
+       "delay": "L7+0.3"
+      }
+     ],
+     "organ": {
+      "notes": [
+       {
+        "text": "Friction splits\nthe top layers",
+        "when": [
+         "L1+0.5",
+         "E1+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [
+           0.0,
+           -0.006,
+           -0.0012
+          ]
+         }
+        ],
+        "place": [
+         330,
+         1080
+        ],
+        "color": [
+         255,
+         140,
+         120
+        ]
+       },
+       {
+        "text": "Fluid fills the gap",
+        "when": [
+         "L2+0.6",
+         "E2+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [
+           0.0,
+           -0.006,
+           -0.0005
+          ]
+         }
+        ],
+        "place": [
+         640,
+         1100
+        ],
+        "color": [
+         255,
+         220,
+         120
+        ]
+       },
+       {
+        "text": "Like plasma,\nminus the cells",
+        "when": [
+         "L3+0.3",
+         "E3+0.2"
+        ],
+        "pins": [],
+        "place": [
+         540,
+         1120
+        ],
+        "color": [
+         255,
+         220,
+         120
+        ]
+       },
+       {
+        "text": "The roof is\nyour own skin",
+        "when": [
+         "L4+0.6",
+         "E4+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [
+           0.004,
+           -0.006,
+           0.0018
+          ]
+         }
+        ],
+        "place": [
+         660,
+         1080
+        ],
+        "color": [
+         255,
+         255,
+         255
+        ]
+       },
+       {
+        "text": "New skin\ngrows underneath",
+        "when": [
+         "L5+0.4",
+         "E6+0.2"
+        ],
+        "pins": [
+         {
+          "xyz": [
+           0.0,
+           -0.006,
+           -0.004
+          ]
+         }
+        ],
+        "place": [
+         330,
+         1100
+        ],
+        "color": [
+         140,
+         240,
+         150
+        ]
+       },
+       {
+        "text": "Roof torn:\ngerms get in",
+        "when": [
+         "L7+0.8",
+         "E7+0.3"
+        ],
+        "pins": [
+         {
+          "xyz": [
+           0.0,
+           -0.006,
+           0.0
+          ]
+         }
+        ],
+        "place": [
+         640,
+         1100
+        ],
+        "color": [
+         255,
+         140,
+         120
+        ]
+       },
+       {
+        "text": "Roof on:\nless pain",
+        "when": [
+         "L8+0.3",
+         "E8+0.2"
+        ],
+        "pins": [],
+        "place": [
+         540,
+         1120
+        ],
+        "color": [
+         255,
+         220,
+         120
+        ]
+       },
+       {
+        "text": "Left closed:\nthe fluid soaks back in",
+        "when": [
+         "L9+0.3",
+         "E9"
+        ],
+        "pins": [],
+        "place": [
+         540,
+         1120
+        ],
+        "color": [
+         150,
+         205,
+         255
+        ]
+       },
+       {
+        "text": "Its natural\nbandage",
+        "when": [
+         "L11+0.2",
+         "END"
+        ],
+        "pins": [],
+        "place": [
+         540,
+         1120
+        ],
+        "color": [
+         255,
+         255,
+         255
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Send this to the friend who always pops them."
+  ],
+  "end_on_shot": true,
+  "grid_title": "WHY YOU SHOULDN'T POP A BLISTER",
+  "why": "Rubbing the same spot splits the top layer of skin, and a clear, plasma-like fluid fills the gap. The blister's roof covers the raw skin underneath while new skin grows. Left alone, most blisters heal on their own in one to two weeks: the fluid is reabsorbed and the old skin peels off. Popping it or peeling off the roof can let infection in. A large, very painful blister can be drained at one edge with a sterilized needle, keeping the roof on, or a GP can do it. See a doctor if you notice redness, pus, warmth, red streaks or more pain, or if you have diabetes or a weakened immune system.",
+  "hashtags": [
+   "#blister",
+   "#skin",
+   "#anatomy",
+   "#firstaid",
+   "#anatomyandphysiology"
+  ],
+  "sources": [
+   "https://www.nhs.uk/conditions/blisters/",
+   "https://www.aad.org/public/skin-hair-nails/injured-skin/blisters",
+   "https://my.clevelandclinic.org/health/articles/blisters",
+   "https://health.clevelandclinic.org/blisters-causes-treatments-and-why-you-should-never-pop-them",
+   "https://dermnetnz.org/topics/friction-blister",
+   "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin"
+  ],
+  "credit": "3D skin layers: made in Blender for Anatomy Ace",
+  "send": "Send this to the friend who always pops them 🫧",
+  "music": "ambient-1",
+  "line_gap": 0.3,
+  "caption_clear": true,
+  "skip_intro": true,
+  "series_name": "howit",
+  "format_test": "DeepLook mold: one small thing, the hidden reason, one continuous cross-section shot (~30 s)"
+ }
+]

@@ -907,6 +907,14 @@ def timed(show: dict, beat: dict | None) -> dict:
             for key in ("keys", "centre"):
                 if key in x:
                     x[key] = [[T(k[0])] + k[1:] for k in x[key]]
+    for b in s.get("blobs", []):  # Dec 22 (the blister story): a blob's growth, a tear's delay and a tint can be timed
+        if "grow" in b:             # to a line too; numbers pass through unchanged, so older stories are untouched
+            b["grow"] = [T(x) for x in b["grow"]]
+    for tr in s.get("tears", []):
+        if isinstance(tr.get("delay"), str):
+            tr["delay"] = T(tr["delay"])
+    for tn in s.get("tint", []):
+        tn["at"] = [T(x) for x in tn["at"]]
     if "sounds" in s:
         s["sounds"] = [[T(k[0])] + k[1:] for k in s["sounds"]]
     if "flash_window" in s:
