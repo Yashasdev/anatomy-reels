@@ -4484,20 +4484,19 @@
   {
     "slot": "2026-12-23T12:30:00-05:00",
     "day": 266,
-    "id": "fmt-types-103",
+    "id": "dd-words-vessels",
     "organ": null,
-    "title": "How doctors rebuild a torn ACL in 6 steps",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-1230-fmt-types-103.mp4",
-    "video_seconds": 52.3,
+    "title": "Medical words are LEGO: blood vessels",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-1230-dd-words-vessels.mp4",
+    "video_seconds": 39.5,
     "buffer": {
       "instagram": "6b29a615715798936f80d19a",
       "tiktok": "6b29a616df84f6ddc5e863c5"
     },
-    "kind": "formats",
-    "format": "types",
-    "music": "ambient-2",
-    "promoted": "2026-12-21",
-    "replaced": "fmt-types-62"
+    "kind": "deepdive",
+    "music": "drone-A",
+    "promoted": "2026-12-23",
+    "replaced": "fmt-types-103"
   },
   {
     "slot": "2026-12-23T16:00:00-05:00",
