@@ -173,13 +173,13 @@ def cues(n, sc, v, img, beat=0.0, count=5):
         bot = top - np.array([0, 0, DEPTH * now])
         off = np.array([-0.02, -0.20, 0])                    # on the camera's side of the hands, over his ribs
         a0, a1 = v(top + off), v(bot + off)
-        x0 = a0[0] - 190
+        x0 = max(130, a0[0] - 210)
         dashes(d, [(x0, a0[1]), (a0[0] + 40, a0[1])], (255, 255, 255), 6, 16, 11)
         dashes(d, [(x0, a1[1]), (a0[0] + 40, a1[1])], YELLOW, 6, 16, 11)
         x = x0 + 36
         arrow(d, [(x, a0[1] - 120), (x, a0[1] - 60), (x, a0[1] - 4)], (255, 96, 64), 15)
         arrow(d, [(x, a1[1] + 120), (x, a1[1] + 60), (x, a1[1] + 4)], (255, 255, 255), 11)
-        k["depth"] = (x0, (a0[1] + a1[1]) / 2)
+        k["depth"] = (x, a0[1] - 142)
         r = person(sc, "rescuer")
         G, P = r.fk()
         s0 = P[r.ix["upperarm01.L"]] * 0.5 + P[r.ix["upperarm01.R"]] * 0.5
@@ -193,7 +193,7 @@ def cues(n, sc, v, img, beat=0.0, count=5):
         k["brain"] = v(ride(pt, np.array([[0.03, 0.02, 1.66]]))[0])
         r = person(sc, "rescuer")
         w0 = v(r.at("wrist.L") * 0.5 + r.at("wrist.R") * 0.5)
-        arrow(d, [(w0[0] - 128, w0[1] - 150), (w0[0] - 128, w0[1] - 60), (w0[0] - 128, w0[1] + 10)], (255, 96, 64), 18)
+        arrow(d, [(w0[0] - 118, w0[1] - 190), (w0[0] - 118, w0[1] - 90), (w0[0] - 118, w0[1] - 14)], (255, 96, 64), 18)
     if n == "5":
         r = person(sc, "rescuer")
         c = v(r.at("finger3-1.L"))
@@ -220,11 +220,6 @@ def cues(n, sc, v, img, beat=0.0, count=5):
         d.line(p, fill=(255, 252, 225, 255), width=4, joint="curve")
         box = sc["things"][0]
         k["aed"] = v(np.array(box["at"]) + np.array([0, 0, 0.08]))
-        for who in ("rescuer", "bystander"):
-            r = person(sc, who)
-            for s in "LR":
-                h = v(r.world(f"finger3-1.{s}"))
-                arcs(d, (h[0], h[1]), 90, (62,), 40, (255, 96, 64), 7)
     if n == "7":
         a, b = v(person(sc, "rescuer").world("head")), v(person(sc, "bystander").world("head"))
         a, b = (a[0] + 20, a[1] - 92), (b[0] - 20, b[1] - 82)
@@ -279,7 +274,7 @@ def words(n, img, k, step, said=0):
         tag(img, k["elbow"], "ARMS STRAIGHT", (k["elbow"][0] - 90, k["elbow"][1] - 40), -1)
         im, d = layer(img)
         x, y = k["depth"]
-        d.text((x - 14, y), "2+ IN", font=font("Teko.ttf", 84, 600), fill=(*YELLOW, 255), anchor="rm", stroke_width=5, stroke_fill=(*DARK, 255))
+        d.text((max(x, 185), y), "2+ INCHES", font=font("Teko.ttf", 74, 560), fill=(*YELLOW, 255), anchor="ms", stroke_width=5, stroke_fill=(*DARK, 255))
         lay(img, im)
     if n == "4b":
         tag(img, k["heart"], "HEART", (k["heart"][0] - 90, 1330), -1)
@@ -296,11 +291,11 @@ def words(n, img, k, step, said=0):
         lay(img, im)
     text = step["lines"][min(said, len(step["lines"]) - 1)]
     import re
-    caption(img, re.sub(r"\[(.+?)\]\(.+?\)", r"\1", text), 1.0, y=1640 if n in ("6", "5") else 1580)
+    caption(img, re.sub(r"\[(.+?)\]\(.+?\)", r"\1", text), 1.0, y=1650 if n in ("2", "5", "6", "7") else 1580)
     watermark(img, 1.0)
 
 
-SAID = {"1": 0, "3": 0, "4": 1, "6": 1, "7": 0}
+SAID = {"1": 0, "3": 0, "4": 1, "6": 2, "7": 0}
 
 
 def still(n, src, labelled=True, **kw):

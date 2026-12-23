@@ -309,7 +309,8 @@ def person_material(name):
         m = Mat(f"shoes {who}")
         c = m.image(asset("clothes", k, "diffuse.png"))
         if who == "rescuer":                                  # the asset's bright pattern becomes a plain light gray sneaker
-            c = m.mix(m.rng(m.hsv(c, 0.5, 0.0, 1.0), 0.0, 0.5), (0.30, 0.31, 0.33), (0.70, 0.70, 0.68))
+            c = m.mix(m.rng(m.hsv(c, 0.5, 0.0, 1.0), 0.0, 0.5), (0.055, 0.060, 0.075), (0.17, 0.18, 0.21))
+            c = m.mix(m.rng(m.xyz(m.rest())[2], 0.031, 0.027), c, (0.74, 0.74, 0.71))              # on a white sole
         m.set(Base_Color=c, Roughness=0.55, Specular_IOR_Level=0.35)
         nm = asset("clothes", k, "normal.png")
         if nm:
@@ -731,7 +732,15 @@ def prop_beacons(t, z, s):
     slab("amb box", (2.05, 3.2, 1.75), 0.09, white, e, (0, 2.4, 0.45))
     slab("amb cab", (1.90, 1.3, 1.05), 0.16, white, e, (0, 0.55, 0.40))
     slab("amb nose", (1.86, 0.9, 0.62), 0.16, white, e, (0, -0.05, 0.38))
-    slab("amb glass", (1.62, 0.12, 0.46), 0.05, solid("amb glass", (0.015, 0.02, 0.028), 0.08, 0, 1.0), e, (0, -0.02, 0.98), (-24, 0, 0))
+    glass = solid("amb glass", (0.015, 0.02, 0.028), 0.08, 0, 1.0)
+    slab("amb glass", (1.66, 0.10, 0.47), 0.05, glass, e, (0, -0.10, 0.955), (-7, 0, 0))
+    for x in (-1, 1):                                                   # mirrors, and the blue six-armed star over the cab
+        slab("mirror", (0.20, 0.08, 0.30), 0.04, solid("mirror", (0.05, 0.055, 0.06), 0.4), e, (x * 1.12, -0.08, 0.98))
+    blue = solid("star", (0.01, 0.07, 0.42), 0.4)
+    for a in (0, 60, 120):
+        k = link(bpy.data.objects.new("star", None))
+        k.parent, k.location, k.rotation_euler = e, (0, 0.79, 1.80), (0, math.radians(a), 0)
+        slab("star arm", (0.135, 0.03, 0.52), 0.006, blue, k, (0, 0, -0.26))
     slab("amb stripe", (2.07, 3.22, 0.17), 0.02, solid("amb stripe", (0.85, 0.10, 0.03), 0.4), e, (0, 2.4, 1.02))
     slab("amb stripe2", (1.885, 0.92, 0.12), 0.05, solid("amb stripe", (0.85, 0.10, 0.03), 0.4), e, (0, -0.07, 0.62))
     slab("amb grille", (0.95, 0.05, 0.22), 0.03, solid("grille", (0.03, 0.03, 0.035), 0.4), e, (0, -0.49, 0.58))

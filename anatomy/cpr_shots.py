@@ -838,8 +838,8 @@ def call():
     b = Person("bystander")
     b.put(-0.30, 2.15, (-0.40, 1))
     running(b, "L", hips_z=0.915)
-    return dict(people=[pt, r, b], things=[dict(kind="phone", at=[0.50, -0.36, 0.0], turn=10), dict(kind="cabinet", at=[-0.98, 3.95, 1.02])], wall=4.0,
-                cam=shot((0.0, 0.2, 0.72), 1.80, 2, 9, 42, fstop=8, shift=0.02))
+    return dict(people=[pt, r, b], things=[dict(kind="phone", at=[0.50, -0.36, 0.0], turn=10), dict(kind="cabinet", at=[-0.98, 3.95, 0.92])], wall=4.0,
+                cam=shot((0.0, 0.2, 0.72), 1.80, 2, 9, 42, fstop=8, shift=0.045))
 
 
 def hands():
