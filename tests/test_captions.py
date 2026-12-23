@@ -30,3 +30,11 @@ def test_trial_captions_drop_the_series_line():
         assert "Never Mix Them Up" not in cap, q["id"]
     for q in [q for q in diagnose.items() if q.get("trial")]:
         assert diagnose.info({**q, "music": "x"}, 40).get("trial"), q["id"]
+
+
+def test_a_video_can_carry_its_whole_caption():
+    """dd-words-vessels (Dec 23, 2026): the caption is written line by line, so it's used as is (still with no
+    "#3"-style numbers and no pronunciation marks)."""
+    q = {"id": "dd-x", "kind": "deepdive", "series": "deepdive", "hook": "h", "question": "q?", "why": "w",
+         "caption_text": "Line one\n#3 is [Vaso](vˈeɪzoʊ)\n\n#anatomy\n"}
+    assert series.caption(q) == "Line one\nNo. 3 is Vaso\n\n#anatomy"
