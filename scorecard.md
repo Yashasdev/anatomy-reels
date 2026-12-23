@@ -1,8 +1,25 @@
 # Anatomy Ace scorecard
 
-Updated 2026-12-23T06:58:42Z. Averages per post at the same age (Buffer's numbers). Types: quiz (3D bone/organ quiz), deepdive, and the rotating formats (missing, zoom, diagnose, myth, rank, types). YouTube reports only views, likes and comments through Buffer.
+Updated 2026-12-23T18:14:56Z. Averages per post at the same age (Buffer's numbers). Types: quiz (3D bone/organ quiz), deepdive, and the rotating formats (missing, zoom, diagnose, myth, rank, types). YouTube reports only views, likes and comments through Buffer.
 
 **Main score: shares per person reached** (people who send a reel on are what carries it past its first test audience). Instagram benchmarks: about 0.8% for an average Reel, 2.5% for the top quarter. Tables are sorted by it; judge a type or format by it first, then by views and the share of the video watched.
+
+## Follower winners (Instagram): make sequels of these first
+
+Saves per 1,000 views at 1 day old, 20 or more with at least 30 saves. Posts over this line bring about ten times the follows per view (Buffer doesn't report follows); views alone don't: the 980K sports ranking had 2 saves and 0.4 follows per 1,000 views.
+
+| Posted | Post | Id | Saves / 1K views | Views at 1 day | Views now |
+|---|---|---|---|---|---|
+| 2026-12-22 | 6 basic movements of your shoulder, and a main muscle behind each | fmt-types-148 | 49 | 8,201 | 11,636 |
+| 2026-11-14 | 6 types of joint | fmt-types-03 | 46 | 3,511 | 5,294 |
+| 2026-12-13 | The 12 cranial nerves, in order: 6 steps you'll never mix up again | fmt-types-91 | 38 | 2,916 | 3,139 |
+| 2026-11-16 | 8 body movement terms, shown on real bones | fmt-types-08 | 32 | 3,765 | 53,691 |
+| 2026-11-14 | 6 fractures and how you get them | fmt-types-05 | 28 | 2,361 | 3,555 |
+| 2026-11-13 | 11 types of fracture | fmt-types-01 | 25 | 204,142 | 1,132,029 |
+| 2026-12-20 | 5 moves your knees love (navy studio look) | fmt-types-135 | 23 | 3,248 | 3,512 |
+| 2026-12-21 | Medial vs lateral: 6 direction traps you'll never fall for again | fmt-types-60 | 22 | 1,946 | 2,033 |
+| 2026-11-09 | Glycolysis | dd-glycolysis | 20 | 1,477 | 1,740 |
+| 2026-12-04 | Abduction vs adduction: 5 moves you'll never mix up again | fmt-types-43 | 20 | 1,984 | 2,779 |
 
 ## At 1d old
 
@@ -10,7 +27,7 @@ Updated 2026-12-23T06:58:42Z. Averages per post at the same age (Buffer's number
 
 | Type | Posts | Shares / reach | Saves / reach | Views | Likes | Comments | Shares | Saves | Avg watch (s) | Watched |
 |---|---|---|---|---|---|---|---|---|---|---|
-| types | 199 | 1.06% | 0.81% | 15,939 | 589 | 18.6 | 89.2 | 128 | 13.3 | 21% |
+| types | 203 | 1.06% | 0.81% | 15,644 | 578 | 18.2 | 87.4 | 125 | 13.2 | 21% |
 | deepdive | 87 | 0.68% | 0.81% | 619 | 15.5 | 0.1 | 3.3 | 7.7 | 7.3 | 15% |
 | diagnose | 81 | 0.59% | 0.54% | 978 | 19.7 | 0.2 | 4.7 | 8.0 | 7.3 | 24% |
 | missing | 14 | 0.33% | 0.18% | 708 | 10.8 | 0.3 | 2.1 | 2.4 | 7.2 | 35% |
@@ -23,7 +40,7 @@ Updated 2026-12-23T06:58:42Z. Averages per post at the same age (Buffer's number
 
 | Type | Posts | Shares / reach | Saves / reach | Views | Likes | Comments | Shares | Saves | Avg watch (s) | Watched |
 |---|---|---|---|---|---|---|---|---|---|---|
-| types | 86 | 0.70% | 0.81% | 18,613 | 563 | 13.4 | 111 | 128 | 13.7 | 21% |
+| types | 88 | 0.70% | 0.81% | 18,221 | 551 | 13.1 | 109 | 125 | 13.7 | 21% |
 | deepdive | 36 | 0.63% | 0.81% | 1,152 | 25.2 | 0.2 | 6.0 | 7.7 | 8.3 | 17% |
 | diagnose | 30 | 0.59% | 0.54% | 1,747 | 29.2 | 0.2 | 8.6 | 8.0 | 7.1 | 23% |
 | missing | 5 | 0.30% | 0.18% | 1,676 | 22.0 | 0.8 | 4.0 | 2.4 | 7.9 | 38% |
@@ -37,7 +54,7 @@ Updated 2026-12-23T06:58:42Z. Averages per post at the same age (Buffer's number
 | Type | Posts | Shares / reach | Saves / reach | Views | Likes | Comments | Shares | Saves | Avg watch (s) | Watched |
 |---|---|---|---|---|---|---|---|---|---|---|
 | missing | 6 | 40.00% | – | 233 | 6.7 | 0.0 | 0.5 | – | 6.6 | 32% |
-| types | 86 | 35.86% | – | 18,118 | 794 | 29.3 | 68.1 | – | 12.8 | 20% |
+| types | 88 | 35.86% | – | 17,718 | 776 | 28.6 | 66.6 | – | 12.7 | 20% |
 | deepdive | 37 | 3.15% | – | 303 | 11.4 | 0.1 | 0.9 | – | 6.4 | 13% |
 | diagnose | 30 | 0.67% | – | 544 | 20.1 | 0.3 | 0.7 | – | 7.6 | 25% |
 | quiz | 75 | 0.56% | – | 267 | 8.1 | 0.0 | 0.3 | – | 5.4 | 26% |
@@ -64,11 +81,11 @@ Updated 2026-12-23T06:58:42Z. Averages per post at the same age (Buffer's number
 
 | Type | Posts | Shares / reach | Saves / reach | Views | Likes | Comments | Shares | Saves | Avg watch (s) | Watched |
 |---|---|---|---|---|---|---|---|---|---|---|
-| types | 157 | 0.57% | 0.87% | 39,395 | 1,562 | 47.2 | 240 | 293 | 13.7 | 22% |
+| types | 159 | 0.57% | 0.87% | 38,908 | 1,542 | 46.6 | 237 | 289 | 13.6 | 21% |
 | deepdive | 83 | 0.52% | 0.78% | 721 | 16.0 | 0.1 | 3.6 | 8.3 | 6.9 | 14% |
 | diagnose | 69 | 0.46% | 0.60% | 1,248 | 23.1 | 0.2 | 5.9 | 10.8 | 7.1 | 24% |
 | missing | 14 | 0.23% | 0.19% | 911 | 15.0 | 0.4 | 2.1 | 3.0 | 7.4 | 36% |
-| quiz | 251 | 0.17% | 0.47% | 587 | 11.0 | 0.1 | 1.0 | 4.2 | 5.5 | 27% |
+| quiz | 253 | 0.17% | 0.46% | 589 | 11.0 | 0.1 | 1.0 | 4.1 | 5.5 | 26% |
 | rank | 6 | 0.04% | 0.16% | 470 | 5.8 | 0.2 | 0.2 | 1.5 | 6.1 | 25% |
 | myth | 6 | 0.00% | 0.46% | 207 | 3.5 | 0.0 | 0.0 | 1.5 | 5.1 | 22% |
 | zoom | 9 | 0.00% | 0.06% | 336 | 4.8 | 0.0 | 0.0 | 0.3 | 6.6 | 33% |
@@ -77,11 +94,11 @@ Updated 2026-12-23T06:58:42Z. Averages per post at the same age (Buffer's number
 
 | Type | Posts | Shares / reach | Saves / reach | Views | Likes | Comments | Shares | Saves | Avg watch (s) | Watched |
 |---|---|---|---|---|---|---|---|---|---|---|
-| types | 66 | 0.87% | 0.87% | 39,874 | 1,367 | 31.3 | 295 | 293 | 14.0 | 22% |
+| types | 67 | 0.87% | 0.87% | 39,286 | 1,346 | 30.9 | 290 | 289 | 14.0 | 22% |
 | deepdive | 34 | 0.62% | 0.78% | 1,305 | 26.2 | 0.2 | 6.6 | 8.3 | 7.5 | 15% |
 | diagnose | 25 | 0.59% | 0.60% | 2,154 | 33.2 | 0.3 | 10.6 | 10.8 | 6.8 | 23% |
 | missing | 5 | 0.25% | 0.19% | 2,090 | 30.8 | 0.8 | 4.0 | 3.0 | 7.9 | 38% |
-| quiz | 90 | 0.20% | 0.47% | 1,097 | 20.6 | 0.1 | 1.8 | 4.2 | 5.7 | 27% |
+| quiz | 91 | 0.20% | 0.46% | 1,100 | 20.5 | 0.1 | 1.8 | 4.1 | 5.7 | 27% |
 | rank | 2 | 0.05% | 0.16% | 1,122 | 9.5 | 0.0 | 0.5 | 1.5 | 6.3 | 26% |
 | myth | 2 | 0.00% | 0.46% | 402 | 8.0 | 0.0 | 0.0 | 1.5 | 5.6 | 24% |
 | zoom | 3 | 0.00% | 0.06% | 714 | 9.7 | 0.0 | 0.0 | 0.3 | 6.7 | 33% |
@@ -90,11 +107,11 @@ Updated 2026-12-23T06:58:42Z. Averages per post at the same age (Buffer's number
 
 | Type | Posts | Shares / reach | Saves / reach | Views | Likes | Comments | Shares | Saves | Avg watch (s) | Watched |
 |---|---|---|---|---|---|---|---|---|---|---|
-| types | 66 | 0.38% | – | 53,433 | 2,332 | 80.1 | 187 | – | 13.3 | 21% |
+| types | 67 | 0.38% | – | 52,645 | 2,297 | 78.9 | 184 | – | 13.2 | 21% |
 | deepdive | 35 | 0.23% | – | 402 | 11.9 | 0.1 | 0.8 | – | 6.3 | 13% |
 | missing | 6 | 0.15% | – | 358 | 9.2 | 0.2 | 0.5 | – | 7.0 | 33% |
 | diagnose | 25 | 0.15% | – | 815 | 25.6 | 0.4 | 1.1 | – | 7.4 | 25% |
-| quiz | 90 | 0.08% | – | 342 | 8.9 | 0.0 | 0.3 | – | 5.4 | 26% |
+| quiz | 91 | 0.08% | – | 344 | 8.9 | 0.0 | 0.3 | – | 5.4 | 26% |
 | myth | 2 | 0.00% | – | 208 | 2.5 | 0.0 | 0.0 | – | 4.6 | 20% |
 | rank | 2 | 0.00% | – | 226 | 6.0 | 0.5 | 0.0 | – | 5.9 | 25% |
 | zoom | 3 | 0.00% | – | 251 | 4.3 | 0.0 | 0.0 | – | 6.5 | 33% |
@@ -120,9 +137,9 @@ Our original background tracks by style, per post type (hand-finished trending-s
 |---|---|---|---|---|---|---|---|---|---|---|
 | diagnose / pop | 8 | 1.44% | 1.09% | 1,424 | 32.5 | 0.1 | 15.0 | 22.5 | 6.6 | 23% |
 | deepdive / ambient | 24 | 1.10% | 1.35% | 832 | 25.4 | 0.3 | 6.4 | 15.0 | 7.8 | 15% |
-| types / ambient | 100 | 1.09% | 0.75% | 30,080 | 1,127 | 36.3 | 148 | 191 | 15.2 | 24% |
+| types / ambient | 102 | 1.09% | 0.75% | 29,508 | 1,105 | 35.6 | 145 | 187 | 15.1 | 24% |
 | deepdive / lofi | 10 | 0.91% | 0.71% | 488 | 9.9 | 0.0 | 2.7 | 5.2 | 7.6 | 16% |
-| types / lofi | 64 | 0.64% | 1.85% | 2,123 | 59.4 | 0.7 | 8.1 | 41.0 | 10.5 | 16% |
+| types / lofi | 66 | 0.63% | 1.85% | 2,092 | 58.8 | 0.7 | 8.0 | 40.8 | 10.4 | 16% |
 | diagnose / lofi | 18 | 0.50% | 0.39% | 999 | 20.5 | 0.1 | 3.7 | 5.1 | 7.6 | 24% |
 | diagnose / ambient | 16 | 0.49% | 0.56% | 1,335 | 34.4 | 0.5 | 3.8 | 7.8 | 7.3 | 24% |
 | missing / pop | 6 | 0.41% | 0.11% | 970 | 15.0 | 0.7 | 3.2 | 1.7 | 7.6 | 35% |
@@ -154,7 +171,7 @@ The 8 PM quiz goes out as Buffer 'Notify me' and is finished by hand with an Ins
 
 | Type / sound | Posts | Shares / reach | Saves / reach | Views | Likes | Comments | Shares | Saves | Avg watch (s) | Watched |
 |---|---|---|---|---|---|---|---|---|---|---|
-| types / original track | 86 | 0.70% | 0.81% | 18,613 | 563 | 13.4 | 111 | 128 | 13.7 | 21% |
+| types / original track | 88 | 0.70% | 0.81% | 18,221 | 551 | 13.1 | 109 | 125 | 13.7 | 21% |
 | deepdive / original track | 35 | 0.63% | 0.81% | 1,152 | 25.2 | 0.2 | 6.0 | 7.7 | 8.3 | 17% |
 | diagnose / original track | 30 | 0.59% | 0.54% | 1,747 | 29.2 | 0.2 | 8.6 | 8.0 | 7.1 | 23% |
 | missing / original track | 5 | 0.30% | 0.18% | 1,676 | 22.0 | 0.8 | 4.0 | 2.4 | 7.9 | 38% |
@@ -183,13 +200,13 @@ The 09:30 quiz alternates days between the classic black card and the studio loo
 | Day | Type | Post | Shares / reach | Shares | Reach | Views | Watched |
 |---|---|---|---|---|---|---|---|
 | 81 | types | 8 body movement terms, shown on real bones | 3.24% | 1529 | 47,219 | 53,691 | 15% |
-| 260 | types | One way surgeons fix a broken forearm bone in 7 steps | 3.24% | 40 | 1,236 | 1,467 | 28% |
 | 133 | deepdive | Getting into a cell | 2.99% | 63 | 2,104 | 2,573 | 17% |
-| 239 | types | Sphenoid vs ethmoid: 8 skull bone names you'll never mix up again | 2.95% | 15 | 509 | 427 | 7% |
-| 211 | types | Top 5 sports that build the strongest bones (our ranking) | 2.81% | 1445 | 51,357 | 62,231 | 35% |
+| 260 | types | One way surgeons fix a broken forearm bone in 7 steps | 2.94% | 40 | 1,360 | 1,620 | 27% |
+| 239 | types | Sphenoid vs ethmoid: 8 skull bone names you'll never mix up again | 2.88% | 15 | 521 | 443 | 7% |
+| 211 | types | Top 5 sports that build the strongest bones (our ranking) | 2.85% | 1549 | 54,314 | 65,900 | 35% |
 | 72 | types | 6 types of joint | 2.48% | 105 | 4,227 | 5,294 | 22% |
 | 86 | diagnose | Diagnose this | 2.44% | 32 | 1,309 | 1,629 | 19% |
-| 250 | types | Guess the job from the swelling: 5 rounds | 2.16% | 36 | 1,668 | 1,981 | 17% |
+| 250 | types | Guess the job from the swelling: 5 rounds | 2.12% | 36 | 1,700 | 2,017 | 17% |
 | 68 | deepdive | What caffeine really does | 2.08% | 15 | 720 | 945 | 13% |
 | 118 | deepdive | This is why you hate your boyfriend: the brain and hormones behind snapping | 2.05% | 38 | 1,857 | 2,719 | 15% |
 
@@ -197,13 +214,13 @@ The 09:30 quiz alternates days between the classic black card and the studio loo
 
 | Day | Type | Post | Platform | Views | Comments | Shares |
 |---|---|---|---|---|---|---|
-| 157 | types | Top 5 most painful bones to break (our ranking) | tiktok | 2494214 | 2855 | 9943 |
+| 157 | types | Top 5 most painful bones to break (our ranking) | tiktok | 2495999 | 2854 | 9946 |
 | 67 | types | 11 types of fracture | instagram | 1132029 | 170 | 12366 |
-| 184 | types | Top 5 sports hardest on your knees (our ranking) | instagram | 979844 | 613 | 2711 |
+| 184 | types | Top 5 sports hardest on your knees (our ranking) | instagram | 987017 | 622 | 2743 |
 | 67 | types | 11 types of fracture | tiktok | 550561 | 658 | 2329 |
-| 184 | types | Top 5 sports hardest on your knees (our ranking) | tiktok | 403086 | 1331 | 1052 |
-| 194 | types | Top 5 sports hardest on your shoulders (our ranking) | instagram | 281577 | 244 | 1061 |
-| 158 | types | Top 5 most common sports injuries (our ranking) | tiktok | 275880 | 224 | 584 |
-| 219 | types | Every way you can break your leg: the 6 big ones | tiktok | 232111 | 231 | 580 |
-| 152 | types | Every way you can hurt your knee: the 6 big ones | instagram | 173535 | 87 | 2986 |
-| 165 | types | Every degree of burn: the 4 depths | tiktok | 170871 | 197 | 261 |
+| 184 | types | Top 5 sports hardest on your knees (our ranking) | tiktok | 404416 | 1333 | 1054 |
+| 194 | types | Top 5 sports hardest on your shoulders (our ranking) | instagram | 284695 | 246 | 1082 |
+| 158 | types | Top 5 most common sports injuries (our ranking) | tiktok | 276504 | 224 | 587 |
+| 219 | types | Every way you can break your leg: the 6 big ones | tiktok | 233734 | 238 | 586 |
+| 152 | types | Every way you can hurt your knee: the 6 big ones | instagram | 175097 | 89 | 3018 |
+| 165 | types | Every degree of burn: the 4 depths | tiktok | 171264 | 198 | 262 |
