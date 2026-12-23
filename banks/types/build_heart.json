@@ -13,21 +13,21 @@
   "skip_intro": true,
   "intro": "7 steps.",
   "flash": [
-   "pump",
-   "two",
+   "lv",
+   "rv",
    "atria",
    "valves"
   ],
   "types": [
    {
-    "name": "pump",
-    "label": "ONE PUMP",
+    "name": "lv",
+    "label": "LEFT VENTRICLE",
     "chart": [
      "Left ventricle"
     ],
     "sound": "none",
     "lines": [
-     "One pump: a chamber of thick muscle that squeezes blood out."
+     "Left ventricle first: thick muscle that pushes blood out to your whole body."
     ],
     "show": {
      "views": [
@@ -38,24 +38,13 @@
      ],
      "appear": [
       [
-       -0.3,
+       -0.45,
        [
         "left ventricle"
        ]
       ]
      ],
-     "lights": [
-      {
-       "what": [
-        "left ventricle"
-       ],
-       "when": [
-        0.2,
-        1.2
-       ],
-       "color": "gold"
-      }
-     ],
+     "lights": [],
      "pin": [
       [
        0,
@@ -69,26 +58,26 @@
       ],
       -1
      ],
+     "notes": [],
      "chart": {
       "view": "wide",
       "lights": [
        "left ventricle"
       ]
-     },
-     "notes": []
+     }
     }
    },
    {
-    "name": "two",
-    "label": "TWO PUMPS",
+    "name": "rv",
+    "label": "RIGHT VENTRICLE",
     "chart": [
      "Right ventricle",
-     "+ septum"
+     "septum"
     ],
     "sound": "none",
     "lines": [
-     "Two pumps, actually: one to your lungs, one to your whole body.",
-     "A wall called the septum keeps them apart."
+     "Right ventricle next to it: this side pumps blood to your lungs.",
+     "And a wall between them, the septum."
     ],
     "show": {
      "views": [
@@ -114,21 +103,11 @@
      "lights": [
       {
        "what": [
-        "right ventricle"
-       ],
-       "when": [
-        0,
-        1.0
-       ],
-       "color": "blue"
-      },
-      {
-       "what": [
         "septum"
        ],
        "when": [
-        "L2",
-        "L2+1.0"
+        "L2+0.4",
+        "L2+1.6"
        ],
        "color": "gold"
       }
@@ -137,10 +116,6 @@
       [
        0,
        "rv"
-      ],
-      [
-       "L2",
-       "septum"
       ]
      ],
      "place": [
@@ -150,13 +125,33 @@
       ],
       -1
      ],
+     "notes": [
+      {
+       "text": "SEPTUM",
+       "when": [
+        "L2+0.2",
+        "END"
+       ],
+       "pins": [
+        "septum"
+       ],
+       "place": [
+        760,
+        700
+       ],
+       "color": [
+        240,
+        228,
+        205
+       ]
+      }
+     ],
      "chart": {
       "view": "wide",
       "lights": [
        "right ventricle"
       ]
-     },
-     "notes": []
+     }
     }
    },
    {
@@ -167,8 +162,7 @@
     ],
     "sound": "none",
     "lines": [
-     "Atria, next: two upper chambers that fill while the pumps squeeze.",
-     "That makes four chambers."
+     "Atria, on top: they fill with blood while the ventricles squeeze."
     ],
     "show": {
      "views": [
@@ -185,25 +179,13 @@
        ]
       ],
       [
-       0.6,
+       0.5,
        [
         "left atrium"
        ]
       ]
      ],
-     "lights": [
-      {
-       "what": [
-        "right atrium",
-        "left atrium"
-       ],
-       "when": [
-        0,
-        1.0
-       ],
-       "color": "gold"
-      }
-     ],
+     "lights": [],
      "pin": [
       [
        0,
@@ -217,14 +199,53 @@
       ],
       -1
      ],
+     "notes": [
+      {
+       "text": "RIGHT ATRIUM",
+       "when": [
+        0.5,
+        "END"
+       ],
+       "pins": [
+        "ra"
+       ],
+       "place": [
+        300,
+        1000
+       ],
+       "color": [
+        120,
+        170,
+        255
+       ]
+      },
+      {
+       "text": "LEFT ATRIUM",
+       "when": [
+        1.0,
+        "END"
+       ],
+       "pins": [
+        "la"
+       ],
+       "place": [
+        790,
+        700
+       ],
+       "color": [
+        255,
+        120,
+        110
+       ]
+      }
+     ],
      "chart": {
       "view": "wide",
       "lights": [
        "right atrium",
        "left atrium"
       ]
-     },
-     "notes": []
+     }
     }
    },
    {
@@ -235,8 +256,9 @@
     ],
     "sound": "none",
     "lines": [
-     "Valves keep blood from flowing backward: four one-way doors.",
-     "Their snapping shut makes the lub-dub sound."
+     "Valves keep blood moving one way:",
+     "tricuspid, pulmonary, mitral and aortic.",
+     "As they snap closed, you hear the lub-dub of your heartbeat."
     ],
     "show": {
      "views": [
@@ -247,25 +269,25 @@
      ],
      "appear": [
       [
-       0,
+       "L2@0.02",
        [
         "tricuspid valve"
        ]
       ],
       [
-       0.3,
+       "L2@0.3",
        [
         "pulmonary valve"
        ]
       ],
       [
-       0.6,
+       "L2@0.6",
        [
         "mitral valve"
        ]
       ],
       [
-       0.9,
+       "L2@0.82",
        [
         "aortic valve"
        ]
@@ -274,14 +296,41 @@
      "lights": [
       {
        "what": [
-        "tricuspid valve",
-        "pulmonary valve",
-        "mitral valve",
+        "tricuspid valve"
+       ],
+       "when": [
+        "L2@0.02",
+        "E3"
+       ],
+       "color": "gold"
+      },
+      {
+       "what": [
+        "pulmonary valve"
+       ],
+       "when": [
+        "L2@0.3",
+        "E3"
+       ],
+       "color": "gold"
+      },
+      {
+       "what": [
+        "mitral valve"
+       ],
+       "when": [
+        "L2@0.6",
+        "E3"
+       ],
+       "color": "gold"
+      },
+      {
+       "what": [
         "aortic valve"
        ],
        "when": [
-        0,
-        1.0
+        "L2@0.82",
+        "E3"
        ],
        "color": "gold"
       }
@@ -299,27 +348,105 @@
       ],
       -1
      ],
+     "notes": [
+      {
+       "text": "TRICUSPID",
+       "when": [
+        "L2@0.02",
+        "END"
+       ],
+       "pins": [
+        "tricuspid"
+       ],
+       "place": [
+        260,
+        1050
+       ],
+       "color": [
+        240,
+        228,
+        205
+       ]
+      },
+      {
+       "text": "PULMONARY",
+       "when": [
+        "L2@0.3",
+        "END"
+       ],
+       "pins": [
+        "pulmonary"
+       ],
+       "place": [
+        800,
+        560
+       ],
+       "color": [
+        240,
+        228,
+        205
+       ]
+      },
+      {
+       "text": "MITRAL",
+       "when": [
+        "L2@0.6",
+        "END"
+       ],
+       "pins": [
+        "mitral"
+       ],
+       "place": [
+        820,
+        1050
+       ],
+       "color": [
+        240,
+        228,
+        205
+       ]
+      },
+      {
+       "text": "AORTIC",
+       "when": [
+        "L2@0.82",
+        "END"
+       ],
+       "pins": [
+        "aortic"
+       ],
+       "place": [
+        800,
+        680
+       ],
+       "color": [
+        240,
+        228,
+        205
+       ]
+      }
+     ],
      "chart": {
       "view": "valves",
       "lights": [
        "tricuspid valve",
        "mitral valve"
       ]
-     },
-     "notes": []
+     }
     }
    },
    {
-    "name": "veins",
-    "label": "VEINS IN",
+    "name": "cava",
+    "label": "VENA CAVA",
     "chart": [
      "Venae cavae",
      "pulmonary veins"
     ],
     "sound": "none",
     "lines": [
-     "Veins bring blood in: the [venae cavae](vˈiːni kˈeɪvi) from your body,",
-     "and the pulmonary veins from your lungs."
+     "[Vena cava](vˈiːnə kˈeɪvə), top and bottom:",
+     "big veins bringing blood back from your body.",
+     "Pulmonary veins bring it back from your lungs."
     ],
     "show": {
      "views": [
@@ -332,48 +459,27 @@
       [
        0,
        [
-        "superior vena cava",
+        "superior vena cava"
+       ]
+      ],
+      [
+       "L1@0.6",
+       [
         "inferior vena cava"
        ]
       ],
       [
-       "L2",
+       "L3",
        [
         "pulmonary veins"
        ]
       ]
      ],
-     "lights": [
-      {
-       "what": [
-        "superior vena cava",
-        "inferior vena cava"
-       ],
-       "when": [
-        0,
-        1.0
-       ],
-       "color": "blue"
-      },
-      {
-       "what": [
-        "pulmonary veins"
-       ],
-       "when": [
-        "L2",
-        "L2+1.0"
-       ],
-       "color": "red"
-      }
-     ],
+     "lights": [],
      "pin": [
       [
        0,
        "svc"
-      ],
-      [
-       "L2",
-       "pv1"
       ]
      ],
      "place": [
@@ -382,6 +488,65 @@
        560
       ],
       -1
+     ],
+     "notes": [
+      {
+       "text": "SUPERIOR\nVENA CAVA",
+       "when": [
+        0.2,
+        "END"
+       ],
+       "pins": [
+        "svc"
+       ],
+       "place": [
+        300,
+        700
+       ],
+       "color": [
+        120,
+        170,
+        255
+       ]
+      },
+      {
+       "text": "INFERIOR\nVENA CAVA",
+       "when": [
+        "L1@0.65",
+        "END"
+       ],
+       "pins": [
+        "ivc"
+       ],
+       "place": [
+        300,
+        1040
+       ],
+       "color": [
+        120,
+        170,
+        255
+       ]
+      },
+      {
+       "text": "PULMONARY\nVEINS",
+       "when": [
+        "L3+0.2",
+        "END"
+       ],
+       "pins": [
+        "pv1"
+       ],
+       "place": [
+        800,
+        760
+       ],
+       "color": [
+        255,
+        120,
+        110
+       ]
+      }
      ],
      "chart": {
       "view": "wide",
@@ -389,13 +554,12 @@
        "superior vena cava",
        "inferior vena cava"
       ]
-     },
-     "notes": []
+     }
     }
    },
    {
     "name": "arteries",
-    "label": "ARTERIES OUT",
+    "label": "ARTERIES",
     "chart": [
      "Pulmonary artery",
      "aorta"
@@ -403,7 +567,7 @@
     "sound": "none",
     "lines": [
      "Arteries carry it out: the pulmonary artery to your lungs,",
-     "and the aorta, the biggest artery, to the rest of your body."
+     "and the aorta, your biggest artery, to the rest of your body."
     ],
     "show": {
      "views": [
@@ -428,38 +592,11 @@
        ]
       ]
      ],
-     "lights": [
-      {
-       "what": [
-        "pulmonary trunk",
-        "left pulmonary artery",
-        "right pulmonary artery"
-       ],
-       "when": [
-        0,
-        1.0
-       ],
-       "color": "blue"
-      },
-      {
-       "what": [
-        "aorta"
-       ],
-       "when": [
-        "L2",
-        "L2+1.0"
-       ],
-       "color": "red"
-      }
-     ],
+     "lights": [],
      "pin": [
       [
        0,
        "pt"
-      ],
-      [
-       "L2",
-       "arch"
       ]
      ],
      "place": [
@@ -469,13 +606,52 @@
       ],
       -1
      ],
+     "notes": [
+      {
+       "text": "PULMONARY\nARTERY",
+       "when": [
+        "L1@0.4",
+        "END"
+       ],
+       "pins": [
+        "pt"
+       ],
+       "place": [
+        790,
+        860
+       ],
+       "color": [
+        120,
+        170,
+        255
+       ]
+      },
+      {
+       "text": "AORTA",
+       "when": [
+        "L2+0.2",
+        "END"
+       ],
+       "pins": [
+        "arch"
+       ],
+       "place": [
+        790,
+        620
+       ],
+       "color": [
+        255,
+        120,
+        110
+       ]
+      }
+     ],
      "chart": {
       "view": "wide",
       "lights": [
        "aorta"
       ]
-     },
-     "notes": []
+     }
     }
    },
    {
@@ -487,7 +663,7 @@
     "sound": "none",
     "lines": [
      "Pacemaker last: a small patch of cells that sparks every beat.",
-     "And it starts beating: about a hundred thousand times a day."
+     "And it starts beating, about a hundred thousand times a day."
     ],
     "show": {
      "views": [
@@ -515,6 +691,7 @@
       ]
      ],
      "beat": "L2",
+     "lights": [],
      "pin": [
       [
        0,
@@ -528,12 +705,31 @@
       ],
       -1
      ],
+     "notes": [
+      {
+       "text": "SA NODE",
+       "when": [
+        0.4,
+        "L2"
+       ],
+       "pins": [
+        "pacemaker"
+       ],
+       "place": [
+        790,
+        640
+       ],
+       "color": [
+        255,
+        214,
+        90
+       ]
+      }
+     ],
      "chart": {
       "view": "wide",
       "lights": []
-     },
-     "notes": [],
-     "lights": []
+     }
     }
    }
   ],
@@ -559,7 +755,7 @@
     0.12
    ]
   },
-  "why": "1) One pump: the left ventricle, the thickest-walled chamber, pumps blood to the body. 2) Two pumps: the right ventricle pumps blood to the lungs, and a wall called the septum separates the two. 3) Atria: two upper chambers that fill with blood while the ventricles contract. 4) Valves: four one-way valves; their closing makes the \"lub-dub\" sound. 5) Veins in: the venae cavae bring blood from the body, and the pulmonary veins bring it from the lungs. 6) Arteries out: the pulmonary artery (pulmonary trunk) carries blood to the lungs, and the aorta, the largest artery, carries it to the body. 7) Pacemaker: the SA node in the right atrium starts each normal heartbeat, about 100,000 beats a day at a normal resting rate. Blue = oxygen-poor blood, red = oxygen-rich (the usual diagram colours).",
+  "why": "1) Left ventricle: the thickest-walled chamber; it pumps blood to the whole body. 2) Right ventricle: pumps blood to the lungs; the septum is the wall between the two. 3) Atria: the two upper chambers fill with blood while the ventricles contract. 4) Valves: tricuspid, pulmonary, mitral and aortic keep blood moving one way; their closing makes the \"lub-dub\". 5) Superior and inferior vena cava bring blood back from the body; the pulmonary veins bring it back from the lungs. 6) The pulmonary artery carries blood to the lungs, and the aorta, the largest artery, carries it to the body. 7) Pacemaker: the SA node in the right atrium starts each normal heartbeat, about 100,000 beats a day at a normal resting rate. Blue = oxygen-poor blood, red = oxygen-rich (the usual diagram colours). Real blood is always red.",
   "hashtags": [
    "#heart",
    "#heartanatomy",
@@ -568,14 +764,17 @@
    "#nursingstudent"
   ],
   "sources": [
+   "https://askabiologist.asu.edu/questions/is-blood-blue",
+   "https://health.clevelandclinic.org/facts-about-the-heart",
+   "https://my.clevelandclinic.org/health/body/17058-aorta-anatomy",
+   "https://my.clevelandclinic.org/health/body/17067-heart-valves",
+   "https://my.clevelandclinic.org/health/body/21486-pulmonary-arteries",
    "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
    "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
    "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle",
-   "https://www.kenhub.com/en/library/physiology/cardiac-cycle",
    "https://teachmeanatomy.info/thorax/organs/heart/conducting-system/",
-   "https://my.clevelandclinic.org/health/body/21486-pulmonary-arteries",
-   "https://my.clevelandclinic.org/health/body/17058-aorta-anatomy",
-   "https://health.clevelandclinic.org/facts-about-the-heart"
+   "https://www.kenhub.com/en/library/physiology/cardiac-cycle",
+   "https://www.nhlbi.nih.gov/health/heart/blood-flow"
   ],
   "credit": "3D heart: our own model; lungs: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
   "send": "Send this to someone studying anatomy ❤️",
@@ -583,6 +782,22 @@
    "wide",
    "hook"
   ],
-  "caption_clear": true
+  "caption_clear": true,
+  "look": {
+   "side_tint": [
+    0.6,
+    0.62
+   ],
+   "reveal": true,
+   "fade": 0.9,
+   "bump_k": 1.8,
+   "shell": 0.55,
+   "glare_mix": -0.7,
+   "drift": [
+    9.0,
+    3.0
+   ]
+  },
+  "exposure": -1.0
  }
 ]

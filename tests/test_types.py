@@ -677,7 +677,7 @@ def test_heart_shows_name_what_the_scene_draws_and_fit_the_phone(q):
         (x, y), side = s["place"]
         assert side in (1, -1) and types.LABEL_X[0] <= x <= types.LABEL_X[1] and 330 <= y <= 1100
         for nt in s["notes"]:
-            assert set(nt["pins"]) <= HEART_ANCHORS and all(heart_time(x, n) for x in nt["when"])
+            assert set(nt["pins"]) <= HEART_ANCHORS | (BUILD_ANCHORS if q.get("build") else set()) and all(heart_time(x, n) for x in nt["when"])
             rows = nt["text"].split("\n")
             w = max(d.textlength(r, font=types.BOLD(40 if i == 0 else 34)) for i, r in enumerate(rows)) + 44
             h = 52 + 44 * (len(rows) - 1) + 26

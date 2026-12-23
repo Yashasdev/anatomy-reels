@@ -983,7 +983,7 @@ def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int,
     if q.get("scene") == "heart":  # fmt-types-84 v2: the cut-open translucent heart, its valves and the blood's path
         spec["shows"] = {t["name"]: {**t["show"], **beats(q, segs, cues, lines, every=True).get(t["name"], {})}
                          for t in q["types"]}
-        for k in ("hook_lights", "hook_views", "papillary", "valve_glow", "build", "stage_rgb"):  # opt-ins (84 sets none)
+        for k in ("hook_lights", "hook_views", "papillary", "valve_glow", "build", "stage_rgb", "look", "exposure"):  # opt-ins
             if q.get(k) is not None:
                 spec[k] = q[k]
         if q.get("caption_clear"):
