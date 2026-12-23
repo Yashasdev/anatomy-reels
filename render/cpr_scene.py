@@ -167,7 +167,7 @@ def skin_mat(who, window=None):
     t = SKIN[who]
     p = m.rest()
     dome = m.nt.nodes.new("ShaderNodeAttribute")
-    dome.attribute_name = "scalp"
+    dome.attribute_name = "under_hair"
     c = m.image(asset("skins", INFO["people"][who]["skin"], "diffuse.png") or asset("skins", INFO["people"][who]["skin"], ".png"))
     c = m.hsv(c, 0.5, t["sat"], t["val"])
     c = m.mix(1.0, c, t["rgb"], "MULTIPLY")
@@ -365,7 +365,7 @@ def dress(o, name):
             for i in np.where(r[:, 2] > q["scalp"][:, 2].min())[0]:
                 _, j, d_ = tree.find(r[i])
                 f[i] = q["weight"][j] if d_ < 0.004 else 0
-            me.attributes.new("scalp", "FLOAT", "POINT").data.foreach_set("value", f)
+            me.attributes.new("under_hair", "FLOAT", "POINT").data.foreach_set("value", f)
         me.polygons.foreach_set("use_smooth", np.ones(len(me.polygons), bool))
         if kind not in ("teeth", "tongue", "hair", "brows", "lashes"):
             s = o.modifiers.new("smooth", "SUBSURF")
@@ -979,8 +979,7 @@ def setup():
         scene.eevee.use_raytracing = True
 
 
-setup()
-for shot in SPEC["shots"]:
+def draw(shot):
     t0 = time.time()
     clear()
     z = np.load(shot["npz"], allow_pickle=False)
@@ -999,3 +998,13 @@ for shot in SPEC["shots"]:
     t1 = time.time()
     bpy.ops.render.render(write_still=True)
     print(f"SHOT {shot['out']} setup {t1 - t0:.1f}s render {time.time() - t1:.1f}s", flush=True)
+
+
+setup()
+for shot in SPEC["shots"]:
+    try:
+        draw(shot)
+    except Exception:                    # one broken shot shouldn't waste the run (the Blender lock is shared)
+        import traceback
+        traceback.print_exc()
+        print("Error in", shot["out"], flush=True)

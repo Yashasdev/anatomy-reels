@@ -191,9 +191,9 @@ def puff(who, seed, n=26000, m=30000):
 
 
 def main(who=None):
-    jobs = {"patient": lambda: short_cut("patient", 3, n=42000, top=0.042, sides=0.014, sweep=(0.55, -0.9, 0.0), lift=0.55),
+    jobs = {"patient": lambda: short_cut("patient", 3, n=42000, top=0.042, sides=0.014, sweep=(1.0, -0.35, 0.45), lift=0.7),
             "bystander": lambda: short_cut("bystander", 4, n=46000, top=0.046, sides=0.012, sweep=(-0.3, -1.0, 0.25), lift=0.8, messy=0.26, root=0.00007),
-            "medic": lambda: short_cut("medic", 5, n=42000, top=0.030, sides=0.009, sweep=(0.2, -1.0, 0.15), lift=0.8),
+            "medic": lambda: short_cut("medic", 5, n=42000, top=0.022, sides=0.008, sweep=(-0.7, -0.7, 0.5), lift=0.9),
             "rescuer": lambda: puff("rescuer", 6)}
     for k in ([who] if who else jobs):
         r = jobs[k]()
