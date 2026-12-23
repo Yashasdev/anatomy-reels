@@ -40,13 +40,20 @@
     "show": {
      "model": "skin",
      "parts": [
+      "Stratum corneum",
+      "Stratum corneum burn",
       "Epidermis",
       "Epidermis burn",
       "Dermis",
       "Dermis burn",
       "Fat",
       "Fat burn",
+      "Capillaries",
       "Nerve",
+      "Nerve endings",
+      "Gland",
+      "Hair",
+      "Follicle",
       "Artery",
       "Artery burn",
       "Vein",
@@ -742,6 +749,7 @@
   "caption_clear": true,
   "skip_intro": true,
   "series_name": "howit",
-  "format_test": "DeepLook mold: one small thing, the hidden reason, one continuous cross-section shot (~30 s)"
+  "format_test": "DeepLook mold: one small thing, the hidden reason, one continuous cross-section shot (~30 s)",
+  "skin_rich": true
  }
 ]

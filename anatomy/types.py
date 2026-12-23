@@ -1002,6 +1002,8 @@ def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int,
         if bad:
             raise ValueError(f"{q['id']}: unknown \"stage\" keys {sorted(bad)}")
         spec.update(q.get("stage", {}))  # opt-in (Dec 20, fmt-types-144): the 3D lights' strengths and colours
+        if q.get("skin_rich"):  # opt-in (Dec 23, the blister): the rich skin block in render/types_scene.py
+            spec["skin_rich"] = True
         if q.get("caption_clear"):  # Dec 12: the subject ends 50 px above the caption band (render/types_scene.py "clear")
             spec["clear"] = clear_spec(q)
         spec["shows"] = {t["name"]: paired(t["show"], next((s.get("switch") for s in segs if s.get("name") == t["name"]), None))
@@ -1057,6 +1059,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- props .*?# --- end props\n\n", "", text, flags=re.S)
     if not uses_surgery(shows):
         text = re.sub(r"# --- surgery .*?# --- end surgery\n\n", "", text, flags=re.S)
+    if not q.get("skin_rich"):
+        text = re.sub(r"# --- rich skin .*?# --- end rich skin\n\n", "", text, flags=re.S)
     if not any(sh.get("calm") for sh in shows):
         text = re.sub(r"# --- calm .*?# --- end calm\n\n", "", text, flags=re.S)
     if not any(sh.get("organ") for sh in shows):

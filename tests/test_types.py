@@ -30,6 +30,7 @@ LONGBONE = list(eval(re.search(r"DP_BONE_PARTS = (\(.*?\))", (ROOT / "render" / 
 PARTS["longbone"] = LONGBONE  # Dec 22 (fmt-types-158): no atlas file, render/types_scene.py's "deep" block builds them
 SKIN = [n for layer in ("Epidermis", "Dermis", "Fat", "Muscle", "Bone") for n in (layer, layer + " burn")] + ["Nerve", "Gland"] + \
     [n for k in ("Hair", "Follicle", "Artery", "Vein") for n in (k, k + " burn")]
+SKIN_RICH = ["Stratum corneum", "Stratum corneum burn", "Capillaries", "Nerve endings"]  # "skin_rich" items only (Dec 23)
 CELLS = [f"{t} {k}{m}" for t, marks in eval(CELL_TYPES).items() for k in range(1, 5)  # noqa: S307
          for m in [""] + [" " + x for x in marks.split()]]
 # the joined skeleton (fmt-types-12 on): the bones of these models, right-side parts mirrored to make the left
@@ -151,7 +152,8 @@ def test_parts_items_name_real_parts(q):
     """Every part a show uses is in its model (assets/models/parts.json) or is one of its own straps."""
     for t in q["types"]:
         s = t["show"]
-        model = {"cells": CELLS, "skeleton": SKELETON, "skin": SKIN, "longbone": LONGBONE}.get(s["model"]) or PARTS[s["model"]]  # built in the scene
+        model = {"cells": CELLS, "skeleton": SKELETON, "skin": SKIN + (SKIN_RICH if q.get("skin_rich") else []),
+                 "longbone": LONGBONE}.get(s["model"]) or PARTS[s["model"]]  # built in the scene
         assert s["model"] in ("cells", "skeleton", "skin", "longbone") or (ROOT / "assets" / "models" / f"{s['model'].removesuffix('@world')}.blend").exists()
         parts = set(s.get("parts") or model)
         assert parts <= set(model), t["name"]

@@ -117,7 +117,7 @@ def part_material(tag, kind, lit=False, hurt=False):
         b.inputs["Emission Strength"].default_value = 0.35 if lit and not hurt else 0.0
         if lit and hurt:  # yellow first, then red at the event
             mix.inputs["A"].default_value = (*LIT, 1)
-            b.inputs["Emission Strength"].default_value = 0.35
+            b.inputs["Emission Strength"].default_value = 0.6
         m["mix"] = mix.name
     return m
 
@@ -1438,6 +1438,132 @@ def library(model):
             LIB[model] = skin_library()
         return LIB[model]
     return _library_props(model)
+
+
+# --- rich skin (Dec 23, 2026, the blister video; Yashas: "layers more differentiated in colour, the model more
+# detailed"). Opt-in with spec "skin_rich" (an item's "skin_rich": true): each layer its own saturated colour with a
+# clear edge, the stratum corneum as its own band on top ("Stratum corneum", the blister's roof), textures for the
+# epidermis's cells and strata, the dermis's wavy collagen and the fat's lobules, capillary loops up into the
+# dermal papillae and free nerve endings reaching the epidermis on the cut face, and a wet, see-through blister.
+if spec.get("skin_rich"):
+    SC_T = 0.0008  # the stratum corneum's thickness (exaggerated, as textbook figures do)
+    _DEJ_plain = DEJ
+    DEJ = lambda x, y: _DEJ_plain(x, y) - 0.0014  # noqa: E731  a thicker living epidermis, so its band reads on a phone
+    KINDS.update({
+        "corneum": ((0.95, 0.82, 0.52), 0.55, 0.05),
+        "epidermis": ((0.86, 0.50, 0.28), 0.5, 0.15),
+        "dermis": ((0.86, 0.30, 0.40), 0.55, 0.2),
+        "fat": ((1.0, 0.82, 0.24), 0.4, 0.25),
+        "blister": ((1.0, 0.90, 0.55), 0.04, 0.1),  # straw-yellow fluid
+        "capillary": ((0.80, 0.05, 0.06), 0.35, 0.1),
+    })
+
+    def _rich_mix(m, a, b, ka):
+        return _math(m, "ADD", _math(m, "MULTIPLY", a, ka), _math(m, "MULTIPLY", b, 1 - ka))
+
+    def _math(m, op, a, b):
+        nt = m.node_tree
+        x = nt.nodes.new("ShaderNodeMath")
+        x.operation = op
+        for i, v in enumerate((a, b)):
+            if isinstance(v, (int, float)):
+                x.inputs[i].default_value = v
+            else:
+                nt.links.new(v, x.inputs[i])
+        return x.outputs[0]
+
+    def _rich_corneum(m):
+        bands = _tex(m, "ShaderNodeTexWave", 1600, Distortion=0.6, Detail=1.0)
+        bands.wave_type, bands.bands_direction = "BANDS", "Z"
+        b = m.node_tree.nodes["Principled BSDF"]
+        b.inputs["Roughness"].default_value = 0.85
+        b.inputs["Specular IOR Level"].default_value = 0.1  # matte: the overhead light mustn't wash it white
+        _colour(m, bands.outputs["Fac"], (0.46, 0.25, 0.06), (0.66, 0.40, 0.12))  # amber: its own band
+        _skin_bump(m, bands.outputs["Fac"], 0.12)
+
+    def _rich_epidermis(m):
+        b = m.node_tree.nodes["Principled BSDF"]
+        b.inputs["Roughness"].default_value = 0.6
+        b.inputs["Subsurface Radius"].default_value = (0.006, 0.0025, 0.0012)
+        b.inputs["Subsurface Scale"].default_value = 0.3
+        cells = _tex(m, "ShaderNodeTexVoronoi", 2600)
+        strata = _tex(m, "ShaderNodeTexWave", 420, Distortion=1.2, Detail=1.5)
+        strata.wave_type, strata.bands_direction = "BANDS", "Z"
+        fac = _rich_mix(m, cells.outputs["Distance"], strata.outputs["Fac"], 0.6)
+        _colour(m, fac, (0.78, 0.26, 0.08), (0.98, 0.50, 0.20))  # deep orange: the living epidermis
+        _skin_bump(m, cells.outputs["Distance"], 0.3)
+
+    def _rich_dermis(m):
+        fib = _tex(m, "ShaderNodeTexWave", 520, Distortion=7.0, Detail=3.0)
+        fib.wave_type, fib.bands_direction = "BANDS", "X"
+        _colour(m, fib.outputs["Fac"], (0.62, 0.14, 0.24), (0.96, 0.48, 0.56))
+        _skin_bump(m, fib.outputs["Fac"], 0.2)
+
+    def _rich_fat(m):
+        nt = m.node_tree
+        cells = _tex(m, "ShaderNodeTexVoronoi", 220)
+        cells.feature = "DISTANCE_TO_EDGE"
+        _colour(m, cells.outputs["Distance"], (0.74, 0.40, 0.10), (1.0, 0.86, 0.30))
+        ramp = [n for n in nt.nodes if n.type == "VALTORGB"][-1]
+        ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = 0.0, 0.06
+        _skin_bump(m, cells.outputs["Distance"], 0.8)
+
+    SKIN_TEX.update({"corneum": _rich_corneum, "epidermis": _rich_epidermis, "dermis": _rich_dermis, "fat": _rich_fat})
+    _kind_of_plain, _part_material_plain, _skin_library_plain = kind_of, part_material, skin_library
+
+    def kind_of(name):
+        if name.startswith("Stratum corneum"):
+            return "corneum"
+        if name.startswith("Capillar"):
+            return "capillary"
+        if name.startswith("Nerve ending"):
+            return "nerve"
+        return _kind_of_plain(name)
+
+    def part_material(tag, kind, lit=False, hurt=False):
+        m = _part_material_plain(tag, kind, lit, hurt)
+        if kind == "blister":  # wet, see-through: the roof and the fluid read as liquid under a skin
+            b = m.node_tree.nodes["Principled BSDF"]
+            b.inputs["Transmission Weight"].default_value = 0.3
+            b.inputs["IOR"].default_value = 1.34
+            b.inputs["Roughness"].default_value = 0.03
+            b.inputs["Coat Weight"].default_value = 1.0
+            b.inputs["Coat Roughness"].default_value = 0.02
+            b.inputs["Alpha"].default_value = 0.88
+            b.inputs["Emission Color"].default_value = (1.0, 0.92, 0.55, 1)
+            b.inputs["Emission Strength"].default_value = 0.35
+        return m
+
+    def skin_library():
+        out = _skin_library_plain()
+        w0 = SKIN_LAYERS[0][2]
+        sc_bot = lambda x, y: SURF(x, y) - SC_T  # noqa: E731
+        out["Stratum corneum burn"] = hf_block("Stratum corneum burn", -w0, w0, SURF, sc_bot)
+        out["Epidermis burn"] = hf_block("Epidermis burn", -w0, w0, sc_bot, DEJ)
+        out["Stratum corneum"] = _join("Stratum corneum", [hf_block("sc-", -SKIN_W, -w0, SURF, sc_bot),
+                                                           hf_block("sc+", w0, SKIN_W, SURF, sc_bot)])
+        out["Epidermis"] = _join("Epidermis", [hf_block("Epidermis-", -SKIN_W, -w0, sc_bot, DEJ),
+                                               hf_block("Epidermis+", w0, SKIN_W, sc_bot, DEJ)])
+        wd = SKIN_LAYERS[1][2]  # the dermis, rebuilt from the deeper epidermis border (no overlap)
+        out["Dermis"] = _join("Dermis", [hf_block("Dermis-", -SKIN_W, -wd, DEJ, DF), hf_block("Dermis+", wd, SKIN_W, DEJ, DF)])
+        out["Dermis burn"] = hf_block("Dermis burn", -wd, wd, DEJ, DF)
+        y = -SKIN_D + 0.00025
+        caps = []
+        for i in range(28):  # capillary loops up into the dermal papillae, along the cut face
+            x0 = -SKIN_W + 0.0018 + i * 0.003
+            top = DEJ(x0, y) - 0.00025
+            pts = [(x0 + 0.0004 * (1 - math.cos(math.pi * t)), y, -0.0066 + (top + 0.0066) * math.sin(math.pi * t))
+                   for t in [j / 16 for j in range(17)]]
+            caps.append(_tube(f"cap{i}", pts, 0.00011, 6))
+        out["Capillaries"] = _join("Capillaries", caps)
+        ends = []
+        for i, x0 in enumerate([-0.036 + 0.007 * k for k in range(11)]):  # free nerve endings, up from the nerve
+            pts = [(x0 + 0.0006 * math.sin(t * 9 + i), y, -0.0118 + (DEJ(x0, y) + 0.0002 + 0.0118) * t)
+                   for t in [j / 14 for j in range(15)]]
+            ends.append(_tube(f"ne{i}", pts, 0.00009, 6))
+        out["Nerve endings"] = _join("Nerve endings", ends)
+        return out
+# --- end rich skin
 
 
 def prop_tube(name, a, b, radius, n=40, head=0.0, open_ends=False):
