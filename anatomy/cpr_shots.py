@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 
 import numpy as np
 import scipy.sparse as sp
@@ -70,12 +71,13 @@ class Patient(Person):
         a2 = a2 * (1 - arm) + a * arm
         r = np.hypot(x, y)
         body = self._girth()
-        r2 = body(np.sign(ang) * a2, z)
+        side = np.where(x >= 0, 1.0, -1.0)
+        r2 = body(side * a2, z)
         squeeze = np.clip(1 - (hi - lo) / hi, 0, 1)
         fold = 0.008 + 0.012 * squeeze * (0.5 + 0.5 * np.sin(a * 26 + z * 9 + 1.3 * np.sin(z * 31))) * (1 - t * 0.6)
         rr = r2 + fold
         k = (sel & (a < hi) & (gap > 0.001)) * (1 - arm)
-        out[:, 0] = x * (1 - k) + k * np.sign(ang) * rr * np.sin(a2)
+        out[:, 0] = x * (1 - k) + k * side * rr * np.sin(a2)
         out[:, 1] = y * (1 - k) - k * rr * np.cos(a2)
         return out
 
@@ -111,7 +113,32 @@ class Patient(Person):
             low = 0.004 if k.startswith("body") else 0.001
             v[:, 2] = np.where(v[:, 2] < low + 0.01, low + 0.01 * np.exp((v[:, 2] - low - 0.01) / 0.01), v[:, 2])
             out[m] = v
+        if self.shirt == "open":
+            m = "patient.suit"
+            r = store()[f"{m}|co"]
+            up = (r[:, 2] > 1.02) & (np.abs(r[:, 0]) < 0.31)
+            _, t = ring("patient.bodyfull")
+            v = out[m].copy()
+            v[up] = lift(v[up], out["patient.bodyfull"], t, 0.004)
+            v[up] = lift((0.5 * v + 0.5 * (halves() @ v))[up], out["patient.bodyfull"], t, 0.004)
+            v[:, 2] = np.maximum(v[:, 2], 0.001)
+            out[m] = v
         return out
+
+    def gap(self, v):
+        """The shirt's polygons that bridge the opening (the shirt is one closed shell): not drawn once it's open."""
+        s = store()
+        r, fc, fv = (s[f"patient.suit|{k}"] for k in ("co", "fc", "fv"))
+        st = np.cumsum(fc) - fc
+        lo, hi = np.minimum.reduceat(r[fv, 0], st), np.maximum.reduceat(r[fv, 0], st)
+        front, z = np.maximum.reduceat(r[fv, 1], st) < 0.0, np.minimum.reduceat(r[fv, 2], st)
+        wide = np.zeros(len(fc))
+        for k in range(3):
+            wide = np.maximum(wide, np.maximum.reduceat(v[fv, k], st) - np.minimum.reduceat(v[fv, k], st))
+        old = np.zeros(len(fc))
+        for k in range(3):
+            old = np.maximum(old, np.maximum.reduceat(r[fv, k], st) - np.minimum.reduceat(r[fv, k], st))
+        return front & (z > 1.0) & (lo < 0) & (hi >= 0) & (wide > np.maximum(0.024, 1.25 * old))
 
     def touch(self):
         """Where the skin over the push point is now (world)."""
@@ -119,6 +146,17 @@ class Patient(Person):
         G, P = self.fk()
         i = self.ix["spine02"]
         return G[i] @ (co[0] - self.head[i]) + P[i]
+
+
+@lru_cache(None)
+def halves():
+    """The shirt's neighbour-average matrix with the two front halves cut apart."""
+    A, _ = ring("patient.suit")
+    r = store()["patient.suit|co"]
+    B = A.tocoo()
+    front = (r[B.row, 1] < 0) & (r[B.row, 2] > 1.0) & ((r[B.row, 0] >= 0) != (r[B.col, 0] >= 0))
+    B = sp.coo_matrix((np.ones((~front).sum()), (B.row[~front], B.col[~front])), shape=A.shape).tocsr()
+    return sp.diags(1 / np.maximum(np.asarray(B.sum(1)).ravel(), 1)) @ B
 
 
 def lying(shirt="closed", arm="out", head_turn=0):
@@ -183,7 +221,7 @@ def back_of_hand(p, s, along=0.045):
     return w + f * along + n * out[m].min()
 
 
-def hands_on(p, spot, low="R", gap=0.0, tilt=8, yaw=6, lift=0.0, side=0.0, only=None):
+def hands_on(p, spot, low="R", gap=0.0, tilt=15, yaw=6, lift=0.0, side=0.0, only=None):
     """Wrist positions and hand turns for two stacked hands, fingers across the chest (towards -y), the lower hand's
     heel on spot. Returns {side: (wrist position, turn)}. p.seat holds the small shifts settle() found."""
     up = "L" if low == "R" else "R"
@@ -203,7 +241,7 @@ def hands_on(p, spot, low="R", gap=0.0, tilt=8, yaw=6, lift=0.0, side=0.0, only=
 
 def interlock(p, low="R"):
     up = "L" if low == "R" else "R"
-    p.fingers(low, {2: (6, 6, 4), 3: (4, 8, 4), 4: (4, 8, 4), 5: (6, 8, 4)}, {2: -13, 3: -3, 4: 6, 5: 18}, (6, -16, 2, 2))
+    p.fingers(low, {2: (-6, 4, 2), 3: (-8, 5, 2), 4: (-8, 5, 2), 5: (-6, 5, 2)}, {2: -13, 3: -3, 4: 6, 5: 18}, (6, -16, 2, 2))
     p.fingers(up, {2: (34, 48, 20), 3: (34, 52, 22), 4: (34, 52, 22), 5: (32, 46, 20)}, {2: -11, 3: -2.5, 4: 5, 5: 15}, (10, -4, 10, 10))
 
 
@@ -379,7 +417,7 @@ def tee_piece(who):
     keep = up[fv[st]]
     new = np.cumsum(up) - 1
     co = co.astype(float).copy()
-    co[:, 2] -= 0.045 * smooth((1.20 - co[:, 2]) / 0.20) * up          # a slightly longer cut, so it stays over the waistband
+    co[:, 2] -= 0.085 * smooth((1.24 - co[:, 2]) / 0.24) * up          # a slightly longer cut, so it stays over the waistband
     return co[up], fc[keep], new[np.concatenate([fv[a:a + n] for a, n in zip(st[keep], fc[keep])])], up
 
 
@@ -418,7 +456,6 @@ def cloth_job(p, path, frames=40, after=None):
 
 def outside(co, p, gap=0.0035):
     """Lift any cloth still inside the skin (or the jeans) back out of it, and smooth over the lift."""
-    from scipy.spatial import cKDTree
     m = f"{p.who}.bodyfull"
     keep_stand, p.stand = p.stand, (np.eye(3), np.zeros(3))
     r = store()[f"{m}|co"].astype(float)
@@ -428,11 +465,17 @@ def outside(co, p, gap=0.0035):
     jeans = smooth((1.07 - r[:, 2]) / 0.03) * (np.abs(r[:, 0]) < 0.30) * (r[:, 2] > 0.4)
     n = normals(v, t)
     v = v + n * (0.006 * jeans)[:, None]
+    return lift(co, v, t, gap)
+
+
+def lift(co, v, t, gap=0.0035, rounds=3):
+    """Move points that are inside the surface (v, t), or closer than gap to it, out along its normals."""
+    from scipy.spatial import cKDTree
     c = v[t].mean(1)
     fn = np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]])
     fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-15)
     tree = cKDTree(c)
-    for _ in range(3):
+    for _ in range(rounds):
         d, i = tree.query(co, k=6)
         h = np.einsum("vkj,vkj->vk", co[:, None] - c[i], fn[i])
         w = 1 / (d + 1e-4) ** 2
@@ -440,8 +483,7 @@ def outside(co, p, gap=0.0035):
         hh = (h * w).sum(1)
         nn = (fn[i] * w[..., None]).sum(1)
         nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-9)
-        lift = np.where((hh < gap) & (hh > -0.05), gap - hh, 0)
-        co = co + nn * lift[:, None]
+        co = co + nn * np.where((hh < gap) & (hh > -0.05), gap - hh, 0)[:, None]
     return co
 
 
@@ -800,7 +842,7 @@ def push(amount=0.0, shirt="open", who="rescuer", **kw):
 
 def push_side():
     pt, r = push(1.0)
-    return dict(people=[pt, r], cam=shot((0.02, 0.17, 0.42), 1.24, 62, 9, 50, fstop=8))
+    return dict(people=[pt, r], cam=shot((0.0, 0.10, 0.43), 1.40, 62, 9, 50, fstop=8, shift=0.01))
 
 
 def inside():
@@ -900,6 +942,9 @@ def export(name, sc, path):
                 d[f"tee|{k.split('.')[0]}|{e}"] = np.asarray(q[e], np.float32 if e in ("co", "rest") else np.int32)
         else:
             d[f"mesh|{k}"] = q.astype(np.float32)
+    for p in sc["people"]:
+        if p.who == "patient" and p.shirt == "open":
+            d["hide|patient.suit"] = p.gap(v["patient.suit"])
     for k, (w, fc, fv, kind, r0) in (sc.get("insides") or {}).items():
         d[f"in|{k}|{kind}|co"], d[f"in|{k}|{kind}|fc"], d[f"in|{k}|{kind}|fv"] = w.astype(np.float32), fc, fv
         d[f"in|{k}|{kind}|rest"] = r0.astype(np.float32)

@@ -106,7 +106,7 @@ def person(sc, who):
     return next(p for p in sc["people"] if p.who == who)
 
 
-def spark(d, a, b, seed=2, n=13, amp=26):
+def spark(d, a, b, seed=4, n=7, amp=20):
     """A shock's jagged line between two screen points."""
     rng = np.random.default_rng(seed)
     a, b = np.array(a, float), np.array(b, float)
@@ -173,7 +173,7 @@ def cues(n, sc, v, img, beat=0.0, count=5):
         bot = top - np.array([0, 0, DEPTH * now])
         off = np.array([-0.02, -0.20, 0])                    # on the camera's side of the hands, over his ribs
         a0, a1 = v(top + off), v(bot + off)
-        x0, x1 = a0[0] - 205, a0[0] - 60
+        x0 = a0[0] - 190
         dashes(d, [(x0, a0[1]), (a0[0] + 40, a0[1])], (255, 255, 255), 6, 16, 11)
         dashes(d, [(x0, a1[1]), (a0[0] + 40, a1[1])], YELLOW, 6, 16, 11)
         x = x0 + 36
@@ -276,7 +276,7 @@ def words(n, img, k, step, said=0):
     if n == "3":
         tag(img, k["low"], "LOWER HALF OF BREASTBONE", (k["low"][0] + 40, 1330), -1)
     if n == "4":
-        tag(img, k["elbow"], "ARMS STRAIGHT", (k["elbow"][0] - 60, 640), -1)
+        tag(img, k["elbow"], "ARMS STRAIGHT", (k["elbow"][0] - 90, k["elbow"][1] - 40), -1)
         im, d = layer(img)
         x, y = k["depth"]
         d.text((x - 14, y), "2+ IN", font=font("Teko.ttf", 84, 600), fill=(*YELLOW, 255), anchor="rm", stroke_width=5, stroke_fill=(*DARK, 255))
@@ -289,7 +289,7 @@ def words(n, img, k, step, said=0):
         d.text((k["ring"][0] + 330, k["ring"][1] - 330), "5", font=heavy(190), fill=(*YELLOW, 255), anchor="mm", stroke_width=9, stroke_fill=(*DARK, 255))
         lay(img, im)
     if n == "6":
-        tag(img, k["right"], "PADS ON BARE CHEST", (k["right"][0] - 40, 1500 - 40), 1)
+        tag(img, k["right"], "PADS ON BARE CHEST", (k["right"][0] - 60, 1500), 1)
     if n == "7":
         im, d = layer(img)
         d.text((max(k["swap"][0], 200), k["swap"][1] - 26), "SWAP", font=font("Teko.ttf", 78, 560), fill=(*YELLOW, 255), anchor="ms", stroke_width=5, stroke_fill=(*DARK, 255))

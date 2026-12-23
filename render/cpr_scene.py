@@ -216,8 +216,8 @@ def see_through(m, p, w, cavity=False):
 
 SUITS = {  # top: a flat dye over the asset's folds; bottoms keep the denim photo, tinted
     "patient": dict(kind="male_casualsuit01", top=(0.50, 0.62, 0.76), pants=dict(sat=0.35, val=0.95), split=1.045, folds=0.5),
-    "rescuer": dict(kind="female_casualsuit01", top=(0.72, 0.085, 0.055), pants=dict(sat=0.95, val=0.62), split=None, folds=1.0),
-    "bystander": dict(kind="male_casualsuit04", top=(0.83, 0.50, 0.06), pants=dict(sat=0.15, val=0.50), split=None, folds=1.0),
+    "rescuer": dict(kind="female_casualsuit01", top=(0.46, 0.022, 0.020), pants=dict(sat=0.95, val=0.62), split=None, folds=1.0),
+    "bystander": dict(kind="male_casualsuit04", top=(0.72, 0.36, 0.03), pants=dict(sat=0.15, val=0.50), split=None, folds=1.0),
     "medic": dict(kind="male_casualsuit05", top=(0.035, 0.06, 0.13), pants=dict(sat=0.3, val=0.22), split=None, folds=0.8),
 }
 
@@ -437,6 +437,15 @@ def place_people(z, s):
         o = PEOPLE[name]
         dress(o, name)
         o.data.vertices.foreach_set("co", np.asarray(z[k], np.float32).ravel())
+        if name == "patient.suit":                       # the polygons bridging his open shirt aren't drawn
+            if len(o.data.materials) < 2:
+                clear_ = bpy.data.materials.new("nothing")
+                clear_.use_nodes = True
+                nt = clear_.node_tree
+                nt.links.new(nt.nodes.new("ShaderNodeBsdfTransparent").outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+                o.data.materials.append(clear_)
+            gone = z["hide|patient.suit"] if "hide|patient.suit" in z.files else np.zeros(len(o.data.polygons), bool)
+            o.data.polygons.foreach_set("material_index", gone.astype(np.int32))
         o.data.update()
         o.hide_render = o.hide_viewport = False
         shown.add(name)
@@ -719,8 +728,8 @@ PROPS = {k[5:]: v for k, v in list(globals().items()) if k.startswith("prop_")}
 
 
 # --- hair -----------------------------------------------------------------------------------------------------------------------
-HAIR_LOOK = {"patient": dict(melanin=0.72, red=0.35, rough=0.35, gray=0.16), "bystander": dict(melanin=0.97, red=0.3, rough=0.3, gray=0.0),
-             "medic": dict(melanin=0.62, red=0.6, rough=0.32, gray=0.0), "rescuer": dict(melanin=0.95, red=0.5, rough=0.42, gray=0.0)}
+HAIR_LOOK = {"patient": dict(melanin=0.90, red=0.10, rough=0.35, gray=0.12), "bystander": dict(melanin=0.97, red=0.3, rough=0.3, gray=0.0),
+             "medic": dict(melanin=0.80, red=0.25, rough=0.32, gray=0.0), "rescuer": dict(melanin=0.95, red=0.5, rough=0.42, gray=0.0)}
 _hair = {}
 
 

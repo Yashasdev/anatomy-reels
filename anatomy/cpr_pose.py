@@ -331,13 +331,34 @@ def rest(mesh):
     s = store()
     co = s[f"{mesh}|co"].astype(float)
     who, kind = mesh.split(".")
+    if kind.startswith("body"):
+        co = bare_feet_in(co)
     if kind == "body":
         return tuck(co, mesh, ["suit", "shoes"])
     if kind == "bodyfull":                      # trousers and shoes only: the shirt may be open, or hang loose
         return tuck(co, mesh, ["shoes"], suit=trousers(who.split("_")[0]), by=0.022)
     if kind == "shoes":                         # the socks, under the trouser legs
-        return tuck(co, mesh, [], suit=trousers(who.split("_")[0]), by=0.012)
+        return tuck(co, mesh, [], suit=trousers(who.split("_")[0]), by=0.020)
     return co
+
+
+def bare_feet_in(co):
+    """The feet, shrunk towards their own middle line: they only have to stay inside the shoes."""
+    out = co.copy()
+    k = np.clip((0.105 - co[:, 2]) / 0.03, 0, 1)
+    for sgn in (1, -1):
+        m = (k > 0) & (np.sign(co[:, 0]) == sgn)
+        if m.sum() < 50:
+            continue
+        y = co[m, 1]
+        cut = np.linspace(y.min(), y.max(), 12)
+        mid = 0.5 * (cut[1:] + cut[:-1])
+        cx = np.array([np.median(co[m][np.abs(y - q) < 0.02, 0]) for q in mid])
+        cx = np.polyval(np.polyfit(mid, cx, 2), y)
+        yy = y.mean() + (y - y.mean()) * 0.86
+        t = np.stack([cx + (co[m, 0] - cx) * 0.5, yy, 0.045 + (co[m, 2] - 0.045) * 0.5], 1)
+        out[m] = co[m] * (1 - k[m])[:, None] + t * k[m][:, None]
+    return out
 
 
 def trousers(who):
@@ -521,6 +542,9 @@ def draw_parts(posed: dict):
             top = {u: co[lab == u][:, 2].max() for u in np.unique(lab)}
             hi = max(top.values())
             up = np.array([top[l] > hi - 0.02 and len(top) > 1 for l in lab])
+            if who == "patient":                       # leave out the sheet across an open shirt
+                over = (co[t][:, :, 0].min(1) < 0) & (co[t][:, :, 0].max(1) >= 0) & (co[t][:, :, 1].max(1) < 0) & (co[t][:, :, 2].min(1) > 1.0)
+                t = t[~(over & (np.ptp(v[t], axis=1).max(1) > np.maximum(0.024, 1.25 * np.ptp(co[t], axis=1).max(1))))]
             for m, c in ((up, SUIT[who][0]), (~up, SUIT[who][1])):
                 if m.any() and not (m is up and f"{who}.tee" in posed):
                     out.append((v, t[m[t[:, 0]]], c))

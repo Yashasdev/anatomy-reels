@@ -79,15 +79,16 @@ for job in JOBS:
     s = m.settings
     s.vertex_group_mass = "pin"
     s.pin_stiffness = 1.0
-    s.quality, s.mass = 8, 0.3
+    s.quality, s.mass = 7, 0.3
     s.tension_stiffness = s.compression_stiffness = 20
-    s.shear_stiffness, s.bending_stiffness = 8, job.get("bend", 2.5)
-    s.tension_damping = s.compression_damping = 6
+    s.shear_stiffness, s.bending_stiffness = 8, job.get("bend", 4.0)
+    s.tension_damping = s.compression_damping = 10
+    s.bending_damping = 0.8
     s.air_damping = 1.2
-    s.shrink_min = -job.get("loose", 0.03)
-    m.collision_settings.collision_quality = 4
+    s.shrink_min = -job.get("loose", 0.035)
+    m.collision_settings.collision_quality = 3
     m.collision_settings.distance_min = 0.005
-    m.collision_settings.use_self_collision = True
+    m.collision_settings.use_self_collision = bool(job.get("self"))
     m.collision_settings.self_distance_min = 0.002
     m.point_cache.frame_start, m.point_cache.frame_end = 1, end
     kept = []
