@@ -550,10 +550,12 @@ def posed(p):
         loose = getattr(p, "tee", None) is not None
         if k == ("body" if loose else "bodyfull"):
             continue
-        name = m
+        name, co = m, None
         if k.replace("full", "") in p.face:
             name = f"{p.who}_{p.face[k.replace('full', '')]}.{k}"
-        v = p.skin(name, smooth=k in ("suit", "body", "bodyfull"))
+        elif k.startswith("body") and getattr(p, "shout", 0) > 0:          # part of the way to the shouting face
+            co = rest(m) + min(p.shout, 1.0) * (rest(f"{p.who}_shout.{k}") - rest(m))
+        v = p.skin(name, co, smooth=k in ("suit", "body", "bodyfull"))
         v[:, 2] = np.maximum(v[:, 2], 0.001)
         out[name] = v
     if loose:
@@ -1013,6 +1015,10 @@ def export(name, sc, path):
         else:
             d[f"mesh|{k}"] = q.astype(np.float32)
     for p in sc["people"]:
+        if p.who == "patient" and sc.get("no_arms"):                 # the glass body without its arms, which only clutter it
+            s = store()
+            x, fc, fv = (s[f"patient.bodyfull|{e}"] for e in ("co", "fc", "fv"))
+            d["hide|patient.bodyfull"] = np.logical_or.reduceat((np.abs(x[:, 0]) > 0.205)[fv], np.cumsum(fc) - fc)
         if p.who == "patient" and p.shirt == "open":
             d["hide|patient.suit"] = p.gap(v["patient.suit"])
         if getattr(p, "tee", None) is not None:
@@ -1026,13 +1032,17 @@ def export(name, sc, path):
     if any(t["kind"] == "pads" for t in things):
         pt = next(p for p in sc["people"] if p.who == "patient")
         ps = pads(pt)
+        for k, off in sc.get("fly", {}).items():                    # a pad still on its way down to the skin
+            for z in ("base", "top", "center"):
+                ps[k][z] = ps[k][z] + np.asarray(off)
         body = np.concatenate([v["patient.bodyfull"], v["patient.suit"]])
-        box = next((t for t in things if t["kind"] == "aed"), None)
+        box = next((t for t in things if t["kind"] == "aed"), sc.get("box"))
+        ways = sc.get("ways", {"right": WAY})
         for k, q in ps.items():
             d[f"pad|{k}|base"], d[f"pad|{k}|top"], d[f"pad|{k}|uv"] = (q[z].astype(np.float32) for z in ("base", "top", "uv"))
             if box:
                 port = np.array(box["at"]) + rot(Z, box.get("turn", 0)) @ np.array([-0.06 if k == "right" else -0.03, 0.115, 0.05])
-                d[f"wire|{k}"] = wire(pt, q["center"], port, body, via=WAY if k == "right" else ()).astype(np.float32)
+                d[f"wire|{k}"] = wire(pt, q["center"], port, body, via=ways.get(k, ())).astype(np.float32)
         sc["pad_centers"] = {k: q["center"].round(4).tolist() for k, q in ps.items()}
     heads = {}
     for p in sc["people"]:

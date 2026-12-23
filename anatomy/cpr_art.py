@@ -52,7 +52,7 @@ def speaker(d, cx, cy, r, col):
         d.arc([cx - r * k + r * 0.02, cy - r * k, cx + r * k + r * 0.02, cy + r * k], -48, 48, fill=col, width=max(2, int(r * 0.12)))
 
 
-def phone(text):
+def phone(text, on=True, wide=0):
     W, H = 720, 1500
     im = Image.new("RGB", (W, H))
     d = ImageDraw.Draw(im)
@@ -60,7 +60,7 @@ def phone(text):
         t = y / H
         d.line([(0, y), (W, y)], fill=(int(20 + 14 * t), int(96 - 52 * t), int(70 - 26 * t)))
     cx = W / 2
-    for k, a in ((250, 26), (205, 40), (165, 60)):                 # the call's rings
+    for k, a in ((250 + wide, 26), (205 + wide, 40), (165 + wide, 60)):                 # the call's rings
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         ImageDraw.Draw(ov).ellipse([cx - k, 420 - k, cx + k, 420 + k], fill=(120, 255, 190, a))
         im.paste(ov, mask=ov)
@@ -70,11 +70,11 @@ def phone(text):
         d.text((cx, 130), "911", font=heavy(190), fill=(255, 255, 255), anchor="mm")
         d.text((cx, 660), "Emergency", font=BOLD(66), fill=(235, 255, 243), anchor="mm")
         d.text((cx, 742), "00:07", font=CAPTION(58), fill=(190, 230, 208), anchor="mm")
-    for x, on in ((150, False), (360, True), (570, False)):
-        c = (255, 255, 255) if on else (70, 118, 100)
+    for x, lit in ((150, False), (360, on), (570, False)):
+        c = (255, 255, 255) if lit else (70, 118, 100)
         d.ellipse([x - 88, 900, x + 88, 1076], fill=c)
-        if on:
-            speaker(d, x - 4, 988, 58, (16, 74, 54))
+        if x == 360:
+            speaker(d, x - 4, 988, 58, (16, 74, 54) if lit else (225, 240, 232))
         elif x < 300:                                              # muted-mic-free: a plain microphone
             d.rounded_rectangle([x - 20, 938, x + 20, 1010], 20, fill=(225, 240, 232))
             d.arc([x - 38, 960, x + 38, 1036], 0, 180, fill=(225, 240, 232), width=9)
@@ -88,6 +88,22 @@ def phone(text):
             d.text((x, 1112), w, font=CAPTION(36), fill=(214, 238, 226), anchor="mm")
     d.ellipse([cx - 104, 1210, cx + 104, 1418], fill=(255, 59, 48))
     handset(d, cx, 1318, 80, (255, 255, 255), 0)
+    return im
+
+
+def dial(typed, hit=None):
+    """The keypad, with what has been typed so far ("9", "91", "911") and the key under the finger lit."""
+    W, H = 720, 1500
+    im = Image.new("RGB", (W, H), (16, 20, 28))
+    d = ImageDraw.Draw(im)
+    d.text((W / 2, 260), typed, font=heavy(250), fill=(255, 255, 255), anchor="mm")
+    for i in range(9):
+        x, y = 150 + 210 * (i % 3), 560 + 190 * (i // 3)
+        on = str(i + 1) == hit
+        d.ellipse([x - 84, y - 84, x + 84, y + 84], fill=(255, 255, 255) if on else (62, 70, 86))
+        d.text((x, y), str(i + 1), font=heavy(96), fill=(16, 20, 28) if on else (255, 255, 255), anchor="mm")
+    d.ellipse([W / 2 - 112, 1330 - 112, W / 2 + 112, 1330 + 112], fill=(52, 199, 89))
+    handset(d, W / 2, 1333, 86, (255, 255, 255), 135)
     return im
 
 
@@ -161,6 +177,8 @@ def main():
     for name, f in (("phone", phone), ("aed_face", aed_face), ("aed_lid", aed_lid), ("sign", sign)):
         for text in (True, False):
             f(text).save(ART / f"{name}{'' if text else '_plain'}.png")
+    for name, im in (("dial0", dial("")), ("dial1", dial("9", "9")), ("dial2", dial("91", "1")), ("dial3", dial("911", "1")), ("ring", phone(True, on=False)), ("ring2", phone(True, on=False, wide=22))):
+        im.save(ART / f"{name}.png")
     b = Image.new("RGB", (200, 200), (255, 90, 10))
     bolt(ImageDraw.Draw(b), 100, 100, 170, (255, 255, 255))
     b.save(ART / "bolt.png")

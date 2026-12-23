@@ -656,7 +656,7 @@ def prop_phone(t, z, s):
     e = base(t)
     slab("phone body", (0.0752, 0.1560, 0.0086), 0.0085, solid("phone rim", (0.05, 0.055, 0.065), 0.28, 0.9), e)
     slab("phone glass", (0.0728, 0.1536, 0.0010), 0.0005, solid("phone glass", (0.004, 0.004, 0.005), 0.06, 0, 1.0), e, (0, 0, 0.0080))
-    picture("phone screen", 0.0690, 0.1496, art("phone"), e, (0, 0, 0.00915), emit=t.get("glow", 2.6), r=0.0095)
+    picture("phone screen", 0.0690, 0.1496, art(t.get("screen", "phone")), e, (0, 0, 0.00915), emit=t.get("glow", 2.6), r=0.0095)
 
 
 def prop_aed(t, z, s):
@@ -666,6 +666,8 @@ def prop_aed(t, z, s):
     slab("aed", (0.27, 0.235, 0.075), 0.022, shell, e)
     slab("aed skirt", (0.276, 0.241, 0.030), 0.012, green, e)
     picture("aed face", 0.246, 0.206, art("aed_face"), e, (0, 0, 0.0756), r=0.018, rough=0.35, coat=0.4)
+    if t.get("lit"):                                     # switched on: a green light by the face
+        slab("aed on", (0.020, 0.020, 0.006), 0.0029, solid("aed on", (0.05, 1.0, 0.25), 0.3, emit=9.0), e, (-0.098, -0.080, 0.0752))
     slab("aed hinge", (0.20, 0.018, 0.022), 0.008, green, e, (0, 0.117, 0.066))
     lid = link(bpy.data.objects.new("lid", None))
     lid.parent, lid.location, lid.rotation_euler = e, (0, 0.121, 0.080), (math.radians(t.get("lid", 104)), 0, 0)
@@ -761,11 +763,48 @@ def prop_beacons(t, z, s):
     area("blue wash", (2.3, 1.7, 1.7), (0.1, 0.2, 0.3), t.get("wash", 110) * 1.5, 0.8, (0.05, 0.18, 1.0))
 
 
+def prop_wash(t, z, s):
+    """The ambulance's lights, out of the picture behind them: red from one side, blue from the other, taking turns."""
+    area("red wash", (-2.3, 2.6, 1.9), (0.0, 0.2, 0.3), 260 * t["red"], 0.8, (1.0, 0.05, 0.03))
+    area("blue wash", (2.5, 2.6, 1.9), (0.1, 0.2, 0.3), 400 * t["blue"], 0.8, (0.05, 0.18, 1.0))
+
+
+def prop_doors(t, z, s):
+    """A back wall with its double doors open on the night, and only the ambulance's lights beyond them, far out of focus."""
+    x, y, _ = t["at"]
+    e = base(dict(kind="doors", at=(x, y, 0)))
+    wall = solid("back wall", (0.27, 0.285, 0.31), 0.85, grain=0.1)
+    frame, steel = solid("door frame", (0.045, 0.05, 0.058), 0.4), solid("door bar", (0.55, 0.57, 0.6), 0.3, 0.9)
+    w, h = 1.24, 2.16
+    slab("wall l", (6, 0.12, 3.6), 0.002, wall, e, (-w / 2 - 3.06, 0, 0))
+    slab("wall r", (6, 0.12, 3.6), 0.002, wall, e, (w / 2 + 3.06, 0, 0))
+    slab("wall top", (w + 0.14, 0.12, 1.4), 0.002, wall, e, (0, 0, h + 0.05))
+    for k in (-1, 1):
+        slab("jamb", (0.07, 0.17, h + 0.05), 0.006, frame, e, (k * (w / 2 + 0.03), 0, 0))
+        leaf = link(bpy.data.objects.new("leaf", None))                            # a glass leaf, swung open towards us
+        leaf.parent, leaf.location, leaf.rotation_euler = e, (k * w / 2, -0.09, 0), (0, 0, math.radians(k * 82))
+        for zz in (0.02, h - 0.10):
+            slab("rail", (w / 2, 0.045, 0.08), 0.004, frame, leaf, (-k * w / 4, 0, zz))
+        for xx in (0.03, w / 2 - 0.03):
+            slab("stile", (0.06, 0.045, h - 0.04), 0.004, frame, leaf, (-k * xx, 0, 0.02))
+        slab("push bar", (w / 2 - 0.12, 0.03, 0.04), 0.01, steel, leaf, (-k * w / 4, 0.05, 1.02))
+    slab("lintel", (w + 0.13, 0.17, 0.07), 0.006, frame, e, (0, 0, h))
+    night = Mat("night")
+    night.set(Base_Color=(0, 0, 0), Emission_Color=(0.012, 0.020, 0.045), Emission_Strength=1.0, Roughness=1.0)
+    slab("night", (5, 0.05, 4), 0.002, night.m, e, (0, 3.4, 0))
+    slab("ground", (5, 3.2, 0.01), 0.002, solid("asphalt", (0.02, 0.022, 0.026), 0.35), e, (0, 1.72, -0.005))
+    for k, (xx, zz, col, on) in enumerate(((-0.62, 2.02, (1.0, 0.03, 0.02), t["red"]), (-0.34, 2.02, (1.0, 0.03, 0.02), t["red"]), (0.02, 2.02, (0.03, 0.14, 1.0), t["blue"]),
+                                           (0.30, 2.02, (0.03, 0.14, 1.0), t["blue"]), (-0.66, 0.78, (1.0, 0.93, 0.8), 0.5), (0.34, 0.78, (1.0, 0.93, 0.8), 0.5))):
+        slab(f"lamp{k}", (0.22, 0.06, 0.13 if zz > 1 else 0.17), 0.05, solid(f"lamp{k}", col, 0.3, emit=2 + 42 * on), e, (xx, 2.6, zz))
+    red, blue = area("door red", (x - 0.5, y + 2.0, 2.0), (x - 0.6, y - 4, 0.4), 320 * t["red"], 0.5, (1.0, 0.05, 0.03)), area("door blue", (x + 0.4, y + 2.0, 2.0), (x - 0.4, y - 4, 0.4), 480 * t["blue"], 0.5, (0.05, 0.18, 1.0))
+    del red, blue
+
+
 def prop_bag(t, z, s):
     """The paramedic's red kit bag, hanging from a hand."""
     e = link(bpy.data.objects.new("bag", None))
     e.location = t["at"]
-    e.rotation_euler = (0, 0, math.radians(t.get("turn", 0)))
+    e.rotation_euler = (math.radians(t.get("swing", 0)), 0, math.radians(t.get("turn", 0)))
     red = solid("bag", (0.62, 0.025, 0.02), 0.7, grain=0.5)
     slab("bag body", (0.44, 0.20, 0.27), 0.055, red, e, (0, 0, -0.40))
     slab("bag band", (0.447, 0.207, 0.035), 0.012, solid("bag band", (0.86, 0.88, 0.84), 0.4), e, (0, 0, -0.30))
@@ -859,7 +898,7 @@ def tissue(kind, s):
             m.set(Emission_Color=(1.0, 0.36, 0.02), Emission_Strength=m.math("MULTIPLY", half, 2.6 * s["target"]))
             m.set(Base_Color=m.mix(half, c, (0.9, 0.34, 0.03)))
     if kind == "heart" and s.get("squeeze"):
-        m.set(Emission_Color=(1.0, 0.05, 0.02), Emission_Strength=0.18)
+        m.set(Emission_Color=(1.0, 0.05, 0.02), Emission_Strength=0.10 + 0.30 * s["squeeze"])
     if kind == "bone" and s.get("faint"):
         return faint(m, s["faint"])
     if kind == "cartilage" and s.get("faint"):
@@ -913,9 +952,10 @@ def place_insides(z, s):
             tube("vessel", w[36:], 0.0044, wall)
             step = np.linalg.norm(np.diff(w, axis=0), axis=1)
             L = np.r_[0, np.cumsum(step)]
-            for q in np.arange(0.012 + s.get("beat", 0.0) * 0.02, L[-1], 0.0105):
+            gap = 0.0210 if "flow" in s else 0.0105
+            for q in np.arange(0.012 + s.get("flow", 0.0) % gap, L[-1], gap):
                 pt = np.array([np.interp(q, L, w[:, i]) for i in range(3)])
-                bpy.ops.mesh.primitive_uv_sphere_add(segments=14, ring_count=8, radius=0.0030, location=pt)
+                bpy.ops.mesh.primitive_uv_sphere_add(segments=14, ring_count=8, radius=0.0040 if "flow" in s else 0.0030, location=pt)
                 b = bpy.context.active_object
                 b.data.materials.append(red)
                 for p in b.data.polygons:
@@ -947,6 +987,10 @@ def clear():
         if o.name not in KEEP:
             d = o.data
             bpy.data.objects.remove(o, do_unlink=True)
+    kept = {m.name for m in _mats.values()}                       # and what the last frame made, or a long run fills the memory
+    for pile in (bpy.data.meshes, bpy.data.curves, bpy.data.lights, bpy.data.cameras, bpy.data.materials):
+        for d in [d for d in pile if d.users == 0 and d.name not in kept]:
+            pile.remove(d)
 
 
 # --- render settings ---------------------------------------------------------------------------------------------------------
