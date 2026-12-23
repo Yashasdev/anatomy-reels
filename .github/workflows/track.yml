@@ -6,8 +6,9 @@ name: Track anatomy engagement
 on:
   schedule:
     - cron: "51 11 * * *"
-    # Dec 19-20, 2026 (follows lock-in): a light hit check every 4 hours, posts under 3 days old only
-    - cron: "51 3,7,15,19,23 19-21 12 *"
+    # a light hit check every 4 hours, posts under 3 days old only (Dec 19-21, 2026: follows lock-in; Dec 24-25: the
+    # first "Medical words are LEGO" post, Dec 23 12:30, as it passes 12 hours)
+    - cron: "51 3,7,15,19,23 24-25 12 *"
   workflow_dispatch:
 
 concurrency:
@@ -29,7 +30,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -q requests numpy
       - run: |
-          if [ "${{ github.event.schedule }}" = "51 3,7,15,19,23 19-21 12 *" ]; then
+          if [ "${{ github.event.schedule }}" = "51 3,7,15,19,23 24-25 12 *" ]; then
             python -m anatomy.track --recent 80   # the light run: about 2 Buffer requests
           else
             python -m anatomy.track
