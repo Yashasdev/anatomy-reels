@@ -117,6 +117,38 @@ def _table(groups: dict, snap: str, key_name: str) -> list[str]:
     return lines
 
 
+FOLLOW_SAVES = 20      # saves per 1,000 views at 1 day old (Instagram) that mark a follower winner
+FOLLOW_MIN_SAVES = 30  # and at least this many saves, so a tiny post can't qualify
+
+
+def saves_per_1k(numbers: dict) -> float | None:
+    return 1000 * numbers["saves"] / numbers["views"] if numbers.get("views") and numbers.get("saves") is not None else None
+
+
+def is_follower_winner(numbers: dict) -> bool:
+    """Buffer never reports follows, but saves per view stand in for them: across 11 Instagram posts with follows read
+    by hand in Business Suite (Dec 2026) the two ranked almost the same (rank correlation 0.92), from the shoulder
+    movements video (49 saves and 18 follows per 1,000 views) to the sports rankings (2 and 0.4)."""
+    rate = saves_per_1k(numbers)
+    return rate is not None and rate >= FOLLOW_SAVES and numbers["saves"] >= FOLLOW_MIN_SAVES
+
+
+def follower_winners(recs: list[dict]) -> list[str]:
+    won = [r for r in recs if r["platform"] == "instagram" and is_follower_winner(r["snapshots"].get("1d", {}))]
+    if not won:
+        return []
+    out = ["## Follower winners (Instagram): make sequels of these first", "",
+           f"Saves per 1,000 views at 1 day old, {FOLLOW_SAVES} or more with at least {FOLLOW_MIN_SAVES} saves. Saves track "
+           "follows closely (Buffer doesn't report follows); views don't: the 980K sports ranking had 2 saves and 0.4 "
+           "follows per 1,000 views.", "",
+           "| Posted | Post | Id | Saves / 1K views | Views at 1 day | Views now |", "|---|---|---|---|---|---|"]
+    for r in sorted(won, key=lambda r: -saves_per_1k(r["snapshots"]["1d"])):
+        day = r["snapshots"]["1d"]
+        out.append(f"| {r['sent_at'][:10]} | {r['title']} | {r['id']} | {saves_per_1k(day):.0f} | {day['views']:,} | "
+                   f"{(r.get('latest') or day).get('views', 0):,} |")
+    return out + [""]
+
+
 def scorecard(data: dict) -> str:
     recs = list(data["posts"].values())
     out = ["# Anatomy Ace scorecard", "",
@@ -126,6 +158,7 @@ def scorecard(data: dict) -> str:
            "**Main score: shares per person reached** (people who send a reel on are what carries it past its first "
            "test audience). Instagram benchmarks: about 0.8% for an average Reel, 2.5% for the top quarter. Tables are "
            "sorted by it; judge a type or format by it first, then by views and the share of the video watched.", ""]
+    out += follower_winners(recs)
     for snap in ("1d", "7d"):
         have = [r for r in recs if snap in r["snapshots"]]
         out += [f"## At {snap} old", ""]

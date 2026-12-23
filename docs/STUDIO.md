@@ -54,7 +54,10 @@ Stock is counted in days: ready videos (published, not posted or queued, not on 
 Pick topics share-first (the viral-reels skill). Every item names **who it's for**, **who they send it to** and
 **why sending helps** (the `for` field), and its send line names that person. Sources for topics, best first:
 
-1. Sequels of a hot series (`hits.json`, `status.json` "hot"): more of what just hit, within a day.
+0. **Follower winners first** (top of `scorecard.md`, from Dec 23, 2026): sequels of the posts with the most saves per
+   1,000 views. Saves track follows, which is the goal; views don't.
+1. Sequels of a hot series (`hits.json`, `status.json` "hot"): more of what just hit, within a day. A hit whose `by` is
+   only "shares" on a few hundred views isn't a reason to write anything.
 2. The winners' molds: "Every way you can hurt / break your X" (the ankle, 84K), "Top 5 ... (our ranking)" with #1
    kept out of the hook (the sports one, 86K), "N types of X" broken on screen (fracture, 1.1M). Check
    `docs/EXPERIMENTS.md` for which molds are winning, and copy those.

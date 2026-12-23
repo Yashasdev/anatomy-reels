@@ -9,7 +9,9 @@ platform judged on its own, Instagram and TikTok, from Dec 11, 2026; before that
 - its latest views are at least 3x the median of the last 30 Instagram posts of its own type (quizzes, deep dives,
   or that format) at about the same age (their 1-day snapshot where there is one, else their latest numbers if
   they're 12+ hours old) and at least 1,000, or
-- its shares per person reached are at least 3x the median of the same posts, with 2 or more shares.
+- its shares per person reached are at least 3x the median of the same posts, with 2 or more shares, or
+- on Instagram, it's a **follower winner**: 20+ saves per 1,000 views with 30+ saves (track.is_follower_winner; saves
+  stand in for follows, which Buffer doesn't report). Dec 23, 2026: "by" says "saves" for these.
 
 A type with fewer than 6 such posts is compared with all of the last 30 Instagram posts instead, at 2x their median
 (the 3x-of-its-own rule can't apply yet).
@@ -33,6 +35,8 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+from . import track
 
 ROOT = Path(__file__).resolve().parent.parent
 PATH = ROOT / "hits.json"
@@ -130,12 +134,15 @@ def detect_on(metrics: dict, now: datetime, platform: str = "instagram") -> list
         if (rate is not None and rate_base and rate >= factor * rate_base
                 and latest.get("shares", 0) >= MIN_SHARES):
             by.append("shares")
+        if platform == "instagram" and track.is_follower_winner(latest):
+            by.append("saves")
         if by:
             out.append({"post": rec["id"], "buffer_id": rec["buffer_id"], "day": rec.get("day"), "platform": platform,
                         "title": rec.get("title"), "kind": series_kind(rec),
                         **({"format": rec["type"]} if series_kind(rec) == "formats" else {}),
                         "age_hours": round(age, 1), "views": latest["views"], "baseline": round(views_base),
                         "shares": latest.get("shares"), "reach": latest.get("reach"),
+                        **({"saves": latest["saves"]} if latest.get("saves") is not None else {}),
                         "share_rate": round(rate, 4) if rate is not None else None,
                         "share_baseline": round(rate_base, 4) if rate_base is not None else None,
                         "compared_with": against, "factor": factor, "by": by})
@@ -231,6 +238,8 @@ def run(now: datetime) -> list[dict]:
         if "shares" in h["by"]:
             why.append(f"{h['shares']} shares, {100 * h['share_rate']:.2f}% of reach vs a median of "
                        f"{100 * h['share_baseline']:.2f}%")
+        if "saves" in h["by"]:
+            why.append(f"follower winner: {h['saves']} saves, {1000 * h['saves'] / h['views']:.0f} per 1,000 views")
         print(f"Hit: Day {h['day']} {h['post']} on Instagram ({'; '.join(why)}): {what}")
     return new
 
