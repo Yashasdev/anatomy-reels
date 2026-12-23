@@ -1,7 +1,7 @@
 """The studio stock check (anatomy/stock.py) and the Mac render queue's rules (anatomy/studio.py)."""
 
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 
 import pytest
 
@@ -332,3 +332,33 @@ def test_the_3_a_day_test_is_one_switch(monkeypatch):
         monkeypatch.setitem(cfg, "test_3_a_day_sports", {**on, "enabled": False})
     assert "instagram" in publish.platforms_for(datetime(2026, 12, 23, 16, 0, tzinfo=tz))
     assert studio.slot_goal("2026-12-22T20:00:00-05:00") is None
+
+
+def test_a_pin_never_posts_a_video_under_review_and_its_slot_gets_a_study_video(monkeypatch):
+    """Dec 23, 2026: Build a heart 157 was pinned to Dec 26 12:30 (a study slot in the 3-a-day test), then rejected."""
+    monkeypatch.setattr(studio, "jobs", lambda: [{"id": "fmt-types-157", "kind": "types", "status": "done",
+                                                  "keep_hold": True}])
+    state = {"approved": ["fmt-types-156"], "yashas_reviews": ["fmt-types-157", "fmt-types-50"]}
+    review = studio.under_review(state, set(state["approved"]))
+    assert review == {"fmt-types-157", "fmt-types-50"}
+    assert studio.under_review({**state, "approved": ["fmt-types-50"]}, {"fmt-types-50"}) == {"fmt-types-157"}
+    slot = "2030-01-03T12:30:00-05:00"
+    monkeypatch.setitem(studio.CONFIG, "test_3_a_day_sports", {"enabled": True, "from": "2030-01-01",
+                                                               "until": "2030-01-09",
+                                                               "goals": {"09:30": "study", "12:30": "study",
+                                                                         "20:00": "sports"}})
+    left = [{"id": "fmt-types-70", "_goal": "reach"}, {"id": "fmt-types-140", "_goal": "study", "sports": True},
+            {"id": "fmt-types-71", "_goal": "study"}]
+    goals = {"fmt-types-60": "reach", "fmt-types-61": "study"}
+    now = datetime(2030, 1, 1, tzinfo=timezone.utc)
+    # the plan put a reach video in the dead pin's study slot: swapped for a study one
+    hist = [vid(slot, "fmt-types-60")]
+    assert studio.dead_pin_pairs({slot}, left, hist, now, set(), goals, review) == [(slot, "fmt-types-71")]
+    # it already holds a study video: left alone
+    assert studio.dead_pin_pairs({slot}, left, [vid(slot, "fmt-types-61")], now, set(), goals, review) == []
+    # a quiz there, and no study video ready: any studio video beats the quiz (a sports one tagged study isn't study)
+    assert studio.dead_pin_pairs({slot}, left[:1], [quiz(slot, "arm-12")], now, set(), goals, review) == \
+        [(slot, "fmt-types-70")]
+    # the rejected video itself landed there: swapped out
+    assert studio.dead_pin_pairs({slot}, left, [vid(slot, "fmt-types-157")], now, set(), goals, review) == \
+        [(slot, "fmt-types-71")]
