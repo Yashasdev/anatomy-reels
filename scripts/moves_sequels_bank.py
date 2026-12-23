@@ -550,7 +550,7 @@ ANKLE_CHART = {"dorsi": ["1/6 DORSIFLEX", "Dorsiflexion", "tibialis anterior"],
                "eversion": ["4/6 EVERSION", "Eversion", "fibularis longus,", "brevis"],
                "toe_up": ["5/6 TOE EXTENSION", "Toe extension", "extensor", "hallucis longus"],
                "toe_down": ["6/6 TOE FLEXION", "Toe flexion", "flexor", "hallucis longus"]}
-ANKLE_PLACES = {"dorsi": [[592, 560], 1], "plantar": [[572, 740], -1], "inversion": [[585, 430], 1],
+ANKLE_PLACES = {"dorsi": [[584, 560], 1], "plantar": [[580, 740], -1], "inversion": [[585, 430], 1],
                 "eversion": [[606, 430], 1], "toe_up": [[476, 780], 1], "toe_down": [[538, 780], -1]}
 
 
