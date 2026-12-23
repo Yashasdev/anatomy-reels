@@ -9,6 +9,7 @@ fmt-types-162 (banks/types/hip_moves.json): the hip. Model "leg_mm" (extracted f
     scripts/extract_organ.py: the right leg's bones, the pelvis and lumbar spine, and every hip, knee and ankle mover).
 fmt-types-163 (banks/types/wrist_forearm_moves.json): the wrist and forearm. Model "arm_mm" (the right arm's bones and
     its forearm movers, the biceps, brachialis and triceps).
+fmt-types-166 (banks/types/ankle_moves.json): the ankle and foot, with the big toe. Model "leg_mm".
 
 Adding a joint: extract its model (MOVES in scripts/extract_organ.py), write its lines and one move_show() per movement
 (swings() for the timing, view() for the camera, span() to hook each muscle, slide() to make room for the labels), give
@@ -422,23 +423,163 @@ def wrist_types():
         "supination": FOREARM_SUP, "pronation": FOREARM_PRO}, WRIST_PLACES)
 
 
+# ==================================================================================================== fmt-types-166
+PH_DORSI = "[dorsiflexion](dˌɔːɹsəflˈɛkʃən)"
+PH_PLANT = "[plantarflexion](plˈæntɚflˌɛkʃən)"
+PH_TIB = "[tibialis](tˌɪbiˈælɪs)"
+PH_GASTROC = "[gastrocnemius](ɡˌæstɹəknˈiːmiəs)"
+PH_SOL = "[soleus](sˈoʊliəs)"
+PH_FIB = "[fibularis](fˌɪbjəlˈɛɹɪs)"
+PH_HAL = "[hallucis](hˈæljʊsɪs)"
+PH_EVER = "[eversion](ˌiːvˈɜːʒən)"
+
+
+def ankle_lines():
+    return {
+        "dorsi": [f"{n(1)}, {PH_DORSI}.", "Your foot lifts toward your shin.",
+                  f"A main mover is the {PH_TIB} anterior,", "on the front of your shin."],
+        "plantar": [f"{n(2)}, {PH_PLANT}.", "The opposite: your foot points down, like on tiptoe.",
+                    "Main movers are your calf muscles,", f"the {PH_GASTROC} and the {PH_SOL}."],
+        "inversion": [f"{n(3)}, inversion.", "The sole of your foot turns in.",
+                      f"A main mover is the {PH_TIB} posterior,", "deep behind your shin bone."],
+        "eversion": [f"{n(4)}, {PH_EVER}.", "The opposite: the sole turns out.",
+                     f"Main movers are the {PH_FIB} longus and brevis,", "on the outside of your lower leg."],
+        "toe_up": [f"{n(5)}, toe extension.", "Your big toe lifts up.",
+                   f"A main mover is the extensor {PH_HAL} longus.", "[Hallucis](hˈæljʊsɪs) just means of the big toe."],
+        "toe_down": [f"{n(6)}, toe flexion.", "The opposite: your big toe curls down.",
+                     f"A main mover is the flexor {PH_HAL} longus,", "which helps you push off when you walk."],
+    }
+
+
+# The right foot. It bends up and down about the ankle (a line through the talus's dome, square to the foot, which points
+# a little outward), rolls in and out under the talus about its own length (the real subtalar axis slants more, which
+# would also swing the toes sideways and hide the roll), and
+# the big toe bends at its two joints.
+TROCH, ANKLE_AX = np.array([-0.0755, 0.038, 0.066]), np.array([1.0, -0.13, 0.1])
+SUBTALAR, SUB_AX = np.array([-0.078, 0.02, 0.05]), np.array([0.18, -0.96, 0.2])
+MTP, IP, TOE_AX = np.array([-0.073, -0.079, 0.022]), np.array([-0.079, -0.110, 0.017]), np.array([0.98, -0.2, 0.0])
+TOE1, TOE2 = "Proximal phalanx of first finger of foot.r", "Distal phalanx of first finger of foot.r"
+TIBA, TIBP, EHL = "Tibialis anterior muscle.r", "Tibialis posterior muscle.r", "Extensor hallucis longus muscle.r"
+FHL, SOLEUS, ACHILLES = "Flexor hallucis longus muscle.r", "Soleus muscle.r", "Calcaneal tendon.r"
+GASTROC = ["Medial head of gastrocnemius muscle.r", "Lateral head of gastrocnemius muscle.r"]
+FIBL, FIBB = "Fibularis longus muscle.r", "Fibularis brevis muscle.r"
+
+
+def turn(parts, pivot, axis, pts):
+    """One group turning about `axis` through `pivot` by the stops' degrees."""
+    return {"parts": parts, "pivot": xyz(pivot),
+            "keys": keys_t(lambda t: about(pivot, rot(axis, track(t, pts))), pts[-1][0], pivot, np.eye(3))}
+
+
+def flipped(pts):
+    return [(t, -v) for t, v in pts]
+
+
+def ankle_show(parts, orient, frame, moves, muscles, pts, peak, notes, pin, focus, zoom, **extra):
+    """An ankle or toe shot: only the foot has to clear the captions, so the shin may run off the top."""
+    return move_show("leg_mm", [*parts, *muscles], orient, frame, moves, muscles, muscles, pts, peak, notes, pin, focus,
+                     zoom, 1.8, **{"clear_parts": FOOT, **extra})
+
+
+SIDE_BOX, FRONT_BOX = [[-0.16, -0.17, -0.03], [-0.03, 0.09, 0.42]], [[-0.18, -0.17, -0.03], [-0.02, 0.09, 0.42]]
+# 1. dorsiflexion: the foot lifts from a little pointed to 22 degrees up (seen from the outer side and the front)
+A_DORSI = swings(-22, 22, (0.9, 4.0))
+ANKLE_DORSI = slide(ankle_show(SHIN, view(66, 6), SIDE_BOX,
+                         [turn(FOOT, TROCH, ANKLE_AX, flipped(A_DORSI))], [TIBA], shifted(A_DORSI, -22), 44,
+                         [note("TIBIALIS\nANTERIOR", ["L3", "END"], pt(TIBA, [0.0, 0.2, 0.7]), [780, 330], CREAM)],
+                         xyz((-0.0947, 0.0072, 0.2347)), xyz((-0.09, -0.04, 0.2)), 0.95,
+                         spans=[span(TIBA, (-0.075, 0.012, 0.105), (-0.062, -0.012, 0.06), 0, 1)]), 66, 0.01)
+
+# 2. plantarflexion: the foot points down (seen from the inner side and behind); the calf is pulled up with the heel
+A_PLANT = swings(12, -45, (1.3, 5.0))
+CALF_ENDS = ((-0.085, 0.055, 0.46), (-0.071, 0.088, 0.035))
+ANKLE_PLANT = slide(ankle_show([FEMUR, *SHIN], view(-108, 4), [[-0.16, -0.17, -0.08], [-0.03, 0.09, 0.5]],
+                         [turn(FOOT, TROCH, ANKLE_AX, flipped(A_PLANT)),
+                          *swing_groups(*CALF_ENDS, lambda t: about(TROCH, rot(ANKLE_AX, -track(t, A_PLANT))), A_PLANT[-1][0])],
+                         [*GASTROC, SOLEUS, ACHILLES], shifted(A_PLANT, 12), 57,
+                         [note("GASTROCNEMIUS", ["L4", "END"], pt(GASTROC[0], [1.0, 0.7, 0.4]), [332, 420], CREAM),
+                          note("SOLEUS", ["L4+0.6", "END"], pt(SOLEUS, [1.0, 0.5, 0.35]), [332, 560], BLUE)],
+                         xyz((-0.0664, 0.0221, 0.1234)), xyz((-0.09, -0.03, 0.2)), 1.0,
+                         spans=[span(m, *CALF_ENDS, 2, 3) for m in [*GASTROC, SOLEUS, ACHILLES]]), -108, 0.03)
+
+# 3 and 4. inversion and eversion: the foot rolls in and out under the talus. Both seen from the front and a little
+#    below, so the pair reads as one movement and its opposite.
+A_INV = swings(-6, 36, (1.0, 4.4))
+ROLL, ROLL_VIEW = [p for p in FOOT if p != "Talus.r"], view(8, -7)
+ANKLE_INV = slide(ankle_show(SHIN, ROLL_VIEW, FRONT_BOX,
+                       [turn(ROLL, SUBTALAR, SUB_AX, A_INV)], [TIBP], shifted(A_INV, -6), 42,
+                       [note("TIBIALIS\nPOSTERIOR", ["L3", "END"], pt(TIBP, [0.2, 0.0, 0.6]), [768, 580], CREAM)],
+                       xyz((-0.0939, 0.0247, 0.3192)), xyz((-0.09, 0.0, 0.2)), 0.95,
+                       spans=[span(TIBP, (-0.055, 0.053, 0.082), (-0.058, 0.012, 0.055), 0, 1)]), 8, -0.02)
+A_EV = swings(30, -22, (1.1, 4.8))
+ANKLE_EV = slide(ankle_show(SHIN, ROLL_VIEW, FRONT_BOX,
+                      [turn(ROLL, SUBTALAR, SUB_AX, A_EV)], [FIBL, FIBB], shifted(A_EV, 30), 52,
+                      [note("FIBULARIS\nLONGUS", ["L3", "END"], pt(FIBL, [0.0, 0.3, 0.75]), [762, 560], CREAM),
+                       note("FIBULARIS\nBREVIS", ["L3+0.6", "END"], pt(FIBB, [0.0, 0.2, 0.5]), [762, 700], BLUE)],
+                      xyz((-0.1205, 0.029, 0.3347)), xyz((-0.09, 0.0, 0.2)), 0.95,
+                      spans=[span(m, (-0.098, 0.059, 0.075), (-0.1, 0.035, 0.045), 0, 1) for m in (FIBL, FIBB)]), 8, -0.01)
+
+# 5 and 6. the big toe: up at its base joint (from the outer side and above, where the muscle shows between the bones),
+#    down at both joints (from the inner side, where the tendon runs under the foot)
+A_UP = swings(0, 65, (0.9, 3.6))
+ANKLE_UP = slide(ankle_show(SHIN, view(66, 14), [[-0.16, -0.17, -0.02], [-0.03, 0.09, 0.38]],
+                      [turn([TOE1, TOE2], MTP, TOE_AX, flipped(A_UP))], [EHL], A_UP, 65,
+                      [note("EXTENSOR\nHALLUCIS LONGUS", ["L3", "END"], pt(EHL, [0.2, 0.7, 0.6]), [704, 500], CREAM)],
+                      xyz((-0.073, -0.088, 0.03)), xyz((-0.09, -0.045, 0.12)), 0.78,
+                      spans=[span(EHL, (-0.073, -0.066, 0.035), (-0.077, -0.1, 0.03), 0, 1)]), 66, 0.018)
+A_DOWN = swings(20, -35, (1.2, 4.6))
+
+
+def toe_tip(t):
+    """The toe's end bone: it follows its base joint and curls some more at its own."""
+    a = track(t, A_DOWN)
+    return about(MTP, rot(TOE_AX, -a)) @ about(IP, rot(TOE_AX, max(0.0, -a) * 1.2))
+
+
+ANKLE_DOWN = slide(ankle_show(SHIN, view(-98, -3), [[-0.16, -0.17, -0.02], [-0.03, 0.09, 0.38]],
+                        [turn([TOE1], MTP, TOE_AX, flipped(A_DOWN)),
+                         {"parts": [TOE2], "pivot": xyz(IP), "keys": keys_t(toe_tip, A_DOWN[-1][0], IP, np.eye(3))}],
+                        [FHL], shifted(A_DOWN, 20), 55,
+                        [note("FLEXOR\nHALLUCIS LONGUS", ["L3", "END"], pt(FHL, [1.0, 0.8, 0.6]), [318, 520], CREAM)],
+                        xyz((-0.073, -0.088, 0.02)), xyz((-0.09, -0.045, 0.12)), 0.78,
+                        spans=[span(FHL, (-0.072, -0.068, 0.012), (-0.08, -0.114, 0.012), 0, 2)]), -98, 0.0)
+
+ANKLE_CHART = {"dorsi": ["1/6 DORSIFLEX", "Dorsiflexion", "tibialis anterior"],
+               "plantar": ["2/6 PLANTARFLEX", "Plantarflexion", "gastrocnemius,", "soleus"],
+               "inversion": ["3/6 INVERSION", "Inversion", "tibialis posterior"],
+               "eversion": ["4/6 EVERSION", "Eversion", "fibularis longus,", "brevis"],
+               "toe_up": ["5/6 TOE EXTENSION", "Toe extension", "extensor", "hallucis longus"],
+               "toe_down": ["6/6 TOE FLEXION", "Toe flexion", "flexor", "hallucis longus"]}
+ANKLE_PLACES = {"dorsi": [[584, 560], 1], "plantar": [[580, 740], -1], "inversion": [[578, 430], 1],
+                "eversion": [[598, 430], 1], "toe_up": [[468, 780], 1], "toe_down": [[546, 780], -1]}
+
+
+def ankle_types():
+    return types_of(ANKLE_CHART, ankle_lines(), {
+        "dorsi": ANKLE_DORSI, "plantar": ANKLE_PLANT, "inversion": ANKLE_INV, "eversion": ANKLE_EV,
+        "toe_up": ANKLE_UP, "toe_down": ANKLE_DOWN}, ANKLE_PLACES)
+
+
 # ==================================================================================================== the items
 OPENSTAX_MOVES = "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements"
 
 
-def item(n_id, joint, title_what, hook, hook_title, types, flash, grid_title, why, hashtags, sources, caption_first, who):
-    """A sequel in 148's exact shape; only the joint's words, shows and sources change."""
+def item(n_id, joint, title_what, hook, hook_title, types, flash, grid_title, why, hashtags, sources, caption_first, who,
+         title=None, shape="Three opposite pairs", second="Three pairs of opposite movements."):
+    """A sequel in 148's exact shape; only the joint's words, shows and sources change (and, for a joint with fewer than
+    six movements, how the set is described)."""
+    count = len(types)
     return {"id": n_id, "scene": "parts",
-            "for": who + " Three opposite pairs, each shown on a real 3D model with its main mover glowing and the joint "
+            "for": who + f" {shape}, each shown on a real 3D model with its main mover glowing and the joint "
                          "moving; the closing grid (movement and main muscle) is the study sheet. They send it to their "
                          "A&P study partner.",
-            "title": f"6 basic movements of your {title_what}, and a main muscle behind each",
-            "question": f"6 {joint} movements. Can you name the muscle behind each one?",
-            "hook": hook, "hook_title": hook_title, "intro": f"Here are the 6 movements of your {title_what}.",
+            "title": title or f"{count} basic movements of your {title_what}, and a main muscle behind each",
+            "question": f"{count} {joint} movements. Can you name the muscle behind each one?",
+            "hook": hook, "hook_title": hook_title, "intro": f"Here are the {count} movements of your {title_what}.",
             "skip_intro": True, "flash": flash, "types": types, "outro": [SEND.rsplit(" ", 1)[0] + "."],
             "grid_title": grid_title, "why": why, "hashtags": hashtags, "sources": sources, "credit": CREDIT,
             "send": SEND, "music": "lofi-3", "caption_first": caption_first,
-            "caption_second": "Three pairs of opposite movements. Which muscle leads depends on position: these are main "
+            "caption_second": f"{second} Which muscle leads depends on position: these are main "
                               "movers.",
             "caption_extra": "Follow for the next one 👀", **TAIL}
 
@@ -481,6 +622,25 @@ WRIST_ITEM = ("wrist_forearm_moves", item(
     "Climbers and lifters, physical- and occupational-therapy, nursing and A&P students who have to name the wrist and "
     "forearm movements and the muscle behind each."))
 
+ANKLE_ITEM = ("ankle_moves", item(
+    "fmt-types-166", "ankle and foot", "ankle and foot",
+    "Six basic ankle and foot moves. Learn a main muscle behind each.", "6 ANKLE AND FOOT MOVES",
+    ankle_types(), ["dorsi", "plantar", "inversion", "eversion", "toe_up"],
+    "ANKLE AND FOOT MOVEMENTS AND THEIR MAIN MOVERS",
+    "Three pairs of opposite movements, with main (prime) movers for each. Which muscle leads depends on position and load. "
+    "Dorsiflexion: the tibialis anterior (the extensor hallucis longus and extensor digitorum longus help). Plantarflexion: "
+    "the gastrocnemius and soleus, through the calcaneal (Achilles) tendon. Inversion: the tibialis posterior, with the "
+    "tibialis anterior. Eversion: the fibularis (peroneus) longus and brevis. Big toe extension: the extensor hallucis "
+    "longus. Big toe flexion: the flexor hallucis longus. Dorsiflexion and plantarflexion happen at the ankle joint; "
+    "inversion and eversion happen mostly at the subtalar joint, just below it.",
+    ["#anatomy", "#ankle", "#anatomyandphysiology", "#physicaltherapy", "#gymtok"],
+    ["https://teachmeanatomy.info/lower-limb/muscles/leg/anterior-compartment/",
+     "https://teachmeanatomy.info/lower-limb/muscles/leg/posterior-compartment/",
+     "https://teachmeanatomy.info/lower-limb/muscles/leg/lateral-compartment/"],
+    "Every way your ankle and foot move, and a main muscle behind each one 💪",
+    "Runners, physical-therapy, nursing and A&P students who have to name the ankle and foot movements and the muscle "
+    "behind each."))
+
 # the hook montage: the same shots, pulled back and aimed so the joint and its yellow label sit under the big title
 hook_copies(HIP_ITEM[1], {"extension": (xyz((-0.121, 0.031, 0.8)), (-0.08, 0.04, 0.8), 1.45),
                           "abduction": (xyz((-0.13, 0.03, 0.88)), (-0.1, 0.03, 0.8), 1.35),
@@ -491,8 +651,13 @@ hook_copies(WRIST_ITEM[1], {"flexion": (xyz((-0.2536, -0.0243, 0.905)), (-0.25, 
                             "radial": (xyz((-0.2536, -0.0243, 0.905)), (-0.26, 0.0, 0.99), 1.8),
                             "ulnar": (xyz((-0.2391, 0.0101, 0.905)), (-0.25, 0.0, 0.99), 1.8),
                             "supination": (xyz((-0.2465, 0.06, 1.0)), (-0.22, -0.14, 0.93), 1.4)}, True)
+hook_copies(ANKLE_ITEM[1], {"dorsi": (xyz((-0.09, -0.05, 0.21)), (-0.09, -0.05, 0.2), 1.75),
+                            "plantar": (xyz((-0.06, -0.33, 0.122)), (-0.08, -0.09, 0.2), 1.75),
+                            "inversion": (xyz((-0.045, 0.0, 0.21)), (-0.075, 0.0, 0.2), 1.75),
+                            "eversion": (xyz((-0.045, 0.0, 0.21)), (-0.075, 0.0, 0.2), 1.75),
+                            "toe_up": (xyz((-0.075, -0.09, 0.029)), (-0.09, -0.05, 0.18), 1.7)}, True)
 
-ITEMS = [HIP_ITEM, WRIST_ITEM]
+ITEMS = [HIP_ITEM, WRIST_ITEM, ANKLE_ITEM]
 
 if __name__ == "__main__":
     for file, q in ITEMS:
