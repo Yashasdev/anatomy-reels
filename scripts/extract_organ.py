@@ -6,6 +6,7 @@ Each part keeps its true position (parents, modifiers and constraints from the a
 Never add the parts Z-Anatomy marks non-commercial (the inner ear models and the Lissie Cowley kidney).
 """
 import os
+import re
 import sys
 
 import bpy
@@ -137,7 +138,54 @@ TEARS = {
 MODELS.update(TEARS)
 BAKED = {"tears"}
 
-import re
+# fmt-types-162 to 168 (the sequels of 148, "every way your X moves"): each joint with the prime movers the videos
+# name. Atlas muscles named without "muscle" get it added (MOVES_RENAME), so kind_of gives them the muscle material.
+R = lambda *names: [n + ".r" for n in names]
+MOVES = {
+    # hip, knee, ankle and foot (162, 165, 166): the right leg with the pelvis and lower spine its muscles pull from
+    "leg_mm": ["Hip bone.r", "Hip bone.l", "Sacrum", "Coccyx", "Vertebra L1", "Vertebra L2", "Vertebra L3",
+               "Vertebra L4", "Vertebra L5"]
+              + R("Psoas major", "Iliacus muscle", "Gluteus maximus muscle", "Gluteus medius muscle",
+                  "Gluteus minimus muscle", "Piriformis muscle", "Superior gemellus muscle", "Inferior gemellus muscle",
+                  "Obturator internus", "Obturator externus", "Quadratus femoris muscle", "Adductor longus",
+                  "Adductor brevis", "Adductor magnus", "Pectineus muscle", "Gracilis muscle", "Tensor fasciae latae",
+                  "Sartorius muscle", "Rectus femoris muscle", "Vastus lateralis muscle", "Vastus medialis muscle",
+                  "Vastus intermedius muscle", "Long head of biceps femoris", "Short head of biceps femoris",
+                  "Semitendinosus muscle", "Semimembranosus muscle", "Popliteus muscle", "Medial head of gastrocnemius",
+                  "Lateral head of gastrocnemius", "Soleus muscle", "Tibialis anterior muscle",
+                  "Tibialis posterior muscle", "Fibularis longus muscle", "Fibularis brevis muscle",
+                  "Extensor digitorum longus", "Extensor hallucis longus", "Flexor digitorum longus",
+                  "Flexor hallucis longus", "Calcaneal tendon"),
+    # wrist, forearm and elbow (163, 168): the right arm with every forearm prime mover, the biceps, brachialis,
+    # brachioradialis and triceps
+    "arm_mm": R("Scapula", "Clavicle", "Humerus", "Long head of biceps brachii", "Short head of biceps brachii",
+                "Brachialis muscle", "Brachioradialis muscle", "Coracobrachialis muscle", "Long head of triceps brachii",
+                "Lateral head of triceps brachii", "Medial head of triceps brachii", "Anconeus muscle", "Supinator",
+                "Superficial head of pronator teres", "Deep head of pronator teres", "Pronator quadratus",
+                "Flexor carpi radialis", "Humeral head of flexor carpi ulnaris", "Ulnar head of flexor carpi ulnaris",
+                "Palmaris longus muscle", "Extensor carpi radialis longus", "Extensor carpi radialis brevis",
+                "Humeral head of extensor carpi ulnaris", "Ulnar head of extensor carpi ulnaris"),
+    # the neck (164): skull, neck bones and both sides' neck muscles
+    "neck_mm": ["Atlas (C1)", "Axis (C2)", "Vertebra C3", "Vertebra C4", "Vertebra C5", "Vertebra C6", "Vertebra C7",
+                "Vertebra T1", "Vertebra T2", "Vertebra T3", "Manubrium of sternum", "Hyoid bone"]
+               + [n + s for s in (".l", ".r") for n in ("Clavicle", "First rib", "Scapula", "Sternocleidomastoid muscle",
+                                                       "Splenius capitis muscle", "Splenius colli muscle",
+                                                       "Descending part of trapezius muscle", "Scalenus anterior muscle",
+                                                       "Scalenus medius muscle", "Scalenus posterior muscle",
+                                                       "Levator scapulae", "Longus colli muscle", "Longus capitis muscle")],
+    # the spine and trunk (167): the whole spine, pelvis and ribcage with the abdominal wall and the back's columns
+    "trunk_mm": ["Sacrum", "Coccyx", "Manubrium of sternum", "Body of sternum", "Xiphoid process"]
+                + [n + s for s in (".l", ".r") for n in ("Hip bone", "Rectus abdominis muscle",
+                                                        "External abdominal oblique muscle",
+                                                        "Internal abdominal oblique muscle", "Quadratus lumborum muscle",
+                                                        "Iliocostalis lumborum muscle", "Iliocostalis thoracis muscle",
+                                                        "Longissimus thoracis muscle", "Spinalis thoracis muscle")],
+}
+MODELS.update(MOVES)
+MOVES_RENAME = {n: n[:-2] + " muscle" + n[-2:] for m in MOVES.values() for n in m
+                if n.endswith((".l", ".r")) and "muscle" not in n.lower()
+                and not re.match(r"^(Hip bone|Sacrum|Scapula|Clavicle|Humerus|First rib|Calcaneal tendon|Adductor longus|Tensor fasciae latae)", n)}
+
 for name, pat in PATTERNS.items():
     MODELS[name] = sorted(o.name for o in bpy.data.objects if o.type == "MESH" and re.match(pat, o.name)
                           and max(o.dimensions) > 0.005)
@@ -148,6 +196,12 @@ MODELS["foot"] += FOOT
 MODELS["hamstring"] += FOOT
 MODELS["neck"] += MODELS["head"] + [n for n in MODELS["spine"] if re.match(r"^(Atlas|Axis|Vertebra C|Vertebra T[1-6]$)", n)]
 MODELS["brain_arteries"] += [n for n in MODELS["brain"] if n.endswith(".l")]  # the left hemisphere it feeds
+MODELS["leg_mm"] += MODELS["leg"]
+MODELS["arm_mm"] += ["Radius.r", "Ulna.r"] + MODELS["hand"]
+MODELS["neck_mm"] += MODELS["head"]
+MODELS["trunk_mm"] += MODELS["spine"] + MODELS["chest"]
+for _m in MOVES:
+    MODELS[_m] = list(dict.fromkeys(MODELS[_m]))
 
 
 def tube_and_path(c):
@@ -205,6 +259,8 @@ for name, wanted in MODELS.items():
         o.data.transform(mw)
         o.delta_location, o.delta_rotation_euler, o.delta_scale = (0, 0, 0), (0, 0, 0), (1, 1, 1)
         o.matrix_world = mw.Identity(4)
+        if name in MOVES and o.name in MOVES_RENAME:
+            o.name = MOVES_RENAME[o.name]
         if name in DIAGNOSE and o.name in RENAME:
             o.name = RENAME[o.name]
     # (the atlas's "Cross Section X/Y/Z" cutting planes come along into some files; scenes skip them by name)

@@ -1,0 +1,501 @@
+"""Writes the sequels of fmt-types-148 ("6 basic movements of your shoulder, and a main muscle behind each", the
+channel's best follow rate), in exactly its format: three opposite pairs, each movement numbered "i/6", the joint
+really moving (keyed moves), its main mover lit in muscle colours with a label, and the closing grid of movement and
+main muscle. "A main mover" is the wording throughout: which muscle leads depends on position and load.
+
+    python scripts/moves_sequels_bank.py
+
+fmt-types-162 (banks/types/hip_moves.json): the hip. Model "leg_mm" (extracted for these videos with
+    scripts/extract_organ.py: the right leg's bones, the pelvis and lumbar spine, and every hip, knee and ankle mover).
+fmt-types-163 (banks/types/wrist_forearm_moves.json): the wrist and forearm. Model "arm_mm" (the right arm's bones and
+    its forearm movers, the biceps, brachialis and triceps).
+
+Adding a joint: extract its model (MOVES in scripts/extract_organ.py), write its lines and one move_show() per movement
+(swings() for the timing, view() for the camera, span() to hook each muscle, slide() to make room for the labels), give
+every shot a label place on empty background, then types_of(), item(), hook_copies() and a line in ITEMS. Keep the shot's
+"zoom" at 0.8 or more, or the push-in cuts the moving end off. A muscle whose bone turns under it needs swing_groups(), or
+it folds. A note's pin stays with the resting pose, so on a part that travels give the point where it ends up (BICEPS_PIN).
+
+Body coordinates (z up, -y front, the right side at -x), as fmt-types-148. Points were read from the extracted meshes
+(Blender, Dec 23, under the studio lock).
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from exp_habits_bank import CREAM, note  # noqa: E402
+from joints_shoulder_bank import BLUE, G_ON, G_REST, GLOW, NUM, hook_copies, n, tissue  # noqa: E402
+from value_b_bank import about, axes_json, compact, euler, frame_of, keys_t, limb, rot, track, xyz, X, Y, Z  # noqa: E402
+from wrist_moves_bank import HAND_ONLY, N as PALM, WRIST  # noqa: E402
+from writer_bank import BANK, CREDIT, pt, ty  # noqa: E402
+
+
+def glow_keys(parts, pts, peak):
+    """The main mover's wash, its strength following the movement's size (pts: [(t, degrees)], peak: full)."""
+    ks = [[round(t, 3), round(G_REST + (G_ON - G_REST) * min(1.0, abs(v) / peak), 3)] for t, v in pts]
+    return {"parts": parts, "color": GLOW, "keys": ks}
+
+
+def span(part, a, b, ga, gb):
+    """A muscle hooked between two groups: points a and b are body coordinates (no snapping), the muscle's vertices
+    past a follow group ga, past b group gb, and blend in between."""
+    return {"part": part, "from": {**xyz(a), "group": ga}, "to": {**xyz(b), "group": gb}}
+
+
+def swing_groups(origin, insertion, motion, end, lift=(0, 0, 0)):
+    """Two helper groups (moves with no parts) for a muscle whose bone turns a lot under it, for span(part, near origin,
+    near insertion, g, g + 1). Hooked to the bones themselves such a muscle folds, as its far end turns with the bone;
+    these only swing it: the origin stays (moved by `lift`), the insertion rides motion(t), the bone's 4x4 pose, and
+    the muscle keeps pointing from one to the other."""
+    o, i = np.array(origin, float), np.array(insertion, float)
+
+    def pose(t, far):
+        o_t, i_t = o + lift, (motion(t) @ [*i, 1.0])[:3]
+        a, b = (i - o) / np.linalg.norm(i - o), (i_t - o_t) / np.linalg.norm(i_t - o_t)
+        v, c = np.cross(a, b), a @ b
+        k = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+        r = np.eye(3) + k + k @ k / (1 + c)  # the smallest turn that takes a to b
+        return about(i, r, i_t - i) if far else about(o, r, o_t - o)
+    return [{"parts": [], "pivot": xyz(p), "keys": keys_t(lambda t, far=far: pose(t, far), end, p, np.eye(3))}
+            for far, p in ((False, o), (True, i))]
+
+
+def move_show(model, parts, orient, frame, moves, muscles, working, pts, peak, notes, pin, focus, zoom, chart_t,
+              **extra):
+    return {"model": model, "parts": parts, "orient": list(orient), "frame": frame, "moves": moves,
+            "pin": pin, "focus": focus, "zoom": zoom, "chart_t": chart_t,
+            "organ": {"tissue": tissue(muscles), "glow": [glow_keys(working, pts, peak)], "notes": notes}, **extra}
+
+
+def r4(v):
+    return [round(float(x), 4) for x in v]
+
+
+def view(yaw, pitch=0.0, tip=0.0):
+    """A show's "orient": the body turned by `yaw` (0 from the front, 90 from the right side, 180 from behind, -90 from
+    the left), then seen from `pitch` degrees above. `tip` swings the model about its left-right line first."""
+    return [round(v, 2) for v in euler(rot(X, pitch) @ rot(Z, yaw) @ rot(X, tip))]
+
+
+def slide(show, yaw, right, tip=0.0):
+    """The same shot with its subject moved `right` metres on screen (- is left), to make room for the labels."""
+    d = (rot(Z, yaw) @ rot(X, tip)).T @ np.array([right, 0.0, 0.0])
+    return {**show, "frame": [r4(np.array(c) - d) for c in show["frame"]], "focus": xyz(np.array(show["focus"]["xyz"]) - d)}
+
+
+def swings(rest, peak, starts=(0.3, 3.8), out=1.1, back=1.0):
+    """The movement as stops [(t, degrees)]: from `rest` to `peak` at each start (seconds after the shot's event),
+    holding there until it goes back for the next; the last one holds, so the muscle is at full glow while it's named."""
+    pts = [(0, rest)]
+    for t, nxt in zip(starts, [*starts[1:], None]):
+        pts += [(t, rest), (round(t + out, 2), peak)]
+        if nxt:
+            pts += [(round(nxt - back - 0.3, 2), peak), (round(nxt - 0.3, 2), rest)]
+    return pts
+
+
+def shifted(pts, rest):
+    """The same stops counted from the resting pose, so the glow is dim at rest and full at the far end."""
+    return [(t, v - rest) for t, v in pts]
+
+
+SEND = "Send this to your A&P study partner 💪"
+TAIL = {"goal": "study", "value": True, "flash_close": True, "caption_clear": True,
+        "speed": 1.1, "line_gap": 0.26, "type_tail": 0.2, "outro_seconds": 0.64, "end_seconds": 1.2}
+
+
+# ==================================================================================================== fmt-types-162
+PH_ILIO = "[iliopsoas](ˌɪliˌoʊsˈoʊəs)"
+PH_GMAX = "[gluteus maximus](ɡlˈuːtiəs mˈæksɪməs)"
+PH_GMED = "[gluteus medius](ɡlˈuːtiəs mˈiːdiəs)"
+PH_PIRI = "[piriformis](pˌɪɹɪfˈɔːɹmɪs)"
+PH_GMIN = "[minimus](mˈɪnɪməs)"
+
+
+def hip_lines():
+    return {
+        "flexion": [f"{n(1)}, flexion.", "Your thigh swings forward and up.",
+                    f"A main mover is the {PH_ILIO},", "deep in the front of your hip."],
+        "extension": [f"{n(2)}, extension.", "The opposite: your thigh swings back.",
+                      f"A main mover is the {PH_GMAX},", "the big muscle of your buttock."],
+        "abduction": [f"{n(3)}, abduction.", "Your leg lifts out to the side.",
+                      f"A main mover is the {PH_GMED},", "on the side of your hip."],
+        "adduction": [f"{n(4)}, adduction.", "The opposite: your leg comes back in.",
+                      "Main movers are the adductor muscles,", "like the adductor longus, on your inner thigh."],
+        "external": [f"{n(5)}, external rotation.", "Your thigh turns outward, so your bent leg swings in.",
+                     "Main movers include small deep muscles behind your hip,", f"like the {PH_PIRI}."],
+        "internal": [f"{n(6)}, internal rotation.", "The opposite: your thigh turns in, so your bent leg swings out.",
+                     f"Main movers are the front fibers of the gluteus medius and {PH_GMIN}."],
+    }
+
+
+# The right leg about the hip's ball, the knee bending at the middle of the thigh bone's far end.
+HIP, KNEE, _, LEG_F = limb("leg")
+ANKLE = np.array([-0.0755, 0.036, 0.08])  # the top of the talus
+FEMUR, PATELLA = "Femur.r", "Patella.r"
+FOOT = ["Talus.r", "Calcaneus.r", "Navicular bone.r", "Cuboid bone.r", "Medial cuneiform bone.r",
+        "Intermediate cuneiform bone.r", "Lateral cuneiform bone.r",
+        *[f"{k} metatarsal bone.r" for k in ("First", "Second", "Third", "Fourth", "Fifth")],
+        *[f"{p} phalanx of {k} finger of foot.r" for k in ("first", "second", "third", "fourth", "fifth")
+          for p in ("Proximal", "Middle", "Distal") if (p, k) != ("Middle", "first")]]
+SHIN = ["Tibia.r", "Fibula.r", *FOOT]
+LEG = [FEMUR, PATELLA, *SHIN]
+THIGH = [FEMUR, PATELLA]  # the leg cut at the knee, where the shin would only shrink the shot
+PELVIS = ["Hip bone.r", "Hip bone.l", "Sacrum", "Coccyx"]
+LUMBAR = [f"Vertebra L{i}" for i in range(1, 6)]
+PSOAS, ILIAC, GMAX = "Psoas major muscle.r", "Iliacus muscle.r", "Gluteus maximus muscle.r"
+GMED, GMIN = "Gluteus medius muscle.r", "Gluteus minimus muscle.r"
+ADDL, ADDB, ADDM = "Adductor longus.r", "Adductor brevis muscle.r", "Adductor magnus muscle.r"
+PIRI, QUADF, OBTI = "Piriformis muscle.r", "Quadratus femoris muscle.r", "Obturator internus muscle.r"
+GEMS = ["Superior gemellus muscle.r", "Inferior gemellus muscle.r"]
+
+
+def hip_moves(kind, pts, knee=None, parts=None, toes=0):
+    """The leg about the hip: kind "flex" (forward, + degrees), "out" (to the side, +) or "turn" (about its own length,
+    + inward). `knee`: stops of the knee's bend, which takes the shin and foot (and the kneecap half as far); `toes`:
+    how far the relaxed foot points."""
+    end = pts[-1][0]
+
+    def hip(t):
+        a = track(t, pts)
+        r = {"flex": lambda: rot(X, -a), "out": lambda: rot(Y, a), "turn": lambda: rot(LEG_F[:, 2], a)}[kind]()
+        return about(HIP, r)
+    if knee is None:
+        return [{"parts": parts or LEG, "pivot": xyz(HIP), "keys": keys_t(hip, end, HIP, np.eye(3))}]
+    out = [{"parts": [FEMUR], "pivot": xyz(HIP), "keys": keys_t(hip, end, HIP, np.eye(3))}]
+    for group, pivot, share in ((SHIN[:2], KNEE, 1.0), ([PATELLA], KNEE, 0.5), (FOOT, ANKLE, 1.0)):
+        def motion(t, share=share, foot=group is FOOT):
+            m = hip(t) @ about(KNEE, rot(LEG_F[:, 0], share * track(t, knee)))
+            return m @ about(ANKLE, rot(X, toes)) if foot else m
+        f = LEG_F if kind == "turn" else np.eye(3)
+        out.append({"parts": group, "pivot": xyz(pivot), "axes": axes_json(pivot, f), "keys": keys_t(motion, end, pivot, f)})
+    return out
+
+
+def hip_show(parts, orient, frame, moves, muscles, working, pts, peak, notes, pin, focus, zoom, chart_t, **extra):
+    return move_show("leg_mm", parts, orient, frame, moves, muscles, working, pts, peak, notes, pin, focus, zoom,
+                     chart_t, **{"clear_parts": [p for p in parts if p in LEG or p in PELVIS], **extra})
+
+
+# 1. flexion: the thigh swings forward and up, the knee bending (seen from the front and the inner side, the left hip
+#    bone left out, so the iliacus shows in the pelvis's bowl and the psoas beside the spine)
+H_FLEX = [(0, 0), (0.6, 0), (1.8, 78), (2.8, 78), (3.7, 32), (3.9, 32), (4.9, 78)]
+HIP_FLEX = hip_show(
+    ["Hip bone.r", "Sacrum", "Coccyx", *LUMBAR, *LEG, PSOAS, ILIAC], view(-48, 6),
+    [[-0.2, -0.42, 0.42], [0.06, 0.12, 1.15]],
+    hip_moves("flex", H_FLEX, knee=[(t, v * 80 / 78) for t, v in H_FLEX]),
+    [PSOAS, ILIAC], [PSOAS, ILIAC], H_FLEX, 78,
+    [note("ILIOPSOAS", ["L2", "END"], pt(PSOAS, [0.5, 0.0, 0.35]), [760, 660], CREAM)],
+    pt(PSOAS, [0.5, 0.2, 0.5]), xyz((-0.08, -0.05, 0.86)), 0.8, 1.8, clear_parts=["Hip bone.r", *LEG],
+    spans=[span(PSOAS, (-0.088, -0.02, 0.862), (-0.094, 0.02, 0.8), 0, 1),
+           span(ILIAC, (-0.09, -0.02, 0.862), (-0.094, 0.02, 0.8), 0, 1)])
+
+# 2. extension: from a little forward to 20 degrees back (seen from behind and the right side)
+H_EXT = swings(25, -20, (1.2, 4.6))
+HIP_EXT = hip_show(
+    [*PELVIS, *THIGH, GMAX], view(128, 6), [[-0.2, -0.16, 0.42], [0.1, 0.2, 1.02]],
+    hip_moves("flex", H_EXT, parts=THIGH), [GMAX], [GMAX], shifted(H_EXT, 25), 45,
+    [note("GLUTEUS\nMAXIMUS", ["L2", "END"], pt(GMAX, [0.4, 1.0, 0.5]), [780, 520], CREAM)],
+    xyz((-0.09, 0.09, 0.86)), xyz((-0.08, 0.05, 0.8)), 0.8, 1.8,
+    spans=[span(GMAX, (-0.06, 0.06, 0.86), (-0.118, 0.022, 0.77), 0, 1)])
+
+# 3. abduction: the leg lifts out to the side (seen from behind and the right side, where the gluteus medius sits)
+H_ABD = swings(0, 40, (0.8, 4.0))
+HIP_ABD = slide(hip_show(
+    [*PELVIS, *THIGH, GMED], view(150, 6), [[-0.36, -0.05, 0.42], [0.14, 0.1, 1.02]],
+    hip_moves("out", H_ABD, parts=THIGH), [GMED], [GMED], H_ABD, 40,
+    [note("GLUTEUS\nMEDIUS", ["L2", "END"], pt(GMED, [0.4, 0.6, 0.6]), [780, 440], CREAM)],
+    xyz((-0.125, 0.045, 0.93)), xyz((-0.12, 0.02, 0.84)), 0.9, 1.8,
+    spans=[span(GMED, (-0.115, 0.025, 0.885), (-0.138, 0.03, 0.852), 0, 1)]), 150, 0.02)
+
+# 4. adduction: the lifted leg comes back in (seen from the front); the adductor longus, brevis and magnus glow
+H_ADD = swings(40, 0, (1.3, 4.8))
+HIP_ADD = slide(hip_show(
+    [*PELVIS, *THIGH, ADDL, ADDB, ADDM], view(-14, 4), [[-0.36, -0.05, 0.42], [0.14, 0.1, 1.02]],
+    hip_moves("out", H_ADD, parts=THIGH), [ADDL, ADDB, ADDM], [ADDL, ADDB, ADDM], shifted(H_ADD, 40), 40,
+    [note("ADDUCTOR\nLONGUS", ["L2", "END"], pt(ADDL, [0.5, 0.0, 0.5]), [745, 1000], CREAM)],
+    xyz((-0.04, -0.03, 0.8)), xyz((-0.09, 0.0, 0.76)), 0.95, 1.8,
+    spans=[span(ADDL, (-0.02, -0.04, 0.8), (-0.088, -0.005, 0.73), 0, 1),
+           span(ADDB, (-0.025, -0.027, 0.81), (-0.09, -0.004, 0.77), 0, 1),
+           span(ADDM, (-0.025, 0.018, 0.77), (-0.085, 0.01, 0.7), 0, 1)]), -14, -0.07)
+
+# 5 and 6. rotation: the knee bent to 90 degrees when the shot opens (as 148's elbow), so the shin shows the thigh
+#    turning about its own length: outward swings the bent leg in, inward swings it out.
+BENT = [(0, 90)]
+H_ER = swings(0, -40, (1.8, 6.0))  # seen from behind, the shin toward us; the deep rotators glow
+HIP_ER = slide(hip_show(
+    ["Hip bone.r", "Sacrum", "Coccyx", *LEG, PIRI, *GEMS, OBTI, QUADF], view(155, 22),
+    [[-0.2, -0.05, 0.4], [0.06, 0.45, 1.0]],
+    hip_moves("turn", H_ER, knee=BENT, toes=45), [PIRI, *GEMS, OBTI, QUADF], [PIRI, *GEMS, OBTI, QUADF], H_ER, 40,
+    [note("PIRIFORMIS", ["L3", "END"], pt(PIRI, [0.5, 1.0, 0.5]), [320, 580], CREAM)],
+    pt(PIRI, [0.5, 1.0, 0.5]), xyz((-0.07, 0.03, 0.78)), 0.95, 1.8, clear_parts=LEG,
+    spans=[span(PIRI, (-0.075, 0.045, 0.885), (-0.122, 0.022, 0.86), 0, 1),
+           span(GEMS[0], (-0.07, 0.04, 0.862), (-0.112, 0.018, 0.855), 0, 1),
+           span(GEMS[1], (-0.075, 0.05, 0.845), (-0.112, 0.018, 0.845), 0, 1),
+           span(OBTI, (-0.065, 0.045, 0.85), (-0.11, 0.019, 0.847), 0, 1),
+           span(QUADF, (-0.07, 0.036, 0.82), (-0.105, 0.03, 0.815), 0, 1)]), 155, 0.06)
+
+H_IR = swings(0, 38, (2.0, 6.0))  # seen from the front and the right side; the gluteus medius and minimus glow
+HIP_IR = slide(hip_show(
+    ["Hip bone.r", "Sacrum", "Coccyx", *LEG, GMED, GMIN], view(76, 18), [[-0.3, -0.05, 0.4], [0.06, 0.45, 1.0]],
+    hip_moves("turn", H_IR, knee=BENT, toes=45), [GMED, GMIN], [GMED, GMIN], H_IR, 38,
+    [note("GLUTEUS MEDIUS\nAND MINIMUS", ["L2", "END"], pt(GMED, [0.4, 0.1, 0.4]), [335, 720], CREAM)],
+    xyz((-0.135, -0.005, 0.92)), xyz((-0.11, 0.15, 0.76)), 0.92, 1.8, clear_parts=LEG,
+    spans=[span(GMED, (-0.12, 0.02, 0.885), (-0.138, 0.028, 0.852), 0, 1),
+           span(GMIN, (-0.12, 0.005, 0.88), (-0.14, 0.016, 0.86), 0, 1)]), 76, 0.03)
+
+HIP_CHART = {"flexion": ["1/6 FLEXION", "Flexion", "iliopsoas"], "extension": ["2/6 EXTENSION", "Extension", "gluteus maximus"],
+             "abduction": ["3/6 ABDUCTION", "Abduction", "gluteus medius"],
+             "adduction": ["4/6 ADDUCTION", "Adduction", "the adductors"],
+             "external": ["5/6 EXTERNAL", "Ext. rotation", "deep rotators"],
+             "internal": ["6/6 INTERNAL", "Int. rotation", "gluteus medius,", "minimus"]}
+
+
+# where each yellow label's elbow sits (x, y) and which side of it the name runs (1 right, -1 left): always on empty
+# background, off the glowing muscle, the note boxes and the ANATOMY ACE mark
+HIP_PLACES = {"flexion": [[450, 400], -1], "extension": [[510, 790], -1], "abduction": [[522, 760], -1],
+              "adduction": [[553, 820], 1], "external": [[490, 430], -1], "internal": [[490, 540], -1]}
+
+
+def types_of(chart, lines, shows, places):
+    """The video's types: {name: [on-screen label, *closing chart rows]}, its spoken lines, its shows and its yellow
+    labels' places."""
+    return [{**ty(k, label, rows, "none", lines[k], shows[k]), "label_place": places[k]}
+            for k, (label, *rows) in chart.items()]
+
+
+def hip_types():
+    return types_of(HIP_CHART, hip_lines(), {"flexion": HIP_FLEX, "extension": HIP_EXT, "abduction": HIP_ABD,
+                                             "adduction": HIP_ADD, "external": HIP_ER, "internal": HIP_IR}, HIP_PLACES)
+
+
+# ==================================================================================================== fmt-types-163
+PH_CARPI = "[carpi](kˈɑːɹpˌaɪ)"
+PH_RAD = "[radialis](ɹˌeɪdiˈeɪlɪs)"
+PH_ULN = "[ulnaris](ʌlnˈɛɹɪs)"
+PH_SUP = "[supinator](sˈuːpᵻnˌeɪɾɚ)"
+PH_PQ = "[pronator quadratus](pɹˈoʊnˌeɪɾɚ kwɑːdɹˈeɪɾəs)"
+PH_TERES = "[teres](tˈɛɹiːz)"
+PH_PRON = "[pronator](pɹˈoʊnˌeɪɾɚ)"
+
+
+def wrist_lines():
+    return {
+        "flexion": [f"{n(1)}, wrist flexion.", "Your hand bends toward your palm.",
+                    f"Main movers are the flexor {PH_CARPI} muscles,", "on the front of your forearm."],
+        "extension": [f"{n(2)}, wrist extension.", "The opposite: your hand bends back.",
+                      f"Main movers are the extensor {PH_CARPI} muscles,", "on the back of your forearm."],
+        "radial": [f"{n(3)}, radial deviation.", "Your hand tips toward your thumb.",
+                   "Main movers are the thumb-side pair,", f"your flexor and extensor {PH_CARPI} {PH_RAD}, pulling together."],
+        "ulnar": [f"{n(4)}, [ulnar](ˈʌlnɚ) deviation.", "The opposite: your hand tips toward your pinky.",
+                  "Main movers are the pinky-side pair,", f"the flexor and extensor {PH_CARPI} {PH_ULN}."],
+        "supination": [f"{n(5)}, supination.", "Your forearm turns your palm up.",
+                       f"Main movers are the {PH_SUP} and your biceps,", "which is strongest when your elbow is bent."],
+        "pronation": [f"{n(6)}, [pronation](pɹoʊnˈeɪʃən).", "The opposite: your palm turns down.",
+                      f"A main mover is the {PH_PQ}, near your wrist,", f"helped by the {PH_PRON} {PH_TERES}."],
+    }
+
+
+# The right forearm and hand. Wrist bends turn the hand about the palm's own axes (scripts/wrist_moves_bank.py: the atlas
+# hand is curled and leans forward): about X for flexion (+ here) and extension, about the palm's normal N for the
+# deviations (+ toward the pinky). The forearm turns about the line from the radius's head to the ulna's head.
+CARPI = {"fcr": ["Flexor carpi radialis muscle.r"],
+         "fcu": ["Humeral head of flexor carpi ulnaris muscle.r", "Ulnar head of flexor carpi ulnaris muscle.r"],
+         "ecr": ["Extensor carpi radialis longus muscle.r", "Extensor carpi radialis brevis muscle.r"],
+         "ecu": ["Humeral head of extensor carpi ulnaris muscle.r", "Ulnar head of extensor carpi ulnaris muscle.r"]}
+FCR, FCU, ECR, ECU = CARPI["fcr"][0], CARPI["fcu"][0], CARPI["ecr"][0], CARPI["ecu"][0]
+ARM_BONES = ["Humerus.r", "Radius.r", "Ulna.r"]
+
+
+def wrist_show(which, yaw, right, moves, pts, peak, notes, pin, zoom=1.0, chart_t=1.8, **extra):
+    """Wrist shots: the forearm still, the hand moving; `which` names the CARPI muscles at work."""
+    ms = [m for k in which for m in CARPI[k]]
+    # each tendon bends over the wrist only: the forearm's above it, the hand's below
+    spans = [span(m, (-0.262, -0.014, 0.876), (-0.265, -0.022, 0.84), 0, 1) for m in ms]
+    return slide(move_show("arm_mm", [*ARM_BONES, *HAND_ONLY, *ms], view(yaw, 5), [[-0.36, -0.12, 0.69], [-0.17, 0.08, 1.12]], moves,
+                     ms, ms, pts, peak, notes, pin, xyz((-0.255, -0.01, 0.9)), zoom, chart_t,
+                     **{"spans": spans, "clear_parts": HAND_ONLY, **extra}), yaw, right)
+
+
+def wrist_moves(axis, pts):
+    return [{"parts": HAND_ONLY, "pivot": xyz(WRIST),
+             "keys": keys_t(lambda t: about(WRIST, rot(axis, track(t, pts))), pts[-1][0], WRIST, np.eye(3))}]
+
+
+# 1. flexion: seen from the front and the pinky side, where both flexor carpi muscles show
+W_FLEX = swings(0, 58, (1.1, 4.6))
+WRIST_FLEX = wrist_show(["fcr", "fcu"], -50, 0.028, wrist_moves(-X, W_FLEX), W_FLEX, 58,
+                        [note("FLEXOR\nCARPI RADIALIS", ["L2", "END"], pt(FCR, [0.5, 0.0, 0.6]), [300, 510], CREAM),
+                         note("FLEXOR\nCARPI ULNARIS", ["L2+0.3", "END"], pt(FCU, [0.6, 0.3, 0.5]), [300, 650], BLUE)],
+                        xyz((-0.236, -0.004, 1.0)))
+# 2. extension: seen from behind and the pinky side, where the extensor carpi muscles show
+W_EXT = swings(0, 50, (1.5, 5.0))
+WRIST_EXT = wrist_show(["ecr", "ecu"], -125, 0.02, wrist_moves(X, W_EXT), W_EXT, 50,
+                       [note("EXTENSOR\nCARPI RADIALIS", ["L2", "END"], pt(ECR, [0.3, 0.8, 0.6]), [300, 510], CREAM),
+                        note("EXTENSOR\nCARPI ULNARIS", ["L2+0.3", "END"], pt(ECU, [0.5, 1.0, 0.5]), [300, 650], BLUE)],
+                       xyz((-0.262, 0.03, 1.03)))
+# 3. radial deviation: seen from the front and the thumb side
+W_RAD = swings(0, -22, (1.6, 4.8, 7.4))
+WRIST_RAD = wrist_show(["fcr", "ecr"], 35, -0.035, wrist_moves(PALM, W_RAD), W_RAD, 22,
+                       [note("FLEXOR\nCARPI RADIALIS", ["L3", "END"], pt(FCR, [0.5, 0.0, 0.5]), [720, 510], CREAM),
+                        note("EXTENSOR\nCARPI RADIALIS", ["L3+0.3", "END"], pt(ECR, [0.0, 0.4, 0.5]), [720, 650], BLUE)],
+                       xyz((-0.236, -0.004, 1.0)))
+# 4. ulnar deviation: seen from behind and the pinky side
+W_ULN = swings(0, 34, (2.0, 5.0, 7.4))
+WRIST_ULN = wrist_show(["fcu", "ecu"], -155, -0.02, wrist_moves(PALM, W_ULN), W_ULN, 34,
+                       [note("FLEXOR\nCARPI ULNARIS", ["L3", "END"], pt(FCU, [1.0, 0.8, 0.5]), [720, 510], CREAM),
+                        note("EXTENSOR\nCARPI ULNARIS", ["L3+0.3", "END"], pt(ECU, [0.5, 1.0, 0.5]), [720, 650], BLUE)],
+                       xyz((-0.232, 0.03, 1.0)))
+
+# 5 and 6. the forearm turning, the elbow bent to 90 degrees: the ulna stays still, the radius and hand turn about it.
+#    The model's forearm keeps its hanging place and the UPPER ARM is bent up from it (so the turn is a plain turn about
+#    one line, no gimbal lock), then view(tip=-90) lays the forearm level again. In these shots' coordinates the forearm
+#    runs down -z, the upper arm along -y.
+_, ELBOW, _, ARM_F = limb("arm")
+R_HEAD, U_HEAD = np.array([-0.2378, 0.0283, 1.0896]), np.array([-0.2462, -0.0135, 0.8627])
+F_AXIS = (R_HEAD - U_HEAD) / np.linalg.norm(R_HEAD - U_HEAD)
+BICEPS = ["Long head of biceps brachii muscle.r", "Short head of biceps brachii muscle.r"]
+SUPI, PQ = "Supinator muscle.r", "Pronator quadratus muscle.r"
+PT = ["Superficial head of pronator teres muscle.r", "Deep head of pronator teres muscle.r"]
+
+
+def forearm_moves(pts, bend=90, upper=("Scapula.r", "Humerus.r")):
+    """Group 1 (the upper arm, the elbow bent by `bend`) and group 2 (the radius and hand, pronated by pts degrees about
+    the still ulna; 0 is palm up)."""
+    f = frame_of(ARM_F[:, 0], F_AXIS)
+    e = rot(ARM_F[:, 0], bend)
+    return [{"parts": list(upper), "pivot": xyz(ELBOW), "keys": [[0, *[round(v, 2) for v in euler(e)]]]},
+            {"parts": ["Radius.r", *HAND_ONLY], "pivot": xyz(U_HEAD), "axes": axes_json(U_HEAD, f),
+             "keys": keys_t(lambda t: about(U_HEAD, rot(F_AXIS, track(t, pts))), pts[-1][0], U_HEAD, f)}]
+
+
+TURN = 120
+# the biceps's belly where the bent-up arm carries it (a pin on the muscle itself would stay with the hanging arm)
+BICEPS_PIN = xyz((about(ELBOW, rot(ARM_F[:, 0], 90)) @ np.array([-0.2306, 0.011, 1.2112, 1.0]))[:3])
+F_SUP = swings(TURN, 0, (1.0, 4.8))
+FOREARM_SUP = move_show(
+    "arm_mm", ["Scapula.r", *ARM_BONES, *HAND_ONLY, SUPI, *BICEPS], view(90, 12, -90), [[-0.36, -0.36, 0.7], [-0.08, 0.08, 1.12]],
+    forearm_moves(F_SUP), [SUPI, *BICEPS], [SUPI, *BICEPS], shifted(F_SUP, TURN), TURN,
+    [note("BICEPS", ["L2+0.3", "END"], BICEPS_PIN, [740, 560], BLUE),
+     note("SUPINATOR", ["L2", "END"], pt(SUPI, [0.0, 0.3, 0.5]), [740, 700], CREAM)],
+    BICEPS_PIN, xyz((-0.22, -0.14, 0.935)), 0.95, 1.8,
+    spans=[span(SUPI, (-0.236, 0.05, 1.1), (-0.243, 0.03, 1.06), 0, 2),
+           *[span(b, (-0.215, 0.01, 1.14), (-0.232, 0.02, 1.066), 1, 2) for b in BICEPS]],
+    clear_parts=["Humerus.r", "Radius.r", "Ulna.r", *HAND_ONLY])
+
+# The pronator teres runs from the inner elbow to the middle of the radius, which turns 110 degrees under it: each head
+# swings on its own pair of helper groups (3 and 4, 5 and 6). The upper head's origin, on the humerus, also slides a
+# little when the upper arm is bent up.
+PT_ENDS = [((-0.1976, 0.0304, 1.1197), (-0.2629, 0.0158, 0.9908), (0, -0.0007, -0.0173)),
+           ((-0.2142, 0.0252, 1.0794), (-0.2621, 0.0151, 0.9954), (0, 0, 0))]
+F_PRO = swings(0, 110, (1.6, 5.2), out=1.4)
+FOREARM_PRO = move_show(
+    "arm_mm", [*ARM_BONES, *HAND_ONLY, PQ, *PT], view(-75, 16, -90), [[-0.36, -0.2, 0.7], [-0.12, 0.08, 1.12]],
+    [*forearm_moves(F_PRO, upper=("Humerus.r",)),
+     *[m for o, i, lift in PT_ENDS
+       for m in swing_groups(o, i, lambda t: about(U_HEAD, rot(F_AXIS, track(t, F_PRO))), F_PRO[-1][0], lift)]], [PQ, *PT], [PQ, *PT], F_PRO, 110,
+    [note("PRONATOR\nQUADRATUS", ["L2", "END"], pt(PQ, [0.6, 0.0, 0.5]), [300, 590], CREAM),
+     note("PRONATOR\nTERES", ["L3", "END"], xyz((-0.2243, 0.0028, 1.0639)), [610, 490], BLUE)],
+    pt(PQ, [0.5, 0.0, 0.5]), xyz((-0.24, 0.0, 0.91)), 0.78, 1.8,
+    spans=[span(PQ, (-0.248, -0.013, 0.897), (-0.262, -0.013, 0.897), 0, 2),
+           span(PT[0], *PT_ENDS[0][:2], 3, 4), span(PT[1], *PT_ENDS[1][:2], 5, 6)],
+    clear_parts=["Radius.r", "Ulna.r", *HAND_ONLY])
+
+WRIST_CHART = {"flexion": ["1/6 FLEXION", "Flexion", "flexor carpi group"],
+               "extension": ["2/6 EXTENSION", "Extension", "extensor carpi group"],
+               "radial": ["3/6 RADIAL", "Radial dev.", "carpi radialis pair"],
+               "ulnar": ["4/6 ULNAR", "Ulnar dev.", "carpi ulnaris pair"],
+               "supination": ["5/6 SUPINATION", "Supination", "supinator, biceps"],
+               "pronation": ["6/6 PRONATION", "Pronation", "pronator quadratus,", "teres"]}
+
+
+WRIST_PLACES = {"flexion": [[450, 400], -1], "extension": [[522, 400], -1], "radial": [[590, 400], 1],
+                "ulnar": [[590, 400], 1], "supination": [[540, 450], 1], "pronation": [[525, 1140], -1]}
+
+
+def wrist_types():
+    return types_of(WRIST_CHART, wrist_lines(), {
+        "flexion": WRIST_FLEX, "extension": WRIST_EXT, "radial": WRIST_RAD, "ulnar": WRIST_ULN,
+        "supination": FOREARM_SUP, "pronation": FOREARM_PRO}, WRIST_PLACES)
+
+
+# ==================================================================================================== the items
+OPENSTAX_MOVES = "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements"
+
+
+def item(n_id, joint, title_what, hook, hook_title, types, flash, grid_title, why, hashtags, sources, caption_first, who):
+    """A sequel in 148's exact shape; only the joint's words, shows and sources change."""
+    return {"id": n_id, "scene": "parts",
+            "for": who + " Three opposite pairs, each shown on a real 3D model with its main mover glowing and the joint "
+                         "moving; the closing grid (movement and main muscle) is the study sheet. They send it to their "
+                         "A&P study partner.",
+            "title": f"6 basic movements of your {title_what}, and a main muscle behind each",
+            "question": f"6 {joint} movements. Can you name the muscle behind each one?",
+            "hook": hook, "hook_title": hook_title, "intro": f"Here are the 6 movements of your {title_what}.",
+            "skip_intro": True, "flash": flash, "types": types, "outro": [SEND.rsplit(" ", 1)[0] + "."],
+            "grid_title": grid_title, "why": why, "hashtags": hashtags, "sources": sources, "credit": CREDIT,
+            "send": SEND, "music": "lofi-3", "caption_first": caption_first,
+            "caption_second": "Three pairs of opposite movements. Which muscle leads depends on position: these are main "
+                              "movers.",
+            "caption_extra": "Follow for the next one 👀", **TAIL}
+
+
+HIP_ITEM = ("hip_moves", item(
+    "fmt-types-162", "hip", "hip", "Six basic hip moves. Learn a main muscle behind each.", "6 HIP MOVEMENTS",
+    hip_types(), ["extension", "abduction", "adduction", "internal"],
+    "HIP MOVEMENTS AND THEIR MAIN MOVERS",
+    "Three pairs of opposite movements at the hip joint, with a main (prime) mover for each. Which muscle leads depends on "
+    "leg position and load. Flexion: the iliopsoas (psoas major and iliacus). Extension: the gluteus maximus (with the "
+    "hamstrings). Abduction: the gluteus medius (with the gluteus minimus). Adduction: the adductor group (adductor "
+    "longus, brevis and magnus). External (lateral) rotation: the deep lateral rotators such as the piriformis, with the "
+    "gluteus maximus. Internal (medial) rotation: the anterior fibers of the gluteus medius and minimus (with the tensor "
+    "fasciae latae). With the knee bent, external rotation of the thigh swings the foot inward, and internal rotation "
+    "swings it outward.",
+    ["#anatomy", "#hip", "#anatomyandphysiology", "#physicaltherapy", "#gymtok"],
+    ["https://teachmeanatomy.info/lower-limb/joints/hip-joint/",
+     "https://www.kenhub.com/en/library/anatomy/iliopsoas-muscle",
+     "https://www.kenhub.com/en/library/anatomy/piriformis-muscle"],
+    "Every way your hip moves, and a main muscle behind each one 💪",
+    "Gym-goers, physical-therapy, nursing and A&P students who have to name the hip's six movements and the muscle behind "
+    "each."))
+WRIST_ITEM = ("wrist_forearm_moves", item(
+    "fmt-types-163", "wrist and forearm", "wrist and forearm",
+    "Six wrist and forearm moves. Learn a main muscle behind each.", "6 WRIST AND FOREARM MOVES",
+    wrist_types(), ["flexion", "extension", "radial", "ulnar", "supination"],
+    "WRIST AND FOREARM MOVEMENTS AND THEIR MAIN MOVERS",
+    "Three pairs of opposite movements, with main (prime) movers for each. Which muscle leads depends on position and load. "
+    "Wrist flexion: the flexor carpi radialis and flexor carpi ulnaris (palmaris longus helps). Wrist extension: the "
+    "extensor carpi radialis longus and brevis and the extensor carpi ulnaris. Radial deviation (wrist abduction): the "
+    "flexor carpi radialis and extensor carpi radialis longus and brevis acting together. Ulnar deviation (wrist "
+    "adduction): the flexor carpi ulnaris and extensor carpi ulnaris acting together. Supination (palm up): the supinator "
+    "and the biceps brachii; the biceps is a powerful supinator mainly when the elbow is flexed. Pronation (palm down, the "
+    "radius crossing over the ulna): the pronator quadratus and the pronator teres. Supination and pronation happen at the "
+    "radioulnar joints, not the wrist.",
+    ["#anatomy", "#wrist", "#anatomyandphysiology", "#physicaltherapy", "#gymtok"],
+    ["https://teachmeanatomy.info/upper-limb/joints/wrist-joint/",
+     "https://teachmeanatomy.info/upper-limb/joints/radioulnar-joints/", OPENSTAX_MOVES],
+    "Every way your wrist and forearm move, and a main muscle behind each one 💪",
+    "Climbers and lifters, physical- and occupational-therapy, nursing and A&P students who have to name the wrist and "
+    "forearm movements and the muscle behind each."))
+
+# the hook montage: the same shots, pulled back and aimed so the joint and its yellow label sit under the big title
+hook_copies(HIP_ITEM[1], {"extension": (xyz((-0.121, 0.031, 0.8)), (-0.08, 0.04, 0.8), 1.45),
+                          "abduction": (xyz((-0.13, 0.03, 0.88)), (-0.1, 0.03, 0.8), 1.35),
+                          "adduction": (xyz((-0.05, -0.02, 0.76)), (-0.1, 0.0, 0.78), 1.35),
+                          "internal": (xyz((-0.13, 0.0, 0.88)), (-0.1, 0.1, 0.76), 1.45)}, True)
+hook_copies(WRIST_ITEM[1], {"flexion": (xyz((-0.2536, -0.0243, 0.905)), (-0.25, -0.04, 0.99), 1.8),
+                            "extension": (xyz((-0.2391, 0.0101, 0.905)), (-0.25, 0.0, 0.99), 1.8),
+                            "radial": (xyz((-0.2536, -0.0243, 0.905)), (-0.26, 0.0, 0.99), 1.8),
+                            "ulnar": (xyz((-0.2391, 0.0101, 0.905)), (-0.25, 0.0, 0.99), 1.8),
+                            "supination": (xyz((-0.2465, 0.06, 1.0)), (-0.22, -0.14, 0.93), 1.4)}, True)
+
+ITEMS = [HIP_ITEM, WRIST_ITEM]
+
+if __name__ == "__main__":
+    for file, q in ITEMS:
+        path = BANK / f"{file}.json"
+        path.write_text(compact(json.dumps([q], indent=1, ensure_ascii=False)) + "\n")
+        print(f"{path.relative_to(BANK.parent.parent)}: {q['id']} {q['title']}")
