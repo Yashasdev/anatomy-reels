@@ -33,8 +33,8 @@ class Patient(Person):
         self.push = 0.0
         full = store()["patient.bodyfull|co"].astype(float)
         nip = self.tail[self.ix["breast.L"]]
-        mid = full[(np.abs(full[:, 0]) < 0.012) & (full[:, 1] < 0) & (np.abs(full[:, 2] - (nip[2] - 0.005)) < 0.02)]
-        self.spot = np.array([0, mid[:, 1].min(), nip[2] - 0.005])   # skin over the lower half of the breastbone, at rest
+        mid = full[(np.abs(full[:, 0]) < 0.012) & (full[:, 1] < 0) & (np.abs(full[:, 2] - (nip[2] + 0.008)) < 0.02)]
+        self.spot = np.array([0, mid[:, 1].min(), nip[2] + 0.008])   # skin over the lower half of the breastbone, at rest
 
     def press(self, co, inner=False):
         """The chest under a push, in rest coordinates (his front is -y): deepest at the breastbone's lower half,
@@ -264,7 +264,7 @@ def kneel(p, knees_y, spread=0.12, x=0.0, toes=False, shin=None):
 KNEE_Z = 0.062
 
 
-def pushing(p, spot, knees_y=0.30, x=0.0, low="R", head_at=None, **kw):
+def pushing(p, spot, knees_y=0.30, x=0.0, low="R", head_at=None, back=0.0, **kw):
     """The CPR posture, solved: knees on the floor, hands stacked on spot, elbows locked, shoulders over the hands."""
     hands = hands_on(p, spot, low=low, **kw)
     La = {s: sum(np.linalg.norm(q) for q in (p.rest_arm(s)[1] - p.rest_arm(s)[0], p.rest_arm(s)[2] - p.rest_arm(s)[1])) for s in "LR"}
@@ -287,7 +287,7 @@ def pushing(p, spot, knees_y=0.30, x=0.0, low="R", head_at=None, **kw):
         for s in "LR":
             sh = P[p.ix[f"upperarm01.{s}"]]
             out.append((np.linalg.norm(hands[s][0] - sh) - La[s] * 0.996) * 40)
-            out.append((sh[1] - hands[s][0][1] + 0.0) * 6)
+            out.append((sh[1] - hands[s][0][1] - back) * 6)
             hip = P[p.ix[f"upperleg01.{s}"]]
             knee = np.array([x + (1 if s == "L" else -1) * 0.12, knees_y, KNEE_Z])
             out.append((np.linalg.norm(hip - knee) - thigh) * 40)
@@ -325,6 +325,48 @@ def _reset_keep(self):
 Person.reset_keep = _reset_keep
 
 
+FIST = {k: (62, 78, 45) for k in (2, 3, 4, 5)}
+LOOSE = {2: (22, 28, 14), 3: (28, 34, 16), 4: (32, 38, 18), 5: (34, 38, 18)}
+OPEN = {k: (2, 4, 2) for k in (2, 3, 4, 5)}
+POINT = {2: (0, 3, 2), 3: (66, 82, 45), 4: (70, 86, 45), 5: (70, 84, 45)}
+
+
+def running(p, lead="R", lean=16, hips_z=0.93, look=None):
+    """Mid-stride: one knee driving up, the other leg pushing off behind, opposite arm forward."""
+    back = "L" if lead == "R" else "R"
+    sx = 1 if lead == "L" else -1
+    tw = 9 * sx
+    p.trunk(rot(Z, -tw) @ rot(X, lean * 0.7), rot(Z, tw) @ rot(X, lean), rot(X, lean * 0.35), hips=(0, 0, hips_z))
+    p.aim_leg(lead, [0.03 * sx, -0.86, -0.42], [0.0, 0.42, -0.9], ([0, -0.95, 0.12], [0, -0.12, -0.95]))
+    p.aim_leg(back, [-0.02 * sx, 0.42, -0.9], [0, 0.72, -0.66], ([0, -0.28, -0.95], [0, 0.95, -0.28]))
+    for s, fwd in ((back, 1), (lead, -1)):
+        q = 1 if s == "L" else -1
+        if fwd > 0:
+            p.aim_arm(s, [q * 0.18, -0.50, -0.80], [-q * 0.22, -0.72, 0.62], ([-q * 0.2, -0.6, 0.75], [-q, 0, 0.1]))
+        else:
+            p.aim_arm(s, [q * 0.30, 0.72, -0.62], [q * 0.05, -0.55, -0.80], ([0, -0.7, -0.7], [-q, 0, 0.1]))
+        p.fingers(s, {k: (45, 55, 30) for k in (2, 3, 4, 5)}, 1, (24, 10, 20, 20))
+    if look is not None:
+        p.look(look)
+    return p
+
+
+def collapsing(p):
+    """Knees giving way: he sinks and tips over backwards to one side, a hand on his chest, the other arm out."""
+    p.trunk(rot(Y, 24) @ rot(X, -20), rot(Y, 40) @ rot(X, -12) @ rot(Z, -10), rot(Y, 58) @ rot(X, 14) @ rot(Z, -8), hips=(0, 0.10, 0.50))
+    p.leg("L", [0.20, -0.30, 0.075], ([0.25, -1, 0.0], [0, 0, -1]), bend=(-0.25, 0.9, -0.2))
+    p.leg("R", [-0.20, 0.02, 0.085], ([-0.4, -1, -0.12], [0, 0.1, -1]), bend=(0.5, 0.8, -0.2))
+    ch = p.at("spine02")
+    G, P = p.fk()
+    C = G[p.ix["spine02"]]
+    q = C @ (np.array([0.02, -0.135, 1.27]) - p.head[p.ix["spine02"]]) + P[p.ix["spine02"]]
+    p.arm("L", q + C @ np.array([0.085, -0.028, 0.0]), (C @ np.array([-0.95, -0.12, 0.25]), C @ np.array([0.05, 1, 0])), bend=C @ np.array([-0.6, -0.5, 0.9]))
+    p.fingers("L", {2: (18, 30, 18), 3: (18, 32, 18), 4: (18, 32, 18), 5: (18, 30, 18)}, 5, (14, 0, 10, 10))
+    p.aim_arm("R", [-0.80, 0.25, -0.12], [-0.72, -0.25, 0.10], ([-0.8, -0.3, 0.3], [-0.2, -0.3, -0.9]))
+    p.fingers("R", LOOSE, 7, (10, -10, 6, 8))
+    return p
+
+
 def posed(p):
     if hasattr(p, "posed"):
         return p.posed()
@@ -337,3 +379,478 @@ def posed(p):
         v[:, 2] = np.maximum(v[:, 2], 0.001)
         out[name] = v
     return out
+
+
+# --- inside the chest ---------------------------------------------------------------------------------------------------
+def fit(co):
+    """The atlas torso (Z-Anatomy, its own size) to this man at rest: notch under his notch, breastbone 1 cm under his skin,
+    spine inside his back."""
+    out = np.asarray(co, float).copy()
+    out[:, 0] *= 1.08
+    out[:, 1] = 0.82 * out[:, 1] - 0.0136
+    out[:, 2] = 1.430 + (out[:, 2] - 1.404) * 1.065
+    return out
+
+
+def fit_up(co):
+    """The same for everything above the notch: the neck stretches into his, the brain fills his skull."""
+    co = np.asarray(co, float)
+    lo = fit(co)
+    hi = np.stack([co[:, 0] * 0.90, 0.88 * co[:, 1] - 0.053, 1.605 + (co[:, 2] - 1.565) * 0.93], 1)
+    w = smooth((co[:, 2] - 1.404) / 0.146)[:, None]
+    return lo * (1 - w) + hi * w
+
+
+def ride(pt, co, press=True):
+    """Carry points inside him (rest coordinates) along with his spine, neck and head."""
+    G, P = pt.fk()
+    chain = ["spine02", "spine01", "neck01", "neck02", "neck03", "head"]
+    zs = np.array([pt.head[pt.ix[b]][2] for b in chain])
+    zs[0], zs[1] = -1.0, 1.30
+    c = pt.press(co) if press else co
+    j = np.clip(np.searchsorted(zs, co[:, 2]) - 1, 0, len(chain) - 1)
+    out = np.zeros_like(c)
+    pos = lambda k: (c - pt.head[pt.ix[chain[k]]]) @ G[pt.ix[chain[k]]].T + P[pt.ix[chain[k]]]  # noqa: E731
+    allp = np.stack([pos(k) for k in range(len(chain))])
+    nxt = np.minimum(j + 1, len(chain) - 1)
+    span = np.maximum(zs[nxt] - zs[j], 1e-6)
+    f = np.where(nxt > j, smooth((co[:, 2] - zs[j]) / span - 0.5 + 0.5 * (co[:, 2] - zs[j]) / span), 0.0)[:, None]
+    f = np.where(np.isfinite(f), f, 0)
+    n = np.arange(len(c))
+    out = allp[j, n] * (1 - f) + allp[nxt, n] * f
+    return out
+
+
+def atlas():
+    if not hasattr(atlas, "d"):
+        atlas.d = dict(np.load(OUT / "anatomy.npz"))
+    return atlas.d
+
+
+def polys(k):
+    d = atlas()
+    fc, fv = d[k + "|fc"], d[k + "|fv"]
+    st = np.cumsum(fc) - fc
+    return fc, fv, st
+
+
+HEART = ["Right atrium", "Right ventricle", "Left atrium", "Left ventricle", "Pulmonary trunk", "Ascending aorta", "Aortic arch",
+         "Superior vena cava", "Left pulmonary artery", "Right pulmonary artery", "Anterior interventricular artery",
+         "Right coronary artery", "Circumflex artery of heart", "Left coronary artery", "Inferior vena cava (thoracic part)"]
+VEINS = {"Superior vena cava", "Inferior vena cava (thoracic part)", "Left pulmonary artery", "Right pulmonary artery", "Pulmonary trunk"}
+
+
+def insides(pt, lungs=True, spine=True, brain=False, ribs="lr"):
+    """{name: (world vertices, polygon sizes, polygon vertices, kind)} for the anatomy, moving with the push."""
+    out, heap = {}, {}
+    d = atlas()
+    for k in sorted({q.rsplit("|", 1)[0] for q in d}):
+        model, name = k.split("|")
+        if "path" in name or not len(d[k + "|fc"]):
+            continue
+        if model == "chest":
+            if name.endswith((".l", ".r")) and name[-1] not in ribs:
+                continue
+            kind = "sternum" if ("sternum" in name or "Xiphoid" in name) else "cartilage" if "cartilage" in name else "bone"
+        elif model == "heart_vessels" and name in HEART:
+            kind = "vein" if name in VEINS else "aorta" if "ort" in name and "coronary" not in name else "coronary" if ("artery" in name) else "heart"
+        elif model == "lungs" and lungs and "lobe" in name:
+            kind = "lung"
+        elif model == "spine" and spine and ("Vertebra T" in name or "Vertebra C" in name or "(C" in name or "Vertebra L1" in name):
+            kind = "bone"
+        elif model == "brain" and brain and d[k + "|co"][:, 2].min() > 1.52:
+            kind = "brain"
+        else:
+            continue
+        co = d[k + "|co"]
+        place = fit_up if model in ("spine", "brain") else fit
+        group = {"brain": "brain", "bone": "spine" if model == "spine" else "ribs", "cartilage": "cartilage", "sternum": "sternum"}.get(kind, name)
+        heap.setdefault((group, kind), []).append((place(co), d[k + "|fc"], d[k + "|fv"]))
+    for (group, kind), ps in heap.items():
+        n = np.cumsum([0] + [len(q[0]) for q in ps])
+        co = np.concatenate([q[0] for q in ps])
+        out[group] = (ride(pt, co), np.concatenate([q[1] for q in ps]), np.concatenate([q[2] + m for q, m in zip(ps, n)]), kind, co)
+    return out
+
+
+def bloodway(pt):
+    """Blood's way from the left ventricle to the brain (world points): up the aorta, both carotids, into the brain."""
+    d = atlas()
+    asc = d["heart_vessels|Ascending aorta path|co"].astype(float)
+    arch = d["heart_vessels|Aortic arch path|co"].astype(float)
+    lv = np.array([[0.045, -0.035, 1.285], [0.032, -0.027, 1.303]])
+    ica = d["brain_arteries|Internal carotid artery.l|co"].astype(float)
+    ends = np.array([[0.024, -0.004, 1.488], [0.027, -0.002, 1.520], [0.026, -0.006, 1.555], [0.014, -0.012, 1.590], [0.012, -0.016, 1.606]])
+    tips = {"m": [[0.030, -0.020, 1.618], [0.046, 0.004, 1.640], [0.050, 0.030, 1.662]], "a": [[0.006, -0.040, 1.622], [0.006, -0.050, 1.655], [0.006, -0.020, 1.688]]}
+    out = {}
+    for s, q in (("l", 1), ("r", -1)):
+        i = 14 if q > 0 else 6
+        up = np.array([[0.020 if q > 0 else -0.012, -0.010, 1.405], [0.022 * q, -0.008, 1.440]])
+        for t, pts in tips.items():
+            path = np.concatenate([lv, asc, arch[:i], up, ends * [q, 1, 1], np.array(pts) * [q, 1, 1]])
+            out[s + t] = path
+    from scipy.interpolate import splev, splprep
+    res = {}
+    for k, p in out.items():
+        keep = np.r_[True, np.linalg.norm(np.diff(p, axis=0), axis=1) > 0.0015]
+        tck, _ = splprep(p[keep].T, s=0.00006, k=3)
+        c = np.array(splev(np.linspace(0, 1, 160), tck)).T
+        res[k] = ride(pt, fit_up(c))
+    return res
+
+
+# --- things on his skin ---------------------------------------------------------------------------------------------------
+def cast(v, t, origins, d):
+    """Where rays from origins along d first meet the triangles (v, t); returns points and face normals."""
+    a, e1, e2 = v[t[:, 0]], v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]
+    h = np.cross(d, e2)
+    det = np.einsum("ij,ij->i", e1, h)
+    ok = np.abs(det) > 1e-12
+    inv = np.where(ok, 1 / np.where(ok, det, 1), 0)
+    pts, nrm = [], []
+    fn = np.cross(e1, e2)
+    fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-15)
+    for o in origins:
+        s_ = o - a
+        u = inv * np.einsum("ij,ij->i", s_, h)
+        q = np.cross(s_, e1)
+        w = inv * (q @ d)
+        dist = inv * np.einsum("ij,ij->i", e2, q)
+        hit = ok & (u >= -1e-6) & (w >= -1e-6) & (u + w <= 1 + 1e-6) & (dist > 0)
+        if not hit.any():
+            pts.append([np.nan] * 3)
+            nrm.append([0, 0, 0])
+            continue
+        i = np.where(hit)[0][np.argmin(dist[hit])]
+        pts.append(o + d * dist[i])
+        n = fn[i]
+        nrm.append(n if n @ d < 0 else -n)
+    return np.array(pts), np.array(nrm)
+
+
+PADS = {"right": dict(x=-0.088, z=1.368, ang=-22, roll=12), "left": dict(x=0.128, z=1.225, ang=58, roll=-8)}
+
+
+def pads(pt):
+    """Both AED pads laid on his skin: under the right collarbone, and on his left side below the armpit."""
+    m = "patient.body"
+    rest_v = store()["patient.bodyfull|co"].astype(float)
+    m = "patient.bodyfull"
+    _, t = ring(m)
+    keep = (np.abs(rest_v[t].mean(1)[:, 0]) < 0.21) & (rest_v[t].mean(1)[:, 2] > 1.0) & (rest_v[t].mean(1)[:, 2] < 1.5)
+    t = t[keep]
+    out = {}
+    nu, nv = 15, 21
+    W, H, r = 0.092, 0.122, 0.022
+    for name, q in PADS.items():
+        d = rot(Z, q["ang"]) @ Y                       # looking into the body
+        c0 = np.array([q["x"], -0.02 if name == "left" else 0.0, q["z"]]) - d * 0.35
+        side = np.cross(Z, d)
+        side, up = side / np.linalg.norm(side), Z
+        R = rot(d, q["roll"])
+        side, up = R @ side, R @ up
+        U, V = np.meshgrid(np.linspace(-1, 1, nu), np.linspace(-1, 1, nv), indexing="ij")
+        # a rounded rectangle: pull the grid's corners in
+        x, y = U * W / 2, V * H / 2
+        cx, cy = np.maximum(np.abs(x) - (W / 2 - r), 0), np.maximum(np.abs(y) - (H / 2 - r), 0)
+        L = np.hypot(cx, cy)
+        f = np.where(L > 1e-9, np.minimum(1, r / np.maximum(L, 1e-9)), 1) if True else 1
+        k = np.maximum(cx, cy) / np.maximum(L, 1e-9)
+        k = np.where(L > 1e-9, k, 1)
+        x = np.sign(x) * (np.minimum(np.abs(x), W / 2 - r) + cx * k)
+        y = np.sign(y) * (np.minimum(np.abs(y), H / 2 - r) + cy * k)
+        o = c0 + x.ravel()[:, None] * side + y.ravel()[:, None] * up
+        p, n = cast(rest_v, t, o, d)
+        g = p.reshape(nu, nv, 3)
+        for _ in range(3):                                # a stiff-ish pad doesn't follow every bump
+            e = np.pad(g, ((1, 1), (1, 1), (0, 0)), mode="edge")
+            g = g * 0.5 + 0.125 * (e[2:, 1:-1] + e[:-2, 1:-1] + e[1:-1, 2:] + e[1:-1, :-2])
+        n = -d
+        base, top = g.reshape(-1, 3) + n * 0.0012, g.reshape(-1, 3) + n * 0.0034
+        out[name] = dict(base=ride(pt, base), top=ride(pt, top), nu=nu, nv=nv, uv=np.stack([U.ravel(), V.ravel()], 1) * 0.5 + 0.5,
+                         center=ride(pt, (g[nu // 2, nv // 2] + n * 0.004)[None])[0], out=G_of(pt) @ n)
+    return out
+
+
+def G_of(pt):
+    return pt.fk()[0][pt.ix["spine02"]]
+
+
+def wire(pt, start, end, verts, sag=0.004, n=60):
+    """A cable from a pad to the machine, lying on whatever is under it."""
+    from scipy.interpolate import splev, splprep
+    from scipy.spatial import cKDTree
+    a, b = np.asarray(start, float), np.asarray(end, float)
+    t = np.linspace(0, 1, n)
+    d = b - a
+    nrm = np.array([-d[1], d[0], 0]) / np.hypot(d[0], d[1])
+    xy = a[:2] + t[:, None] * d[:2] + (np.sin(t * math.pi) * 0.05 + np.sin(t * math.pi * 3) * 0.018)[:, None] * nrm[:2]
+    tree = cKDTree(verts[:, :2])
+    z = np.array([max([0.004] + [verts[j, 2] for j in tree.query_ball_point(q, 0.018)]) for q in xy]) + sag
+    z[0], z[-1] = a[2], b[2]
+    from scipy.ndimage import maximum_filter1d, gaussian_filter1d
+    z = np.maximum(gaussian_filter1d(maximum_filter1d(z, 5), 2.5), z)
+    z[0], z[-1] = a[2], b[2]
+    tck, _ = splprep(np.c_[xy, z].T, s=0.00002, k=3)
+    return np.array(splev(np.linspace(0, 1, 90), tck)).T
+
+
+def shot(at, width, az, el, lens=50, **kw):
+    """A camera framing `width` metres across at the point `at`, from az degrees round (0: his left side, facing the
+    rescuer; 90: beyond his head) and el degrees up."""
+    d = width * 16 / 9 / (2 * 12 / lens)
+    a, e = math.radians(az), math.radians(el)
+    eye = np.array(at, float) + d * np.array([math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)])
+    return dict(eye=eye.round(4).tolist(), at=list(at), lens=lens, **kw)
+
+
+# --- the storyboard ----------------------------------------------------------------------------------------------------
+def hook():
+    pt = Patient("closed")
+    collapsing(pt)
+    pt.put(0.0, 0.0, (-0.45, -1))
+    r = Person("rescuer")
+    r.face = {"body": "shout"}
+    r.put(-0.70, 2.05, (0.62, -1))
+    running(r, "L", lean=20, look=pt.world("head"))
+    return dict(people=[pt, r], cam=shot((0.02, 0.3, 0.55), 1.62, 6, 9, 50, fstop=5.6), wall=4.6)
+
+
+def check():
+    pt = lying("closed")
+    r = Person("rescuer")
+    r.face = {"body": "shout"}
+    x = 0.17
+    r.trunk(rot(X, 38), rot(X, 56), rot(X, 34) @ rot(Z, 8), hips=(x, 0.50, 0.45))
+    kneel(r, 0.33, x=x)
+    G, P = pt.fk()
+    for s, o in (("L", "R"), ("R", "L")):       # her left hand on his right... whichever shoulder is on that side
+        pass
+    for s, sh in (("L", "R"), ("R", "L")):
+        q = P[pt.ix[f"upperarm01.{sh}"]] + np.array([-0.01, 0, 0.0])
+        top = q + np.array([0, 0, 0.072])
+        f = [0.10 if s == "L" else -0.05, -0.95, -0.22]
+        r.arm(s, top + np.array([0.0, 0.085, 0.035]), (f, [0, 0.2, -1]), bend=((0.8 if s == "L" else -0.8), -0.2, 0.3))
+        r.fingers(s, {k: (16, 18, 10) for k in (2, 3, 4, 5)}, 5, (12, -12, 6, 6))
+    r.look(pt.world("head"))
+    return dict(people=[pt, r], cam=shot((0.20, 0.10, 0.36), 1.16, -26, 20, 50, fstop=5.6))
+
+
+def fingertip(p, s, finger, target, hand, bend, press=0.0, **kw):
+    """Place a hand so one fingertip touches target."""
+    w = np.asarray(target, float)
+    for _ in range(5):
+        p.arm(s, w, hand, bend=bend, **kw)
+        G, P = p.fk()
+        i = p.ix[f"finger{finger}-3.{s}"]
+        tip = P[i] + G[i] @ (p.tail[i] - p.head[i])
+        w = w + (np.asarray(target, float) - tip)
+    return p
+
+
+def phone():
+    """She sets her phone down by his head and taps the speaker on."""
+    pt = lying("closed")
+    r = Person("rescuer")
+    x = 0.40
+    at = np.array([0.70, -0.06, 0.0])
+    turn_ = -20
+    r.trunk(rot(Z, 14) @ rot(X, 52), rot(Z, 30) @ rot(X, 66), rot(Z, 34) @ rot(X, 58), hips=(x, 0.47, 0.46))
+    kneel(r, 0.32, x=x)
+    r.fingers("L", {2: (10, 14, 8), 3: (38, 50, 26), 4: (46, 56, 28), 5: (50, 56, 28)}, 0, (24, 16, 22, 20))
+    btn = at + rot(Z, turn_) @ np.array([0.017, -0.030, 0.016])
+    d = unit([0.30, -0.80, -0.55])
+    fingertip(r, "L", 2, btn, (d, [-0.25, -0.60, -0.78]), (0.9, -0.1, 0.5))
+    r.arm("R", [0.20, 0.10, 0.27], ([0.1, -0.95, -0.2], [0, 0.2, -1]), bend=(-0.9, -0.2, 0.3))
+    r.fingers("R", {k: (12, 16, 8) for k in (2, 3, 4, 5)}, 4, (10, -8, 6, 6))
+    r.look(at)
+    return dict(people=[pt, r], things=[dict(kind="phone", at=at.tolist(), turn=turn_)],
+                cam=shot((0.62, 0.0, 0.05), 0.46, 28, 44, 60, fstop=4.0, focus_at=at.tolist()))
+
+
+def call():
+    pt = lying("closed")
+    r = Person("rescuer")
+    x = 0.16
+    man = np.array([-1.25, 2.1, 1.2])
+    r.trunk(rot(Z, -8) @ rot(X, 4), rot(Z, -26) @ rot(X, 4), rot(Z, -62) @ rot(X, 2), hips=(x, 0.42, 0.485))
+    kneel(r, 0.32, x=x)
+    d = unit(np.array([-1.0, 0.42, 0.10]))
+    r.aim_arm("R", d + np.array([0, 0, -0.06]), d + np.array([0, 0, 0.02]), (d, [0, -0.35, -1]))
+    r.fingers("R", POINT, 0, (30, 22, 30, 25))
+    r.arm("L", [0.13, 0.04, 0.245], ([0.05, -0.95, -0.12], [0, 0.1, -1]), bend=(0.9, -0.2, 0.2))
+    r.fingers("L", {k: (12, 16, 8) for k in (2, 3, 4, 5)}, 4, (10, -8, 6, 6))
+    r.look(man)
+    b = Person("bystander")
+    b.put(-0.52, 2.15, (-0.45, 1))
+    running(b, "L", hips_z=0.915)
+    return dict(people=[pt, r, b], things=[dict(kind="phone", at=[0.66, -0.02, 0.0], turn=-24), dict(kind="cabinet", at=[-1.12, 3.95, 1.45])], wall=4.0,
+                cam=shot((-0.02, 0.2, 0.40), 1.42, 2, 13, 42, fstop=8))
+
+
+def hands():
+    """Top down: the see-through chest, the lower half of the breastbone lit, two hands landing on it."""
+    pt = lying("open")
+    r = Person("rescuer")
+    cpr(r, pt, back=0.17, knees_y=0.34)       # her weight not over them yet, so a camera above sees the hands
+    return dict(people=[pt, r], insides=insides(pt), window=dict(at=[0, -0.13, 1.290], r=[0.150, 0.150], soft=0.18, film=0.10, edge=0.25), target=1.0, spot_rest=dict(top=1.340, bottom=1.236),
+                cam=shot((0.055, 0.005, 0.20), 0.43, 0, 64, 60, fstop=16))
+
+
+def push(amount=0.0, shirt="open", who="rescuer", **kw):
+    pt = lying(shirt, **kw)
+    pt.push = amount
+    r = cpr(Person(who), pt)
+    return pt, r
+
+
+def push_side():
+    pt, r = push(0.55)
+    return dict(people=[pt, r], cam=shot((0.02, 0.17, 0.36), 1.20, 62, 9, 50, fstop=8))
+
+
+def inside():
+    """The cutaway: from his side, the body turned to glass, breastbone pressing the heart, blood to the brain."""
+    pt, r = push(1.0)
+    return dict(people=[pt, r], insides=insides(pt, brain=True, lungs=False, ribs="r"), blood=bloodway(pt), glass_shirt=True, squeeze=1, faint=0.16, lit_brain=1.0, window=dict(at=[0, -0.13, 1.42], r=[0.6, 0.40], soft=0.12, film=0.07, edge=0.35, back=9),
+                cam=shot((0.20, 0.0, 0.17), 0.98, 0, 7, 60, fstop=11))
+
+
+def along():
+    pt, r = push(0.25)
+    r.look([0.0, -1.6, 0.9])
+    return dict(people=[pt, r], cam=shot((0.05, 0, 0.28), 1.12, -4, 15, 50, fstop=8))
+
+
+def hands_up(p, x, y, face, lean=2, spread=0.30, height=0.10, look=None):
+    """Kneeling back with both palms up: nobody is touching him."""
+    p.put(x, y, face)
+    p.trunk(rot(X, -4), rot(X, lean), rot(X, 14), hips=(0, 0.19, 0.46))
+    kneel(p, 0.05)
+    for s, q in (("L", 1), ("R", -1)):
+        sh = p.at(f"upperarm01.{s}")
+        p.arm(s, sh + np.array([q * (spread - 0.18), -0.26, height]), ([q * 0.12, -0.10, 1], [q * -0.12, -1, -0.06]), bend=(q * -0.2, -0.4, 1))
+        p.fingers(s, {k: (6, 8, 5) for k in (2, 3, 4, 5)}, 6, (4, -14, 2, 2))
+    if look is not None:
+        p.look(look)
+    return p
+
+
+def aed():
+    pt = lying("open", arm="side")
+    r = hands_up(Person("rescuer"), -0.02, 0.50, (0, -1), look=(0.1, 0, 0.2))
+    b = hands_up(Person("bystander"), 0.80, 0.42, (-0.5, -1), look=(0.1, 0, 0.2), height=0.06)
+    return dict(people=[pt, r, b], things=[dict(kind="aed", at=[0.46, -0.50, 0.0], turn=18, shock=1), dict(kind="pads", lit=1.0)],
+                cam=shot((0.32, 0.10, 0.25), 1.66, -8, 22, 50, fstop=8))
+
+
+def swap():
+    pt = lying("open", arm="side")
+    pt.push = 0.3
+    b = cpr(Person("bystander"), pt)
+    r = Person("rescuer")
+    r.put(-0.60, 0.50, (0.55, -1))
+    r.trunk(rot(X, 6), rot(X, 24), rot(X, 26), hips=(0, 0.34, 0.27))
+    kneel(r, 0.0)
+    G, P = r.fk()
+    for s, q in (("L", 1), ("R", -1)):
+        k = P[r.ix[f"lowerleg01.{s}"]]
+        h = P[r.ix[f"upperleg01.{s}"]]
+        r.arm(s, k * 0.62 + h * 0.38 + np.array([0, 0.0, 0.105]), ([q * -0.15, -0.95, -0.28], [0, 0.1, -1]), bend=(q * -0.9, -0.3, 0.3))
+        r.fingers(s, LOOSE, 3, (12, 4, 8, 8))
+    m = Person("medic")
+    m.put(0.66, 1.65, (-0.45, -1))
+    running(m, "L", lean=10, hips_z=1.0, look=(0, 0, 0.3))
+    G, P = m.fk()
+    bag = m.stand[0] @ (P[m.ix["finger3-2.R"]]) + m.stand[1]
+    return dict(people=[pt, b, r, m], things=[dict(kind="pads", lit=0.0), dict(kind="aed", at=[0.62, -0.42, 0.0], turn=18), dict(kind="beacons"), dict(kind="bag", at=bag.round(4).tolist(), turn=20)],
+                wall=4.0, cam=shot((0.04, 0.25, 0.36), 1.78, -6, 15, 50, fstop=8), light=dict(key=120, world=0.14))
+
+
+SHOTS = {"0": hook, "1": check, "2a": phone, "2": call, "3": hands, "4": push_side, "4b": inside, "5": along, "6": aed, "7": swap}
+KIND_RGB = {"bone": (0.93, 0.9, 0.8), "sternum": (1.0, 0.8, 0.3), "cartilage": (0.8, 0.86, 0.9), "heart": (0.8, 0.2, 0.18),
+            "aorta": (0.9, 0.2, 0.15), "vein": (0.3, 0.35, 0.7), "coronary": (0.95, 0.75, 0.3), "lung": (0.85, 0.6, 0.6), "brain": (0.9, 0.7, 0.68)}
+
+
+def tri(fc, fv):
+    st = np.cumsum(fc) - fc
+    out = []
+    for n in np.unique(fc):
+        s = st[fc == n]
+        for k in range(1, n - 1):
+            out.append(np.stack([fv[s], fv[s + k], fv[s + k + 1]], 1))
+    return np.concatenate(out)
+
+
+def boxes(sc):
+    size = {"phone": (0.075, 0.155, 0.009), "aed": (0.27, 0.22, 0.09), "cabinet": (0.36, 0.16, 0.44)}
+    out = []
+    for t in sc.get("things", []):
+        if t["kind"] not in size:
+            continue
+        a, b, c = size[t["kind"]]
+        v = np.array([[x, y, z] for x in (-a / 2, a / 2) for y in (-b / 2, b / 2) for z in (0, c)]) @ rot(Z, t.get("turn", 0)).T + t["at"]
+        f = np.array([[0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5], [0, 4, 5], [0, 5, 1], [2, 3, 7], [2, 7, 6], [0, 2, 6], [0, 6, 4], [1, 5, 7], [1, 7, 3]])
+        out.append((v, f, (0.1, 0.8, 0.4)))
+    return out
+
+
+def export(name, sc, path):
+    """Everything render/cpr_scene.py needs for one picture: posed vertices, anatomy, pads, cables, camera, options."""
+    import json
+    d = {}
+    v = parts_of(sc)
+    for k, q in v.items():
+        d[f"mesh|{k}"] = q.astype(np.float32)
+    for k, (w, fc, fv, kind, r0) in (sc.get("insides") or {}).items():
+        d[f"in|{k}|{kind}|co"], d[f"in|{k}|{kind}|fc"], d[f"in|{k}|{kind}|fv"] = w.astype(np.float32), fc, fv
+        d[f"in|{k}|{kind}|rest"] = r0.astype(np.float32)
+    for k, q in (sc.get("blood") or {}).items():
+        d[f"blood|{k}"] = q.astype(np.float32)
+    things = sc.get("things", [])
+    if any(t["kind"] == "pads" for t in things):
+        pt = next(p for p in sc["people"] if p.who == "patient")
+        ps = pads(pt)
+        body = np.concatenate([v["patient.bodyfull"], v["patient.suit"]])
+        box = next((t for t in things if t["kind"] == "aed"), None)
+        for k, q in ps.items():
+            d[f"pad|{k}|base"], d[f"pad|{k}|top"], d[f"pad|{k}|uv"] = (q[z].astype(np.float32) for z in ("base", "top", "uv"))
+            if box:
+                port = np.array(box["at"]) + rot(Z, box.get("turn", 0)) @ np.array([-0.06 if k == "right" else -0.03, 0.115, 0.05])
+                d[f"wire|{k}"] = wire(pt, q["center"], port, body).astype(np.float32)
+        sc["pad_centers"] = {k: q["center"].round(4).tolist() for k, q in ps.items()}
+    heads = {}
+    for p in sc["people"]:
+        G, P = p.fk()
+        i = p.ix["head"]
+        M = np.eye(4)
+        M[:3, :3] = p.stand[0] @ G[i]
+        M[:3, 3] = p.stand[0] @ (P[i] - G[i] @ p.head[i]) + p.stand[1]
+        heads[p.who] = M.tolist()
+        for s in "LR":
+            i = p.ix[f"wrist.{s}"]
+            M = np.eye(4)
+            M[:3, :3] = p.stand[0] @ G[i]
+            M[:3, 3] = p.stand[0] @ (P[i] - G[i] @ p.head[i]) + p.stand[1]
+            heads[f"{p.who}.{s}"] = M.tolist()
+    spec = {k: q for k, q in sc.items() if k not in ("people", "insides", "blood")} | {"name": name, "bones": heads}
+    np.savez_compressed(path, spec=json.dumps(spec), **d)
+    return spec
+
+
+def parts_of(sc):
+    v = {}
+    for p in sc["people"]:
+        v.update(posed(p))
+    return v
+
+
+def quick(sc, path=None, cam=None, w=540, h=960):
+    from .cpr_pose import camera, draw_parts, floor, preview
+    c = cam or sc["cam"]
+    M = camera(np.array(c["eye"], float), np.array(c["at"], float), c["lens"], up=np.array(c.get("up", (0, 0, 1)), float))
+    parts = draw_parts(parts_of(sc))
+    if sc.get("insides"):
+        parts = [(v, t, (*c[:3], 0.25) if c == (0.88, 0.66, 0.54) else c) for v, t, c in parts]
+        parts += [(q[0], tri(q[1], q[2]), KIND_RGB[q[3]]) for q in sc["insides"].values()]
+    return preview(parts + boxes(sc) + [floor()], M, path, w, h)

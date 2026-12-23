@@ -105,6 +105,7 @@ class Person:
             left -= set(self.order)
         self.meshes = {k.split("|")[0].split(".")[1]: k.split("|")[0] for k in s if k.startswith(f"{who}.") and k.endswith("|co")}
         self.face = {}  # which variant's face meshes to use ("shout")
+        self.stand = (np.eye(3), np.zeros(3))  # where the finished figure is put: poses are worked out facing -y at x 0, y 0
         self.reset()
 
     # --- rest geometry
@@ -262,7 +263,7 @@ class Person:
         hd = G[self.ix["head"]]
         for s in "LR":
             p = P[self.ix[f"eye.{s}"]]
-            d = hd.T @ unit(np.asarray(target, float) - p)
+            d = hd.T @ unit(self.here(target) - p)
             yaw = np.clip(math.degrees(math.atan2(d[0], -d[1])), -28, 28)
             pit = np.clip(math.degrees(math.asin(np.clip(d[2], -1, 1))), -24, 18)
             self.g(f"eye.{s}", hd @ rot(Z, yaw) @ rot(X, -pit))
@@ -279,7 +280,34 @@ class Person:
         out = np.einsum("vij,vj->vi", M, co) + t
         if smooth:
             out = mush(mesh, co, out)
-        return out
+        return out @ self.stand[0].T + self.stand[1]
+
+    def put(self, x, y, face=(0, -1), z=0.0):
+        """Stand the finished figure at (x, y), facing the direction `face`."""
+        a = math.degrees(math.atan2(face[0], -face[1]))
+        self.stand = (rot(Z, a), np.array([x, y, z], float))
+        return self
+
+    def here(self, q):
+        """A world point in the figure's own pose space."""
+        return self.stand[0].T @ (np.asarray(q, float) - self.stand[1])
+
+    def world(self, n):
+        return self.stand[0] @ self.at(n) + self.stand[1]
+
+    def aim_leg(self, s, thigh, shin, foot=None):
+        a, b, c = self.rest_leg(s)
+        L1, L2 = np.linalg.norm(b - a), np.linalg.norm(c - b)
+        t, f = unit(thigh), unit(shin)
+        end = L1 * t + L2 * f
+        return self.leg(s, self.at(f"upperleg01.{s}") + end, foot, bend=f - np.dot(f, unit(end)) * unit(end) + 1e-6 * np.array([0, 1, 0]))
+
+    def aim_arm(self, s, upper, fore, hand, **kw):
+        a, b, c = self.rest_arm(s)
+        L1, L2 = np.linalg.norm(b - a), np.linalg.norm(c - b)
+        t, f = unit(upper), unit(fore)
+        end = L1 * t + L2 * f
+        return self.arm(s, self.at(f"upperarm01.{s}") + end, hand, bend=f - np.dot(f, unit(end)) * unit(end) + 1e-6 * np.array([0, -1, 0]), **kw)
 
 
 @lru_cache(None)
