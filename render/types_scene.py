@@ -22,6 +22,8 @@ its range, a ligament tearing, a kneecap sliding out. anatomy/types.py passes, p
                                        a strap (tendon, ligament) drawn between two points; it stretches between the
                                        groups its ends belong to
   "spans": [{"part", "from": P, "to": P}]  an atlas part hooked between two groups, so it stretches with them
+           (+ "ride": true for a muscle that swings far, over about 45 degrees: it rides its "from" group whole and is
+           only pulled toward "to", an exact blend. Two hooks in a row turn its middle twice, and it caves in)
   "tears": [{"part", "at": P, "normal": [x, y, z], "gap": m, "delay": s}]
                                        the part splits along a plane at the event (+ delay) and the halves pull apart
   "lit": [names]                       glow yellow for the whole type, so the eye finds them
@@ -297,8 +299,9 @@ class Show:
             o = self.parts[sp["part"]]
             (pa, ga), (pb, gb) = self.point(sp["from"]), self.point(sp["to"])
             o.parent = None
-            self.attach(o, 0)
-            self.hook(o, pa, pb, ga, gb)
+            ride = ga if sp.get("ride") else 0
+            self.attach(o, ride)
+            self.hook(o, pa, pb, ga, gb, ride)
         # tears: the intact part shows until the event, then its two halves
         self.tears = []
         for t in s.get("tears", []):
@@ -367,8 +370,8 @@ class Show:
             return self.parts[name], co
         return self.root, co
 
-    def hook(self, o, pa, pb, ga, gb):
-        """Vertices follow group ga near pa and gb near pb, blended in between."""
+    def hook(self, o, pa, pb, ga, gb, own=0):
+        """Vertices follow group ga near pa and gb near pb, blended in between (own: the group o is attached to)."""
         d = pb - pa
         for g, name, w in ((ga, "A", lambda s: 1 - s), (gb, "B", lambda s: s)):
             vg = o.vertex_groups.new(name=name)
@@ -376,8 +379,8 @@ class Show:
                 s = min(1.0, max(0.0, (v.co - pa).dot(d) / d.length_squared))
                 s = s * s * (3 - 2 * s)
                 vg.add([v.index], w(s), "REPLACE")
-            if g == 0:
-                continue  # the still part needs no hook: those vertices stay put
+            if g == own:
+                continue  # the object's own group (0, the still part) needs no hook: those vertices already follow it
             e = bpy.data.objects.new(o.name + ":hook" + name, None)
             scene.collection.objects.link(e)
             e.parent = self.groups[g]
