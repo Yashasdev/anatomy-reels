@@ -1,0 +1,2942 @@
+[
+ {
+  "id": "fmt-types-169",
+  "scene": "parts",
+  "for": "Everyone who'd want to be useful if someone collapsed: parents, babysitters, coaches, teachers, partners, adult children of aging parents, students in health classes. They send it to the person they'd want next to them if they collapsed (their partner, parents, roommates, teammates), and save it to come back to: six numbered steps that could save a life (protect).",
+  "experiment": {
+   "variable": "Minutes to Act #2: the numbered how-to (a save-and-send step video) on the 3D heart",
+   "compare_with": [
+    "fmt-types-50 (Minutes to Act #1, Top 5 emergencies: IG 2.1K at 7 days)"
+   ],
+   "hypothesis": "A step video people keep for an emergency gets saved and sent more than the ranked Top 5 did, even if it reaches fewer people.",
+   "judge": "Instagram at 1 and 3 days: saves and shares per person reached first, then follows per 1,000 views, then % watched."
+  },
+  "hold": true,
+  "title": "How to do CPR in 6 steps",
+  "question": "Have you ever taken a CPR class?",
+  "hook": "If someone collapses in front of you, this is what you do.",
+  "hook_title": "HOW TO DO CPR",
+  "skip_intro": true,
+  "intro": "Six steps.",
+  "flash": [
+   "check",
+   "hands",
+   "push",
+   "aed"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "thud",
+  "types": [
+   {
+    "name": "check",
+    "label": "STEP 1: CHECK",
+    "chart": [
+     "1 Check",
+     "tap, shout,",
+     "breathing normally?"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Step one: tap them and shout. No response?",
+     "Check their breathing. Gasping is not normal breathing."
+    ],
+    "show": {
+     "model": "heart_vessels",
+     "parts": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle",
+      "Pulmonary trunk",
+      "Ascending aorta",
+      "Aortic arch",
+      "Superior vena cava"
+     ],
+     "orient": [
+      -90,
+      0,
+      -90
+     ],
+     "frame": [
+      [
+       -0.06,
+       -0.13,
+       1.22
+      ],
+      [
+       0.1,
+       0.03,
+       1.4
+      ]
+     ],
+     "smooth": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle"
+     ],
+     "organ": {
+      "tissue": {
+       "Right atrium": "myocardium",
+       "Right ventricle": "myocardium",
+       "Left atrium": "myocardium",
+       "Left ventricle": "myocardium",
+       "Pulmonary trunk": "vein",
+       "Ascending aorta": "aorta",
+       "Aortic arch": "aorta",
+       "Superior vena cava": "vein"
+      },
+      "alpha": {
+       "Ascending aorta": 0.55,
+       "Aortic arch": 0.55
+      },
+      "also": [
+       {
+        "model": "chest",
+        "parts": [
+         "Body of sternum",
+         "Xiphoid process",
+         "Manubrium of sternum"
+        ],
+        "kind": "bone",
+        "alpha": 1.0,
+        "fade": [
+         [
+          -9,
+          1.0
+         ]
+        ]
+       }
+      ],
+      "tubes": [
+       {
+        "name": "LCA",
+        "path": "Left coronary artery path",
+        "r": [
+         0.0021,
+         0.002
+        ]
+       },
+       {
+        "name": "LAD",
+        "path": "Anterior interventricular artery path",
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       },
+       {
+        "name": "Cx",
+        "path": "Circumflex artery of heart path",
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       },
+       {
+        "name": "RCA",
+        "path": "Right coronary artery path",
+        "chains": [
+         0,
+         1,
+         4,
+         9
+        ],
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       }
+      ],
+      "heart": {
+       "parts": [
+        "Right atrium",
+        "Right ventricle",
+        "Left atrium",
+        "Left ventricle"
+       ],
+       "pivot": {
+        "xyz": [
+         0.025,
+         -0.03,
+         1.29
+        ]
+       },
+       "axis": [
+        [
+         0.012,
+         -0.02,
+         1.33
+        ],
+        [
+         0.06,
+         -0.065,
+         1.245
+        ]
+       ],
+       "ride": [
+        "LCA 0",
+        "LAD 0",
+        "LAD 1",
+        "LAD 2",
+        "LAD 3",
+        "LAD 4",
+        "LAD 5",
+        "Cx 0",
+        "Cx 1",
+        "Cx 2",
+        "Cx 3",
+        "Cx 4",
+        "Cx 5",
+        "RCA 0",
+        "RCA 1",
+        "RCA 4",
+        "RCA 9"
+       ],
+       "rhythm": [
+        [
+         -9,
+         99,
+         "vf"
+        ]
+       ],
+       "push": {
+        "parts": [
+         "Body of sternum",
+         "Xiphoid process",
+         "Manubrium of sternum"
+        ],
+        "by": [
+         0,
+         0.02,
+         0
+        ]
+       },
+       "vf_by": 0.0008,
+       "vf_shake": 0.0007,
+       "vf_parts": [
+        "Right ventricle",
+        "Left ventricle"
+       ],
+       "vf_rgb": [
+        0.0,
+        0.6,
+        1.0
+       ],
+       "wave_rgb": [
+        0.0,
+        0.6,
+        1.0
+       ],
+       "wave_glow": 1.4,
+       "wave_width": 0.035,
+       "vf_scale_tex": 30.0,
+       "vf_width": 0.02,
+       "vf_mask": [
+        9.0,
+        0.44
+       ],
+       "vf_glow": 4.0,
+       "cpr_glow": 3.0
+      },
+      "flows": [
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Aorta",
+        "path": {
+         "path": "Ascending aorta path"
+        },
+        "n": 10,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.08,
+        "open_end": true,
+        "ride": false
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Arch",
+        "path": {
+         "path": "Aortic arch path"
+        },
+        "n": 16,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.08,
+        "open_end": true,
+        "ride": false
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD0",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 0
+        },
+        "n": 14,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD2",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 2
+        },
+        "n": 14,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Cx0",
+        "path": {
+         "path": "Circumflex artery of heart path",
+         "chain": 0
+        },
+        "n": 16,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "RCA0",
+        "path": {
+         "path": "Right coronary artery path",
+         "chain": 0
+        },
+        "n": 20,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       }
+      ],
+      "notes": [
+       {
+        "place": [
+         540,
+         1165
+        ],
+        "text": "CHAOTIC SIGNALS\nNO PUMPING",
+        "when": [
+         0.3,
+         "E0"
+        ],
+        "pins": [
+         {
+          "part": "Left ventricle",
+          "at": [
+           0.6,
+           0.2,
+           0.35
+          ]
+         }
+        ],
+        "color": [
+         80,
+         215,
+         255
+        ]
+       },
+       {
+        "place": [
+         540,
+         1165
+        ],
+        "text": "NO NORMAL BREATHING?\nSTART CPR",
+        "when": [
+         "L1+0.2",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Left ventricle",
+          "at": [
+           0.6,
+           0.2,
+           0.35
+          ]
+         }
+        ],
+        "color": [
+         255,
+         110,
+         90
+        ]
+       }
+      ]
+     },
+     "pin": {
+      "part": "Left ventricle",
+      "at": [
+       0.7,
+       0.3,
+       0.4
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.02,
+       -0.065,
+       1.295
+      ]
+     },
+     "zoom": 1.4,
+     "flash_window": [
+      0.3,
+      1.3
+     ],
+     "chart_t": "L1"
+    }
+   },
+   {
+    "name": "call",
+    "label": "STEP 2: CALL 911",
+    "chart": [
+     "2 Call 911",
+     "and get an AED"
+    ],
+    "sound": "none",
+    "lines": [
+     "Step two: call [911](nˈaɪn wˈʌn wˈʌn), or point at someone and tell them to call.",
+     "Send someone for an AED, the machine that can shock the heart."
+    ],
+    "show": {
+     "model": "heart_vessels",
+     "parts": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle",
+      "Pulmonary trunk",
+      "Ascending aorta",
+      "Aortic arch",
+      "Superior vena cava"
+     ],
+     "orient": [
+      -90,
+      0,
+      -90
+     ],
+     "frame": [
+      [
+       -0.06,
+       -0.13,
+       1.22
+      ],
+      [
+       0.1,
+       0.03,
+       1.4
+      ]
+     ],
+     "smooth": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle"
+     ],
+     "organ": {
+      "tissue": {
+       "Right atrium": "myocardium",
+       "Right ventricle": "myocardium",
+       "Left atrium": "myocardium",
+       "Left ventricle": "myocardium",
+       "Pulmonary trunk": "vein",
+       "Ascending aorta": "aorta",
+       "Aortic arch": "aorta",
+       "Superior vena cava": "vein"
+      },
+      "alpha": {
+       "Ascending aorta": 0.55,
+       "Aortic arch": 0.55
+      },
+      "also": [
+       {
+        "model": "chest",
+        "parts": [
+         "Body of sternum",
+         "Xiphoid process",
+         "Manubrium of sternum"
+        ],
+        "kind": "bone",
+        "alpha": 1.0,
+        "fade": [
+         [
+          -9,
+          1.0
+         ]
+        ]
+       }
+      ],
+      "tubes": [
+       {
+        "name": "LCA",
+        "path": "Left coronary artery path",
+        "r": [
+         0.0021,
+         0.002
+        ]
+       },
+       {
+        "name": "LAD",
+        "path": "Anterior interventricular artery path",
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       },
+       {
+        "name": "Cx",
+        "path": "Circumflex artery of heart path",
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       },
+       {
+        "name": "RCA",
+        "path": "Right coronary artery path",
+        "chains": [
+         0,
+         1,
+         4,
+         9
+        ],
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       }
+      ],
+      "heart": {
+       "parts": [
+        "Right atrium",
+        "Right ventricle",
+        "Left atrium",
+        "Left ventricle"
+       ],
+       "pivot": {
+        "xyz": [
+         0.025,
+         -0.03,
+         1.29
+        ]
+       },
+       "axis": [
+        [
+         0.012,
+         -0.02,
+         1.33
+        ],
+        [
+         0.06,
+         -0.065,
+         1.245
+        ]
+       ],
+       "ride": [
+        "LCA 0",
+        "LAD 0",
+        "LAD 1",
+        "LAD 2",
+        "LAD 3",
+        "LAD 4",
+        "LAD 5",
+        "Cx 0",
+        "Cx 1",
+        "Cx 2",
+        "Cx 3",
+        "Cx 4",
+        "Cx 5",
+        "RCA 0",
+        "RCA 1",
+        "RCA 4",
+        "RCA 9"
+       ],
+       "rhythm": [
+        [
+         -9,
+         99,
+         "vf"
+        ]
+       ],
+       "push": {
+        "parts": [
+         "Body of sternum",
+         "Xiphoid process",
+         "Manubrium of sternum"
+        ],
+        "by": [
+         0,
+         0.02,
+         0
+        ]
+       },
+       "vf_by": 0.0008,
+       "vf_shake": 0.0007,
+       "vf_parts": [
+        "Right ventricle",
+        "Left ventricle"
+       ],
+       "vf_rgb": [
+        0.0,
+        0.6,
+        1.0
+       ],
+       "wave_rgb": [
+        0.0,
+        0.6,
+        1.0
+       ],
+       "wave_glow": 1.4,
+       "wave_width": 0.035,
+       "vf_scale_tex": 30.0,
+       "vf_width": 0.02,
+       "vf_mask": [
+        9.0,
+        0.44
+       ],
+       "vf_glow": 4.0,
+       "cpr_glow": 3.0
+      },
+      "flows": [
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Aorta",
+        "path": {
+         "path": "Ascending aorta path"
+        },
+        "n": 10,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.08,
+        "open_end": true,
+        "ride": false
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Arch",
+        "path": {
+         "path": "Aortic arch path"
+        },
+        "n": 16,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.08,
+        "open_end": true,
+        "ride": false
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD0",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 0
+        },
+        "n": 14,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD2",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 2
+        },
+        "n": 14,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Cx0",
+        "path": {
+         "path": "Circumflex artery of heart path",
+         "chain": 0
+        },
+        "n": 16,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "RCA0",
+        "path": {
+         "path": "Right coronary artery path",
+         "chain": 0
+        },
+        "n": 20,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       }
+      ],
+      "notes": [
+       {
+        "place": [
+         540,
+         1165
+        ],
+        "text": "NO BLOOD FLOWING",
+        "when": [
+         0.3,
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Ascending aorta",
+          "at": [
+           0.5,
+           0.0,
+           0.6
+          ]
+         }
+        ],
+        "color": [
+         255,
+         110,
+         90
+        ]
+       }
+      ]
+     },
+     "pin": {
+      "part": "Ascending aorta",
+      "at": [
+       0.4,
+       0.0,
+       0.8
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.02,
+       -0.065,
+       1.295
+      ]
+     },
+     "zoom": 1.4,
+     "chart_t": "L1"
+    }
+   },
+   {
+    "name": "hands",
+    "label": "STEP 3: HANDS ON",
+    "chart": [
+     "3 Hands on",
+     "center of the chest"
+    ],
+    "sound": "none",
+    "lines": [
+     "Step three: put the heel of your hand on the center of the chest,",
+     "on the lower half of the breastbone, other hand on top."
+    ],
+    "show": {
+     "model": "heart_vessels",
+     "parts": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle",
+      "Pulmonary trunk",
+      "Ascending aorta",
+      "Aortic arch",
+      "Superior vena cava"
+     ],
+     "orient": [
+      -90,
+      0,
+      -90
+     ],
+     "frame": [
+      [
+       -0.06,
+       -0.13,
+       1.22
+      ],
+      [
+       0.1,
+       0.03,
+       1.4
+      ]
+     ],
+     "smooth": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle"
+     ],
+     "organ": {
+      "tissue": {
+       "Right atrium": "myocardium",
+       "Right ventricle": "myocardium",
+       "Left atrium": "myocardium",
+       "Left ventricle": "myocardium",
+       "Pulmonary trunk": "vein",
+       "Ascending aorta": "aorta",
+       "Aortic arch": "aorta",
+       "Superior vena cava": "vein"
+      },
+      "alpha": {
+       "Ascending aorta": 0.55,
+       "Aortic arch": 0.55
+      },
+      "also": [
+       {
+        "model": "chest",
+        "parts": [
+         "Body of sternum",
+         "Xiphoid process",
+         "Manubrium of sternum"
+        ],
+        "kind": "bone",
+        "alpha": 1.0,
+        "fade": [
+         [
+          -9,
+          1.0
+         ]
+        ]
+       }
+      ],
+      "tubes": [
+       {
+        "name": "LCA",
+        "path": "Left coronary artery path",
+        "r": [
+         0.0021,
+         0.002
+        ]
+       },
+       {
+        "name": "LAD",
+        "path": "Anterior interventricular artery path",
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       },
+       {
+        "name": "Cx",
+        "path": "Circumflex artery of heart path",
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       },
+       {
+        "name": "RCA",
+        "path": "Right coronary artery path",
+        "chains": [
+         0,
+         1,
+         4,
+         9
+        ],
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       }
+      ],
+      "heart": {
+       "parts": [
+        "Right atrium",
+        "Right ventricle",
+        "Left atrium",
+        "Left ventricle"
+       ],
+       "pivot": {
+        "xyz": [
+         0.025,
+         -0.03,
+         1.29
+        ]
+       },
+       "axis": [
+        [
+         0.012,
+         -0.02,
+         1.33
+        ],
+        [
+         0.06,
+         -0.065,
+         1.245
+        ]
+       ],
+       "ride": [
+        "LCA 0",
+        "LAD 0",
+        "LAD 1",
+        "LAD 2",
+        "LAD 3",
+        "LAD 4",
+        "LAD 5",
+        "Cx 0",
+        "Cx 1",
+        "Cx 2",
+        "Cx 3",
+        "Cx 4",
+        "Cx 5",
+        "RCA 0",
+        "RCA 1",
+        "RCA 4",
+        "RCA 9"
+       ],
+       "rhythm": [
+        [
+         -9,
+         99,
+         "vf"
+        ]
+       ],
+       "push": {
+        "parts": [
+         "Body of sternum",
+         "Xiphoid process",
+         "Manubrium of sternum"
+        ],
+        "by": [
+         0,
+         0.02,
+         0
+        ]
+       },
+       "vf_by": 0.0008,
+       "vf_shake": 0.0007,
+       "vf_parts": [
+        "Right ventricle",
+        "Left ventricle"
+       ],
+       "vf_rgb": [
+        0.0,
+        0.6,
+        1.0
+       ],
+       "wave_rgb": [
+        0.0,
+        0.6,
+        1.0
+       ],
+       "wave_glow": 1.4,
+       "wave_width": 0.035,
+       "vf_scale_tex": 30.0,
+       "vf_width": 0.02,
+       "vf_mask": [
+        9.0,
+        0.44
+       ],
+       "vf_glow": 4.0,
+       "cpr_glow": 3.0
+      },
+      "flows": [
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Aorta",
+        "path": {
+         "path": "Ascending aorta path"
+        },
+        "n": 10,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.08,
+        "open_end": true,
+        "ride": false
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Arch",
+        "path": {
+         "path": "Aortic arch path"
+        },
+        "n": 16,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.08,
+        "open_end": true,
+        "ride": false
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD0",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 0
+        },
+        "n": 14,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD2",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 2
+        },
+        "n": 14,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Cx0",
+        "path": {
+         "path": "Circumflex artery of heart path",
+         "chain": 0
+        },
+        "n": 16,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "RCA0",
+        "path": {
+         "path": "Right coronary artery path",
+         "chain": 0
+        },
+        "n": 20,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       }
+      ],
+      "notes": [
+       {
+        "place": [
+         540,
+         1165
+        ],
+        "text": "BREASTBONE",
+        "when": [
+         0.3,
+         "L1"
+        ],
+        "pins": [
+         {
+          "part": "Body of sternum",
+          "at": [
+           0.5,
+           0.0,
+           0.75
+          ]
+         }
+        ],
+        "color": [
+         240,
+         228,
+         205
+        ]
+       },
+       {
+        "place": [
+         540,
+         1165
+        ],
+        "text": "LOWER HALF",
+        "when": [
+         "L1",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Body of sternum",
+          "at": [
+           0.5,
+           0.0,
+           0.3
+          ]
+         }
+        ],
+        "color": [
+         255,
+         170,
+         70
+        ]
+       }
+      ],
+      "hands": {
+       "at": {
+        "part": "Body of sternum",
+        "at": [
+         0.5,
+         0.0,
+         0.3
+        ]
+       },
+       "rot": [
+        0,
+        180,
+        0
+       ],
+       "size": 0.6,
+       "lift": [
+        0,
+        -0.05,
+        0.02
+       ],
+       "on": [
+        [
+         -9,
+         0.0
+        ],
+        [
+         "L1+0.2",
+         0.0
+        ],
+        [
+         "L1+0.7",
+         1.0
+        ],
+        [
+         99,
+         1.0
+        ]
+       ]
+      }
+     },
+     "pin": {
+      "part": "Right ventricle",
+      "at": [
+       0.5,
+       0.0,
+       0.4
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.02,
+       -0.065,
+       1.295
+      ]
+     },
+     "zoom": 1.4,
+     "chart_t": "L1+0.8"
+    }
+   },
+   {
+    "name": "push",
+    "label": "STEP 4: PUSH",
+    "chart": [
+     "4 Push",
+     "2+ inches,",
+     "100-120 a minute"
+    ],
+    "sound": "thud",
+    "lines": [
+     "Step four: push hard and fast, at least two inches deep,",
+     "[100 to 120](wˈʌn hˈʌndɹɪd tə wˈʌn hˈʌndɹɪd twˈɛnti) pushes a minute.",
+     "Let the chest come all the way back up after each push."
+    ],
+    "show": {
+     "model": "heart_vessels",
+     "parts": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle",
+      "Pulmonary trunk",
+      "Ascending aorta",
+      "Aortic arch",
+      "Superior vena cava"
+     ],
+     "orient": [
+      -90,
+      0,
+      -90
+     ],
+     "frame": [
+      [
+       -0.06,
+       -0.13,
+       1.22
+      ],
+      [
+       0.1,
+       0.03,
+       1.4
+      ]
+     ],
+     "smooth": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle"
+     ],
+     "organ": {
+      "tissue": {
+       "Right atrium": "myocardium",
+       "Right ventricle": "myocardium",
+       "Left atrium": "myocardium",
+       "Left ventricle": "myocardium",
+       "Pulmonary trunk": "vein",
+       "Ascending aorta": "aorta",
+       "Aortic arch": "aorta",
+       "Superior vena cava": "vein"
+      },
+      "alpha": {
+       "Ascending aorta": 0.55,
+       "Aortic arch": 0.55
+      },
+      "also": [
+       {
+        "model": "chest",
+        "parts": [
+         "Body of sternum",
+         "Xiphoid process",
+         "Manubrium of sternum"
+        ],
+        "kind": "bone",
+        "alpha": 1.0,
+        "fade": [
+         [
+          -9,
+          1.0
+         ]
+        ]
+       }
+      ],
+      "tubes": [
+       {
+        "name": "LCA",
+        "path": "Left coronary artery path",
+        "r": [
+         0.0021,
+         0.002
+        ]
+       },
+       {
+        "name": "LAD",
+        "path": "Anterior interventricular artery path",
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       },
+       {
+        "name": "Cx",
+        "path": "Circumflex artery of heart path",
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       },
+       {
+        "name": "RCA",
+        "path": "Right coronary artery path",
+        "chains": [
+         0,
+         1,
+         4,
+         9
+        ],
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       }
+      ],
+      "heart": {
+       "parts": [
+        "Right atrium",
+        "Right ventricle",
+        "Left atrium",
+        "Left ventricle"
+       ],
+       "pivot": {
+        "xyz": [
+         0.025,
+         -0.03,
+         1.29
+        ]
+       },
+       "axis": [
+        [
+         0.012,
+         -0.02,
+         1.33
+        ],
+        [
+         0.06,
+         -0.065,
+         1.245
+        ]
+       ],
+       "ride": [
+        "LCA 0",
+        "LAD 0",
+        "LAD 1",
+        "LAD 2",
+        "LAD 3",
+        "LAD 4",
+        "LAD 5",
+        "Cx 0",
+        "Cx 1",
+        "Cx 2",
+        "Cx 3",
+        "Cx 4",
+        "Cx 5",
+        "RCA 0",
+        "RCA 1",
+        "RCA 4",
+        "RCA 9"
+       ],
+       "rhythm": [
+        [
+         -9,
+         0.2,
+         "vf"
+        ],
+        [
+         0.2,
+         99,
+         "cpr"
+        ]
+       ],
+       "push": {
+        "parts": [
+         "Body of sternum",
+         "Xiphoid process",
+         "Manubrium of sternum"
+        ],
+        "by": [
+         0,
+         0.02,
+         0
+        ]
+       },
+       "vf_by": 0.0008,
+       "vf_shake": 0.0007,
+       "vf_parts": [
+        "Right ventricle",
+        "Left ventricle"
+       ],
+       "vf_rgb": [
+        0.0,
+        0.6,
+        1.0
+       ],
+       "wave_rgb": [
+        0.0,
+        0.6,
+        1.0
+       ],
+       "wave_glow": 1.4,
+       "wave_width": 0.035,
+       "vf_scale_tex": 30.0,
+       "vf_width": 0.02,
+       "vf_mask": [
+        9.0,
+        0.44
+       ],
+       "vf_glow": 4.0,
+       "cpr_glow": 3.0
+      },
+      "flows": [
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Aorta",
+        "path": {
+         "path": "Ascending aorta path"
+        },
+        "n": 10,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.08,
+        "open_end": true,
+        "ride": false
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Arch",
+        "path": {
+         "path": "Aortic arch path"
+        },
+        "n": 16,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.08,
+        "open_end": true,
+        "ride": false
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD0",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 0
+        },
+        "n": 14,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD2",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 2
+        },
+        "n": 14,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Cx0",
+        "path": {
+         "path": "Circumflex artery of heart path",
+         "chain": 0
+        },
+        "n": 16,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "RCA0",
+        "path": {
+         "path": "Right coronary artery path",
+         "chain": 0
+        },
+        "n": 20,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       }
+      ],
+      "notes": [
+       {
+        "place": [
+         540,
+         1165
+        ],
+        "text": "AT LEAST 2 INCHES",
+        "when": [
+         0.4,
+         "L1"
+        ],
+        "pins": [
+         {
+          "obj": "Hands"
+         }
+        ],
+        "color": [
+         255,
+         170,
+         70
+        ]
+       },
+       {
+        "place": [
+         540,
+         1165
+        ],
+        "text": "100-120 A MINUTE",
+        "when": [
+         "L1",
+         "L2"
+        ],
+        "pins": [
+         {
+          "obj": "Hands"
+         }
+        ],
+        "color": [
+         255,
+         170,
+         70
+        ]
+       },
+       {
+        "place": [
+         540,
+         1165
+        ],
+        "text": "LET THE CHEST\nCOME BACK UP",
+        "when": [
+         "L2",
+         "END"
+        ],
+        "pins": [
+         {
+          "part": "Body of sternum",
+          "at": [
+           0.5,
+           0.0,
+           0.3
+          ]
+         }
+        ],
+        "color": [
+         240,
+         228,
+         205
+        ]
+       }
+      ],
+      "hands": {
+       "at": {
+        "part": "Body of sternum",
+        "at": [
+         0.5,
+         0.0,
+         0.3
+        ]
+       },
+       "rot": [
+        0,
+        180,
+        0
+       ],
+       "size": 0.6,
+       "lift": [
+        0,
+        -0.05,
+        0.02
+       ],
+       "on": [
+        [
+         -9,
+         1.0
+        ]
+       ]
+      }
+     },
+     "pin": {
+      "part": "Right ventricle",
+      "at": [
+       0.5,
+       0.0,
+       0.4
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.02,
+       -0.065,
+       1.295
+      ]
+     },
+     "zoom": 1.4,
+     "flash_window": [
+      "L1",
+      "L1+1.0"
+     ],
+     "chart_t": "L1"
+    }
+   },
+   {
+    "name": "aed",
+    "label": "STEP 5: AED",
+    "chart": [
+     "5 Use the AED",
+     "follow its voice"
+    ],
+    "sound": "none",
+    "lines": [
+     "Step five: when the AED arrives, turn it on and follow its voice.",
+     "Pads on the bare chest. Nobody touches them during the shock.",
+     "Then start pushing again right away."
+    ],
+    "show": {
+     "model": "heart_vessels",
+     "parts": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle",
+      "Pulmonary trunk",
+      "Ascending aorta",
+      "Aortic arch",
+      "Superior vena cava"
+     ],
+     "orient": [
+      -90,
+      0,
+      -90
+     ],
+     "frame": [
+      [
+       -0.06,
+       -0.13,
+       1.22
+      ],
+      [
+       0.1,
+       0.03,
+       1.4
+      ]
+     ],
+     "smooth": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle"
+     ],
+     "organ": {
+      "tissue": {
+       "Right atrium": "myocardium",
+       "Right ventricle": "myocardium",
+       "Left atrium": "myocardium",
+       "Left ventricle": "myocardium",
+       "Pulmonary trunk": "vein",
+       "Ascending aorta": "aorta",
+       "Aortic arch": "aorta",
+       "Superior vena cava": "vein"
+      },
+      "alpha": {
+       "Ascending aorta": 0.55,
+       "Aortic arch": 0.55
+      },
+      "also": [
+       {
+        "model": "chest",
+        "parts": [
+         "Body of sternum",
+         "Xiphoid process",
+         "Manubrium of sternum"
+        ],
+        "kind": "bone",
+        "alpha": 1.0,
+        "fade": [
+         [
+          -9,
+          1.0
+         ]
+        ]
+       }
+      ],
+      "tubes": [
+       {
+        "name": "LCA",
+        "path": "Left coronary artery path",
+        "r": [
+         0.0021,
+         0.002
+        ]
+       },
+       {
+        "name": "LAD",
+        "path": "Anterior interventricular artery path",
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       },
+       {
+        "name": "Cx",
+        "path": "Circumflex artery of heart path",
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       },
+       {
+        "name": "RCA",
+        "path": "Right coronary artery path",
+        "chains": [
+         0,
+         1,
+         4,
+         9
+        ],
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       }
+      ],
+      "heart": {
+       "parts": [
+        "Right atrium",
+        "Right ventricle",
+        "Left atrium",
+        "Left ventricle"
+       ],
+       "pivot": {
+        "xyz": [
+         0.025,
+         -0.03,
+         1.29
+        ]
+       },
+       "axis": [
+        [
+         0.012,
+         -0.02,
+         1.33
+        ],
+        [
+         0.06,
+         -0.065,
+         1.245
+        ]
+       ],
+       "ride": [
+        "LCA 0",
+        "LAD 0",
+        "LAD 1",
+        "LAD 2",
+        "LAD 3",
+        "LAD 4",
+        "LAD 5",
+        "Cx 0",
+        "Cx 1",
+        "Cx 2",
+        "Cx 3",
+        "Cx 4",
+        "Cx 5",
+        "RCA 0",
+        "RCA 1",
+        "RCA 4",
+        "RCA 9"
+       ],
+       "rhythm": [
+        [
+         -9,
+         "L1+0.6",
+         "cpr"
+        ],
+        [
+         "L1+0.6",
+         "E1-0.35",
+         "vf"
+        ],
+        [
+         "E1-0.35",
+         "L2",
+         "still"
+        ],
+        [
+         "L2",
+         99,
+         "cpr_after"
+        ]
+       ],
+       "push": {
+        "parts": [
+         "Body of sternum",
+         "Xiphoid process",
+         "Manubrium of sternum"
+        ],
+        "by": [
+         0,
+         0.02,
+         0
+        ]
+       },
+       "vf_by": 0.0008,
+       "vf_shake": 0.0007,
+       "vf_parts": [
+        "Right ventricle",
+        "Left ventricle"
+       ],
+       "vf_rgb": [
+        0.0,
+        0.6,
+        1.0
+       ],
+       "wave_rgb": [
+        0.0,
+        0.6,
+        1.0
+       ],
+       "wave_glow": 1.4,
+       "wave_width": 0.035,
+       "vf_scale_tex": 30.0,
+       "vf_width": 0.02,
+       "vf_mask": [
+        9.0,
+        0.44
+       ],
+       "vf_glow": 4.0,
+       "cpr_glow": 3.0
+      },
+      "flows": [
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Aorta",
+        "path": {
+         "path": "Ascending aorta path"
+        },
+        "n": 10,
+        "v": [
+         [
+          -9,
+          0.03
+         ],
+         [
+          "L1+0.6",
+          0.03
+         ],
+         [
+          "L1+0.9",
+          0.0
+         ],
+         [
+          "L2",
+          0.0
+         ],
+         [
+          "L2+0.3",
+          0.03
+         ]
+        ],
+        "cpr_v": 0.08,
+        "open_end": true,
+        "ride": false
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Arch",
+        "path": {
+         "path": "Aortic arch path"
+        },
+        "n": 16,
+        "v": [
+         [
+          -9,
+          0.03
+         ],
+         [
+          "L1+0.6",
+          0.03
+         ],
+         [
+          "L1+0.9",
+          0.0
+         ],
+         [
+          "L2",
+          0.0
+         ],
+         [
+          "L2+0.3",
+          0.03
+         ]
+        ],
+        "cpr_v": 0.08,
+        "open_end": true,
+        "ride": false
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD0",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 0
+        },
+        "n": 14,
+        "v": [
+         [
+          -9,
+          0.03
+         ],
+         [
+          "L1+0.6",
+          0.03
+         ],
+         [
+          "L1+0.9",
+          0.0
+         ],
+         [
+          "L2",
+          0.0
+         ],
+         [
+          "L2+0.3",
+          0.03
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD2",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 2
+        },
+        "n": 14,
+        "v": [
+         [
+          -9,
+          0.03
+         ],
+         [
+          "L1+0.6",
+          0.03
+         ],
+         [
+          "L1+0.9",
+          0.0
+         ],
+         [
+          "L2",
+          0.0
+         ],
+         [
+          "L2+0.3",
+          0.03
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Cx0",
+        "path": {
+         "path": "Circumflex artery of heart path",
+         "chain": 0
+        },
+        "n": 16,
+        "v": [
+         [
+          -9,
+          0.03
+         ],
+         [
+          "L1+0.6",
+          0.03
+         ],
+         [
+          "L1+0.9",
+          0.0
+         ],
+         [
+          "L2",
+          0.0
+         ],
+         [
+          "L2+0.3",
+          0.03
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "RCA0",
+        "path": {
+         "path": "Right coronary artery path",
+         "chain": 0
+        },
+        "n": 20,
+        "v": [
+         [
+          -9,
+          0.03
+         ],
+         [
+          "L1+0.6",
+          0.03
+         ],
+         [
+          "L1+0.9",
+          0.0
+         ],
+         [
+          "L2",
+          0.0
+         ],
+         [
+          "L2+0.3",
+          0.03
+         ]
+        ],
+        "cpr_v": 0.05
+       }
+      ],
+      "notes": [
+       {
+        "place": [
+         540,
+         1165
+        ],
+        "text": "TURN IT ON\nFOLLOW ITS VOICE",
+        "when": [
+         0.3,
+         "L1"
+        ],
+        "pins": [
+         {
+          "obj": "AED"
+         }
+        ],
+        "color": [
+         140,
+         235,
+         120
+        ]
+       },
+       {
+        "place": [
+         540,
+         1165
+        ],
+        "text": "AED PADS",
+        "when": [
+         "L1",
+         "E1-0.35"
+        ],
+        "pins": [
+         {
+          "obj": "Pad 0"
+         },
+         {
+          "obj": "Pad 1"
+         }
+        ],
+        "color": [
+         140,
+         235,
+         120
+        ]
+       },
+       {
+        "place": [
+         540,
+         1165
+        ],
+        "text": "SHOCK: NOBODY\nTOUCHES THEM",
+        "when": [
+         "E1-0.35",
+         "L2"
+        ],
+        "pins": [
+         {
+          "obj": "Spark"
+         }
+        ],
+        "color": [
+         80,
+         215,
+         255
+        ]
+       },
+       {
+        "place": [
+         540,
+         1165
+        ],
+        "text": "PUSH AGAIN\nRIGHT AWAY",
+        "when": [
+         "L2",
+         "END"
+        ],
+        "pins": [
+         {
+          "obj": "Hands"
+         }
+        ],
+        "color": [
+         255,
+         170,
+         70
+        ]
+       }
+      ],
+      "hands": {
+       "at": {
+        "part": "Body of sternum",
+        "at": [
+         0.5,
+         0.0,
+         0.3
+        ]
+       },
+       "rot": [
+        0,
+        180,
+        0
+       ],
+       "size": 0.6,
+       "lift": [
+        0,
+        -0.05,
+        0.02
+       ],
+       "on": [
+        [
+         -9,
+         1.0
+        ],
+        [
+         "L1+0.45",
+         1.0
+        ],
+        [
+         "L1+0.7",
+         0.0
+        ],
+        [
+         "L2-0.25",
+         0.0
+        ],
+        [
+         "L2",
+         1.0
+        ],
+        [
+         99,
+         1.0
+        ]
+       ]
+      },
+      "shock": {
+       "on": 0.0,
+       "t": "E1-0.35",
+       "dur": 0.6,
+       "head": 0.007,
+       "bead": 0.003,
+       "trail": 0.09,
+       "strength": 12.0,
+       "rgb": [
+        0.2,
+        0.8,
+        1.0
+       ],
+       "pad": [
+        0.034,
+        0.046
+       ],
+       "box": {
+        "at": {
+         "xyz": [
+          -0.01,
+          -0.185,
+          1.345
+         ]
+        },
+        "size": [
+         0.05,
+         0.016,
+         0.038
+        ],
+        "tilt": [
+         0,
+         0,
+         15
+        ]
+       },
+       "pads": [
+        {
+         "at": {
+          "xyz": [
+           -0.072,
+           -0.105,
+           1.37
+          ]
+         },
+         "on": "L1+0.0",
+         "tilt": [
+          0,
+          0,
+          20
+         ],
+         "sag": [
+          -0.012,
+          0,
+          0
+         ]
+        },
+        {
+         "at": {
+          "xyz": [
+           0.118,
+           -0.03,
+           1.225
+          ]
+         },
+         "on": "L1+0.25",
+         "tilt": [
+          0,
+          0,
+          -25
+         ],
+         "sag": [
+          0,
+          0,
+          -0.02
+         ]
+        }
+       ],
+       "path": [
+        {
+         "xyz": [
+          -0.072,
+          -0.11,
+          1.37
+         ]
+        },
+        {
+         "xyz": [
+          -0.025,
+          -0.145,
+          1.335
+         ]
+        },
+        {
+         "xyz": [
+          0.035,
+          -0.1,
+          1.29
+         ]
+        },
+        {
+         "xyz": [
+          0.075,
+          -0.075,
+          1.255
+         ]
+        },
+        {
+         "xyz": [
+          0.118,
+          -0.036,
+          1.225
+         ]
+        }
+       ]
+      }
+     },
+     "pin": {
+      "xyz": [
+       -0.01,
+       -0.185,
+       1.345
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.02,
+       -0.065,
+       1.295
+      ]
+     },
+     "zoom": 1.4,
+     "flash_window": [
+      "E1-0.9",
+      "E1+0.1"
+     ],
+     "chart_t": "L0+1.0"
+    }
+   },
+   {
+    "name": "keep",
+    "label": "STEP 6: DON'T STOP",
+    "chart": [
+     "6 Don't stop",
+     "until help takes over"
+    ],
+    "sound": "none",
+    "lines": [
+     "Step six: don't stop until help takes over.",
+     "Getting tired? Swap with someone about every two minutes.",
+     "Trained in CPR? Add two breaths after every [30](θˈɜːɾi) pushes."
+    ],
+    "show": {
+     "model": "heart_vessels",
+     "parts": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle",
+      "Pulmonary trunk",
+      "Ascending aorta",
+      "Aortic arch",
+      "Superior vena cava"
+     ],
+     "orient": [
+      -90,
+      0,
+      -90
+     ],
+     "frame": [
+      [
+       -0.06,
+       -0.13,
+       1.22
+      ],
+      [
+       0.1,
+       0.03,
+       1.4
+      ]
+     ],
+     "smooth": [
+      "Right atrium",
+      "Right ventricle",
+      "Left atrium",
+      "Left ventricle"
+     ],
+     "organ": {
+      "tissue": {
+       "Right atrium": "myocardium",
+       "Right ventricle": "myocardium",
+       "Left atrium": "myocardium",
+       "Left ventricle": "myocardium",
+       "Pulmonary trunk": "vein",
+       "Ascending aorta": "aorta",
+       "Aortic arch": "aorta",
+       "Superior vena cava": "vein"
+      },
+      "alpha": {
+       "Ascending aorta": 0.55,
+       "Aortic arch": 0.55
+      },
+      "also": [
+       {
+        "model": "chest",
+        "parts": [
+         "Body of sternum",
+         "Xiphoid process",
+         "Manubrium of sternum"
+        ],
+        "kind": "bone",
+        "alpha": 1.0,
+        "fade": [
+         [
+          -9,
+          1.0
+         ]
+        ]
+       }
+      ],
+      "tubes": [
+       {
+        "name": "LCA",
+        "path": "Left coronary artery path",
+        "r": [
+         0.0021,
+         0.002
+        ]
+       },
+       {
+        "name": "LAD",
+        "path": "Anterior interventricular artery path",
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       },
+       {
+        "name": "Cx",
+        "path": "Circumflex artery of heart path",
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       },
+       {
+        "name": "RCA",
+        "path": "Right coronary artery path",
+        "chains": [
+         0,
+         1,
+         4,
+         9
+        ],
+        "r": [
+         0.0019,
+         0.0009
+        ],
+        "branch_r": [
+         0.0011,
+         0.0006
+        ]
+       }
+      ],
+      "heart": {
+       "parts": [
+        "Right atrium",
+        "Right ventricle",
+        "Left atrium",
+        "Left ventricle"
+       ],
+       "pivot": {
+        "xyz": [
+         0.025,
+         -0.03,
+         1.29
+        ]
+       },
+       "axis": [
+        [
+         0.012,
+         -0.02,
+         1.33
+        ],
+        [
+         0.06,
+         -0.065,
+         1.245
+        ]
+       ],
+       "ride": [
+        "LCA 0",
+        "LAD 0",
+        "LAD 1",
+        "LAD 2",
+        "LAD 3",
+        "LAD 4",
+        "LAD 5",
+        "Cx 0",
+        "Cx 1",
+        "Cx 2",
+        "Cx 3",
+        "Cx 4",
+        "Cx 5",
+        "RCA 0",
+        "RCA 1",
+        "RCA 4",
+        "RCA 9"
+       ],
+       "rhythm": [
+        [
+         -9,
+         99,
+         "cpr"
+        ]
+       ],
+       "push": {
+        "parts": [
+         "Body of sternum",
+         "Xiphoid process",
+         "Manubrium of sternum"
+        ],
+        "by": [
+         0,
+         0.02,
+         0
+        ]
+       },
+       "vf_by": 0.0008,
+       "vf_shake": 0.0007,
+       "vf_parts": [
+        "Right ventricle",
+        "Left ventricle"
+       ],
+       "vf_rgb": [
+        0.0,
+        0.6,
+        1.0
+       ],
+       "wave_rgb": [
+        0.0,
+        0.6,
+        1.0
+       ],
+       "wave_glow": 1.4,
+       "wave_width": 0.035,
+       "vf_scale_tex": 30.0,
+       "vf_width": 0.02,
+       "vf_mask": [
+        9.0,
+        0.44
+       ],
+       "vf_glow": 4.0,
+       "cpr_glow": 3.0
+      },
+      "flows": [
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Aorta",
+        "path": {
+         "path": "Ascending aorta path"
+        },
+        "n": 10,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.08,
+        "open_end": true,
+        "ride": false
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Arch",
+        "path": {
+         "path": "Aortic arch path"
+        },
+        "n": 16,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.08,
+        "open_end": true,
+        "ride": false
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD0",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 0
+        },
+        "n": 14,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "LAD2",
+        "path": {
+         "path": "Anterior interventricular artery path",
+         "chain": 2
+        },
+        "n": 14,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "Cx0",
+        "path": {
+         "path": "Circumflex artery of heart path",
+         "chain": 0
+        },
+        "n": 16,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       },
+       {
+        "kind": "blood",
+        "size": 0.0015,
+        "hz": 1.2,
+        "name": "RCA0",
+        "path": {
+         "path": "Right coronary artery path",
+         "chain": 0
+        },
+        "n": 20,
+        "v": [
+         [
+          -9,
+          0.0
+         ]
+        ],
+        "cpr_v": 0.05
+       }
+      ],
+      "notes": [
+       {
+        "place": [
+         540,
+         1165
+        ],
+        "text": "KEEP GOING",
+        "when": [
+         0.3,
+         "L1"
+        ],
+        "pins": [
+         {
+          "obj": "Hands"
+         }
+        ],
+        "color": [
+         255,
+         170,
+         70
+        ]
+       },
+       {
+        "place": [
+         540,
+         1165
+        ],
+        "text": "TIRED? SWAP\nEVERY 2 MINUTES",
+        "when": [
+         "L1",
+         "L2"
+        ],
+        "pins": [
+         {
+          "obj": "Hands"
+         }
+        ],
+        "color": [
+         255,
+         170,
+         70
+        ]
+       },
+       {
+        "place": [
+         540,
+         1165
+        ],
+        "text": "TRAINED?\n30 PUSHES, 2 BREATHS",
+        "when": [
+         "L2",
+         "END"
+        ],
+        "pins": [
+         {
+          "obj": "Hands"
+         }
+        ],
+        "color": [
+         240,
+         228,
+         205
+        ]
+       }
+      ],
+      "hands": {
+       "at": {
+        "part": "Body of sternum",
+        "at": [
+         0.5,
+         0.0,
+         0.3
+        ]
+       },
+       "rot": [
+        0,
+        180,
+        0
+       ],
+       "size": 0.6,
+       "lift": [
+        0,
+        -0.05,
+        0.02
+       ],
+       "on": [
+        [
+         -9,
+         1.0
+        ]
+       ]
+      }
+     },
+     "pin": {
+      "part": "Right ventricle",
+      "at": [
+       0.5,
+       0.0,
+       0.4
+      ]
+     },
+     "focus": {
+      "xyz": [
+       0.02,
+       -0.065,
+       1.295
+      ]
+     },
+     "zoom": 1.4,
+     "chart_t": "L1"
+    }
+   }
+  ],
+  "outro": [
+   "Send this to someone you'd want next to you."
+  ],
+  "end_seconds": 1.2,
+  "grid_title": "HOW TO DO CPR",
+  "speed": 1.2,
+  "line_gap": 0.28,
+  "type_tail": 0.2,
+  "caption_clear": true,
+  "why": "Hands-Only CPR for an adult who suddenly collapses, as the American Heart Association teaches it: call 911 and push hard and fast in the center of the chest (AHA Hands-Only CPR; 2025 AHA Guidelines for CPR and Emergency Cardiovascular Care). If someone is unresponsive and not breathing normally, or only gasping, call 911 (or have someone call) and get an AED, then start CPR. Hands: the heel of one hand on the lower half of the breastbone, in the center of the chest, the other hand on top. Push at least 2 inches (5 cm) deep at 100 to 120 compressions a minute, and let the chest come all the way back up between compressions (full recoil). Use an AED as soon as one is available: turn it on and follow its voice prompts; nobody touches the person during the shock; restart compressions right after the shock. Keep going until EMS or another trained rescuer takes over, or the person shows an obvious sign of life; with more than one rescuer, switch who pushes about every 2 minutes. Trained rescuers add rescue breaths: 30 compressions, then 2 breaths (AHA 2025; American Red Cross). Children, and people who drowned or overdosed, need rescue breaths too: another reason to take a class. On screen: the heart quivering (ventricular fibrillation, a common rhythm in cardiac arrest) and not pumping, then the hands pushing on the breastbone. Learn it hands-on in a Red Cross or AHA class.",
+  "hashtags": [
+   "#cpr",
+   "#firstaid",
+   "#emergency",
+   "#anatomy",
+   "#nursingstudent"
+  ],
+  "sources": [
+   "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines",
+   "https://cpr.heart.org/en/cpr-courses-and-kits/hands-only-cpr",
+   "https://www.redcross.org/take-a-class/cpr/performing-cpr/cpr-steps",
+   "https://www.redcross.org/take-a-class/resources/learn-first-aid/cardiac-arrest",
+   "https://www.heart.org/en/health-topics/cardiac-arrest/about-cardiac-arrest"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to someone you'd want next to you 🫀",
+  "music": "ambient-3",
+  "caption_first": "How to do CPR, if someone collapses in front of you:\n1. Check: make sure the scene is safe, then tap them and shout. No response, and not breathing normally (gasping doesn't count)?\n2. Call 911, or tell someone to, and send someone for an AED.\n3. Heel of one hand on the center of the chest (the lower half of the breastbone), other hand on top.\n4. Push hard and fast: at least 2 inches deep, 100 to 120 pushes a minute, and let the chest come all the way back up after each push.\n5. Use the AED as soon as it arrives: turn it on and follow its voice. Nobody touches them during the shock, then start pushing again right away.\n6. Don't stop until help takes over. Tired? Swap with someone about every 2 minutes.\nTrained in CPR? Add 2 breaths after every 30 pushes.",
+  "caption_second": "Learn hands-on CPR: a Red Cross or AHA class.\nNot medical advice. In an emergency, call 911.",
+  "caption_extra": "Minutes to Act #2",
+  "goal": "study"
+ }
+]
