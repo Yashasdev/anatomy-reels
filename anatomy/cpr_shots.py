@@ -748,7 +748,7 @@ def phone():
     r = Person("rescuer")
     x = 0.40
     at = np.array([0.70, -0.06, 0.0])
-    turn_ = -20
+    turn_ = 24
     r.trunk(rot(Z, 14) @ rot(X, 52), rot(Z, 30) @ rot(X, 66), rot(Z, 34) @ rot(X, 58), hips=(x, 0.47, 0.46))
     kneel(r, 0.32, x=x)
     r.fingers("L", {2: (10, 14, 8), 3: (38, 50, 26), 4: (46, 56, 28), 5: (50, 56, 28)}, 0, (24, 16, 22, 20))
@@ -759,14 +759,14 @@ def phone():
     r.fingers("R", {k: (12, 16, 8) for k in (2, 3, 4, 5)}, 4, (10, -8, 6, 6))
     r.look(at)
     return dict(people=[pt, r], things=[dict(kind="phone", at=at.tolist(), turn=turn_)],
-                cam=shot((0.62, 0.0, 0.05), 0.46, 28, 44, 60, fstop=4.0, focus_at=at.tolist()))
+                cam=shot((0.645, 0.01, 0.05), 0.40, 28, 46, 60, fstop=4.0, focus_at=at.tolist()))
 
 
 def call():
     pt = lying("closed")
     r = Person("rescuer")
     x = 0.16
-    man = np.array([-1.25, 2.1, 1.2])
+    man = np.array([-1.0, 2.1, 1.2])
     r.trunk(rot(Z, -8) @ rot(X, 4), rot(Z, -26) @ rot(X, 4), rot(Z, -62) @ rot(X, 2), hips=(x, 0.42, 0.485))
     kneel(r, 0.32, x=x)
     d = unit(np.array([-1.0, 0.42, 0.10]))
@@ -776,10 +776,10 @@ def call():
     r.fingers("L", {k: (12, 16, 8) for k in (2, 3, 4, 5)}, 4, (10, -8, 6, 6))
     r.look(man)
     b = Person("bystander")
-    b.put(-0.52, 2.15, (-0.45, 1))
+    b.put(-0.30, 2.15, (-0.40, 1))
     running(b, "L", hips_z=0.915)
-    return dict(people=[pt, r, b], things=[dict(kind="phone", at=[0.66, -0.02, 0.0], turn=-24), dict(kind="cabinet", at=[-1.12, 3.95, 1.45])], wall=4.0,
-                cam=shot((-0.02, 0.2, 0.40), 1.42, 2, 13, 42, fstop=8))
+    return dict(people=[pt, r, b], things=[dict(kind="phone", at=[0.50, -0.36, 0.0], turn=10), dict(kind="cabinet", at=[-0.98, 3.95, 1.02])], wall=4.0,
+                cam=shot((0.0, 0.2, 0.72), 1.72, 2, 9, 42, fstop=8))
 
 
 def hands():
@@ -787,7 +787,7 @@ def hands():
     pt = lying("open")
     r = Person("rescuer")
     cpr(r, pt, back=0.17, knees_y=0.34)       # her weight not over them yet, so a camera above sees the hands
-    return dict(people=[pt, r], insides=insides(pt), window=dict(at=[0, -0.13, 1.290], r=[0.150, 0.150], soft=0.18, film=0.10, edge=0.25), target=1.0, spot_rest=dict(top=1.340, bottom=1.236),
+    return dict(people=[pt, r], insides=insides(pt), window=dict(at=[0, -0.13, 1.290], r=[0.150, 0.150], soft=0.16, film=0.05, edge=0.22), target=1.0, spot_rest=dict(top=1.340, bottom=1.236),
                 cam=shot((0.055, 0.005, 0.20), 0.43, 0, 64, 60, fstop=16))
 
 
@@ -799,15 +799,15 @@ def push(amount=0.0, shirt="open", who="rescuer", **kw):
 
 
 def push_side():
-    pt, r = push(0.55)
-    return dict(people=[pt, r], cam=shot((0.02, 0.17, 0.36), 1.20, 62, 9, 50, fstop=8))
+    pt, r = push(1.0)
+    return dict(people=[pt, r], cam=shot((0.02, 0.17, 0.42), 1.24, 62, 9, 50, fstop=8))
 
 
 def inside():
     """The cutaway: from his side, the body turned to glass, breastbone pressing the heart, blood to the brain."""
     pt, r = push(1.0)
-    return dict(people=[pt, r], insides=insides(pt, brain=True, lungs=False, ribs="r"), blood=bloodway(pt), glass_shirt=True, squeeze=1, faint=0.16, lit_brain=1.0, window=dict(at=[0, -0.13, 1.42], r=[0.6, 0.40], soft=0.12, film=0.07, edge=0.35, back=9),
-                cam=shot((0.20, 0.0, 0.17), 0.98, 0, 7, 60, fstop=11))
+    return dict(people=[pt, r], insides=insides(pt, brain=True, lungs=False, ribs="r"), blood=bloodway(pt), glass_shirt=True, squeeze=1, faint=0.16, lit_brain=1.0, window=dict(at=[0, -0.13, 1.42], r=[0.6, 0.40], soft=0.12, film=0.045, edge=0.26, back=9), bald=["patient"],
+                hide=[f"patient.{k}" for k in ("eyes", "teeth", "tongue", "brows", "lashes", "hair")], cam=shot((0.19, 0.0, 0.25), 0.80, 0, 8, 60, fstop=11))
 
 
 def along():
@@ -833,9 +833,9 @@ def hands_up(p, x, y, face, lean=2, spread=0.30, height=0.10, look=None):
 def aed():
     pt = lying("open", arm="side")
     r = hands_up(Person("rescuer"), -0.02, 0.50, (0, -1), look=(0.1, 0, 0.2))
-    b = hands_up(Person("bystander"), 0.80, 0.42, (-0.5, -1), look=(0.1, 0, 0.2), height=0.06)
-    return dict(people=[pt, r, b], things=[dict(kind="aed", at=[0.46, -0.50, 0.0], turn=18, shock=1), dict(kind="pads", lit=1.0)],
-                cam=shot((0.32, 0.10, 0.25), 1.66, -8, 22, 50, fstop=8))
+    b = hands_up(Person("bystander"), 0.74, 0.44, (-0.5, -1), look=(0.1, 0, 0.2), height=0.06)
+    return dict(people=[pt, r, b], things=[dict(kind="aed", at=[0.40, -0.62, 0.0], turn=12, shock=1, lid=150), dict(kind="pads", lit=1.0)],
+                cam=shot((0.33, 0.02, 0.33), 1.62, -6, 28, 50, fstop=8))
 
 
 def swap():
@@ -853,12 +853,12 @@ def swap():
         r.arm(s, k * 0.62 + h * 0.38 + np.array([0, 0.0, 0.105]), ([q * -0.15, -0.95, -0.28], [0, 0.1, -1]), bend=(q * -0.9, -0.3, 0.3))
         r.fingers(s, LOOSE, 3, (12, 4, 8, 8))
     m = Person("medic")
-    m.put(0.66, 1.65, (-0.45, -1))
+    m.put(0.62, 2.1, (-0.42, -1))
     running(m, "L", lean=10, hips_z=1.0, look=(0, 0, 0.3))
     G, P = m.fk()
     bag = m.stand[0] @ (P[m.ix["finger3-2.R"]]) + m.stand[1]
     return dict(people=[pt, b, r, m], things=[dict(kind="pads", lit=0.0), dict(kind="aed", at=[0.62, -0.42, 0.0], turn=18), dict(kind="beacons"), dict(kind="bag", at=bag.round(4).tolist(), turn=20)],
-                wall=4.0, cam=shot((0.04, 0.25, 0.36), 1.78, -6, 15, 50, fstop=8), light=dict(key=120, world=0.14))
+                wall=9.0, cam=shot((0.06, 0.25, 0.60), 1.74, -5, 10, 50, fstop=8), light=dict(key=120, world=0.14))
 
 
 SHOTS = {"0": hook, "1": check, "2a": phone, "2": call, "3": hands, "4": push_side, "4b": inside, "5": along, "6": aed, "7": swap}

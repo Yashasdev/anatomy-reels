@@ -155,8 +155,8 @@ def asset(kind, name, end):
     return os.path.join(d, f[0]) if f else None
 
 
-SKIN = {"patient": dict(sat=0.86, val=0.98, rgb=(1.0, 0.94, 0.90)), "rescuer": dict(sat=0.92, val=1.12, rgb=(1.0, 0.97, 0.92)),
-        "bystander": dict(sat=0.9, val=0.86, rgb=(1.0, 0.93, 0.84)), "medic": dict(sat=0.9, val=0.95, rgb=(1.0, 0.95, 0.92))}
+SKIN = {"patient": dict(sat=1.12, val=0.80, rgb=(1.0, 0.95, 0.88)), "rescuer": dict(sat=1.08, val=1.02, rgb=(1.0, 0.96, 0.90)),
+        "bystander": dict(sat=1.05, val=0.78, rgb=(1.0, 0.94, 0.83)), "medic": dict(sat=1.10, val=0.82, rgb=(1.0, 0.95, 0.90))}
 
 
 def skin_mat(who, window=None):
@@ -170,20 +170,22 @@ def skin_mat(who, window=None):
     c = m.mix(1.0, c, t["rgb"], "MULTIPLY")
     blotch = m.noise(p, 22, 4)
     c = m.mix(m.rng(blotch, 0.45, 0.75, 0, 0.22), c, m.mix(1.0, c, (1.0, 0.78, 0.72), "MULTIPLY"))
+    mid = m.noise(p, 95, 4)
+    c = m.mix(m.rng(mid, 0.38, 0.72, 0.0, 0.26), c, m.mix(1.0, c, (0.86, 0.72, 0.64), "MULTIPLY"))
     fine = m.noise(p, 260, 3)
     c = m.mix(m.rng(fine, 0.35, 0.7, 0.0, 0.16), c, m.mix(1.0, c, (0.80, 0.70, 0.66), "MULTIPLY"))
-    shine = m.math("ADD", m.rng(m.noise(p, 60, 3), 0.3, 0.7, 0.44, 0.60), 0.0)
-    m.set(Base_Color=c, Roughness=shine, Specular_IOR_Level=0.42, Subsurface_Weight=0.10, Subsurface_Scale=0.006)
+    shine = m.math("ADD", m.rng(m.noise(p, 60, 3), 0.3, 0.7, 0.42, 0.66), 0.0)
+    m.set(Base_Color=c, Roughness=shine, Specular_IOR_Level=0.42, Subsurface_Weight=0.06, Subsurface_Scale=0.005)
     m.b.inputs["Subsurface Radius"].default_value = (1.0, 0.32, 0.16)
     m.bump(m.voronoi(p, 950), 0.22, 0.00025)
-    m.bump(m.noise(p, 420, 4), 0.25, 0.0004)
-    m.bump(m.noise(p, 70, 3), 0.18, 0.0012)
+    m.bump(m.noise(p, 420, 4), 0.32, 0.0005)
+    m.bump(m.noise(p, 120, 4), 0.30, 0.0012)
     if window:
-        see_through(m, p, window)
+        see_through(m, p, window, cavity=True)
     return m.m
 
 
-def see_through(m, p, w):
+def see_through(m, p, w, cavity=False):
     """A soft-edged window in the skin (rest coordinates: centre, radii), a glassy film left over it."""
     nt = m.nt
     c = m.xyz(p)
@@ -200,7 +202,16 @@ def see_through(m, p, w):
     nt.links.new(keep, mx.inputs[0])
     nt.links.new(clear.outputs[0], mx.inputs[1])
     nt.links.new(m.b.outputs[0], mx.inputs[2])
-    nt.links.new(mx.outputs[0], m.out.inputs["Surface"])
+    end = mx
+    if cavity:                       # the far wall, seen from inside through the window, is dark, not lit skin
+        dark = nt.nodes.new("ShaderNodeBsdfDiffuse")
+        dark.inputs[0].default_value = (0.055, 0.016, 0.016, 1)
+        inside = nt.nodes.new("ShaderNodeNewGeometry").outputs["Backfacing"]
+        end = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(m.math("MULTIPLY", inside, m.rng(c[1], w["at"][1] + 0.06, w["at"][1] + 0.09)), end.inputs[0])
+        nt.links.new(mx.outputs[0], end.inputs[1])
+        nt.links.new(dark.outputs[0], end.inputs[2])
+    nt.links.new(end.outputs[0], m.out.inputs["Surface"])
 
 
 SUITS = {  # top: a flat dye over the asset's folds; bottoms keep the denim photo, tinted
@@ -220,9 +231,18 @@ def cloth_mat(who, part):
     ao = m.image(d + "_ao.png", data=True)
     c = m.xyz(p)
     nz = m.noise(p, 14, 4)
+    vest = None
+    if who == "medic":                       # hi-vis bands round the chest, waist and arms, silver on yellow
+        band = lambda v, a, w: m.math("MULTIPLY", m.rng(v, a - w - 0.001, a - w + 0.001), m.rng(v, a + w + 0.001, a + w - 0.001))  # noqa: E731
+        trunk = m.rng(m.math("ABSOLUTE", c[0]), 0.215, 0.205)
+        hi = m.math("MULTIPLY", m.math("MAXIMUM", band(c[2], 1.30, 0.034), band(c[2], 1.13, 0.034)), trunk)
+        lo = m.math("MULTIPLY", m.math("MAXIMUM", band(c[2], 1.30, 0.016), band(c[2], 1.13, 0.016)), trunk)
+        vest = (hi, lo)
     top = m.mix(1.0, s["top"], m.mix(m.rng(nz, 0.3, 0.7), (0.90, 0.90, 0.90), (1.06, 1.06, 1.06)), "MULTIPLY")
     thread = m.noise(m.scaled(p, (1, 1, 0.25)), 1500, 2)
     top = m.mix(m.rng(thread, 0.35, 0.65, 0, 0.35), top, m.mix(1.0, top, (0.72, 0.72, 0.74), "MULTIPLY"))
+    if vest:
+        top = m.mix(vest[1], m.mix(vest[0], top, (0.62, 0.85, 0.03)), (0.80, 0.82, 0.84))
     pants = m.hsv(photo, 0.5, s["pants"]["sat"], s["pants"]["val"])
     if part == "suit":     # one mesh: the shirt is everything above the belt, and the sleeves
         up = m.math("MAXIMUM", m.rng(c[2], s["split"] - 0.002, s["split"] + 0.002), m.rng(m.math("ABSOLUTE", c[0]), 0.29, 0.30))
@@ -283,7 +303,10 @@ def person_material(name):
     if kind == "shoes":
         k = p["shoes"]
         m = Mat(f"shoes {who}")
-        m.set(Base_Color=m.image(asset("clothes", k, "diffuse.png")), Roughness=0.55, Specular_IOR_Level=0.35)
+        c = m.image(asset("clothes", k, "diffuse.png"))
+        if who == "rescuer":                                  # the asset's bright pattern becomes a plain light gray sneaker
+            c = m.mix(m.rng(m.hsv(c, 0.5, 0.0, 1.0), 0.0, 0.5), (0.30, 0.31, 0.33), (0.70, 0.70, 0.68))
+        m.set(Base_Color=c, Roughness=0.55, Specular_IOR_Level=0.35)
         nm = asset("clothes", k, "normal.png")
         if nm:
             m.normal_map(nm, 1.0)
@@ -418,7 +441,7 @@ def place_people(z, s):
         o.hide_render = o.hide_viewport = False
         shown.add(name)
     for n, o in PEOPLE.items():
-        if n not in shown:
+        if n not in shown or n in s.get("hide", []):
             o.hide_render = o.hide_viewport = True
 
 
@@ -440,14 +463,24 @@ def mesh(name, verts, faces, mat=None, smooth=False):
 
 
 def studio_room(spec):
-    """A gray studio sweep, like the channel's backdrop, with a real floor under it: matte, faintly reflective."""
+    """A gray studio sweep, like the channel's backdrop, with a real floor under it: big matte tiles, faintly reflective."""
     m = Mat("floor")
     tc = m.nt.nodes.new("ShaderNodeTexCoord").outputs["Object"]
-    c = m.mix(m.rng(m.noise(tc, 3.5, 5), 0.3, 0.7), (0.215, 0.225, 0.245), (0.27, 0.28, 0.30))
-    c = m.mix(m.rng(m.noise(tc, 220, 2), 0.42, 0.72, 0, 0.35), c, (0.16, 0.165, 0.18))
-    m.set(Base_Color=c, Roughness=m.rng(m.noise(tc, 9, 4), 0.3, 0.7, 0.38, 0.55), Specular_IOR_Level=0.35)
-    m.bump(m.noise(tc, 300, 2), 0.08, 0.0005)
-    depth, r, high = spec.get("wall", 2.6), 0.9, 6.0
+    x = m.xyz(tc)
+    tile, seam = 0.60, 0.0022
+    lines = []
+    for c in (m.math("ADD", x[0], 0.22), m.math("ADD", x[1], 0.13)):
+        d = m.math("ABSOLUTE", m.math("SUBTRACT", m.math("FRACT", m.math("DIVIDE", c, tile)), 0.5))
+        lines.append(m.rng(d, 0.5 - seam / tile * 1.6, 0.5 - seam / tile * 0.6))
+    depth = spec.get("wall", 2.6)
+    on = m.rng(x[1], depth - 1.1, depth - 1.5)                          # no tiles up the wall
+    line = m.math("MULTIPLY", m.math("MAXIMUM", *lines), on)
+    base_ = m.mix(m.rng(x[2], 0.0, 2.6), (0.215, 0.228, 0.250), (0.30, 0.315, 0.34))
+    base_ = m.mix(m.math("MULTIPLY", m.rng(m.noise(tc, 260, 2), 0.42, 0.72, 0, 0.22), on), base_, (0.15, 0.155, 0.17))
+    m.set(Base_Color=m.mix(m.math("MULTIPLY", line, 0.75), base_, (0.085, 0.088, 0.095)),
+          Roughness=m.math("ADD", m.rng(m.noise(tc, 5, 3), 0.3, 0.7, 0.34, 0.46), m.math("MULTIPLY", m.math("SUBTRACT", 1.0, on), 0.4)), Specular_IOR_Level=0.35)
+    m.bump(m.math("SUBTRACT", 1.0, line), 0.35, 0.0012)
+    r, high = 0.9, 6.0
     prof = [(-9.0, 0.0), (depth - r, 0.0)]
     prof += [(depth - r + r * math.sin(a), r - r * math.cos(a)) for a in np.linspace(0, math.pi / 2, 24)[1:]]
     prof += [(depth, high)]
@@ -583,7 +616,7 @@ def prop_aed(t, z, s):
     picture("aed face", 0.246, 0.206, art("aed_face"), e, (0, 0, 0.0756), r=0.018, rough=0.35, coat=0.4)
     slab("aed hinge", (0.20, 0.018, 0.022), 0.008, green, e, (0, 0.117, 0.066))
     lid = link(bpy.data.objects.new("lid", None))
-    lid.parent, lid.location, lid.rotation_euler = e, (0, 0.121, 0.080), (math.radians(104), 0, 0)
+    lid.parent, lid.location, lid.rotation_euler = e, (0, 0.121, 0.080), (math.radians(t.get("lid", 104)), 0, 0)
     slab("aed lid", (0.27, 0.235, 0.022), 0.010, green, lid, (0, 0.121, -0.011))
     picture("aed lid art", 0.236, 0.163, art("aed_lid"), lid, (0, 0.122, 0.0113), r=0.012)
     hot = 7.0 if t.get("shock") else 1.6
