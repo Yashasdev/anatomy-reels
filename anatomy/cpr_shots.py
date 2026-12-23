@@ -538,6 +538,7 @@ def covered(p):
     d, i = cKDTree(p.tee["rest"]).query(r)
     pit = np.array([p.h(f"upperarm01.{s}") - [0, 0, 0.11] for s in "LR"])
     deep = (d < 0.05) & (p.tee["hem"][i] > np.where(cKDTree(pit).query(r)[0] < 0.12, 0.006, 0.035)) & (r[:, 2] > 1.12)     # (a strip of back may show at the waist)
+    deep |= (r[:, 2] > 0.16) & (r[:, 2] < 0.90) & (np.abs(r[:, 0]) < 0.27)           # and the legs, all jeans
     return np.logical_and.reduceat(deep[fv], np.cumsum(fc) - fc)
 
 

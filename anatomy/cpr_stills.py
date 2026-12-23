@@ -139,7 +139,7 @@ def cues(n, sc, v, img, beat=0.0, count=5):
         k["chest"] = v(pt.touch())
     if n == "2a":
         ph = sc["things"][0]
-        for q, f in ((v(np.array(ph["at"]) + rot(Z, ph["turn"]) @ np.array([-0.045, 0.03, 0.01])), 180), (v(np.array(ph["at"]) + rot(Z, ph["turn"]) @ np.array([0.045, 0.03, 0.01])), 0)):
+        for q, f in ((v(np.array(ph["at"]) + rot(Z, ph["turn"]) @ np.array([-0.045, 0.03, 0.01])), 180), (v(np.array(ph["at"]) + rot(Z, ph["turn"]) @ np.array([0.045, -0.055, 0.01])), 0)):
             arcs(d, q, f, (40, 80, 120), 30, YELLOW, 10)
         k["phone"] = v(np.array(ph["at"]) + rot(Z, ph["turn"]) @ np.array([0.0, -0.078, 0.01]))
     if n == "2":
