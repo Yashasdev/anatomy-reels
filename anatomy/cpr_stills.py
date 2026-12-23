@@ -155,7 +155,7 @@ def cues(n, sc, v, img, beat=0.0, count=5):
         q = sc["spot_rest"]
         ring = []
         w, r = 0.026, 0.026
-        zt, zb = q["top"], q["bottom"]
+        zt, zb = q["top"], q["bottom"] - 0.008          # clear of the xiphoid (its top is at 1.259)
         for a in np.linspace(0, math.pi, 16):
             ring.append((w * math.cos(a), zt - r + r * math.sin(a)))
         for a in np.linspace(math.pi, 2 * math.pi, 16):

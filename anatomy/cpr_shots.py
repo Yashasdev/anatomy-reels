@@ -883,7 +883,7 @@ def hands():
     pt = lying("open")
     r = Person("rescuer")
     cpr(r, pt, back=0.17, knees_y=0.34)       # her weight not over them yet, so a camera above sees the hands
-    return dict(people=[pt, r], insides=insides(pt), window=dict(at=[0, -0.13, 1.290], r=[0.150, 0.150], soft=0.16, film=0.05, edge=0.22, cavity=1), target=1.0, spot_rest=dict(top=1.340, bottom=1.236),
+    return dict(people=[pt, r], insides=insides(pt), window=dict(at=[0, -0.13, 1.290], r=[0.150, 0.150], soft=0.16, film=0.05, edge=0.22, cavity=1), target=1.0, spot_rest=dict(top=1.340, bottom=1.272),
                 cam=shot((0.055, 0.005, 0.20), 0.43, 0, 64, 60, fstop=16))
 
 
