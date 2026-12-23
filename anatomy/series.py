@@ -203,6 +203,8 @@ def caption(q: dict) -> str:
 
 
 def _caption(q: dict) -> str:
+    if q.get("caption_text"):  # a one-off format whose caption Yashas set line by line (dd-words-vessels, Dec 23, 2026)
+        return q["caption_text"].strip()
     if q.get("format") == "types" or not q.get("choices"):  # a breakdown (types.py, cinematic.py): no choices, the
         tags = (q.get("hashtags") or CONFIG["hashtags"])[:5]   # comment prompt is the question
         follow = FOLLOW["formats"] if q.get("format") == "types" else FOLLOW.get(q.get("series", "deepdive"), FOLLOW["deepdive"])
