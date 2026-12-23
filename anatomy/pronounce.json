@@ -135,6 +135,11 @@
    "phonemes": "ˌɪnfɹəpətˈɛlɚ",
    "dictionary": "MW in-fra-pa-tel-lar \\ˌin-frə-pə-ˈte-lər\\: in-fruh-puh-TEL-er",
    "kokoro_default": "heard as 'in for patellar' (fmt-types-77)"
+  },
+  "hematoma": {
+   "phonemes": "hˌiːmətˈoʊmə",
+   "dictionary": "/ˌhiːməˈtoʊmə/ HEE-muh-TOH-muh",
+   "kokoro_default": "hˌɛmɐtˈoʊmə: HEM-uh-TOH-muh (fmt-types-158, Yashas Dec 23)"
   }
  }
 }
