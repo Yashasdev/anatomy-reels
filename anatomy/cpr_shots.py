@@ -908,8 +908,9 @@ def push(amount=0.0, shirt="open", who="rescuer", **kw):
 
 
 def push_side():
+    """From beyond his head, so her fingers plainly run across his chest (from his side they seem to point at his feet)."""
     pt, r = push(1.0)
-    return dict(people=[pt, r], cam=shot((0.0, 0.10, 0.43), 1.32, 62, 10, 50, fstop=8, shift=0.035))
+    return dict(people=[pt, r], cam=shot((0.0, 0.13, 0.40), 1.36, 86, 18, 50, fstop=8, shift=0.035), wall=4.6, wall_turn=90)
 
 
 def inside():

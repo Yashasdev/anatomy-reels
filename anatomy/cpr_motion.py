@@ -119,7 +119,7 @@ def cloth(path, seconds=4.0):
 def drift(t, seconds):
     """The camera's slow move over the shot."""
     u = t / seconds
-    return shot((0.0, 0.11, 0.42 - 0.02 * u), 1.42 - 0.08 * u, 64 - 6 * u, 9 + u, 50, fstop=8)
+    return shot((0.0, 0.13, 0.40), 1.42 - 0.06 * u, 89 - 6 * u, 17 + u, 50, fstop=8, shift=0.035)
 
 
 def exports(folder, tee, seconds=4.0):
@@ -131,7 +131,7 @@ def exports(folder, tee, seconds=4.0):
         pt.push = push
         if z is not None:
             p.tee = wear(p, z, i)
-        export(f"push{i:03d}", dict(people=[pt, p], cam=drift(i / FPS, seconds)), folder / f"{i:03d}.npz")
+        export(f"push{i:03d}", dict(people=[pt, p], cam=drift(i / FPS, seconds), wall=4.6, wall_turn=90), folder / f"{i:03d}.npz")
     print(len(seq), "frames in", folder)
 
 
