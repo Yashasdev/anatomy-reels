@@ -12,6 +12,8 @@ fmt-types-163 (banks/types/wrist_forearm_moves.json): the wrist and forearm. Mod
 fmt-types-166 (banks/types/ankle_moves.json): the ankle and foot, with the big toe. Model "leg_mm".
 fmt-types-165 (banks/types/knee_moves.json): the knee, bending and (bent) turning. Model "leg_mm".
 fmt-types-168 (banks/types/elbow_moves.json): the elbow bending in three grips, and straightening. Model "arm_mm".
+fmt-types-164 (banks/types/neck_moves.json): the neck, each vertebra taking its share. Model "neck_mm".
+fmt-types-167 (banks/types/trunk_moves.json): the spine and trunk, on a still pelvis. Model "trunk_mm".
 
 Adding a joint: extract its model (MOVES in scripts/extract_organ.py), write its lines and one move_show() per movement
 (swings() for the timing, view() for the camera, span() to hook each muscle, slide() to make room for the labels), give
@@ -755,6 +757,204 @@ def elbow_types():
                                                  "extension": ELBOW_EXT}, ELBOW_PLACES)
 
 
+# ================================================================================ fmt-types-164 and 167: the spine
+def chain(joints, shares, axis, pts):
+    """Poses of a row of vertebrae: joints is [(x, y, z)] from the lowest up, shares how much of the whole angle (pts)
+    each one takes. Returns one motion(t) per joint, for the bone just above it."""
+    def above(k):
+        def motion(t):
+            m = np.eye(4)
+            for j, part in zip(joints[:k + 1], shares):
+                m = m @ about(j, rot(axis, part * track(t, pts)))
+            return m
+        return motion
+    assert abs(sum(shares) - 1) < 1e-6
+    return [above(k) for k in range(len(joints))]
+
+
+def spine_moves(rows, joints, shares, axis, pts):
+    """rows: the parts that ride each joint of the chain, lowest first. Also returns the top one's motion."""
+    ms = chain(joints, shares, axis, pts)
+    return [{"parts": parts, "pivot": xyz(j), "keys": keys_t(m, pts[-1][0], j, np.eye(3))}
+            for parts, j, m in zip(rows, joints, ms)], ms
+
+
+FLEX, LEFT = X, Z  # + bends forward, + turns to the left; -Y leans to the right
+
+SKULL = ["Frontal bone", "Occipital bone", "Sphenoid bone", "Mandible", "Vomer", "Ethmoid bone",
+         *[f"{b}.{s}" for b in ("Parietal bone", "Temporal bone", "Zygomatic bone", "Maxilla", "Nasal bone", "Lacrimal bone",
+                                "Palatine bone") for s in "lr"]]
+NECK_STILL = ["Vertebra T1", "Vertebra T2", "Vertebra T3", "Manubrium of sternum", "Clavicle.l", "Clavicle.r", "First rib.l",
+              "First rib.r"]
+NECK_ROWS = [["Vertebra C7"], ["Vertebra C6"], ["Vertebra C5"], ["Vertebra C4"], ["Vertebra C3"], ["Axis (C2)"],
+             ["Atlas (C1)"], SKULL]
+NECK_JOINTS = [(0, 0.018, 1.443), (0, 0.014, 1.459), (0, 0.011, 1.473), (0, 0.009, 1.486), (0, 0.008, 1.499),
+               (0, 0.008, 1.513), (0, 0.008, 1.535), (0, 0.012, 1.555)]
+NECK_BEND = [0.08, 0.15, 0.16, 0.15, 0.12, 0.08, 0.10, 0.16]
+NECK_TURN = [0.04, 0.08, 0.10, 0.10, 0.10, 0.06, 0.50, 0.02]  # half of it between the atlas and the axis
+
+
+def both(name):
+    return [f"{name}.r", f"{name}.l"]
+
+
+SCM, SPLEN = both("Sternocleidomastoid muscle"), both("Splenius capitis muscle")
+SCALENES = [f"Scalenus {k} muscle.r" for k in ("anterior", "medius", "posterior")]
+
+
+def side(p, name):
+    return (-p[0], *p[1:]) if name.endswith(".l") else p
+
+
+def neck_show(orient, axis, shares, muscles, pts, notes, pin, focus, zoom, chart_t=3.0, **extra):
+    """The shoulders still, the neck bending or turning joint by joint, the skull on top. Each muscle
+    swings between its ends."""
+    moves, ms = spine_moves(NECK_ROWS, NECK_JOINTS, shares, axis, pts)
+    end, spans = pts[-1][0], []
+    for m in muscles:
+        o, i, ride = (((-0.02, -0.05, 1.40), (-0.056, 0.03, 1.565), ms[-1]) if m in SCM else
+                      ((-0.004, 0.09, 1.40), (-0.05, 0.035, 1.565), ms[-1]) if m in SPLEN else
+                      ((-0.052, 0.0, 1.42), (-0.026, 0.01, 1.50), ms[3]))
+        o, i = side(o, m), side(i, m)
+        spans.append({**span(m, o, i, len(moves) + 1, len(moves) + 2), "ride": True})
+        moves += swing_groups(o, i, ride, end)
+    parts = [*NECK_STILL, *[b for row in NECK_ROWS for b in row], *muscles]
+    return move_show("neck_mm", parts, orient, [[-0.13, -0.12, 1.36], [0.13, 0.12, 1.80]], moves, muscles, muscles,
+                     shifted(pts, pts[0][1]), abs(max(pts, key=lambda q: abs(q[1] - pts[0][1]))[1] - pts[0][1]), notes, pin, focus,
+                     zoom, chart_t, **{"clear_parts": SKULL + NECK_STILL, "spans": spans, **extra})
+
+
+N_FLEX = swings(-10, 45, (1.4, 5.0))
+NECK_FLEX = slide(neck_show(view(70, 4), FLEX, NECK_BEND, SCM, N_FLEX,
+                            [note("STERNOCLEIDO-\nMASTOID (SCM)", ["L3", "END"], xyz((-0.028, -0.045, 1.425)), [695, 1080], CREAM)],
+                            xyz((0, 0.06, 1.45)), xyz((0, 0, 1.53)), 1.25), 70, -0.03)
+N_EXT = swings(15, -45, (1.4, 5.0))
+NECK_EXT = slide(neck_show(view(110, 4), FLEX, NECK_BEND, SPLEN, N_EXT,
+                           [note("SPLENIUS\nCAPITIS", ["L3", "END"], xyz((-0.02, 0.07, 1.47)), [260, 1080], CREAM)],
+                           xyz((-0.02, 0.07, 1.45)), xyz((0, 0, 1.53)), 1.25), 110, 0.03)
+N_SIDE = swings(8, -38, (1.4, 5.0))
+NECK_SIDE = neck_show(view(12, 4), Y, NECK_BEND, SCALENES, N_SIDE,
+                      [note("SCALENES", ["L3", "END"], xyz((-0.045, 0.0, 1.45)), [264, 900], CREAM)],
+                      xyz((0.02, 0.0, 1.46)), xyz((0, 0, 1.53)), 1.25)
+N_TURN = swings(-10, 65, (1.4, 5.0))
+NECK_TURNS = neck_show(view(20, 4), LEFT, NECK_TURN, SCM[:1], N_TURN,
+                       [note("RIGHT SCM", ["L3", "END"], xyz((-0.034, -0.035, 1.435)), [270, 900], CREAM)],
+                       xyz((0.02, 0.0, 1.46)), xyz((0, 0, 1.53)), 1.25)
+
+NECK_CHART = {"flexion": ["1/4 FLEXION", "Flexion", "sternocleidomastoids", "(both sides)"],
+              "extension": ["2/4 EXTENSION", "Extension", "splenius capitis"],
+              "side": ["3/4 SIDE BEND", "Lateral flexion", "scalenes"],
+              "rotation": ["4/4 ROTATION", "Rotation", "sternocleidomastoid", "(opposite side)"]}
+NECK_PLACES = {"flexion": [[440, 400], -1], "extension": [[570, 360], 1], "side": [[580, 960], 1], "rotation": [[572, 960], 1]}
+
+PH_SCM = "[sternocleidomastoid](stˌɜːnoʊklˌaɪdoʊmˈæstɔɪd)"
+PH_SPLEN = "[splenius capitis](splˈiːniəs kˈæpɪɾɪs)"
+PH_SCAL = "[scalene](skeɪlˈiːn)"
+
+
+def neck_lines():
+    return {
+        "flexion": [f"{nth(1, 4)}, flexion.", "Your neck bends forward, like lifting your head off a pillow.", f"Main movers are both {PH_SCM} muscles,",
+                    "one on each side, pulling together."],
+        "extension": [f"{nth(2, 4)}, extension.", "The opposite: you look up at the ceiling.",
+                      f"A main mover is the {PH_SPLEN},", "on the back of your neck, both sides together."],
+        "side": [f"{nth(3, 4)}, lateral flexion.", "Your ear drops toward your shoulder.",
+                 f"Main movers include your {PH_SCAL} muscles,", "on the side you're bending toward."],
+        "rotation": [f"{nth(4, 4)}, rotation.", "Your face turns, like when you check your blind spot.",
+                     f"A main mover is your {PH_SCM} again,", "but only one: the one on the opposite side.",
+                     "About half the turn happens between your top two vertebrae."],
+    }
+
+
+def neck_types():
+    return types_of(NECK_CHART, neck_lines(), {"flexion": NECK_FLEX, "extension": NECK_EXT, "side": NECK_SIDE,
+                                               "rotation": NECK_TURNS}, NECK_PLACES)
+
+
+TRUNK_JOINTS = [(0, 0.006, 0.965), (0, 0.0, 1.0), (0, 0.0, 1.028), (0, 0.0, 1.055), (0, 0.002, 1.083), (0, 0.008, 1.115),
+                (0, 0.015, 1.147), (0, 0.024, 1.175)]
+TRUNK_BEND = [0.16, 0.16, 0.14, 0.13, 0.12, 0.11, 0.10, 0.08]
+TRUNK_TURN = [0.06, 0.06, 0.06, 0.06, 0.06, 0.32, 0.28, 0.10]  # the lower back hardly turns, the chest does
+NTH = ("First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth", "Ninth", "Tenth", "Eleventh", "Twelfth")
+CHEST = [*[f"Vertebra T{i}" for i in range(1, 11)], "Manubrium of sternum", "Body of sternum", "Xiphoid process",
+         *[b for k in NTH[:10] for b in both(f"{k} rib") + both(f"Costal cartilage of {k.lower()} rib")]]
+TRUNK_ROWS = [["Vertebra L5"], ["Vertebra L4"], ["Vertebra L3"], ["Vertebra L2"], ["Vertebra L1"],
+              ["Vertebra T12", *both("Twelfth rib")], ["Vertebra T11", *both("Eleventh rib")], CHEST]
+RECTUS, QUADLUMB = both("Rectus abdominis muscle"), ["Quadratus lumborum muscle.r"]
+ERECTOR = [m for k in ("Iliocostalis lumborum", "Iliocostalis thoracis", "Longissimus thoracis", "Spinalis thoracis")
+           for m in both(f"{k} muscle")]
+EXT_OBL, INT_OBL = "External abdominal oblique muscle.r", "Internal abdominal oblique muscle.l"
+
+
+def trunk_show(orient, axis, shares, muscles, pts, notes, pin, focus, zoom, chart_t=3.0, **extra):
+    """The pelvis still, the lower back bending joint by joint, the ribcage riding on top as one piece. The muscles are
+    sheets and columns along the spine, so they bend with it: still at the pelvis, with the ribs at the top (the rectus
+    swings straight between the two)."""
+    moves, ms = spine_moves(TRUNK_ROWS, TRUNK_JOINTS, shares, axis, pts)
+    spans = []
+    for m in muscles:
+        if m in RECTUS:  # it swings, straight from the pubis to the ribs: bent like the others it would dip under them
+            o, i = side((-0.02, -0.055, 0.86), m), side((-0.045, -0.115, 1.24), m)
+            spans.append({**span(m, o, i, len(moves) + 1, len(moves) + 2), "ride": True})
+            moves += swing_groups(o, i, ms[-1], pts[-1][0])
+        else:
+            low, high, g = {QUADLUMB[0]: (0.95, 1.14, 6), EXT_OBL: (0.92, 1.12, 8), INT_OBL: (0.92, 1.12, 8)}.get(m, (0.93, 1.2, 8))
+            spans.append(span(m, (0, 0, low), (0, 0, high), 0, g))
+    return move_show("trunk_mm", ["Sacrum", "Coccyx", *both("Hip bone"), *[b for row in TRUNK_ROWS for b in row], *muscles],
+                     orient, [[-0.14, -0.13, 0.80], [0.14, 0.1, 1.64]], moves, muscles, muscles, shifted(pts, pts[0][1]),
+                     abs(max(pts, key=lambda q: abs(q[1] - pts[0][1]))[1] - pts[0][1]), notes, pin, focus, zoom, chart_t,
+                     **{"clear_parts": ["Sacrum", *both("Hip bone"), *CHEST], "spans": spans, **extra})
+
+
+T_FLEX = swings(-5, 42, (1.4, 5.0))
+TRUNK_FLEX = slide(trunk_show(view(62, 4), FLEX, TRUNK_BEND, RECTUS, T_FLEX,
+                              [note("RECTUS\nABDOMINIS", ["L3", "END"], xyz((-0.02, -0.066, 0.885)), [745, 1080], CREAM)],
+                              xyz((-0.04, -0.09, 0.95)), xyz((0, 0, 1.13)), 1.25), 62, -0.06)
+T_EXT = swings(38, -22, (1.4, 5.0))
+TRUNK_EXT = trunk_show(view(125, 4), FLEX, TRUNK_BEND, ERECTOR, T_EXT,
+                       [note("ERECTOR\nSPINAE", ["L3", "END"], xyz((-0.03, 0.085, 1.05)), [250, 1080], CREAM)],
+                       xyz((-0.03, 0.085, 1.0)), xyz((0, 0, 1.13)), 1.25)
+T_SIDE = swings(8, -27, (1.4, 5.0))
+TRUNK_SIDE = slide(trunk_show(view(180, 4), Y, TRUNK_BEND, [EXT_OBL, *QUADLUMB], T_SIDE,
+                              [note("EXTERNAL\nOBLIQUE", ["L3", "END"], xyz((-0.12, 0.02, 1.06)), [755, 900], CREAM),
+                               note("QUADRATUS\nLUMBORUM", ["L4", "END"], xyz((-0.05, 0.05, 1.03)), [740, 1080], BLUE)],
+                              xyz((-0.05, 0.05, 0.98)), xyz((0, 0, 1.13)), 1.25), 180, -0.06)
+T_TURN = swings(-8, 30, (1.4, 5.0))
+TRUNK_TURNS = trunk_show(view(15, 4), LEFT, TRUNK_TURN, [EXT_OBL, INT_OBL], T_TURN,
+                         [note("EXTERNAL\nOBLIQUE", ["L4", "END"], xyz((-0.1, -0.07, 1.08)), [264, 1080], CREAM),
+                          note("INTERNAL\nOBLIQUE", ["L4+0.9", "END"], xyz((0.09, -0.08, 1.0)), [755, 1080], BLUE)],
+                         xyz((-0.06, -0.1, 1.0)), xyz((0, 0, 1.13)), 1.25)
+
+TRUNK_CHART = {"flexion": ["1/4 FLEXION", "Flexion", "rectus abdominis"], "extension": ["2/4 EXTENSION", "Extension", "erector spinae"],
+               "side": ["3/4 SIDE BEND", "Lateral flexion", "obliques"],
+               "rotation": ["4/4 ROTATION", "Rotation", "external oblique,", "opposite internal"]}
+TRUNK_PLACES = {"flexion": [[440, 400], -1], "extension": [[570, 360], 1], "side": [[510, 400], -1], "rotation": [[572, 360], 1]}
+
+PH_RECT = "[rectus abdominis](ɹˈɛktəs æbdˈɑːmɪnɪs)"
+PH_ERECT = "[erector spinae](ɪɹˈɛktɚ spˈaɪniː)"
+PH_QL = "[quadratus lumborum](kwɑːdɹˈeɪɾəs lʌmbˈoːɹəm)"
+PH_OBL = "[obliques](əblˈiːks)"
+
+
+def trunk_lines():
+    return {
+        "flexion": [f"{nth(1, 4)}, flexion.", "Your trunk curls forward, like in a crunch.",
+                    f"The main mover is your {PH_RECT},", "better known as your six [pack](pˈæk)."],
+        "extension": [f"{nth(2, 4)}, extension.", "The opposite: you straighten up and arch back.",
+                      f"Main movers are your {PH_ERECT},", "three columns of muscle on each side of your spine."],
+        "side": [f"{nth(3, 4)}, lateral flexion.", "You bend to the side.",
+                 f"Main movers include your {PH_OBL}, on the side you're bending toward,", f"with help from the {PH_QL} in your lower back."],
+        "rotation": [f"{nth(4, 4)}, rotation.", "Your chest turns while your hips stay still.",
+                     f"Main movers are your {PH_OBL}:", "the external on one side, and the internal on the other.",
+                     "So turning left uses your right external and your left internal."],
+    }
+
+
+def trunk_types():
+    return types_of(TRUNK_CHART, trunk_lines(), {"flexion": TRUNK_FLEX, "extension": TRUNK_EXT, "side": TRUNK_SIDE,
+                                                 "rotation": TRUNK_TURNS}, TRUNK_PLACES)
+
+
 # ==================================================================================================== the items
 OPENSTAX_MOVES = "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements"
 
@@ -872,6 +1072,35 @@ ELBOW_ITEM = ("elbow_moves", item(
     shape="The elbow bending in three grips, then straightening",
     second="Your elbow only bends and straightens, but your grip changes how much your biceps can help."))
 
+OPENSTAX_AXIAL = "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back"
+OPENSTAX_TRUNK = "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax"
+BEND_TURN = {"shape": "One opposite pair, then the side bend and the turn",
+             "second": "Two opposites, plus two moves you can do to either side."}
+NECK_ITEM = ("neck_moves", item(
+    "fmt-types-164", "neck", "neck", "Four basic neck moves. Learn a main muscle behind each.", "4 NECK MOVEMENTS",
+    neck_types(), ["rotation", "flexion", "extension", "side"], "NECK MOVEMENTS AND THEIR MAIN MOVERS",
+    "The neck's four basic movements, with a main (prime) mover for each. Which muscle leads depends on position and load. "
+    "Flexion: both sternocleidomastoids together, with the deep neck flexors. Extension: the splenius capitis on both "
+    "sides, with other muscles of the back of the neck. Lateral flexion: the scalenes on the side you bend toward, among "
+    "others. Rotation: the sternocleidomastoid on the opposite side (turn left, and the right one pulls). About half of the "
+    "turn happens between your top two vertebrae, the atlas and the axis.",
+    ["#anatomy", "#neck", "#anatomyandphysiology", "#physicaltherapy", "#nursingstudent"],
+    [OPENSTAX_MOVES, OPENSTAX_AXIAL], "Every way your neck moves, and a main muscle behind each one 💪",
+    "Physical-therapy, massage, nursing and A&P students who have to name the neck's movements and the muscle behind each.",
+    **BEND_TURN))
+TRUNK_ITEM = ("trunk_moves", item(
+    "fmt-types-167", "spine", "spine", "Four basic spine moves. Learn a main muscle behind each.", "4 SPINE MOVEMENTS",
+    trunk_types(), ["flexion", "extension", "side", "rotation"], "SPINE MOVEMENTS AND THEIR MAIN MOVERS",
+    "The trunk's four basic movements, with a main (prime) mover for each. Which muscle leads depends on position and load. "
+    "Flexion: the rectus abdominis, with the obliques. Extension: the erector spinae (iliocostalis, longissimus and "
+    "spinalis). Lateral flexion: the obliques on the side you bend toward, with help from the quadratus lumborum. Rotation: the external "
+    "oblique on one side works with the internal oblique on the other (turning left: right external, left internal). The "
+    "ribcage is shown moving as one piece.",
+    ["#anatomy", "#spine", "#anatomyandphysiology", "#physicaltherapy", "#gymtok"],
+    [OPENSTAX_MOVES, OPENSTAX_AXIAL, OPENSTAX_TRUNK], "Every way your spine moves, and a main muscle behind each one 💪",
+    "Gym-goers, physical-therapy, nursing and A&P students who have to name the trunk's movements and the muscle behind "
+    "each.", **BEND_TURN))
+
 # the hook montage: the same shots, pulled back and aimed so the joint and its yellow label sit under the big title
 hook_copies(HIP_ITEM[1], {"extension": (xyz((-0.121, 0.031, 0.8)), (-0.08, 0.04, 0.8), 1.45),
                           "abduction": (xyz((-0.13, 0.03, 0.88)), (-0.1, 0.03, 0.8), 1.35),
@@ -895,8 +1124,12 @@ hook_copies(ELBOW_ITEM[1], {"up": (xyz((-0.23, -0.05, 1.05)), (-0.2, -0.05, 1.18
                             "down": (xyz((-0.23, -0.05, 1.05)), (-0.2, -0.05, 1.18), 1.6),
                             "thumb": (xyz((-0.23, -0.05, 1.05)), (-0.2, -0.05, 1.18), 1.6),
                             "extension": (xyz((-0.23, -0.05, 1.05)), (-0.2, -0.05, 1.18), 1.6)}, True)
+hook_copies(NECK_ITEM[1], {k: (xyz((0.03, -0.02, 1.42)), (0, 0, 1.6), 1.3) for k in ("flexion", "extension", "side", "rotation")},
+            True)
+hook_copies(TRUNK_ITEM[1], {k: (xyz((0.0, 0.0, 0.9)), (0, 0, 1.25), 1.5) for k in ("flexion", "extension", "side", "rotation")},
+            True)
 
-ITEMS = [HIP_ITEM, WRIST_ITEM, ANKLE_ITEM, KNEE_ITEM, ELBOW_ITEM]
+ITEMS = [HIP_ITEM, WRIST_ITEM, ANKLE_ITEM, KNEE_ITEM, ELBOW_ITEM, NECK_ITEM, TRUNK_ITEM]
 
 if __name__ == "__main__":
     for file, q in ITEMS:
