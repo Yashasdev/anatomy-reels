@@ -476,7 +476,8 @@ def place_people(z, s):
                 nt = clear_.node_tree
                 nt.links.new(nt.nodes.new("ShaderNodeBsdfTransparent").outputs[0], nt.nodes["Material Output"].inputs["Surface"])
                 o.data.materials.append(clear_)
-            gone = z[f"hide|{name}"] if f"hide|{name}" in z.files else np.zeros(len(o.data.polygons), bool)
+            hid = f"hide|{name.split('.')[0].split('_')[0]}.{name.split('.')[1]}"     # (a face's body is named for it: rescuer_shout)
+            gone = z[hid] if hid in z.files else np.zeros(len(o.data.polygons), bool)
             o.data.polygons.foreach_set("material_index", gone.astype(np.int32))
             me = o.data                                   # and their edge is creased, or smoothing would drag it across the gap
             le = np.empty(len(me.loops), np.int32)
