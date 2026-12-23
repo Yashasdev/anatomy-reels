@@ -132,11 +132,10 @@ def cues(n, sc, v, img, beat=0.0, count=5):
         near = v(P[pt.ix["upperarm01.L"]] + np.array([-0.03, -0.02, 0.07]))
         arcs(d, (near[0] + 6, near[1] - 6), -28, (62, 92), 26)
         arcs(d, (near[0] - 6, near[1] - 6), 208, (62, 92), 26)
-        jaw = r.at("jaw") if "jaw" in r.ix else r.at("head")
-        m = v(jaw)
+        m = v(r.skin(r.meshes["teeth"]).mean(0))
         him = v(P[pt.ix["head"]] + np.array([0.05, 0, 0.1]))
         face = math.degrees(math.atan2(-(him[1] - m[1]), him[0] - m[0]))
-        arcs(d, m, face + 4, (138, 178, 218), 20, YELLOW, 9)
+        arcs(d, m, face, (62, 100, 138), 24, YELLOW, 9)
         k["chest"] = v(pt.touch())
     if n == "2a":
         ph = sc["things"][0]
@@ -145,14 +144,14 @@ def cues(n, sc, v, img, beat=0.0, count=5):
         k["phone"] = v(np.array(ph["at"]) + rot(Z, ph["turn"]) @ np.array([0.0, -0.078, 0.01]))
     if n == "2":
         b = person(sc, "bystander")
-        cab = sc["things"][1]
+        cab = next(t for t in sc["things"] if t["kind"] == "cabinet")
         a, c = v(b.world("head") + np.array([0, 0, 0.0])), v(np.array(cab["at"]) + np.array([0, -0.1, 0.22]))
         k["aed"], k["run"] = c, a
         ph = sc["things"][0]
         p = v(np.array(ph["at"]) + np.array([0, 0, 0.03]))
         k["phone"] = p
         arcs(d, p, 90, (46, 74, 102), 34, YELLOW, 7)
-    if n == "3":
+    if n == "3a":
         q = sc["spot_rest"]
         ring = []
         w, r = 0.026, 0.026
@@ -173,10 +172,10 @@ def cues(n, sc, v, img, beat=0.0, count=5):
         bot = top - np.array([0, 0, DEPTH * now])
         off = np.array([-0.02, -0.20, 0])                    # on the camera's side of the hands, over his ribs
         a0, a1 = v(top + off), v(bot + off)
-        x0 = max(130, a0[0] - 210)
+        x0 = max(130, a0[0] - 150)
         dashes(d, [(x0, a0[1]), (a0[0] + 40, a0[1])], (255, 255, 255), 6, 16, 11)
         dashes(d, [(x0, a1[1]), (a0[0] + 40, a1[1])], YELLOW, 6, 16, 11)
-        x = x0 + 36
+        x = x0 + 30
         arrow(d, [(x, a0[1] - 120), (x, a0[1] - 60), (x, a0[1] - 4)], (255, 96, 64), 15)
         arrow(d, [(x, a1[1] + 120), (x, a1[1] + 60), (x, a1[1] + 4)], (255, 255, 255), 11)
         k["depth"] = (x, a0[1] - 142)
@@ -193,7 +192,7 @@ def cues(n, sc, v, img, beat=0.0, count=5):
         k["brain"] = v(ride(pt, np.array([[0.03, 0.02, 1.66]]))[0])
         r = person(sc, "rescuer")
         w0 = v(r.at("wrist.L") * 0.5 + r.at("wrist.R") * 0.5)
-        arrow(d, [(w0[0] - 118, w0[1] - 190), (w0[0] - 118, w0[1] - 90), (w0[0] - 118, w0[1] - 14)], (255, 96, 64), 18)
+        arrow(d, [(w0[0] - 100, w0[1] - 200), (w0[0] - 100, w0[1] - 90), (w0[0] - 100, w0[1] + 16)], (255, 96, 64), 18)
     if n == "5":
         r = person(sc, "rescuer")
         c = v(r.at("finger3-1.L"))
@@ -268,7 +267,7 @@ def words(n, img, k, step, said=0):
         tag(img, k["phone"], "ON SPEAKER", (k["phone"][0] - 90, 1330), -1)
     if n == "2":
         tag(img, k["aed"], "AED", (k["aed"][0] - 20, k["aed"][1] + 190), -1)
-    if n == "3":
+    if n == "3a":
         tag(img, k["low"], "LOWER HALF OF BREASTBONE", (k["low"][0] + 40, 1330), -1)
     if n == "4":
         tag(img, k["elbow"], "ARMS STRAIGHT", (k["elbow"][0] - 90, k["elbow"][1] - 40), -1)
@@ -295,7 +294,7 @@ def words(n, img, k, step, said=0):
     watermark(img, 1.0)
 
 
-SAID = {"1": 0, "3": 0, "4": 1, "6": 2, "7": 0}
+SAID = {"1": 0, "4": 1, "6": 2, "7": 0}
 
 
 def still(n, src, labelled=True, **kw):

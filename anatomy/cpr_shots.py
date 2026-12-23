@@ -371,13 +371,13 @@ OPEN = {k: (2, 4, 2) for k in (2, 3, 4, 5)}
 POINT = {2: (0, 3, 2), 3: (66, 82, 45), 4: (70, 86, 45), 5: (70, 84, 45)}
 
 
-def running(p, lead="R", lean=16, hips_z=0.93, look=None):
-    """Mid-stride: one knee driving up, the other leg pushing off behind, opposite arm forward."""
+def running(p, lead="R", lean=16, hips_z=0.93, look=None, drive=1.0):
+    """Mid-stride: one knee driving up (drive 1) or about to land (0), the other leg pushing off behind, opposite arm forward."""
     back = "L" if lead == "R" else "R"
     sx = 1 if lead == "L" else -1
     tw = 9 * sx
     p.trunk(rot(Z, -tw) @ rot(X, lean * 0.7), rot(Z, tw) @ rot(X, lean), rot(X, lean * 0.35), hips=(0, 0, hips_z))
-    p.aim_leg(lead, [0.03 * sx, -0.86, -0.42], [0.0, 0.42, -0.9], ([0, -0.95, 0.12], [0, -0.12, -0.95]))
+    p.aim_leg(lead, [0.03 * sx, -0.50 - 0.36 * drive, -0.86 + 0.44 * drive], [0.0, 0.10 + 0.32 * drive, -0.95], ([0, -0.95, 0.12], [0, -0.12, -0.95]))
     p.aim_leg(back, [-0.02 * sx, 0.42, -0.9], [0, 0.72, -0.66], ([0, -0.28, -0.95], [0, 0.95, -0.28]))
     for s, fwd in ((back, 1), (lead, -1)):
         q = 1 if s == "L" else -1
@@ -388,21 +388,22 @@ def running(p, lead="R", lean=16, hips_z=0.93, look=None):
         p.fingers(s, {k: (45, 55, 30) for k in (2, 3, 4, 5)}, 1, (24, 10, 20, 20))
     if look is not None:
         p.look(look)
+    p.stand = (p.stand[0], np.r_[p.stand[1][:2], 0.0])
+    p.stand = (p.stand[0], np.r_[p.stand[1][:2], 0.002 - p.skin(p.meshes["shoes"])[:, 2].min()])      # the pushing foot on the floor
     return p
 
 
 def collapsing(p):
-    """Knees giving way: he sinks and tips over backwards to one side, a hand on his chest, the other arm out."""
-    p.trunk(rot(Y, 24) @ rot(X, -20), rot(Y, 40) @ rot(X, -12) @ rot(Z, -10), rot(Y, 58) @ rot(X, 14) @ rot(Z, -8), hips=(0, 0.10, 0.50))
-    p.leg("L", [0.20, -0.30, 0.075], ([0.25, -1, 0.0], [0, 0, -1]), bend=(-0.25, 0.9, -0.2))
-    p.leg("R", [-0.20, 0.02, 0.085], ([-0.4, -1, -0.12], [0, 0.1, -1]), bend=(0.5, 0.8, -0.2))
-    ch = p.at("spine02")
+    """Legs gone: one knee on the floor, slumping forward over it, a hand on his chest, the other reaching for the floor."""
+    p.trunk(rot(Y, -8) @ rot(X, 14), rot(Y, -24) @ rot(X, 28), rot(Y, -36) @ rot(X, 34) @ rot(Z, 8), hips=(0, 0, 0.475))
+    p.leg("L", [0.17, -0.34, 0.075], ([0.15, -1, 0], [0, 0, -1]), bend=(0.1, 1, -0.1))
+    p.leg("R", [-0.12, 0.40, 0.10], ([0, -0.35, -1], [0, 1, -0.35]), bend=(0, 1, -0.1))
     G, P = p.fk()
     C = G[p.ix["spine02"]]
     q = C @ (np.array([0.02, -0.135, 1.27]) - p.head[p.ix["spine02"]]) + P[p.ix["spine02"]]
     p.arm("L", q + C @ np.array([0.085, -0.028, 0.0]), (C @ np.array([-0.95, -0.12, 0.25]), C @ np.array([0.05, 1, 0])), bend=C @ np.array([-0.6, -0.5, 0.9]))
     p.fingers("L", {2: (18, 30, 18), 3: (18, 32, 18), 4: (18, 32, 18), 5: (18, 30, 18)}, 5, (14, 0, 10, 10))
-    p.aim_arm("R", [-0.80, 0.25, -0.12], [-0.72, -0.25, 0.10], ([-0.8, -0.3, 0.3], [-0.2, -0.3, -0.9]))
+    p.aim_arm("R", [-0.55, -0.35, -0.75], [-0.45, -0.35, -0.75], ([-0.5, -0.5, -0.6], [0, 0.3, -1]))
     p.fingers("R", LOOSE, 7, (10, -10, 6, 8))
     return p
 
@@ -754,7 +755,10 @@ def G_of(pt):
     return pt.fk()[0][pt.ix["spine02"]]
 
 
-def wire(pt, start, end, verts, sag=0.004, n=60):
+WAY = ((0.10, 0.0), (0.105, -0.17), (0.20, -0.36), (0.42, -0.43))         # the far pad's cable: down over his chest and shoulder to the floor
+
+
+def wire(pt, start, end, verts, sag=0.004, n=60, via=()):
     """A cable from a pad to the machine, lying on whatever is under it."""
     from scipy.interpolate import splev, splprep
     from scipy.spatial import cKDTree
@@ -762,7 +766,15 @@ def wire(pt, start, end, verts, sag=0.004, n=60):
     t = np.linspace(0, 1, n)
     d = b - a
     nrm = np.array([-d[1], d[0], 0]) / np.hypot(d[0], d[1])
-    xy = a[:2] + t[:, None] * d[:2] + (np.sin(t * math.pi) * 0.05 + np.sin(t * math.pi * 3) * 0.018)[:, None] * nrm[:2]
+    if via:                                          # a chosen way round (never over his face)
+        from scipy.interpolate import PchipInterpolator
+        k = np.array([a[:2], *via, b[:2]], float)
+        u = np.r_[0, np.cumsum(np.linalg.norm(np.diff(k, axis=0), axis=1))]
+        xy = PchipInterpolator(u / u[-1], k)(t)
+        from scipy.ndimage import gaussian_filter1d
+        xy = np.r_[xy[:1], gaussian_filter1d(xy, 4, axis=0, mode="nearest")[1:-1], xy[-1:]]
+    else:
+        xy = a[:2] + t[:, None] * d[:2] + (np.sin(t * math.pi) * 0.05 + np.sin(t * math.pi * 3) * 0.018)[:, None] * nrm[:2]
     tree = cKDTree(verts[:, :2])
     z = np.array([max([0.004] + [verts[j, 2] for j in tree.query_ball_point(q, 0.018)]) for q in xy]) + sag
     z[0], z[-1] = a[2], b[2]
@@ -786,7 +798,7 @@ def shot(at, width, az, el, lens=50, **kw):
 def hook():
     pt = Patient("closed")
     collapsing(pt)
-    pt.put(0.0, 0.0, (-0.45, -1))
+    pt.put(0.33, 0.0, (-0.45, -1))
     r = Person("rescuer")
     r.face = {"body": "shout"}
     r.put(-0.70, 2.05, (0.62, -1))
@@ -826,24 +838,23 @@ def fingertip(p, s, finger, target, hand, bend, press=0.0, **kw):
     return p
 
 
-def phone():
+def phone(at=(0.70, 0.02, 0.0), lean=(58, 76.5, 46), hips=(0.40, 0.46, 0.45)):
     """She sets her phone down by his head and taps the speaker on."""
     pt = lying("closed")
     r = Person("rescuer")
-    x = 0.40
-    at = np.array([0.70, -0.06, 0.0])
+    x, at = hips[0], np.array(at)
     turn_ = 24
-    r.trunk(rot(Z, 14) @ rot(X, 52), rot(Z, 30) @ rot(X, 66), rot(Z, 34) @ rot(X, 58), hips=(x, 0.47, 0.46))
+    r.trunk(rot(Z, 14) @ rot(X, lean[0]), rot(Z, 32) @ rot(X, lean[1]), rot(Z, 36) @ rot(X, lean[2]), hips=hips)
     kneel(r, 0.32, x=x)
     r.fingers("L", {2: (10, 14, 8), 3: (38, 50, 26), 4: (46, 56, 28), 5: (50, 56, 28)}, 0, (24, 16, 22, 20))
-    btn = at + rot(Z, turn_) @ np.array([0.017, -0.030, 0.016])
+    btn = at + rot(Z, turn_) @ np.array([0.004, -0.024, 0.012])
     d = unit([0.30, -0.80, -0.55])
     fingertip(r, "L", 2, btn, (d, [-0.25, -0.60, -0.78]), (0.9, -0.1, 0.5))
     r.arm("R", [0.20, 0.10, 0.27], ([0.1, -0.95, -0.2], [0, 0.2, -1]), bend=(-0.9, -0.2, 0.3))
     r.fingers("R", {k: (12, 16, 8) for k in (2, 3, 4, 5)}, 4, (10, -8, 6, 6))
     r.look(at)
     return dict(people=[pt, r], things=[dict(kind="phone", at=at.tolist(), turn=turn_)],
-                cam=shot((0.645, 0.01, 0.05), 0.40, 28, 46, 60, fstop=4.0, focus_at=at.tolist()))
+                cam=shot((at[0] - 0.055, at[1] + 0.07, 0.05), 0.40, 28, 46, 60, fstop=4.0, focus_at=at.tolist()))
 
 
 def call():
@@ -861,7 +872,7 @@ def call():
     r.look(man)
     b = Person("bystander")
     b.put(-0.30, 2.15, (-0.40, 1))
-    running(b, "L", hips_z=0.915)
+    running(b, "L", hips_z=0.915, drive=0.25)
     return dict(people=[pt, r, b], things=[dict(kind="phone", at=[0.50, -0.36, 0.0], turn=10), dict(kind="cabinet", at=[-0.98, 3.95, 0.92])], wall=4.0,
                 cam=shot((0.0, 0.2, 0.72), 1.80, 2, 9, 42, fstop=8, shift=0.045))
 
@@ -873,6 +884,19 @@ def hands():
     cpr(r, pt, back=0.17, knees_y=0.34)       # her weight not over them yet, so a camera above sees the hands
     return dict(people=[pt, r], insides=insides(pt), window=dict(at=[0, -0.13, 1.290], r=[0.150, 0.150], soft=0.16, film=0.05, edge=0.22, cavity=1), target=1.0, spot_rest=dict(top=1.340, bottom=1.236),
                 cam=shot((0.055, 0.005, 0.20), 0.43, 0, 64, 60, fstop=16))
+
+
+def where():
+    """The same view just before: the spot lit and uncovered, the first hand coming down to it, the second behind."""
+    sc = hands()
+    r = sc["people"][1]
+    G, P = r.fk()
+    for s, off in (("R", [0.0, 0.135, 0.075]), ("L", [0.05, 0.235, 0.13])):
+        w, R = P[r.ix[f"wrist.{s}"]], G[r.ix[f"wrist.{s}"]]
+        r.arm(s, w + np.array(off), rot(X, 12) @ R, bend=(0.6 if s == "L" else -0.6, -0.5, 0.4))
+    r.fingers("R", {k: (4, 8, 4) for k in (2, 3, 4, 5)}, 3, (6, -10, 4, 4))
+    r.fingers("L", {k: (14, 18, 10) for k in (2, 3, 4, 5)}, 4, (8, -4, 8, 8))
+    return sc
 
 
 def push(amount=0.0, shirt="open", who="rescuer", **kw):
@@ -940,14 +964,14 @@ def swap():
         r.fingers(s, LOOSE, 3, (12, 4, 8, 8))
     m = Person("medic")
     m.put(0.62, 2.1, (-0.42, -1))
-    running(m, "L", lean=10, hips_z=1.0, look=(0, 0, 0.3))
+    running(m, "L", lean=10, hips_z=1.0, look=(0, 0, 0.3), drive=0.45)
     G, P = m.fk()
     bag = m.stand[0] @ (P[m.ix["finger3-2.R"]]) + m.stand[1]
     return dict(people=[pt, b, r, m], things=[dict(kind="pads", lit=0.0), dict(kind="aed", at=[0.60, -0.40, 0.0], turn=18), dict(kind="beacons", at=[-0.30, 6.8, 0.0], turn=10), dict(kind="bag", at=bag.round(4).tolist(), turn=20)],
                 wall=9.0, cam=shot((0.06, 0.25, 0.60), 2.0, -5, 10, 50, fstop=2.4, shift=0.07), light=dict(key=120, world=0.14))
 
 
-SHOTS = {"0": hook, "1": check, "2a": phone, "2": call, "3": hands, "4": push_side, "4b": inside, "5": along, "6": aed, "7": swap}
+SHOTS = {"0": hook, "1": check, "2a": phone, "2": call, "3a": where, "3": hands, "4": push_side, "4b": inside, "5": along, "6": aed, "7": swap}
 KIND_RGB = {"bone": (0.93, 0.9, 0.8), "sternum": (1.0, 0.8, 0.3), "cartilage": (0.8, 0.86, 0.9), "heart": (0.8, 0.2, 0.18),
             "aorta": (0.9, 0.2, 0.15), "vein": (0.3, 0.35, 0.7), "coronary": (0.95, 0.75, 0.3), "lung": (0.85, 0.6, 0.6), "brain": (0.9, 0.7, 0.68)}
 
@@ -1006,7 +1030,7 @@ def export(name, sc, path):
             d[f"pad|{k}|base"], d[f"pad|{k}|top"], d[f"pad|{k}|uv"] = (q[z].astype(np.float32) for z in ("base", "top", "uv"))
             if box:
                 port = np.array(box["at"]) + rot(Z, box.get("turn", 0)) @ np.array([-0.06 if k == "right" else -0.03, 0.115, 0.05])
-                d[f"wire|{k}"] = wire(pt, q["center"], port, body).astype(np.float32)
+                d[f"wire|{k}"] = wire(pt, q["center"], port, body, via=WAY if k == "right" else ()).astype(np.float32)
         sc["pad_centers"] = {k: q["center"].round(4).tolist() for k, q in ps.items()}
     heads = {}
     for p in sc["people"]:
