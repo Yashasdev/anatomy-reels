@@ -59,7 +59,7 @@ PY = os.environ.get("STUDIO_PY", str(Path.home() / ".venvs/explain/bin/python"))
 TEXT = Path.home() / "ysq/bin/text-me.sh"
 MIN_FREE_GB = 4
 COOL_DOWN = 120
-LENGTHS = {"types": (45, 80), "diagnose": (20, 45), "deepdive": (25, 80)}  # seconds a finished video may run
+LENGTHS = {"types": (45, 80), "diagnose": (20, 45), "deepdive": (20, 80)}  # seconds a finished video may run (Rare Find rounds are 22-30 s)
 QUIET = (22, 8)  # no texts from 10 PM to 8 AM; they wait for the morning
 CAPTION_MAX = 2200  # Instagram and TikTok caption limit
 PROMOTE_LEAD = timedelta(hours=2)  # a promotion needs a slot at least this far ahead (the workflow takes minutes)
