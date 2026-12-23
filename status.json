@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-23T07:34:37+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51277238656",
+ "generated_at": "2026-12-23T10:50:57+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51313783540",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-23",
    "until": "2026-12-27",
-   "left": 50,
+   "left": 51,
    "make_more": false
   },
   {
@@ -116,7 +116,7 @@
    ],
    "date": "2026-12-22",
    "until": "2026-12-26",
-   "left": 9,
+   "left": 10,
    "make_more": false
   }
  ],
@@ -576,10 +576,10 @@
   {
    "slot": "2026-12-24T09:30:00-05:00",
    "day": 270,
-   "id": "fmt-diagnose-35",
+   "id": "fmt-types-162",
    "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-24-0930-fmt-diagnose-35.mp4",
+   "title": "6 basic movements of your hip, and a main muscle behind each",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-24-0930-fmt-types-162.mp4",
    "platforms": [
     "instagram",
     "tiktok"

@@ -4551,18 +4551,19 @@
   {
     "slot": "2026-12-24T09:30:00-05:00",
     "day": 270,
-    "id": "fmt-diagnose-35",
+    "id": "fmt-types-162",
     "organ": null,
-    "title": "Diagnose this",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-24-0930-fmt-diagnose-35.mp4",
-    "video_seconds": 39.07,
+    "title": "6 basic movements of your hip, and a main muscle behind each",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-24-0930-fmt-types-162.mp4",
+    "video_seconds": 57.67,
     "buffer": {
       "instagram": "6b2ad5e0ebc0fa7a71ea8b14",
       "tiktok": "6b2ad5e1ebc0fa7a71ea8b18"
     },
     "kind": "formats",
-    "format": "diagnose",
-    "music": "lofi-1",
-    "hot": "diagnose"
+    "format": "types",
+    "music": "lofi-3",
+    "promoted": "2026-12-23",
+    "replaced": "fmt-diagnose-35"
   }
 ]
