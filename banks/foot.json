@@ -122,5 +122,36 @@
   ],
   "ask_line": 2,
   "answer_line": 4
+ },
+ {
+  "id": "foot-05",
+  "model": "foot",
+  "title": "The Foot",
+  "highlight": [
+   "Proximal phalanx of first finger of foot.r",
+   "Distal phalanx of first finger of foot.r"
+  ],
+  "start_degrees": -90,
+  "distance": 1.2,
+  "focus": true,
+  "question": "How many toe bones are glowing?",
+  "choices": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "answer_index": 1,
+  "trap_index": 2,
+  "lines": [
+   "Wiggle your big toe. It has fewer bones than the other toes.",
+   "Watch the glowing toe bones inside the big toe.",
+   "How many toe bones are glowing?",
+   "The other four toes have three each. The big toe is the exception.",
+   "It's B. Two.",
+   "Why it matters: it has a proximal and a distal bone, with no middle one."
+  ],
+  "ask_line": 2,
+  "answer_line": 4
  }
 ]
