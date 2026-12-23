@@ -1,8 +1,9 @@
 """Instagram allows 5 hashtags, and Buffer's composer counts every "#token" in a caption, numbers included
 ("Never Mix Them Up Again #3" counted "#3"), so fmt-types-125's trial caption was blocked (Dec 17, 2026)."""
+import json
 import re
 
-from anatomy import diagnose, series, types
+from anatomy import diagnose, series, studio, types
 
 
 def _captions():
@@ -38,3 +39,11 @@ def test_a_video_can_carry_its_whole_caption():
     q = {"id": "dd-x", "kind": "deepdive", "series": "deepdive", "hook": "h", "question": "q?", "why": "w",
          "caption_text": "Line one\n#3 is [Vaso](vˈeɪzoʊ)\n\n#anatomy\n"}
     assert series.caption(q) == "Line one\nNo. 3 is Vaso\n\n#anatomy"
+
+
+def test_captions_fit_before_a_render_is_spent():
+    """Instagram and TikTok allow 2,200 characters. fmt-types-169 rendered for 40 minutes on Dec 23, 2026 and was then
+    skipped for a 2,560-character caption, so an unposted video that's too long fails here first."""
+    posted = {h["id"] for h in json.loads((series.ROOT / "history.json").read_text())}
+    long = {i: len(c) for i, c in _captions() if i not in posted and len(c) > studio.CAPTION_MAX}
+    assert not long, long

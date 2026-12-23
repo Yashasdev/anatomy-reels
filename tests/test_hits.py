@@ -270,3 +270,15 @@ def test_tiktok_hits_are_judged_against_tiktok_alone():
     m2 = metrics(rec("p-tt", 30, 12000, platform="tiktok"))
     m2["posts"].update(tt)
     assert hits.detect(m2, NOW) == []  # 12,000 is a lot by Instagram's numbers but not 3x TikTok's median
+
+
+def test_a_follower_winner_is_a_hit_on_saves_alone():
+    """Saves stand in for follows (Dec 23, 2026): 20+ per 1,000 views, with 30+ saves, on Instagram only."""
+    def saved(saves, views=1500, platform="instagram"):
+        pid, r = rec("p", 30, views, platform=platform)
+        r["latest"] = {**r["latest"], "saves": saves}
+        return pid, r
+    assert found(saved(30)) == {"p": ["saves"]}
+    assert found(saved(29)) == {}, "19 per 1,000"
+    assert found(saved(29, views=1000)) == {}, "29 per 1,000, but under 30 saves"
+    assert found(saved(100, platform="tiktok")) == {}
