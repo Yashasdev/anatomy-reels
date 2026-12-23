@@ -423,7 +423,8 @@ def tee_piece(who):
 
 
 TEES = ("rescuer", "bystander")
-PIT = (0.11, 0.07, 0.05, 14)                 # the armpit: how far under the shoulder joint, full strength within, fading over, times
+# the armpit: from the shoulder joint how far forward (-y) and down, full strength within, fading over, times
+PIT = ((-0.05, 0.09, 0.03, 0.06, 60), (0.0, 0.11, 0.05, 0.05, 6))
 
 
 def cloth_job(p, path, frames=40, after=None):
@@ -520,10 +521,11 @@ def wear(p, z, frame=-1):
     rim = np.unique(np.r_[u[k == 1] // n, u[k == 1] % n])
     hem = cKDTree(z["rest"][rim]).query(z["rest"])[0]
     # and the armpit is pulled smooth, hems left alone (the skin under it isn't drawn, see covered)
-    pit = np.array([p.h(f"upperarm01.{s}") - [0, 0, PIT[0]] for s in "LR"])
-    near = (1 - smooth((cKDTree(pit).query(z["rest"])[0] - PIT[1]) / PIT[2])) * smooth((hem - 0.004) / 0.03)
-    for _ in range(PIT[3]):
-        co = co + (0.6 * near)[:, None] * (A @ co - co)
+    for y, z0, full, fade, times in PIT:
+        pit = np.array([p.h(f"upperarm01.{s}") + [0, y, -z0] for s in "LR"])
+        near = (1 - smooth((cKDTree(pit).query(z["rest"])[0] - full) / fade)) * smooth((hem - 0.004) / 0.03)
+        for _ in range(times):
+            co = co + (0.6 * near)[:, None] * (A @ co - co)
     return dict(co=co @ p.stand[0].T + p.stand[1], fc=fc, fv=fv, rest=z["rest"], hem=hem, tris=e)
 
 
@@ -533,8 +535,8 @@ def covered(p):
     s = store()
     r, fc, fv = (s[f"{p.who}.bodyfull|{k}"] for k in ("co", "fc", "fv"))
     d, i = cKDTree(p.tee["rest"]).query(r)
-    pit = np.array([p.h(f"upperarm01.{s}") - [0, 0, PIT[0]] for s in "LR"])
-    deep = (d < 0.05) & (p.tee["hem"][i] > np.where(cKDTree(pit).query(r)[0] < 0.1, 0.012, 0.035)) & (r[:, 2] > 1.12)     # (a strip of back may show at the waist)
+    pit = np.array([p.h(f"upperarm01.{s}") - [0, 0, 0.11] for s in "LR"])
+    deep = (d < 0.05) & (p.tee["hem"][i] > np.where(cKDTree(pit).query(r)[0] < 0.12, 0.006, 0.035)) & (r[:, 2] > 1.12)     # (a strip of back may show at the waist)
     return np.logical_and.reduceat(deep[fv], np.cumsum(fc) - fc)
 
 
