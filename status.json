@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-23T06:58:47+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51271101309",
+ "generated_at": "2026-12-23T07:34:37+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51277238656",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -29,7 +29,7 @@
    ],
    "from": "2026-11-07",
    "cycle": null,
-   "posted": 38
+   "posted": 39
   },
   "formats": {
    "slots": [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 139
+   "posted": 138
   }
  },
  "banks": {
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-23",
    "until": "2026-12-27",
-   "left": 49,
+   "left": 50,
    "make_more": false
   },
   {
@@ -525,10 +525,10 @@
   {
    "slot": "2026-12-23T12:30:00-05:00",
    "day": 266,
-   "id": "fmt-types-103",
+   "id": "dd-words-vessels",
    "organ": null,
-   "title": "How doctors rebuild a torn ACL in 6 steps",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-1230-fmt-types-103.mp4",
+   "title": "Medical words are LEGO: blood vessels",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-1230-dd-words-vessels.mp4",
    "platforms": [
     "instagram",
     "tiktok"
