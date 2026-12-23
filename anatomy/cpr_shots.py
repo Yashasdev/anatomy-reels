@@ -287,7 +287,7 @@ def pushing(p, spot, knees_y=0.30, x=0.0, low="R", head_at=None, back=0.0, **kw)
         out = []
         for s in "LR":
             sh = P[p.ix[f"upperarm01.{s}"]]
-            out.append((np.linalg.norm(hands[s][0] - sh) - La[s] * 0.996) * 40)
+            out.append((np.linalg.norm(hands[s][0] - sh) - La[s] * 0.9985) * 60)
             out.append((sh[1] - hands[s][0][1] - back) * 6)
             hip = P[p.ix[f"upperleg01.{s}"]]
             knee = np.array([x + (1 if s == "L" else -1) * 0.12, knees_y, KNEE_Z])
@@ -707,7 +707,7 @@ def hook():
     r.face = {"body": "shout"}
     r.put(-0.70, 2.05, (0.62, -1))
     running(r, "L", lean=20, look=pt.world("head"))
-    return dict(people=[pt, r], cam=shot((0.02, 0.3, 0.55), 1.62, 6, 9, 50, fstop=5.6), wall=4.6)
+    return dict(people=[pt, r], cam=shot((0.02, 0.3, 0.55), 1.88, 6, 9, 50, fstop=5.6, shift=0.075), wall=4.6)
 
 
 def check():
@@ -727,7 +727,7 @@ def check():
         r.arm(s, top + np.array([0.0, 0.085, 0.035]), (f, [0, 0.2, -1]), bend=((0.8 if s == "L" else -0.8), -0.2, 0.3))
         r.fingers(s, {k: (16, 18, 10) for k in (2, 3, 4, 5)}, 5, (12, -12, 6, 6))
     r.look(pt.world("head"))
-    return dict(people=[pt, r], cam=shot((0.20, 0.10, 0.36), 1.16, -26, 20, 50, fstop=5.6))
+    return dict(people=[pt, r], cam=shot((0.20, 0.10, 0.36), 1.18, -26, 20, 50, fstop=5.6, shift=0.03))
 
 
 def fingertip(p, s, finger, target, hand, bend, press=0.0, **kw):
@@ -779,7 +779,7 @@ def call():
     b.put(-0.30, 2.15, (-0.40, 1))
     running(b, "L", hips_z=0.915)
     return dict(people=[pt, r, b], things=[dict(kind="phone", at=[0.50, -0.36, 0.0], turn=10), dict(kind="cabinet", at=[-0.98, 3.95, 1.02])], wall=4.0,
-                cam=shot((0.0, 0.2, 0.72), 1.72, 2, 9, 42, fstop=8))
+                cam=shot((0.0, 0.2, 0.72), 1.80, 2, 9, 42, fstop=8, shift=0.02))
 
 
 def hands():
@@ -807,13 +807,13 @@ def inside():
     """The cutaway: from his side, the body turned to glass, breastbone pressing the heart, blood to the brain."""
     pt, r = push(1.0)
     return dict(people=[pt, r], insides=insides(pt, brain=True, lungs=False, ribs="r"), blood=bloodway(pt), glass_shirt=True, squeeze=1, faint=0.16, lit_brain=1.0, window=dict(at=[0, -0.13, 1.42], r=[0.6, 0.40], soft=0.12, film=0.045, edge=0.26, back=9), bald=["patient"],
-                hide=[f"patient.{k}" for k in ("eyes", "teeth", "tongue", "brows", "lashes", "hair")], cam=shot((0.19, 0.0, 0.25), 0.80, 0, 8, 60, fstop=11))
+                hide=[f"patient.{k}" for k in ("eyes", "teeth", "tongue", "brows", "lashes", "hair")], cam=shot((0.19, 0.0, 0.25), 0.74, 0, 8, 60, fstop=11, shift=-0.08))
 
 
 def along():
     pt, r = push(0.25)
     r.look([0.0, -1.6, 0.9])
-    return dict(people=[pt, r], cam=shot((0.05, 0, 0.28), 1.12, -4, 15, 50, fstop=8))
+    return dict(people=[pt, r], cam=shot((0.05, 0, 0.28), 1.20, -4, 15, 50, fstop=8, shift=0.05))
 
 
 def hands_up(p, x, y, face, lean=2, spread=0.30, height=0.10, look=None):
@@ -834,8 +834,8 @@ def aed():
     pt = lying("open", arm="side")
     r = hands_up(Person("rescuer"), -0.02, 0.50, (0, -1), look=(0.1, 0, 0.2))
     b = hands_up(Person("bystander"), 0.74, 0.44, (-0.5, -1), look=(0.1, 0, 0.2), height=0.06)
-    return dict(people=[pt, r, b], things=[dict(kind="aed", at=[0.40, -0.62, 0.0], turn=12, shock=1, lid=150), dict(kind="pads", lit=1.0)],
-                cam=shot((0.33, 0.02, 0.33), 1.62, -6, 28, 50, fstop=8))
+    return dict(people=[pt, r, b], things=[dict(kind="aed", at=[0.70, -0.40, 0.0], turn=14, shock=1, lid=128), dict(kind="pads", lit=1.0)],
+                cam=shot((0.33, 0.02, 0.33), 1.80, -6, 28, 50, fstop=8, shift=0.075))
 
 
 def swap():
@@ -857,8 +857,8 @@ def swap():
     running(m, "L", lean=10, hips_z=1.0, look=(0, 0, 0.3))
     G, P = m.fk()
     bag = m.stand[0] @ (P[m.ix["finger3-2.R"]]) + m.stand[1]
-    return dict(people=[pt, b, r, m], things=[dict(kind="pads", lit=0.0), dict(kind="aed", at=[0.62, -0.42, 0.0], turn=18), dict(kind="beacons"), dict(kind="bag", at=bag.round(4).tolist(), turn=20)],
-                wall=9.0, cam=shot((0.06, 0.25, 0.60), 1.74, -5, 10, 50, fstop=8), light=dict(key=120, world=0.14))
+    return dict(people=[pt, b, r, m], things=[dict(kind="pads", lit=0.0), dict(kind="aed", at=[0.60, -0.40, 0.0], turn=18), dict(kind="beacons"), dict(kind="bag", at=bag.round(4).tolist(), turn=20)],
+                wall=9.0, cam=shot((0.06, 0.25, 0.60), 2.0, -5, 10, 50, fstop=8, shift=0.07), light=dict(key=120, world=0.14))
 
 
 SHOTS = {"0": hook, "1": check, "2a": phone, "2": call, "3": hands, "4": push_side, "4b": inside, "5": along, "6": aed, "7": swap}
@@ -955,7 +955,7 @@ def parts_of(sc):
 def quick(sc, path=None, cam=None, w=540, h=960):
     from .cpr_pose import camera, draw_parts, floor, preview
     c = cam or sc["cam"]
-    M = camera(np.array(c["eye"], float), np.array(c["at"], float), c["lens"], up=np.array(c.get("up", (0, 0, 1)), float))
+    M = camera(np.array(c["eye"], float), np.array(c["at"], float), c["lens"], up=np.array(c.get("up", (0, 0, 1)), float), shift=c.get("shift", 0.0))
     parts = draw_parts(parts_of(sc))
     if sc.get("insides"):
         parts = [(v, t, (*c[:3], 0.25) if c == (0.88, 0.66, 0.54) else c) for v, t, c in parts]

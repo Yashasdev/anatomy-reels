@@ -441,8 +441,9 @@ def mush(mesh, rest, posed, times=14):
 _GL = {}
 
 
-def camera(eye, at, lens=50, w=1080, h=1920, up=Z):
-    """A camera like Blender's with a 24 mm tall sensor (sensor fit vertical)."""
+def camera(eye, at, lens=50, w=1080, h=1920, up=Z, shift=0.0):
+    """A camera like Blender's with a 24 mm tall sensor (sensor fit vertical); shift slides the picture down by that share
+    of its height."""
     f = unit(np.asarray(at, float) - eye)
     r = unit(np.cross(f, up))
     u = np.cross(r, f)
@@ -453,6 +454,7 @@ def camera(eye, at, lens=50, w=1080, h=1920, up=Z):
     n, fa = 0.05, 50
     P = np.zeros((4, 4))
     P[0, 0], P[1, 1], P[2, 2], P[2, 3], P[3, 2] = h / w / t, 1 / t, -(fa + n) / (fa - n), -2 * fa * n / (fa - n), -1
+    P[1, 2] = 2 * shift
     return P @ V
 
 

@@ -511,6 +511,7 @@ def camera(c):
     o = link(bpy.data.objects.new("cam", d))
     d.sensor_fit, d.sensor_height, d.lens = "VERTICAL", 24, c["lens"]
     d.clip_start = 0.02
+    d.shift_y = c.get("shift", 0.0)
     eye, at, up = Vector(c["eye"]), Vector(c["at"]), Vector(c.get("up", (0, 0, 1)))
     f = (at - eye).normalized()
     r = f.cross(up).normalized()
