@@ -265,7 +265,7 @@ class Person:
             p = P[self.ix[f"eye.{s}"]]
             d = hd.T @ unit(self.here(target) - p)
             yaw = np.clip(math.degrees(math.atan2(d[0], -d[1])), -28, 28)
-            pit = np.clip(math.degrees(math.asin(np.clip(d[2], -1, 1))), -24, 18)
+            pit = np.clip(math.degrees(math.asin(np.clip(d[2], -1, 1))), -10, 12)  # (the lids don't follow, so no further)
             self.g(f"eye.{s}", hd @ rot(Z, yaw) @ rot(X, -pit))
 
     # --- skinning
@@ -332,7 +332,7 @@ def rest(mesh):
     co = s[f"{mesh}|co"].astype(float)
     who, kind = mesh.split(".")
     if kind.startswith("body"):
-        co = bare_feet_in(co)
+        co = legs_in(bare_feet_in(co))
     if kind == "body":
         return tuck(co, mesh, ["suit", "shoes"])
     if kind == "bodyfull":                      # trousers and shoes only: the shirt may be open, or hang loose
@@ -361,6 +361,23 @@ def bare_feet_in(co):
     return out
 
 
+def legs_in(co):
+    """The bare legs, slimmed inside the trousers (never seen), so no kneecap comes through a folded knee."""
+    out = co.copy()
+    z = co[:, 2]
+    k = np.clip((0.86 - z) / 0.07, 0, 1) * np.clip((z - 0.11) / 0.03, 0, 1)
+    for sgn in (1, -1):
+        m = (k > 0) & (co[:, 0] * sgn > 0) & (np.abs(co[:, 0]) < 0.27)
+        if m.sum() < 50:
+            continue
+        cut = np.linspace(0.11, 0.86, 26)
+        c = np.array([co[m][np.abs(z[m] - q) < 0.03][:, :2].mean(0) if (np.abs(z[m] - q) < 0.03).sum() > 3 else [np.nan] * 2 for q in cut])
+        ok = ~np.isnan(c[:, 0])
+        mid = np.stack([np.interp(z[m], cut[ok], c[ok, i]) for i in (0, 1)], 1)
+        out[m, :2] = co[m, :2] + (mid - co[m, :2]) * (0.42 * k[m])[:, None]
+    return out
+
+
 def trousers(who):
     """Which of a suit's triangles always lie close: the trousers, and for the patient's one-piece shirt its sleeves."""
     s = store()
@@ -371,8 +388,8 @@ def trousers(who):
     if len(tops) == 1:
         c = co[t].mean(1)
         return t[(c[:, 2] < 1.0) | (np.abs(c[:, 0]) > 0.24)]
-    low = min(tops, key=tops.get)
-    return t[lab[t[:, 0]] == low]
+    low, high = min(tops, key=tops.get), max(tops, key=tops.get)
+    return t[(lab[t[:, 0]] == low) | ((lab[t[:, 0]] == high) & (np.abs(co[t].mean(1)[:, 0]) > 0.17))]     # and the sleeves
 
 
 def tuck(co, mesh, cloths, suit=None, by=0.009, reach=0.035):
@@ -403,8 +420,10 @@ def tuck(co, mesh, cloths, suit=None, by=0.009, reach=0.035):
     w = np.minimum(covered, A @ covered)
     for _ in range(2):
         w = np.minimum(w, 0.4 * w + 0.6 * (A @ w))
-    if by > 0.02:                                # deeper in the legs, where knees fold
-        by = by + 0.014 * np.clip((0.86 - co[:, 2]) / 0.06, 0, 1) * np.clip((co[:, 2] - 0.30) / 0.05, 0, 1)
+    if who != "patient" and mesh.endswith("bodyfull"):
+        w = w * np.where((np.abs(co[:, 0]) > 0.15) & (co[:, 2] > 1.0), 0.55, 1)
+    if who == "patient" and mesh.endswith("bodyfull"):          # his wrists stay full, so no gap shows at the cuffs
+        w = w * np.where(np.abs(co[:, 0]) > 0.3, np.clip((np.abs(s["patient.suit|co"][:, 0]).max() - 0.045 - np.abs(co[:, 0])) / 0.03, 0, 1), 1)
     return co - n * (by * w)[:, None]
 
 
@@ -543,8 +562,8 @@ def draw_parts(posed: dict):
             hi = max(top.values())
             up = np.array([top[l] > hi - 0.02 and len(top) > 1 for l in lab])
             if who == "patient":                       # leave out the sheet across an open shirt
-                over = (co[t][:, :, 0].min(1) < 0) & (co[t][:, :, 0].max(1) >= 0) & (co[t][:, :, 1].max(1) < 0) & (co[t][:, :, 2].min(1) > 1.0)
-                t = t[~(over & (np.ptp(v[t], axis=1).max(1) > np.maximum(0.024, 1.25 * np.ptp(co[t], axis=1).max(1))))]
+                over = (co[t][:, :, 0].min(1) < 0) & (co[t][:, :, 0].max(1) >= 0) & (co[t][:, :, 1].max(1) < 0) & (co[t][:, :, 2].min(1) > 1.06)
+                t = t[~(over & (np.ptp(v[t], axis=1).max(1) > 1.25 * np.ptp(co[t], axis=1).max(1)))]
             for m, c in ((up, SUIT[who][0]), (~up, SUIT[who][1])):
                 if m.any() and not (m is up and f"{who}.tee" in posed):
                     out.append((v, t[m[t[:, 0]]], c))

@@ -21,7 +21,7 @@ def smooth(t):
 class Scalp:
     """The part of the head under the shell, where strands may grow."""
 
-    def __init__(self, who, rng, line=0.0):
+    def __init__(self, who, rng, line=0.0, drawn=False):
         s = store()
         self.p = Person(who)
         self.v = s[f"{who}.bodyfull|co"].astype(float)
@@ -42,6 +42,13 @@ class Scalp:
         face = (self.v[:, 1] < self.c[1] - 0.052) & (self.v[:, 2] < self.brow(who))
         cover &= ~face & ~ears
         w = cover.astype(float)
+        if drawn:                                    # a barber's hairline, by angle round the head (0 the face, 180 the nape)
+            eye = self.p.h("eye.L")[2]
+            a = np.degrees(np.arctan2(np.abs(self.v[:, 0]), -(self.v[:, 1] - self.c[1])))
+            hl = np.interp(a, [0, 25, 45, 58, 66, 74, 80, 102, 112, 125, 145, 180],
+                           [0.060, 0.057, 0.060, 0.046, 0.020, -0.004, 0.024, 0.024, 0.000, -0.026, -0.050, -0.056])
+            ear = (np.abs(self.v[:, 0]) > 0.0775) & (self.v[:, 2] < eye + 0.022) & (a > 60) & (a < 135)
+            w = np.clip((self.v[:, 2] - eye - hl) / 0.006 + 0.5, 0, 1) * (self.v[:, 2] > head[2] - 0.03) * ~ear
         A, _ = ring(f"{who}.bodyfull")
         for _ in range(3):
             w = 0.5 * w + 0.5 * (A @ w)
@@ -115,10 +122,10 @@ def tangent(f, n):
     return f / np.maximum(np.linalg.norm(f, axis=1, keepdims=True), 1e-9)
 
 
-def short_cut(who, seed, n=30000, top=0.045, sides=0.016, sweep=(0.35, -1.0, 0.1), lift=0.7, messy=0.22, line=0.0):
+def short_cut(who, seed, n=30000, top=0.045, sides=0.016, sweep=(0.35, -1.0, 0.1), lift=0.7, messy=0.22, line=0.0, root=0.00006):
     """A man's cut: short at the sides, longer on top, combed from the crown."""
     rng = np.random.default_rng(seed)
-    s = Scalp(who, rng, line)
+    s = Scalp(who, rng, line, drawn=True)
     p, nn, edge = s.roots(n)
     crown = s.c + np.array([0.0, 0.055, 0.085])
     out = tangent(p - crown, nn)
@@ -127,7 +134,7 @@ def short_cut(who, seed, n=30000, top=0.045, sides=0.016, sweep=(0.35, -1.0, 0.1
     flow = tangent(out * (1 - 0.65 * hi)[:, None] + comb * (0.65 * hi)[:, None], nn)
     L = (sides + (top - sides) * hi) * (0.55 + 0.45 * edge) * rng.uniform(0.75, 1.1, n)
     pts = lay(s, p, nn, flow, L, (0.18 + lift * hi) * (0.4 + 0.6 * edge), messy=messy)
-    return s, pts, np.full(n, 0.000055)
+    return s, pts, np.full(n, root)
 
 
 def puff(who, seed, n=26000, m=30000):
@@ -184,9 +191,9 @@ def puff(who, seed, n=26000, m=30000):
 
 
 def main(who=None):
-    jobs = {"patient": lambda: short_cut("patient", 3, top=0.042, sides=0.014, sweep=(0.55, -0.9, 0.0), lift=0.55),
-            "bystander": lambda: short_cut("bystander", 4, n=32000, top=0.050, sides=0.010, sweep=(-0.25, -1.0, 0.25), lift=1.0, messy=0.34),
-            "medic": lambda: short_cut("medic", 5, top=0.030, sides=0.009, sweep=(0.2, -1.0, 0.15), lift=0.8),
+    jobs = {"patient": lambda: short_cut("patient", 3, n=42000, top=0.042, sides=0.014, sweep=(0.55, -0.9, 0.0), lift=0.55),
+            "bystander": lambda: short_cut("bystander", 4, n=46000, top=0.046, sides=0.012, sweep=(-0.3, -1.0, 0.25), lift=0.8, messy=0.26, root=0.00007),
+            "medic": lambda: short_cut("medic", 5, n=42000, top=0.030, sides=0.009, sweep=(0.2, -1.0, 0.15), lift=0.8),
             "rescuer": lambda: puff("rescuer", 6)}
     for k in ([who] if who else jobs):
         r = jobs[k]()
@@ -197,6 +204,9 @@ def main(who=None):
         else:
             _, a, ra = r
             d.update(p0=a.astype(np.float32), r0=ra.astype(np.float32))
+        s = r[0]
+        top = s.v[:, 2] > s.p.h("head")[2] - 0.05
+        d.update(scalp=s.v[top].astype(np.float32), weight=np.clip(s.w[top], 0, 1).astype(np.float32))
         np.savez_compressed(OUT / f"hair_{k}.npz", **d)
         print(k, {q: v.shape for q, v in d.items()})
 

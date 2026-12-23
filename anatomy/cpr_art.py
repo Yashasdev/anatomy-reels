@@ -148,11 +148,11 @@ def sign(text):
 
 def pad(which):
     W, H = 460, 610
-    im = Image.new("RGB", (W, H), (244, 246, 247))
+    im = Image.new("RGB", (W, H), (246, 248, 250))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle([20, 20, W - 20, H - 20], 90, outline=(36, 116, 196), width=20)
-    heart(d, W / 2, H * 0.44, 250, (232, 104, 28))
-    bolt(d, W / 2, H * 0.44, 150, (255, 255, 255))
+    d.rounded_rectangle([34, 34, W - 34, H - 34], 80, fill=(14, 92, 196))
+    heart(d, W / 2, H * 0.47, 300, (255, 255, 255))
+    bolt(d, W / 2, H * 0.46, 190, (14, 92, 196))
     return im
 
 

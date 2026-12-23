@@ -32,6 +32,7 @@ class Patient(Person):
     def __init__(self, shirt="closed"):
         super().__init__("patient")
         self.shirt = shirt
+        self.spread = 1.0               # how far the open shirt is folded back (the AED pads need more room)
         self.push = 0.0
         full = store()["patient.bodyfull|co"].astype(float)
         nip = self.tail[self.ix["breast.L"]]
@@ -63,8 +64,8 @@ class Patient(Person):
         ang = np.arctan2(x, -(y - 0.0))                      # 0 at the breastbone, +-90 deg at his sides
         a = np.abs(ang)
         gap = smooth((z - z0) / 0.15) ** 0.7 * (1.0 - 0.45 * smooth((z - 1.36) / 0.12))      # how far it opens, by height
-        lo = math.radians(66) * gap
-        hi = math.radians(118)
+        lo = math.radians(66 * self.spread) * gap
+        hi = math.radians(118 + 40 * (self.spread - 1))
         t = np.clip(a / hi, 0, 1)
         a2 = np.where(a < hi, lo + (hi - lo) * t ** 0.9, a)
         arm = smooth((np.abs(x) - 0.165) / 0.05)            # leave the sleeves alone
@@ -138,7 +139,7 @@ class Patient(Person):
         old = np.zeros(len(fc))
         for k in range(3):
             old = np.maximum(old, np.maximum.reduceat(r[fv, k], st) - np.minimum.reduceat(r[fv, k], st))
-        return front & (z > 1.0) & (lo < 0) & (hi >= 0) & (wide > np.maximum(0.024, 1.25 * old))
+        return front & (z > 1.06) & (lo < 0) & (hi >= 0) & (wide > 1.25 * old)
 
     def touch(self):
         """Where the skin over the push point is now (world)."""
@@ -494,8 +495,25 @@ def wear(p, z, frame=-1):
     n = len(z["rest"])
     A = sp.coo_matrix((np.ones(6 * len(e)), (np.r_[e[:, 0], e[:, 1], e[:, 2], e[:, 1], e[:, 2], e[:, 0]], np.r_[e[:, 1], e[:, 2], e[:, 0], e[:, 0], e[:, 1], e[:, 2]])), shape=(n, n)).tocsr()
     A = sp.diags(1 / np.asarray(A.sum(1)).ravel()) @ A
-    co = outside(relax(A, z["co"][frame].astype(float), 4, 0.6), p)
-    return dict(co=co @ p.stand[0].T + p.stand[1], fc=fc, fv=fv, rest=z["rest"], tris=tri(fc, fv))
+    co = z["co"][frame].astype(float)
+    # the sleeves mostly follow the arm: loose, their hems flare out into points when the arm swings forward
+    from scipy.spatial import cKDTree
+    c0, _, _, up = tee_piece(p.who)
+    keep, p.stand = p.stand, (np.eye(3), np.zeros(3))
+    d = p.skin(f"{p.who}.suit")[up] - co[:len(c0)]
+    p.stand = keep
+    q, i = cKDTree(c0).query(z["rest"], k=4)
+    w = 1 / (q + 1e-4) ** 2
+    d = (d[i] * (w / w.sum(1, keepdims=True))[..., None]).sum(1)
+    co = co + d * (0.85 * smooth((np.abs(z["rest"][:, 0]) - 0.150) / 0.05))[:, None]
+    co = outside(relax(A, co, 4, 0.6), p)
+    # how far each point is from an edge of the cloth, for the stitched hems
+    a, b = e[:, [0, 1, 2]].ravel(), e[:, [1, 2, 0]].ravel()
+    key = np.minimum(a, b) * n + np.maximum(a, b)
+    u, k = np.unique(key, return_counts=True)
+    rim = np.unique(np.r_[u[k == 1] // n, u[k == 1] % n])
+    hem = cKDTree(z["rest"][rim]).query(z["rest"])[0]
+    return dict(co=co @ p.stand[0].T + p.stand[1], fc=fc, fv=fv, rest=z["rest"], hem=hem, tris=e)
 
 
 def posed(p):
@@ -664,7 +682,7 @@ def cast(v, t, origins, d):
     return np.array(pts), np.array(nrm)
 
 
-PADS = {"right": dict(x=-0.088, z=1.368, ang=-22, roll=12), "left": dict(x=0.128, z=1.225, ang=58, roll=-8)}
+PADS = {"right": dict(x=-0.078, z=1.368, ang=-22, roll=12), "left": dict(x=0.128, z=1.225, ang=58, roll=-8)}
 
 
 def pads(pt):
@@ -829,7 +847,7 @@ def hands():
     pt = lying("open")
     r = Person("rescuer")
     cpr(r, pt, back=0.17, knees_y=0.34)       # her weight not over them yet, so a camera above sees the hands
-    return dict(people=[pt, r], insides=insides(pt), window=dict(at=[0, -0.13, 1.290], r=[0.150, 0.150], soft=0.16, film=0.05, edge=0.22), target=1.0, spot_rest=dict(top=1.340, bottom=1.236),
+    return dict(people=[pt, r], insides=insides(pt), window=dict(at=[0, -0.13, 1.290], r=[0.150, 0.150], soft=0.16, film=0.05, edge=0.22, cavity=1), target=1.0, spot_rest=dict(top=1.340, bottom=1.236),
                 cam=shot((0.055, 0.005, 0.20), 0.43, 0, 64, 60, fstop=16))
 
 
@@ -842,7 +860,7 @@ def push(amount=0.0, shirt="open", who="rescuer", **kw):
 
 def push_side():
     pt, r = push(1.0)
-    return dict(people=[pt, r], cam=shot((0.0, 0.10, 0.43), 1.40, 62, 9, 50, fstop=8, shift=0.01))
+    return dict(people=[pt, r], cam=shot((0.0, 0.10, 0.43), 1.32, 62, 10, 50, fstop=8, shift=0.035))
 
 
 def inside():
@@ -855,13 +873,13 @@ def inside():
 def along():
     pt, r = push(0.25)
     r.look([0.0, -1.6, 0.9])
-    return dict(people=[pt, r], cam=shot((0.05, 0, 0.28), 1.20, -4, 15, 50, fstop=8, shift=0.05))
+    return dict(people=[pt, r], cam=shot((0.05, 0, 0.28), 1.12, -4, 17, 50, fstop=8, shift=0.05))
 
 
 def hands_up(p, x, y, face, lean=2, spread=0.30, height=0.10, look=None):
     """Kneeling back with both palms up: nobody is touching him."""
     p.put(x, y, face)
-    p.trunk(rot(X, -4), rot(X, lean), rot(X, 14), hips=(0, 0.19, 0.46))
+    p.trunk(rot(X, -4), rot(X, lean), rot(X, 27), hips=(0, 0.19, 0.46))
     kneel(p, 0.05)
     for s, q in (("L", 1), ("R", -1)):
         sh = p.at(f"upperarm01.{s}")
@@ -874,14 +892,16 @@ def hands_up(p, x, y, face, lean=2, spread=0.30, height=0.10, look=None):
 
 def aed():
     pt = lying("open", arm="side")
+    pt.spread = 1.32
     r = hands_up(Person("rescuer"), -0.02, 0.50, (0, -1), look=(0.1, 0, 0.2))
     b = hands_up(Person("bystander"), 0.74, 0.44, (-0.5, -1), look=(0.1, 0, 0.2), height=0.06)
     return dict(people=[pt, r, b], things=[dict(kind="aed", at=[0.70, -0.40, 0.0], turn=14, shock=1, lid=128), dict(kind="pads", lit=1.0)],
-                cam=shot((0.33, 0.02, 0.33), 1.80, -6, 28, 50, fstop=8, shift=0.075))
+                cam=shot((0.29, 0.02, 0.33), 1.52, -8, 34, 36, fstop=8, shift=0.095))
 
 
 def swap():
     pt = lying("open", arm="side")
+    pt.spread = 1.32
     pt.push = 0.3
     b = cpr(Person("bystander"), pt)
     r = Person("rescuer")
@@ -899,8 +919,8 @@ def swap():
     running(m, "L", lean=10, hips_z=1.0, look=(0, 0, 0.3))
     G, P = m.fk()
     bag = m.stand[0] @ (P[m.ix["finger3-2.R"]]) + m.stand[1]
-    return dict(people=[pt, b, r, m], things=[dict(kind="pads", lit=0.0), dict(kind="aed", at=[0.60, -0.40, 0.0], turn=18), dict(kind="beacons"), dict(kind="bag", at=bag.round(4).tolist(), turn=20)],
-                wall=9.0, cam=shot((0.06, 0.25, 0.60), 2.0, -5, 10, 50, fstop=8, shift=0.07), light=dict(key=120, world=0.14))
+    return dict(people=[pt, b, r, m], things=[dict(kind="pads", lit=0.0), dict(kind="aed", at=[0.60, -0.40, 0.0], turn=18), dict(kind="beacons", at=[-0.30, 6.8, 0.0], turn=10), dict(kind="bag", at=bag.round(4).tolist(), turn=20)],
+                wall=9.0, cam=shot((0.06, 0.25, 0.60), 2.0, -5, 10, 50, fstop=2.4, shift=0.07), light=dict(key=120, world=0.14))
 
 
 SHOTS = {"0": hook, "1": check, "2a": phone, "2": call, "3": hands, "4": push_side, "4b": inside, "5": along, "6": aed, "7": swap}
@@ -938,8 +958,8 @@ def export(name, sc, path):
     v = parts_of(sc)
     for k, q in v.items():
         if isinstance(q, dict):
-            for e in ("co", "fc", "fv", "rest"):
-                d[f"tee|{k.split('.')[0]}|{e}"] = np.asarray(q[e], np.float32 if e in ("co", "rest") else np.int32)
+            for e in ("co", "fc", "fv", "rest", "hem"):
+                d[f"tee|{k.split('.')[0]}|{e}"] = np.asarray(q[e], np.int32 if e in ("fc", "fv") else np.float32)
         else:
             d[f"mesh|{k}"] = q.astype(np.float32)
     for p in sc["people"]:

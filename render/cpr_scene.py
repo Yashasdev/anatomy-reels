@@ -14,6 +14,7 @@ import sys
 import time
 
 import bpy
+import mathutils.kdtree
 import numpy as np
 from mathutils import Matrix, Vector
 
@@ -165,6 +166,8 @@ def skin_mat(who, window=None):
     m = Mat(f"skin {who}")
     t = SKIN[who]
     p = m.rest()
+    dome = m.nt.nodes.new("ShaderNodeAttribute")
+    dome.attribute_name = "scalp"
     c = m.image(asset("skins", INFO["people"][who]["skin"], "diffuse.png") or asset("skins", INFO["people"][who]["skin"], ".png"))
     c = m.hsv(c, 0.5, t["sat"], t["val"])
     c = m.mix(1.0, c, t["rgb"], "MULTIPLY")
@@ -174,6 +177,7 @@ def skin_mat(who, window=None):
     c = m.mix(m.rng(mid, 0.38, 0.72, 0.0, 0.26), c, m.mix(1.0, c, (0.86, 0.72, 0.64), "MULTIPLY"))
     fine = m.noise(p, 260, 3)
     c = m.mix(m.rng(fine, 0.35, 0.7, 0.0, 0.16), c, m.mix(1.0, c, (0.80, 0.70, 0.66), "MULTIPLY"))
+    c = m.mix(m.math("MULTIPLY", dome.outputs["Fac"], 0.8), c, (0.030, 0.020, 0.015))          # dark at the hair's roots
     shine = m.math("ADD", m.rng(m.noise(p, 60, 3), 0.3, 0.7, 0.42, 0.66), 0.0)
     m.set(Base_Color=c, Roughness=shine, Specular_IOR_Level=0.42, Subsurface_Weight=0.06, Subsurface_Scale=0.005)
     m.b.inputs["Subsurface Radius"].default_value = (1.0, 0.32, 0.16)
@@ -181,7 +185,7 @@ def skin_mat(who, window=None):
     m.bump(m.noise(p, 420, 4), 0.32, 0.0005)
     m.bump(m.noise(p, 120, 4), 0.30, 0.0012)
     if window:
-        see_through(m, p, window, cavity=True)
+        see_through(m, p, window, cavity=bool(window.get("cavity")))
     return m.m
 
 
@@ -216,7 +220,7 @@ def see_through(m, p, w, cavity=False):
 
 SUITS = {  # top: a flat dye over the asset's folds; bottoms keep the denim photo, tinted
     "patient": dict(kind="male_casualsuit01", top=(0.50, 0.62, 0.76), pants=dict(sat=0.35, val=0.95), split=1.045, folds=0.5),
-    "rescuer": dict(kind="female_casualsuit01", top=(0.46, 0.022, 0.020), pants=dict(sat=0.95, val=0.62), split=None, folds=1.0),
+    "rescuer": dict(kind="female_casualsuit01", top=(0.36, 0.022, 0.022), pants=dict(sat=0.95, val=0.62), split=None, folds=1.0),
     "bystander": dict(kind="male_casualsuit04", top=(0.72, 0.36, 0.03), pants=dict(sat=0.15, val=0.50), split=None, folds=1.0),
     "medic": dict(kind="male_casualsuit05", top=(0.035, 0.06, 0.13), pants=dict(sat=0.3, val=0.22), split=None, folds=0.8),
 }
@@ -295,7 +299,7 @@ def person_material(name):
     if kind == "lashes":
         return card_mat(f"lashes {who}", asset("eyelashes", p["eyelashes"], ".png"), dict(sat=0.3, val=0.25, rgb=(1, 1, 1)), 0.7, 0.1)
     if kind == "eyes":
-        return card_mat(f"eyes {who}", os.path.join(DATA, "eyes", "materials", f"{p['eyes']}_eye.png"), dict(sat=0.75, val=0.92, rgb=(1, 1, 1)), 0.08, 0.5)
+        return card_mat(f"eyes {who}", os.path.join(DATA, "eyes", "materials", f"{p['eyes']}_eye.png"), dict(sat=0.75, val=0.62, rgb=(1, 0.97, 0.94)), 0.08, 0.5)
     if kind == "teeth":
         return card_mat("teeth", os.path.join(DATA, "teeth", "teeth_base", "teeth.png"), None, 0.25, 0.5, alpha=False)
     if kind == "tongue":
@@ -348,6 +352,19 @@ def dress(o, name):
             if key not in _mats:
                 _mats[key] = cloth_mat(w, "suit") if kind == "suit" else person_material(name)
             me.materials.append(_mats[key])
+        path = os.path.join(os.path.dirname(SPEC["people"]), f"hair_{w}.npz")
+        if kind.startswith("body") and os.path.exists(path):
+            q = np.load(path)
+            r = co.reshape(-1, 3)
+            tree = mathutils.kdtree.KDTree(len(q["scalp"]))
+            for i, v in enumerate(q["scalp"]):
+                tree.insert(v, i)
+            tree.balance()
+            f = np.zeros(n, np.float32)
+            for i in np.where(r[:, 2] > q["scalp"][:, 2].min())[0]:
+                _, j, d_ = tree.find(r[i])
+                f[i] = q["weight"][j] if d_ < 0.004 else 0
+            me.attributes.new("scalp", "FLOAT", "POINT").data.foreach_set("value", f)
         me.polygons.foreach_set("use_smooth", np.ones(len(me.polygons), bool))
         if kind not in ("teeth", "tongue", "hair", "brows", "lashes"):
             s = o.modifiers.new("smooth", "SUBSURF")
@@ -396,6 +413,7 @@ def place_tees(z):
         me.polygons.foreach_set("use_smooth", np.ones(len(fc), bool))
         me.update(calc_edges=True)
         me.attributes.new("rest", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", r0.ravel())
+        me.attributes.new("hem", "FLOAT", "POINT").data.foreach_set("value", z[f"tee|{who}|hem"].ravel())
         me.materials.append(_mats.setdefault((who, "tee"), tee_mat(who)))
         t = link(bpy.data.objects.new(f"tee {who}", me))
         k = t.modifiers.new("thick", "SOLIDIFY")
@@ -412,7 +430,20 @@ def tee_mat(who):
     knit = m.noise(m.scaled(p, (1, 1, 0.3)), 1600, 2)
     col = m.mix(m.rng(knit, 0.35, 0.65, 0, 0.4), c, tuple(q * 0.72 for q in c))
     col = m.mix(m.rng(m.noise(p, 11, 3), 0.35, 0.7, 0, 0.18), col, tuple(q * 0.8 for q in c))
+    h = m.nt.nodes.new("ShaderNodeAttribute")
+    h.attribute_name = "hem"
+    h = h.outputs["Fac"]
+    seam = m.math("MULTIPLY", m.rng(h, 0.0145, 0.0165), m.rng(h, 0.0195, 0.0175))            # the stitch line of the turned hem
+    col = m.mix(m.math("MULTIPLY", seam, 0.45), col, tuple(q * 0.35 for q in c))
     m.set(Base_Color=col, Roughness=0.9, Specular_IOR_Level=0.18, Sheen_Weight=0.10, Sheen_Roughness=0.5)
+    # small creases the simulation is too coarse for: slanting pulls, stronger in some places than others
+    where = m.rng(m.noise(p, 5, 2), 0.35, 0.65)
+    n = m.nt.nodes.new("ShaderNodeMapping")
+    m.nt.links.new(p, n.inputs[0])
+    n.inputs["Rotation"].default_value = (0.0, math.radians(24), 0.0)
+    n.inputs["Scale"].default_value = (0.55, 1.0, 1.9)
+    m.bump(m.math("MULTIPLY", m.noise(n.outputs[0], 13, 2.5, 0.45), where), 0.55, 0.022)
+    m.bump(m.math("SUBTRACT", 1.0, seam), 0.35, 0.0015)
     m.bump(m.noise(p, 1000, 2), 0.35, 0.0004)
     return m.m
 
@@ -446,6 +477,15 @@ def place_people(z, s):
                 o.data.materials.append(clear_)
             gone = z["hide|patient.suit"] if "hide|patient.suit" in z.files else np.zeros(len(o.data.polygons), bool)
             o.data.polygons.foreach_set("material_index", gone.astype(np.int32))
+            me = o.data                                   # and their edge is creased, or smoothing would drag it across the gap
+            le = np.empty(len(me.loops), np.int32)
+            me.loops.foreach_get("edge_index", le)
+            lt = np.empty(len(me.polygons), np.int32)
+            me.polygons.foreach_get("loop_total", lt)
+            g = np.repeat(gone, lt)
+            cut = (np.bincount(le, g, len(me.edges)) > 0) & (np.bincount(le, ~g, len(me.edges)) > 0)
+            a = me.attributes.get("crease_edge") or me.attributes.new("crease_edge", "FLOAT", "EDGE")
+            a.data.foreach_set("value", cut.astype(np.float32))
         o.data.update()
         o.hide_render = o.hide_viewport = False
         shown.add(name)
@@ -487,7 +527,7 @@ def studio_room(spec):
     base_ = m.mix(m.rng(x[2], 0.0, 2.6), (0.215, 0.228, 0.250), (0.30, 0.315, 0.34))
     base_ = m.mix(m.math("MULTIPLY", m.rng(m.noise(tc, 260, 2), 0.42, 0.72, 0, 0.22), on), base_, (0.15, 0.155, 0.17))
     m.set(Base_Color=m.mix(m.math("MULTIPLY", line, 0.75), base_, (0.085, 0.088, 0.095)),
-          Roughness=m.math("ADD", m.rng(m.noise(tc, 5, 3), 0.3, 0.7, 0.34, 0.46), m.math("MULTIPLY", m.math("SUBTRACT", 1.0, on), 0.4)), Specular_IOR_Level=0.35)
+          Roughness=m.math("ADD", m.rng(m.noise(tc, 5, 3), 0.3, 0.7, 0.42, 0.46), m.math("MULTIPLY", m.math("SUBTRACT", 1.0, on), 0.4)), Specular_IOR_Level=0.35)
     m.bump(m.math("SUBTRACT", 1.0, line), 0.35, 0.0012)
     r, high = 0.9, 6.0
     prof = [(-9.0, 0.0), (depth - r, 0.0)]
@@ -728,8 +768,8 @@ PROPS = {k[5:]: v for k, v in list(globals().items()) if k.startswith("prop_")}
 
 
 # --- hair -----------------------------------------------------------------------------------------------------------------------
-HAIR_LOOK = {"patient": dict(melanin=0.90, red=0.10, rough=0.35, gray=0.12), "bystander": dict(melanin=0.97, red=0.3, rough=0.3, gray=0.0),
-             "medic": dict(melanin=0.80, red=0.25, rough=0.32, gray=0.0), "rescuer": dict(melanin=0.95, red=0.5, rough=0.42, gray=0.0)}
+HAIR_LOOK = {"patient": dict(melanin=0.93, red=0.05, rough=0.35, gray=0.10), "bystander": dict(melanin=0.97, red=0.3, rough=0.3, gray=0.0),
+             "medic": dict(melanin=0.86, red=0.15, rough=0.32, gray=0.0), "rescuer": dict(melanin=0.95, red=0.5, rough=0.42, gray=0.0)}
 _hair = {}
 
 
