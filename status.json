@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T19:31:21+00:00",
+ "generated_at": "2026-12-24T19:32:54+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51653321130",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -10,8 +10,8 @@
  ],
  "per_day": 5,
  "unused": 57,
- "total": 332,
- "posted": 275,
+ "total": 337,
+ "posted": 280,
  "ramp": [
   [
    0,
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 142
+   "posted": 147
   }
  },
  "banks": {
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-24",
    "until": "2026-12-28",
-   "left": 56,
+   "left": 54,
    "make_more": false
   },
   {
@@ -130,93 +130,11 @@
    ],
    "date": "2026-12-22",
    "until": "2026-12-26",
-   "left": 11,
+   "left": 8,
    "make_more": false
   }
  ],
  "posts": [
-  {
-   "slot": "2026-12-19T12:30:00-05:00",
-   "day": 246,
-   "id": "fmt-diagnose-30",
-   "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-1230-fmt-diagnose-30.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-19T16:00:00-05:00",
-   "day": 247,
-   "id": "fmt-types-59",
-   "organ": null,
-   "title": "Flexion vs extension: 7 moves you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-1600-fmt-types-59.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-12-19T18:00:00-05:00",
-   "day": 248,
-   "id": "fmt-types-105",
-   "organ": null,
-   "title": "Is cracking your knuckles actually bad for you?",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-1800-fmt-types-105.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-19T20:00:00-05:00",
-   "day": 249,
-   "id": "fmt-types-108",
-   "organ": null,
-   "title": "5 bones that are not what you think",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-19-2000-fmt-types-108.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-20T09:30:00-05:00",
-   "day": 250,
-   "id": "fmt-types-112",
-   "organ": null,
-   "title": "Guess the job from the swelling: 5 rounds",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-0930-fmt-types-112.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
   {
    "slot": "2026-12-20T12:30:00-05:00",
    "day": 251,
@@ -597,6 +515,70 @@
    "organ": null,
    "title": "6 basic movements of your wrist and forearm, and a main muscle behind each",
    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-25-0930-fmt-types-163.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-25T12:30:00-05:00",
+   "day": 276,
+   "id": "fmt-diagnose-34",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-25-1230-fmt-diagnose-34.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-25T16:00:00-05:00",
+   "day": 277,
+   "id": "fmt-types-65",
+   "organ": null,
+   "title": "Artery vs vein: 6 facts you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-25-1600-fmt-types-65.mp4",
+   "platforms": [
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-25T18:00:00-05:00",
+   "day": 278,
+   "id": "fmt-diagnose-35",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-25-1800-fmt-diagnose-35.mp4",
+   "platforms": [
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-25T20:00:00-05:00",
+   "day": 279,
+   "id": "fmt-diagnose-36",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-25-2000-fmt-diagnose-36.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-26T09:30:00-05:00",
+   "day": 280,
+   "id": "fmt-types-66",
+   "organ": null,
+   "title": "Sympathetic vs parasympathetic: 5 effects you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-26-0930-fmt-types-66.mp4",
    "platforms": [
     "instagram",
     "tiktok"
