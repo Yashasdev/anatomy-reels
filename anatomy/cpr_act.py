@@ -224,9 +224,9 @@ class Walk:
         for s, sg in (("L", 1), ("R", -1)):
             w = -q * sg * fast * arms                                      # the arm swings against its own leg
             th = 4 + 40 * w
-            up = rot(X, th) @ np.array([sg * 0.16, 0, -1])
-            el = 18 + 72 * fast * arms
-            fo = rot(X, th + el) @ np.array([-sg * 0.10 * fast, 0, -1])
+            up = rot(X, -th) @ np.array([sg * 0.16, 0, -1])
+            el = 18 + 82 * fast * arms
+            fo = rot(X, -th - el) @ np.array([-sg * 0.22 * fast, 0, -1])      # (the elbow folds forwards)
             p.aim_arm(s, up, fo, (fo, [-sg, 0, 0.1]))
             p.fingers(s, LOOSE if fast < 0.4 else {k: (45, 55, 30) for k in (2, 3, 4, 5)}, 1, (18, 6, 14, 14))
         if look is not None:
@@ -267,7 +267,7 @@ class Act:
 class Hook(Act):
     """He clutches his chest, his legs go, he drops to a knee and over on to his side; she runs in and gets down to him."""
     length = 3.0
-    move = ((0.06, 0.30, 0.56), 2.12, 9, 8), ((0.05, 0.34, 0.46), 2.06, 3, 12)
+    move = ((0.06, 0.30, 0.56), 2.12, 9, 8), ((0.12, 0.34, 0.46), 2.16, 3, 12)
     camkw = dict(fstop=5.6, shift=0.075)
 
     def setup(self):
@@ -286,26 +286,26 @@ class Hook(Act):
         p.fingers("R", LOOSE, 7, (10, -10, 6, 8))
         self.a0 = clone(p)
         p.reset()                                                          # over on his right side, slack
-        p.trunk(rot(Y, -80) @ rot(X, 16), rot(Y, -82) @ rot(Z, 14) @ rot(X, 20), rot(Y, -96) @ rot(X, 14), hips=(-0.16, 0.02, 0.20))
-        p.leg("R", [0.44, 0.34, 0.075], ([0.75, -0.6, -0.1], [0.5, 0.75, 0]), bend=(0.1, 1, 0))
-        p.leg("L", [0.52, 0.05, 0.14], ([0.75, -0.6, -0.2], [0.55, 0.75, -0.1]), bend=(0.1, 1, 0.1))
+        p.trunk(rot(Y, -84) @ rot(X, 16), rot(Y, -95) @ rot(Z, 14) @ rot(X, 20), rot(Y, -136) @ rot(X, 14), hips=(-0.16, 0.02, 0.19))
+        p.leg("R", [0.44, 0.34, 0.040], ([0.75, -0.6, -0.1], [0.5, 0.75, 0]), bend=(0.1, 1, 0))
+        p.leg("L", [0.52, 0.05, 0.105], ([0.75, -0.6, -0.2], [0.55, 0.75, -0.1]), bend=(0.1, 1, 0.1))
         sh = p.at("upperarm01.R")
         p.arm("R", [sh[0] - 0.34, sh[1] - 0.36, 0.045], ([-0.5, -0.8, 0], [0, 0, 1]), bend=(-0.6, 0.2, 0.1))
         p.fingers("R", LOOSE, 4, (10, 0, 10, 10))
         sh = p.at("upperarm01.L")
-        p.arm("L", [sh[0] + 0.10, sh[1] - 0.42, 0.05], ([0.1, -1, -0.05], [0, 0, -1]), bend=(0.3, -0.6, -0.7))
+        p.arm("L", [sh[0] + 0.30, sh[1] - 0.36, 0.05], ([-0.1, -1, -0.05], [0, 0, -1]), bend=(0.9, -0.5, 0.2))
         p.fingers("L", LOOSE, 4, (10, 0, 10, 10))
         self.a2 = clone(ground(p))
         for q in (self.a0, self.a1, self.a2):
             q.put(0.42, 0.0, (-0.45, -1))
         ground(self.a1)
         ground(self.a0)
-        self.w = Walk("rescuer", self.dash, lambda t: (0.32 * (1 - go(t, 1.0, 1.7)) + 0.02, -1), 0.29, -0.62, 1.60, first="L")
+        self.w = Walk("rescuer", self.dash, lambda t: (0.32 * (1 - go(t, 1.0, 1.7)) + 0.02, -1), 0.29, -0.72, 1.30, first="L")
 
     @staticmethod
     def dash(t):
-        """In at a run, braking to a stop beside him at 1.75 s."""
-        T, v = 1.80, 2.5
+        """In at a run, braking to a stop beside him at 1.5 s."""
+        T, v = 1.56, 2.8
         s = T - np.clip(t, -2, T)
         d = v * s - v * 0.42 * (1 - math.exp(-s / 0.42))
         return np.array([-0.10 - 0.30 * d, 1.22 + 0.95 * d])
@@ -326,19 +326,21 @@ class Hook(Act):
         return ground(q)
 
     def at(self, t):
-        d = go(t, 1.80, 2.62)
-        r = self.w.pose(t, lean=17 - 8 * go(t, 1.2, 1.8), drop=d, bend=26 * d)
+        d = go(t, 1.60, 2.50)
+        r = self.w.pose(t, lean=17 - 8 * go(t, 1.2, 1.8), drop=d, bend=16 * go(t, 1.15, 1.8) + 14 * d)
         pt = self.man(t)
+        G, down = r.fk()[0], 30 * go(t, 1.05, 1.60)                          # her eyes and face go down to him
+        for b, k in (("neck02", 0.35), ("neck03", 0.7), ("head", 1.0)):
+            r.g(b, rot(X, k * down) @ G[r.ix[b]])
         r.look(pt.world("head"))
         r.shout = 0.75 * go(t, 0.1, 0.35) * (1 - go(t, 0.9, 1.2))
-        if d > 0:                                                            # her hands go out to him
+        if t > 1.5:                                                          # her hands go out to him
+            r0 = clone(r)
             for s, tx, ty in (("L", -0.04, 0.50), ("R", -0.34, 0.60)):
-                p0, R0 = end(r, f"wrist.{s}")
-                tgt = r.here([tx, ty, 0.33])
-                R1 = turn(*r.rest_hand(s), [0, -0.9, -0.35], [0, 0.3, -1])
-                e = go(t, 2.0, 2.75)
-                reach(r, s, lerp(p0, tgt, e), slerp(R0, R1, e), bend=(0.7 if s == "L" else -0.7, -0.1, 0.6))
-        return dict(people=[pt, r], wall=4.6)
+                reach(r, s, r.here([tx, ty, 0.33]), turn(*r.rest_hand(s), [0, -0.9, -0.35], [0, 0.3, -1]), bend=(0.7 if s == "L" else -0.7, -0.1, 0.6))
+            r1, r = r, mix(r0, r, go(t, 1.5, 2.45))
+            r.shout = r1.shout
+        return dict(people=[pt, r], wall=5.9)
 
 
 def rock(pt, base, t, hits, size=2.2):
@@ -444,7 +446,7 @@ def on_screen(name, lift=0.0):
 class Phone(Act):
     """Nine, one, one, call; then the speaker."""
     length = 3.1
-    move = ((0.660, 0.075, 0.05), 0.42, 24, 48), ((0.655, 0.075, 0.05), 0.37, 30, 45)
+    move = ((0.660, 0.075, 0.05), 0.36, 24, 48), ((0.655, 0.075, 0.05), 0.30, 30, 45)
     lens, camkw = 60, dict(fstop=5.6, focus_at=PHONE["at"].tolist())
     TAPS = ((0.42, "9"), (0.74, "1"), (0.98, "1"), (1.30, "call"), (2.08, "speaker"))
 
@@ -577,7 +579,7 @@ class Where(Act):
             self.inside = insides(self.pt)
         o = max(go(t, 0.0, 0.55), 0.04)
         glow = go(t, 0.45, 0.9) * (1.0 + 0.45 * math.sin((t - 0.6) * 2 * math.pi / 0.62))
-        return dict(people=[self.pt, r], insides=self.inside, window=GLASS | dict(r=[round(0.150 * o, 4)] * 2), target=round(max(glow, 0.0), 3), spot_rest=SPOT)
+        return dict(people=[self.pt, r], insides=self.inside, window=GLASS | dict(r=[round(0.150 * o if o > 0.08 else 1e-4, 4)] * 2), target=round(max(glow, 0.0), 3), spot_rest=SPOT)
 
 
 class Both(Act):

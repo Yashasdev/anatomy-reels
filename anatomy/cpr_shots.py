@@ -527,6 +527,17 @@ def wear(p, z, frame=-1):
         near = (1 - smooth((cKDTree(pit).query(z["rest"])[0] - full) / fade)) * smooth((hem - 0.004) / 0.03)
         for _ in range(times):
             co = co + (0.6 * near)[:, None] * (A @ co - co)
+    # the hems themselves run in smooth curves, not up and down with the mesh, and the cloth just above goes with them
+    r0, r1 = u[k == 1] // n, u[k == 1] % n
+    B = sp.coo_matrix((np.ones(2 * len(r0)), (np.r_[r0, r1], np.r_[r1, r0])), shape=(n, n)).tocsr()[rim][:, rim]
+    B = sp.diags(1 / np.asarray(B.sum(1)).ravel()) @ B
+    x = co[rim]
+    for _ in range(14):                                                    # (there and part of the way back, so hems don't shrink)
+        x = x + 0.6 * (B @ x - x)
+        x = x - 0.61 * (B @ x - x)
+    q, i = cKDTree(z["rest"][rim]).query(z["rest"], k=3)
+    w = 1 / (q + 1e-4) ** 2
+    co = co + ((x - co[rim])[i] * (w / w.sum(1, keepdims=True))[..., None]).sum(1) * (1 - smooth(hem / 0.03))[:, None]
     return dict(co=co @ p.stand[0].T + p.stand[1], fc=fc, fv=fv, rest=z["rest"], hem=hem, tris=e)
 
 
@@ -1003,6 +1014,18 @@ def boxes(sc):
     return out
 
 
+def inner_face(x):
+    """Which of the body's points line the mouth and the eye sockets, behind the face: clutter in a glass head."""
+    top = x[:, 2].max()
+    near = (np.abs(x[:, 0]) < 0.052) & (x[:, 2] > top - 0.215) & (x[:, 2] < top - 0.085)
+    cell = np.round(x[:, [0, 2]] / 0.008).astype(int)
+    front = {}
+    for c, y in zip(map(tuple, cell[near]), x[near, 1]):
+        front[c] = min(front.get(c, 9), y)
+    y0 = np.array([min(front.get((c[0] + i, c[1] + j), 9) for i in (-1, 0, 1) for j in (-1, 0, 1)) if n else 9 for c, n in zip(cell, near)])
+    return near & (x[:, 1] > y0 + 0.013) & (x[:, 1] < y0 + 0.085)
+
+
 def export(name, sc, path):
     """Everything render/cpr_scene.py needs for one picture: posed vertices, anatomy, pads, cables, camera, options."""
     import json
@@ -1018,7 +1041,7 @@ def export(name, sc, path):
         if p.who == "patient" and sc.get("no_arms"):                 # the glass body without its arms, which only clutter it
             s = store()
             x, fc, fv = (s[f"patient.bodyfull|{e}"] for e in ("co", "fc", "fv"))
-            d["hide|patient.bodyfull"] = np.logical_or.reduceat((np.abs(x[:, 0]) > 0.205)[fv], np.cumsum(fc) - fc)
+            d["hide|patient.bodyfull"] = np.logical_or.reduceat(((np.abs(x[:, 0]) > 0.205) | inner_face(x))[fv], np.cumsum(fc) - fc)
         if p.who == "patient" and p.shirt == "open":
             d["hide|patient.suit"] = p.gap(v["patient.suit"])
         if getattr(p, "tee", None) is not None:

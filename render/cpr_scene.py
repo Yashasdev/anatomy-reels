@@ -769,6 +769,24 @@ def prop_wash(t, z, s):
     area("blue wash", (2.5, 2.6, 1.9), (0.1, 0.2, 0.3), 400 * t["blue"], 0.8, (0.05, 0.18, 1.0))
 
 
+def glow(name, r, color, strength, parent, at):
+    """A light far out of focus: a soft ball, bright in the middle and gone at its rim."""
+    m = Mat(name)
+    face = m.math("POWER", m.math("SUBTRACT", 1.0, m.node("LayerWeight", 0.5, out=1)), 1.6)
+    em, clear, mix_ = (m.nt.nodes.new(f"ShaderNode{k}") for k in ("Emission", "BsdfTransparent", "MixShader"))
+    em.inputs[0].default_value, em.inputs[1].default_value = (*color, 1), strength
+    m.nt.links.new(face, mix_.inputs[0])
+    m.nt.links.new(clear.outputs[0], mix_.inputs[1])
+    m.nt.links.new(em.outputs[0], mix_.inputs[2])
+    m.nt.links.new(mix_.outputs[0], m.out.inputs["Surface"])
+    us = np.linspace(0, 2 * math.pi, 33)[:-1]
+    v = [(r * math.sin(b) * math.cos(a), r * math.sin(b) * math.sin(a), r * math.cos(b)) for b in np.linspace(0.02, math.pi - 0.02, 20) for a in us]
+    f = [(i * 32 + j, i * 32 + (j + 1) % 32, (i + 1) * 32 + (j + 1) % 32, (i + 1) * 32 + j) for i in range(19) for j in range(32)]
+    o = mesh(name, v, f, m.m, smooth=True)
+    o.parent, o.location = parent, at
+    return o
+
+
 def prop_doors(t, z, s):
     """A back wall with its double doors open on the night, and only the ambulance's lights beyond them, far out of focus."""
     x, y, _ = t["at"]
@@ -793,9 +811,9 @@ def prop_doors(t, z, s):
     night.set(Base_Color=(0, 0, 0), Emission_Color=(0.012, 0.020, 0.045), Emission_Strength=1.0, Roughness=1.0)
     slab("night", (5, 0.05, 4), 0.002, night.m, e, (0, 3.4, 0))
     slab("ground", (5, 3.2, 0.01), 0.002, solid("asphalt", (0.02, 0.022, 0.026), 0.35), e, (0, 1.72, -0.005))
-    for k, (xx, zz, col, on) in enumerate(((-0.62, 2.02, (1.0, 0.03, 0.02), t["red"]), (-0.34, 2.02, (1.0, 0.03, 0.02), t["red"]), (0.02, 2.02, (0.03, 0.14, 1.0), t["blue"]),
-                                           (0.30, 2.02, (0.03, 0.14, 1.0), t["blue"]), (-0.66, 0.78, (1.0, 0.93, 0.8), 0.5), (0.34, 0.78, (1.0, 0.93, 0.8), 0.5))):
-        slab(f"lamp{k}", (0.22, 0.06, 0.13 if zz > 1 else 0.17), 0.05, solid(f"lamp{k}", col, 0.3, emit=2 + 42 * on), e, (xx, 2.6, zz))
+    for k, (xx, zz, r, col, on) in enumerate(((-0.55, 1.98, 0.30, (1.0, 0.02, 0.02), t["red"]), (0.22, 1.98, 0.30, (0.02, 0.10, 1.0), t["blue"]),
+                                              (-0.62, 0.80, 0.20, (1.0, 0.72, 0.42), 0.35), (0.34, 0.80, 0.20, (1.0, 0.72, 0.42), 0.35))):
+        glow(f"lamp{k}", r, col, 0.25 + 5 * on, e, (xx, 2.6, zz))
     red, blue = area("door red", (x - 0.5, y + 2.0, 2.0), (x - 0.6, y - 4, 0.4), 320 * t["red"], 0.5, (1.0, 0.05, 0.03)), area("door blue", (x + 0.4, y + 2.0, 2.0), (x - 0.4, y - 4, 0.4), 480 * t["blue"], 0.5, (0.05, 0.18, 1.0))
     del red, blue
 

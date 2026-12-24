@@ -3,7 +3,7 @@
     PY=~/.venvs/explain/bin/python
     $PY -m anatomy.cpr_video cloth [SHOT ...]                          the T-shirts, one Blender run a shot
     $PY -m anatomy.cpr_video render WIDTH SAMPLES EVERY [SHOT ...]     out/cpr/v<WIDTH>/<shot>/NNN.png, every EVERYth frame
-    $PY -m anatomy.cpr_video build WIDTH OUT.mp4                       labels, captions, voice, sounds
+    $PY -m anatomy.cpr_video build WIDTH OUT.mp4 [EVERY]               labels, captions, voice, sounds
 
 Blender only runs through the studio's lock, one short run at a time, so the queue can get in between.
 Run a stopped command again and it carries on: finished T-shirts and frames are kept (delete a shot's after changing it).
@@ -42,7 +42,7 @@ def locked(cmd):
 
 def blender(script, spec):
     """One Blender run, holding the studio's lock."""
-    cmd = [sys.executable, "-m", "anatomy.studio", "lock", "--", sys.executable, "-m", "anatomy.cpr_video", "locked", BLENDER, "-b", "--factory-startup", "-noaudio", "-t", "4", "--python", f"render/{script}", "--", str(spec)]
+    cmd = [sys.executable, "-m", "anatomy.studio", "lock", "--", sys.executable, "-m", "anatomy.cpr_video", "locked", BLENDER, "-b", "--factory-startup", "-noaudio", "-t", "8", "--python", f"render/{script}", "--", str(spec)]
     while True:
         while low():
             time.sleep(60)
@@ -79,6 +79,9 @@ def cloth(*names):
                 raise SystemExit(f"cloth {n} failed three times, see {work}/cloth_{n}.log")
 
 
+GLASS = ("3a", "4b")                       # the see-through shots: slow, and soft anyway, so 3/4 size when it's the full 1080
+
+
 def render(width, samples, every, *names):
     folder = OUT / f"v{width}"
     folder.mkdir(exist_ok=True)
@@ -92,7 +95,8 @@ def render(width, samples, every, *names):
             if not todo:
                 break
             spec = folder / f"{n}_{todo[0].stem}.json"
-            spec.write_text(json.dumps(dict(people=str(OUT / "people.blend"), info=str(OUT / "people.json"), width=width, height=width * 16 // 9, samples=samples,
+            w = 810 if width == 1080 and n in GLASS else width
+            spec.write_text(json.dumps(dict(people=str(OUT / "people.blend"), info=str(OUT / "people.json"), width=w, height=w * 16 // 9, samples=samples, noise=0.03,
                                             shots=[dict(npz=str(f), out=str(f.with_suffix(".png"))) for f in todo[:RUN]])))
             blender("cpr_scene.py", spec)
             if not todo[0].with_suffix(".png").exists():
@@ -111,4 +115,4 @@ if __name__ == "__main__":
         render(int(a[1]), int(a[2]), int(a[3]), *a[4:])
     elif a[0] == "build":
         from .cpr_edit import build
-        build(int(a[1]), a[2])
+        build(int(a[1]), a[2], int(a[3]) if len(a) > 3 else 1)
