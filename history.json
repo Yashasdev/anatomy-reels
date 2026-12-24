@@ -4654,19 +4654,20 @@
   {
     "slot": "2026-12-25T12:30:00-05:00",
     "day": 276,
-    "id": "fmt-diagnose-34",
+    "id": "fmt-types-104",
     "organ": null,
-    "title": "Diagnose this",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-25-1230-fmt-diagnose-34.mp4",
-    "video_seconds": 40.83,
+    "title": "How orthopedic surgeons fix a snapped thigh bone in 7 steps",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-25-1230-fmt-types-104.mp4",
+    "video_seconds": 52.0,
     "buffer": {
       "instagram": "6b2d7353799bc4be8f34d9a3",
       "tiktok": "6b2d73537d6a8c0c228ce818"
     },
     "kind": "formats",
-    "format": "diagnose",
-    "music": "house-1",
-    "hot": "diagnose"
+    "format": "types",
+    "music": "ambient-3",
+    "promoted": "2026-12-24",
+    "replaced": "fmt-diagnose-34"
   },
   {
     "slot": "2026-12-25T16:00:00-05:00",
@@ -4702,34 +4703,37 @@
   {
     "slot": "2026-12-25T20:00:00-05:00",
     "day": 279,
-    "id": "fmt-diagnose-36",
+    "id": "fmt-types-142",
     "organ": null,
-    "title": "Diagnose this",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-25-2000-fmt-diagnose-36.mp4",
-    "video_seconds": 41.97,
+    "title": "Top 5 most serious dislocations (our ranking)",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-25-2000-fmt-types-142.mp4",
+    "video_seconds": 64.43,
     "buffer": {
       "instagram": "6b2d7359799bc4be8f34d9e7",
       "tiktok": "6b2d735aa2e993389502459b"
     },
     "kind": "formats",
-    "format": "diagnose",
-    "music": "house-5"
+    "format": "types",
+    "music": "ambient-3",
+    "promoted": "2026-12-24",
+    "replaced": "fmt-diagnose-36"
   },
   {
     "slot": "2026-12-26T09:30:00-05:00",
     "day": 280,
-    "id": "fmt-types-66",
+    "id": "fmt-types-164",
     "organ": null,
-    "title": "Sympathetic vs parasympathetic: 5 effects you'll never mix up again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-26-0930-fmt-types-66.mp4",
-    "video_seconds": 61.57,
+    "title": "4 basic movements of your neck, and a main muscle behind each",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-26-0930-fmt-types-164.mp4",
+    "video_seconds": 47.6,
     "buffer": {
       "instagram": "6b2d735c61e424a9f8b37af7",
       "tiktok": "6b2d735d799bc4be8f34da93"
     },
     "kind": "formats",
     "format": "types",
-    "music": "ambient-2",
-    "hot": "types"
+    "music": "lofi-3",
+    "promoted": "2026-12-24",
+    "replaced": "fmt-types-66"
   }
 ]
