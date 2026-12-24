@@ -188,7 +188,7 @@ def marks(act, t, m, img, info):
         if any(a < t < b for a, b in ((0.25, 0.70), (0.84, 1.18), (1.34, 1.80), (1.92, 2.32))):
             waves(d, m["mouth"], f, t, near=70, gap=38)
         done()
-        tag(img, m["hisL"], "TAP", (m["hisL"][0] + 60, m["hisL"][1] + 230), 1, t - Check.TAPS[0])
+        tag(img, m["hisL"], "TAP", (m["hisL"][0] + 60, m["hisL"][1] + 185), 1, t - Check.TAPS[0])
     if act == "1b":
         g = Listen.GASP
         if t > 0.75:
@@ -211,7 +211,7 @@ def marks(act, t, m, img, info):
             waves(d, m["phone_a"], 180, t - s, near=40, gap=40, half=30, w=10)
             waves(d, m["phone_b"], 0, t - s, near=40, gap=40, half=30, w=10)
         done()
-        tag(img, m["phone_bottom"], "ON SPEAKER", (m["phone_bottom"][0] - 90, m["phone_bottom"][1] + 130), -1, t - s - 0.05)
+        tag(img, m["phone_a"], "ON SPEAKER", (m["phone_a"][0] - 60, m["phone_a"][1] + 170), -1, t - s - 0.05)
     if act == "2":
         if any(a < t < b for a, b in ((0.15, 0.5), (0.65, 0.95), (1.05, 1.55))):
             waves(d, m["mouth"], 170, t, near=52, gap=28, w=7)
@@ -219,7 +219,6 @@ def marks(act, t, m, img, info):
             ripple(d, m["box"], t - 0.75 - 0.5 * k, 60, 150, YELLOW, 8, 0.5)
         waves(d, m["phone_mid"], 90, t, near=40, gap=26, half=34, w=6)
         done()
-        tag(img, m["box"], "AED", (m["box"][0] + 30, m["sign"][1] - 120), -1, t - 0.65)
     if act == "3a":
         land = Where.LAND
         if 0.5 < t < land + 0.25:
@@ -298,7 +297,7 @@ def marks(act, t, m, img, info):
         if t > on + 0.25:
             waves(d, m["aed"], 125, t - on, near=120, gap=44, half=28, w=10)
         done()
-        tag(img, m["power"], "TURN IT ON", (m["power"][0] - 60, m["power"][1] + 230), -1, t - on - 0.02)
+        tag(img, m["power"], "TURN IT ON", (m["power"][0] - 60, m["power"][1] + 185), -1, t - on - 0.02)
     if act == "6b":
         on = Pads.ON
         ripple(d, m["pad_right"], t - on - 0.12, 60, 170, YELLOW, 10, 0.45)

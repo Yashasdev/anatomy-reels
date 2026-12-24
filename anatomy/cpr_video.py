@@ -79,7 +79,7 @@ def cloth(*names):
                 raise SystemExit(f"cloth {n} failed three times, see {work}/cloth_{n}.log")
 
 
-GLASS = ("3a", "4b")                       # the see-through shots: slow, and soft anyway, so 3/4 size when it's the full 1080
+GLASS = ("3a", "3", "4b")                       # the see-through shots: slow, and soft anyway, so 3/4 size when it's the full 1080
 
 
 def render(width, samples, every, *names):

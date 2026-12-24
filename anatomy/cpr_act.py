@@ -366,20 +366,20 @@ class Check(Act):
 
     def lift(self, t):
         d = min((abs(t - h) for h in self.TAPS))
-        return 0.055 * smooth(min(d / 0.12, 1)) * (1 if t < 2.05 else 1 - go(t, 2.05, 2.2)) + 0.10 * (1 - go(t, 0.0, 0.40))
+        return 0.085 * smooth(min(d / 0.12, 1)) * (1 if t < 2.05 else 1 - go(t, 2.05, 2.2)) + 0.10 * (1 - go(t, 0.0, 0.40))
 
     def at(self, t):
-        r, x = self.r, 0.17
+        r, x = self.r, 0.13
         r.reset()
         h = self.lift(t)
         beat = 9 * h
         dn = go(t, 0, 0.45)
-        r.trunk(rot(X, 30 + 8 * dn - beat * 2), rot(X, 45 + 11 * dn - beat * 5), rot(X, 30 + 4 * dn - beat * 3) @ rot(Z, 8 - 14 * go(t, 1.05, 1.4)), hips=(x, 0.50, 0.452))
+        r.trunk(rot(X, 36 + 14 * dn - beat * 2), rot(X, 48 + 18 * dn - beat * 5), rot(X, 24 - 2 * dn - beat * 3) @ rot(Z, 8 - 14 * go(t, 1.05, 1.4)), hips=(x, 0.50, 0.43))
         kneel(r, 0.35, x=x)
         for s in "LR":
             top = self.sh[s] + np.array([-0.01, 0, 0.072])
             f = [0.10 if s == "L" else -0.05, -0.95, -0.22]
-            r.arm(s, top + np.array([0.0, 0.085 + 0.25 * h, (-0.002 if s == "L" else -0.009) + h]), (rot(X, -140 * h) @ np.array(f), rot(X, -140 * h) @ np.array([0, 0.2, -1])), bend=((0.8 if s == "L" else -0.8), -0.2, 0.3))
+            r.arm(s, top + np.array([0.0, 0.085 + 0.25 * h, (0.030 if s == "L" else 0.032) + h]), (rot(X, -140 * h) @ np.array(f), rot(X, -140 * h) @ np.array([0, 0.2, -1])), bend=((0.8 if s == "L" else -0.8), -0.2, 0.3))
             r.fingers(s, {k: (16, 18, 10) for k in (2, 3, 4, 5)}, 5, (12, -12, 6, 6))
         r.look(self.pt.world("head"))
         r.shout = max(go(t, a, a + 0.12) * (1 - go(t, b, b + 0.14)) for a, b in ((0.22, 0.62), (0.80, 1.12), (1.30, 1.72), (1.88, 2.25)))
@@ -921,7 +921,7 @@ class Swap(Act):
         kneel(b, 0.30)
         for s, q in (("L", 1), ("R", -1)):
             sh = b.at(f"upperarm01.{s}")
-            b.arm(s, sh + np.array([-q * 0.08, -0.34, -0.30]), ([q * -0.35, -0.9, -0.2], [0, 0.1, -1]), bend=(q * 0.8, -0.1, 0.3))
+            b.arm(s, sh + np.array([-q * 0.08, -0.34, -0.30]), ([q * -0.35, -0.9, -0.2], [0, 0.1, -1]), bend=(q * -0.9, -0.3, 0.3))
             b.fingers(s, {k: (10, 14, 8) for k in (2, 3, 4, 5)}, 4, (8, -6, 6, 6))
         self.wait = clone(b)
 
@@ -965,11 +965,13 @@ class Swap(Act):
         if t < self.IN:
             knees_at(b, x, 0.30, None, l)
         if 0 < g < 1:                                                              # his hands come down on the spot from above
+            q = clone(b)
             for s in "LR":
                 p1, R1 = end(self.him.poses[0], f"wrist.{s}")
                 p0, R0 = end(b, f"wrist.{s}")
                 k = go(g, 0.55, 1.0)
-                b.arm(s, lerp(p0, p1, k) + [0, 0, 0.04 * math.sin(math.pi * k)], slerp(R0, R1, k), bend=ELBOW[s])
+                q.arm(s, lerp(p0, p1, k) + [0, 0, 0.04 * math.sin(math.pi * k)], slerp(R0, R1, k), bend=ELBOW[s])
+            b = mix(b, q, go(g, 0.0, 0.6))                                          # (his elbows turn over on the way, not at once)
         r.look(self.pt.touch())
         b.look(self.pt.touch())
         red, blue = beacon(t + 0.1)

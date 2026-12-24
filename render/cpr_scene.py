@@ -772,7 +772,7 @@ def prop_wash(t, z, s):
 def glow(name, r, color, strength, parent, at):
     """A light far out of focus: a soft ball, bright in the middle and gone at its rim."""
     m = Mat(name)
-    face = m.math("POWER", m.math("SUBTRACT", 1.0, m.node("LayerWeight", 0.5, out=1)), 1.6)
+    face = m.math("POWER", m.math("SUBTRACT", 1.0, m.node("LayerWeight", 0.5, out=1)), 4.5)
     em, clear, mix_ = (m.nt.nodes.new(f"ShaderNode{k}") for k in ("Emission", "BsdfTransparent", "MixShader"))
     em.inputs[0].default_value, em.inputs[1].default_value = (*color, 1), strength
     m.nt.links.new(face, mix_.inputs[0])
@@ -811,9 +811,9 @@ def prop_doors(t, z, s):
     night.set(Base_Color=(0, 0, 0), Emission_Color=(0.012, 0.020, 0.045), Emission_Strength=1.0, Roughness=1.0)
     slab("night", (5, 0.05, 4), 0.002, night.m, e, (0, 3.4, 0))
     slab("ground", (5, 3.2, 0.01), 0.002, solid("asphalt", (0.02, 0.022, 0.026), 0.35), e, (0, 1.72, -0.005))
-    for k, (xx, zz, r, col, on) in enumerate(((-0.55, 1.98, 0.30, (1.0, 0.02, 0.02), t["red"]), (0.22, 1.98, 0.30, (0.02, 0.10, 1.0), t["blue"]),
-                                              (-0.62, 0.80, 0.20, (1.0, 0.72, 0.42), 0.35), (0.34, 0.80, 0.20, (1.0, 0.72, 0.42), 0.35))):
-        glow(f"lamp{k}", r, col, 0.25 + 5 * on, e, (xx, 2.6, zz))
+    for k, (xx, zz, r, col, on) in enumerate(((0.02, 1.86, 0.62, (1.0, 0.015, 0.015), t["red"]), (0.88, 1.86, 0.62, (0.015, 0.09, 1.0), t["blue"]),
+                                              (0.02, 0.72, 0.34, (1.0, 0.66, 0.36), 0.4), (0.92, 0.72, 0.34, (1.0, 0.66, 0.36), 0.4))):
+        glow(f"lamp{k}", r, col, 0.15 + 3.2 * on, e, (xx, 2.6, zz))
     red, blue = area("door red", (x - 0.5, y + 2.0, 2.0), (x - 0.6, y - 4, 0.4), 320 * t["red"], 0.5, (1.0, 0.05, 0.03)), area("door blue", (x + 0.4, y + 2.0, 2.0), (x - 0.4, y - 4, 0.4), 480 * t["blue"], 0.5, (0.05, 0.18, 1.0))
     del red, blue
 
@@ -1017,7 +1017,7 @@ def setup():
     r.resolution_x, r.resolution_y, r.resolution_percentage = SPEC.get("width", 1080), SPEC.get("height", 1920), 100
     r.image_settings.file_format = "PNG"
     r.film_transparent = False
-    r.use_persistent_data = True
+    r.use_persistent_data = SPEC.get("persistent", False)       # kept data goes stale: parts made anew each frame came out black now and then
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "AgX - Medium High Contrast"
     if SPEC.get("engine", "CYCLES") == "CYCLES":
