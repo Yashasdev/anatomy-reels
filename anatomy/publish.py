@@ -31,9 +31,9 @@ HINTS = ROOT / "hints.json"  # id -> "Hint: ..." for the Instagram first comment
 
 
 def platforms_for(at: datetime) -> list[str]:
-    """The platforms a post at `at` goes to. Buffer refuses more than 2 YouTube posts a day per channel (from about
-    Nov 22, 2026 every daily run failed on the 3rd-5th), so config "platform_slots" keeps YouTube to its two best
-    times (16:00 and 20:00 by views). Instagram and TikTok get every slot."""
+    """The platforms a post at `at` goes to. Buffer caps this channel's YouTube posts per day: 2 until about Dec 14, 2026,
+    1 since Dec 15 (every 20:00 Short has been refused since). So config "platform_slots" keeps YouTube to 16:00, the
+    one that was still going out. Instagram and TikTok get every slot."""
     rules = dict(CONFIG.get("platform_slots", {}))
     local = at.astimezone(ZoneInfo("America/New_York"))
     hhmm, day = local.strftime("%H:%M"), local.date().isoformat()
@@ -41,6 +41,13 @@ def platforms_for(at: datetime) -> list[str]:
     if t.get("enabled") and t["from"] <= day <= t["until"]:
         rules["instagram"] = t["instagram_slots"]
     return [p for p in CONFIG["platforms"] if p not in rules or hhmm in rules[p]]
+
+
+def youtube_full(service: str, error: Exception) -> bool:
+    """Buffer refused because the channel already has all the YouTube posts it may have that day. Not a failure to
+    email about: the video still goes out on the other platforms (act-reels does the same, reels/daily.py day_full)."""
+    return service == "youtube" and any(k in str(error) for k in ("maximum number of posts YouTube allows",
+                                                                  "daily posting limit"))
 
 
 def history() -> list[dict]:
@@ -319,7 +326,9 @@ def retry_failed(hist: list[dict], channels: list[dict]) -> int:
             continue
         for service, pid in list(h["buffer"].items()):
             if service not in platforms_for(datetime.fromisoformat(h["slot"])) or service in h.get("dropped", []):
-                continue  # a YouTube post outside its two daily slots: Buffer would refuse a retry too
+                continue  # a YouTube post outside its daily slot: Buffer would refuse a retry too
+            if service in h.get("gave_up", []):
+                continue  # already reported or skipped: asking again only added "youtube" to gave_up on every run
             try:
                 if buffer.post_status(pid).get("status") != "error":
                     continue
@@ -327,11 +336,10 @@ def retry_failed(hist: list[dict], channels: list[dict]) -> int:
                 continue
             print(f"Day {h['day']} {h['id']} failed on {service} in Buffer.")
             if service in h.get("retried", {}):
-                if service not in h.get("gave_up", []):
-                    h.setdefault("gave_up", []).append(service)
-                    print(f"::error::Day {h['day']} on {service} failed again after one retry; check Buffer.", file=sys.stderr)
-                    failures += 1
-                    changed = True
+                h.setdefault("gave_up", []).append(service)
+                print(f"::error::Day {h['day']} on {service} failed again after one retry; check Buffer.", file=sys.stderr)
+                failures += 1
+                changed = True
                 continue
             if h.get("kind") in series.SERIES:
                 q = next((v for v in series.index(h["kind"]) if v["id"] == h["id"]), None)
@@ -348,12 +356,11 @@ def retry_failed(hist: list[dict], channels: list[dict]) -> int:
                 comment = h.get("first_comment") if service == "instagram" and h.get("notify") != service else None
                 new, _ = queue_post(ch, q, h["video_url"], due, int((h["video_seconds"] - 0.25) * 1000), comment=comment)
             except Exception as e:
-                if service == "youtube" and any(k in str(e) for k in ("maximum number of posts YouTube allows",
-                                                                    "daily posting limit")):
-                    # Buffer allows 2 YouTube posts a day and that day's are taken: a retry can never fit, so skip
+                if youtube_full(service, e):
+                    # Buffer's YouTube posts for that day are taken: a retry can never fit, so skip
                     # that Short quietly instead of failing (and emailing) on every run (Dec 12, 2026; act-reels #134)
                     h.setdefault("gave_up", []).append(service)
-                    print(f"  YouTube is full that day (2 a day); Day {h['day']}'s Short is skipped.")
+                    print(f"  YouTube is full that day (Buffer's daily limit); Day {h['day']}'s Short is skipped.")
                     changed = True
                     continue
                 print(f"::error::Retry on {service} failed: {e}", file=sys.stderr)
@@ -387,7 +394,7 @@ def post() -> int:
         seconds = json.loads(out.with_suffix(".json").read_text())["seconds"]
         url = storage.upload_to_r2(out, out.name, CONFIG["r2"])
         cover_ms = int((seconds - 0.25) * 1000)  # the designed cover frame is the last half second
-        posts, sent_comment = {}, {}
+        posts, sent_comment, skipped = {}, {}, []
         for service in platforms_for(at):
             try:
                 ch = buffer.channel_for(service, channels, CONFIG["channels"].get(service))
@@ -400,11 +407,15 @@ def post() -> int:
                     sent_comment = {"first_comment": comment, "first_comment_saved": saved}
                 print(f"queued Day {q['day']} {q['id']} on {service} for {at:%a %b %d %I:%M %p} ET: {posts[service]}")
             except Exception as e:  # one network failing shouldn't stop the others
+                if youtube_full(service, e):
+                    skipped.append(service)
+                    print(f"::notice::YouTube already has all the posts Buffer allows that day; {q['id']}'s Short is skipped.")
+                    continue
                 failed += 1
                 print(f"::error::{service} failed for {q['id']}: {e}", file=sys.stderr)
         if not posts:
             return 1
-        hist.append({**entry(at, q, url, seconds, posts), **sent_comment})
+        hist.append({**entry(at, q, url, seconds, posts), **sent_comment, **({"skipped": skipped} if skipped else {})})
         hand = notify_for(at)
         if hand and hand["service"] in posts:
             hist[-1]["notify"] = hand["service"]
@@ -435,7 +446,7 @@ def publish(dry: bool) -> int:
             continue
         url = storage.upload_to_r2(out, f"{name}.mp4", CONFIG["r2"])
         cover_ms = int((seconds - 0.25) * 1000)  # the designed cover frame is the last half second
-        posts, sent_comment = {}, {}
+        posts, sent_comment, skipped = {}, {}, []
         for service in platforms_for(at):
             try:
                 ch = buffer.channel_for(service, channels, CONFIG["channels"].get(service))
@@ -448,11 +459,15 @@ def publish(dry: bool) -> int:
                     sent_comment = {"first_comment": comment, "first_comment_saved": saved}
                 print(f"  queued on {service}: {posts[service]}")
             except Exception as e:  # one network failing shouldn't stop the others
+                if youtube_full(service, e):
+                    skipped.append(service)
+                    print(f"::notice::YouTube already has all the posts Buffer allows that day; {q['id']}'s Short is skipped.")
+                    continue
                 failed += 1
                 print(f"::error::{service} failed for {q['id']}: {e}", file=sys.stderr)
         if not posts:
             continue
-        hist.append({**entry(at, q, url, seconds, posts), **sent_comment})
+        hist.append({**entry(at, q, url, seconds, posts), **sent_comment, **({"skipped": skipped} if skipped else {})})
         hand = notify_for(at)
         if hand and hand["service"] in posts:
             hist[-1]["notify"] = hand["service"]
@@ -638,6 +653,9 @@ def fill_missing(now: datetime | None = None) -> int:
                 h["buffer"][service] = pid
                 print(f"added {service} for Day {h['day']} {h['id']} at {at:%a %b %d %I:%M %p}: {pid}")
             except Exception as e:
+                if youtube_full(service, e):
+                    print(f"::notice::YouTube is full that day (Buffer's daily limit); {h['id']}'s Short is skipped.")
+                    continue
                 failed += 1
                 print(f"::error::{service} still failed for {h['id']}: {e}", file=sys.stderr)
         HISTORY.write_text(json.dumps(hist, indent=2) + "\n")
