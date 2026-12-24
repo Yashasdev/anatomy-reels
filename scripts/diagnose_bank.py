@@ -1896,9 +1896,93 @@ severs = {
     **STUDY,
 }
 
+# --- 43: the shoulder that won't lift, even when someone else lifts it (frozen shoulder: the joint capsule), a torn
+# rotator cuff the trap. Dec 24. A movement case (Dec 23 priority: movements beat names): the arm lifts and stops short
+# twice; the teaching point is active vs passive motion (a cuff tear usually lets someone else lift the arm; a frozen
+# shoulder doesn't). The capsule is four wide straps from the socket's rim to the arm bone's neck, a sleeve over the ball (the atlas has no capsule); the trap is
+# fmt-types-18's cuff tear.
+STUCK = [{"parts": ["Humerus.r"], "pivot": {"fit": "Humerus.r", "at": [0.9, 0.5, 0.92], "r": 0.02},
+          "keys": [[0, 0, 0, 0], [0.4, 0, 0, 0], [1.2, 0, 26, 0], [1.4, 0, 23, 0], [1.6, 0, 26, 0], [2.3, 0, 0, 0],
+                   [2.8, 0, 0, 0], [3.6, 0, 26, 0], [3.8, 0, 23, 0], [4.0, 0, 26, 0], [4.8, 0, 0, 0]]}]
+JOINT = pt("Humerus.r", [0.85, 0.5, 0.93])  # the ball of the arm bone, against the socket
+# Box corners read from the meshes (Blender under the studio lock, Dec 24): the ball's centre (-0.1678, 0.0267, 1.3826),
+# radius 0.0223; the socket faces it from about x -0.147.
+HUM_BOX = [[-0.2488, 0.0013, 1.087], [-0.1446, 0.0536, 1.4046]]
+SCAP_BOX = [[-0.1736, -0.0013, 1.2543], [-0.0606, 0.1128, 1.4178]]
+
+
+def at_xyz(part, box, p):
+    """A point given in body metres, as fractions of the part's box (so it snaps to the part and rides its group)."""
+    return pt(part, [round((v - lo) / (hi - lo), 3) for v, lo, hi in zip(p, *box)])
+
+
+RIM = {"top": (-0.148, 0.032, 1.405), "bottom": (-0.148, 0.032, 1.362), "front": (-0.148, 0.013, 1.385),
+       "back": (-0.148, 0.051, 1.385)}  # the socket's rim
+NECK = {"top": (-0.181, 0.027, 1.399), "bottom": (-0.178, 0.027, 1.354), "front": (-0.181, 0.005, 1.376),
+        "back": (-0.181, 0.049, 1.376)}  # the arm bone's neck, just past the ball
+CAPS = [f"Joint capsule {k}" for k in RIM]
+CAPSULE = {"bands": [{"name": f"Joint capsule {k}", "from": at_xyz("Scapula.r", SCAP_BOX, RIM[k]),
+                      "to": at_xyz("Humerus.r", HUM_BOX, NECK[k]), "width": 0.03, "thick": 0.003, "kind": "ligament"}
+                     for k in RIM]}
+SH_BONES = ["Clavicle.r", "Scapula.r", "Humerus.r"]
+frozen = {
+    "id": "fmt-diagnose-43",
+    "subtitle": "The shoulder that won't lift",
+    "for": "Adults in their 40s to 60s and their families, plus PT, OT, nursing and A&P students (active vs passive "
+           "range of motion, frozen shoulder vs a torn rotator cuff, is a classic exam and clinic distinction). They "
+           "send it to the friend or parent who has had a stiff, painful shoulder for months (help: it names the "
+           "difference and the try-it test), and students send it to their study partner.",
+    "hook_title": "YOUR ARM WON'T GO ALL THE WAY UP, EVEN WITH HELP",
+    "lines": {
+        "case": ["Over a few months, your shoulder got painful and stiff.",
+                 "Now it's hard to lift your arm out to the side.",
+                 "Even when a friend lifts it for you, it won't go all the way up."],
+        "ask": ["Which structure is it?", "Comment your answer."],
+        "reveal": ["It's D, the joint capsule.",
+                   "The capsule wrapped around your shoulder joint thickens and tightens.",
+                   "This is called frozen shoulder."],
+        "trap": ["A torn rotator cuff is the trap.",
+                 "With a tear, lifting the arm yourself can be hard,",
+                 "but someone else can usually still lift it for you."],
+        "send": ["Send this to the friend whose shoulder has been stiff for months."],
+        "close": CLOSE,
+    },
+    "question": "Which structure is it?",
+    "choices": ["Rotator cuff", "Labrum", "AC joint", "Joint capsule"],
+    "answer": "D", "trap": "A",
+    "symptom_label": "STIFF, EVEN WHEN SOMEONE LIFTS IT",
+    "answer_label": "JOINT CAPSULE (FROZEN SHOULDER)",
+    "trap_label": "TRAP: TORN ROTATOR CUFF",
+    "shows": {
+        "case": show("shoulder", parts=SH_BONES, orient=[0, 0, -20], frame=SH_WIDE, moves=copy.deepcopy(STUCK),
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=JOINT, zoom=0.55, **pain(JOINT, 0.012)),
+        "question": show("shoulder", parts=SH_BONES, orient=[10, 0, -30], frame=SH_WIDE, pin=JOINT, focus=JOINT,
+                         zoom=0.6),
+        "answer": show("shoulder", parts=SH_BONES, orient=[0, 0, -20], frame=SH_WIDE, moves=copy.deepcopy(STUCK),
+                       lit=CAPS, hurt=CAPS, pin=JOINT, focus=JOINT, zoom=0.6, **CAPSULE),
+        "trap": {**type_shot("hurt_shoulder", "cuff"), "hurt": ["Supraspinatus muscle.r"]},
+        "send": show("shoulder", parts=SH_BONES, orient=[0, 0, -10], frame=SH_WIDE, lit=CAPS, pin=JOINT,
+                     focus=JOINT, zoom=0.7, **CAPSULE),
+    },
+    "why": "Frozen shoulder (adhesive capsulitis) is pain and stiffness in the shoulder joint that comes on gradually: "
+           "the connective-tissue capsule around the ball-and-socket (glenohumeral) joint thickens and tightens, so "
+           "the arm can't move fully, not even when someone else moves it for you. It is most common between about "
+           "40 and 60, more often in women and in people with diabetes. A torn rotator cuff (A) is the trap: a tear "
+           "can make lifting the arm yourself weak and painful, because a tendon is torn, but someone else can usually "
+           "still move it for you. Not medical advice: a shoulder that stays stiff and "
+           "painful should be checked by a doctor or physical therapist.",
+    "hashtags": ["#frozenshoulder", "#shoulderpain", "#physicaltherapy", "#anatomy", "#nursingstudent"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/frozen-shoulder/",
+                "https://my.clevelandclinic.org/health/diseases/15359-frozen-shoulder",
+                "https://www.ncbi.nlm.nih.gov/books/NBK532955/",
+                "https://www.orthoinfo.org/en/diseases--conditions/rotator-cuff-tears/"],
+    "send": "Send this to the friend whose shoulder has been stiff for months 💪",
+    **STUDY,
+}
+
 items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles, runners_knee, shin,
          impingement, pop, groin, rolled, funny, itband,
-         scaphoid, locking, golfer, osgood, spot, sciatica, kneecap, separated, skier, tennis_leg, jumpers, severs]
+         scaphoid, locking, golfer, osgood, spot, sciatica, kneecap, separated, skier, tennis_leg, jumpers, severs, frozen]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)

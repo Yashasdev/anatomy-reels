@@ -14951,5 +14951,709 @@
   "caption_extra": "Save this for your clinicals 📌 Follow for tomorrow's case 👀",
   "title": "Diagnose this",
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
+ },
+ {
+  "id": "fmt-diagnose-43",
+  "subtitle": "The shoulder that won't lift",
+  "for": "Adults in their 40s to 60s and their families, plus PT, OT, nursing and A&P students (active vs passive range of motion, frozen shoulder vs a torn rotator cuff, is a classic exam and clinic distinction). They send it to the friend or parent who has had a stiff, painful shoulder for months (help: it names the difference and the try-it test), and students send it to their study partner.",
+  "hook_title": "YOUR ARM WON'T GO ALL THE WAY UP, EVEN WITH HELP",
+  "lines": {
+   "case": [
+    "Over a few months, your shoulder got painful and stiff.",
+    "Now it's hard to lift your arm out to the side.",
+    "Even when a friend lifts it for you, it won't go all the way up."
+   ],
+   "ask": [
+    "Which structure is it?",
+    "Comment your answer."
+   ],
+   "reveal": [
+    "It's D, the joint capsule.",
+    "The capsule wrapped around your shoulder joint thickens and tightens.",
+    "This is called frozen shoulder."
+   ],
+   "trap": [
+    "A torn rotator cuff is the trap.",
+    "With a tear, lifting the arm yourself can be hard,",
+    "but someone else can usually still lift it for you."
+   ],
+   "send": [
+    "Send this to the friend whose shoulder has been stiff for months."
+   ],
+   "close": [
+    "Save this for your clinicals.",
+    "Follow for tomorrow's case."
+   ]
+  },
+  "question": "Which structure is it?",
+  "choices": [
+   "Rotator cuff",
+   "Labrum",
+   "AC joint",
+   "Joint capsule"
+  ],
+  "answer": "D",
+  "trap": "A",
+  "symptom_label": "STIFF, EVEN WHEN SOMEONE LIFTS IT",
+  "answer_label": "JOINT CAPSULE (FROZEN SHOULDER)",
+  "trap_label": "TRAP: TORN ROTATOR CUFF",
+  "shows": {
+   "case": {
+    "model": "shoulder",
+    "parts": [
+     "Clavicle.r",
+     "Scapula.r",
+     "Humerus.r"
+    ],
+    "orient": [
+     0,
+     0,
+     -20
+    ],
+    "frame": [
+     [
+      -0.26,
+      -0.06,
+      1.18
+     ],
+     [
+      -0.01,
+      0.12,
+      1.45
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Humerus.r"
+      ],
+      "pivot": {
+       "fit": "Humerus.r",
+       "at": [
+        0.9,
+        0.5,
+        0.92
+       ],
+       "r": 0.02
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.4,
+        0,
+        0,
+        0
+       ],
+       [
+        1.2,
+        0,
+        26,
+        0
+       ],
+       [
+        1.4,
+        0,
+        23,
+        0
+       ],
+       [
+        1.6,
+        0,
+        26,
+        0
+       ],
+       [
+        2.3,
+        0,
+        0,
+        0
+       ],
+       [
+        2.8,
+        0,
+        0,
+        0
+       ],
+       [
+        3.6,
+        0,
+        26,
+        0
+       ],
+       [
+        3.8,
+        0,
+        23,
+        0
+       ],
+       [
+        4.0,
+        0,
+        26,
+        0
+       ],
+       [
+        4.8,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "pin": {
+     "part": "pain",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "part": "Humerus.r",
+     "at": [
+      0.85,
+      0.5,
+      0.93
+     ]
+    },
+    "zoom": 0.55,
+    "blobs": [
+     {
+      "name": "pain",
+      "at": {
+       "part": "Humerus.r",
+       "at": [
+        0.85,
+        0.5,
+        0.93
+       ]
+      },
+      "size": [
+       0.012,
+       0.012,
+       0.012
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "hurt": [
+     "pain"
+    ],
+    "pulse": 1.4
+   },
+   "question": {
+    "model": "shoulder",
+    "parts": [
+     "Clavicle.r",
+     "Scapula.r",
+     "Humerus.r"
+    ],
+    "orient": [
+     10,
+     0,
+     -30
+    ],
+    "frame": [
+     [
+      -0.26,
+      -0.06,
+      1.18
+     ],
+     [
+      -0.01,
+      0.12,
+      1.45
+     ]
+    ],
+    "pin": {
+     "part": "Humerus.r",
+     "at": [
+      0.85,
+      0.5,
+      0.93
+     ]
+    },
+    "focus": {
+     "part": "Humerus.r",
+     "at": [
+      0.85,
+      0.5,
+      0.93
+     ]
+    },
+    "zoom": 0.6
+   },
+   "answer": {
+    "model": "shoulder",
+    "parts": [
+     "Clavicle.r",
+     "Scapula.r",
+     "Humerus.r"
+    ],
+    "orient": [
+     0,
+     0,
+     -20
+    ],
+    "frame": [
+     [
+      -0.26,
+      -0.06,
+      1.18
+     ],
+     [
+      -0.01,
+      0.12,
+      1.45
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Humerus.r"
+      ],
+      "pivot": {
+       "fit": "Humerus.r",
+       "at": [
+        0.9,
+        0.5,
+        0.92
+       ],
+       "r": 0.02
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.4,
+        0,
+        0,
+        0
+       ],
+       [
+        1.2,
+        0,
+        26,
+        0
+       ],
+       [
+        1.4,
+        0,
+        23,
+        0
+       ],
+       [
+        1.6,
+        0,
+        26,
+        0
+       ],
+       [
+        2.3,
+        0,
+        0,
+        0
+       ],
+       [
+        2.8,
+        0,
+        0,
+        0
+       ],
+       [
+        3.6,
+        0,
+        26,
+        0
+       ],
+       [
+        3.8,
+        0,
+        23,
+        0
+       ],
+       [
+        4.0,
+        0,
+        26,
+        0
+       ],
+       [
+        4.8,
+        0,
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "lit": [
+     "Joint capsule top",
+     "Joint capsule bottom",
+     "Joint capsule front",
+     "Joint capsule back"
+    ],
+    "hurt": [
+     "Joint capsule top",
+     "Joint capsule bottom",
+     "Joint capsule front",
+     "Joint capsule back"
+    ],
+    "pin": {
+     "part": "Humerus.r",
+     "at": [
+      0.85,
+      0.5,
+      0.93
+     ]
+    },
+    "focus": {
+     "part": "Humerus.r",
+     "at": [
+      0.85,
+      0.5,
+      0.93
+     ]
+    },
+    "zoom": 0.6,
+    "bands": [
+     {
+      "name": "Joint capsule top",
+      "from": {
+       "part": "Scapula.r",
+       "at": [
+        0.227,
+        0.292,
+        0.922
+       ]
+      },
+      "to": {
+       "part": "Humerus.r",
+       "at": [
+        0.651,
+        0.491,
+        0.982
+       ]
+      },
+      "width": 0.03,
+      "thick": 0.003,
+      "kind": "ligament"
+     },
+     {
+      "name": "Joint capsule bottom",
+      "from": {
+       "part": "Scapula.r",
+       "at": [
+        0.227,
+        0.292,
+        0.659
+       ]
+      },
+      "to": {
+       "part": "Humerus.r",
+       "at": [
+        0.679,
+        0.491,
+        0.841
+       ]
+      },
+      "width": 0.03,
+      "thick": 0.003,
+      "kind": "ligament"
+     },
+     {
+      "name": "Joint capsule front",
+      "from": {
+       "part": "Scapula.r",
+       "at": [
+        0.227,
+        0.125,
+        0.799
+       ]
+      },
+      "to": {
+       "part": "Humerus.r",
+       "at": [
+        0.651,
+        0.071,
+        0.91
+       ]
+      },
+      "width": 0.03,
+      "thick": 0.003,
+      "kind": "ligament"
+     },
+     {
+      "name": "Joint capsule back",
+      "from": {
+       "part": "Scapula.r",
+       "at": [
+        0.227,
+        0.458,
+        0.799
+       ]
+      },
+      "to": {
+       "part": "Humerus.r",
+       "at": [
+        0.651,
+        0.912,
+        0.91
+       ]
+      },
+      "width": 0.03,
+      "thick": 0.003,
+      "kind": "ligament"
+     }
+    ]
+   },
+   "trap": {
+    "model": "shoulder",
+    "parts": [
+     "Clavicle.r",
+     "Scapula.r",
+     "Humerus.r",
+     "Supraspinatus muscle.r",
+     "Infraspinatus muscle.r",
+     "Teres minor muscle.r",
+     "Subscapularis muscle.r"
+    ],
+    "orient": [
+     60,
+     0,
+     180
+    ],
+    "frame": [
+     [
+      -0.21,
+      0.0,
+      1.3
+     ],
+     [
+      -0.06,
+      0.11,
+      1.43
+     ]
+    ],
+    "tears": [
+     {
+      "part": "Supraspinatus muscle.r",
+      "at": {
+       "xyz": [
+        -0.172,
+        0.045,
+        1.4
+       ]
+      },
+      "normal": [
+       -1,
+       0,
+       0
+      ],
+      "gap": 0.005,
+      "delay": 0.1
+     }
+    ],
+    "lit": [
+     "Supraspinatus muscle.r"
+    ],
+    "hurt": [
+     "Supraspinatus muscle.r"
+    ],
+    "pin": {
+     "part": "Supraspinatus muscle.r",
+     "at": [
+      0.15,
+      0.5,
+      0.8
+     ]
+    },
+    "zoom": 0.6,
+    "ghost": [
+     "Infraspinatus muscle.r",
+     "Teres minor muscle.r",
+     "Subscapularis muscle.r"
+    ],
+    "focus": {
+     "part": "Supraspinatus muscle.r",
+     "at": [
+      0.3,
+      0.5,
+      0.7
+     ]
+    }
+   },
+   "send": {
+    "model": "shoulder",
+    "parts": [
+     "Clavicle.r",
+     "Scapula.r",
+     "Humerus.r"
+    ],
+    "orient": [
+     0,
+     0,
+     -10
+    ],
+    "frame": [
+     [
+      -0.26,
+      -0.06,
+      1.18
+     ],
+     [
+      -0.01,
+      0.12,
+      1.45
+     ]
+    ],
+    "lit": [
+     "Joint capsule top",
+     "Joint capsule bottom",
+     "Joint capsule front",
+     "Joint capsule back"
+    ],
+    "pin": {
+     "part": "Humerus.r",
+     "at": [
+      0.85,
+      0.5,
+      0.93
+     ]
+    },
+    "focus": {
+     "part": "Humerus.r",
+     "at": [
+      0.85,
+      0.5,
+      0.93
+     ]
+    },
+    "zoom": 0.7,
+    "bands": [
+     {
+      "name": "Joint capsule top",
+      "from": {
+       "part": "Scapula.r",
+       "at": [
+        0.227,
+        0.292,
+        0.922
+       ]
+      },
+      "to": {
+       "part": "Humerus.r",
+       "at": [
+        0.651,
+        0.491,
+        0.982
+       ]
+      },
+      "width": 0.03,
+      "thick": 0.003,
+      "kind": "ligament"
+     },
+     {
+      "name": "Joint capsule bottom",
+      "from": {
+       "part": "Scapula.r",
+       "at": [
+        0.227,
+        0.292,
+        0.659
+       ]
+      },
+      "to": {
+       "part": "Humerus.r",
+       "at": [
+        0.679,
+        0.491,
+        0.841
+       ]
+      },
+      "width": 0.03,
+      "thick": 0.003,
+      "kind": "ligament"
+     },
+     {
+      "name": "Joint capsule front",
+      "from": {
+       "part": "Scapula.r",
+       "at": [
+        0.227,
+        0.125,
+        0.799
+       ]
+      },
+      "to": {
+       "part": "Humerus.r",
+       "at": [
+        0.651,
+        0.071,
+        0.91
+       ]
+      },
+      "width": 0.03,
+      "thick": 0.003,
+      "kind": "ligament"
+     },
+     {
+      "name": "Joint capsule back",
+      "from": {
+       "part": "Scapula.r",
+       "at": [
+        0.227,
+        0.458,
+        0.799
+       ]
+      },
+      "to": {
+       "part": "Humerus.r",
+       "at": [
+        0.651,
+        0.912,
+        0.91
+       ]
+      },
+      "width": 0.03,
+      "thick": 0.003,
+      "kind": "ligament"
+     }
+    ]
+   }
+  },
+  "why": "Frozen shoulder (adhesive capsulitis) is pain and stiffness in the shoulder joint that comes on gradually: the connective-tissue capsule around the ball-and-socket (glenohumeral) joint thickens and tightens, so the arm can't move fully, not even when someone else moves it for you. It is most common between about 40 and 60, more often in women and in people with diabetes. A torn rotator cuff (A) is the trap: a tear can make lifting the arm yourself weak and painful, because a tendon is torn, but someone else can usually still move it for you. Not medical advice: a shoulder that stays stiff and painful should be checked by a doctor or physical therapist.",
+  "hashtags": [
+   "#frozenshoulder",
+   "#shoulderpain",
+   "#physicaltherapy",
+   "#anatomy",
+   "#nursingstudent"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/frozen-shoulder/",
+   "https://my.clevelandclinic.org/health/diseases/15359-frozen-shoulder",
+   "https://www.ncbi.nlm.nih.gov/books/NBK532955/",
+   "https://www.orthoinfo.org/en/diseases--conditions/rotator-cuff-tears/"
+  ],
+  "send": "Send this to the friend whose shoulder has been stiff for months 💪",
+  "goal": "study",
+  "caption_extra": "Save this for your clinicals 📌 Follow for tomorrow's case 👀",
+  "title": "Diagnose this",
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
  }
 ]
