@@ -4650,5 +4650,86 @@
     "music": "lofi-3",
     "promoted": "2026-12-23",
     "replaced": "fmt-types-65"
+  },
+  {
+    "slot": "2026-12-25T12:30:00-05:00",
+    "day": 276,
+    "id": "fmt-diagnose-34",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-25-1230-fmt-diagnose-34.mp4",
+    "video_seconds": 40.83,
+    "buffer": {
+      "instagram": "6b2d7353799bc4be8f34d9a3",
+      "tiktok": "6b2d73537d6a8c0c228ce818"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "house-1",
+    "hot": "diagnose"
+  },
+  {
+    "slot": "2026-12-25T16:00:00-05:00",
+    "day": 277,
+    "id": "fmt-types-65",
+    "organ": null,
+    "title": "Artery vs vein: 6 facts you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-25-1600-fmt-types-65.mp4",
+    "video_seconds": 70.87,
+    "buffer": {
+      "tiktok": "6b2d7355780f48bf2a7cb41d",
+      "youtube": "6b2d7356a2e99338950244f5"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-4"
+  },
+  {
+    "slot": "2026-12-25T18:00:00-05:00",
+    "day": 278,
+    "id": "fmt-diagnose-35",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-25-1800-fmt-diagnose-35.mp4",
+    "video_seconds": 39.07,
+    "buffer": {
+      "tiktok": "6b2d735861e424a9f8b378eb"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "lofi-1"
+  },
+  {
+    "slot": "2026-12-25T20:00:00-05:00",
+    "day": 279,
+    "id": "fmt-diagnose-36",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-25-2000-fmt-diagnose-36.mp4",
+    "video_seconds": 41.97,
+    "buffer": {
+      "instagram": "6b2d7359799bc4be8f34d9e7",
+      "tiktok": "6b2d735aa2e993389502459b"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "house-5"
+  },
+  {
+    "slot": "2026-12-26T09:30:00-05:00",
+    "day": 280,
+    "id": "fmt-types-66",
+    "organ": null,
+    "title": "Sympathetic vs parasympathetic: 5 effects you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-26-0930-fmt-types-66.mp4",
+    "video_seconds": 61.57,
+    "buffer": {
+      "instagram": "6b2d735c61e424a9f8b37af7",
+      "tiktok": "6b2d735d799bc4be8f34da93"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "ambient-2",
+    "hot": "types"
   }
 ]
