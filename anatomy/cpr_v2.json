@@ -18,7 +18,7 @@
   {"shot": "7", "file": "7-dont-stop", "head": "STEP 6: DON'T STOP", "lines": ["Step six, don't stop. Swap about every two minutes, sooner if you're tired.", "Keep going until help takes over."]}
  ],
  "outro": "Send this to someone you'd want next to you.",
- "card": [["1", ["1 Check", "tap, shout, breathing?"]], ["2a", ["2 Call 911", "send for an AED"]], ["3", ["3 Hands", "center of the chest"]], ["4", ["4 Push", "2+ inches, 100-120 a min"]], ["6", ["5 AED", "hands off for the shock"]], ["7", ["6 Don't stop", "swap every 2 minutes"]]],
+ "card": [["1", ["1 Check", "tap, shout, breathing?"]], ["2a", ["2 Call 911", "send for an AED"]], ["3", ["3 Hands", "center of the chest"]], ["4", ["4 Push", "2+ inches, 100-120/min"]], ["6", ["5 AED", "hands off for the shock"]], ["7", ["6 Don't stop", "swap every 2 minutes"]]],
  "video": [
   {"act": "0", "head": null, "say": [[0, 0.25]]},
   {"act": "1", "head": "STEP 1: CHECK", "say": [[1, 0.10]]},

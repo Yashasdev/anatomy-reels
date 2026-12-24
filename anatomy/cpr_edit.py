@@ -12,6 +12,7 @@ import math
 import re
 import subprocess
 from concurrent.futures import ProcessPoolExecutor
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
@@ -22,11 +23,12 @@ from .cpr_act import ACTS, BEAT, FPS, Arrive, Both, Check, Help, Listen, Pads, P
 from .cpr_pose import OUT
 from .cpr_stills import DARK, H, SCRIPT, W, arcs, arrow, curve, dashes, head, heavy, lay, layer, spark
 from .diagnose import chime, tick
-from .types import CAPTION_Y, SR, YELLOW, callout, caption, chart_label, ffmpeg, font, heard, pop, speak, studio, thud, title, watermark, whoosh
+from .types import BOLD, CAPTION, CAPTION_W, CAPTION_Y, SR, YELLOW, callout, caption, ffmpeg, font, heard, pop, speak, studio, thud, watermark, whoosh, wrap
 
 WHITE, RED = (255, 255, 255), (255, 96, 64)
 LOW = 0.40                                  # how far into a beat the chest is at its lowest (cpr_motion.amount)
 CARD = 3.0
+UP_AT = 1.5                                 # seconds into 4c: the voice goes from "down two inches" to "all the way back up"
 COUNT = "One... two... three... four... five... six... seven... eight... nine... ten... eleven... twelve."      # one take: alone, "six" comes out wrong
 VIDEO = SCRIPT["video"]
 CAPTION_AT = {"5": 1650, "6": 1650, "7": 1650, "7b": 1650, "2": 1650, "0": 1620}
@@ -260,11 +262,12 @@ def marks(act, t, m, img, info):
             if down:
                 arrow(d, [(x, y - 190), (x, y - 100), (x, y)], RED, 20)
             else:
-                arrow(d, [(x + 84, y + 170), (x + 84, y + 90), (x + 84, y)], WHITE, 20)
+                arrow(d, [(x - 8, y + 125), (x - 8, y + 65), (x - 8, y)], WHITE, 20)          # on his chest, short of his face
             done()
             b = 1 + 0.10 * math.exp(-((c - LOW) / 0.12) ** 2)
-            word(img, (x1 + 30, a1[1] + 95), "2+ INCHES", 58 * b, t - 0.35, YELLOW)
-            word(img, (x1 + 10, a0[1] - 245), "ALL THE WAY UP", 48 * (1 + 0.08 * (c > 0.85)), t - 1.75, WHITE)
+            word(img, (310, a1[1] + 200), "2+ INCHES", 66 * b, t - 0.35, YELLOW, fade(t, UP_AT, 0.12))         # left of his face
+            for j, row in enumerate(("ALL THE", "WAY UP")):
+                word(img, (310, a1[1] + 170 + 84 * j), row, 78 * (1 + 0.06 * (c > 0.85)), t - UP_AT, YELLOW)
         else:
             x, y = m["hands"][0] - 150, m["wristL"][1]
             if down:
@@ -379,20 +382,50 @@ def cues():
     return out
 
 
+def balanced(d, text, f, width):
+    """The same number of rows as wrap() gives, split so none is left with a lone word; a row likes to end at a comma."""
+    words, n = text.split(), len(wrap(d, text, f, width))
+    best = None
+    for cut in combinations(range(1, len(words)), n - 1):
+        rows = [" ".join(words[a:b]) for a, b in zip((0, *cut), (*cut, len(words)))]
+        w = [d.textlength(r, font=f) for r in rows]
+        if max(w) <= width:
+            cost = max(w) - min(w) - 500 * sum(r[-1] in ",.?!" for r in rows[:-1])
+            best = min(best or (cost, rows), (cost, rows))
+    return best[1] if best else wrap(d, text, f, width)
+
+
+def say(img, text, y):
+    """The caption, its rows evened out."""
+    rows = balanced(ImageDraw.Draw(img), text, CAPTION(52), CAPTION_W)
+    for i, row in enumerate(rows):
+        caption(img, row, 1.0, y=y + 62 * i - 31 * (len(rows) - 1))
+
+
+def card_label(img, xy, rows, width):
+    """A step's name in outlined white and what to do in near-black, both big enough for a phone, on the light sweep."""
+    d = ImageDraw.Draw(img)
+    d.text(xy, rows[0], font=BOLD(42), fill=WHITE, anchor="mt", stroke_width=5, stroke_fill=DARK)
+    size = 34
+    while d.textlength(rows[1], font=BOLD(size)) > width:
+        size -= 1
+    d.text((xy[0], xy[1] + 51), rows[1], font=BOLD(size), fill=(16, 18, 24), anchor="mt")
+
+
 def card(folder, t, every):
     """The closing card: the six steps come up one by one, each still being done."""
-    img = studio(W, H, False, black=True)
-    title(img, SCRIPT["hook_title"], 1, 1.0)
-    cw, ch, gap = 392, 330, 24
+    img = studio(W, H, True, backdrop={"light": [[182, 185, 190], [128, 132, 139]]})      # the gray of the video's own set
+    hook_title(img, 1.0)
+    cw, ch, gap = 392, 300, 24
     clip = {"1": "1", "2a": "2a", "3": "3", "4": "4c", "6": "6", "7": "7b"}
-    first = {"1": 0.35, "2a": 0.3, "3": 0.5, "4": 0.0, "6": 0.5, "7": 0.2}
-    where_ = {"1": (0.5, 0.445, 1.0), "2a": (0.52, 0.52, 0.9), "3": (0.5, 0.52, 0.95), "4": (0.45, 0.42, 1.0), "6": (0.5, 0.425, 1.0), "7": (0.46, 0.55, 1.0)}
+    first = {"1": 0.35, "2a": 0.05, "3": 0.5, "4": 0.0, "6": 0.6, "7": 0.2}
+    where_ = {"1": (0.5, 0.445, 1.0), "2a": (0.52, 0.52, 0.9), "3": (0.5, 0.52, 0.95), "4": (0.45, 0.42, 1.0), "6": (0.5, 0.52, 1.0), "7": (0.46, 0.55, 1.0)}
     for i, (n, rows) in enumerate(SCRIPT["card"]):
         k = back_out((t - 0.08 * i) / 0.25)
         if t < 0.08 * i:
             continue
         a, L = clip[n], ACTS[clip[n]].length
-        u = (first[n] + t) % (L - 0.05) if a not in ("4c",) else t % (6 * BEAT)
+        u = t % (6 * BEAT) if a == "4c" else min(first[n] + t * 0.36, Shock.BACK - 0.3) if a == "6" else (first[n] + t) % (L - 0.05)
         im, _ = source(folder, a, min(int(u * FPS), int(round(L * FPS)) - 1), every)
         fx, fy, fw = where_[n]
         w = W * fw
@@ -402,10 +435,10 @@ def card(folder, t, every):
         im = im.crop((int(x0), int(y0), int(x0 + w), int(y0 + h))).resize((kw, kh), Image.LANCZOS)
         m = Image.new("L", (kw * 2, kh * 2), 0)
         ImageDraw.Draw(m).rounded_rectangle([0, 0, kw * 2 - 1, kh * 2 - 1], 48, fill=255)
-        cx, y = 480 + (-1 if i % 2 == 0 else 1) * (cw + gap) / 2, 372 + (i // 2) * (ch + 104)
+        cx, y = 480 + (-1 if i % 2 == 0 else 1) * (cw + gap) / 2, 372 + (i // 2) * (ch + 120)
         img.paste(im, (int(cx - kw / 2), int(y + ch / 2 - kh / 2)), m.resize((kw, kh), Image.LANCZOS))
         if t > 0.08 * i + 0.12:
-            chart_label(ImageDraw.Draw(img), (cx, y + ch + 12), rows, 1, 1.0, cw + 16)
+            card_label(img, (cx, y + ch + 13), rows, cw + 16)
     return img
 
 
@@ -431,7 +464,7 @@ def frame(folder, i, every):
         cap = CAPTION_AT.get(act, CAPTION_Y if CAPTION_Y > 1500 else 1580)
     for a, n, j in cues():
         if a - 0.05 <= T < a + n + (9 if j == len(lines()) - 1 else 0.25):
-            caption(img, plain(lines()[j]), 1.0, y=cap)
+            say(img, plain(lines()[j]), cap)
     watermark(img, 1.0)
     return img
 
