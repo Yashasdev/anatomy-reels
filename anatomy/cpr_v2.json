@@ -1,0 +1,43 @@
+{
+ "id": "fmt-types-169 v2 (draft for review, not in any bank)",
+ "title": "How to do CPR in 6 steps",
+ "hook_title": "HOW TO DO CPR",
+ "speed": 1.2,
+ "beat": 110,
+ "steps": [
+  {"shot": "0", "file": "0-hook", "head": null, "lines": ["If someone collapses in front of you, do this."]},
+  {"shot": "1", "file": "1-check", "head": "STEP 1: CHECK", "lines": ["Step one, check. Tap their shoulders and shout.", "No response, and no normal breathing? Gasping doesn't count."]},
+  {"shot": "2a", "file": "2a-phone-on-speaker", "head": "STEP 2: CALL 911", "lines": ["Step two, call [911](nˈaɪn wˈʌn wˈʌn), and put the phone on speaker."]},
+  {"shot": "2", "file": "2b-send-for-the-aed", "head": "STEP 2: GET AN AED", "lines": ["Tell someone: go get an AED!"]},
+  {"shot": "3a", "file": "3a-where-to-push", "head": "STEP 3: HANDS", "lines": ["Step three. Heel of one hand on the lower half of the breastbone."]},
+  {"shot": "3", "file": "3b-both-hands", "head": "STEP 3: HANDS", "lines": ["Other hand on top, fingers locked."]},
+  {"shot": "4", "file": "4a-push", "head": "STEP 4: PUSH", "lines": ["Step four, push. Shoulders over your hands, arms straight.", "Down at least two inches, then let the chest come all the way back up."]},
+  {"shot": "4b", "file": "4b-inside", "head": "INSIDE THE CHEST", "lines": ["That helps keep blood flowing to the brain."]},
+  {"shot": "5", "file": "5-tap-along", "head": "TAP ALONG WITH ME", "lines": ["Now tap along with me. This is your speed."], "beats": 12},
+  {"shot": "6", "file": "6-aed", "head": "STEP 5: AED", "lines": ["Step five, the [AED](ˌeɪ ˌiː dˈiː). Turn it on and follow its voice.", "Pads on the bare chest.", "Hands off for the shock, then push again right away."]},
+  {"shot": "7", "file": "7-dont-stop", "head": "STEP 6: DON'T STOP", "lines": ["Step six, don't stop. Swap about every two minutes, sooner if you're tired.", "Keep going until help takes over."]}
+ ],
+ "outro": "Send this to someone you'd want next to you.",
+ "card": [["1", ["1 Check", "tap, shout, breathing?"]], ["2a", ["2 Call 911", "send for an AED"]], ["3", ["3 Hands", "center of the chest"]], ["4", ["4 Push", "2+ inches, 100-120/min"]], ["6", ["5 AED", "hands off for the shock"]], ["7", ["6 Don't stop", "swap every 2 minutes"]]],
+ "video": [
+  {"act": "0", "head": null, "say": [[0, 0.25]]},
+  {"act": "1", "head": "STEP 1: CHECK", "say": [[1, 0.10]]},
+  {"act": "1b", "head": "STEP 1: CHECK", "say": [[2, 0.10]]},
+  {"act": "2a", "head": "STEP 2: CALL 911", "say": [[3, 0.10]]},
+  {"act": "2", "head": "STEP 2: GET AN AED", "say": [[4, 0.25]]},
+  {"act": "3a", "head": "STEP 3: HANDS", "say": [[5, 0.10]]},
+  {"act": "3", "head": "STEP 3: HANDS", "say": [[6, 0.10]]},
+  {"act": "4", "head": "STEP 4: PUSH", "say": [[7, 0.10]]},
+  {"act": "4c", "head": "STEP 4: PUSH", "say": [[8, 0.10]]},
+  {"act": "4b", "head": "INSIDE THE CHEST", "say": [[9, 0.25]]},
+  {"act": "5", "head": "TAP ALONG WITH ME", "say": [[10, 0.0]]},
+  {"act": "6a", "head": "STEP 5: AED", "say": [[11, 0.10]]},
+  {"act": "6b", "head": "STEP 5: AED", "say": [[12, 0.25]]},
+  {"act": "6", "head": "STEP 5: AED", "say": [[13, 0.15]]},
+  {"act": "7", "head": "STEP 6: DON'T STOP", "say": [[14, 0.10]]},
+  {"act": "7b", "head": "STEP 6: DON'T STOP", "say": [[15, 0.20]]}
+ ],
+ "caption_first": "How to do CPR, if an adult collapses in front of you:\n1. Check: make sure the scene is safe, then tap their shoulders and shout. No response, and not breathing normally (gasping doesn't count)?\n2. Call 911 and put the phone on speaker, or tell someone to call. Send someone for an AED.\n3. Heel of one hand on the center of the chest (the lower half of the breastbone), other hand on top.\n4. Shoulders over your hands, arms straight. Push at least 2 inches deep, 100 to 120 times a minute, and let the chest come all the way back up after each push.\n5. Use the AED as soon as it arrives: turn it on, follow its voice and the pictures on the pads. Nobody touches them while it checks or shocks, then start pushing again right away.\n6. Don't stop until help takes over or they show an obvious sign of life. Swap with someone about every 2 minutes, sooner if you're tired.\nThe tap-along part runs at 110 a minute.\nTrained in CPR? Add 2 breaths after every 30 pushes. Children, and people who drowned or overdosed, need rescue breaths too.",
+ "caption_second": "Learn hands-on CPR: a Red Cross or AHA class.\nNot medical advice. In an emergency, call 911.\n3D anatomy: Z-Anatomy / BodyParts3D, CC BY-SA 4.0, adapted.",
+ "send": "Send this to someone you'd want next to you"
+}
