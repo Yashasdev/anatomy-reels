@@ -1671,11 +1671,11 @@
         "pins": [
          {
           "part": "Subscapularis muscle.r",
-          "at": [0.442, 0.478, 0.699],
+          "at": [0.578, 0.56, 0.682],
           "follow": true
          }
         ],
-        "place": [540, 1060],
+        "place": [300, 1000],
         "color": [255, 220, 120]
        }
       ]
@@ -2199,7 +2199,7 @@
         "pins": [
          {
           "part": "Latissimus dorsi muscle.r",
-          "at": [0.5, 1.0, 0.5],
+          "at": [0.657, 0.766, 0.613],
           "follow": true
          }
         ],
