@@ -221,7 +221,7 @@ BLADE_SOFT = {UTRAP: 0.045}  # the upper trapezius bends over a longer stretch (
 # at the acromion on the upward turn)
 
 
-PROT_LIFT = 0.015  # metres the blade lifts off the ribs at full protraction (fmt-types-86's rig let it sink into them,
+PROT_LIFT = 0.024  # metres the blade lifts off the ribs at full protraction (fmt-types-86's rig let it sink into them,
 # Dec 25 review: the serratus and rib ends showed through its back)
 DEPR_LIFT = 0.006  # and at full depression (the ribs ran into it a little as it dropped)
 LIFT_DIR = np.array([-0.78, 0.62, 0.0]) / np.linalg.norm([-0.78, 0.62, 0.0])  # out of the rib cage, at the blade
@@ -455,17 +455,19 @@ JAW_FRONT_BOX = [[-0.07, -0.1, 1.49], [0.07, 0.0, 1.6]]
 JAW_SHOWS = {
     "depression": jaw_show(swings(SHUT, OPEN, T_J), scalar_swings(0, 100, T_J), JAW_SEE, jaw_muscles(["lpt", "dig"]),
                            [note("LATERAL\nPTERYGOID", ["L4", "END"], on(MUSCLES_OF["lpt"][1] + ".r", [0.665, 0.341, 0.486]), [270, 687], CREAM),
-                            note("DIGASTRIC", ["L4+0.8", "END"], on(MUSCLES_OF["dig"][0] + ".r", [0.368, 0.195, 0.064]), [379, 1105], BLUE)], ghost=SEE_THROUGH,
+                            note("DIGASTRIC", ["L4+0.8", "END"], on(MUSCLES_OF["dig"][0] + ".r", [0.368, 0.195, 0.064]), [379, 1065], BLUE)], ghost=SEE_THROUGH,
                            box=JAW_TIGHT, focus=(-0.035, -0.035, 1.55), zoom=0.85),
-    "elevation": jaw_show(swings(OPEN, SHUT, T_J), scalar_swings(100, 0, T_J), JAW_SIDE, jaw_muscles(["mas", "tem"]),
+    "elevation": jaw_show(swings(OPEN, SHUT, T_J), scalar_swings(0, 100, T_J),  # (brightest as it contracts)
+                          JAW_SIDE, jaw_muscles(["mas", "tem"]),
                           [note("MASSETER", ["L3", "END"], on(MUSCLES_OF["mas"][0] + ".r", [0.561, 0.439, 0.488]), [318, 1065], CREAM),
                            note("TEMPORALIS", ["L3+0.4", "END"], on("Temporalis muscle.r", [0.191, 0.459, 0.658]), [702, 285], BLUE)]),
     "protrusion": jaw_show(swings(SHUT, FWD_J, T_J), scalar_swings(0, 100, T_J), JAW_SEE2, jaw_muscles(["lpt"], ("r", "l")),
-                           [note("LATERAL\nPTERYGOID", ["L3", "END"], on(MUSCLES_OF["lpt"][1] + ".r", [0.665, 0.341, 0.486]), [290, 647], CREAM)], ghost=SEE_THROUGH,
+                           [note("LATERAL\nPTERYGOID", ["L3", "END"], on(MUSCLES_OF["lpt"][1] + ".r", [0.665, 0.341, 0.486]), [290, 607], CREAM)], ghost=SEE_THROUGH,
                            box=JAW_TIGHT, focus=(-0.035, -0.03, 1.56), zoom=0.85),
-    "retrusion": jaw_show(swings(FWD_J, SHUT, T_J), scalar_swings(100, 0, T_J), view(62, 2), jaw_muscles(["tem"]),
-                          [note("TEMPORALIS\n(BACK FIBERS)", ["L3", "END"], on("Temporalis muscle.r", [0.454, 0.323, 0.607]), [722, 307], CREAM)],
-                          box=JAW_TIGHT, focus=(-0.04, -0.05, 1.55), zoom=0.9),
+    "retrusion": jaw_show(swings(FWD_J, SHUT, T_J), scalar_swings(0, 100, T_J), view(62, 2), jaw_muscles(["tem"]),
+                          [{**note("TEMPORALIS\n(BACK FIBERS)", ["L3", "END"], on("Temporalis muscle.r", [0.06, 0.838, 0.756]), [382, 347], CREAM),
+                            "zone": {"axis": 1, "min": 0.7}}],  # the dot on the back (posterior) fibres: the back fifth
+                          box=[[-0.08, -0.09, 1.49], [0.0, 0.06, 1.67]], focus=(-0.05, -0.01, 1.58), zoom=0.95),  # its back edge in frame
     "side": jaw_show(swings(SHUT, LEFT, T_J), scalar_swings(0, 100, T_J), JAW_FRONT_LOW, jaw_muscles(["mpt", "lpt"]),
                      [note("RIGHT\nPTERYGOIDS", ["L3", "END"], on("Medial pterygoid muscle.r", [0.314, 0.599, 0.433]), [421, 787], CREAM)], ghost=SEE_ACROSS,
                      box=JAW_FRONT_BOX, focus=(-0.01, -0.05, 1.54), zoom=0.85),
@@ -584,8 +586,8 @@ DORSAL, PALMAR = "Dorsal interossei muscles of hand.r", "Palmar interossei muscl
 
 
 def finger_show(stops, scalar, orient, muscles, notes, zoom=0.9, chart_t=2.4, box=BOX, focus=FOCUS, pin_finger="third",
-                clear=HAND_ONLY):
-    return {"model": "hand_mm", "parts": [*ARM, *HAND_ONLY, *muscles], "orient": list(orient), "frame": box,
+                clear=HAND_ONLY, chart_frame=None):
+    return {**({"chart_frame": chart_frame} if chart_frame else {}), "model": "hand_mm", "parts": [*ARM, *HAND_ONLY, *muscles], "orient": list(orient), "frame": box,
             "moves": finger_moves(stops), "pin": pt(FBONES[pin_finger][2], [0.5, 0.5, 0.3]), "focus": focus, "zoom": zoom,
             "chart_t": chart_t, "clear_parts": list(clear),
             "skins": [{"part": m, "bones": STILL + THUMB_STILL + FINGER_BONES} for m in muscles],
@@ -606,18 +608,21 @@ F_PALM = view(0, 10)       # the palm: the palmar interossei
 PI_BOX = [[-0.27, -0.08, 0.73], [-0.222, -0.015, 0.845]]
 FINGER_SHOWS = {
     "flexion": slide(finger_show(swings(STRAIGHT, FIST, T_F), scalar_swings(0, 100, T_F), F_SIDE, [*FDS, FDP],
-                                 [note("FLEXOR\nDIGITORUM\nSUPERFICIALIS", ["L3", "END"], on(FDS[0], [0.41, 0.343, 0.338]), [640, 469], CREAM),
-                                  note("FLEXOR\nDIGITORUM\nPROFUNDUS", ["L3+0.6", "END"], on(FDP, [0.63, 0.457, 0.316]), [399, 669], BLUE)]),
+                                 [note("FLEXOR\nDIGITORUM\nSUPERFICIALIS", ["L3", "END"], on(FDS[0], [0.41, 0.343, 0.338]), [640, 389], CREAM),
+                                  note("FLEXOR\nDIGITORUM\nPROFUNDUS", ["L3+0.6", "END"], on(FDP, [0.63, 0.457, 0.316]), [639, 589], BLUE)]),
                      -75, 0.045),
-    "extension": finger_show(swings(FIST, STRAIGHT, T_F), scalar_swings(100, 0, T_F), F_BACK, [EDC],
+    "extension": finger_show(swings(FIST, STRAIGHT, T_F), scalar_swings(0, 100, T_F),  # (brightest as it contracts)
+                             F_BACK, [EDC],
                              [note("EXTENSOR\nDIGITORUM", ["L3", "END"], on(EDC, [0.652, 0.456, 0.298]), [278, 547], CREAM)]),
     "abduction": finger_show(swings(STRAIGHT, SPREAD_OUT, T_F), scalar_swings(0, 100, T_F), F_DORSUM, [DORSAL],
                              [note("DORSAL\nINTEROSSEI", ["L3", "END"], on(DORSAL, [0.449, 0.741, 0.4]), [291, 1167], CREAM)],
                              box=HAND_BOX),
-    "adduction": finger_show(swings(SPREAD_OUT, STRAIGHT, T_F), scalar_swings(100, 0, T_F), F_PALM, [PALMAR],
+    "adduction": finger_show(swings(SPREAD_OUT, STRAIGHT, T_F), scalar_swings(0, 100, T_F),  # (brightest as it contracts)
+                             F_PALM, [PALMAR],
                              [note("PALMAR\nINTEROSSEI\n(ONE SHOWN)", ["L3", "END"], on(PALMAR, [0.351, 0.695, 0.568]), [733, 449], CREAM)],
                              box=PI_BOX, zoom=0.85, focus=xyz((-0.245, -0.04, 0.795)), pin_finger="fifth",
-                             clear=["Fifth metacarpal bone.r", PALMAR]),
+                             clear=["Fifth metacarpal bone.r", PALMAR], chart_frame=HAND_BOX),  # the recap shows the
+    # whole hand (the close-up's box cut the bones off at the picture's edge; Dec 25 frame look)
 }
 PH_DIG = "[digitorum](dˌɪdʒɪtˈɔːɹəm)"
 PH_SUP = "[superficialis](sˌuːpɚfˌɪʃiˈeɪlɪs)"
@@ -641,11 +646,12 @@ def finger_lines():
     }
 
 
-FINGER_CHART = {"flexion": ["1/4 FLEXION", "Flexion", "flexor digitorum", "superficialis,", "profundus"],
+FINGER_CHART = {"flexion": ["1/4 FLEXION", "Flexion", "flexor digitorum", "superficialis, profundus"],
+# (two lines under the picture: a third line ran under the next row's picture in the recap; Dec 25 frame look)
                 "extension": ["2/4 EXTENSION", "Extension", "extensor digitorum"],
                 "abduction": ["3/4 ABDUCTION", "Abduction", "dorsal interossei", "(DAB)"],
                 "adduction": ["4/4 ADDUCTION", "Adduction", "palmar interossei", "(PAD)"]}
-FINGER_PLACES = {"flexion": [[540, 880], -1], "extension": [[512, 410], -1], "abduction": [[540, 340], 1], "adduction": [[500, 340], 1]}  # pointer_check layout: no line crosses a label
+FINGER_PLACES = {"flexion": [[180, 580], 1], "extension": [[512, 410], -1], "abduction": [[540, 340], 1], "adduction": [[500, 340], 1]}  # pointer_check layout: no line crosses a label
 FINGER_WHY = ("The fingers (digits 2-5) move at three knuckles each: the metacarpophalangeal (MCP) joint and two "
               "interphalangeal joints (PIP and DIP). Flexion (a fist): the flexor digitorum superficialis (MCP and PIP) "
               "and profundus (the only muscle that bends the DIP, the fingertip). Extension: the extensor digitorum. "

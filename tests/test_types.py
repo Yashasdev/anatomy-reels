@@ -194,8 +194,10 @@ def test_parts_items_name_real_parts(q):
                 continue
             assert p.get("part", p.get("fit")) in known and len(p["at"]) == 3 and all(0 <= f <= 1 for f in p["at"])
         assert t.get("sound", "thud") in ("pop", "thud", "snap", "none")
-        for j, row in enumerate(t.get("chart") or [t["label"].title()]):  # fits under its picture (3 across)
-            assert d.textlength(row, font=types.BOLD(30) if j == 0 else types.CAPTION(23)) < 270, row
+        # fits under its picture: 270 (3 across), or a 2-across chart's narrowest cell less 16 (CI fonts are wider)
+        room = max(270, min(c[2] for c in types.cells(len(q["types"]), 0, 78)) - 16)
+        for j, row in enumerate(t.get("chart") or [t["label"].title()]):
+            assert d.textlength(row, font=types.BOLD(30) if j == 0 else types.CAPTION(23)) < room, row
     assert q["credit"] == ("3D red blood cells: made in Blender for Anatomy Ace" if s["model"] == "cells"
                            else "3D skin layers: made in Blender for Anatomy Ace" if s["model"] == "skin"
                            else "3D bone: made in Blender for Anatomy Ace" if s["model"] == "longbone"

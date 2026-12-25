@@ -119,9 +119,12 @@ IR = move_show(
     rotation(IR_T, 7.2), [SUBSC], [SUBSC], IR_T, 35,
     [note("SUBSCAPULARIS", ["L3", "END"], on(SUBSC, [0.578, 0.56, 0.682]), [330, 1000], CREAM)],
     pt(SUBSC, [0.5, 0.0, 0.4]), xyz((-0.13, -0.03, 1.3)), 0.75, 2.2,
-    spans=[span(SUBSC, [0.05, 0.5, 0.5], [0.25, 0.5, 0.5], 1, 0, BEND)], clear_parts=[HUM, *FOREARM],
-    ghost=[SCAP], ghost_alpha=0.3)  # the blade see-through: seen from the front and below, its neck hid the muscle's middle
-#   as the arm turned in, so it read as two pieces (Dec 25 review); see-through, the muscle reads whole in front of it
+    spans=[{"part": SUBSC, "from": {**xyz((-0.166, 0.006, 1.379)), "group": 1},
+            "to": {**xyz((-0.152, 0.03, 1.362)), "group": 0}, "bend": BEND}],
+    clear_parts=[HUM, *FOREARM], front_of={SUBSC: [SCAP]})
+# The subscapularis turns only between two fixed points at the ball (its tendon at the humeral head to just short of
+# the glenoid): bent along a box span, its belly swung behind the scapula's neck and read as two pieces (Dec 25 review
+# of 172). The blade stays solid; "front_of" makes anatomy.pointer_check --whole fail if the neck hides it again
 
 FLEX = move_show(
     [SCAP, CLAV, *ARM, "Manubrium of sternum", "First rib.r", CL_DELT], cam("flexion"), ARM_BOX,

@@ -125,12 +125,20 @@ for _k in sorted(_pick):
                          "ring": _hits[1:], "dist": _dd, "xy": _onscreen(_ob.matrix_world @ _co)})
             if spec.get("suggest") and _want in _sh.parts:  # score a spread of the muscle's own (deformed) vertices
                 _mo = _sh.parts[_want]
+                _zone = _spec_notes[_n["text"]].get("zone")
+                if _zone:
+                    _rv = [v.co[_zone["axis"]] for v in _mo.data.vertices]
+                    _zlo, _zhi = min(_rv), max(_rv)
                 _ev = _mo.evaluated_get(_dg).data.vertices
                 _step = max(1, len(_ev) // 150)
                 _key = (_it["show"], _n["text"], _j)
                 _seen = _cands.setdefault(_key, {"frames": 0, "ok": {}})
                 _seen["frames"] += 1
                 for _vi in range(0, len(_ev), _step):
+                    if _zone:
+                        _f = (_mo.data.vertices[_vi].co[_zone["axis"]] - _zlo) / max(1e-9, _zhi - _zlo)
+                        if not (_zone.get("min", 0) <= _f <= _zone.get("max", 1)):
+                            continue
                     _Pv = _mo.matrix_world @ _ev[_vi].co
                     _xy = _onscreen(_Pv)
                     if not (SAFE[0] <= _xy[0] <= SAFE[1] and SAFE[2] <= _xy[1] <= SAFE[3]):
@@ -221,8 +229,11 @@ if spec.get("overlap"):
 # subscapularis passed behind the scapula's neck and showed as two pieces with bare bone between). Every ~0.25 s of
 # each type, rays on a 10 px grid over the muscle's projected box mark where it is seen first (1) and where a bone in
 # front hides it (2); two or more seen pieces (each 6+ cells and 4%+ of the seen area) that touch hidden cells are
-# reported for a look (a bone truly in front, like the coracoid, is fine).
+# reported for a look (a bone truly in front, like the coracoid, is fine). A show's opt-in "front_of" {muscle: [bones]}
+# (bones it lies in front of, from this camera) also flags any growth, past the shot's start, of the cells where one of
+# those bones hides it: the split test missed the 172 subscapularis passing behind the scapula's neck at small turns.
 _whole = []
+_MUST0 = {}  # (shot, muscle): grid cells hidden by its "front_of" bones at the shot's first sample
 if spec.get("whole"):
     import numpy as _np
     _fr = None
@@ -258,6 +269,8 @@ if spec.get("whole"):
                 if len(_gx) < 3 or len(_gy) < 3:
                     continue
                 _grid = _np.zeros((len(_gy), len(_gx)), int)
+                _must = {_sh.parts[b] for b in (_sh.s.get("front_of") or {}).get(_m, []) if b in _sh.parts}
+                _behind_must = 0  # cells where a bone this muscle must stay in front of hides it
                 for _iy, _py in enumerate(_gy):
                     for _ix, _px in enumerate(_gx):
                         _q = Vector((_x0 + (_x1 - _x0) * _px / 1080, _y1 - (_y1 - _y0) * _py / 1920, _z))
@@ -269,6 +282,7 @@ if spec.get("whole"):
                         elif kind_of(_by := getattr(_hits[0][0], "name", "").split(":", 1)[-1]) == "bone" and \
                                 any(h is _mo for h, _ in _hits[1:]):
                             _grid[_iy, _ix] = 2
+                            _behind_must += _hits[0][0] in _must
                 _lab = _np.zeros_like(_grid)
                 _sizes, _n = [], 0
                 for _iy in range(_grid.shape[0]):
@@ -289,6 +303,13 @@ if spec.get("whole"):
                                         elif _grid[_c, _d] == 2:
                                             _touch = True
                             _sizes.append((_cnt, _touch))
+                if _must:
+                    _bk = (_show, _m)
+                    if _bk not in _MUST0:
+                        _MUST0[_bk] = _behind_must
+                    elif _behind_must >= _MUST0[_bk] + 4:
+                        _whole.append({"frame": _k, "show": _show, "muscle": _m, "pieces": [],
+                                       "hidden_cells": int(_behind_must - _MUST0[_bk]), "behind": True})
                 _tot = sum(c for c, _ in _sizes)
                 _big = [c for c, t in _sizes if c >= 6 and c >= 0.04 * _tot and t]
                 if len(_big) >= 2:
@@ -389,6 +410,13 @@ def layout_checks(q: dict, anchors: dict) -> list[dict]:
             for px, py in n.get("xy", []):
                 ex, ey = min(max(px, bx[0]), bx[2]), min(max(py, bx[1]), bx[3])
                 lines.append((n["text"], (ex, ey), (px, py)))
+        for n, bx in zip(ns, boxes):  # a box must not sit on its own dot (Dec 25 review: DIGASTRIC hid its dot)
+            for px, py in n.get("xy", []):
+                if bx[0] - 14 <= px <= bx[2] + 14 and bx[1] - 14 <= py <= bx[3] + 14:
+                    key = (a["label"], n["text"], "own dot")
+                    if key not in seen:
+                        seen.add(key)
+                        out.append({"frame": int(k), "show": a["label"], "line": n["text"], "crosses": "its own dot"})
         for n, bx in zip(ns, boxes):  # nothing over the ANATOMY ACE mark (its hairline and name, top left)
             if not (bx[2] < WATERMARK[0] or bx[0] > WATERMARK[2] or bx[3] < WATERMARK[1] or bx[1] > WATERMARK[3]):
                 key = (a["label"], n["text"], "watermark")
@@ -420,6 +448,22 @@ def layout_checks(q: dict, anchors: dict) -> list[dict]:
                 if key not in seen:
                     seen.add(key)
                     out.append({"frame": int(k), "show": a["label"], "line": who, "crosses": labels[a["label"]]})
+    return out
+
+
+def zone_checks(q: dict) -> list[dict]:
+    """A note that names PART of a muscle ("BACK FIBERS") carries "zone": {"axis", "min", "max"}: its pin's "at" must
+    lie in that slice of the part's box (Dec 25 review of 175: a BACK FIBERS dot sat two thirds toward the front)."""
+    out = []
+    for t in q["types"]:
+        for n in (t["show"].get("organ") or {}).get("notes", []):
+            z = n.get("zone")
+            if not z:
+                continue
+            for p in n.get("pins", []):
+                v = (p.get("at") or [None] * 3)[z["axis"]]
+                if v is None or not (z.get("min", 0) <= v <= z.get("max", 1)):
+                    out.append({"show": t["name"], "note": n["text"], "at": p.get("at"), "zone": z})
     return out
 
 
@@ -491,6 +535,10 @@ def main(args: list[str]) -> int:
             bad += 1
             print(f"FAIL {qid} {c['video_s']:6.2f}s {c['show']:12s} line of {c['line'].replace(chr(10), ' ')} crosses "
                   f"{c['crosses'].replace(chr(10), ' ')}")
+        for z in zone_checks(q):
+            bad += 1
+            print(f"FAIL {qid}        {z['show']:12s} {z['note'].replace(chr(10), ' ')}: dot at {z['at']} is outside the part "
+                  f"it names {z['zone']}")
         if not crossings:
             print(f"ok   {qid} no pointer line crosses another label")
         if OVERLAP[0]:
@@ -507,6 +555,10 @@ def main(args: list[str]) -> int:
         if WHOLE[0]:
             for o in LAST_WHOLE:
                 bad += 1
+                if o.get("behind"):
+                    print(f"LOOK {qid} {o['frame'] / T.FPS:6.2f}s {o['show']:12s} {o['muscle']} passes BEHIND a bone it must stay "
+                          f"in front of ({o['hidden_cells']} more grid cells hidden than at the shot's start)")
+                    continue
                 print(f"LOOK {qid} {o['frame'] / T.FPS:6.2f}s {o['show']:12s} {o['muscle']} shows in {len(o['pieces'])} pieces "
                       f"{o['pieces']} with {o['hidden_cells']} grid cells of it hidden behind bone")
             if not LAST_WHOLE:
