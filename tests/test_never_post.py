@@ -11,8 +11,8 @@ TRIAL = {"id": "fmt-types-172", "format": "types", "trial": True, "goal": "study
 OK = {"id": "fmt-types-71", "format": "types", "title": "ok", "goal": "study"}
 
 
-def test_the_rejected_cpr_video_is_on_the_list():
-    assert "fmt-types-169" in series.never_post()
+def test_the_rejected_and_replaced_videos_are_on_the_list():
+    assert {"fmt-types-169", "fmt-types-170"} <= series.never_post()  # the first CPR and thumb videos
 
 
 def test_the_plan_never_picks_a_rejected_video_or_a_trial_even_when_their_series_is_hot(monkeypatch):
