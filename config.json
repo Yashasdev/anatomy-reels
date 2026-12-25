@@ -41,10 +41,10 @@
   ],
   "platform_slots": {
     "youtube": [
-      "16:00",
-      "20:00"
+      "16:00"
     ]
   },
+  "platform_slots_note": "Dec 25, 2026: Buffer now takes 1 YouTube post a day on this channel ('maximum number of posts YouTube allows in a day (1)', first seen Dec 21), down from 2. YouTube keeps 16:00; Instagram and TikTok keep 20:00. If Buffer goes back to 2, add \"20:00\" to youtube again.",
   "channels": {
     "instagram": "6ae1203a2f1f5ed648f190d3",
     "tiktok": "6ae120752f1f5ed648f198f2",
