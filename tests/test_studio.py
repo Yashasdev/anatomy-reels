@@ -338,6 +338,7 @@ def test_a_pin_never_posts_a_video_under_review_and_its_slot_gets_a_study_video(
     """Dec 23, 2026: Build a heart 157 was pinned to Dec 26 12:30 (a study slot in the 3-a-day test), then rejected."""
     monkeypatch.setattr(studio, "jobs", lambda: [{"id": "fmt-types-157", "kind": "types", "status": "done",
                                                   "keep_hold": True}])
+    monkeypatch.setitem(studio.series.CONFIG, "never_post", {})  # the live list is tested in test_never_post.py
     state = {"approved": ["fmt-types-156"], "yashas_reviews": ["fmt-types-157", "fmt-types-50"]}
     review = studio.under_review(state, set(state["approved"]))
     assert review == {"fmt-types-157", "fmt-types-50"}

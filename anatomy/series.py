@@ -143,7 +143,8 @@ def next_video(name: str, at: datetime, used: list[str], today: tuple[str, ...] 
     with a video in stock goes before the usual pick (formats: the caller passes only formats not used that day)."""
     videos = index(name)
     # "hold": waiting for Yashas's OK; "trial": an Instagram trial reel, posted by hand, never in a normal slot
-    fresh = [v for v in videos if v["id"] not in used and not v.get("hold") and not is_trial(v)]
+    videos = [v for v in videos if not is_trial(v) and v["id"] not in never_post()]
+    fresh = [v for v in videos if v["id"] not in used and not v.get("hold")]
     cycle_now = settings(name).get("cycle")
     for s in hot:
         mine = [v for v in videos if series_name(name, v, videos) == s]
@@ -165,6 +166,12 @@ def next_video(name: str, at: datetime, used: list[str], today: tuple[str, ...] 
         if pick:
             return pick
     return None
+
+
+def never_post() -> set[str]:
+    """config.json "never_post": rejected videos (Dec 24, 2026: the first CPR video, fmt-types-169). No route posts
+    them: not the plan, a pin, an approval or a promote by hand."""
+    return set(CONFIG.get("never_post", {}).get("ids", []))
 
 
 def is_trial(v: dict) -> bool:

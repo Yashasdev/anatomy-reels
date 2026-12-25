@@ -231,5 +231,13 @@
       "20:00": "sports"
     },
     "note": "Yashas Dec 21, 2026: 9-day test, Instagram 3 a day = 2 study + 1 sports-anatomy (20:00). TikTok and YouTube keep their slots. Judge Dec 31 vs Dec 13-21. To revert at any time, set enabled to false: Instagram goes back to all 5 slots and the Mac's 3 study + 2 reach mix, with nothing else changed."
+  },
+  "never_post": {
+    "ids": ["fmt-types-169"],
+    "note": "Rejected videos: no route posts them (plan, pins, approvals, promote by hand). fmt-types-169 is the first CPR video, rejected by Yashas Dec 23, 2026; its rebuild gets a new id."
+  },
+  "not_hot": {
+    "series": ["words"],
+    "note": "Hits that don't earn sequels. Dec 24, 2026: 'Medical words are LEGO' hit on saves but brought 1.7 follows per 1K views; a second one is a test, posted by a pin."
   }
 }

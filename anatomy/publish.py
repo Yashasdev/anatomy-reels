@@ -567,6 +567,10 @@ def promote(spec: str, now: datetime | None = None) -> int:
             print(f"::error::{slot}: no queued post there (or it's within 30 minutes); not changed", file=sys.stderr)
             failed += 1
             continue
+        if vid in series.never_post():
+            print(f"::error::{vid} is on config.json's never_post list; not promoted to {slot}", file=sys.stderr)
+            failed += 1
+            continue
         if vid in used:
             print(f"::error::{vid} is already in history; not promoted to {slot}", file=sys.stderr)
             failed += 1

@@ -185,7 +185,10 @@ def record(data: dict, found: list[dict], today: date) -> list[dict]:
 def active(when: date, data: dict | None = None) -> list[dict]:
     """Hits whose series is hot on this day (quizzes left out), newest first, then the biggest."""
     data = load() if data is None else data
-    on = [h for h in data.get("hits", []) if h["kind"] != "quiz" and h["date"] <= when.isoformat() <= h["until"]]
+    from . import series
+    off = set(series.CONFIG.get("not_hot", {}).get("series", []))  # hits that don't earn sequels (saved, but few follows)
+    on = [h for h in data.get("hits", []) if h["kind"] != "quiz" and h["date"] <= when.isoformat() <= h["until"]
+          and series_of(h) not in off]
     return sorted(on, key=lambda h: (h["date"], h["views"] / max(h["baseline"], 1)), reverse=True)
 
 
