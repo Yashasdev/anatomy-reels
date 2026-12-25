@@ -112,7 +112,7 @@ ER = move_show(
 IR = move_show(
     [SCAP, CLAV, HUM, *FOREARM, SUBSC], cam("internal"), BENT_BOX,
     rotation(IR_PTS, 7.2), [SUBSC], [SUBSC], IR_PTS, 50,
-    [note("SUBSCAPULARIS", ["L3", "END"], on(SUBSC, [0.578, 0.56, 0.682]), [300, 1000], CREAM)],
+    [note("SUBSCAPULARIS", ["L3", "END"], on(SUBSC, [0.578, 0.56, 0.682]), [330, 1000], CREAM)],
     pt(SUBSC, [0.5, 0.0, 0.4]), xyz((-0.13, -0.03, 1.3)), 0.75, 2.2,
     spans=[span(SUBSC, [0.1, 0.5, 0.5], [0.6, 0.5, 0.5], 1, 0, BEND)], clear_parts=[HUM, *FOREARM])
 
