@@ -1470,6 +1470,9 @@ def test_chart_big_and_caption_follow_are_opt_in():
     assert series.caption({**base, "caption_follow": "More every day"}).split("\n\n#")[0].splitlines()[-1] == "More every day"
 
 
+SET3 = {"fmt-types-173", "fmt-types-174", "fmt-types-175", "fmt-types-176"}  # scripts/moves_set3_bank.py
+
+
 def test_bend_and_follow_are_opt_in_and_used_only_by_172():
     """Dec 25 (fmt-types-172 review): the deltoid caved in two on the lift (148's two-hook blend pulls a muscle's middle
     in toward the pivot on a big turn) and label pins sat where the muscle was at rest. render/types_scene.py's "bend"
@@ -1482,12 +1485,13 @@ def test_bend_and_follow_are_opt_in_and_used_only_by_172():
     def shows(q):
         return [t["show"] for t in q["types"]] + [h["show"] for h in q.get("hook_shows", {}).values()]
     users = {q["id"] for q in PARTS_ITEMS if types.uses_bend(shows(q))}
-    assert users == {"fmt-types-172"}
+    assert "fmt-types-172" in users and users <= {"fmt-types-172", *SET3}  # set 3 (173-176) pins labels on muscles too
     text = (ROOT / "render" / "types_scene.py").read_text()
     assert len(re.findall(r"# --- bend .*?# --- end bend\n\n", text, re.S)) == 1
     stripped = re.sub(r"# --- bend .*?# --- end bend\n\n", "", text, flags=re.S)
     assert "_bend_" not in stripped and "_FOLLOW" not in stripped and 'p.get("follow")' not in stripped
     assert "_slide_" not in stripped and 'sp.get("slide")' not in stripped
+    stripped = re.sub(r"# --- skin .*?# --- end skin\n\n", "", stripped, flags=re.S)  # (the skin block follows it)
     assert "# --- end macro\n\nSHOWN = {" in stripped  # it sits whole between the macro block and the shows
     src = (ROOT / "anatomy" / "types.py").read_text()
     assert 'if not uses_bend(shows):' in src
@@ -1502,6 +1506,33 @@ def test_bend_and_follow_are_opt_in_and_used_only_by_172():
         assert by[name]["pin"]["part"] == "Humerus.r"
     old = next(x for x in ITEMS if x["id"] == "fmt-types-148")
     assert not types.uses_bend(shows(old))
+
+
+def test_skin_is_opt_in_and_used_only_by_set3():
+    """Dec 25 (fmt-types-173 on): tendons that cross several moving joints (the thumb's, the fingers') are skinned to a
+    chain of bones ("skins", render/types_scene.py's skin block). Only set 3 uses it; build() strips the block from
+    every other video's 3D cache key, and with it stripped the script is the one before it existed."""
+    def shows(q):
+        return [t["show"] for t in q["types"]] + [h["show"] for h in q.get("hook_shows", {}).values()]
+    users = {q["id"] for q in PARTS_ITEMS if types.uses_skin(shows(q))}
+    assert users and users <= SET3
+    text = (ROOT / "render" / "types_scene.py").read_text()
+    assert len(re.findall(r"# --- skin .*?# --- end skin\n\n", text, re.S)) == 1
+    stripped = re.sub(r"# --- skin .*?# --- end skin\n\n", "", text, flags=re.S)
+    assert "_skin_init" not in stripped and "_skin_pose" not in stripped and "ARMATURE" not in stripped
+    assert "# --- end bend\n\nSHOWN = {" in stripped
+    assert 'if not uses_skin(shows):' in (ROOT / "anatomy" / "types.py").read_text()
+    for q in PARTS_ITEMS:
+        if q["id"] not in users:
+            continue
+        for sh in shows(q):
+            parts = set(sh.get("parts") or PARTS[sh["model"]])
+            moving = {p for mv in sh.get("moves", []) for p in mv["parts"]}
+            spanned = {sp["part"] for sp in sh.get("spans", [])}
+            for sk in sh.get("skins", []):
+                assert sk["part"] in parts and sk["part"] not in moving | spanned  # a skinned part is still and unhooked
+                groups = {b[0] for b in sk["bones"]}
+                assert 0 in groups and groups <= set(range(len(sh.get("moves", [])) + 1))
 
 
 def test_shoulder_trial_opening_lights_only_the_supraspinatus():

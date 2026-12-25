@@ -6664,6 +6664,88 @@ def _bend_anchor_(self, p):
 Show.__init__, Show.pose, Show.anchor = _bend_init_, _bend_pose_, _bend_anchor_
 # --- end bend
 
+# --- skin (Dec 25, fmt-types-173 on: the thumb's and the fingers' movers): a muscle whose tendon crosses SEVERAL moving
+# joints (a finger flexor runs from the forearm to the fingertip) can't be a span, which hooks it to two groups. A show's
+# "skins" bind such a part to a chain of bones instead, the way a character is skinned: each bone is a segment in one
+# group (0 = still), every vertex follows the bones nearest it, blended smoothly at the joints (dual quaternions, so a
+# bend keeps its volume instead of pinching). Opt-in; anatomy/types.py leaves this block out of the 3D cache key when no
+# show has "skins", so every earlier video keeps its key and render.
+#   "skins": [{"part": name, "bones": [[group, P, P], ...], "soft": metres}]
+#            each bone: its group and its two ends; "soft" (default 0.003) is how far past the nearest bone a vertex
+#            still takes a share of the next one (bigger = a longer, rounder bend at each joint)
+_skin_init, _skin_pose = Show.__init__, Show.pose
+
+
+def _seg_dist(v, a, b):
+    d = b - a
+    s = min(1.0, max(0.0, (v - a).dot(d) / max(d.length_squared, 1e-12)))
+    return (v - (a + d * s)).length
+
+
+def _skin_build(self, sk, tag):
+    o = self.parts[sk["part"]]
+    if self.group_of.get(sk["part"], 0) != 0 or any(m.type == "HOOK" for m in o.modifiers):
+        raise ValueError(f"{self.name}: skinned part {sk['part']} must be still (group 0) and not a span")
+    data = bpy.data.armatures.new(tag)
+    arm = bpy.data.objects.new(tag, data)
+    scene.collection.objects.link(arm)
+    arm.parent = self.root  # armature space = body coordinates, as the part's mesh (attached to group 0)
+    bones = []
+    for i, (g, pa, pb) in enumerate(sk["bones"]):
+        a, b = self.point(pa)[0], self.point(pb)[0]
+        bones.append((f"b{i}", int(g), a, b))
+    bpy.context.view_layer.objects.active = arm
+    bpy.ops.object.mode_set(mode="EDIT")
+    for nm, g, a, b in bones:
+        eb = data.edit_bones.new(nm)
+        eb.head, eb.tail = a, (b if (b - a).length > 1e-4 else a + Vector((0, 0, 0.001)))
+        eb.use_deform = True
+    bpy.ops.object.mode_set(mode="OBJECT")
+    soft = sk.get("soft", 0.003)
+    vgs = [o.vertex_groups.new(name=nm) for nm, _, _, _ in bones]
+    for v in o.data.vertices:
+        ds = [_seg_dist(v.co, a, b) for _, _, a, b in bones]
+        m = min(ds)
+        ws = [math.exp(-((d - m) / soft) ** 2) for d in ds]
+        tot = sum(ws)
+        for vg, w in zip(vgs, ws):
+            if w / tot > 1e-3:
+                vg.add([v.index], w / tot, "REPLACE")
+    md = o.modifiers.new("skin", "ARMATURE")
+    md.object, md.use_deform_preserve_volume = arm, True
+    for pb in arm.pose.bones:
+        pb.rotation_mode = "QUATERNION"
+    self.skins.append((arm, [(nm, g) for nm, g, _, _ in bones]))
+
+
+def _skin_init_(self, name, s, tag):
+    _skin_init(self, name, s, tag)
+    self.skins = []
+    for j, sk in enumerate(s.get("skins", [])):
+        _skin_build(self, sk, f"{tag}:skin{j}")
+
+
+def _skin_pose_(self, t_event, k=None):
+    _skin_pose(self, t_event, k)
+    for arm, bones in getattr(self, "skins", []):
+        for nm, g in bones:
+            pb = arm.pose.bones[nm]
+            if g == 0:
+                d = Matrix()
+            else:
+                d = self.groups[g].matrix_basis @ self.inverse(g)  # the group's turn and slide, in body coordinates
+            prev = pb.rotation_quaternion.copy()
+            pb.matrix = d @ pb.bone.matrix_local
+            if prev.dot(pb.rotation_quaternion) < 0:  # keep the same hemisphere frame to frame (motion blur)
+                pb.rotation_quaternion = -pb.rotation_quaternion
+            if k is not None:
+                pb.keyframe_insert("location", frame=k)
+                pb.keyframe_insert("rotation_quaternion", frame=k)
+
+
+Show.__init__, Show.pose = _skin_init_, _skin_pose_
+# --- end skin
+
 SHOWN = {n: Show(n, s, n) for n, s in SHOWS.items()}
 
 
