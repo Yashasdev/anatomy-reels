@@ -15872,8 +15872,8 @@
         0,
         0,
         0,
-        -0.004,
-        -0.02
+        -0.005,
+        -0.028
        ],
        [
         4.0,
@@ -15881,8 +15881,8 @@
         0,
         0,
         0,
-        -0.004,
-        -0.02
+        -0.005,
+        -0.028
        ]
       ]
      }
@@ -15896,6 +15896,7 @@
     "ghost": [
      "Short head of biceps brachii muscle.r"
     ],
+    "ghost_alpha": 0.6,
     "pin": {
      "part": "Long head of biceps brachii muscle.r",
      "at": [
@@ -15988,7 +15989,7 @@
         0,
         0,
         0,
-        -0.008
+        -0.02
        ],
        [
         4.0,
@@ -15997,7 +15998,7 @@
         0,
         0,
         0,
-        -0.008
+        -0.02
        ]
       ]
      }
@@ -16010,6 +16011,9 @@
      "Long head of biceps brachii muscle.r",
      "Short head of biceps brachii muscle.r"
     ],
+    "ghost": [
+     "Brachialis muscle.r"
+    ],
     "pin": {
      "part": "Long head of biceps brachii muscle.r",
      "at": [
@@ -16020,12 +16024,12 @@
     },
     "focus": {
      "xyz": [
-      -0.21,
-      0.01,
-      1.2
+      -0.225,
+      0.015,
+      1.12
      ]
     },
-    "zoom": 1.0,
+    "zoom": 0.75,
     "tears": [
      {
       "part": "Long head of biceps brachii muscle.r",
@@ -16129,8 +16133,8 @@
         0,
         0,
         0,
-        -0.004,
-        -0.02
+        -0.005,
+        -0.028
        ],
        [
         4.0,
@@ -16138,8 +16142,8 @@
         0,
         0,
         0,
-        -0.004,
-        -0.02
+        -0.005,
+        -0.028
        ]
       ]
      }
@@ -16150,6 +16154,7 @@
     "ghost": [
      "Short head of biceps brachii muscle.r"
     ],
+    "ghost_alpha": 0.6,
     "pin": {
      "part": "Long head of biceps brachii muscle.r",
      "at": [

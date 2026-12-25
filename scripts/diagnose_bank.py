@@ -1991,9 +1991,9 @@ ARM_FRAME = [[-0.27, -0.03, 1.0], [-0.1, 0.06, 1.44]]
 GROOVE = at_xyz(LHB, LHB_BOX, (-0.172, 0.01, 1.345))  # the tendon at the front of the shoulder, just above the tear
 LOW_END = at_xyz(LHB, LHB_BOX, (-0.234, 0.017, 1.075))  # the tendon's elbow end
 DROP = [{"parts": [], "pivot": {"xyz": [-0.2, 0.01, 1.2]},  # the torn muscle sliding down toward the elbow
-         "keys": [[0, 0, 0, 0], [0.3, 0, 0, 0], [0.9, 0, 0, 0, 0, -0.004, -0.02], [4.0, 0, 0, 0, 0, -0.004, -0.02]]}]
+         "keys": [[0, 0, 0, 0], [0.3, 0, 0, 0], [0.9, 0, 0, 0, 0, -0.005, -0.028], [4.0, 0, 0, 0, 0, -0.005, -0.028]]}]
 SAG = [{"parts": [], "pivot": {"xyz": [-0.23, 0.015, 1.07]},  # torn at the elbow: the stubs drop back from the muscle
-        "keys": [[0, 0, 0, 0], [0.3, 0, 0, 0], [0.9, 0, 0, 0, 0, 0, -0.008], [4.0, 0, 0, 0, 0, 0, -0.008]]}]
+        "keys": [[0, 0, 0, 0], [0.3, 0, 0, 0], [0.9, 0, 0, 0, 0, 0, -0.02], [4.0, 0, 0, 0, 0, 0, -0.02]]}]
 TOP_TEAR = {"tears": [{"part": LHB, "at": {"xyz": [-0.18, 0.005, 1.33]}, "normal": [0, 0, 1], "groups": [0, 1],
                        "gap": 0.006, "delay": 0.3}]}
 LOW_TEARS = {"tears": [{"part": LHB, "at": {"xyz": [-0.23, 0.015, 1.09]}, "normal": [0, 0, 1], "groups": [0, 1],
@@ -2031,12 +2031,12 @@ popeye = {
                      pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=GROOVE, zoom=0.6, **pain(GROOVE, 0.009)),
         "question": show("arm_mm", parts=ARM_PARTS, orient=[0, 0, 15], frame=ARM_FRAME, pin=GROOVE, zoom=0.9),
         "answer": show("arm_mm", parts=ARM_PARTS, orient=[0, 0, 25], frame=ARM_FRAME, moves=copy.deepcopy(DROP),
-                       lit=[LHB], hurt=[LHB], ghost=[SHB], pin=GROOVE, zoom=0.85, **copy.deepcopy(TOP_TEAR)),
+                       lit=[LHB], hurt=[LHB], ghost=[SHB], ghost_alpha=0.6, pin=GROOVE, zoom=0.85, **copy.deepcopy(TOP_TEAR)),
         "trap": show("arm_mm", parts=ARM_PARTS, orient=[0, 0, 25], frame=ARM_FRAME, moves=copy.deepcopy(SAG),
-                     lit=[LHB, SHB], hurt=[LHB, SHB], pin=LOW_END, focus={"xyz": [-0.21, 0.01, 1.2]}, zoom=1.0,
+                     lit=[LHB, SHB], hurt=[LHB, SHB], ghost=[BRA], pin=LOW_END, focus={"xyz": [-0.225, 0.015, 1.12]}, zoom=0.75,
                      **copy.deepcopy(LOW_TEARS)),
         "send": show("arm_mm", parts=ARM_PARTS, orient=[0, 0, 20], frame=ARM_FRAME, moves=copy.deepcopy(DROP),
-                     lit=[LHB], ghost=[SHB], pin=GROOVE, zoom=0.95, **copy.deepcopy(TOP_TEAR)),
+                     lit=[LHB], ghost=[SHB], ghost_alpha=0.6, pin=GROOVE, zoom=0.95, **copy.deepcopy(TOP_TEAR)),
     },
     "why": "A tear of the long head of the biceps tendon at the shoulder (a proximal biceps tendon tear) is the most "
            "common kind of biceps tendon tear. It can happen suddenly, when lifting something too heavy, or over time "
