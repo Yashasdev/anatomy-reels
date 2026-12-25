@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-25T19:20:35+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51835342548",
+ "generated_at": "2026-12-25T19:25:32+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51836118172",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-25",
    "until": "2026-12-29",
-   "left": 55,
+   "left": 54,
    "make_more": false
   },
   {
@@ -116,7 +116,7 @@
    ],
    "date": "2026-12-22",
    "until": "2026-12-26",
-   "left": 10,
+   "left": 12,
    "make_more": false
   }
  ],
@@ -507,10 +507,10 @@
   {
    "slot": "2026-12-26T12:30:00-05:00",
    "day": 281,
-   "id": "fmt-diagnose-34",
+   "id": "fmt-types-157",
    "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-26-1230-fmt-diagnose-34.mp4",
+   "title": "Build a human heart from scratch, in 7 steps",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-26-1230-fmt-types-157.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -545,10 +545,10 @@
   {
    "slot": "2026-12-26T20:00:00-05:00",
    "day": 284,
-   "id": "fmt-diagnose-36",
+   "id": "fmt-types-141",
    "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-26-2000-fmt-diagnose-36.mp4",
+   "title": "Guess the sport from the injury, round 4: 5 more",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-26-2000-fmt-types-141.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -558,10 +558,10 @@
   {
    "slot": "2026-12-27T09:30:00-05:00",
    "day": 285,
-   "id": "fmt-types-67",
+   "id": "fmt-types-165",
    "organ": null,
-   "title": "Osteoblast vs osteoclast: 5 bone ideas you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-27-0930-fmt-types-67.mp4",
+   "title": "4 basic movements of your knee, and a main muscle behind each",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-27-0930-fmt-types-165.mp4",
    "platforms": [
     "instagram",
     "tiktok"
