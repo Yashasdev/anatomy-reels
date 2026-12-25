@@ -309,11 +309,11 @@
         "pins": [
          {
           "part": "Inferior head of lateral pterygoid muscle.r",
-          "at": [0.5, 0.5, 0.5],
+          "at": [0.665, 0.341, 0.486],
           "follow": true
          }
         ],
-        "place": [300, 860],
+        "place": [270, 687],
         "color": [255, 220, 120]
        },
        {
@@ -325,11 +325,11 @@
         "pins": [
          {
           "part": "Anterior belly of digastric muscle.r",
-          "at": [0.5, 0.2, 0.5],
+          "at": [0.368, 0.195, 0.064],
           "follow": true
          }
         ],
-        "place": [740, 1060],
+        "place": [379, 1105],
         "color": [120, 200, 255]
        }
       ]
@@ -640,11 +640,11 @@
         "pins": [
          {
           "part": "Superficial part of masseter muscle.r",
-          "at": [0.5, 0.5, 0.4],
+          "at": [0.561, 0.439, 0.488],
           "follow": true
          }
         ],
-        "place": [740, 1060],
+        "place": [318, 1065],
         "color": [255, 220, 120]
        },
        {
@@ -656,18 +656,18 @@
         "pins": [
          {
           "part": "Temporalis muscle.r",
-          "at": [0.5, 0.5, 0.7],
+          "at": [0.191, 0.459, 0.658],
           "follow": true
          }
         ],
-        "place": [300, 760],
+        "place": [702, 285],
         "color": [120, 200, 255]
        }
       ]
      }
     },
     "label_place": [
-     [500, 400],
+     [580, 820],
      1
     ]
    },
@@ -989,11 +989,11 @@
         "pins": [
          {
           "part": "Inferior head of lateral pterygoid muscle.r",
-          "at": [0.5, 0.5, 0.5],
+          "at": [0.665, 0.341, 0.486],
           "follow": true
          }
         ],
-        "place": [300, 860],
+        "place": [290, 647],
         "color": [255, 220, 120]
        }
       ]
@@ -1250,19 +1250,19 @@
         "pins": [
          {
           "part": "Temporalis muscle.r",
-          "at": [0.5, 0.85, 0.6],
+          "at": [0.454, 0.323, 0.607],
           "follow": true
          }
         ],
-        "place": [300, 760],
+        "place": [722, 307],
         "color": [255, 220, 120]
        }
       ]
      }
     },
     "label_place": [
-     [500, 400],
-     1
+     [540, 940],
+     -1
     ]
    },
    {
@@ -1557,11 +1557,11 @@
         "pins": [
          {
           "part": "Medial pterygoid muscle.r",
-          "at": [0.5, 0.3, 0.3],
+          "at": [0.314, 0.599, 0.433],
           "follow": true
          }
         ],
-        "place": [300, 960],
+        "place": [421, 787],
         "color": [255, 220, 120]
        }
       ]
@@ -1576,13 +1576,14 @@
       "Zygomatic bone.l",
       "Temporal bone.l",
       "Palatine bone.l",
-      "Palatine bone.r"
+      "Palatine bone.r",
+      "Hyoid bone"
      ],
      "ghost_alpha": 0.3
     },
     "label_place": [
-     [500, 400],
-     1
+     [860, 460],
+     -1
     ]
    }
   ],

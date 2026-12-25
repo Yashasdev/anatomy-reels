@@ -98,24 +98,24 @@ def placed(name, show, right):
 THUMB_SHOWS = {
     "flexion": placed("flexion", thumb_show(
         swings(REST, FLEX, T_FLEX), scalar_swings(0, 100, T_FLEX), FRONT, [*FPB, FPL],
-        [note("FLEXOR\nPOLLICIS\nBREVIS", ["L3", "END"], on(FPB[0], [0.5, 0.0, 0.5]), [745, 760], CREAM),
-         note("FLEXOR\nPOLLICIS\nLONGUS", ["L4", "END"], on(FPL, [0.5, 0.0, 0.1]), [745, 960], BLUE)], zoom=1.0), -0.04),
+        [note("FLEXOR\nPOLLICIS\nBREVIS", ["L3", "END"], on(FPB[0], [0.405, 0.4, 0.264]), [668, 649], CREAM),
+         note("FLEXOR\nPOLLICIS\nLONGUS", ["L4", "END"], on(FPL, [0.674, 0.468, 0.316]), [668, 349], BLUE)], zoom=1.0), -0.04),
     "extension": placed("extension", thumb_show(
         swings(EXT_FROM, EXT_TO, T_EXT), scalar_swings(0, 100, T_EXT), BACK, [EPL, EPB],
-        [note("EXTENSOR\nPOLLICIS\nLONGUS", ["L3", "END"], on(EPL, [0.5, 0.5, 0.1]), [280, 760], CREAM),
-         note("EXTENSOR\nPOLLICIS\nBREVIS", ["L3+0.3", "END"], on(EPB, [0.5, 0.5, 0.3]), [280, 960], BLUE)], zoom=1.0), 0.06),
+        [note("EXTENSOR\nPOLLICIS\nLONGUS", ["L3", "END"], on(EPL, [0.537, 0.632, 0.356]), [398, 649], CREAM),
+         note("EXTENSOR\nPOLLICIS\nBREVIS", ["L3+0.3", "END"], on(EPB, [0.611, 0.823, 0.523]), [378, 449], BLUE)], zoom=1.0), 0.06),
     "abduction": placed("abduction", thumb_show(
         swings(REST, ABD, T_ABD), scalar_swings(0, 100, T_ABD), PALM_UP, [APB, APL],
-        [note("ABDUCTOR\nPOLLICIS\nBREVIS", ["L3", "END"], on(APB, [0.5, 0.0, 0.5]), [745, 1110], CREAM),
-         note("ABDUCTOR\nPOLLICIS\nLONGUS", ["L4", "END"], on(APL, [0.5, 0.5, 0.1]), [330, 1110], BLUE)],
+        [note("ABDUCTOR\nPOLLICIS\nBREVIS", ["L3", "END"], on(APB, [0.691, 0.462, 0.729]), [265, 429], CREAM),
+         note("ABDUCTOR\nPOLLICIS\nLONGUS", ["L4", "END"], on(APL, [0.084, 0.181, 0.08]), [705, 569], BLUE)],
         box=HAND_BOX, zoom=1.1), 0.015),
     "adduction": placed("adduction", thumb_show(
         swings(ABD, REST, T_ABD), scalar_swings(100, 0, T_ABD), PALM_UP_HIGH, ADP,
-        [note("ADDUCTOR\nPOLLICIS", ["L3", "END"], on(ADP[1], [0.5, 0.0, 0.5]), [700, 1080], CREAM)],
+        [note("ADDUCTOR\nPOLLICIS", ["L3", "END"], on(ADP[1], [0.688, 0.658, 0.314]), [286, 647], CREAM)],
         box=HAND_BOX, zoom=0.95), 0.015),
     "opposition": placed("opposition", thumb_show(
         swings(REST, OPP, T_OPP, out=1.2), scalar_swings(0, 100, T_OPP, out=1.2), OPP_VIEW, [OPP_M],
-        [note("OPPONENS\nPOLLICIS", ["L3", "END"], on(OPP_M, [0.5, 0.0, 0.5]), [330, 900], CREAM)],
+        [note("OPPONENS\nPOLLICIS", ["L3", "END"], on(OPP_M, [0.551, 0.62, 0.527]), [484, 467], CREAM)],
         bones=THUMB + PINKY, zoom=1.0), 0.045),
 }
 
@@ -141,7 +141,7 @@ THUMB_CHART = {"flexion": ["1/5 FLEXION", "Flexion", "flexor pollicis", "brevis,
                "abduction": ["3/5 ABDUCTION", "Abduction", "abductor pollicis", "brevis"],
                "adduction": ["4/5 ADDUCTION", "Adduction", "adductor pollicis"],
                "opposition": ["5/5 OPPOSITION", "Opposition", "opponens pollicis"]}
-THUMB_PLACES = {k: [[540, 400], 1] for k in THUMB_CHART}
+THUMB_PLACES = {"flexion": [[540, 540], 1], "extension": [[500, 340], -1], "abduction": [[460, 460], 1], "adduction": [[860, 460], -1], "opposition": [[540, 640], -1]}  # pointer_check layout: no line crosses a label
 
 SEND = "Send this to your A&P study partner 👍"
 THUMB_WHY = ("The thumb's carpometacarpal (CMC) joint, between the trapezium and the first metacarpal, is a saddle joint. "
@@ -209,10 +209,16 @@ MEDIAL = [2, xyz((-0.0705, 0.0858, 1.3984)), xyz((-0.0948, 0.1012, 1.2561))]   #
 SPINE_S = [2, xyz((-0.072, 0.09, 1.39)), xyz((-0.155, 0.04, 1.415))]           # its spine, out to the acromion
 SUP_ANGLE = [2, xyz((-0.072, 0.086, 1.398)), xyz((-0.078, 0.09, 1.388))]
 CORACOID = [2, xyz((-0.13, 0.0, 1.392)), xyz((-0.135, 0.004, 1.397))]
-BLADE_SKIN = {UTRAP: [NECK_UP, SPINE, SPINE_S],  # (hooked to the collarbone too, it twisted where the two part on the upward turn)
+CLAV_LAT = [1, xyz((-0.106, 0.012, 1.411)), xyz((-0.1516, 0.0339, 1.418))]  # the collarbone's outer third
+BLADE_SKIN = {UTRAP: [NECK_UP, SPINE, CLAV_LAT, SPINE_S],  # its outer end rides the collarbone and acromion (without
+              # the collarbone it stopped short of the bone, Dec 25 review)
               MTRAP: [SPINE, SPINE_S], LTRAP: [SPINE, SPINE_S],
               LEV: [CERV_TP, SUP_ANGLE], RMAJ: [SPINE, MEDIAL], RMIN: [SPINE, MEDIAL],
               SERR: [RIB_SIDE, RIB_BACK, MEDIAL], PECMIN: [RIB_FRONT, CORACOID]}
+
+
+BLADE_SOFT = {UTRAP: 0.045}  # the upper trapezius bends over a longer stretch (at 0.025 its outer edge folded into a beak
+# at the acromion on the upward turn)
 
 
 def blade_show(stops, scalar, peak, orient, muscles, notes, box, focus, zoom=0.85, chart_t=2.4, ghost=(), bones=None):
@@ -220,7 +226,7 @@ def blade_show(stops, scalar, peak, orient, muscles, notes, box, focus, zoom=0.8
     s = {"model": "scapula_mm", "parts": [*(bones or BACK_BONES), *GIRDLE_BONES, *muscles], "orient": list(orient), "frame": box,
          "moves": girdle_moves(stops, arm_parts=("Humerus",)), "pin": pt("Scapula.r", [0.45, 1.0, 0.45]),
          "focus": xyz(focus), "zoom": zoom, "chart_t": chart_t, "clear_parts": ["Scapula.r", "Clavicle.r"],
-         "skins": [{"part": m, "bones": BLADE_SKIN[m], "soft": 0.025} for m in muscles],
+         "skins": [{"part": m, "bones": BLADE_SKIN[m], "soft": BLADE_SOFT.get(m, 0.025)} for m in muscles],
          "organ": {"tissue": tissue(muscles), "glow": [glow_keys(muscles, scalar, peak)], "notes": list(notes)}}
     if ghost:
         s["ghost"], s["ghost_alpha"] = list(ghost), 0.14
@@ -248,26 +254,26 @@ SC_DOWN = scalar_swings(0, 100, (1.0, 4.4), 1.4)
 
 BLADE_SHOWS = {
     "elevation": blade_show(ST_ELEV, SC_ELEV, 100, view(125, 10), [UTRAP, LEV],  # behind the side: the levator in front of the trapezius
-                            [note("UPPER\nTRAPEZIUS", ["L3", "END"], on(UTRAP, [0.4, 1.0, 0.5]), [300, 760], CREAM),
-                             note("LEVATOR\nSCAPULAE", ["L4", "END"], on(LEV, [0.5, 1.0, 0.4]), [300, 960], BLUE)],
+                            [note("UPPER\nTRAPEZIUS", ["L3", "END"], on(UTRAP, [0.714, 0.601, 0.327]), [686, 487], CREAM),
+                             note("LEVATOR\nSCAPULAE", ["L4", "END"], on(LEV, [0.751, 0.131, 0.595]), [684, 347], BLUE)],
                             G_NECK, (-0.08, 0.06, 1.46), bones=NECK_BONES),
     "depression": blade_show(ST_DEPR, SC_DEPR, 100, view(195, 12), [LTRAP],
-                             [note("LOWER\nTRAPEZIUS", ["L4", "END"], on(LTRAP, [0.6, 1.0, 0.4]), [740, 960], CREAM)],
+                             [note("LOWER\nTRAPEZIUS", ["L4", "END"], on(LTRAP, [0.707, 0.72, 0.725]), [646, 547], CREAM)],
                              G_BOX, (-0.07, 0.08, 1.33)),
     "protraction": blade_show(ST_PROT, SC_PROT, 100, view(150, 55), [SERR],  # from behind and above: the slide round the ribs
-                              [note("SERRATUS\nANTERIOR", ["L3", "END"], on(SERR, [0.2, 0.3, 0.5]), [300, 960], CREAM)],
+                              [note("SERRATUS\nANTERIOR", ["L3", "END"], on(SERR, [0.652, 0.879, 0.606]), [756, 547], CREAM)],
                               G_BOX, (-0.1, 0.04, 1.33)),
     "retraction": blade_show(ST_RETR, SC_RETR, 100, view(180, 35), [*RHOMB, MTRAP],
-                             [note("RHOMBOIDS", ["L3", "END"], on(RMAJ, [0.5, 1.0, 0.4]), [740, 960], CREAM),
-                              note("MIDDLE\nTRAPEZIUS", ["L4", "END"], on(MTRAP, [0.5, 1.0, 0.5]), [740, 760], BLUE)],
+                             [note("RHOMBOIDS", ["L3", "END"], on(RMAJ, [0.516, 0.754, 0.437]), [739, 545], CREAM),
+                              note("MIDDLE\nTRAPEZIUS", ["L4", "END"], on(MTRAP, [0.739, 0.794, 0.531]), [626, 427], BLUE)],
                              G_BOX, (-0.06, 0.09, 1.36)),
     "upward": blade_show(ST_UP, SC_UP, 100, view(172, 5), [UTRAP, LTRAP, SERR],
-                         [note("TRAPEZIUS", ["L3", "END"], on(LTRAP, [0.5, 1.0, 0.6]), [740, 960], CREAM),
-                          note("SERRATUS\nANTERIOR", ["L4", "END"], on(SERR, [0.3, 1.0, 0.3]), [300, 1060], BLUE)],
+                         [note("TRAPEZIUS", ["L3", "END"], on(LTRAP, [0.707, 0.72, 0.725]), [683, 665], CREAM),
+                          note("SERRATUS\nANTERIOR", ["L4", "END"], on(SERR, [0.144, 0.603, 0.36]), [676, 507], BLUE)],
                          G_OVER, (-0.12, 0.06, 1.4)),
     "downward": blade_show(ST_DOWN, SC_DOWN, 100, view(200, 10), [*RHOMB, LEV],
-                           [note("RHOMBOIDS", ["L3", "END"], on(RMAJ, [0.5, 1.0, 0.4]), [740, 960], CREAM),
-                            note("LEVATOR\nSCAPULAE", ["L3+0.4", "END"], on(LEV, [0.5, 1.0, 0.4]), [740, 760], BLUE)],
+                           [note("RHOMBOIDS", ["L3", "END"], on(RMAJ, [0.618, 0.528, 0.563]), [639, 705], CREAM),
+                            note("LEVATOR\nSCAPULAE", ["L3+0.4", "END"], on(LEV, [0.566, 0.559, 0.357]), [584, 587], BLUE)],
                            G_OVER, (-0.1, 0.07, 1.38)),
 }
 
@@ -295,7 +301,7 @@ BLADE_CHART = {"elevation": ["1/6 ELEVATION", "Elevation", "upper trapezius,", "
                "retraction": ["4/6 RETRACTION", "Retraction", "rhomboids,", "middle trapezius"],
                "upward": ["5/6 UPWARD", "Upward rot.", "trapezius,", "serratus anterior"],
                "downward": ["6/6 DOWNWARD", "Downward rot.", "rhomboids,", "levator scapulae"]}
-BLADE_PLACES = {k: [[500, 400], 1] for k in BLADE_CHART}  # long names: CI fonts are wider
+BLADE_PLACES = {"elevation": [[580, 640], 1], "depression": [[460, 470], 1], "protraction": [[500, 340], 1], "retraction": [[460, 340], 1], "upward": [[540, 340], 1], "downward": [[420, 470], 1]}  # pointer_check layout: no line crosses a label
 BLADE_WHY = ("The shoulder blade (scapula) glides on the back of the rib cage, carried by the collarbone. Elevation lifts "
              "it (a shrug): the upper trapezius and the levator scapulae. Depression lowers it: largely gravity, helped "
              "actively by the lower trapezius and the pectoralis minor. Protraction slides it forward around the ribs: the serratus "
@@ -409,24 +415,25 @@ JAW_SEE2 = view(105, -8)        # the same from a little behind
 SEE_THROUGH = ["Mandible", "Zygomatic bone.r", "Temporal bone.r", "Maxilla.r", "Sphenoid bone"]
 JAW_FRONT_LOW = view(180, -60)  # from behind and below: the jaw's arch swings to its left and the right pterygoids show
 # big inside it, through the see-through bones (from the front they hid behind the upper jaw)
-SEE_ACROSS = SEE_THROUGH + ["Maxilla.l", "Zygomatic bone.l", "Temporal bone.l", "Palatine bone.l", "Palatine bone.r"]
+SEE_ACROSS = SEE_THROUGH + ["Maxilla.l", "Zygomatic bone.l", "Temporal bone.l", "Palatine bone.l", "Palatine bone.r",
+                            "Hyoid bone"]  # (seen from below, the hyoid crossed the pterygoids' dot)
 JAW_FRONT_BOX = [[-0.07, -0.1, 1.49], [0.07, 0.0, 1.6]]
 JAW_SHOWS = {
     "depression": jaw_show(swings(SHUT, OPEN, T_J), scalar_swings(0, 100, T_J), JAW_SEE, jaw_muscles(["lpt", "dig"]),
-                           [note("LATERAL\nPTERYGOID", ["L4", "END"], on(MUSCLES_OF["lpt"][1] + ".r", [0.5, 0.5, 0.5]), [300, 860], CREAM),
-                            note("DIGASTRIC", ["L4+0.8", "END"], on(MUSCLES_OF["dig"][0] + ".r", [0.5, 0.2, 0.5]), [740, 1060], BLUE)], ghost=SEE_THROUGH,
+                           [note("LATERAL\nPTERYGOID", ["L4", "END"], on(MUSCLES_OF["lpt"][1] + ".r", [0.665, 0.341, 0.486]), [270, 687], CREAM),
+                            note("DIGASTRIC", ["L4+0.8", "END"], on(MUSCLES_OF["dig"][0] + ".r", [0.368, 0.195, 0.064]), [379, 1105], BLUE)], ghost=SEE_THROUGH,
                            box=JAW_TIGHT, focus=(-0.035, -0.035, 1.55), zoom=0.85),
     "elevation": jaw_show(swings(OPEN, SHUT, T_J), scalar_swings(100, 0, T_J), JAW_SIDE, jaw_muscles(["mas", "tem"]),
-                          [note("MASSETER", ["L3", "END"], on(MUSCLES_OF["mas"][0] + ".r", [0.5, 0.5, 0.4]), [740, 1060], CREAM),
-                           note("TEMPORALIS", ["L3+0.4", "END"], on("Temporalis muscle.r", [0.5, 0.5, 0.7]), [300, 760], BLUE)]),
+                          [note("MASSETER", ["L3", "END"], on(MUSCLES_OF["mas"][0] + ".r", [0.561, 0.439, 0.488]), [318, 1065], CREAM),
+                           note("TEMPORALIS", ["L3+0.4", "END"], on("Temporalis muscle.r", [0.191, 0.459, 0.658]), [702, 285], BLUE)]),
     "protrusion": jaw_show(swings(SHUT, FWD_J, T_J), scalar_swings(0, 100, T_J), JAW_SEE2, jaw_muscles(["lpt"], ("r", "l")),
-                           [note("LATERAL\nPTERYGOID", ["L3", "END"], on(MUSCLES_OF["lpt"][1] + ".r", [0.5, 0.5, 0.5]), [300, 860], CREAM)], ghost=SEE_THROUGH,
+                           [note("LATERAL\nPTERYGOID", ["L3", "END"], on(MUSCLES_OF["lpt"][1] + ".r", [0.665, 0.341, 0.486]), [290, 647], CREAM)], ghost=SEE_THROUGH,
                            box=JAW_TIGHT, focus=(-0.035, -0.03, 1.56), zoom=0.85),
     "retrusion": jaw_show(swings(FWD_J, SHUT, T_J), scalar_swings(100, 0, T_J), view(62, 2), jaw_muscles(["tem"]),
-                          [note("TEMPORALIS\n(BACK FIBERS)", ["L3", "END"], on("Temporalis muscle.r", [0.5, 0.85, 0.6]), [300, 760], CREAM)],
+                          [note("TEMPORALIS\n(BACK FIBERS)", ["L3", "END"], on("Temporalis muscle.r", [0.454, 0.323, 0.607]), [722, 307], CREAM)],
                           box=JAW_TIGHT, focus=(-0.04, -0.05, 1.55), zoom=0.9),
     "side": jaw_show(swings(SHUT, LEFT, T_J), scalar_swings(0, 100, T_J), JAW_FRONT_LOW, jaw_muscles(["mpt", "lpt"]),
-                     [note("RIGHT\nPTERYGOIDS", ["L3", "END"], on("Medial pterygoid muscle.r", [0.5, 0.3, 0.3]), [300, 960], CREAM)], ghost=SEE_ACROSS,
+                     [note("RIGHT\nPTERYGOIDS", ["L3", "END"], on("Medial pterygoid muscle.r", [0.314, 0.599, 0.433]), [421, 787], CREAM)], ghost=SEE_ACROSS,
                      box=JAW_FRONT_BOX, focus=(-0.01, -0.05, 1.54), zoom=0.85),
 }
 PH_PTER = "[pterygoid](tˈɛɹɪɡɔɪd)"
@@ -455,7 +462,7 @@ JAW_CHART = {"depression": ["1/5 DEPRESSION", "Depression", "gravity, lat. ptery
              "protrusion": ["3/5 PROTRUSION", "Protrusion", "lateral pterygoids"],
              "retrusion": ["4/5 RETRUSION", "Retrusion", "temporalis", "(back fibers)"],
              "side": ["5/5 SIDE TO SIDE", "Side to side", "opposite-side", "pterygoids"]}
-JAW_PLACES = {k: [[500, 400], 1] for k in JAW_CHART}
+JAW_PLACES = {"depression": [[500, 400], 1], "elevation": [[580, 820], 1], "protrusion": [[500, 400], 1], "retrusion": [[540, 940], -1], "side": [[860, 460], -1]}  # pointer_check layout: no line crosses a label
 JAW_WHY = ("The lower jaw (mandible) moves at the temporomandibular joints. Depression opens the mouth: mostly gravity, "
            "helped by the lateral pterygoid, the digastric, the mylohyoid and the geniohyoid. Elevation closes it: the "
            "masseter and the temporalis (with the medial pterygoid). Protrusion slides the jaw forward: the lateral "
@@ -560,16 +567,16 @@ F_PALM = view(0, 10)       # the palm: the palmar interossei
 PI_BOX = [[-0.27, -0.08, 0.73], [-0.222, -0.015, 0.845]]
 FINGER_SHOWS = {
     "flexion": slide(finger_show(swings(STRAIGHT, FIST, T_F), scalar_swings(0, 100, T_F), F_SIDE, [*FDS, FDP],
-                                 [note("FLEXOR\nDIGITORUM\nSUPERFICIALIS", ["L3", "END"], on(FDS[0], [0.5, 0.0, 0.7]), [290, 760], CREAM),
-                                  note("FLEXOR\nDIGITORUM\nPROFUNDUS", ["L3+0.6", "END"], on(FDP, [0.5, 0.5, 0.6]), [290, 980], BLUE)]),
+                                 [note("FLEXOR\nDIGITORUM\nSUPERFICIALIS", ["L3", "END"], on(FDS[0], [0.41, 0.343, 0.338]), [640, 469], CREAM),
+                                  note("FLEXOR\nDIGITORUM\nPROFUNDUS", ["L3+0.6", "END"], on(FDP, [0.63, 0.457, 0.316]), [419, 669], BLUE)]),
                      -75, 0.045),
     "extension": finger_show(swings(FIST, STRAIGHT, T_F), scalar_swings(100, 0, T_F), F_BACK, [EDC],
-                             [note("EXTENSOR\nDIGITORUM", ["L3", "END"], on(EDC, [0.5, 1.0, 0.6]), [300, 860], CREAM)]),
+                             [note("EXTENSOR\nDIGITORUM", ["L3", "END"], on(EDC, [0.652, 0.456, 0.298]), [278, 547], CREAM)]),
     "abduction": finger_show(swings(STRAIGHT, SPREAD_OUT, T_F), scalar_swings(0, 100, T_F), F_DORSUM, [DORSAL],
-                             [note("DORSAL\nINTEROSSEI", ["L3", "END"], on(DORSAL, [0.5, 1.0, 0.4]), [740, 1150], CREAM)],
+                             [note("DORSAL\nINTEROSSEI", ["L3", "END"], on(DORSAL, [0.449, 0.741, 0.4]), [291, 1167], CREAM)],
                              box=HAND_BOX),
     "adduction": finger_show(swings(SPREAD_OUT, STRAIGHT, T_F), scalar_swings(100, 0, T_F), F_PALM, [PALMAR],
-                             [note("PALMAR\nINTEROSSEI\n(ONE SHOWN)", ["L3", "END"], on(PALMAR, [0.5, 0.0, 0.5]), [330, 1100], CREAM)],
+                             [note("PALMAR\nINTEROSSEI\n(ONE SHOWN)", ["L3", "END"], on(PALMAR, [0.351, 0.695, 0.568]), [733, 449], CREAM)],
                              box=PI_BOX, zoom=0.85, focus=xyz((-0.245, -0.04, 0.795)), pin_finger="fifth",
                              clear=["Fifth metacarpal bone.r", PALMAR]),
 }
@@ -599,7 +606,7 @@ FINGER_CHART = {"flexion": ["1/4 FLEXION", "Flexion", "flexor digitorum", "super
                 "extension": ["2/4 EXTENSION", "Extension", "extensor digitorum"],
                 "abduction": ["3/4 ABDUCTION", "Abduction", "dorsal interossei", "(DAB)"],
                 "adduction": ["4/4 ADDUCTION", "Adduction", "palmar interossei", "(PAD)"]}
-FINGER_PLACES = {k: [[500, 400], 1] for k in FINGER_CHART}
+FINGER_PLACES = {"flexion": [[540, 880], -1], "extension": [[500, 340], -1], "abduction": [[540, 340], 1], "adduction": [[500, 340], 1]}  # pointer_check layout: no line crosses a label
 FINGER_WHY = ("The fingers (digits 2-5) move at three knuckles each: the metacarpophalangeal (MCP) joint and two "
               "interphalangeal joints (PIP and DIP). Flexion (a fist): the flexor digitorum superficialis (MCP and PIP) "
               "and profundus (the only muscle that bends the DIP, the fingertip). Extension: the extensor digitorum. "

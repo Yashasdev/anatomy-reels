@@ -4,12 +4,14 @@ blade, a LEVATOR SCAPULAE dot on the trapezius above it, and that line ran throu
 
     python -m anatomy.studio lock -- python -m anatomy.pointer_check ID [ID ...] [--suggest]   (Blender: through the lock)
 
-For each note, at the first, middle and last frame of its window (the real voice's timing, as the render), Blender
+For each note, at the first and last frame of its window and every ~0.25 s between (the real voice's timing, as the
+render, so every movement's peak under the label is sampled), Blender
 casts a ray from the camera through the pin's 3D point and 8 points on the dot's ring (12 px out); the FIRST visible
 thing the centre ray hits (hidden shows, ghosted parts
 and the atlas's cutting planes are skipped) must be the pinned part, or a part of the same muscle the note names
-(a TRAPEZIUS note may land on any trapezius part), and at most 2 ring rays may hit something else solid (a dot
-on the edge of a neighbouring muscle fails). That also catches a pin on a muscle hidden behind bone. Then, on
+(a TRAPEZIUS note may land on any trapezius part); at most 2 ring rays may land on another muscle (a dot on the edge
+of a neighbouring muscle fails) and at most 2 on anything more than 2 mm in front of the dot (a thin tendon may spill
+onto the bone behind it). That also catches a pin on a muscle hidden behind bone. Then, on
 the label layout (1080 x 1920), no note's leader may cross another note's box or the yellow movement label, and the
 yellow label's leader may not cross a note's box. Prints one line per check and exits 1 if any fails; writes
 <work>/pointer_check.json. --suggest also scores a spread of each pinned muscle's vertices and proposes, per note,
@@ -29,9 +31,11 @@ from PIL import Image, ImageDraw
 from . import types as T
 
 LAST_SUGGEST: list[dict] = []
+SAFE = (60, 1020, 200, 1280)  # where a dot may sit on the 1080 x 1920 frame (off the edges, above the captions)
 CHECK = r'''
 # --- pointer check (anatomy/pointer_check.py): replaces the render
 import json as _json
+SAFE = (60, 1020, 200, 1280)  # where a dot may sit on the 1080 x 1920 frame (off the edges, above the captions)
 _res = []
 _dg = None
 _frames = {}
@@ -44,11 +48,16 @@ for _k in sorted(pins):
     if _org is None or not _org.o.get("notes"):
         continue
     for _n in _org.notes_at(poses[_it["show"]][_k]):
-        _frames.setdefault((_it["show"], _n["text"]), []).append(_k)
+        if _n["age"] >= 0.2 and _n["left"] >= 0.25:  # fully shown (not fading in, or out while the camera whips away)
+            _frames.setdefault((_it["show"], _n["text"]), []).append(_k)
 _pick = {}
-for (_show, _text), _ks in _frames.items():
-    for _k in sorted({_ks[0], _ks[len(_ks) // 2], _ks[-1]}):
+for (_show, _text), _ks in _frames.items():  # the label's first and last frame, and one every ~0.25 s between (so the
+    # peak of every movement under the label is sampled too: moving pointers are the ones that failed, Dec 25)
+    for _k in sorted({_ks[0], _ks[-1], *_ks[::8]}):
         _pick.setdefault(_k, set()).add((_show, _text))
+_DIST = {}
+
+
 def _cast(_dg, _origin, _target, _ghost):
     _d = _target - _origin
     _d.normalize()
@@ -61,8 +70,14 @@ def _cast(_dg, _origin, _target, _ghost):
         if _orig.hide_render or _orig in _ghost or _orig.name.startswith("Cross Section") or _orig.type != "MESH":
             _o = _loc + _d * 1e-5
             continue
+        _DIST["last"] = (_loc - _origin).length
         return _orig
     return None
+
+
+def _onscreen(_P):
+    _s = world_to_camera_view(scene, cam, _P)
+    return [_s.x * 1080, (1 - _s.y) * 1920]
 
 
 def _dot(_dg, _P, _ghost):
@@ -71,10 +86,13 @@ def _dot(_dg, _P, _ghost):
     _pc = cam.matrix_world.inverted() @ _P
     _fr = cam.data.view_frame(scene=scene)
     _px = (max(v.x for v in _fr) - min(v.x for v in _fr)) / 1080.0 * (-_pc.z / -_fr[0].z)
-    _out = []
+    _out, _ds = [], []
     for _a in [None] + [i * math.pi / 4 for i in range(8)]:
         _q = _pc.copy() if _a is None else _pc + Vector((math.cos(_a), math.sin(_a), 0)) * 12 * _px
+        _DIST["last"] = None
         _out.append(_cast(_dg, _origin, cam.matrix_world @ _q, _ghost))
+        _ds.append(_DIST["last"])
+    _DIST["ring"] = _ds
     return _out
 
 
@@ -95,18 +113,27 @@ for _k in sorted(_pick):
             _sp = _spec_notes[_n["text"]]["pins"][_j]
             _want = _sp.get("part") or _sp.get("obj")
             _hits = [None if h is None else _by_obj.get(h, h.name) for h in _dot(_dg, _ob.matrix_world @ _co, _ghost)]
+            _dd = [None if v is None else v / _sh.scale * 1000 for v in _DIST["ring"]]  # mm in body units
             _res.append({"frame": _k, "show": _it["show"], "note": _n["text"], "want": _want, "hit": _hits[0],
-                         "ring": _hits[1:]})
+                         "ring": _hits[1:], "dist": _dd, "xy": _onscreen(_ob.matrix_world @ _co)})
             if spec.get("suggest") and _want in _sh.parts:  # score a spread of the muscle's own (deformed) vertices
                 _mo = _sh.parts[_want]
                 _ev = _mo.evaluated_get(_dg).data.vertices
-                _step = max(1, len(_ev) // 400)
+                _step = max(1, len(_ev) // 150)
                 _key = (_it["show"], _n["text"], _j)
                 _seen = _cands.setdefault(_key, {"frames": 0, "ok": {}})
                 _seen["frames"] += 1
                 for _vi in range(0, len(_ev), _step):
-                    _hs = _dot(_dg, _mo.matrix_world @ _ev[_vi].co, _ghost)
-                    if _hs[0] is _mo and sum(h is not None and h is not _mo for h in _hs[1:]) <= 2:  # the check's rule
+                    _Pv = _mo.matrix_world @ _ev[_vi].co
+                    _xy = _onscreen(_Pv)
+                    if not (SAFE[0] <= _xy[0] <= SAFE[1] and SAFE[2] <= _xy[1] <= SAFE[3]):
+                        continue
+                    _hs = _dot(_dg, _Pv, _ghost)
+                    _rd = _DIST["ring"]
+                    _mus = sum(h is not None and h is not _mo and "muscle" in h.name.lower() for h in _hs[1:])
+                    _blk = sum(h is not None and h is not _mo and _rd[i + 1] is not None and _rd[0] is not None
+                               and _rd[i + 1] < _rd[0] - 0.002 * _sh.scale for i, h in enumerate(_hs[1:]))
+                    if _hs[0] is _mo and _mus <= 2 and _blk <= 2:  # the check's rule
                         _seen["ok"][_vi] = _seen["ok"].get(_vi, 0) + 1
 _sug = []
 for (_show, _text, _j), _c in _cands.items():
@@ -192,9 +219,9 @@ def layout_checks(q: dict, anchors: dict) -> list[dict]:
     labels = {t["name"]: t["label"] for t in q["types"]}
     out, seen = [], set()
     for k, a in sorted(anchors.items(), key=lambda kv: int(kv[0])):
-        ns = a.get("notes") or []
-        if not ns or a.get("small") or a.get("label") not in places:
-            continue
+        ns = [n for n in (a.get("notes") or []) if n.get("age", 1) >= 0.2 and n.get("left", 1) >= 0.25]
+        if not ns or a.get("small") or a.get("label") not in places or len(ns) < len(a.get("notes") or []):
+            continue  # (only frames with every label fully shown: none fading in, or out during the whip)
         boxes = [note_box(n, d) for n in ns]
         lines = []
         for n, bx in zip(ns, boxes):
@@ -242,9 +269,15 @@ def check(q: dict, suggest: bool = False) -> tuple[list[dict], list[dict]]:
         print(r.stdout[-3000:], r.stderr[-3000:])
         raise SystemExit("Blender failed")
     hits = json.loads(res.read_text())
-    for h in hits:  # the centre on the named muscle, and at most 2 of the ring's 8 points on something else solid
-        others = [r for r in h.get("ring", []) if r is not None and not hit_ok(h["note"], h["want"], r)]
-        h["ok"] = hit_ok(h["note"], h["want"], h["hit"]) and len(others) <= 2
+    for h in hits:  # the centre on the named muscle; of the ring's 8 points at most 2 on another muscle and at most 2 on
+        # anything in FRONT of the dot (a thin tendon may spill onto the bone behind it)
+        dist = h.get("dist") or [None] * 9
+        others = [r for i, r in enumerate(h.get("ring", [])) if r is not None and not hit_ok(h["note"], h["want"], r)
+                  and ("muscle" in r.lower() or (dist[i + 1] is not None and dist[0] is not None
+                                                 and dist[i + 1] < dist[0] - 2.0))]
+        x, y = h.get("xy") or (540, 900)
+        h["onscreen"] = SAFE[0] <= x <= SAFE[1] and SAFE[2] <= y <= SAFE[3]
+        h["ok"] = hit_ok(h["note"], h["want"], h["hit"]) and len(others) <= 2 and h["onscreen"]
         h["ring_other"] = sorted(set(others))
     t0 = {sg["name"]: sg["start"] for sg in segs if sg["kind"] == "type"}
     for h in hits:
@@ -272,7 +305,8 @@ def main(args: list[str]) -> int:
             mark = "ok  " if h["ok"] else "FAIL"
             bad += not h["ok"]
             print(f"{mark} {qid} {h['video_s']:6.2f}s {h['show']:12s} {h['note'].replace(chr(10), ' '):34s} "
-                  f"pin on {h['want']} -> first hit {h['hit']}" + (f"; ring also on {h['ring_other']}" if h["ring_other"] else ""))
+                  f"pin on {h['want']} -> first hit {h['hit']}" + (f"; ring also on {h['ring_other']}" if h["ring_other"] else "")
+                  + ("" if h["onscreen"] else f"; OFF SCREEN at {[round(v) for v in h['xy']]}"))
         for c in crossings:
             bad += 1
             print(f"FAIL {qid} {c['video_s']:6.2f}s {c['show']:12s} line of {c['line'].replace(chr(10), ' ')} crosses "

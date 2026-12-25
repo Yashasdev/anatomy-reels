@@ -450,7 +450,7 @@
         "pins": [
          {
           "part": "Supraspinatus muscle.r",
-          "at": [0.4, 1.0, 0.6],
+          "at": [0.769, 0.706, 0.676],
           "follow": true
          }
         ],
@@ -1671,7 +1671,7 @@
         "pins": [
          {
           "part": "Subscapularis muscle.r",
-          "at": [0.5, 0.0, 0.5],
+          "at": [0.442, 0.478, 0.699],
           "follow": true
          }
         ],
