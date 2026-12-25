@@ -1,6 +1,6 @@
 # Anatomy Ace scorecard
 
-Updated 2026-12-25T03:28:30Z. Averages per post at the same age (Buffer's numbers). Types: quiz (3D bone/organ quiz), deepdive, and the rotating formats (missing, zoom, diagnose, myth, rank, types). YouTube reports only views, likes and comments through Buffer.
+Updated 2026-12-25T11:10:27Z. Averages per post at the same age (Buffer's numbers). Types: quiz (3D bone/organ quiz), deepdive, and the rotating formats (missing, zoom, diagnose, myth, rank, types). YouTube reports only views, likes and comments through Buffer.
 
 **Main score: shares per person reached** (people who send a reel on are what carries it past its first test audience). Instagram benchmarks: about 0.8% for an average Reel, 2.5% for the top quarter. Tables are sorted by it; judge a type or format by it first, then by views and the share of the video watched.
 
@@ -13,7 +13,7 @@ Saves per 1,000 views at 1 day old, 20 or more with at least 30 saves. Posts ove
 | 2026-12-22 | 6 basic movements of your shoulder, and a main muscle behind each | fmt-types-148 | 49 | 8,201 | 14,131 |
 | 2026-11-14 | 6 types of joint | fmt-types-03 | 46 | 3,511 | 5,294 |
 | 2026-12-13 | The 12 cranial nerves, in order: 6 steps you'll never mix up again | fmt-types-91 | 38 | 2,916 | 3,151 |
-| 2026-12-23 | Medical words are LEGO: blood vessels | dd-words-vessels | 34 | 2,642 | 2,880 |
+| 2026-12-23 | Medical words are LEGO: blood vessels | dd-words-vessels | 34 | 2,642 | 2,985 |
 | 2026-11-16 | 8 body movement terms, shown on real bones | fmt-types-08 | 32 | 3,765 | 53,691 |
 | 2026-11-14 | 6 fractures and how you get them | fmt-types-05 | 28 | 2,361 | 3,555 |
 | 2026-11-13 | 11 types of fracture | fmt-types-01 | 25 | 204,142 | 1,132,029 |
@@ -204,7 +204,7 @@ The 09:30 quiz alternates days between the classic black card and the studio loo
 | 133 | deepdive | Getting into a cell | 2.99% | 63 | 2,104 | 2,573 | 17% |
 | 211 | types | Top 5 sports that build the strongest bones (our ranking) | 2.87% | 1637 | 57,045 | 68,629 | 35% |
 | 239 | types | Sphenoid vs ethmoid: 8 skull bone names you'll never mix up again | 2.84% | 15 | 529 | 454 | 7% |
-| 260 | types | One way surgeons fix a broken forearm bone in 7 steps | 2.75% | 40 | 1,454 | 1,728 | 26% |
+| 260 | types | One way surgeons fix a broken forearm bone in 7 steps | 2.65% | 40 | 1,512 | 1,796 | 25% |
 | 72 | types | 6 types of joint | 2.48% | 105 | 4,227 | 5,294 | 22% |
 | 86 | diagnose | Diagnose this | 2.44% | 32 | 1,309 | 1,629 | 19% |
 | 250 | types | Guess the job from the swelling: 5 rounds | 2.10% | 36 | 1,718 | 2,041 | 17% |
