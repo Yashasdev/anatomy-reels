@@ -993,6 +993,16 @@ def uses_loop_motion(shows) -> bool:
     return False
 
 
+def uses_bend(shows) -> bool:
+    """A show with a span that bends in steps ("bend") or a label pin that rides a deforming part ("follow"):
+    render/types_scene.py's bend block (Dec 25, fmt-types-172)."""
+    def follows(p):
+        return isinstance(p, dict) and bool(p.get("follow"))
+    return any(any(sp.get("bend") for sp in sh.get("spans", [])) or follows(sh.get("pin"))
+               or any(follows(p) for n in sh.get("organ", {}).get("notes", []) for p in n.get("pins", []))
+               for sh in shows)
+
+
 def uses_surgery(shows) -> bool:
     """Whether any show's props use render/types_scene.py's "surgery" block (Dec 17, fmt-types-103 and 104): a drill or
     threaded screw, a spin, grow, leave, sweep or glow, one of its materials, or a show's "ghost_tint". Other videos keep
@@ -1111,6 +1121,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
     if not any(sh.get("deep") for sh in shows):  # Dec 22 (fmt-types-158, 159): the procedural long bone and ACL fibres
         for block in DEEP_BLOCKS:
             text = re.sub(rf"# --- {block} .*?# --- end {block}\n\n", "", text, flags=re.S)
+    if not uses_bend(shows):  # Dec 25 (fmt-types-172): muscles that bend in steps, label pins that ride them
+        text = re.sub(r"# --- bend .*?# --- end bend\n\n", "", text, flags=re.S)
     key = hashlib.sha256((json.dumps({**spec, "out": ""}, sort_keys=True) + text).encode()).hexdigest()
     if cache:
         keep = Path(cache).expanduser() / q["id"]

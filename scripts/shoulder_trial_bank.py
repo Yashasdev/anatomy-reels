@@ -41,30 +41,49 @@ def cam(name):
     return view(*VIEWS[name])
 
 
+BEND = 32  # every muscle spreads its turn over 32 steps (12 left faint ridges on the stretched pectoralis) (render/types_scene.py "bend"): 148's two-hook blend caved the
+# deltoid in two on the lift, bone showing through the gap (Dec 25 review). And each muscle bends only between its
+# still end and the ball's centre (the pivot): the part lying along the arm bone turns whole with it (148 blended it
+# too, so the bone swung out past it). Fractions from the parts' boxes (Blender, Dec 25): the ball's centre sits at
+# 0.77 of the acromial deltoid's height, 0.74 of the clavicular's, 0.22 across the supraspinatus, 0.21 across the
+# infraspinatus, 0.14 / 0.19 across the pectoralis heads.
+
+
 def abd_spans():
-    return [span(AC_DELT, [0.5, 0.5, 0.88], [0.5, 0.5, 0.25], 0, 1), span(SUPRA, [0.1, 0.5, 0.5], [0.6, 0.5, 0.5], 1, 0)]
+    return [span(AC_DELT, [0.5, 0.5, 1.0], [0.5, 0.5, 0.72], 0, 1, BEND),
+            span(SUPRA, [0.2, 0.5, 0.5], [0.6, 0.5, 0.5], 1, 0, BEND)]
+
+
+def on(part, at):
+    """A label pin that rides the muscle's bent surface ("follow"), so it stays on it when the arm is up."""
+    return pt(part, at, follow=True)
 
 
 # --- the hook: one shot, the arm already part way out and lifting, the supraspinatus lit (its name held back: "?")
+HOOK_PIN = [0.55, 0.6, 0.5]  # the "?": on top of the supraspinatus, in its hollow above the shoulder blade's ridge
+HOOK_DELT_ALPHA = 0.22
 HOOK_PTS = [(0, 28), (1.0, 78), (1.6, 78), (2.5, 20), (3.5, 78), (4.2, 78)]  # under 80: the keys gimbal-lock
 HOOK = move_show(
     [SCAP, CLAV, *ARM, AC_DELT, SUPRA], cam("hook"), [[-0.36, -0.05, 1.2], [0.02, 0.15, 1.5]],
     [{"parts": ARM, "pivot": xyz(TOP), "keys": arm_keys(lambda t: track(t, HOOK_PTS), "abd", 4.2)}],
     [AC_DELT, SUPRA], [SUPRA], HOOK_PTS, 78, [],
-    pt(SUPRA, [0.5, 1.0, 0.7]), xyz((-0.18, 0.05, 1.47)), 0.7, 1.0, spans=abd_spans(), clear_parts=[SCAP, HUM, SUPRA, AC_DELT])
+    on(SUPRA, HOOK_PIN), xyz((-0.18, 0.05, 1.47)), 0.7, 1.0, spans=abd_spans(), clear_parts=[SCAP, HUM, SUPRA, AC_DELT])
+HOOK["organ"]["alpha"] = {AC_DELT: HOOK_DELT_ALPHA}  # the deltoid fades back, so the lit supraspinatus is the one muscle
 
 # --- the six movements, each from a camera 148 didn't use. The wide shot that opens each type fits its "frame": here
 # the whole resting arm (148 framed only the shoulder, so the caption framing shrank the hanging arm to fit), and the
 # push-in stops at "zoom" 0.75-0.8, so the subject stays big from the first frame without the push-in cutting it off.
+ARM_PIN = [0.5, 0.5, 0.55]  # the movement's label on the arm bone itself, so it lifts with the arm (148's sat at a
+# fixed point, left floating under the raised arm)
 ARM_BOX = [[-0.28, -0.05, 0.84], [0.0, 0.15, 1.48]]
 BENT_BOX = [[-0.28, -0.22, 1.06], [0.0, 0.1, 1.48]]
 ABD = move_show(
     [SCAP, CLAV, *ARM, AC_DELT, SUPRA], cam("abduction"), ARM_BOX,
     [{"parts": ARM, "pivot": xyz(TOP), "keys": arm_keys(lambda t: track(t, ABD_PTS), "abd", 7.2)}],
     [AC_DELT, SUPRA], [AC_DELT, SUPRA], ABD_PTS, 76,
-    [note("SUPRASPINATUS", ["L3", "END"], pt(SUPRA, [0.4, 1.0, 0.6]), [330, 880], BLUE),
-     note("DELTOID", ["L4", "END"], pt(AC_DELT, [0.5, 1.0, 0.5]), [540, 1060], CREAM)],
-    xyz((-0.2029, 0.0353, 1.3318)), xyz((-0.2, 0.05, 1.3)), 0.8, 2.0, spans=abd_spans(), clear_parts=ARM,
+    [note("SUPRASPINATUS", ["L3", "END"], on(SUPRA, [0.4, 1.0, 0.6]), [330, 880], BLUE),
+     note("DELTOID", ["L4", "END"], on(AC_DELT, [0.5, 1.0, 0.5]), [540, 1060], CREAM)],
+    pt(HUM, ARM_PIN), xyz((-0.2, 0.05, 1.3)), 0.8, 2.0, spans=abd_spans(), clear_parts=ARM,
     chart_frame=[[-0.8, -0.05, 1.0], [0.02, 0.2, 1.5]])
 
 ADD = move_show(
@@ -72,41 +91,41 @@ ADD = move_show(
     [[-0.36, -0.2, 1.0], [0.06, 0.15, 1.5]],
     [{"parts": ARM, "pivot": xyz(TOP), "keys": arm_keys(lambda t: track(t, ADD_PTS), "abd", 6.4)}],
     [PEC_S, PEC_C], [PEC_S, PEC_C], ADD_PTS, 76,
-    [note("PECTORALIS MAJOR", ["L3", "END"], pt(PEC_S, [0.5, 0.0, 0.5]), [540, 1060], CREAM)],
+    [note("PECTORALIS MAJOR", ["L3", "END"], on(PEC_S, [0.5, 0.0, 0.5]), [540, 1060], CREAM)],
     xyz((-0.095, -0.1155, 1.2859)), xyz((-0.15, -0.05, 1.3)), 0.8, 0.6,
-    spans=[span(PEC_S, [0.05, 0.5, 0.5], [0.6, 0.5, 0.5], 1, 0), span(PEC_C, [0.05, 0.5, 0.5], [0.6, 0.5, 0.5], 1, 0)],
+    spans=[span(PEC_S, [0.14, 0.5, 0.5], [1.0, 0.5, 0.5], 1, 0, BEND), span(PEC_C, [0.19, 0.5, 0.5], [1.0, 0.5, 0.5], 1, 0, BEND)],
     ghost=RIBS[:4], ghost_alpha=0.14, clear_parts=ARM, chart_frame=[[-0.8, -0.2, 1.0], [0.06, 0.15, 1.5]])
 
 ER = move_show(
     [SCAP, CLAV, HUM, *FOREARM, INFRA], cam("external"), BENT_BOX,
     rotation(ER_PTS, 7.2), [INFRA], [INFRA], ER_PTS, 50,
-    [note("INFRASPINATUS", ["L3", "END"], pt(INFRA, [0.5, 1.0, 0.5]), [540, 1060], CREAM)],
+    [note("INFRASPINATUS", ["L3", "END"], on(INFRA, [0.5, 1.0, 0.5]), [540, 1060], CREAM)],
     pt(INFRA, [0.5, 1.0, 0.4]), xyz((-0.15, 0.0, 1.3)), 0.75, 2.2,
-    spans=[span(INFRA, [0.1, 0.5, 0.5], [0.6, 0.5, 0.5], 1, 0)], clear_parts=[HUM, *FOREARM])
+    spans=[span(INFRA, [0.2, 0.5, 0.5], [0.6, 0.5, 0.5], 1, 0, BEND)], clear_parts=[HUM, *FOREARM])
 
 IR = move_show(
     [SCAP, CLAV, HUM, *FOREARM, SUBSC], cam("internal"), BENT_BOX,
     rotation(IR_PTS, 7.2), [SUBSC], [SUBSC], IR_PTS, 50,
-    [note("SUBSCAPULARIS", ["L3", "END"], pt(SUBSC, [0.5, 0.0, 0.5]), [540, 1060], CREAM)],
+    [note("SUBSCAPULARIS", ["L3", "END"], on(SUBSC, [0.5, 0.0, 0.5]), [540, 1060], CREAM)],
     pt(SUBSC, [0.5, 0.0, 0.4]), xyz((-0.13, -0.03, 1.3)), 0.75, 2.2,
-    spans=[span(SUBSC, [0.1, 0.5, 0.5], [0.6, 0.5, 0.5], 1, 0)], clear_parts=[HUM, *FOREARM])
+    spans=[span(SUBSC, [0.1, 0.5, 0.5], [0.6, 0.5, 0.5], 1, 0, BEND)], clear_parts=[HUM, *FOREARM])
 
 FLEX = move_show(
     [SCAP, CLAV, *ARM, "Manubrium of sternum", "First rib.r", CL_DELT], cam("flexion"), ARM_BOX,
     [{"parts": ARM, "pivot": xyz(TOP), "keys": arm_keys(lambda t: track(t, FLEX_PTS), "flex", 7.0)}],
     [CL_DELT], [CL_DELT], FLEX_PTS, 90,
-    [note("ANTERIOR DELTOID", ["L3", "END"], pt(CL_DELT, [0.5, 0.0, 0.6]), [540, 1060], CREAM)],
-    xyz((-0.1723, -0.0154, 1.3436)), xyz((-0.17, -0.02, 1.3)), 0.8, 1.8,
-    spans=[span(CL_DELT, [0.5, 0.5, 0.85], [0.5, 0.5, 0.3], 0, 1)], clear_parts=ARM,
+    [note("ANTERIOR DELTOID", ["L3", "END"], on(CL_DELT, [0.5, 0.0, 0.6]), [540, 1060], CREAM)],
+    pt(HUM, ARM_PIN), xyz((-0.17, -0.02, 1.3)), 0.8, 1.8,
+    spans=[span(CL_DELT, [0.5, 0.5, 1.0], [0.5, 0.5, 0.7], 0, 1, BEND)], clear_parts=ARM,
     chart_frame=[[-0.3, -0.62, 1.0], [0.02, 0.15, 1.5]])
 
 EXT = move_show(
     [SCAP, *ARM, LAT, *RIBS], cam("extension"), [[-0.3, -0.05, 0.84], [0.06, 0.3, 1.48]],
     [{"parts": ARM, "pivot": xyz(TOP), "keys": arm_keys(lambda t: track(t, EXT_PTS), "ext", 6.8)}],
     [LAT], [LAT], EXT_PTS, 55,
-    [note("LATISSIMUS DORSI", ["L3", "END"], pt(LAT, [0.5, 1.0, 0.5]), [540, 1060], CREAM)],
+    [note("LATISSIMUS DORSI", ["L3", "END"], on(LAT, [0.5, 1.0, 0.5]), [540, 1060], CREAM)],
     pt(LAT, [0.5, 1.0, 0.6]), xyz((-0.15, 0.1, 1.2)), 0.8, 1.8,
-    spans=[span(LAT, [0.5, 0.5, 0.92], [0.5, 0.5, 0.5], 1, 0)], ghost=RIBS, ghost_alpha=0.14, clear_parts=ARM)
+    spans=[span(LAT, [0.5, 0.5, 0.92], [0.5, 0.5, 0.5], 1, 0, BEND)], ghost=RIBS, ghost_alpha=0.14, clear_parts=ARM)
 
 SHOWS = {"abduction": ABD, "adduction": ADD, "external": ER, "internal": IR, "flexion": FLEX, "extension": EXT}
 CHART = {"abduction": ["Abduction", "deltoid", "supraspinatus"], "adduction": ["Adduction", "pectoralis major"],
@@ -126,7 +145,9 @@ def lines_of(name, i):
 
 
 # Fixed label spots (1080 x 1920, elbow and side) where place_label's pick sat on the ANATOMY ACE mark (top left)
-PLACES = {"adduction": [[560, 1185], 1], "internal": [[560, 930], 1], "extension": [[568, 1185], 1]}  # 8 px spare: CI's Linux fonts are wider
+PLACES = {"adduction": [[560, 1185], 1], "internal": [[560, 930], 1],  # 8 px spare: CI's Linux fonts are wider
+          "extension": [[510, 1185], -1]}  # left of the latissimus's tail (Dec 25 review: it sat on the tail); no spot
+# in this shot clears the muscle for the whole 376 px name, and this one overlaps only the tail's thin left edge
 
 
 def trial_types():
