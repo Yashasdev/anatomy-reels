@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-24T20:55:19+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51665397144",
+ "generated_at": "2026-12-25T03:28:32+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51717124024",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -109,7 +109,7 @@
    "series": "words",
    "kind": "deepdive",
    "post": "dd-words-vessels",
-   "views": 2642,
+   "views": 2880,
    "baseline": 1255,
    "by": [
     "saves"
@@ -481,7 +481,10 @@
     "tiktok",
     "youtube"
    ],
-   "sent": []
+   "sent": [
+    "tiktok",
+    "youtube"
+   ]
   },
   {
    "slot": "2026-12-24T18:00:00-05:00",
@@ -493,7 +496,9 @@
    "platforms": [
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-24T20:00:00-05:00",
@@ -506,7 +511,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-25T09:30:00-05:00",
@@ -587,32 +595,32 @@
   }
  ],
  "metrics": {
-  "updated_at": "2026-12-24T20:55:18Z",
+  "updated_at": "2026-12-25T03:28:30Z",
   "totals": {
-   "views": 8913411,
-   "reactions": 386646,
-   "comments": 9523,
-   "shares": 46559,
-   "saves": 30789
+   "views": 8919251,
+   "reactions": 386843,
+   "comments": 9524,
+   "shares": 46600,
+   "saves": 30946
   },
   "by_platform": [
    {
     "platform": "instagram",
-    "posts": 265,
-    "views": 3905750,
+    "posts": 266,
+    "views": 3911590,
     "watched": 23.3,
-    "watch_samples": 228
+    "watch_samples": 229
    },
    {
     "platform": "tiktok",
-    "posts": 271,
+    "posts": 274,
     "views": 4931392,
     "watched": 21.6,
-    "watch_samples": 248
+    "watch_samples": 251
    },
    {
     "platform": "youtube",
-    "posts": 145,
+    "posts": 146,
     "views": 76269,
     "watched": null,
     "watch_samples": 0
