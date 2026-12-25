@@ -180,11 +180,36 @@ MOVES = {
                                                         "Internal abdominal oblique muscle", "Quadratus lumborum muscle",
                                                         "Iliocostalis lumborum muscle", "Iliocostalis thoracis muscle",
                                                         "Longissimus thoracis muscle", "Spinalis thoracis muscle")],
+    # set 3 (173-176, Dec 25): the thumb's and the fingers' movers over the forearm and hand bones
+    "hand_mm": R("Humerus", "Radius", "Ulna", "Flexor pollicis longus", "Superficial head of flexor pollicis brevis",
+                 "Deep head of flexor pollicis brevis", "Extensor pollicis longus", "Extensor pollicis brevis",
+                 "Abductor pollicis longus", "Abductor pollicis brevis", "Oblique head of adductor pollicis",
+                 "Transverse head of adductor pollicis", "Opponens pollicis muscle",
+                 "Humero-ulnar head of flexor digitorum superficialis", "Radial head of flexor digitorum superficialis",
+                 "Flexor digitorum profundus", "Extensor digitorum", "Extensor indicis", "Extensor digiti minimi",
+                 "Dorsal interossei muscles of hand", "Palmar interossei muscles", "Lumbrical muscles of hand",
+                 "Abductor digiti minimi of hand", "Flexor digiti minimi of hand",
+                 "Opponens digiti minimi muscle of hand"),
+    # the shoulder blade (174): its movers between the skull, neck, back, ribs and the blade, the arm hanging from it
+    "scapula_mm": ["Manubrium of sternum", "Body of sternum", "Xiphoid process"]
+                  + R("Clavicle", "Scapula", "Humerus", "Radius", "Ulna", "Ascending part of trapezius muscle",
+                      "Transverse part of trapezius muscle", "Descending part of trapezius muscle", "Levator scapulae",
+                      "Rhomboid major muscle", "Rhomboid minor muscle", "Serratus anterior muscle",
+                      "Pectoralis minor muscle"),
+    # the jaw (175): the skull, teeth and hyoid with both sides' chewing muscles and the ones under the chin
+    "jaw_mm": ["Hyoid bone", "Atlas (C1)", "Axis (C2)"]
+              + [n + s for s in (".l", ".r") for n in ("Superficial part of masseter", "Deep part of masseter",
+                                                      "Temporalis muscle", "Medial pterygoid muscle",
+                                                      "Superior head of lateral pterygoid muscle",
+                                                      "Inferior head of lateral pterygoid muscle",
+                                                      "Anterior belly of digastric muscle",
+                                                      "Posterior belly of digastric muscle", "Geniohyoid muscle",
+                                                      "Mylohyoid muscle", "Articular disc of temporomandibular joint")],
 }
 MODELS.update(MOVES)
 MOVES_RENAME = {n: n[:-2] + " muscle" + n[-2:] for m in MOVES.values() for n in m
                 if n.endswith((".l", ".r")) and "muscle" not in n.lower()
-                and not re.match(r"^(Hip bone|Sacrum|Scapula|Clavicle|Humerus|First rib|Calcaneal tendon|Adductor longus|Tensor fasciae latae)", n)}
+                and not re.match(r"^(Hip bone|Sacrum|Scapula|Clavicle|Humerus|First rib|Calcaneal tendon|Adductor longus|Tensor fasciae latae|Radius|Ulna|Articular disc)", n)}
 
 for name, pat in PATTERNS.items():
     MODELS[name] = sorted(o.name for o in bpy.data.objects if o.type == "MESH" and re.match(pat, o.name)
@@ -200,6 +225,10 @@ MODELS["leg_mm"] += MODELS["leg"]
 MODELS["arm_mm"] += ["Radius.r", "Ulna.r"] + MODELS["hand"]
 MODELS["neck_mm"] += MODELS["head"]
 MODELS["trunk_mm"] += MODELS["spine"] + MODELS["chest"]
+MODELS["hand_mm"] += MODELS["hand"]
+MODELS["scapula_mm"] += MODELS["head"] + [n for n in MODELS["spine"] if re.match(r"^(Atlas|Axis|Vertebra [CT])", n)] \
+    + [n for n in MODELS["chest"] if n.endswith(".r")]
+MODELS["jaw_mm"] += MODELS["head"] + MODELS["teeth"]
 for _m in MOVES:
     MODELS[_m] = list(dict.fromkeys(MODELS[_m]))
 
@@ -261,6 +290,8 @@ for name, wanted in MODELS.items():
         o.matrix_world = mw.Identity(4)
         if name in MOVES and o.name in MOVES_RENAME:
             o.name = MOVES_RENAME[o.name]
+        if name == "scapula_mm" and o.name in RENAME:  # the trapezius's parts by where they are (see RENAME)
+            o.name = RENAME[o.name]
         if name in DIAGNOSE and o.name in RENAME:
             o.name = RENAME[o.name]
     # (the atlas's "Cross Section X/Y/Z" cutting planes come along into some files; scenes skip them by name)

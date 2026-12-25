@@ -1003,6 +1003,12 @@ def uses_bend(shows) -> bool:
                for sh in shows)
 
 
+def uses_skin(shows) -> bool:
+    """A show with a part skinned to a chain of bones ("skins"): render/types_scene.py's skin block (Dec 25,
+    fmt-types-173 on: tendons that cross several moving finger joints)."""
+    return any(sh.get("skins") for sh in shows)
+
+
 def uses_surgery(shows) -> bool:
     """Whether any show's props use render/types_scene.py's "surgery" block (Dec 17, fmt-types-103 and 104): a drill or
     threaded screw, a spin, grow, leave, sweep or glow, one of its materials, or a show's "ghost_tint". Other videos keep
@@ -1123,6 +1129,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             text = re.sub(rf"# --- {block} .*?# --- end {block}\n\n", "", text, flags=re.S)
     if not uses_bend(shows):  # Dec 25 (fmt-types-172): muscles that bend in steps, label pins that ride them
         text = re.sub(r"# --- bend .*?# --- end bend\n\n", "", text, flags=re.S)
+    if not uses_skin(shows):  # Dec 25 (fmt-types-173 on): tendons skinned to the finger bones they cross
+        text = re.sub(r"# --- skin .*?# --- end skin\n\n", "", text, flags=re.S)
     key = hashlib.sha256((json.dumps({**spec, "out": ""}, sort_keys=True) + text).encode()).hexdigest()
     if cache:
         keep = Path(cache).expanduser() / q["id"]
@@ -1530,6 +1538,7 @@ def word_check(q: dict) -> list[tuple[str, str]]:
             "borboregmae": "borborygmi",  # fmt-types-151: borborygmi (bˌɔːɹbəɹˈɪɡmaɪ, said right) is written "Borboregmae"
             "iliosoas": "iliopsoas", "carpie": "carpi", "ulneris": "ulnaris", "terrys": "teres",  # fmt-types-162 and 163: iliopsoas (silent p), carpi (KAR-pie), ulnaris (ul-NAIR-iss) and teres (TEH-reez), said right, spelled as they sound
             "halusis": "hallucis", "anconius": "anconeus", "dorsiflection": "dorsiflexion",  # fmt-types-166: said right, spelled as they sound
+            "policies": "pollicis", "policis": "pollicis", "polisys": "pollicis", "pollices": "pollicis", "opponents": "opponens", "scapuli": "scapulae", "enterior": "anterior",  # fmt-types-173 and 174: pollicis (PAH-lih-sis), opponens (oh-POH-nenz), scapulae (SKAP-yoo-lee) and anterior, said right, are spelled as they sound or heard as common words
             "seavers": "severs",  # fmt-diagnose-42: Sever's is said SEE-vurz (sˈivɚz, KidsHealth), and whisper spells it like the name Seaver
             "for": "four", "to": "two"}  # fmt-types-147/148: "[4/6](fˈɔːɹ), saddle" is heard "for saddle", "[2/6](tˈuː), extension" "to extension" (same sounds, both sides mapped); fmt-types-144: sac/sack are homophones; 146: arrector is said right, written "erector"  # fmt-types-114: sole/soul, plane/plain are homophones; condyloid (said right) heard "conduloid"  # fmt-types-112: Tailor/Taylor and bunion/Bunyan are homophones  # fmt-types-108: tail and tale are homophones  # fmt-types-102: occipital (said right, "ox-") is written "oxipital"  # (fmt-types-85: cords/chords and miter/mitre are exact homophones; fmt-types-90: halex/hallux; fmt-types-91: cranial nerves, vagus is said right)
     # (fmt-diagnose-26; the surname Osgood, fmt-diagnose-31; palmar, plantar and parasagittal, fmt-types-60 and 61;
