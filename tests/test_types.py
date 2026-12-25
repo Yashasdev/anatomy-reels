@@ -1487,12 +1487,13 @@ def test_bend_and_follow_are_opt_in_and_used_only_by_172():
     assert len(re.findall(r"# --- bend .*?# --- end bend\n\n", text, re.S)) == 1
     stripped = re.sub(r"# --- bend .*?# --- end bend\n\n", "", text, flags=re.S)
     assert "_bend_" not in stripped and "_FOLLOW" not in stripped and 'p.get("follow")' not in stripped
+    assert "_slide_" not in stripped and 'sp.get("slide")' not in stripped
     assert "# --- end macro\n\nSHOWN = {" in stripped  # it sits whole between the macro block and the shows
     src = (ROOT / "anatomy" / "types.py").read_text()
     assert 'if not uses_bend(shows):' in src
     q = next(x for x in ITEMS if x["id"] == "fmt-types-172")
     for sh in shows(q):
-        assert sh["spans"] and all(sp.get("bend") == 32 for sp in sh["spans"])
+        assert sh["spans"] and all(sp.get("bend") == 32 or sp.get("slide") is True for sp in sh["spans"])
         for sp in sh["spans"]:  # one end still (group 0), the other on the arm: what the block supports
             assert (sp["from"]["group"] == 0) != (sp["to"]["group"] == 0)
         assert all(follows(p) for n in sh["organ"]["notes"] for p in n["pins"])
@@ -1513,3 +1514,18 @@ def test_shoulder_trial_opening_lights_only_the_supraspinatus():
     assert hook["organ"]["glow"][0]["parts"] == [supra]
     assert hook["organ"]["alpha"] == {delt: 0.22}
     assert hook["pin"]["part"] == supra and hook["pin"]["follow"] is True
+
+
+def test_shoulder_trial_adduction_stays_low_and_its_pectoralis_slides():
+    """Dec 25 second review of fmt-types-172: with the arm up the pectoralis sagged under it like a bag. The adduction
+    now starts 42 degrees out (148: 76) and never goes higher, the pectoralis's fibres run straight from the breastbone
+    to the arm ("slide"), and the chart's picture has the arm in. Only this shot changed: 148 keeps its own."""
+    q = next(x for x in ITEMS if x["id"] == "fmt-types-172")
+    add = next(t for t in q["types"] if t["name"] == "adduction")["show"]
+    turn = max(max(abs(x) for x in k[1:4]) for k in add["moves"][0]["keys"])
+    assert 40 <= turn <= 42 + 1e-6  # the arm's furthest out: about 40-45 degrees, held below that on every repeat
+    assert all(sp.get("slide") is True for sp in add["spans"]) and not any(sp.get("bend") for sp in add["spans"])
+    assert add["chart_t"] == 2.1
+    assert max(v for _, v in add["organ"]["glow"][0]["keys"]) <= 1.0
+    old = next(t for t in next(x for x in ITEMS if x["id"] == "fmt-types-148")["types"] if t["name"] == "adduction")["show"]
+    assert not any(sp.get("slide") or sp.get("bend") for sp in old["spans"]) and old["chart_t"] != 2.1

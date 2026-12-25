@@ -994,11 +994,11 @@ def uses_loop_motion(shows) -> bool:
 
 
 def uses_bend(shows) -> bool:
-    """A show with a span that bends in steps ("bend") or a label pin that rides a deforming part ("follow"):
+    """A show with a span that bends in steps ("bend") or slides straight ("slide"), or a label pin that rides a deforming part ("follow"):
     render/types_scene.py's bend block (Dec 25, fmt-types-172)."""
     def follows(p):
         return isinstance(p, dict) and bool(p.get("follow"))
-    return any(any(sp.get("bend") for sp in sh.get("spans", [])) or follows(sh.get("pin"))
+    return any(any(sp.get("bend") or sp.get("slide") for sp in sh.get("spans", [])) or follows(sh.get("pin"))
                or any(follows(p) for n in sh.get("organ", {}).get("notes", []) for p in n.get("pins", []))
                for sh in shows)
 

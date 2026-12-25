@@ -6538,6 +6538,10 @@ if any(sh_.get("macro") for sh_ in SHOWS.values()):  # raytraced refraction (the
 #   span "bend": n   the turn is spread along the muscle in n equal steps (n hooks in a row, each turning by 1/n of
 #                    the move about its pivot), so each slice turns its share and the muscle stays one smooth arc
 #                    (one end must sit in the still group 0, as every shoulder span does)
+#   span "slide": true   instead, every point of the muscle slides (no turn) by its share of how far its "from"/"to"
+#                    point on the moving group travels, so each fibre runs straight from its still end to where the
+#                    moving end has gone: a flat sheet like the pectoralis stretches flat instead of swinging out
+#                    from the pivot and sagging like a bag (Dec 25, fmt-types-172's adduction)
 #   point "follow": true   a label pin (a show's "pin", a note's pin) on a part rides the part's deformed surface (a
 #                    vertex parent), so it moves with a muscle that bends instead of staying where it was at rest
 from mathutils import Quaternion  # noqa: E402
@@ -6577,11 +6581,39 @@ def _bend_rebuild(self, sp):
     self.bends.append((e, gm, n))
 
 
+def _slide_rebuild(self, sp):
+    o = self.parts[sp["part"]]
+    (pa, ga), (pb, gb) = self.point(sp["from"]), self.point(sp["to"])
+    if sp.get("ride") or (ga == 0) == (gb == 0):
+        raise ValueError(f"{self.name}: \"slide\" needs one end of {sp['part']} in group 0 and the other moving")
+    gm, far, p = (gb, True, pb) if ga == 0 else (ga, False, pa)
+    for m in [m for m in o.modifiers if m.type == "HOOK"]:
+        o.modifiers.remove(m)
+    e = bpy.data.objects.new(o.name + ":slide", None)
+    scene.collection.objects.link(e)
+    e.parent = self.root  # at rest on the root; pose keys how far the moving end's point has gone
+    d = pb - pa
+    vg = o.vertex_groups.new(name="slide")
+    for v in o.data.vertices:
+        s = min(1.0, max(0.0, (v.co - pa).dot(d) / d.length_squared))
+        s = s * s * (3 - 2 * s)
+        w = s if far else 1 - s
+        if w > 0:
+            vg.add([v.index], w, "REPLACE")
+    bpy.context.view_layer.update()
+    m = o.modifiers.new("slide", "HOOK")
+    m.object, m.vertex_group, m.falloff_type = e, vg.name, "NONE"
+    m.matrix_inverse = e.matrix_world.inverted() @ o.matrix_world
+    self.slides.append((e, gm, p.copy()))
+
+
 def _bend_init_(self, name, s, tag):
     _bend_init(self, name, s, tag)
-    self.bends = []
+    self.bends, self.slides = [], []
     for sp in s.get("spans", []):
-        if sp.get("bend"):
+        if sp.get("slide"):
+            _slide_rebuild(self, sp)
+        elif sp.get("bend"):
             _bend_rebuild(self, sp)
 
 
@@ -6598,6 +6630,15 @@ def _bend_pose_(self, t_event, k=None):
         e.location = p + f @ Vector(tr) / n - qs.to_matrix() @ p  # the turn about the pivot, not the root's origin
         if k is not None:
             e.keyframe_insert("rotation_quaternion", frame=k)
+            e.keyframe_insert("location", frame=k)
+    for e, gm, p in getattr(self, "slides", []):
+        mv = self.moves[gm - 1]
+        r, tr = sample(mv["keys"], t_event)
+        f = mv["_axes"]
+        rot = f @ Euler([math.radians(a) for a in r]).to_matrix() @ f.transposed()
+        piv = mv["_pivot"]
+        e.location = piv + f @ Vector(tr) + rot @ (p - piv) - p  # where the moving end's point went
+        if k is not None:
             e.keyframe_insert("location", frame=k)
 
 
