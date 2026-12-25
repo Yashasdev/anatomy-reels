@@ -86,14 +86,20 @@ ABD = move_show(
     pt(HUM, ARM_PIN), xyz((-0.2, 0.05, 1.3)), 0.8, 2.0, spans=abd_spans(), clear_parts=ARM,
     chart_frame=[[-0.8, -0.05, 1.0], [0.02, 0.2, 1.5]])
 
+# adduction starts with the arm 42 degrees out, not 148's 76, and every repeat stays there: past ~45 degrees the
+# pectoralis, stretched from the breastbone to the raised arm, sagged under the arm like a bag (Dec 25 review)
+ADD_UP = 42
+ADD_PTS_172 = [(t, ADD_UP if v else 0) for t, v in ADD_PTS]
+ADD_CHART_T = 2.1  # the chart's picture: the arm in (ADD_PTS holds 0 from 1.8 to 2.5 s)
 ADD = move_show(
     [SCAP, CLAV, *ARM, "Manubrium of sternum", "Body of sternum", *RIBS[:4], PEC_S, PEC_C], cam("adduction"),
     [[-0.36, -0.2, 1.0], [0.06, 0.15, 1.5]],
-    [{"parts": ARM, "pivot": xyz(TOP), "keys": arm_keys(lambda t: track(t, ADD_PTS), "abd", 6.4)}],
-    [PEC_S, PEC_C], [PEC_S, PEC_C], ADD_PTS, 76,
+    [{"parts": ARM, "pivot": xyz(TOP), "keys": arm_keys(lambda t: track(t, ADD_PTS_172), "abd", 6.4)}],
+    [PEC_S, PEC_C], [PEC_S, PEC_C], ADD_PTS_172, ADD_UP,
     [note("PECTORALIS MAJOR", ["L3", "END"], on(PEC_S, [0.5, 0.0, 0.5]), [540, 1060], CREAM)],
-    xyz((-0.095, -0.1155, 1.2859)), xyz((-0.15, -0.05, 1.3)), 0.8, 0.6,
-    spans=[span(PEC_S, [0.14, 0.5, 0.5], [1.0, 0.5, 0.5], 1, 0, BEND), span(PEC_C, [0.19, 0.5, 0.5], [1.0, 0.5, 0.5], 1, 0, BEND)],
+    xyz((-0.095, -0.1155, 1.2859)), xyz((-0.15, -0.05, 1.3)), 0.8, ADD_CHART_T,
+    spans=[span(PEC_S, [0.05, 0.5, 0.5], [1.0, 0.5, 0.5], 1, 0, slide=True),  # fibres straight from breastbone to arm:
+           span(PEC_C, [0.05, 0.5, 0.5], [1.0, 0.5, 0.5], 1, 0, slide=True)],  # bent about the ball, it sagged like a bag
     ghost=RIBS[:4], ghost_alpha=0.14, clear_parts=ARM, chart_frame=[[-0.8, -0.2, 1.0], [0.06, 0.15, 1.5]])
 
 ER = move_show(

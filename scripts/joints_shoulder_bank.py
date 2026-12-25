@@ -276,11 +276,12 @@ def glow_keys(parts, pts, peak):
     return {"parts": parts, "color": GLOW, "keys": ks}
 
 
-def span(part, a, b, ga, gb, bend=None):
+def span(part, a, b, ga, gb, bend=None, slide=False):
     """A muscle hooked between two groups: the stretch from point a (in group ga) to point b (in group gb). `bend`
     (opt-in, Dec 25, fmt-types-172; 148 doesn't use it): spread the turn along the muscle in that many steps, so a
     muscle on a big lift (the deltoid) stays one smooth piece instead of caving in (render/types_scene.py "bend")."""
-    return {"part": part, "from": pt(part, a, group=ga), "to": pt(part, b, group=gb), **({"bend": bend} if bend else {})}
+    return {"part": part, "from": pt(part, a, group=ga), "to": pt(part, b, group=gb), **({"bend": bend} if bend else {}),
+            **({"slide": True} if slide else {})}  # `slide` (opt-in): fibres run straight (render/types_scene.py "bend")
 
 
 def move_show(parts, orient, frame, moves, muscles, working, pts, peak, notes, pin, focus, zoom, chart_t, **extra):
