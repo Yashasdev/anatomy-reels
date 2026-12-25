@@ -3327,7 +3327,9 @@
         ],
         "pins": [
          {
-          "xyz": [-0.05, 0.1, 0.6]
+          "part": "Semitendinosus muscle.r",
+          "at": [0.807, 0.749, 0.233],
+          "follow": true
          }
         ],
         "place": [674, 740],
@@ -4481,7 +4483,9 @@
         ],
         "pins": [
          {
-          "xyz": [-0.11, 0.09, 0.6]
+          "part": "Long head of biceps femoris muscle.r",
+          "at": [0.187, 0.703, 0.492],
+          "follow": true
          }
         ],
         "place": [230, 800],
