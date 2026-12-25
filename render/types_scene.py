@@ -6531,6 +6531,98 @@ if any(sh_.get("macro") for sh_ in SHOWS.values()):  # raytraced refraction (the
     scene.eevee.ray_tracing_options.resolution_scale = "1"
 # --- end macro
 
+# --- bend (Dec 25, fmt-types-172): a muscle hooked between a still group and a turning one ("spans") blends the two
+# positions, so with a big turn (the arm lifting past ~45 degrees) its middle is pulled in toward the pivot and caves
+# in: the deltoid pinched in two with bone showing through. Both keys are opt-in; anatomy/types.py leaves this block
+# out of the 3D cache key when no show uses them, so every earlier video keeps its cache key and render.
+#   span "bend": n   the turn is spread along the muscle in n equal steps (n hooks in a row, each turning by 1/n of
+#                    the move about its pivot), so each slice turns its share and the muscle stays one smooth arc
+#                    (one end must sit in the still group 0, as every shoulder span does)
+#   point "follow": true   a label pin (a show's "pin", a note's pin) on a part rides the part's deformed surface (a
+#                    vertex parent), so it moves with a muscle that bends instead of staying where it was at rest
+from mathutils import Quaternion  # noqa: E402
+
+_bend_init, _bend_pose, _bend_anchor = Show.__init__, Show.pose, Show.anchor
+
+
+def _bend_rebuild(self, sp):
+    o = self.parts[sp["part"]]
+    (pa, ga), (pb, gb) = self.point(sp["from"]), self.point(sp["to"])
+    if sp.get("ride") or (ga == 0) == (gb == 0):
+        raise ValueError(f"{self.name}: \"bend\" needs one end of {sp['part']} in group 0 and the other moving")
+    gm, far = (gb, True) if ga == 0 else (ga, False)
+    n = int(sp["bend"])
+    for m in [m for m in o.modifiers if m.type == "HOOK"]:
+        o.modifiers.remove(m)
+    mv = self.moves[gm - 1]
+    e = bpy.data.objects.new(o.name + ":bend", None)
+    scene.collection.objects.link(e)
+    e.parent = self.root  # at rest it sits on the root; pose keys 1/n of the move's turn about its pivot
+    e.rotation_mode = "QUATERNION"
+    d = pb - pa
+    groups = [o.vertex_groups.new(name=f"bend{i}") for i in range(n)]
+    for v in o.data.vertices:
+        s = min(1.0, max(0.0, (v.co - pa).dot(d) / d.length_squared))
+        s = s * s * (3 - 2 * s)
+        w = s if far else 1 - s
+        for i, vg in enumerate(groups):
+            x = min(1.0, max(0.0, w * n - i))
+            if x > 0:
+                vg.add([v.index], x, "REPLACE")
+    bpy.context.view_layer.update()
+    for i, vg in enumerate(groups):  # in a row: a vertex in step j gets j whole turns of 1/n, then a share of the next
+        m = o.modifiers.new(f"bend{i}", "HOOK")
+        m.object, m.vertex_group, m.falloff_type = e, vg.name, "NONE"
+        m.matrix_inverse = e.matrix_world.inverted() @ o.matrix_world
+    self.bends.append((e, gm, n))
+
+
+def _bend_init_(self, name, s, tag):
+    _bend_init(self, name, s, tag)
+    self.bends = []
+    for sp in s.get("spans", []):
+        if sp.get("bend"):
+            _bend_rebuild(self, sp)
+
+
+def _bend_pose_(self, t_event, k=None):
+    _bend_pose(self, t_event, k)
+    for e, gm, n in getattr(self, "bends", []):
+        mv = self.moves[gm - 1]
+        r, tr = sample(mv["keys"], t_event)
+        f = mv["_axes"]
+        q = (f @ Euler([math.radians(a) for a in r]).to_matrix() @ f.transposed()).to_quaternion()
+        qs = Quaternion().slerp(q, 1.0 / n)
+        p = mv["_pivot"]
+        e.rotation_quaternion = qs
+        e.location = p + f @ Vector(tr) / n - qs.to_matrix() @ p  # the turn about the pivot, not the root's origin
+        if k is not None:
+            e.keyframe_insert("rotation_quaternion", frame=k)
+            e.keyframe_insert("location", frame=k)
+
+
+_FOLLOW = {}
+
+
+def _bend_anchor_(self, p):
+    if not p.get("follow") or p.get("part") not in self.parts:
+        return _bend_anchor(self, p)
+    o = self.parts[p["part"]]
+    co = self.point(p)[0]
+    i = min(range(len(o.data.vertices)), key=lambda j: (o.data.vertices[j].co - co).length)
+    key = (o.name, i)
+    if key not in _FOLLOW:
+        e = bpy.data.objects.new(o.name + f":follow{i}", None)
+        scene.collection.objects.link(e)
+        e.parent, e.parent_type, e.parent_vertices = o, "VERTEX", (i, 0, 0)
+        e.matrix_parent_inverse = Matrix()
+        _FOLLOW[key] = e
+    return _FOLLOW[key], Vector()
+
+
+Show.__init__, Show.pose, Show.anchor = _bend_init_, _bend_pose_, _bend_anchor_
+# --- end bend
+
 SHOWN = {n: Show(n, s, n) for n, s in SHOWS.items()}
 
 

@@ -1468,3 +1468,48 @@ def test_chart_big_and_caption_follow_are_opt_in():
     base = {"id": "x", "format": "types", "hook": "h", "question": "q?", "why": "w", "send": "s", "credit": "c"}
     assert series.caption(base).split("\n\n#")[0].splitlines()[-1] == series.FOLLOW["formats"]
     assert series.caption({**base, "caption_follow": "More every day"}).split("\n\n#")[0].splitlines()[-1] == "More every day"
+
+
+def test_bend_and_follow_are_opt_in_and_used_only_by_172():
+    """Dec 25 (fmt-types-172 review): the deltoid caved in two on the lift (148's two-hook blend pulls a muscle's middle
+    in toward the pivot on a big turn) and label pins sat where the muscle was at rest. render/types_scene.py's "bend"
+    block (span "bend": n steps; point "follow": a pin that rides the bent surface) runs only for the shows that use it;
+    build() strips it from every other video's 3D cache key, and with it stripped the script is the one before it
+    existed, so 148 and every other posted video keep their key and render."""
+    def follows(p):
+        return isinstance(p, dict) and bool(p.get("follow"))
+
+    def shows(q):
+        return [t["show"] for t in q["types"]] + [h["show"] for h in q.get("hook_shows", {}).values()]
+    users = {q["id"] for q in PARTS_ITEMS if types.uses_bend(shows(q))}
+    assert users == {"fmt-types-172"}
+    text = (ROOT / "render" / "types_scene.py").read_text()
+    assert len(re.findall(r"# --- bend .*?# --- end bend\n\n", text, re.S)) == 1
+    stripped = re.sub(r"# --- bend .*?# --- end bend\n\n", "", text, flags=re.S)
+    assert "_bend_" not in stripped and "_FOLLOW" not in stripped and 'p.get("follow")' not in stripped
+    assert "# --- end macro\n\nSHOWN = {" in stripped  # it sits whole between the macro block and the shows
+    src = (ROOT / "anatomy" / "types.py").read_text()
+    assert 'if not uses_bend(shows):' in src
+    q = next(x for x in ITEMS if x["id"] == "fmt-types-172")
+    for sh in shows(q):
+        assert sh["spans"] and all(sp.get("bend") == 32 for sp in sh["spans"])
+        for sp in sh["spans"]:  # one end still (group 0), the other on the arm: what the block supports
+            assert (sp["from"]["group"] == 0) != (sp["to"]["group"] == 0)
+        assert all(follows(p) for n in sh["organ"]["notes"] for p in n["pins"])
+    by = {t["name"]: t["show"] for t in q["types"]}
+    for name in ("abduction", "flexion"):  # the movement's label rides the arm bone, not a fixed point under the arm
+        assert by[name]["pin"]["part"] == "Humerus.r"
+    old = next(x for x in ITEMS if x["id"] == "fmt-types-148")
+    assert not types.uses_bend(shows(old))
+
+
+def test_shoulder_trial_opening_lights_only_the_supraspinatus():
+    """Dec 25 review of fmt-types-172: in the opening the supraspinatus is the one bright muscle, the deltoid fades
+    back (see-through), and the "?" sits on the supraspinatus itself, riding it as the arm lifts."""
+    q = next(x for x in ITEMS if x["id"] == "fmt-types-172")
+    hook = q["hook_shows"]["lift"]["show"]
+    supra = "Supraspinatus muscle.r"
+    delt = next(p for p in hook["organ"]["tissue"] if p != supra)
+    assert hook["organ"]["glow"][0]["parts"] == [supra]
+    assert hook["organ"]["alpha"] == {delt: 0.22}
+    assert hook["pin"]["part"] == supra and hook["pin"]["follow"] is True
