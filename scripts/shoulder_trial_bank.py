@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from exp_habits_bank import CREAM, note  # noqa: E402
 from joints_shoulder_bank import (ABD_PTS, ADD_PTS, AC_DELT, ARM, BLUE, CL_DELT, CLAV, ER_PTS, EXT_PTS, FLEX_PTS,  # noqa: E402
                                   FOREARM, HUM, INFRA, IR_PTS, LAT, PEC_C, PEC_S, RIBS, SCAP, SHOULDER, SUBSC, SUPRA,
-                                  TOP, arm_keys, move_show, n, rotation, span)
+                                  TOP, arm_keys, move_show, n, rotation, span, stops)
 from moves_sequels_bank import view  # noqa: E402
 from value_b_bank import compact, track, xyz  # noqa: E402
 from writer_bank import BANK, pt, ty  # noqa: E402
@@ -102,19 +102,26 @@ ADD = move_show(
            span(PEC_C, [0.05, 0.5, 0.5], [1.0, 0.5, 0.5], 1, 0, slide=True)],  # bent about the ball, it sagged like a bag
     ghost=RIBS[:4], ghost_alpha=0.14, clear_parts=ARM, chart_frame=[[-0.8, -0.2, 1.0], [0.06, 0.15, 1.5]])
 
+# The rotations turn 40 degrees, not 148's 50, and each cuff muscle bends only near the ball (0.1 to 0.32 of its box
+# from the arm end): bent over half its length, its middle swung behind the scapula's neck and it showed in two pieces
+# (Dec 25 review of 172; anatomy.pointer_check --whole flags it)
+ER_T = stops((0, 0), (0.9, 0), (1.9, -40), (2.8, -40), (3.9, 0), (4.4, 0), (5.4, -40), (6.2, -40), (7.2, 0))
+IR_T = stops((0, 0), (0.9, 0), (1.9, 35), (2.8, 35), (3.9, 0), (4.4, 0), (5.4, 35), (6.2, 35), (7.2, 0))
 ER = move_show(
     [SCAP, CLAV, HUM, *FOREARM, INFRA], cam("external"), BENT_BOX,
-    rotation(ER_PTS, 7.2), [INFRA], [INFRA], ER_PTS, 50,
+    rotation(ER_T, 7.2), [INFRA], [INFRA], ER_T, 40,
     [note("INFRASPINATUS", ["L3", "END"], on(INFRA, [0.5, 1.0, 0.5]), [540, 1060], CREAM)],
     pt(INFRA, [0.5, 1.0, 0.4]), xyz((-0.15, 0.0, 1.3)), 0.75, 2.2,
-    spans=[span(INFRA, [0.2, 0.5, 0.5], [0.6, 0.5, 0.5], 1, 0, BEND)], clear_parts=[HUM, *FOREARM])
+    spans=[span(INFRA, [0.1, 0.5, 0.5], [0.32, 0.5, 0.5], 1, 0, BEND)], clear_parts=[HUM, *FOREARM])
 
 IR = move_show(
     [SCAP, CLAV, HUM, *FOREARM, SUBSC], cam("internal"), BENT_BOX,
-    rotation(IR_PTS, 7.2), [SUBSC], [SUBSC], IR_PTS, 50,
+    rotation(IR_T, 7.2), [SUBSC], [SUBSC], IR_T, 35,
     [note("SUBSCAPULARIS", ["L3", "END"], on(SUBSC, [0.578, 0.56, 0.682]), [330, 1000], CREAM)],
     pt(SUBSC, [0.5, 0.0, 0.4]), xyz((-0.13, -0.03, 1.3)), 0.75, 2.2,
-    spans=[span(SUBSC, [0.1, 0.5, 0.5], [0.6, 0.5, 0.5], 1, 0, BEND)], clear_parts=[HUM, *FOREARM])
+    spans=[span(SUBSC, [0.05, 0.5, 0.5], [0.25, 0.5, 0.5], 1, 0, BEND)], clear_parts=[HUM, *FOREARM],
+    ghost=[SCAP], ghost_alpha=0.3)  # the blade see-through: seen from the front and below, its neck hid the muscle's middle
+#   as the arm turned in, so it read as two pieces (Dec 25 review); see-through, the muscle reads whole in front of it
 
 FLEX = move_show(
     [SCAP, CLAV, *ARM, "Manubrium of sternum", "First rib.r", CL_DELT], cam("flexion"), ARM_BOX,
