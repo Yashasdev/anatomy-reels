@@ -281,6 +281,9 @@ def checkout(commit: str) -> Path:
     """A temporary checkout of the writer's commit (git worktree; the objects are shared, so it's ~35 MB)."""
     where = Path(tempfile.mkdtemp(prefix="studio-src-"))
     where.rmdir()
+    if subprocess.run(["git", "-C", str(MAIN_REPO), "cat-file", "-e", f"{commit}^{{commit}}"], capture_output=True).returncode:
+        # a merge made on GitHub isn't on this Mac until it's fetched (165, Dec 25)
+        subprocess.run(["git", "-C", str(MAIN_REPO), "fetch", "-q", "origin"], check=True)
     subprocess.run(["git", "-C", str(MAIN_REPO), "worktree", "add", "--detach", "-q", str(where), commit], check=True)
     return where
 
