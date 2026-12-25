@@ -215,6 +215,7 @@ def _caption(q: dict) -> str:
     if q.get("format") == "types" or not q.get("choices"):  # a breakdown (types.py, cinematic.py): no choices, the
         tags = (q.get("hashtags") or CONFIG["hashtags"])[:5]   # comment prompt is the question
         follow = FOLLOW["formats"] if q.get("format") == "types" else FOLLOW.get(q.get("series", "deepdive"), FOLLOW["deepdive"])
+        follow = q.get("caption_follow") or follow  # an item's own last line (fmt-types-172's profile line), opt-in
         extra = q.get("caption_extra") if not q.get("trial") else ""  # a trial reel goes to non-followers: no series line
         return (f"{q.get('caption_first') or q['hook']}\n" + (f"{q['caption_second']}\n" if q.get("caption_second") else "") +
                 f"\n{q['question']} Comment below 👇\n" + (f"{q['send']}\n" if q.get("send") else "") +
