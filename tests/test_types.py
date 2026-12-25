@@ -56,7 +56,8 @@ def test_item(q):
         assert set(names) <= BUILT, "a type the fracture script builds"
     assert set(q["flash"]) <= set(names) | set(q.get("hook_shows", {})) and 4 <= len(q["flash"]) <= 6 or \
         q["id"] == "fmt-types-12" and len(q["flash"]) == 3 or \
-        q.get("flash_single") and len(q["flash"]) == 1 and q["flash"][0] in names  # one shot (fmt-types-15)
+        q.get("flash_single") and len(q["flash"]) == 1 and q["flash"][0] in names or \
+        q.get("flash_single") and len(q["flash"]) == 1 and q.get("hook_shows", {}).get(q["flash"][0], {}).get("own")  # one shot (fmt-types-15, 172)
     assert len(names) <= 11, "the closing chart has 11 places (rows of 4, 4 and 3)"
     story = is_story(q)  # a one-shot story (Dec 17): one type, no count to name, no yellow name to say first
     assert story or str(len(names)) in q["title"]
@@ -341,6 +342,11 @@ def test_hook_shows_are_pills_with_labels_that_fit():
             assert n in q["flash"] and n not in {t["name"] for t in q["types"]}
             if "of" in h:
                 continue  # a copy of a type's shot (test_hook_copies_only_change_what_clears_the_captions)
+            if h.get("own"):  # fmt-types-172 (Dec 24): the single opening shot, its own camera on the types' model
+                assert q.get("flash_single") and q["flash"] == [n]
+                assert h["show"]["model"] in {t["show"]["model"] for t in q["types"]}
+                assert d.textlength(h["label"], font=types.LABEL(70)) < 480
+                continue
             assert h["show"]["model"] == "pills" and h["show"]["pin"]["part"] in ("Bottle I", "Bottle A")
             assert d.textlength(h["label"], font=types.LABEL(70)) < 480
 
@@ -1390,3 +1396,75 @@ def test_riding_spans_are_opt_in():
     far. Only the movement videos from 168 on use it, so every earlier video's muscles stay as they rendered."""
     used = {q["id"] for q in ITEMS for t in q["types"] for s in t.get("show", {}).get("spans", []) if "ride" in s}
     assert used and used <= {"fmt-types-168", "fmt-types-164", "fmt-types-167"}
+
+
+# --- Dec 24, 2026: fmt-types-172, the trial reel of 148 with a new opening (scripts/shoulder_trial_bank.py) ---------
+def _looks_from(show):
+    """Where the camera sits, as a unit vector in body coordinates (the scene turns the body by "orient", Euler XYZ, and
+    looks at it from the front, 4 degrees up: render/types_scene.py look())."""
+    a, b, c = (math.radians(v) for v in show["orient"])
+    rx = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])
+    ry = np.array([[math.cos(b), 0, math.sin(b)], [0, 1, 0], [-math.sin(b), 0, math.cos(b)]])
+    rz = np.array([[math.cos(c), -math.sin(c), 0], [math.sin(c), math.cos(c), 0], [0, 0, 1]])
+    e = math.radians(4)
+    return (rz @ ry @ rx).T @ np.array([0, -math.cos(e), math.sin(e)])
+
+
+def test_shoulder_trial_is_fresh_footage_with_the_same_teaching():
+    """fmt-types-172 rebuilds 148 for an Instagram trial (Yashas, Dec 24): the trials that re-cut posted footage (114,
+    123, 125) reached almost nobody, so every camera is new (at least 25 degrees from 148's for the same movement, and
+    from every other shot of 148), the order is new (abduction first, the hook's question), there is no montage (one
+    opening shot of its own), and it teaches the same six movements and main movers with one closing line."""
+    q = next(x for x in ITEMS if x["id"] == "fmt-types-172")
+    src = next(x for x in ITEMS if x["id"] == "fmt-types-148")
+    assert q["trial"] is True and q["trial_of"] == src["id"] and q["variant"] and q.get("value") is None
+    assert sorted(t["name"] for t in q["types"]) == sorted(t["name"] for t in src["types"])
+    assert [t["name"] for t in q["types"]] != [t["name"] for t in src["types"]] and q["types"][0]["name"] == "abduction"
+    assert {t["name"]: t["chart"][1:] for t in q["types"]}["adduction"] == ["pectoralis major"]
+    for t in q["types"]:
+        s = next(x for x in src["types"] if x["name"] == t["name"])
+        assert t["show"]["model"] == s["show"]["model"] == "shoulder_mm"
+        assert set(t["show"]["organ"]["glow"][0]["parts"]) == set(s["show"]["organ"]["glow"][0]["parts"])
+        if t["name"] != "abduction":  # abduction answers the hook first: the same two facts, the other way round
+            assert t["lines"][1:] == s["lines"][1:]
+    shots148 = [_looks_from(t["show"]) for t in src["types"]]
+    for name, show in [(t["name"], t["show"]) for t in q["types"]] + [("lift", q["hook_shows"]["lift"]["show"])]:
+        v = _looks_from(show)
+        near = min(math.degrees(math.acos(min(1.0, float(v @ w)))) for w in shots148)
+        assert near >= 25, (name, near)
+    assert q["flash"] == ["lift"] and q["flash_single"] and q["hook_shows"]["lift"]["own"]
+    assert q["hook"] != src["hook"] and q["hook_title"] != src["hook_title"] and len(q["outro"]) == 1
+    assert q["backdrop"] == {"chart": types.BACKDROP["light"]} and q["chart_big"]
+    cap = series.caption(types.info({**q, "music": "x"}, 55))
+    head = cap.split("\n\n#")[0].splitlines()
+    assert head[-1] == "More every day → @the.anatomy.ace" and "Follow for" not in cap
+    assert len(re.findall(r"#\w+", cap)) <= 5 and not re.search(r"#\d", cap)
+
+
+def test_chart_big_and_caption_follow_are_opt_in():
+    """Dec 24 (fmt-types-172): "chart_big" (bigger, bold chart names and lines) and "caption_follow" (the caption's last
+    line before the hashtags) change only the items that set them."""
+    assert types.cells(6) == types.cells(6, 0, 78)
+    users = {q["id"] for q in ITEMS if q.get("chart_big") or q.get("caption_follow")}
+    assert users == {"fmt-types-172"}
+    rows = [["Abduction", "deltoid", "supraspinatus"], ["Adduction", "pectoralis major"]]
+    for big in (False, True):
+        img = Image.new("RGB", (1080, 1920))
+        types.chart_label(ImageDraw.Draw(img), (540, 900), rows[0], 1.0, 1.0, 300, big)
+        ys = np.nonzero(np.asarray(img).sum(axis=(1, 2)))[0]
+        if big:  # all three rows fit the room big_label_h leaves, below the 12 px gap
+            assert ys.max() - 900 <= types.big_label_h(rows) - 12
+        else:  # exactly the old drawing
+            ref = Image.new("RGB", (1080, 1920))
+            types.chart_label(ImageDraw.Draw(ref), (540, 900), rows[0], 1.0, 1.0, 300)
+            assert (np.asarray(img) == np.asarray(ref)).all()
+    # the big chart's bottom row still ends above the closing caption, every cell inside the safe area
+    q = next(x for x in ITEMS if x["id"] == "fmt-types-172")
+    room = types.big_label_h([t["chart"] for t in q["types"]])
+    for cx, y, w, h in types.cells(len(q["types"]), 0, room):
+        assert y + h + room <= types.CHART_CAPTION_Y - 62 * 3 / 2 and cx - w / 2 >= make.SAFE_LEFT
+        if y + h + room > 1100:
+            assert cx + w / 2 <= make.SAFE_RIGHT_LOW
+    base = {"id": "x", "format": "types", "hook": "h", "question": "q?", "why": "w", "send": "s", "credit": "c"}
+    assert series.caption(base).split("\n\n#")[0].splitlines()[-1] == series.FOLLOW["formats"]
+    assert series.caption({**base, "caption_follow": "More every day"}).split("\n\n#")[0].splitlines()[-1] == "More every day"

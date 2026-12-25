@@ -49,6 +49,10 @@ as before, tests/fixtures/types_timelines.json):
            RGB 0-255, the studio sweep's colours for the light and dark type shots and the closing chart (studio()); a
            shade left out stays gray. 2D only, so the 3D frames and their cache key don't change. Items without it draw
            the gray studio exactly as before.
+"chart_big" (Dec 24, 2026, fmt-types-172's trial of 148): true = the closing chart's names and lines bigger and bold, the
+           lines yellow, outlined dark (CHART_BIG), the pictures leaving them room; pair it with a gray "backdrop"
+           "chart". "caption_follow" (same video): replaces the caption's last line before the hashtags (the
+           "Follow for..." line, anatomy/series.py). Items without them draw and caption exactly as before.
 "stage" (Dec 20, 2026, fmt-types-144's warm look; parts scene): {"key", "fill", "rim", "world", "exposure", "look",
            "key_rgb", "fill_rgb", "rim_rgb", "world_rgb"}: the 3D studio's light strengths, exposure and AgX look, and
            the colours (linear RGB 0-1) of its three lights and the ambient world (render/types_scene.py "stage
@@ -597,11 +601,12 @@ def crop(img: Image.Image) -> Image.Image:
     return img.crop(box) if box else img
 
 
-def cells(n: int, bottom: float = 0) -> list[tuple[float, float, float, float]]:
+def cells(n: int, bottom: float = 0, label_h: float = 78) -> list[tuple[float, float, float, float]]:
     """(x centre, y top, width, height) per picture in the closing chart, in 1080 x 1920 units. Rows that reach
-    below y 1100 stay within x 60-900, clear of the like/comment column."""
+    below y 1100 stay within x 60-900, clear of the like/comment column. `label_h`: the room under each picture for
+    its name and lines (a "chart_big" chart needs more, big_label_h)."""
     rows = ROWS.get(n, [4] * (n // 4) + ([n % 4] if n % 4 else []))
-    label_h, gap = 78, 26
+    gap = 26
     h = ((bottom or CHART_BOTTOM) - CHART_TOP - (len(rows) - 1) * gap) / len(rows) - label_h
     out = []
     for r, k in enumerate(rows):
@@ -726,10 +731,12 @@ def series_tag(img: Image.Image, text: str, fade: float, s: float) -> None:
 
 
 def chart(img: Image.Image, thumbs: list[Image.Image], rows: list[list[str]], age: float, s: float,
-          bottom: float = 0) -> None:
-    """The closing chart (and the cover): every type's picture popping in one by one, its name under it."""
+          bottom: float = 0, big: bool = False) -> None:
+    """The closing chart (and the cover): every type's picture popping in one by one, its name under it. `big` (the
+    item's opt-in "chart_big"): bigger names and lines (CHART_BIG), so the pictures leave them more room."""
     d = ImageDraw.Draw(img)
-    for i, (th, label, (cx, y, w, h)) in enumerate(zip(thumbs, rows, cells(len(thumbs), bottom))):
+    room = big_label_h(rows) if big else 78
+    for i, (th, label, (cx, y, w, h)) in enumerate(zip(thumbs, rows, cells(len(thumbs), bottom, room))):
         f = min(1.0, max(0.0, (age - 0.15 * i) / 0.35))
         if f <= 0:
             continue
@@ -738,13 +745,36 @@ def chart(img: Image.Image, thumbs: list[Image.Image], rows: list[list[str]], ag
         if f < 1:
             pic.putalpha(pic.getchannel("A").point(lambda a: int(a * f)))
         img.paste(pic, (int(cx * s - pic.width / 2), int((y + h) * s - pic.height)), pic)
-        chart_label(d, (cx * s, (y + h + 12) * s), label, f, s, w)
+        chart_label(d, (cx * s, (y + h + 12) * s), label, f, s, w, big)
 
 
-def chart_label(d: ImageDraw.ImageDraw, xy, rows: list[str], fade: float, s: float, width: float = 1e9) -> None:
+# "chart_big" (Dec 24, 2026, fmt-types-172's trial of 148: Yashas wanted the muscle names bigger, on the gray studio):
+# the name and each line under it in bold, their sizes and line steps (1080 x 1920 units), the lines in yellow, both
+# outlined dark so they read on gray. Charts without the key draw exactly as before.
+CHART_BIG = {"sizes": (36, 31), "steps": (44, 37), "stroke": 3}
+
+
+def big_label_h(rows: list[list[str]]) -> float:
+    """The room a "chart_big" chart leaves under each picture: the 12 px gap, the name and the longest cell's lines."""
+    k = max(len(r) for r in rows)
+    return 12 + CHART_BIG["steps"][0] + CHART_BIG["steps"][1] * (k - 1) + 6
+
+
+def chart_label(d: ImageDraw.ImageDraw, xy, rows: list[str], fade: float, s: float, width: float = 1e9,
+                big: bool = False) -> None:
     """Under each picture in the closing chart: the name in bold white, then a smaller gray line or two. A row wider
     than its picture's cell (`width`, 1080 x 1920 units) gets a smaller font, so neighbours never run together."""
     y = xy[1]
+    if big:  # "chart_big": every row bold and bigger, the lines yellow, outlined dark
+        for j, row in enumerate(rows):
+            size = CHART_BIG["sizes"][min(j, 1)]
+            while size > 16 and d.textlength(row, font=BOLD(int(size * s))) > (width - 8) * s:
+                size -= 1
+            col = (255, 255, 255) if j == 0 else YELLOW
+            d.text((xy[0], y), row, font=BOLD(int(size * s)), fill=tuple(int(c * fade) for c in col), anchor="mt",
+                   stroke_width=max(1, int(CHART_BIG["stroke"] * s)), stroke_fill=tuple(int(14 * fade) for _ in range(3)))
+            y += CHART_BIG["steps"][min(j, 1)] * s
+        return
     for j, row in enumerate(rows):
         size = 30 if j == 0 else 23
         while size > 16 and d.textlength(row, font=(BOLD if j == 0 else CAPTION)(int(size * s))) > (width - 8) * s:
@@ -1147,7 +1177,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
                 # "chart_bottom" (fmt-types-91): a chart whose rows carry three or four small lines ends higher, so the
                 # bottom row's lines stay clear of the closing caption
                 chart(img, thumbs, [charts[t["name"]] for t in q["types"]], t - sg["start"], scale,
-                      CREDIT_TOP if card else q.get("chart_bottom", 0))
+                      CREDIT_TOP if card else q.get("chart_bottom", 0), bool(q.get("chart_big")))
                 if card:
                     at = next(c["at"] for c in cues if c["line"] == len(q["script"]) - len(q["outro"]) + card["from_line"])
                     credit_card(img, card, min(1.0, max(0.0, (t - at + 0.1) / 0.35)), scale)
@@ -1238,7 +1268,9 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
     for sg in segs:
         if sg["kind"] == "flash" and sg.get("single"):  # one shot: its event, then each impact as it lands
             name = sg["types"][0]
-            sh = shows[name]  # played as fast as types_scene.py plays it, so each thud lands on its jolt
+            # played as fast as types_scene.py plays it, so each thud lands on its jolt; fmt-types-172's single shot is
+            # a hook show of its own ("own"), not a type
+            sh = shows[name] if name in shows else q["hook_shows"][name]["show"]
             slow = max([mv["keys"][-1][0] for mv in sh.get("moves", [])] or [0.4])  # not `last`: that's the cover
             slow = max([slow] + [t.get("delay", 0.0) + 0.35 for t in sh.get("tears", [])])
             speed = max(1.0, slow / ((round(sg["end"] * FPS) - 3) / FPS))
@@ -1303,7 +1335,7 @@ def info(q: dict, seconds: float) -> dict:
     return {"id": q["id"], "format": "types", "title": q["title"], "hook": shown(q["hook"]), "question": q["question"],
             "choices": [], "answer": "", "why": q["why"], "seconds": round(seconds, 2), "music": q["music"],
             "hashtags": q["hashtags"][:5], "sources": q["sources"], "credit": q["credit"], "send": q["send"],
-            **{k: q[k] for k in ("caption_first", "caption_second", "caption_extra", "youtube_title", "first_comment", "hold",
+            **{k: q[k] for k in ("caption_first", "caption_second", "caption_extra", "caption_follow", "youtube_title", "first_comment", "hold",
                                  "experiment", "goal", "series_name", "trial_reel", "trial", "trial_of") if q.get(k)},
             **({"sports": q["sports"]} if "sports" in q else {})}  # "hold": waits for Yashas's OK (series.next_video)
 
