@@ -646,13 +646,13 @@ SHIN_PIN_OUT = xyz(np.array(SHIN_PIN["xyz"]) + (-0.331 - RIGHT_OUT @ np.array(SH
 K_IN = swings(-10, 30, (3.0, 6.4))
 KNEE_IN = slide(knee_show(view(-36, 22, -90), [[-0.16, -0.05, 0.4], [-0.02, 0.45, 0.88]], [SEMIT, SEMIM], K_BENT, K_IN,
                     shifted(K_IN, -10), 40,
-                    [note("SEMITENDINOSUS", ["L5", "END"], xyz((-0.05, 0.1, 0.6)), [674, 740], CREAM),
+                    [note("SEMITENDINOSUS", ["L5", "END"], pt(SEMIT, [0.807, 0.749, 0.233], follow=True), [674, 740], CREAM),
                      note("SEMIMEMBRANOSUS", ["L5+0.6", "END"], xyz((-0.03, 0.05, 0.65)), [642, 860], BLUE)],
                     SHIN_PIN, xyz((-0.09, 0.15, 0.6)), 0.95, 4.3), -36, -0.015, -90)
 K_OUT = swings(20, -40, (1.6, 6.0))
 KNEE_OUT = slide(knee_show(view(36, 22, -90), [[-0.16, -0.05, 0.4], [-0.02, 0.45, 0.88]], [BFL, BFS], K_BENT, K_OUT,
                      shifted(K_OUT, 20), 60,
-                     [note("BICEPS\nFEMORIS", ["L4", "END"], xyz((-0.11, 0.09, 0.6)), [230, 800], CREAM)],
+                     [note("BICEPS\nFEMORIS", ["L4", "END"], pt(BFL, [0.187, 0.703, 0.492], follow=True), [230, 800], CREAM)],
                      SHIN_PIN_OUT, xyz((-0.09, 0.15, 0.6)), 0.95), 36, 0.015, -90)
 
 KNEE_CHART = {"flexion": ["1/4 FLEXION", "Flexion", "hamstrings"],

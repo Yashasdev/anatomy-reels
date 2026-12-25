@@ -1,0 +1,291 @@
+"""Check every note pointer of a "parts" Types video lands on the muscle (or part) it names, and that no pointer line
+crosses another label (Dec 25, 2026, after the fmt-types-174 review: a SERRATUS ANTERIOR dot sat on bare shoulder
+blade, a LEVATOR SCAPULAE dot on the trapezius above it, and that line ran through the UPPER TRAPEZIUS box).
+
+    python -m anatomy.studio lock -- python -m anatomy.pointer_check ID [ID ...] [--suggest]   (Blender: through the lock)
+
+For each note, at the first, middle and last frame of its window (the real voice's timing, as the render), Blender
+casts a ray from the camera through the pin's 3D point and 8 points on the dot's ring (12 px out); the FIRST visible
+thing the centre ray hits (hidden shows, ghosted parts
+and the atlas's cutting planes are skipped) must be the pinned part, or a part of the same muscle the note names
+(a TRAPEZIUS note may land on any trapezius part), and at most 2 ring rays may hit something else solid (a dot
+on the edge of a neighbouring muscle fails). That also catches a pin on a muscle hidden behind bone. Then, on
+the label layout (1080 x 1920), no note's leader may cross another note's box or the yellow movement label, and the
+yellow label's leader may not cross a note's box. Prints one line per check and exits 1 if any fails; writes
+<work>/pointer_check.json. --suggest also scores a spread of each pinned muscle's vertices and proposes, per note,
+the part-box fractions ("at") of the most central one that passes the check at all three frames.
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+from . import types as T
+
+LAST_SUGGEST: list[dict] = []
+CHECK = r'''
+# --- pointer check (anatomy/pointer_check.py): replaces the render
+import json as _json
+_res = []
+_dg = None
+_frames = {}
+for _k in sorted(pins):
+    _it = pins[_k]
+    if "grid" in _it or _it.get("small"):
+        continue
+    _sh = SHOWN[_it["show"]]
+    _org = getattr(_sh, "organ", None)
+    if _org is None or not _org.o.get("notes"):
+        continue
+    for _n in _org.notes_at(poses[_it["show"]][_k]):
+        _frames.setdefault((_it["show"], _n["text"]), []).append(_k)
+_pick = {}
+for (_show, _text), _ks in _frames.items():
+    for _k in sorted({_ks[0], _ks[len(_ks) // 2], _ks[-1]}):
+        _pick.setdefault(_k, set()).add((_show, _text))
+def _cast(_dg, _origin, _target, _ghost):
+    _d = _target - _origin
+    _d.normalize()
+    _o = _origin.copy()
+    for _ in range(80):
+        _ok, _loc, _nrm, _idx, _hobj, _m = scene.ray_cast(_dg, _o, _d)
+        if not _ok:
+            return None
+        _orig = getattr(_hobj, "original", _hobj)
+        if _orig.hide_render or _orig in _ghost or _orig.name.startswith("Cross Section") or _orig.type != "MESH":
+            _o = _loc + _d * 1e-5
+            continue
+        return _orig
+    return None
+
+
+def _dot(_dg, _P, _ghost):
+    """What the dot's centre and 8 points on its ring (12 px out on a 1080-wide frame) first hit."""
+    _origin = cam.matrix_world.translation.copy()
+    _pc = cam.matrix_world.inverted() @ _P
+    _fr = cam.data.view_frame(scene=scene)
+    _px = (max(v.x for v in _fr) - min(v.x for v in _fr)) / 1080.0 * (-_pc.z / -_fr[0].z)
+    _out = []
+    for _a in [None] + [i * math.pi / 4 for i in range(8)]:
+        _q = _pc.copy() if _a is None else _pc + Vector((math.cos(_a), math.sin(_a), 0)) * 12 * _px
+        _out.append(_cast(_dg, _origin, cam.matrix_world @ _q, _ghost))
+    return _out
+
+
+_cands = {}  # (show, text, j): {vertex index: [frames it passed]}
+for _k in sorted(_pick):
+    scene.frame_set(_k)
+    _dg = bpy.context.evaluated_depsgraph_get()
+    _it = pins[_k]
+    _sh = SHOWN[_it["show"]]
+    _org = _sh.organ
+    _ghost = {_sh.parts[g] for g in _sh.s.get("ghost", []) if g in _sh.parts}
+    _spec_notes = {n["text"]: n for n in _org.o["notes"]}
+    _by_obj = {o: n for n, o in _sh.parts.items()}
+    for _n in _org.notes_at(poses[_it["show"]][_k]):
+        if (_it["show"], _n["text"]) not in _pick[_k]:
+            continue
+        for _j, (_ob, _co) in enumerate(_n["pins"]):
+            _sp = _spec_notes[_n["text"]]["pins"][_j]
+            _want = _sp.get("part") or _sp.get("obj")
+            _hits = [None if h is None else _by_obj.get(h, h.name) for h in _dot(_dg, _ob.matrix_world @ _co, _ghost)]
+            _res.append({"frame": _k, "show": _it["show"], "note": _n["text"], "want": _want, "hit": _hits[0],
+                         "ring": _hits[1:]})
+            if spec.get("suggest") and _want in _sh.parts:  # score a spread of the muscle's own (deformed) vertices
+                _mo = _sh.parts[_want]
+                _ev = _mo.evaluated_get(_dg).data.vertices
+                _step = max(1, len(_ev) // 400)
+                _key = (_it["show"], _n["text"], _j)
+                _seen = _cands.setdefault(_key, {"frames": 0, "ok": {}})
+                _seen["frames"] += 1
+                for _vi in range(0, len(_ev), _step):
+                    _hs = _dot(_dg, _mo.matrix_world @ _ev[_vi].co, _ghost)
+                    if _hs[0] is _mo and sum(h is not None and h is not _mo for h in _hs[1:]) <= 2:  # the check's rule
+                        _seen["ok"][_vi] = _seen["ok"].get(_vi, 0) + 1
+_sug = []
+for (_show, _text, _j), _c in _cands.items():
+    _sh = SHOWN[_show]
+    _want = next(n for n in _sh.organ.o["notes"] if n["text"] == _text)["pins"][_j]["part"]
+    _mo = _sh.parts[_want]
+    _good = [v for v, c in _c["ok"].items() if c == _c["frames"]]
+    if not _good:
+        _sug.append({"show": _show, "note": _text, "part": _want, "at": None})
+        continue
+    _vs = [_mo.data.vertices[v].co for v in _good]
+    _mid = sum(_vs, Vector()) / len(_vs)
+    _best = min(_good, key=lambda v: (_mo.data.vertices[v].co - _mid).length)
+    _all = [v.co for v in _mo.data.vertices]
+    _lo = Vector([min(c[i] for c in _all) for i in range(3)])
+    _hi = Vector([max(c[i] for c in _all) for i in range(3)])
+    _c0 = _mo.data.vertices[_best].co
+    _sug.append({"show": _show, "note": _text, "part": _want, "good": len(_good),
+                 "at": [round((_c0[i] - _lo[i]) / max(1e-9, _hi[i] - _lo[i]), 3) for i in range(3)]})
+(out / "suggest.json").write_text(_json.dumps(_sug))
+(out / "pointer_check.json").write_text(_json.dumps(_res))
+(out / "anchors.json").write_text(_json.dumps(anchors))
+raise SystemExit(0)
+'''
+
+
+def words(text: str) -> set[str]:
+    """The note's words that can name a muscle ("RHOMBOIDS" -> rhomboid, "LEVATOR\nSCAPULAE" -> levator, scapulae)."""
+    out = set()
+    for w in re.findall(r"[a-z]+", text.lower()):
+        if len(w) > 4 and w not in ("shown", "fibers", "right", "upper", "lower", "middle"):
+            out.add(w[:-1] if w.endswith("s") and not w.endswith("us") else w)
+    return out
+
+
+ALIAS = {"scm": ["sternocleidomastoid"], "hamstrings": ["biceps femoris", "semitendinosus", "semimembranosus"],
+         "quadriceps": ["rectus femoris", "vastus"]}  # group names and abbreviations a note may use
+
+
+def hit_ok(note: str, want: str | None, hit: str | None) -> bool:
+    """The hit is the pinned part, or a part whose name carries one of the note's words (stems of 6 letters, so
+    SCALENES matches "Scalenus medius"; SCM is the sternocleidomastoid). Bones never pass by name."""
+    if hit is None:
+        return False
+    if hit == want:
+        return True
+    h = hit.lower()
+    stems = {w[:6] for w in words(note)} | {a for w in re.findall(r"[a-z]+", note.lower()) for a in ALIAS.get(w, [])}
+    return any(st in h for st in stems) and "bone" not in h
+
+
+def note_box(n: dict, d: ImageDraw.ImageDraw) -> tuple[float, float, float, float]:
+    rows = n["text"].split("\n")
+    w = max(d.textlength(r, font=T.BOLD(40 if i == 0 else 34)) for i, r in enumerate(rows)) + 44
+    h = 52 + 44 * (len(rows) - 1) + 26
+    x, y = n["place"]
+    return x - w / 2, y - h / 2, x + w / 2, y + h / 2
+
+
+def crosses(a, b, box, pad: float = 2.0) -> bool:
+    """Whether segment a-b passes through the rectangle (x0, y0, x1, y1) (Liang-Barsky)."""
+    x0, y0, x1, y1 = box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, a[0] - x0), (dx, x1 - a[0]), (-dy, a[1] - y0), (dy, y1 - a[1])):
+        if abs(p) < 1e-9:
+            if q < 0:
+                return False
+            continue
+        r = q / p
+        if p < 0:
+            t0 = max(t0, r)
+        else:
+            t1 = min(t1, r)
+        if t0 > t1:
+            return False
+    return t1 - t0 > 0.02
+
+
+def layout_checks(q: dict, anchors: dict) -> list[dict]:
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    places = {t["name"]: t.get("label_place") for t in q["types"]}
+    labels = {t["name"]: t["label"] for t in q["types"]}
+    out, seen = [], set()
+    for k, a in sorted(anchors.items(), key=lambda kv: int(kv[0])):
+        ns = a.get("notes") or []
+        if not ns or a.get("small") or a.get("label") not in places:
+            continue
+        boxes = [note_box(n, d) for n in ns]
+        lines = []
+        for n, bx in zip(ns, boxes):
+            for px, py in n.get("xy", []):
+                ex, ey = min(max(px, bx[0]), bx[2]), min(max(py, bx[1]), bx[3])
+                lines.append((n["text"], (ex, ey), (px, py)))
+        place = places[a["label"]]
+        lab = None
+        if place:
+            (elx, ely), side = place
+            w = d.textlength(labels[a["label"]], font=T.LABEL(74))
+            lab = (elx + 6, ely - 78, elx + 6 + w, ely - 6) if side > 0 else (elx - 6 - w, ely - 78, elx - 6, ely - 6)
+            lines.append(("(movement label)", tuple(a["xy"]), (elx, ely)))
+        for who, p0, p1 in lines:
+            for n, bx in zip(ns, boxes):
+                if n["text"] == who:
+                    continue
+                key = (a["label"], who, n["text"])
+                if crosses(p0, p1, bx) and key not in seen:
+                    seen.add(key)
+                    out.append({"frame": int(k), "show": a["label"], "line": who, "crosses": n["text"]})
+            if lab and who != "(movement label)" and crosses(p0, p1, lab):
+                key = (a["label"], who, "label")
+                if key not in seen:
+                    seen.add(key)
+                    out.append({"frame": int(k), "show": a["label"], "line": who, "crosses": labels[a["label"]]})
+    return out
+
+
+def check(q: dict, suggest: bool = False) -> tuple[list[dict], list[dict]]:
+    work = Path(tempfile.mkdtemp(prefix="pointers-"))
+    lines = T.speak(q["script"], work / "voice", speed=T.line_speeds(q))
+    segs, cues, length = T.plan(q, lines)
+    script, spec = T.scene_for(q, segs, int(round(length * T.FPS)), work / "frames", 1080, 1920, 1, cues, lines)
+    text = script.read_text()
+    cut = '(out / "anchors.json").write_text(json.dumps(anchors))'
+    assert cut in text, "render/types_scene.py no longer writes anchors.json where pointer_check expects"
+    patched = work / "types_scene_check.py"
+    patched.write_text(text.split(cut)[0] + CHECK)
+    spec["suggest"] = suggest
+    r = subprocess.run([T.blender(), "-b", "--factory-startup", "-t", "6", "--python", str(patched), "--",
+                        json.dumps(spec)], capture_output=True, text=True)
+    res = work / "frames" / "pointer_check.json"
+    if not res.exists():
+        print(r.stdout[-3000:], r.stderr[-3000:])
+        raise SystemExit("Blender failed")
+    hits = json.loads(res.read_text())
+    for h in hits:  # the centre on the named muscle, and at most 2 of the ring's 8 points on something else solid
+        others = [r for r in h.get("ring", []) if r is not None and not hit_ok(h["note"], h["want"], r)]
+        h["ok"] = hit_ok(h["note"], h["want"], h["hit"]) and len(others) <= 2
+        h["ring_other"] = sorted(set(others))
+    t0 = {sg["name"]: sg["start"] for sg in segs if sg["kind"] == "type"}
+    for h in hits:
+        h["video_s"] = round(h["frame"] / T.FPS, 2)
+    crossings = layout_checks(q, json.loads((work / "frames" / "anchors.json").read_text()))
+    for c in crossings:
+        c["video_s"] = round(c["frame"] / T.FPS, 2)
+    sug = work / "frames" / "suggest.json"
+    sugg = json.loads(sug.read_text()) if sug.exists() else []
+    LAST_SUGGEST[:] = sugg
+    (work / "pointer_check.json").write_text(json.dumps({"hits": hits, "crossings": crossings, "suggest": sugg},
+                                                        indent=1))
+    print(f"{q['id']}: {work / 'pointer_check.json'} (type starts {json.dumps({k: round(v, 1) for k, v in t0.items()})})")
+    return hits, crossings
+
+
+def main(args: list[str]) -> int:
+    suggest = "--suggest" in args
+    ids = [a for a in args if not a.startswith("--")]
+    bad = 0
+    for qid in ids:
+        q = next(x for x in T.items() if x["id"] == qid)
+        hits, crossings = check(q, suggest)
+        for h in hits:
+            mark = "ok  " if h["ok"] else "FAIL"
+            bad += not h["ok"]
+            print(f"{mark} {qid} {h['video_s']:6.2f}s {h['show']:12s} {h['note'].replace(chr(10), ' '):34s} "
+                  f"pin on {h['want']} -> first hit {h['hit']}" + (f"; ring also on {h['ring_other']}" if h["ring_other"] else ""))
+        for c in crossings:
+            bad += 1
+            print(f"FAIL {qid} {c['video_s']:6.2f}s {c['show']:12s} line of {c['line'].replace(chr(10), ' ')} crosses "
+                  f"{c['crosses'].replace(chr(10), ' ')}")
+        if not crossings:
+            print(f"ok   {qid} no pointer line crosses another label")
+        if suggest:
+            for sg in LAST_SUGGEST:
+                print(f"suggest {qid} {sg['show']:12s} {sg['note'].replace(chr(10), ' '):34s} {sg['part']} at {sg['at']} "
+                      f"({sg.get('good', 0)} spots pass)")
+    print("pass" if not bad else f"{bad} failed")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
