@@ -1980,9 +1980,150 @@ frozen = {
     **STUDY,
 }
 
+# --- 44: a pop near the shoulder, then a low bulge in the arm (long head of biceps tendon tear: the "Popeye" sign),
+# the distal biceps tendon the trap. Dec 25. Model arm_mm. Both shots tear the atlas biceps itself: the answer at the
+# shoulder (the tendon's top stays, the lower piece slides down), the trap at the elbow (the muscle lifts only by the tear's
+# gap and the stubs drop: a bigger lift arched the shoulder tendons over the collarbone, flagged by the muted test). Boxes read from arm_mm.blend under the studio lock (Dec 25).
+LHB, SHB, BRA = "Long head of biceps brachii muscle.r", "Short head of biceps brachii muscle.r", "Brachialis muscle.r"
+LHB_BOX = [[-0.2375, -0.0084, 1.0508], [-0.1423, 0.0413, 1.4079]]
+ARM_PARTS = ["Clavicle.r", "Scapula.r", "Humerus.r", "Radius.r", "Ulna.r", LHB, SHB, BRA]
+ARM_FRAME = [[-0.27, -0.03, 1.0], [-0.1, 0.06, 1.44]]
+GROOVE = at_xyz(LHB, LHB_BOX, (-0.172, 0.01, 1.345))  # the tendon at the front of the shoulder, just above the tear
+LOW_END = at_xyz(LHB, LHB_BOX, (-0.234, 0.017, 1.075))  # the tendon's elbow end
+DROP = [{"parts": [], "pivot": {"xyz": [-0.2, 0.01, 1.2]},  # the torn muscle sliding down toward the elbow
+         "keys": [[0, 0, 0, 0], [0.3, 0, 0, 0], [0.9, 0, 0, 0, 0, -0.004, -0.02], [4.0, 0, 0, 0, 0, -0.004, -0.02]]}]
+SAG = [{"parts": [], "pivot": {"xyz": [-0.23, 0.015, 1.07]},  # torn at the elbow: the stubs drop back from the muscle
+        "keys": [[0, 0, 0, 0], [0.3, 0, 0, 0], [0.9, 0, 0, 0, 0, 0, -0.008], [4.0, 0, 0, 0, 0, 0, -0.008]]}]
+TOP_TEAR = {"tears": [{"part": LHB, "at": {"xyz": [-0.18, 0.005, 1.33]}, "normal": [0, 0, 1], "groups": [0, 1],
+                       "gap": 0.006, "delay": 0.3}]}
+LOW_TEARS = {"tears": [{"part": LHB, "at": {"xyz": [-0.23, 0.015, 1.09]}, "normal": [0, 0, 1], "groups": [0, 1],
+                        "gap": 0.005, "delay": 0.3},
+                       {"part": SHB, "at": {"xyz": [-0.21, 0.015, 1.135]}, "normal": [0, 0, 1], "groups": [0, 1],
+                        "gap": 0.005, "delay": 0.3}]}
+popeye = {
+    "id": "fmt-diagnose-44",
+    "subtitle": "The pop and the low bulge",
+    "for": "Gym-goers and adults over 40 who lift, move furniture or do manual work, plus PT, nursing, pre-med and A&P "
+           "students (a tear at the shoulder vs at the elbow, and which way the muscle bunches, is a classic exam "
+           "point). They send it to the gym friend who lifts too heavy (a tease, and a real answer for what that bulge "
+           "means), and students send it to their study partner.",
+    "hook_title": "A POP IN YOUR SHOULDER, THEN A BULGE IN YOUR ARM",
+    "lines": {
+        "case": ["You lift something heavy and feel a pop near your shoulder.",
+                 "Now there's a bulge in your arm, just above your elbow."],
+        "ask": ["Which tendon tore?", "Comment your answer."],
+        "reveal": ["It's C, the long head of biceps tendon.",
+                   "It tore at your shoulder, so the biceps slid down and bunched up.",
+                   "That bulge is called the Popeye sign."],
+        "trap": ["The distal biceps tendon is the trap.",
+                 "If it tears all the way at the elbow,", "the muscle can bunch up toward the shoulder."],
+        "send": ["Send this to the gym friend who lifts too heavy."],
+        "close": CLOSE,
+    },
+    "question": "Which tendon tore?",
+    "choices": ["Rotator cuff", "Distal biceps tendon", "Long head of biceps", "Triceps tendon"],
+    "answer": "C", "trap": "B",
+    "symptom_label": "A POP, THEN A LOW BULGE",
+    "answer_label": "LONG HEAD OF BICEPS (POPEYE SIGN)",
+    "trap_label": "TRAP: DISTAL BICEPS TENDON",
+    "shows": {
+        "case": show("arm_mm", parts=ARM_PARTS, orient=[0, 0, 25], frame=ARM_FRAME,
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=GROOVE, zoom=0.6, **pain(GROOVE, 0.009)),
+        "question": show("arm_mm", parts=ARM_PARTS, orient=[0, 0, 15], frame=ARM_FRAME, pin=GROOVE, zoom=0.9),
+        "answer": show("arm_mm", parts=ARM_PARTS, orient=[0, 0, 25], frame=ARM_FRAME, moves=copy.deepcopy(DROP),
+                       lit=[LHB], hurt=[LHB], ghost=[SHB], pin=GROOVE, zoom=0.85, **copy.deepcopy(TOP_TEAR)),
+        "trap": show("arm_mm", parts=ARM_PARTS, orient=[0, 0, 25], frame=ARM_FRAME, moves=copy.deepcopy(SAG),
+                     lit=[LHB, SHB], hurt=[LHB, SHB], pin=LOW_END, focus={"xyz": [-0.21, 0.01, 1.2]}, zoom=1.0,
+                     **copy.deepcopy(LOW_TEARS)),
+        "send": show("arm_mm", parts=ARM_PARTS, orient=[0, 0, 20], frame=ARM_FRAME, moves=copy.deepcopy(DROP),
+                     lit=[LHB], ghost=[SHB], pin=GROOVE, zoom=0.95, **copy.deepcopy(TOP_TEAR)),
+    },
+    "why": "A tear of the long head of the biceps tendon at the shoulder (a proximal biceps tendon tear) is the most "
+           "common kind of biceps tendon tear. It can happen suddenly, when lifting something too heavy, or over time "
+           "from wear, and may cause sudden, sharp pain in the upper arm, sometimes with a pop or snap, and bruising "
+           "down the upper arm. The loose muscle can slide down and bunch up, a bulge in the upper arm above the elbow "
+           "called the \"Popeye\" muscle or deformity. Because the short head still attaches the biceps at the shoulder, "
+           "most people can still use the muscle, though some strength can be lost. The distal biceps tendon (B) is "
+           "the trap: if it tears completely at the elbow, the muscle can bunch up toward the shoulder instead. Not "
+           "medical advice: a sudden pop with a new bulge should be checked by a doctor.",
+    "hashtags": ["#biceps", "#popeye", "#gym", "#anatomy", "#physicaltherapy"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/biceps-tendon-tear-at-the-shoulder",
+                "https://www.orthoinfo.org/en/diseases--conditions/biceps-tendon-tear-at-the-elbow/",
+                "https://my.clevelandclinic.org/health/diseases/biceps-tendon-rupture",
+                "https://www.msdmanuals.com/professional/injuries-poisoning/sprains-and-other-soft-tissue-injuries/biceps-tendon-tears"],
+    "send": "Send this to the gym friend who lifts too heavy 💪",
+    **STUDY,
+}
+
+# --- 45: inner knee pain on the stairs, a little below the joint (pes anserine bursitis), the medial meniscus the trap.
+# Dec 25. Model leg_mm for the three tendons (sartorius, gracilis, semitendinosus) and a bursa disc on the tibia under
+# their insertion; the trap is 29's meniscus tear block (knee). Boxes read from leg_mm.blend under the studio lock.
+SAR, GRA, SEMT = "Sartorius muscle.r", "Gracilis muscle.r", "Semitendinosus muscle.r"
+TIB_BOX = [[-0.1158, -0.0051, 0.0752], [-0.0373, 0.063, 0.4332]]
+PES_TENDONS = [SAR, GRA, SEMT]
+KNEE_PARTS = ["Femur.r", "Tibia.r", "Fibula.r", "Patella.r", *PES_TENDONS]
+KNEE_SIDE = [[-0.125, -0.045, 0.27], [-0.005, 0.075, 0.53]]
+PES_SPOT = at_xyz("Tibia.r", TIB_BOX, (-0.052, 0.014, 0.37))  # the upper inner shin, under the three tendons
+BURSA = {"blobs": [{"name": "Bursa", "at": PES_SPOT, "size": [0.005, 0.014, 0.018], "kind": "disc"}]}
+pes = {
+    "id": "fmt-diagnose-45",
+    "subtitle": "The inner knee on the stairs",
+    "for": "Runners and people in their 40s to 60s with achy knees (and their families), plus PT, nursing and A&P "
+           "students (the pes anserinus mnemonic and joint-line vs below-the-joint pain are exam classics). They "
+           "send it to the friend whose inner knee hurts on the stairs (help: it names the spot), and students send "
+           "it to their study group for the mnemonic.",
+    "hook_title": "THE INSIDE OF YOUR KNEE HURTS ON THE STAIRS",
+    "lines": {
+        "case": ["The inside of your knee hurts on the stairs.",
+                 "But the sore spot is a little below the joint, on your upper inner shin."],
+        "ask": ["Which structure is it?", "Comment your answer."],
+        "reveal": ["It's B, the [pes](pˈɛs) [anserine](ˈænsəɹˌaɪn) [bursa](bˈɜːɹsə).",
+                   "It's a small cushion under three tendons that join on your inner shin.",
+                   "To remember them: Say Grace before Tea.",
+                   "[Sartorius](sɑːɹtˈɔːɹiəs), gracilis, semitendinosus."],
+        "trap": ["The medial meniscus is the trap.",
+                 "It often causes tenderness along the joint line."],
+        "send": ["Send this to the friend whose inner knee hurts on the stairs."],
+        "close": CLOSE,
+    },
+    "question": "Which structure is it?",
+    "choices": ["Medial meniscus", "Pes anserine bursa", "MCL", "Patellar tendon"],
+    "answer": "B", "trap": "A",
+    "symptom_label": "INNER KNEE, BELOW THE JOINT",
+    "answer_label": "PES ANSERINE BURSA",
+    "trap_label": "TRAP: MEDIAL MENISCUS",
+    "shows": {
+        "case": show("leg_mm", parts=KNEE_PARTS, orient=[0, 0, -60], frame=KNEE_SIDE,
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=PES_SPOT, zoom=0.6, **pain(PES_SPOT, 0.009)),
+        "question": show("leg_mm", parts=KNEE_PARTS, orient=[0, 0, -70], frame=KNEE_SIDE, pin=PES_SPOT,
+                         focus=PES_SPOT, zoom=0.9),
+        "answer": show("leg_mm", parts=KNEE_PARTS, orient=[0, 0, -75], frame=KNEE_SIDE, lit=[*PES_TENDONS, "Bursa"],
+                       ghost=PES_TENDONS, ghost_alpha=0.45, hurt=["Bursa"], pin=PES_SPOT, focus=PES_SPOT, zoom=0.7,
+                       **BURSA),  # the tendons see-through, so the bursa reads as under them
+        "trap": MEN_TEAR,
+        "send": show("leg_mm", parts=KNEE_PARTS, orient=[0, 0, -65], frame=KNEE_SIDE, lit=[*PES_TENDONS, "Bursa"],
+                     pin=PES_SPOT, focus=PES_SPOT, zoom=0.95, **BURSA),
+    },
+    "why": "Pes anserine bursitis is irritation of the bursa, a small fluid-filled sac, between the shinbone (tibia) and "
+           "the tendons of three muscles, the sartorius, gracilis and semitendinosus, which join and attach on the "
+           "inner side of the shin just below the knee (the pes anserinus, Latin for \"goose's foot\"). It causes pain "
+           "and tenderness on the inner knee a few centimetres below the joint (patient guides say about 2 to 3 inches), "
+           "often worse climbing stairs; it is common in runners and in people with knee osteoarthritis. A medial "
+           "meniscus tear (A) is the trap: it often causes tenderness along the inner joint line. To remember "
+           "the three tendons: \"Say Grace before Tea\" (Sartorius, Gracilis, semiTendinosus). Not medical advice: "
+           "knee pain that doesn't settle should be checked by a doctor or physical therapist.",
+    "hashtags": ["#kneepain", "#pesanserine", "#anatomy", "#physicaltherapy", "#nursingstudent"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/pes-anserine-knee-tendon-bursitis",
+                "https://my.clevelandclinic.org/health/diseases/pes-anserine-bursitis",
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4968491",
+                "https://pmc.ncbi.nlm.nih.gov/articles/PMC4515488/"],
+    "send": "Send this to the friend whose inner knee hurts on the stairs 🦵",
+    **STUDY,
+}
+
 items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles, runners_knee, shin,
          impingement, pop, groin, rolled, funny, itband,
-         scaphoid, locking, golfer, osgood, spot, sciatica, kneecap, separated, skier, tennis_leg, jumpers, severs, frozen]
+         scaphoid, locking, golfer, osgood, spot, sciatica, kneecap, separated, skier, tennis_leg, jumpers, severs, frozen, popeye, pes]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)
