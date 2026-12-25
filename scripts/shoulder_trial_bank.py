@@ -112,7 +112,7 @@ ER = move_show(
 IR = move_show(
     [SCAP, CLAV, HUM, *FOREARM, SUBSC], cam("internal"), BENT_BOX,
     rotation(IR_PTS, 7.2), [SUBSC], [SUBSC], IR_PTS, 50,
-    [note("SUBSCAPULARIS", ["L3", "END"], on(SUBSC, [0.442, 0.478, 0.699]), [540, 1060], CREAM)],
+    [note("SUBSCAPULARIS", ["L3", "END"], on(SUBSC, [0.578, 0.56, 0.682]), [330, 1000], CREAM)],
     pt(SUBSC, [0.5, 0.0, 0.4]), xyz((-0.13, -0.03, 1.3)), 0.75, 2.2,
     spans=[span(SUBSC, [0.1, 0.5, 0.5], [0.6, 0.5, 0.5], 1, 0, BEND)], clear_parts=[HUM, *FOREARM])
 
@@ -129,7 +129,7 @@ EXT = move_show(
     [SCAP, *ARM, LAT, *RIBS], cam("extension"), [[-0.3, -0.05, 0.84], [0.06, 0.3, 1.48]],
     [{"parts": ARM, "pivot": xyz(TOP), "keys": arm_keys(lambda t: track(t, EXT_PTS), "ext", 6.8)}],
     [LAT], [LAT], EXT_PTS, 55,
-    [note("LATISSIMUS DORSI", ["L3", "END"], on(LAT, [0.5, 1.0, 0.5]), [540, 1060], CREAM)],
+    [note("LATISSIMUS DORSI", ["L3", "END"], on(LAT, [0.657, 0.766, 0.613]), [540, 1060], CREAM)],
     pt(LAT, [0.5, 1.0, 0.6]), xyz((-0.15, 0.1, 1.2)), 0.8, 1.8,
     spans=[span(LAT, [0.5, 0.5, 0.92], [0.5, 0.5, 0.5], 1, 0, BEND)], ghost=RIBS, ghost_alpha=0.14, clear_parts=ARM)
 
