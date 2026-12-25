@@ -696,7 +696,8 @@ def under_review(state: dict, approved: set[str]) -> set[str]:
     jobs, unless "approved" lists them. They never post, not even through a pin (Dec 23, 2026: Build a heart 157 was
     rejected while still pinned to Dec 26 12:30, and its v2 had published without hold)."""
     held_jobs = {j["id"] for j in jobs() if j.get("keep_hold")}
-    return (set(state.get("yashas_reviews", [])) | set(state.get("dont_post", [])) | held_jobs) - approved
+    waiting = (set(state.get("yashas_reviews", [])) | set(state.get("dont_post", [])) | held_jobs) - approved
+    return waiting | series.never_post()  # a rejected video stays out even if someone lists it as approved
 
 
 def dead_pin_pairs(dead: set[str], vids: list[dict], hist: list[dict], now: datetime, taken: set[str],
