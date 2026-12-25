@@ -21,12 +21,13 @@ def test_retry_once_then_report_once(monkeypatch, tmp_path):
     assert publish.retry_failed(hist, []) == 0 and len(sent) == 1
 
 
-def test_youtube_gets_two_posts_a_day_and_the_rest_every_slot():
-    """Buffer refuses a 3rd YouTube post a day per channel, which failed every daily run from about Nov 22, 2026."""
+def test_youtube_gets_one_post_a_day_and_the_rest_every_slot():
+    """Buffer refuses a 2nd YouTube post a day on this channel (2 were allowed until about Dec 21, 2026), and a refusal
+    fails the daily run. If Buffer allows 2 again, add 20:00 back in config "platform_slots" and here."""
     from zoneinfo import ZoneInfo
     et = ZoneInfo("America/New_York")
     yt = [t for t in publish.CONFIG["slots"] if "youtube" in publish.platforms_for(datetime(2026, 11, 28, int(t[:2]), int(t[3:]), tzinfo=et))]
-    assert sorted(yt) == ["16:00", "20:00"]
+    assert yt == ["16:00"]
     for t in publish.CONFIG["slots"]:
         at = datetime(2026, 11, 28, int(t[:2]), int(t[3:]), tzinfo=et)
         assert {"instagram", "tiktok"} <= set(publish.platforms_for(at))

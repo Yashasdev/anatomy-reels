@@ -31,9 +31,9 @@ HINTS = ROOT / "hints.json"  # id -> "Hint: ..." for the Instagram first comment
 
 
 def platforms_for(at: datetime) -> list[str]:
-    """The platforms a post at `at` goes to. Buffer refuses more than 2 YouTube posts a day per channel (from about
-    Nov 22, 2026 every daily run failed on the 3rd-5th), so config "platform_slots" keeps YouTube to its two best
-    times (16:00 and 20:00 by views). Instagram and TikTok get every slot."""
+    """The platforms a post at `at` goes to. Buffer caps YouTube posts per channel per day (2 from about Nov 22, 2026;
+    1 since about Dec 21) and a refusal fails the daily run, so config "platform_slots" keeps YouTube to 16:00.
+    Instagram and TikTok get every slot, except where the 3-a-day test narrows Instagram."""
     rules = dict(CONFIG.get("platform_slots", {}))
     local = at.astimezone(ZoneInfo("America/New_York"))
     hhmm, day = local.strftime("%H:%M"), local.date().isoformat()
@@ -319,7 +319,7 @@ def retry_failed(hist: list[dict], channels: list[dict]) -> int:
             continue
         for service, pid in list(h["buffer"].items()):
             if service not in platforms_for(datetime.fromisoformat(h["slot"])) or service in h.get("dropped", []):
-                continue  # a YouTube post outside its two daily slots: Buffer would refuse a retry too
+                continue  # a YouTube post outside its daily slot: Buffer would refuse a retry too
             try:
                 if buffer.post_status(pid).get("status") != "error":
                     continue
@@ -350,10 +350,10 @@ def retry_failed(hist: list[dict], channels: list[dict]) -> int:
             except Exception as e:
                 if service == "youtube" and any(k in str(e) for k in ("maximum number of posts YouTube allows",
                                                                     "daily posting limit")):
-                    # Buffer allows 2 YouTube posts a day and that day's are taken: a retry can never fit, so skip
-                    # that Short quietly instead of failing (and emailing) on every run (Dec 12, 2026; act-reels #134)
+                    # Buffer allows 1 YouTube post a day (2 until Dec 2026) and that day's is taken: a retry can never
+                    # fit, so skip that Short quietly instead of failing (and emailing) on every run (Dec 12, 2026; act-reels #134)
                     h.setdefault("gave_up", []).append(service)
-                    print(f"  YouTube is full that day (2 a day); Day {h['day']}'s Short is skipped.")
+                    print(f"  YouTube is full that day; Day {h['day']}'s Short is skipped.")
                     changed = True
                     continue
                 print(f"::error::Retry on {service} failed: {e}", file=sys.stderr)
