@@ -126,7 +126,7 @@ def lines_of(name, i):
 
 
 # Fixed label spots (1080 x 1920, elbow and side) where place_label's pick sat on the ANATOMY ACE mark (top left)
-PLACES = {"internal": [[560, 930], 1], "extension": [[578, 1185], 1]}
+PLACES = {"internal": [[560, 930], 1], "extension": [[568, 1185], 1]}  # 8 px spare: CI's Linux fonts are wider
 
 
 def trial_types():
