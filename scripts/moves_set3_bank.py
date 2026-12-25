@@ -106,7 +106,7 @@ THUMB_SHOWS = {
          note("EXTENSOR\nPOLLICIS\nBREVIS", ["L3+0.3", "END"], on(EPB, [0.611, 0.823, 0.523]), [378, 449], BLUE)], zoom=1.0), 0.06),
     "abduction": placed("abduction", thumb_show(
         swings(REST, ABD, T_ABD), scalar_swings(0, 100, T_ABD), PALM_UP, [APB, APL],
-        [note("ABDUCTOR\nPOLLICIS\nBREVIS", ["L3", "END"], on(APB, [0.691, 0.462, 0.729]), [265, 429], CREAM),
+        [note("ABDUCTOR\nPOLLICIS\nBREVIS", ["L3", "END"], on(APB, [0.691, 0.462, 0.729]), [277, 380], CREAM),
          note("ABDUCTOR\nPOLLICIS\nLONGUS", ["L4", "END"], on(APL, [0.084, 0.181, 0.08]), [705, 569], BLUE)],
         box=HAND_BOX, zoom=1.1), 0.015),
     "adduction": placed("adduction", thumb_show(
@@ -141,7 +141,7 @@ THUMB_CHART = {"flexion": ["1/5 FLEXION", "Flexion", "flexor pollicis", "brevis,
                "abduction": ["3/5 ABDUCTION", "Abduction", "abductor pollicis", "brevis"],
                "adduction": ["4/5 ADDUCTION", "Adduction", "adductor pollicis"],
                "opposition": ["5/5 OPPOSITION", "Opposition", "opponens pollicis"]}
-THUMB_PLACES = {"flexion": [[540, 540], 1], "extension": [[500, 340], -1], "abduction": [[460, 460], 1], "adduction": [[860, 460], -1], "opposition": [[540, 640], -1]}  # pointer_check layout: no line crosses a label
+THUMB_PLACES = {"flexion": [[540, 540], 1], "extension": [[512, 340], -1], "abduction": [[460, 460], 1], "adduction": [[860, 460], -1], "opposition": [[540, 640], -1]}  # pointer_check layout: no line crosses a label
 
 SEND = "Send this to your A&P study partner 👍"
 THUMB_WHY = ("The thumb's carpometacarpal (CMC) joint, between the trapezium and the first metacarpal, is a saddle joint. "
@@ -261,10 +261,10 @@ BLADE_SHOWS = {
                              [note("LOWER\nTRAPEZIUS", ["L4", "END"], on(LTRAP, [0.707, 0.72, 0.725]), [646, 547], CREAM)],
                              G_BOX, (-0.07, 0.08, 1.33)),
     "protraction": blade_show(ST_PROT, SC_PROT, 100, view(150, 55), [SERR],  # from behind and above: the slide round the ribs
-                              [note("SERRATUS\nANTERIOR", ["L3", "END"], on(SERR, [0.652, 0.879, 0.606]), [756, 547], CREAM)],
+                              [note("SERRATUS\nANTERIOR", ["L3", "END"], on(SERR, [0.652, 0.879, 0.606]), [746, 547], CREAM)],
                               G_BOX, (-0.1, 0.04, 1.33)),
     "retraction": blade_show(ST_RETR, SC_RETR, 100, view(180, 35), [*RHOMB, MTRAP],
-                             [note("RHOMBOIDS", ["L3", "END"], on(RMAJ, [0.516, 0.754, 0.437]), [739, 545], CREAM),
+                             [note("RHOMBOIDS", ["L3", "END"], on(RMAJ, [0.516, 0.754, 0.437]), [729, 545], CREAM),
                               note("MIDDLE\nTRAPEZIUS", ["L4", "END"], on(MTRAP, [0.739, 0.794, 0.531]), [626, 427], BLUE)],
                              G_BOX, (-0.06, 0.09, 1.36)),
     "upward": blade_show(ST_UP, SC_UP, 100, view(172, 5), [UTRAP, LTRAP, SERR],
@@ -301,7 +301,7 @@ BLADE_CHART = {"elevation": ["1/6 ELEVATION", "Elevation", "upper trapezius,", "
                "retraction": ["4/6 RETRACTION", "Retraction", "rhomboids,", "middle trapezius"],
                "upward": ["5/6 UPWARD", "Upward rot.", "trapezius,", "serratus anterior"],
                "downward": ["6/6 DOWNWARD", "Downward rot.", "rhomboids,", "levator scapulae"]}
-BLADE_PLACES = {"elevation": [[580, 640], 1], "depression": [[460, 470], 1], "protraction": [[500, 340], 1], "retraction": [[460, 340], 1], "upward": [[540, 340], 1], "downward": [[420, 470], 1]}  # pointer_check layout: no line crosses a label
+BLADE_PLACES = {"elevation": [[580, 640], 1], "depression": [[460, 470], 1], "protraction": [[490, 340], 1], "retraction": [[460, 340], 1], "upward": [[540, 340], 1], "downward": [[420, 470], 1]}  # pointer_check layout: no line crosses a label
 BLADE_WHY = ("The shoulder blade (scapula) glides on the back of the rib cage, carried by the collarbone. Elevation lifts "
              "it (a shrug): the upper trapezius and the levator scapulae. Depression lowers it: largely gravity, helped "
              "actively by the lower trapezius and the pectoralis minor. Protraction slides it forward around the ribs: the serratus "
@@ -462,7 +462,7 @@ JAW_CHART = {"depression": ["1/5 DEPRESSION", "Depression", "gravity, lat. ptery
              "protrusion": ["3/5 PROTRUSION", "Protrusion", "lateral pterygoids"],
              "retrusion": ["4/5 RETRUSION", "Retrusion", "temporalis", "(back fibers)"],
              "side": ["5/5 SIDE TO SIDE", "Side to side", "opposite-side", "pterygoids"]}
-JAW_PLACES = {"depression": [[500, 400], 1], "elevation": [[580, 820], 1], "protrusion": [[500, 400], 1], "retrusion": [[540, 940], -1], "side": [[860, 460], -1]}  # pointer_check layout: no line crosses a label
+JAW_PLACES = {"depression": [[500, 400], 1], "elevation": [[572, 820], 1], "protrusion": [[500, 400], 1], "retrusion": [[540, 940], -1], "side": [[860, 460], -1]}  # pointer_check layout: no line crosses a label
 JAW_WHY = ("The lower jaw (mandible) moves at the temporomandibular joints. Depression opens the mouth: mostly gravity, "
            "helped by the lateral pterygoid, the digastric, the mylohyoid and the geniohyoid. Elevation closes it: the "
            "masseter and the temporalis (with the medial pterygoid). Protrusion slides the jaw forward: the lateral "
@@ -606,7 +606,7 @@ FINGER_CHART = {"flexion": ["1/4 FLEXION", "Flexion", "flexor digitorum", "super
                 "extension": ["2/4 EXTENSION", "Extension", "extensor digitorum"],
                 "abduction": ["3/4 ABDUCTION", "Abduction", "dorsal interossei", "(DAB)"],
                 "adduction": ["4/4 ADDUCTION", "Adduction", "palmar interossei", "(PAD)"]}
-FINGER_PLACES = {"flexion": [[540, 880], -1], "extension": [[500, 340], -1], "abduction": [[540, 340], 1], "adduction": [[500, 340], 1]}  # pointer_check layout: no line crosses a label
+FINGER_PLACES = {"flexion": [[540, 880], -1], "extension": [[512, 340], -1], "abduction": [[540, 340], 1], "adduction": [[500, 340], 1]}  # pointer_check layout: no line crosses a label
 FINGER_WHY = ("The fingers (digits 2-5) move at three knuckles each: the metacarpophalangeal (MCP) joint and two "
               "interphalangeal joints (PIP and DIP). Flexion (a fist): the flexor digitorum superficialis (MCP and PIP) "
               "and profundus (the only muscle that bends the DIP, the fingertip). Extension: the extensor digitorum. "
