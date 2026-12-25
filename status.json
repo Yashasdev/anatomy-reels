@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T19:19:03+00:00",
+ "generated_at": "2026-12-25T19:20:35+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51835342548",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -10,8 +10,8 @@
  ],
  "per_day": 5,
  "unused": 57,
- "total": 337,
- "posted": 280,
+ "total": 342,
+ "posted": 285,
  "ramp": [
   [
    0,
@@ -29,7 +29,7 @@
    ],
    "from": "2026-11-07",
    "cycle": null,
-   "posted": 40
+   "posted": 41
   },
   "formats": {
    "slots": [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 147
+   "posted": 151
   }
  },
  "banks": {
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-25",
    "until": "2026-12-29",
-   "left": 57,
+   "left": 55,
    "make_more": false
   },
   {
@@ -116,92 +116,11 @@
    ],
    "date": "2026-12-22",
    "until": "2026-12-26",
-   "left": 12,
+   "left": 10,
    "make_more": false
   }
  ],
  "posts": [
-  {
-   "slot": "2026-12-20T12:30:00-05:00",
-   "day": 251,
-   "id": "fmt-types-137",
-   "organ": null,
-   "title": "Top 5 most painful tendons to tear, part 2 (our ranking)",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-1230-fmt-types-137.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-20T16:00:00-05:00",
-   "day": 252,
-   "id": "fmt-types-135",
-   "organ": null,
-   "title": "5 moves your knees love (navy studio look)",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-1600-fmt-types-135.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-20T18:00:00-05:00",
-   "day": 253,
-   "id": "dd-onetake-heartattack",
-   "organ": null,
-   "title": "One blocked artery. One heart attack. One take.",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-1800-dd-onetake-heartattack.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-20T20:00:00-05:00",
-   "day": 254,
-   "id": "fmt-types-136",
-   "organ": null,
-   "title": "Every way you can break your leg, part 2: 6 more",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-20-2000-fmt-types-136.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-21T09:30:00-05:00",
-   "day": 255,
-   "id": "fmt-types-106",
-   "organ": null,
-   "title": "Your funny bone isn't a bone: it's a nerve",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-21-0930-fmt-types-106.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
   {
    "slot": "2026-12-21T12:30:00-05:00",
    "day": 256,
@@ -579,6 +498,70 @@
    "organ": null,
    "title": "4 basic movements of your neck, and a main muscle behind each",
    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-26-0930-fmt-types-164.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-26T12:30:00-05:00",
+   "day": 281,
+   "id": "fmt-diagnose-34",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-26-1230-fmt-diagnose-34.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-26T16:00:00-05:00",
+   "day": 282,
+   "id": "fmt-types-66",
+   "organ": null,
+   "title": "Sympathetic vs parasympathetic: 5 effects you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-26-1600-fmt-types-66.mp4",
+   "platforms": [
+    "tiktok",
+    "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-26T18:00:00-05:00",
+   "day": 283,
+   "id": "dd-onetake-shin",
+   "organ": null,
+   "title": "One shin splint. One take.",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-26-1800-dd-onetake-shin.mp4",
+   "platforms": [
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-26T20:00:00-05:00",
+   "day": 284,
+   "id": "fmt-diagnose-36",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-26-2000-fmt-diagnose-36.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-27T09:30:00-05:00",
+   "day": 285,
+   "id": "fmt-types-67",
+   "organ": null,
+   "title": "Osteoblast vs osteoclast: 5 bone ideas you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-27-0930-fmt-types-67.mp4",
    "platforms": [
     "instagram",
     "tiktok"
