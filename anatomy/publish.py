@@ -481,9 +481,13 @@ def metrics_summary(metrics: dict) -> dict | None:
 
 
 def queued(now: datetime | None = None) -> list[dict]:
-    """History entries still waiting in Buffer (due 30+ minutes from now): the posts a re-render can still fix."""
+    """History entries still waiting in Buffer (due 30+ minutes from now): the posts a re-render can still fix.
+    ONLY="fmt-types-164, dd-x" (the workflow's "only" box) keeps it to those videos, so one fix doesn't re-upload
+    every queued post."""
     now = now or plan_now()
-    return [h for h in history() if datetime.fromisoformat(h["slot"]) > now + timedelta(minutes=30)]
+    only = {i.strip() for i in os.environ.get("ONLY", "").replace(";", ",").split(",") if i.strip()}
+    return [h for h in history() if datetime.fromisoformat(h["slot"]) > now + timedelta(minutes=30)
+            and (not only or h["id"] in only)]
 
 
 def queued_question(h: dict) -> dict:
