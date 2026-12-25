@@ -106,7 +106,7 @@ THUMB_SHOWS = {
          note("EXTENSOR\nPOLLICIS\nBREVIS", ["L3+0.3", "END"], on(EPB, [0.611, 0.823, 0.523]), [378, 449], BLUE)], zoom=1.0), 0.06),
     "abduction": placed("abduction", thumb_show(
         swings(REST, ABD, T_ABD), scalar_swings(0, 100, T_ABD), PALM_UP, [APB, APL],
-        [note("ABDUCTOR\nPOLLICIS\nBREVIS", ["L3", "END"], on(APB, [0.691, 0.462, 0.729]), [277, 380], CREAM),
+        [note("ABDUCTOR\nPOLLICIS\nBREVIS", ["L3", "END"], on(APB, [0.691, 0.462, 0.729]), [277, 420], CREAM),
          note("ABDUCTOR\nPOLLICIS\nLONGUS", ["L4", "END"], on(APL, [0.084, 0.181, 0.08]), [705, 569], BLUE)],
         box=HAND_BOX, zoom=1.1), 0.015),
     "adduction": placed("adduction", thumb_show(
@@ -141,7 +141,7 @@ THUMB_CHART = {"flexion": ["1/5 FLEXION", "Flexion", "flexor pollicis", "brevis,
                "abduction": ["3/5 ABDUCTION", "Abduction", "abductor pollicis", "brevis"],
                "adduction": ["4/5 ADDUCTION", "Adduction", "adductor pollicis"],
                "opposition": ["5/5 OPPOSITION", "Opposition", "opponens pollicis"]}
-THUMB_PLACES = {"flexion": [[540, 540], 1], "extension": [[512, 340], -1], "abduction": [[460, 460], 1], "adduction": [[860, 460], -1], "opposition": [[540, 640], -1]}  # pointer_check layout: no line crosses a label
+THUMB_PLACES = {"flexion": [[540, 540], 1], "extension": [[512, 410], 1], "abduction": [[460, 460], 1], "adduction": [[860, 460], -1], "opposition": [[540, 640], -1]}  # pointer_check layout: no line crosses a label
 
 SEND = "Send this to your A&P study partner 👍"
 THUMB_WHY = ("The thumb's carpometacarpal (CMC) joint, between the trapezium and the first metacarpal, is a saddle joint. "
@@ -606,7 +606,7 @@ FINGER_CHART = {"flexion": ["1/4 FLEXION", "Flexion", "flexor digitorum", "super
                 "extension": ["2/4 EXTENSION", "Extension", "extensor digitorum"],
                 "abduction": ["3/4 ABDUCTION", "Abduction", "dorsal interossei", "(DAB)"],
                 "adduction": ["4/4 ADDUCTION", "Adduction", "palmar interossei", "(PAD)"]}
-FINGER_PLACES = {"flexion": [[540, 880], -1], "extension": [[512, 340], -1], "abduction": [[540, 340], 1], "adduction": [[500, 340], 1]}  # pointer_check layout: no line crosses a label
+FINGER_PLACES = {"flexion": [[540, 880], -1], "extension": [[512, 410], -1], "abduction": [[540, 340], 1], "adduction": [[500, 340], 1]}  # pointer_check layout: no line crosses a label
 FINGER_WHY = ("The fingers (digits 2-5) move at three knuckles each: the metacarpophalangeal (MCP) joint and two "
               "interphalangeal joints (PIP and DIP). Flexion (a fist): the flexor digitorum superficialis (MCP and PIP) "
               "and profundus (the only muscle that bends the DIP, the fingertip). Extension: the extensor digitorum. "
