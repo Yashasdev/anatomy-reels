@@ -81,7 +81,7 @@ ABD = move_show(
     [SCAP, CLAV, *ARM, AC_DELT, SUPRA], cam("abduction"), ARM_BOX,
     [{"parts": ARM, "pivot": xyz(TOP), "keys": arm_keys(lambda t: track(t, ABD_PTS), "abd", 7.2)}],
     [AC_DELT, SUPRA], [AC_DELT, SUPRA], ABD_PTS, 76,
-    [note("SUPRASPINATUS", ["L3", "END"], on(SUPRA, [0.4, 1.0, 0.6]), [330, 880], BLUE),
+    [note("SUPRASPINATUS", ["L3", "END"], on(SUPRA, [0.769, 0.706, 0.676]), [330, 880], BLUE),
      note("DELTOID", ["L4", "END"], on(AC_DELT, [0.5, 1.0, 0.5]), [540, 1060], CREAM)],
     pt(HUM, ARM_PIN), xyz((-0.2, 0.05, 1.3)), 0.8, 2.0, spans=abd_spans(), clear_parts=ARM,
     chart_frame=[[-0.8, -0.05, 1.0], [0.02, 0.2, 1.5]])
@@ -112,7 +112,7 @@ ER = move_show(
 IR = move_show(
     [SCAP, CLAV, HUM, *FOREARM, SUBSC], cam("internal"), BENT_BOX,
     rotation(IR_PTS, 7.2), [SUBSC], [SUBSC], IR_PTS, 50,
-    [note("SUBSCAPULARIS", ["L3", "END"], on(SUBSC, [0.5, 0.0, 0.5]), [540, 1060], CREAM)],
+    [note("SUBSCAPULARIS", ["L3", "END"], on(SUBSC, [0.442, 0.478, 0.699]), [540, 1060], CREAM)],
     pt(SUBSC, [0.5, 0.0, 0.4]), xyz((-0.13, -0.03, 1.3)), 0.75, 2.2,
     spans=[span(SUBSC, [0.1, 0.5, 0.5], [0.6, 0.5, 0.5], 1, 0, BEND)], clear_parts=[HUM, *FOREARM])
 

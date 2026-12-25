@@ -758,11 +758,11 @@
         "pins": [
          {
           "part": "Superficial head of flexor pollicis brevis muscle.r",
-          "at": [0.5, 0.0, 0.5],
+          "at": [0.405, 0.4, 0.264],
           "follow": true
          }
         ],
-        "place": [745, 760],
+        "place": [668, 649],
         "color": [255, 220, 120]
        },
        {
@@ -774,18 +774,18 @@
         "pins": [
          {
           "part": "Flexor pollicis longus muscle.r",
-          "at": [0.5, 0.0, 0.1],
+          "at": [0.674, 0.468, 0.316],
           "follow": true
          }
         ],
-        "place": [745, 960],
+        "place": [668, 349],
         "color": [120, 200, 255]
        }
       ]
      }
     },
     "label_place": [
-     [540, 400],
+     [540, 540],
      1
     ]
    },
@@ -1429,11 +1429,11 @@
         "pins": [
          {
           "part": "Extensor pollicis longus muscle.r",
-          "at": [0.5, 0.5, 0.1],
+          "at": [0.537, 0.632, 0.356],
           "follow": true
          }
         ],
-        "place": [280, 760],
+        "place": [398, 649],
         "color": [255, 220, 120]
        },
        {
@@ -1445,19 +1445,19 @@
         "pins": [
          {
           "part": "Extensor pollicis brevis muscle.r",
-          "at": [0.5, 0.5, 0.3],
+          "at": [0.611, 0.823, 0.523],
           "follow": true
          }
         ],
-        "place": [280, 960],
+        "place": [378, 449],
         "color": [120, 200, 255]
        }
       ]
      }
     },
     "label_place": [
-     [540, 400],
-     1
+     [512, 340],
+     -1
     ]
    },
    {
@@ -2101,11 +2101,11 @@
         "pins": [
          {
           "part": "Abductor pollicis brevis muscle.r",
-          "at": [0.5, 0.0, 0.5],
+          "at": [0.691, 0.462, 0.729],
           "follow": true
          }
         ],
-        "place": [745, 1110],
+        "place": [277, 380],
         "color": [255, 220, 120]
        },
        {
@@ -2117,18 +2117,18 @@
         "pins": [
          {
           "part": "Abductor pollicis longus muscle.r",
-          "at": [0.5, 0.5, 0.1],
+          "at": [0.084, 0.181, 0.08],
           "follow": true
          }
         ],
-        "place": [330, 1110],
+        "place": [705, 569],
         "color": [120, 200, 255]
        }
       ]
      }
     },
     "label_place": [
-     [540, 400],
+     [460, 460],
      1
     ]
    },
@@ -2771,19 +2771,19 @@
         "pins": [
          {
           "part": "Transverse head of adductor pollicis muscle.r",
-          "at": [0.5, 0.0, 0.5],
+          "at": [0.688, 0.658, 0.314],
           "follow": true
          }
         ],
-        "place": [700, 1080],
+        "place": [286, 647],
         "color": [255, 220, 120]
        }
       ]
      }
     },
     "label_place": [
-     [540, 400],
-     1
+     [860, 460],
+     -1
     ]
    },
    {
@@ -3615,19 +3615,19 @@
         "pins": [
          {
           "part": "Opponens pollicis muscle.r",
-          "at": [0.5, 0.0, 0.5],
+          "at": [0.551, 0.62, 0.527],
           "follow": true
          }
         ],
-        "place": [330, 900],
+        "place": [484, 467],
         "color": [255, 220, 120]
        }
       ]
      }
     },
     "label_place": [
-     [540, 400],
-     1
+     [540, 640],
+     -1
     ]
    }
   ],

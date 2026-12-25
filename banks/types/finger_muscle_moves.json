@@ -1669,11 +1669,11 @@
         "pins": [
          {
           "part": "Humero-ulnar head of flexor digitorum superficialis muscle.r",
-          "at": [0.5, 0.0, 0.7],
+          "at": [0.41, 0.343, 0.338],
           "follow": true
          }
         ],
-        "place": [290, 760],
+        "place": [640, 469],
         "color": [255, 220, 120]
        },
        {
@@ -1685,19 +1685,19 @@
         "pins": [
          {
           "part": "Flexor digitorum profundus muscle.r",
-          "at": [0.5, 0.5, 0.6],
+          "at": [0.63, 0.457, 0.316],
           "follow": true
          }
         ],
-        "place": [290, 980],
+        "place": [419, 669],
         "color": [120, 200, 255]
        }
       ]
      }
     },
     "label_place": [
-     [500, 400],
-     1
+     [540, 880],
+     -1
     ]
    },
    {
@@ -2955,19 +2955,19 @@
         "pins": [
          {
           "part": "Extensor digitorum muscle.r",
-          "at": [0.5, 1.0, 0.6],
+          "at": [0.652, 0.456, 0.298],
           "follow": true
          }
         ],
-        "place": [300, 860],
+        "place": [278, 547],
         "color": [255, 220, 120]
        }
       ]
      }
     },
     "label_place": [
-     [500, 400],
-     1
+     [512, 340],
+     -1
     ]
    },
    {
@@ -4228,18 +4228,18 @@
         "pins": [
          {
           "part": "Dorsal interossei muscles of hand.r",
-          "at": [0.5, 1.0, 0.4],
+          "at": [0.449, 0.741, 0.4],
           "follow": true
          }
         ],
-        "place": [740, 1150],
+        "place": [291, 1167],
         "color": [255, 220, 120]
        }
       ]
      }
     },
     "label_place": [
-     [500, 400],
+     [540, 340],
      1
     ]
    },
@@ -5477,18 +5477,18 @@
         "pins": [
          {
           "part": "Palmar interossei muscles.r",
-          "at": [0.5, 0.0, 0.5],
+          "at": [0.351, 0.695, 0.568],
           "follow": true
          }
         ],
-        "place": [330, 1100],
+        "place": [733, 449],
         "color": [255, 220, 120]
        }
       ]
      }
     },
     "label_place": [
-     [500, 400],
+     [500, 340],
      1
     ]
    }
