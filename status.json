@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-25T19:25:32+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51836118172",
+ "generated_at": "2026-12-25T20:57:19+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51846908455",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -570,10 +570,10 @@
   }
  ],
  "metrics": {
-  "updated_at": "2026-12-25T17:57:27Z",
+  "updated_at": "2026-12-25T20:57:18Z",
   "totals": {
-   "views": 9045925,
-   "reactions": 393333,
+   "views": 9046503,
+   "reactions": 393346,
    "comments": 9678,
    "shares": 47349,
    "saves": 31261
@@ -596,7 +596,7 @@
    {
     "platform": "youtube",
     "posts": 146,
-    "views": 76269,
+    "views": 76847,
     "watched": null,
     "watch_samples": 0
    }
