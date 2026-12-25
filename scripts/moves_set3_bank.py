@@ -221,10 +221,42 @@ BLADE_SOFT = {UTRAP: 0.045}  # the upper trapezius bends over a longer stretch (
 # at the acromion on the upward turn)
 
 
-def blade_show(stops, scalar, peak, orient, muscles, notes, box, focus, zoom=0.85, chart_t=2.4, ghost=(), bones=None):
+PROT_LIFT = 0.015  # metres the blade lifts off the ribs at full protraction (fmt-types-86's rig let it sink into them,
+# Dec 25 review: the serratus and rib ends showed through its back)
+DEPR_LIFT = 0.006  # and at full depression (the ribs ran into it a little as it dropped)
+LIFT_DIR = np.array([-0.78, 0.62, 0.0]) / np.linalg.norm([-0.78, 0.62, 0.0])  # out of the rib cage, at the blade
+
+
+def lifted_girdle(p, lift=PROT_LIFT):
+    """value_b_bank.girdle with the blade (and the arm on it) lifted out of the rib cage as it protracts, so it rides
+    over the ribs and the serratus instead of through them; the collarbone re-aims at the lifted acromion."""
+    from value_b_bank import AC as G_AC, SC as G_SC, about as ab, at as at_, girdle
+    g = girdle(p)
+    d = (lift * max(0.0, p.get("prot", 0.0)) / 24 + DEPR_LIFT * max(0.0, -p.get("elev", 0.0)) / 12) * LIFT_DIR
+    t = np.eye(4)
+    t[:3, 3] = d
+    a0 = at_(g["blade"], G_AC)
+    u, v = a0 - G_SC, a0 + d - G_SC
+    u, v = u / np.linalg.norm(u), v / np.linalg.norm(v)
+    ax, c = np.cross(u, v), float(u @ v)
+    k = np.array([[0, -ax[2], ax[1]], [ax[2], 0, -ax[0]], [-ax[1], ax[0], 0]])
+    r = np.eye(3) + k + k @ k / (1 + c)
+    return {"clav": ab(G_SC, r) @ g["clav"], "blade": t @ g["blade"], "arm": t @ g["arm"]}
+
+
+def lifted_moves(stops):
+    from value_b_bank import AC as G_AC, ARM_FRAME, GH as G_GH, SC as G_SC, move
+    return [move(["Clavicle.r"], lambda q: lifted_girdle(q)["clav"], G_SC, stops),
+            move(["Scapula.r"], lambda q: lifted_girdle(q)["blade"], G_AC, stops),
+            move(["Humerus.r"], lambda q: lifted_girdle(q)["arm"], G_GH, stops, frame=ARM_FRAME)]
+
+
+def blade_show(stops, scalar, peak, orient, muscles, notes, box, focus, zoom=0.85, chart_t=2.4, ghost=(), bones=None,
+               lifted=False):
     """One shoulder blade movement: the girdle moving (fmt-types-86's rig), its main movers lit and skinned."""
     s = {"model": "scapula_mm", "parts": [*(bones or BACK_BONES), *GIRDLE_BONES, *muscles], "orient": list(orient), "frame": box,
-         "moves": girdle_moves(stops, arm_parts=("Humerus",)), "pin": pt("Scapula.r", [0.45, 1.0, 0.45]),
+         "moves": lifted_moves(stops),  # = girdle_moves, plus the lift off the ribs when protracted or depressed
+         "pin": pt("Scapula.r", [0.45, 1.0, 0.45]),
          "focus": xyz(focus), "zoom": zoom, "chart_t": chart_t, "clear_parts": ["Scapula.r", "Clavicle.r"],
          "skins": [{"part": m, "bones": BLADE_SKIN[m], "soft": BLADE_SOFT.get(m, 0.025)} for m in muscles],
          "organ": {"tissue": tissue(muscles), "glow": [glow_keys(muscles, scalar, peak)], "notes": list(notes)}}
@@ -243,7 +275,8 @@ G_OVER = [[-0.3, -0.02, 1.15], [0.04, 0.14, 1.7]]
 G_NECK = [[-0.2, -0.04, 1.28], [0.04, 0.12, 1.66]]  # the shrug: the neck and shoulder only (the whole rib cage dwarfed it)
 NECK_BONES = [b for b in BACK_BONES if not b.endswith(" rib.r")
               and not any(b == f"Vertebra T{i}" for i in range(7, 13))] + ["First rib.r", "Second rib.r", "Third rib.r"]
-ELEV, DEPR, PROT, RETR, TIPPED = {"elev": 18}, {"elev": -12}, {"prot": 24}, {"prot": -15}, {"up": 26, "arm": 56}
+ELEV, DEPR, PROT, RETR, TIPPED = {"elev": 18}, {"elev": -8}, {"prot": 24}, {"prot": -10}, {"up": 26, "arm": 56}  # (depression
+# and retraction a little smaller: past these the first rib met the collarbone and the rhomboid minor the blade)
 ST_ELEV, SC_ELEV = girdle_swings(REST_G := {}, ELEV, (1.0, 4.2))
 ST_DEPR, SC_DEPR = girdle_swings({"elev": 8}, DEPR, (1.0, 4.0))  # from a little raised: the drop reads (muted test)
 ST_PROT, SC_PROT = girdle_swings(REST_G, PROT, (1.0, 4.2))
@@ -261,10 +294,10 @@ BLADE_SHOWS = {
                              [note("LOWER\nTRAPEZIUS", ["L4", "END"], on(LTRAP, [0.707, 0.72, 0.725]), [646, 547], CREAM)],
                              G_BOX, (-0.07, 0.08, 1.33)),
     "protraction": blade_show(ST_PROT, SC_PROT, 100, view(150, 55), [SERR],  # from behind and above: the slide round the ribs
-                              [note("SERRATUS\nANTERIOR", ["L3", "END"], on(SERR, [0.652, 0.879, 0.606]), [746, 547], CREAM)],
+                              [note("SERRATUS\nANTERIOR", ["L3", "END"], on(SERR, [0.596, 0.632, 0.883]), [746, 547], CREAM)],
                               G_BOX, (-0.1, 0.04, 1.33)),
     "retraction": blade_show(ST_RETR, SC_RETR, 100, view(180, 35), [*RHOMB, MTRAP],
-                             [note("RHOMBOIDS", ["L3", "END"], on(RMAJ, [0.516, 0.754, 0.437]), [729, 545], CREAM),
+                             [note("RHOMBOIDS", ["L3", "END"], on(RMAJ, [0.582, 0.729, 0.453]), [729, 545], CREAM),
                               note("MIDDLE\nTRAPEZIUS", ["L4", "END"], on(MTRAP, [0.739, 0.794, 0.531]), [626, 427], BLUE)],
                              G_BOX, (-0.06, 0.09, 1.36)),
     "upward": blade_show(ST_UP, SC_UP, 100, view(172, 5), [UTRAP, LTRAP, SERR],
@@ -406,7 +439,8 @@ def jaw_show(stops, scalar, orient, lit, notes, zoom=0.9, chart_t=2.4, box=None,
     return s
 
 
-OPEN, SHUT, FWD_J, LEFT = {"open": 24}, {}, {"fwd": 0.009}, {"side": 9}
+OPEN, SHUT, FWD_J, LEFT = {"open": 24}, {}, {"fwd": 0.009, "open": 5}, {"side": 9, "open": 4}  # (protrusion drops
+# the jaw a little so the lower teeth clear the upper ones; with the teeth shut they ran into each other)
 T_J = (1.0, 4.0)
 JAW_SIDE = view(90, 5)          # from the right side
 JAW_SEE = view(75, -12)
@@ -513,13 +547,18 @@ FJ = {"second": [(-0.2962, -0.0377, 0.7686), (-0.3095, -0.0543, 0.7346), (-0.316
 FJ = {f: [np.array(v) for v in vs] for f, vs in FJ.items()}
 FBONES = {f: [f"{k} phalanx of {f} finger of hand.r" for k in ("Proximal", "Middle", "Distal")] for f in FINGERS4}
 SPREAD = {"second": -1.0, "third": 0.0, "fourth": 0.7, "fifth": 1.3}  # each finger's share of a spread (the middle finger stays)
+# where each knuckle turns: inside the head of the bone before it (turned about the gap, the next bone's base sank into
+# that head in a fist), 4 / 3 / 2 mm back from the gap along the finger
+FJP = {f: [j - (FJ[f][1] - FJ[f][0]) / np.linalg.norm(FJ[f][1] - FJ[f][0]) * 0.006 if i == 0 else
+           j - (FJ[f][i + 1] - FJ[f][i - 1]) / np.linalg.norm(FJ[f][i + 1] - FJ[f][i - 1]) * (0.0045 if i == 1 else 0.003)
+           for i, j in enumerate(FJ[f][:3])] for f in FINGERS4}
 
 
 def finger_pose(p):
     """4x4 poses of every finger bone for {"m", "p", "d": degrees of bend at the three knuckles, "s": degrees of spread}."""
     out = {}
     for f in FINGERS4:
-        mcp, pip, dip, _ = FJ[f]
+        mcp, pip, dip = FJP[f]
         a = _about(mcp, _rot(PALM_N, SPREAD[f] * p.get("s", 0)) @ _rot(FX, p.get("m", 0)))
         b = a @ _about(pip, _rot(FX, p.get("p", 0)))
         c = b @ _about(dip, _rot(FX, p.get("d", 0)))
@@ -531,7 +570,7 @@ def finger_moves(stops):
     from value_b_bank import keys_for
     moves = []
     for f in FINGERS4:
-        for bone, piv in zip(FBONES[f], FJ[f][:3]):
+        for bone, piv in zip(FBONES[f], FJP[f]):
             moves.append({"parts": [bone], "pivot": xyz(piv),
                           "keys": keys_for(lambda q, bone=bone: finger_pose(q)[bone], stops, piv)})
     return moves
@@ -554,7 +593,7 @@ def finger_show(stops, scalar, orient, muscles, notes, zoom=0.9, chart_t=2.4, bo
 
 
 STRAIGHT = {"m": -8, "p": -14, "d": -8}
-FIST = {"m": 62, "p": 78, "d": 45}
+FIST = {"m": 58, "p": 74, "d": 42}
 SPREAD_OUT = {**STRAIGHT, "s": 18}
 T_F = (1.0, 4.2)
 F_SIDE = view(-75, 10)     # from the little finger's side, a little from the front: the fingers curl in profile
@@ -568,7 +607,7 @@ PI_BOX = [[-0.27, -0.08, 0.73], [-0.222, -0.015, 0.845]]
 FINGER_SHOWS = {
     "flexion": slide(finger_show(swings(STRAIGHT, FIST, T_F), scalar_swings(0, 100, T_F), F_SIDE, [*FDS, FDP],
                                  [note("FLEXOR\nDIGITORUM\nSUPERFICIALIS", ["L3", "END"], on(FDS[0], [0.41, 0.343, 0.338]), [640, 469], CREAM),
-                                  note("FLEXOR\nDIGITORUM\nPROFUNDUS", ["L3+0.6", "END"], on(FDP, [0.63, 0.457, 0.316]), [419, 669], BLUE)]),
+                                  note("FLEXOR\nDIGITORUM\nPROFUNDUS", ["L3+0.6", "END"], on(FDP, [0.63, 0.457, 0.316]), [399, 669], BLUE)]),
                      -75, 0.045),
     "extension": finger_show(swings(FIST, STRAIGHT, T_F), scalar_swings(100, 0, T_F), F_BACK, [EDC],
                              [note("EXTENSOR\nDIGITORUM", ["L3", "END"], on(EDC, [0.652, 0.456, 0.298]), [278, 547], CREAM)]),

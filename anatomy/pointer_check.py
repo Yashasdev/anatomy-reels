@@ -2,7 +2,7 @@
 crosses another label (Dec 25, 2026, after the fmt-types-174 review: a SERRATUS ANTERIOR dot sat on bare shoulder
 blade, a LEVATOR SCAPULAE dot on the trapezius above it, and that line ran through the UPPER TRAPEZIUS box).
 
-    python -m anatomy.studio lock -- python -m anatomy.pointer_check ID [ID ...] [--suggest]   (Blender: through the lock)
+    python -m anatomy.studio lock -- python -m anatomy.pointer_check ID [ID ...] [--suggest] [--overlap] [--whole]  (lock)
 
 For each note, at the first and last frame of its window and every ~0.25 s between (the real voice's timing, as the
 render, so every movement's peak under the label is sampled), Blender
@@ -14,7 +14,9 @@ of a neighbouring muscle fails) and at most 2 on anything more than 2 mm in fron
 onto the bone behind it). That also catches a pin on a muscle hidden behind bone. Then, on
 the label layout (1080 x 1920), no note's leader may cross another note's box or the yellow movement label, and the
 yellow label's leader may not cross a note's box. Prints one line per check and exits 1 if any fails; writes
-<work>/pointer_check.json. --suggest also scores a spread of each pinned muscle's vertices and proposes, per note,
+<work>/pointer_check.json. --overlap also looks for poke-through: something that sat behind a moving bone when its
+shot began showing in front of it later (a blade sinking into the ribs). --whole flags frames where a lit muscle shows
+as two or more pieces with bone between (a muscle passing behind a bone it should cover). --suggest also scores a spread of each pinned muscle's vertices and proposes, per note,
 the part-box fractions ("at") of the most central one that passes the check at all three frames.
 """
 from __future__ import annotations
@@ -31,6 +33,10 @@ from PIL import Image, ImageDraw
 from . import types as T
 
 LAST_SUGGEST: list[dict] = []
+OVERLAP = [False]
+WHOLE = [False]
+LAST_WHOLE: list[dict] = []
+LAST_OVERLAP: list[dict] = []
 SAFE = (60, 1020, 200, 1280)  # where a dot may sit on the 1080 x 1920 frame (off the edges, above the captions)
 WATERMARK = (95, 0, 215, 318)  # the ANATOMY ACE mark's hairline and name (anatomy/types.py watermark), with a margin
 CHECK = r'''
@@ -136,6 +142,160 @@ for _k in sorted(_pick):
                                and _rd[i + 1] < _rd[0] - 0.002 * _sh.scale for i, h in enumerate(_hs[1:]))
                     if _hs[0] is _mo and _mus <= 2 and _blk <= 2:  # the check's rule
                         _seen["ok"][_vi] = _seen["ok"].get(_vi, 0) + 1
+# --- poke-through (spec "overlap"): something that sat BEHIND a moving bone when its shot began must not come out in
+# front of it later (the 174 review: the blade sank into the ribs and the serratus and rib ends showed through it).
+# At the shot's start, camera rays to ~300 points spread over each moving bone (those facing the camera) record what
+# lies behind each point; every ~0.25 s after, an object hit IN FRONT of points it sat behind is reported when it
+# covers 10% or more of the bone's facing points (smaller shares are joints sliding past each other).
+_over = []
+
+
+def _all_hits(_dg, _origin, _target, _ghost, _far):
+    """Every visible object along the ray up to distance _far, nearest first."""
+    _d = _target - _origin
+    _d.normalize()
+    _o, _out = _origin.copy(), []
+    for _ in range(120):
+        _ok, _loc, _nrm, _idx, _hobj, _m = scene.ray_cast(_dg, _o, _d)
+        if not _ok or (_loc - _origin).length > _far:
+            break
+        _orig = getattr(_hobj, "original", _hobj)
+        if not (_orig.hide_render or _orig in _ghost or _orig.name.startswith("Cross Section") or _orig.type != "MESH"):
+            if not _out or _out[-1][0] is not _orig:
+                _out.append((_orig, (_loc - _origin).length))
+        _o = _loc + _d * 1e-5
+    return _out
+
+
+if spec.get("overlap"):
+    from mathutils.bvhtree import BVHTree as _BVH
+    _shots = {}
+    for _k in sorted(pins):
+        _it = pins[_k]
+        if "grid" in _it or _it.get("small"):
+            continue
+        _shots.setdefault(_it["show"], []).append(_k)
+    for _show, _ks in _shots.items():
+        _sh = SHOWN[_show]
+        _ghost = {_sh.parts[g] for g in _sh.s.get("ghost", []) if g in _sh.parts}
+        _by_obj = {o: n for n, o in _sh.parts.items()}
+        _grp = {n: g for n, g in _sh.group_of.items()}
+        _bones = [n for mv in _sh.moves for n in mv["parts"] if n in _sh.parts and kind_of(n) == "bone"]
+        _base = {}
+        for _k in _ks[3::8]:
+            scene.frame_set(_k)
+            _dg = bpy.context.evaluated_depsgraph_get()
+            for _b in _bones:
+                _mo = _sh.parts[_b]
+                if _mo.hide_render:
+                    continue
+                _tree = _BVH.FromObject(_mo, _dg)
+                _inv = _mo.matrix_world.inverted()
+                for _on, _oo in _sh.parts.items():  # parts that move apart from this bone (not its own rigid group)
+                    if _oo is _mo or _oo.hide_render or _oo in _ghost or _grp.get(_on) == _grp.get(_b) and _on not in \
+                            {sk["part"] for sk in _sh.s.get("skins", [])} | {sp["part"] for sp in _sh.s.get("spans", [])}:
+                        continue
+                    _ev = _oo.evaluated_get(_dg).data.vertices
+                    _step = max(1, len(_ev) // 300)
+                    _inside, _n = 0, 0
+                    for _vi in range(0, len(_ev), _step):
+                        _q = _inv @ (_oo.matrix_world @ _ev[_vi].co)
+                        _n += 1
+                        _hits, _o = 0, _q.copy()
+                        for _ in range(24):  # ray parity along +x: an odd count of surface crossings = inside
+                            _loc, _nrm, _idx, _dd = _tree.ray_cast(_o, Vector((1, 0, 0)))
+                            if _loc is None:
+                                break
+                            _hits += 1
+                            _o = _loc + Vector((1e-6, 0, 0))
+                        _inside += _hits % 2
+                    _key = (_b, _on)
+                    if _key not in _base:
+                        _base[_key] = _inside
+                        continue
+                    if _inside - _base[_key] >= 8 and (_inside - _base[_key]) / max(1, _n) >= 0.03:
+                        _over.append({"frame": _k, "show": _show, "bone": _b, "in_front": _on,
+                                      "share": round((_inside - _base[_key]) / max(1, _n), 2), "at_start": _base[_key]})
+(out / "overlap.json").write_text(_json.dumps(_over))
+# --- whole (spec "whole"): each lit muscle must stay ONE visible piece from the camera (the 172 review: the
+# subscapularis passed behind the scapula's neck and showed as two pieces with bare bone between). Every ~0.25 s of
+# each type, rays on a 10 px grid over the muscle's projected box mark where it is seen first (1) and where a bone in
+# front hides it (2); two or more seen pieces (each 6+ cells and 4%+ of the seen area) that touch hidden cells are
+# reported for a look (a bone truly in front, like the coracoid, is fine).
+_whole = []
+if spec.get("whole"):
+    import numpy as _np
+    _fr = None
+    _shots = {}
+    for _k in sorted(pins):
+        _it = pins[_k]
+        if "grid" in _it or _it.get("small"):
+            continue
+        _shots.setdefault(_it["show"], []).append(_k)
+    for _show, _ks in _shots.items():
+        _sh = SHOWN[_show]
+        _ghost = {_sh.parts[g] for g in _sh.s.get("ghost", []) if g in _sh.parts}
+        _lit = [n for g in (_sh.s.get("organ") or {}).get("glow", []) for n in g.get("parts", []) if n in _sh.parts]
+        for _k in _ks[3:-6:8]:
+            scene.frame_set(_k)
+            _dg = bpy.context.evaluated_depsgraph_get()
+            _origin = cam.matrix_world.translation.copy()
+            _mw = cam.matrix_world
+            _vf = cam.data.view_frame(scene=scene)  # camera-local corners: [top right, bottom right, bottom left, top left]
+            _x0, _x1 = min(v.x for v in _vf), max(v.x for v in _vf)
+            _y0, _y1 = min(v.y for v in _vf), max(v.y for v in _vf)
+            _z = _vf[0].z
+            for _m in _lit:
+                _mo = _sh.parts[_m]
+                if _mo.hide_render:
+                    continue
+                _ev = _mo.evaluated_get(_dg).data.vertices
+                _xy = [_onscreen(_mo.matrix_world @ _ev[i].co) for i in range(0, len(_ev), max(1, len(_ev) // 500))]
+                _xs = [max(0, min(1080, a)) for a, b in _xy]
+                _ys = [max(0, min(1920, b)) for a, b in _xy]
+                _gx = list(range(int(min(_xs)), int(max(_xs)) + 1, 10))
+                _gy = list(range(int(min(_ys)), int(max(_ys)) + 1, 10))
+                if len(_gx) < 3 or len(_gy) < 3:
+                    continue
+                _grid = _np.zeros((len(_gy), len(_gx)), int)
+                for _iy, _py in enumerate(_gy):
+                    for _ix, _px in enumerate(_gx):
+                        _q = Vector((_x0 + (_x1 - _x0) * _px / 1080, _y1 - (_y1 - _y0) * _py / 1920, _z))
+                        _hits = _all_hits(_dg, _origin, _mw @ _q, _ghost, 1e9)
+                        if not _hits:
+                            continue
+                        if _hits[0][0] is _mo:
+                            _grid[_iy, _ix] = 1
+                        elif kind_of(_by := getattr(_hits[0][0], "name", "").split(":", 1)[-1]) == "bone" and \
+                                any(h is _mo for h, _ in _hits[1:]):
+                            _grid[_iy, _ix] = 2
+                _lab = _np.zeros_like(_grid)
+                _sizes, _n = [], 0
+                for _iy in range(_grid.shape[0]):
+                    for _ix in range(_grid.shape[1]):
+                        if _grid[_iy, _ix] == 1 and not _lab[_iy, _ix]:
+                            _n += 1
+                            _st, _cnt, _touch = [(_iy, _ix)], 0, False
+                            _lab[_iy, _ix] = _n
+                            while _st:
+                                _a, _b = _st.pop()
+                                _cnt += 1
+                                for _da, _db in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                                    _c, _d = _a + _da, _b + _db
+                                    if 0 <= _c < _grid.shape[0] and 0 <= _d < _grid.shape[1]:
+                                        if _grid[_c, _d] == 1 and not _lab[_c, _d]:
+                                            _lab[_c, _d] = _n
+                                            _st.append((_c, _d))
+                                        elif _grid[_c, _d] == 2:
+                                            _touch = True
+                            _sizes.append((_cnt, _touch))
+                _tot = sum(c for c, _ in _sizes)
+                _big = [c for c, t in _sizes if c >= 6 and c >= 0.04 * _tot and t]
+                if len(_big) >= 2:
+                    _whole.append({"frame": _k, "show": _show, "muscle": _m, "pieces": sorted(_big, reverse=True),
+                                   "hidden_cells": int((_grid == 2).sum())})
+(out / "whole.json").write_text(_json.dumps(_whole))
+
 _sug = []
 for (_show, _text, _j), _c in _cands.items():
     _sh = SHOWN[_show]
@@ -274,6 +434,8 @@ def check(q: dict, suggest: bool = False) -> tuple[list[dict], list[dict]]:
     patched = work / "types_scene_check.py"
     patched.write_text(text.split(cut)[0] + CHECK)
     spec["suggest"] = suggest
+    spec["overlap"] = OVERLAP[0]
+    spec["whole"] = WHOLE[0]
     r = subprocess.run([T.blender(), "-b", "--factory-startup", "-t", "6", "--python", str(patched), "--",
                         json.dumps(spec)], capture_output=True, text=True)
     res = work / "frames" / "pointer_check.json"
@@ -297,6 +459,10 @@ def check(q: dict, suggest: bool = False) -> tuple[list[dict], list[dict]]:
     crossings = layout_checks(q, json.loads((work / "frames" / "anchors.json").read_text()))
     for c in crossings:
         c["video_s"] = round(c["frame"] / T.FPS, 2)
+    wh = work / "frames" / "whole.json"
+    LAST_WHOLE[:] = json.loads(wh.read_text()) if wh.exists() else []
+    ov = work / "frames" / "overlap.json"
+    LAST_OVERLAP[:] = json.loads(ov.read_text()) if ov.exists() else []
     sug = work / "frames" / "suggest.json"
     sugg = json.loads(sug.read_text()) if sug.exists() else []
     LAST_SUGGEST[:] = sugg
@@ -308,6 +474,8 @@ def check(q: dict, suggest: bool = False) -> tuple[list[dict], list[dict]]:
 
 def main(args: list[str]) -> int:
     suggest = "--suggest" in args
+    OVERLAP[0] = "--overlap" in args
+    WHOLE[0] = "--whole" in args
     ids = [a for a in args if not a.startswith("--")]
     bad = 0
     for qid in ids:
@@ -325,6 +493,24 @@ def main(args: list[str]) -> int:
                   f"{c['crosses'].replace(chr(10), ' ')}")
         if not crossings:
             print(f"ok   {qid} no pointer line crosses another label")
+        if OVERLAP[0]:
+            seen = set()
+            for o in LAST_OVERLAP:
+                key = (o["show"], o["bone"], o["in_front"])
+                bad += key not in seen
+                if key not in seen:
+                    print(f"FAIL {qid} {o['frame'] / T.FPS:6.2f}s {o['show']:12s} poke-through: {o['in_front']} runs into "
+                          f"{o['bone']} ({o['share']:.0%} more of its points inside the bone than at the shot's start)")
+                seen.add(key)
+            if not LAST_OVERLAP:
+                print(f"ok   {qid} no poke-through")
+        if WHOLE[0]:
+            for o in LAST_WHOLE:
+                bad += 1
+                print(f"LOOK {qid} {o['frame'] / T.FPS:6.2f}s {o['show']:12s} {o['muscle']} shows in {len(o['pieces'])} pieces "
+                      f"{o['pieces']} with {o['hidden_cells']} grid cells of it hidden behind bone")
+            if not LAST_WHOLE:
+                print(f"ok   {qid} every lit muscle stays one visible piece")
         if suggest:
             for sg in LAST_SUGGEST:
                 print(f"suggest {qid} {sg['show']:12s} {sg['note'].replace(chr(10), ' '):34s} {sg['part']} at {sg['at']} "
