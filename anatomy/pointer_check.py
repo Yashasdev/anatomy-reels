@@ -143,7 +143,7 @@ def words(text: str) -> set[str]:
 
 
 ALIAS = {"scm": ["sternocleidomastoid"], "hamstrings": ["biceps femoris", "semitendinosus", "semimembranosus"],
-         "quadriceps": ["rectus femoris", "vastus"]}  # group names and abbreviations a note may use
+         "quadriceps": ["rectus femoris", "vastus"], "erector": ["longissimus", "iliocostalis", "spinalis"]}  # group names and abbreviations a note may use
 
 
 def hit_ok(note: str, want: str | None, hit: str | None) -> bool:

@@ -19,7 +19,9 @@ Adding a joint: extract its model (MOVES in scripts/extract_organ.py), write its
 (swings() for the timing, view() for the camera, span() to hook each muscle, slide() to make room for the labels), give
 every shot a label place on empty background, then types_of(), item(), hook_copies() and a line in ITEMS. Keep the shot's
 "zoom" at 0.8 or more, or the push-in cuts the moving end off. A muscle whose bone turns under it needs swing_groups(), or
-it folds. A note's pin stays with the resting pose, so on a part that travels give the point where it ends up (BICEPS_PIN).
+it folds. A note's pin stays with the resting pose, so on a part that travels give the point where it ends up (BICEPS_PIN), or
+pin it on the muscle with follow=True. Check every dot with anatomy.pointer_check before queuing (Dec 25: 165-168 had
+dots on the wrong structure); its --suggest gives a visible spot.
 
 Body coordinates (z up, -y front, the right side at -x), as fmt-types-148. Points were read from the extracted meshes
 (Blender, Dec 23, under the studio lock).
@@ -502,7 +504,7 @@ ANKLE_PLANT = slide(ankle_show([FEMUR, *SHIN], view(-108, 4), [[-0.16, -0.17, -0
                           *swing_groups(*CALF_ENDS, lambda t: about(TROCH, rot(ANKLE_AX, -track(t, A_PLANT))), A_PLANT[-1][0])],
                          [*GASTROC, SOLEUS, ACHILLES], shifted(A_PLANT, 12), 57,
                          [note("GASTROCNEMIUS", ["L4", "END"], pt(GASTROC[0], [1.0, 0.7, 0.4]), [332, 420], CREAM),
-                          note("SOLEUS", ["L4+0.6", "END"], pt(SOLEUS, [1.0, 0.5, 0.35]), [332, 560], BLUE)],
+                          note("SOLEUS", ["L4+0.6", "END"], pt(SOLEUS, [0.75, 0.402, 0.349], follow=True), [332, 560], BLUE)],
                          xyz((-0.0664, 0.0221, 0.1234)), xyz((-0.09, -0.03, 0.2)), 1.0,
                          spans=[span(m, *CALF_ENDS, 2, 3) for m in [*GASTROC, SOLEUS, ACHILLES]]), -108, 0.03)
 
@@ -512,7 +514,7 @@ A_INV = swings(-6, 36, (1.0, 4.4))
 ROLL, ROLL_VIEW = [p for p in FOOT if p != "Talus.r"], view(8, -7)
 ANKLE_INV = slide(ankle_show(SHIN, ROLL_VIEW, FRONT_BOX,
                        [turn(ROLL, SUBTALAR, SUB_AX, A_INV)], [TIBP], shifted(A_INV, -6), 42,
-                       [note("TIBIALIS\nPOSTERIOR", ["L3", "END"], pt(TIBP, [0.2, 0.0, 0.6]), [768, 580], CREAM)],
+                       [note("TIBIALIS\nPOSTERIOR", ["L3", "END"], pt(TIBP, [0.091, 0.839, 0.773], follow=True), [768, 580], CREAM)],
                        xyz((-0.0939, 0.0247, 0.3192)), xyz((-0.09, 0.0, 0.2)), 0.95,
                        spans=[span(TIBP, (-0.055, 0.053, 0.082), (-0.058, 0.012, 0.055), 0, 1)]), 8, -0.02)
 A_EV = swings(30, -22, (1.1, 4.8))
@@ -544,7 +546,7 @@ ANKLE_DOWN = slide(ankle_show(SHIN, view(-98, -3), [[-0.16, -0.17, -0.02], [-0.0
                         [turn([TOE1], MTP, TOE_AX, flipped(A_DOWN)),
                          {"parts": [TOE2], "pivot": xyz(IP), "keys": keys_t(toe_tip, A_DOWN[-1][0], IP, np.eye(3))}],
                         [FHL], shifted(A_DOWN, 20), 55,
-                        [note("FLEXOR\nHALLUCIS LONGUS", ["L3", "END"], pt(FHL, [1.0, 0.8, 0.6]), [318, 520], CREAM)],
+                        [note("FLEXOR\nHALLUCIS LONGUS", ["L3", "END"], pt(FHL, [0.458, 0.962, 0.554], follow=True), [318, 520], CREAM)],
                         xyz((-0.073, -0.088, 0.02)), xyz((-0.09, -0.045, 0.12)), 0.78,
                         spans=[span(FHL, (-0.072, -0.068, 0.012), (-0.08, -0.114, 0.012), 0, 2)]), -98, 0.0)
 
@@ -734,12 +736,13 @@ BRAD_PIN = (np.array(ELBOW_ENDS[BRAD][0]) + BRAD_END[:3]) / 2
 
 def curl(muscles, pts, palm, text, since, pin, x):
     return slide(elbow_show(view(52, 5), muscles, pts, palm, shifted(pts, 15), 80,
-                            [note(text, [since, "END"], xyz(pin), [x, 470], CREAM)], ELBOW_PIN, ELBOW_AIM, 1.05), 52, -0.02)
+                            [note(text, [since, "END"], pin if isinstance(pin, dict) else xyz(pin), [x, 470], CREAM)],
+                            ELBOW_PIN, ELBOW_AIM, 1.05), 52, -0.02)
 
 
 ELBOW_UP = curl(BICEPS, E_UP, PALM_UP, "BICEPS", "L3", (-0.2, -0.01, 1.24), 770)
 ELBOW_DOWN = curl([BRACH], E_UP, PALM_DOWN, "BRACHIALIS", "L3", (-0.215, 0.015, 1.17), 735)
-ELBOW_THUMB = curl([BRAD], E_THUMB, THUMB_UP, "BRACHIORADIALIS", "L3+1.0", BRAD_PIN, 665)
+ELBOW_THUMB = curl([BRAD], E_THUMB, THUMB_UP, "BRACHIORADIALIS", "L3+1.0", pt(BRAD, [0.381, 0.622, 0.562], follow=True), 665)
 E_EXT = swings(100, 5, (1.6, 5.4), out=1.3)
 ELBOW_EXT = elbow_show(view(118, 5), [*TRI, ANC], E_EXT, THUMB_UP, shifted(E_EXT, 100), 95,
                        [note("TRICEPS", ["L3", "END"], xyz((-0.21, 0.08, 1.22)), [775, 470], CREAM),
@@ -912,16 +915,16 @@ TRUNK_FLEX = slide(trunk_show(view(62, 4), FLEX, TRUNK_BEND, RECTUS, T_FLEX,
                               xyz((-0.04, -0.09, 0.95)), xyz((0, 0, 1.13)), 1.25), 62, -0.06)
 T_EXT = swings(38, -22, (1.4, 5.0))
 TRUNK_EXT = trunk_show(view(125, 4), FLEX, TRUNK_BEND, ERECTOR, T_EXT,
-                       [note("ERECTOR\nSPINAE", ["L3", "END"], xyz((-0.03, 0.085, 1.05)), [250, 1080], CREAM)],
+                       [note("ERECTOR\nSPINAE", ["L3", "END"], pt("Longissimus thoracis muscle.r", [0.459, 0.859, 0.663], follow=True), [250, 1080], CREAM)],
                        xyz((-0.03, 0.085, 1.0)), xyz((0, 0, 1.13)), 1.25)
 T_SIDE = swings(8, -27, (1.4, 5.0))
 TRUNK_SIDE = slide(trunk_show(view(180, 4), Y, TRUNK_BEND, [EXT_OBL, *QUADLUMB], T_SIDE,
-                              [note("EXTERNAL\nOBLIQUE", ["L3", "END"], xyz((-0.12, 0.02, 1.06)), [755, 900], CREAM),
+                              [note("EXTERNAL\nOBLIQUE", ["L3", "END"], pt("External abdominal oblique muscle.r", [0.24, 0.85, 0.493], follow=True), [755, 900], CREAM),
                                note("QUADRATUS\nLUMBORUM", ["L4", "END"], xyz((-0.05, 0.05, 1.03)), [740, 1080], BLUE)],
                               xyz((-0.05, 0.05, 0.98)), xyz((0, 0, 1.13)), 1.25), 180, -0.06)
 T_TURN = swings(-8, 30, (1.4, 5.0))
 TRUNK_TURNS = trunk_show(view(15, 4), LEFT, TRUNK_TURN, [EXT_OBL, INT_OBL], T_TURN,
-                         [note("EXTERNAL\nOBLIQUE", ["L4", "END"], xyz((-0.1, -0.07, 1.08)), [264, 1080], CREAM),
+                         [note("EXTERNAL\nOBLIQUE", ["L4", "END"], pt("External abdominal oblique muscle.r", [0.497, 0.185, 0.467], follow=True), [264, 1080], CREAM),
                           note("INTERNAL\nOBLIQUE", ["L4+0.9", "END"], xyz((0.09, -0.08, 1.0)), [755, 1080], BLUE)],
                          xyz((-0.06, -0.1, 1.0)), xyz((0, 0, 1.13)), 1.25)
 

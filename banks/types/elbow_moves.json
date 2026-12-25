@@ -2551,7 +2551,9 @@
         ],
         "pins": [
          {
-          "xyz": [-0.2043, -0.0721, 1.2021]
+          "part": "Brachioradialis muscle.r",
+          "at": [0.381, 0.622, 0.562],
+          "follow": true
          }
         ],
         "place": [665, 470],
