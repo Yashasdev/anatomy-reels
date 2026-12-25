@@ -32,6 +32,7 @@ from . import types as T
 
 LAST_SUGGEST: list[dict] = []
 SAFE = (60, 1020, 200, 1280)  # where a dot may sit on the 1080 x 1920 frame (off the edges, above the captions)
+WATERMARK = (95, 0, 215, 318)  # the ANATOMY ACE mark's hairline and name (anatomy/types.py watermark), with a margin
 CHECK = r'''
 # --- pointer check (anatomy/pointer_check.py): replaces the render
 import json as _json
@@ -228,6 +229,12 @@ def layout_checks(q: dict, anchors: dict) -> list[dict]:
             for px, py in n.get("xy", []):
                 ex, ey = min(max(px, bx[0]), bx[2]), min(max(py, bx[1]), bx[3])
                 lines.append((n["text"], (ex, ey), (px, py)))
+        for n, bx in zip(ns, boxes):  # nothing over the ANATOMY ACE mark (its hairline and name, top left)
+            if not (bx[2] < WATERMARK[0] or bx[0] > WATERMARK[2] or bx[3] < WATERMARK[1] or bx[1] > WATERMARK[3]):
+                key = (a["label"], n["text"], "watermark")
+                if key not in seen:
+                    seen.add(key)
+                    out.append({"frame": int(k), "show": a["label"], "line": n["text"], "crosses": "the ANATOMY ACE mark"})
         place = places[a["label"]]
         lab = None
         if place:
@@ -235,6 +242,11 @@ def layout_checks(q: dict, anchors: dict) -> list[dict]:
             w = d.textlength(labels[a["label"]], font=T.LABEL(74))
             lab = (elx + 6, ely - 78, elx + 6 + w, ely - 6) if side > 0 else (elx - 6 - w, ely - 78, elx - 6, ely - 6)
             lines.append(("(movement label)", tuple(a["xy"]), (elx, ely)))
+        if lab and not (lab[2] < WATERMARK[0] or lab[0] > WATERMARK[2] or lab[3] < WATERMARK[1] or lab[1] > WATERMARK[3]):
+            key = (a["label"], "label", "watermark")
+            if key not in seen:
+                seen.add(key)
+                out.append({"frame": int(k), "show": a["label"], "line": labels[a["label"]], "crosses": "the ANATOMY ACE mark"})
         for who, p0, p1 in lines:
             for n, bx in zip(ns, boxes):
                 if n["text"] == who:
