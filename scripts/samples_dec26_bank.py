@@ -22,11 +22,13 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from exp_habits_bank import CREAM, note  # noqa: E402
 from joints_shoulder_bank import BLUE, hook_copies  # noqa: E402
-from moves_sequels_bank import TAIL, glow_keys, nth, swings as scalar_swings, tissue, types_of, view  # noqa: E402
+from moves_sequels_bank import (CHEST, FLEX, LEFT, NECK_JOINTS, NECK_ROWS, NECK_TURN, NECK_BEND, SKULL, TAIL,  # noqa: E402
+                                TRUNK_BEND, TRUNK_JOINTS, TRUNK_ROWS, TRUNK_TURN, both, chain, glow_keys, move_show, nth,
+                                swings as scalar_swings, tissue, types_of, view)
 from moves_set3_bank import (BACK_BONES, BLADE_SKIN, BLADE_SOFT, LTRAP, PH_SERR, PH_TRAP, SERR, SPINE, UTRAP,  # noqa: E402
                              on)
 from thumb_moves_bank import swings  # noqa: E402
-from value_b_bank import ARM_FRAME, GH, N, SC, AC, about, compact, girdle, move, rot, xyz  # noqa: E402
+from value_b_bank import ARM_FRAME, GH, N, SC, AC, about, compact, girdle, keys_t, move, rot, track, xyz  # noqa: E402
 from writer_bank import BANK, CREDIT, pt  # noqa: E402
 
 # ==================================================================================================== fmt-types-177
@@ -196,7 +198,142 @@ LIFT_ITEM = {
 # shoulder (and the yellow "2/4 TO 90°") sits under the title (joints_shoulder_bank.hook_copies, as fmt-types-104/113)
 hook_copies(LIFT_ITEM, {"deltoid": (pt("Humerus.r", [0.5, 0.5, 0.15]), (-0.18, 0.05, 1.62), 1.0)}, True)
 
-ITEMS = [("arm_overhead", LIFT_ITEM)]
+
+# ==================================================================================================== fmt-types-178
+# The spine's 5 regions on "spine_mm" (scripts/extract_organ.py, Dec 26: skull, C1-L5 as separate bones, sacrum,
+# coccyx, ribs, sternum, hip bones; bones only). The neck and trunk chains are fmt-types-164/167's
+# (moves_sequels_bank.chain); here the whole body above a joint rides it, skull included.
+NECK_C = ["Atlas (C1)", "Axis (C2)", *[f"Vertebra C{i}" for i in range(3, 8)]]
+THORACIC = [f"Vertebra T{i}" for i in range(1, 13)]
+LUMBAR = [f"Vertebra L{i}" for i in range(1, 6)]
+PELVIS = ["Sacrum", "Coccyx", *both("Hip bone")]
+ALL_BONES = [*SKULL, *NECK_C, *CHEST, "Vertebra T11", "Vertebra T12", *both("Eleventh rib"), *both("Twelfth rib"),
+             *LUMBAR, *PELVIS]
+BODY_ROWS = [*TRUNK_ROWS[:-1], [*TRUNK_ROWS[-1], *NECK_C, *SKULL]]  # the top row: the ribcage, neck and skull as one
+NOD = [0, 0, 0, 0, 0, 0, 0, 1.0]  # "yes": the skull rocks on the atlas (the last joint of the neck chain)
+PH_PROM = "[vertebra prominens](vˈɜːɾᵻbɹə pɹˈɑːmᵻnənz)"
+PH_COCCYX = "[coccyx](kˈɑːksɪks)"
+PH_SACRUM = "[sacrum](sˈeɪkɹəm)"
+PH_THOR = "[thoracic](θɚɹˈæsɪk)"
+
+
+def rows_moves(rows, joints, motions, end):
+    return [{"parts": parts, "pivot": xyz(j), "keys": keys_t(m, end, j, np.eye(3))}
+            for parts, j, m in zip(rows, joints, motions)]
+
+
+def neck_motions(nod_pts, turn_pts):
+    """The neck chain turning (NECK_TURN: half of it between the atlas and the axis) and the skull nodding on the atlas,
+    both at once: one 4x4 per joint, for the bones above it."""
+    def above(k):
+        def motion(t):
+            m = np.eye(4)
+            for j, turn, nod in zip(NECK_JOINTS[:k + 1], NECK_TURN, NOD):
+                m = m @ about(j, rot(LEFT, turn * track(t, turn_pts)) @ rot(FLEX, nod * track(t, nod_pts)))
+            return m
+        return motion
+    return [above(k) for k in range(len(NECK_JOINTS))]
+
+
+def spine_show(orient, box, moves, lit, notes, pin, focus, zoom=0.85, chart_t=2.6, glow=None, clear=None):
+    """A spine shot: every bone shown, the region named lit red, its glow on from the event."""
+    glow = glow or [(0, 0), (0.6, 1), (60, 1)]
+    return move_show("spine_mm", ALL_BONES, orient, box, moves, lit, lit, glow, 1, notes, pin, focus, zoom, chart_t,
+                     clear_parts=clear or lit)
+
+
+NECK_BOX = [[-0.08, -0.1, 1.38], [0.08, 0.12, 1.72]]
+BUMP_BOX = [[-0.06, 0.0, 1.3], [0.06, 0.12, 1.62]]
+BUMP_FLEX = [(0, 0), (0.5, 0), (1.6, 30)]
+BUMP = spine_show(view(150, 10), BUMP_BOX, rows_moves(NECK_ROWS, NECK_JOINTS, chain(NECK_JOINTS, NECK_BEND, FLEX, BUMP_FLEX), 4.0),
+                  ["Vertebra C7"], [], pt("Vertebra C7", [0.5, 1.0, 0.5]), xyz((0, 0.06, 1.46)), zoom=0.8,
+                  clear=["Vertebra C7", *NECK_C, *SKULL])
+
+NECK_NOD = [(0, 0), (4.3, 0), (4.8, 16), (5.3, 0), (5.8, 16), (6.3, 0), (12.3, 0), (12.7, 16), (13.1, 0)]
+NECK_SHAKE = [(0, 0), (7.0, 0), (8.0, 55), (10.0, 55), (11.0, 0), (13.2, 0), (13.7, 45), (14.3, -45), (14.8, 0)]
+NECK = spine_show(view(115, 6), NECK_BOX,
+                  rows_moves(NECK_ROWS, NECK_JOINTS, neck_motions(NECK_NOD, NECK_SHAKE), 15.0), NECK_C,
+                  [note("ATLAS (C1)", ["L3", "END"], pt("Atlas (C1)", [0.2, 0.5, 0.5]), [300, 700], CREAM),
+                   note("AXIS (C2)", ["L4", "END"], pt("Axis (C2)", [0.3, 0.4, 0.4]), [300, 900], BLUE)],
+                  pt("Vertebra C5", [0.5, 0.5, 0.5]), xyz((0, 0.02, 1.5)), zoom=0.85, clear=[*NECK_C, *SKULL])
+
+TRUNK_BOX = [[-0.2, -0.16, 0.9], [0.2, 0.16, 1.78]]
+CHEST_TWIST = [(0, 0), (1.2, 0), (2.4, 30), (4.6, 30), (5.6, 0), (7.9, 0), (8.9, 30), (10.2, 30), (11.0, 0)]
+CHEST_SHOW = spine_show(view(160, 28), TRUNK_BOX,
+                        rows_moves(BODY_ROWS, TRUNK_JOINTS, chain(TRUNK_JOINTS, TRUNK_TURN, LEFT, CHEST_TWIST), 11.0),
+                        THORACIC, [note("RIBS", ["L2", "END"], pt("Seventh rib.r", [0.3, 0.8, 0.5]), [740, 900], BLUE)],
+                        pt("Vertebra T7", [0.5, 1.0, 0.5]), xyz((0, 0.05, 1.3)), zoom=0.9, clear=[*THORACIC, *CHEST])
+
+LOW_BEND = [(0, 0), (1.2, 0), (2.6, 32), (3.6, 32), (4.8, -18), (5.6, -18), (6.4, 0), (8.4, 0), (9.3, 30), (9.8, 30),
+            (10.5, -15), (10.9, -15), (11.5, 0)]
+LOW_SHOW = spine_show(view(95, 4), [[-0.15, -0.36, 0.78], [0.15, 0.2, 1.78]],
+                      rows_moves(BODY_ROWS, TRUNK_JOINTS, chain(TRUNK_JOINTS, TRUNK_BEND, FLEX, LOW_BEND), 11.5),
+                      LUMBAR, [], pt("Vertebra L3", [0.5, 1.0, 0.5]), xyz((0, 0.02, 1.05)), zoom=0.9)
+
+SACRUM_SHOW = spine_show(view(160, 12), [[-0.2, -0.12, 0.74], [0.2, 0.14, 1.1]], [], ["Sacrum"], [],
+                         pt("Sacrum", [0.5, 1.0, 0.6]), xyz((0, 0.05, 0.92)), zoom=0.85)
+COCCYX_SHOW = spine_show(view(130, 2), [[-0.05, 0.03, 0.78], [0.05, 0.12, 0.93]], [], ["Coccyx"], [],
+                         pt("Coccyx", [0.5, 1.0, 0.5]), xyz((0, 0.08, 0.84)), zoom=0.8)
+
+SPINE_SHOWS = {"neck": NECK, "chest": CHEST_SHOW, "low": LOW_SHOW, "sacrum": SACRUM_SHOW, "coccyx": COCCYX_SHOW}
+
+
+def spine_lines():
+    return {
+        "neck": [f"{nth(1, 5)}, your neck, from C1 down to C7,", "usually the bump you felt.",
+                 "Your skull nods yes on C1, the atlas.", "And C1 pivots on C2, the axis, to shake no.",
+                 "About half of your head's turning happens there.", "Try it: nod yes, then shake no."],
+        "chest": [f"{nth(2, 5)}, your upper back: T1 to T12.", f"Each {PH_THOR} vertebra carries a pair of ribs.",
+                  "The ribs limit its bending, but it twists well.", "Try it sitting: cross your arms and gently turn your chest."],
+        "low": [f"{nth(3, 5)}, the lower back: L1 to L5.", "The biggest vertebrae, built to bend forward and back.",
+                "Their joints limit twisting, so they turn very little.", "Try it: gently round your lower back. Now arch it."],
+        "sacrum": [f"{nth(4, 5)}, the {PH_SACRUM}: 5 vertebrae fused into one bone.",
+                   "It anchors your spine to your hip bones."],
+        "coccyx": [f"{nth(5, 5)}, your tailbone, the {PH_COCCYX}.",
+                   "Usually 4 tiny fused vertebrae, but 3 to 5 is normal."],
+    }
+
+
+SPINE_CHART = {"neck": ["1/5 C1-C7", "Cervical C1-C7", "nod at skull-C1,", "turn at C1-C2"],
+               "chest": ["2/5 T1-T12", "Thoracic T1-T12", "twists well,", "ribs limit bending"],
+               "low": ["3/5 L1-L5", "Lumbar L1-L5", "bends well,", "barely twists"],
+               "sacrum": ["4/5 SACRUM", "Sacrum", "5 fused"],
+               "coccyx": ["5/5 COCCYX", "Coccyx", "usually 4 fused", "(3 to 5)"]}
+SPINE_PLACES = {"neck": [[540, 340], 1], "chest": [[540, 340], 1], "low": [[540, 340], 1], "sacrum": [[540, 340], 1],
+                "coccyx": [[540, 340], 1]}
+SPINE_WHY = ("Your spine has 5 regions. The 7 cervical vertebrae (C1-C7) are in the neck; the bump at its base is "
+             "usually C7, the vertebra prominens (sometimes C6 or T1). The skull nods on C1, the atlas (the atlanto-occipital "
+             "joint), and C1 turns on C2, the axis (the atlanto-axial joint), where about half of the neck's rotation "
+             "happens. The 12 thoracic vertebrae (T1-T12) each carry a pair of ribs; the ribcage limits bending, and "
+             "the thoracic spine allows more twisting than the lower back. The 5 lumbar vertebrae (L1-L5) are the "
+             "largest and bend forward and back well; the orientation of their facet joints limits twisting. The sacrum "
+             "is 5 fused vertebrae joined to the hip bones, and the coccyx is usually 4 fused vertebrae (3 to 5).")
+SPINE_ITEM = {
+    "id": "fmt-types-178", "scene": "parts",
+    "for": "A&P, nursing, PT and massage students who memorise C1-C7, T1-T12, L1-L5 as a list. Here each region is "
+           "found on their own body (the C7 bump first) and shown doing what it does best on a real 3D spine, with a "
+           "try-it for each. The closing grid is the study sheet. They send it to their A&P study partner.",
+    "title": "The 5 regions of your spine, and what each does best",
+    "question": "Which part of your spine does most of the twisting?",
+    "hook": "That bump at the base of your neck is usually C7. Here's your whole spine.",
+    "hook_title": "FIND YOUR C7",
+    "intro": "Here's your whole spine.", "skip_intro": True,
+    "hook_shows": {"bump": {"label": "C7", "sound": "none", "own": True, "show": BUMP}},
+    "flash": ["bump"], "flash_single": True,
+    "types": types_of(SPINE_CHART, spine_lines(), SPINE_SHOWS, SPINE_PLACES),
+    "outro": ["Send this to your A&P study partner."],
+    "grid_title": "YOUR SPINE, TOP TO BOTTOM", "why": SPINE_WHY,
+    "hashtags": ["#anatomy", "#spine", "#anatomyandphysiology", "#nursingstudent", "#physicaltherapy"],
+    "sources": ["https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column",
+                "https://www.ncbi.nlm.nih.gov/books/NBK557616/",
+                "https://teachmeanatomy.info/back/bones/vertebral-column/"],
+    "credit": CREDIT, "send": "Send this to your A&P study partner 💪", "music": "lofi-3",
+    "caption_first": "That bump at the base of your neck? Usually C7, the vertebra prominens (sometimes C6 or T1) 🦴",
+    "caption_second": "C1-C7 turn your head (about half of it between C1 and C2), T1-T12 carry your ribs and twist, L1-L5 "
+                      "bend, then the sacrum (5 fused) and the coccyx (usually 4 fused, 3 to 5).",
+    **TAIL}
+
+ITEMS = [("arm_overhead", LIFT_ITEM), ("spine_regions", SPINE_ITEM)]
 
 if __name__ == "__main__":
     for file, q in ITEMS:
