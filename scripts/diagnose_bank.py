@@ -2121,9 +2121,105 @@ pes = {
     **STUDY,
 }
 
+# --- 46: a ball hits a straight fingertip and the tip droops (mallet finger: the extensor tendon at the fingertip), the
+# flexor tendon (jersey finger) the trap. Dec 26. Model hand_mm, the middle finger. The atlas extensor digitorum stops at
+# the middle knuckle, so the tendon's last stretch, along the back of the middle bone to the base of the fingertip bone,
+# is a drawn band that tears as the tip drops (move group 1). The back of the finger is +y/-z here (the extensor sits
+# about 5 mm that way from the bone at the middle knuckle). Points read from hand_mm.blend under the studio lock, Dec 26.
+M_DIST = "Distal phalanx of third finger of hand.r"
+M_EDC, M_FDP = "Extensor digitorum muscle.r", "Flexor digitorum profundus muscle.r"
+M_BONES = ["Radius.r", "Ulna.r", "Capitate bone.r", "Hamate bone.r", "Lunate bone.r", "Pisiform bone.r",
+           "Scaphoid bone.r", "Trapezium bone.r", "Trapezoid bone.r", "Triquetrum bone.r",
+           *[f"{n} metacarpal bone.r" for n in ("First", "Second", "Third", "Fourth", "Fifth")],
+           "Proximal phalanx of first finger of hand.r", "Distal phalanx of first finger of hand.r",
+           *[f"{k} phalanx of {f} finger of hand.r" for f in ("second", "third", "fourth", "fifth")
+             for k in ("Proximal", "Middle", "Distal")]]
+M_ONE = [b for b in M_BONES if "phalanx" not in b or "third finger" in b]  # only the middle finger's bones,
+# so no other finger hides it (seen from the side, the ring and little fingers covered it in the first stills)
+M_FRAME = [[-0.3, -0.1, 0.69], [-0.26, -0.04, 0.75]]  # the middle finger from its middle knuckle to the tip
+M_TIP_SPOT = {"xyz": [-0.2851, -0.0780, 0.7078]}       # the back of the fingertip's knuckle (DIP)
+FDP_BOX = [[-0.317, -0.0881, 0.7115], [-0.2105, 0.034, 1.0765]]
+M_FDP_END = at_xyz(M_FDP, FDP_BOX, (-0.2848, -0.0835, 0.7135))  # the flexor's end, palm side of that knuckle
+M_DROOP = [{"parts": [M_DIST], "pivot": {"xyz": [-0.2851, -0.0809, 0.7099]},
+            "keys": [[0, 0, 0, 0], [0.3, 0, 0, 0], [0.46, -40, 0, 0], [4.0, -40, 0, 0]],
+            "axes": {"x": [{"part": "Second metacarpal bone.r", "at": [0.5, 0.5, 0.0], "snap": False},
+                           {"part": "Fifth metacarpal bone.r", "at": [0.5, 0.5, 0.0], "snap": False}],
+                     "z": [{"part": M_DIST, "at": [0.5, 0.5, 0.0], "snap": False},
+                           {"part": "Capitate bone.r", "at": [0.5, 0.5, 0.5], "snap": False}]}}]
+M_HELD = copy.deepcopy(M_DROOP)
+M_HELD[0]["keys"] = [[0, -40, 0, 0], [4.0, -40, 0, 0]]  # already drooping (the question)
+M_BAND = "Extensor tendon"
+# the band 6.5 mm (middle knuckle) and 5.5 mm (fingertip bone's base) out from the bones' axis: closer in, it sank
+# into the middle bone's back in the first stills
+M_TENDON = {"bands": [{"name": M_BAND, "from": {"xyz": [-0.2809, -0.0567, 0.7280]},
+                       "to": {"xyz": [-0.2853, -0.0790, 0.7054], "group": 1}, "width": 0.0045, "thick": 0.0024}],
+            "tears": [{"part": M_BAND, "at": {"xyz": [-0.2851, -0.0766, 0.7066]}, "normal": [-0.13, -0.69, -0.71],
+                       "groups": [1, 0], "gap": 0.0015, "delay": 0.4}]}  # the normal points at the tip: that half rides the tip (group 1)
+# view(-90, 10, 131.7): the finger in profile, swung about the left-right line so its back faces up and the tip droops
+# down (the hand hangs palm forward, so the bare side view had the palm up); M_SIDE2 is view(-70, 15, 131.7)
+M_SIDE, M_SIDE2 = [131.7, 10.0, -90.0], [136.94, 14.08, -69.35]
+M_PALM = [10.0, 0.0, 0.0]  # view(0, 10): the palm, all four flexor tendons
+mallet = {
+    "id": "fmt-diagnose-46",
+    "subtitle": "The fingertip that droops",
+    "for": "Anyone who plays basketball, volleyball or catch (and their parents), plus PT, athletic-training and "
+           "nursing students (mallet vs jersey finger, which tendon fails by what the tip can't do, is a classic). "
+           "They send it to the friend who jams their fingers playing ball (help: a drooping tip needs a splint, "
+           "not tape and waiting), and students send it to their study group.",
+    "hook_title": "A BALL HIT YOUR FINGERTIP. NOW IT DROOPS",
+    "lines": {
+        "case": ["A ball hits the tip of your straight finger.",
+                 "Now the tip droops,", "and you can't straighten it on your own."],
+        "ask": ["Which structure is it?", "Comment your answer."],
+        "reveal": ["It's D, the extensor tendon at your fingertip.",
+                   "It runs along the back of your finger and straightens the tip.",
+                   "When it tears, the tip droops.",
+                   "This is called mallet finger.", "Get it checked by a doctor right away."],
+        "trap": ["The flexor tendon is the trap.", "It's on the palm side, and it bends the tip.",
+                 "If it tears, the tip won't bend on its own."],
+        "send": ["Send this to the friend who jams their fingers playing ball."],
+        "close": CLOSE,
+    },
+    "question": "Which structure is it?",
+    "choices": ["Flexor tendon", "Middle knuckle ligament", "Finger nerve", "Extensor tendon"],
+    "answer": "D", "trap": "A",
+    "symptom_label": "THE TIP DROOPS, WON'T STRAIGHTEN",
+    "answer_label": "EXTENSOR TENDON (MALLET FINGER)",
+    "trap_label": "TRAP: FLEXOR TENDON",
+    "shows": {
+        # the bones only: the tip drops, with no tendon drawn yet (the case doesn't give the answer away)
+        "case": show("hand_mm", parts=M_ONE, orient=M_SIDE, frame=M_FRAME, moves=copy.deepcopy(M_DROOP),
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=M_TIP_SPOT, zoom=0.5,
+                     **pain(M_TIP_SPOT, 0.004)),
+        "question": show("hand_mm", parts=M_ONE, orient=M_SIDE2, frame=M_FRAME, moves=copy.deepcopy(M_HELD),
+                         pin=M_TIP_SPOT, focus=M_TIP_SPOT, zoom=0.55),
+        "answer": show("hand_mm", parts=M_ONE, orient=M_SIDE, frame=M_FRAME, moves=copy.deepcopy(M_DROOP),
+                       lit=[M_BAND], hurt=[M_BAND], pin=M_TIP_SPOT, focus=M_TIP_SPOT, zoom=0.5,
+                       **copy.deepcopy(M_TENDON)),
+        "trap": show("hand_mm", parts=[*M_BONES, M_FDP], orient=M_PALM, frame=M_FRAME, lit=[M_FDP], hurt=[M_FDP],
+                     pin=M_FDP_END, focus=M_FDP_END, zoom=0.9),  # zoom: close/wide distance (bigger is wider)
+        "send": show("hand_mm", parts=M_ONE, orient=M_SIDE2, frame=M_FRAME, moves=copy.deepcopy(M_DROOP),
+                     lit=[M_BAND], pin=M_TIP_SPOT, focus=M_TIP_SPOT, zoom=0.65, **copy.deepcopy(M_TENDON)),
+    },
+    "why": "Mallet finger is an injury to the extensor tendon at the fingertip, the thin tendon on the back of the finger "
+           "that straightens the last joint (the DIP joint). It often happens when a ball or another object hits the "
+           "tip of a straight finger and forces it to bend; the tendon tears, or pulls off a small piece of bone. The "
+           "fingertip droops and can't be straightened on its own, though it can be pushed straight. It should be "
+           "checked by a doctor right away (urgently if there is blood under the nail or the nail has come off): it is usually treated by keeping the tip straight in a splint for several weeks. The "
+           "flexor tendon (A) is the trap: the flexor digitorum profundus runs on the palm side and bends the "
+           "fingertip, and when it tears (jersey finger) the tip can't bend. Not medical advice.",
+    "hashtags": ["#malletfinger", "#fingerinjury", "#anatomy", "#physicaltherapy", "#basketball"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/mallet-finger-baseball-finger/",
+                "https://www.merckmanuals.com/en-ca/professional/injuries-poisoning/sprains-and-other-soft-tissue-injuries/mallet-finger",
+                "https://www.nhs.uk/conditions/mallet-finger/",
+                "https://www.merckmanuals.com/professional/injuries-poisoning/sports-injury/flexor-digitorum-profundus-fdp-avulsion"],
+    "send": "Send this to the friend who jams their fingers playing ball 🏀",
+    **STUDY,
+}
+
 items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles, runners_knee, shin,
          impingement, pop, groin, rolled, funny, itband,
-         scaphoid, locking, golfer, osgood, spot, sciatica, kneecap, separated, skier, tennis_leg, jumpers, severs, frozen, popeye, pes]
+         scaphoid, locking, golfer, osgood, spot, sciatica, kneecap, separated, skier, tennis_leg, jumpers, severs, frozen, popeye, pes, mallet]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)

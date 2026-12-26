@@ -16645,5 +16645,811 @@
   "caption_extra": "Save this for your clinicals 📌 Follow for tomorrow's case 👀",
   "title": "Diagnose this",
   "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
+ },
+ {
+  "id": "fmt-diagnose-46",
+  "subtitle": "The fingertip that droops",
+  "for": "Anyone who plays basketball, volleyball or catch (and their parents), plus PT, athletic-training and nursing students (mallet vs jersey finger, which tendon fails by what the tip can't do, is a classic). They send it to the friend who jams their fingers playing ball (help: a drooping tip needs a splint, not tape and waiting), and students send it to their study group.",
+  "hook_title": "A BALL HIT YOUR FINGERTIP. NOW IT DROOPS",
+  "lines": {
+   "case": [
+    "A ball hits the tip of your straight finger.",
+    "Now the tip droops,",
+    "and you can't straighten it on your own."
+   ],
+   "ask": [
+    "Which structure is it?",
+    "Comment your answer."
+   ],
+   "reveal": [
+    "It's D, the extensor tendon at your fingertip.",
+    "It runs along the back of your finger and straightens the tip.",
+    "When it tears, the tip droops.",
+    "This is called mallet finger.",
+    "Get it checked by a doctor right away."
+   ],
+   "trap": [
+    "The flexor tendon is the trap.",
+    "It's on the palm side, and it bends the tip.",
+    "If it tears, the tip won't bend on its own."
+   ],
+   "send": [
+    "Send this to the friend who jams their fingers playing ball."
+   ],
+   "close": [
+    "Save this for your clinicals.",
+    "Follow for tomorrow's case."
+   ]
+  },
+  "question": "Which structure is it?",
+  "choices": [
+   "Flexor tendon",
+   "Middle knuckle ligament",
+   "Finger nerve",
+   "Extensor tendon"
+  ],
+  "answer": "D",
+  "trap": "A",
+  "symptom_label": "THE TIP DROOPS, WON'T STRAIGHTEN",
+  "answer_label": "EXTENSOR TENDON (MALLET FINGER)",
+  "trap_label": "TRAP: FLEXOR TENDON",
+  "shows": {
+   "case": {
+    "model": "hand_mm",
+    "parts": [
+     "Radius.r",
+     "Ulna.r",
+     "Capitate bone.r",
+     "Hamate bone.r",
+     "Lunate bone.r",
+     "Pisiform bone.r",
+     "Scaphoid bone.r",
+     "Trapezium bone.r",
+     "Trapezoid bone.r",
+     "Triquetrum bone.r",
+     "First metacarpal bone.r",
+     "Second metacarpal bone.r",
+     "Third metacarpal bone.r",
+     "Fourth metacarpal bone.r",
+     "Fifth metacarpal bone.r",
+     "Proximal phalanx of third finger of hand.r",
+     "Middle phalanx of third finger of hand.r",
+     "Distal phalanx of third finger of hand.r"
+    ],
+    "orient": [
+     131.7,
+     10.0,
+     -90.0
+    ],
+    "frame": [
+     [
+      -0.3,
+      -0.1,
+      0.69
+     ],
+     [
+      -0.26,
+      -0.04,
+      0.75
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Distal phalanx of third finger of hand.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.2851,
+        -0.0809,
+        0.7099
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.3,
+        0,
+        0,
+        0
+       ],
+       [
+        0.46,
+        -40,
+        0,
+        0
+       ],
+       [
+        4.0,
+        -40,
+        0,
+        0
+       ]
+      ],
+      "axes": {
+       "x": [
+        {
+         "part": "Second metacarpal bone.r",
+         "at": [
+          0.5,
+          0.5,
+          0.0
+         ],
+         "snap": false
+        },
+        {
+         "part": "Fifth metacarpal bone.r",
+         "at": [
+          0.5,
+          0.5,
+          0.0
+         ],
+         "snap": false
+        }
+       ],
+       "z": [
+        {
+         "part": "Distal phalanx of third finger of hand.r",
+         "at": [
+          0.5,
+          0.5,
+          0.0
+         ],
+         "snap": false
+        },
+        {
+         "part": "Capitate bone.r",
+         "at": [
+          0.5,
+          0.5,
+          0.5
+         ],
+         "snap": false
+        }
+       ]
+      }
+     }
+    ],
+    "pin": {
+     "part": "pain",
+     "at": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.2851,
+      -0.078,
+      0.7078
+     ]
+    },
+    "zoom": 0.5,
+    "blobs": [
+     {
+      "name": "pain",
+      "at": {
+       "xyz": [
+        -0.2851,
+        -0.078,
+        0.7078
+       ]
+      },
+      "size": [
+       0.004,
+       0.004,
+       0.004
+      ],
+      "kind": "disc",
+      "grow": [
+       0.0,
+       0.25
+      ]
+     }
+    ],
+    "hurt": [
+     "pain"
+    ],
+    "pulse": 1.4
+   },
+   "question": {
+    "model": "hand_mm",
+    "parts": [
+     "Radius.r",
+     "Ulna.r",
+     "Capitate bone.r",
+     "Hamate bone.r",
+     "Lunate bone.r",
+     "Pisiform bone.r",
+     "Scaphoid bone.r",
+     "Trapezium bone.r",
+     "Trapezoid bone.r",
+     "Triquetrum bone.r",
+     "First metacarpal bone.r",
+     "Second metacarpal bone.r",
+     "Third metacarpal bone.r",
+     "Fourth metacarpal bone.r",
+     "Fifth metacarpal bone.r",
+     "Proximal phalanx of third finger of hand.r",
+     "Middle phalanx of third finger of hand.r",
+     "Distal phalanx of third finger of hand.r"
+    ],
+    "orient": [
+     136.94,
+     14.08,
+     -69.35
+    ],
+    "frame": [
+     [
+      -0.3,
+      -0.1,
+      0.69
+     ],
+     [
+      -0.26,
+      -0.04,
+      0.75
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Distal phalanx of third finger of hand.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.2851,
+        -0.0809,
+        0.7099
+       ]
+      },
+      "keys": [
+       [
+        0,
+        -40,
+        0,
+        0
+       ],
+       [
+        4.0,
+        -40,
+        0,
+        0
+       ]
+      ],
+      "axes": {
+       "x": [
+        {
+         "part": "Second metacarpal bone.r",
+         "at": [
+          0.5,
+          0.5,
+          0.0
+         ],
+         "snap": false
+        },
+        {
+         "part": "Fifth metacarpal bone.r",
+         "at": [
+          0.5,
+          0.5,
+          0.0
+         ],
+         "snap": false
+        }
+       ],
+       "z": [
+        {
+         "part": "Distal phalanx of third finger of hand.r",
+         "at": [
+          0.5,
+          0.5,
+          0.0
+         ],
+         "snap": false
+        },
+        {
+         "part": "Capitate bone.r",
+         "at": [
+          0.5,
+          0.5,
+          0.5
+         ],
+         "snap": false
+        }
+       ]
+      }
+     }
+    ],
+    "pin": {
+     "xyz": [
+      -0.2851,
+      -0.078,
+      0.7078
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.2851,
+      -0.078,
+      0.7078
+     ]
+    },
+    "zoom": 0.55
+   },
+   "answer": {
+    "model": "hand_mm",
+    "parts": [
+     "Radius.r",
+     "Ulna.r",
+     "Capitate bone.r",
+     "Hamate bone.r",
+     "Lunate bone.r",
+     "Pisiform bone.r",
+     "Scaphoid bone.r",
+     "Trapezium bone.r",
+     "Trapezoid bone.r",
+     "Triquetrum bone.r",
+     "First metacarpal bone.r",
+     "Second metacarpal bone.r",
+     "Third metacarpal bone.r",
+     "Fourth metacarpal bone.r",
+     "Fifth metacarpal bone.r",
+     "Proximal phalanx of third finger of hand.r",
+     "Middle phalanx of third finger of hand.r",
+     "Distal phalanx of third finger of hand.r"
+    ],
+    "orient": [
+     131.7,
+     10.0,
+     -90.0
+    ],
+    "frame": [
+     [
+      -0.3,
+      -0.1,
+      0.69
+     ],
+     [
+      -0.26,
+      -0.04,
+      0.75
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Distal phalanx of third finger of hand.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.2851,
+        -0.0809,
+        0.7099
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.3,
+        0,
+        0,
+        0
+       ],
+       [
+        0.46,
+        -40,
+        0,
+        0
+       ],
+       [
+        4.0,
+        -40,
+        0,
+        0
+       ]
+      ],
+      "axes": {
+       "x": [
+        {
+         "part": "Second metacarpal bone.r",
+         "at": [
+          0.5,
+          0.5,
+          0.0
+         ],
+         "snap": false
+        },
+        {
+         "part": "Fifth metacarpal bone.r",
+         "at": [
+          0.5,
+          0.5,
+          0.0
+         ],
+         "snap": false
+        }
+       ],
+       "z": [
+        {
+         "part": "Distal phalanx of third finger of hand.r",
+         "at": [
+          0.5,
+          0.5,
+          0.0
+         ],
+         "snap": false
+        },
+        {
+         "part": "Capitate bone.r",
+         "at": [
+          0.5,
+          0.5,
+          0.5
+         ],
+         "snap": false
+        }
+       ]
+      }
+     }
+    ],
+    "lit": [
+     "Extensor tendon"
+    ],
+    "hurt": [
+     "Extensor tendon"
+    ],
+    "pin": {
+     "xyz": [
+      -0.2851,
+      -0.078,
+      0.7078
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.2851,
+      -0.078,
+      0.7078
+     ]
+    },
+    "zoom": 0.5,
+    "bands": [
+     {
+      "name": "Extensor tendon",
+      "from": {
+       "xyz": [
+        -0.2809,
+        -0.0567,
+        0.728
+       ]
+      },
+      "to": {
+       "xyz": [
+        -0.2853,
+        -0.079,
+        0.7054
+       ],
+       "group": 1
+      },
+      "width": 0.0045,
+      "thick": 0.0024
+     }
+    ],
+    "tears": [
+     {
+      "part": "Extensor tendon",
+      "at": {
+       "xyz": [
+        -0.2851,
+        -0.0766,
+        0.7066
+       ]
+      },
+      "normal": [
+       -0.13,
+       -0.69,
+       -0.71
+      ],
+      "groups": [
+       1,
+       0
+      ],
+      "gap": 0.0015,
+      "delay": 0.4
+     }
+    ]
+   },
+   "trap": {
+    "model": "hand_mm",
+    "parts": [
+     "Radius.r",
+     "Ulna.r",
+     "Capitate bone.r",
+     "Hamate bone.r",
+     "Lunate bone.r",
+     "Pisiform bone.r",
+     "Scaphoid bone.r",
+     "Trapezium bone.r",
+     "Trapezoid bone.r",
+     "Triquetrum bone.r",
+     "First metacarpal bone.r",
+     "Second metacarpal bone.r",
+     "Third metacarpal bone.r",
+     "Fourth metacarpal bone.r",
+     "Fifth metacarpal bone.r",
+     "Proximal phalanx of first finger of hand.r",
+     "Distal phalanx of first finger of hand.r",
+     "Proximal phalanx of second finger of hand.r",
+     "Middle phalanx of second finger of hand.r",
+     "Distal phalanx of second finger of hand.r",
+     "Proximal phalanx of third finger of hand.r",
+     "Middle phalanx of third finger of hand.r",
+     "Distal phalanx of third finger of hand.r",
+     "Proximal phalanx of fourth finger of hand.r",
+     "Middle phalanx of fourth finger of hand.r",
+     "Distal phalanx of fourth finger of hand.r",
+     "Proximal phalanx of fifth finger of hand.r",
+     "Middle phalanx of fifth finger of hand.r",
+     "Distal phalanx of fifth finger of hand.r",
+     "Flexor digitorum profundus muscle.r"
+    ],
+    "orient": [
+     10.0,
+     0.0,
+     0.0
+    ],
+    "frame": [
+     [
+      -0.3,
+      -0.1,
+      0.69
+     ],
+     [
+      -0.26,
+      -0.04,
+      0.75
+     ]
+    ],
+    "lit": [
+     "Flexor digitorum profundus muscle.r"
+    ],
+    "hurt": [
+     "Flexor digitorum profundus muscle.r"
+    ],
+    "pin": {
+     "part": "Flexor digitorum profundus muscle.r",
+     "at": [
+      0.302,
+      0.038,
+      0.005
+     ]
+    },
+    "focus": {
+     "part": "Flexor digitorum profundus muscle.r",
+     "at": [
+      0.302,
+      0.038,
+      0.005
+     ]
+    },
+    "zoom": 0.9
+   },
+   "send": {
+    "model": "hand_mm",
+    "parts": [
+     "Radius.r",
+     "Ulna.r",
+     "Capitate bone.r",
+     "Hamate bone.r",
+     "Lunate bone.r",
+     "Pisiform bone.r",
+     "Scaphoid bone.r",
+     "Trapezium bone.r",
+     "Trapezoid bone.r",
+     "Triquetrum bone.r",
+     "First metacarpal bone.r",
+     "Second metacarpal bone.r",
+     "Third metacarpal bone.r",
+     "Fourth metacarpal bone.r",
+     "Fifth metacarpal bone.r",
+     "Proximal phalanx of third finger of hand.r",
+     "Middle phalanx of third finger of hand.r",
+     "Distal phalanx of third finger of hand.r"
+    ],
+    "orient": [
+     136.94,
+     14.08,
+     -69.35
+    ],
+    "frame": [
+     [
+      -0.3,
+      -0.1,
+      0.69
+     ],
+     [
+      -0.26,
+      -0.04,
+      0.75
+     ]
+    ],
+    "moves": [
+     {
+      "parts": [
+       "Distal phalanx of third finger of hand.r"
+      ],
+      "pivot": {
+       "xyz": [
+        -0.2851,
+        -0.0809,
+        0.7099
+       ]
+      },
+      "keys": [
+       [
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0.3,
+        0,
+        0,
+        0
+       ],
+       [
+        0.46,
+        -40,
+        0,
+        0
+       ],
+       [
+        4.0,
+        -40,
+        0,
+        0
+       ]
+      ],
+      "axes": {
+       "x": [
+        {
+         "part": "Second metacarpal bone.r",
+         "at": [
+          0.5,
+          0.5,
+          0.0
+         ],
+         "snap": false
+        },
+        {
+         "part": "Fifth metacarpal bone.r",
+         "at": [
+          0.5,
+          0.5,
+          0.0
+         ],
+         "snap": false
+        }
+       ],
+       "z": [
+        {
+         "part": "Distal phalanx of third finger of hand.r",
+         "at": [
+          0.5,
+          0.5,
+          0.0
+         ],
+         "snap": false
+        },
+        {
+         "part": "Capitate bone.r",
+         "at": [
+          0.5,
+          0.5,
+          0.5
+         ],
+         "snap": false
+        }
+       ]
+      }
+     }
+    ],
+    "lit": [
+     "Extensor tendon"
+    ],
+    "pin": {
+     "xyz": [
+      -0.2851,
+      -0.078,
+      0.7078
+     ]
+    },
+    "focus": {
+     "xyz": [
+      -0.2851,
+      -0.078,
+      0.7078
+     ]
+    },
+    "zoom": 0.65,
+    "bands": [
+     {
+      "name": "Extensor tendon",
+      "from": {
+       "xyz": [
+        -0.2809,
+        -0.0567,
+        0.728
+       ]
+      },
+      "to": {
+       "xyz": [
+        -0.2853,
+        -0.079,
+        0.7054
+       ],
+       "group": 1
+      },
+      "width": 0.0045,
+      "thick": 0.0024
+     }
+    ],
+    "tears": [
+     {
+      "part": "Extensor tendon",
+      "at": {
+       "xyz": [
+        -0.2851,
+        -0.0766,
+        0.7066
+       ]
+      },
+      "normal": [
+       -0.13,
+       -0.69,
+       -0.71
+      ],
+      "groups": [
+       1,
+       0
+      ],
+      "gap": 0.0015,
+      "delay": 0.4
+     }
+    ]
+   }
+  },
+  "why": "Mallet finger is an injury to the extensor tendon at the fingertip, the thin tendon on the back of the finger that straightens the last joint (the DIP joint). It often happens when a ball or another object hits the tip of a straight finger and forces it to bend; the tendon tears, or pulls off a small piece of bone. The fingertip droops and can't be straightened on its own, though it can be pushed straight. It should be checked by a doctor right away (urgently if there is blood under the nail or the nail has come off): it is usually treated by keeping the tip straight in a splint for several weeks. The flexor tendon (A) is the trap: the flexor digitorum profundus runs on the palm side and bends the fingertip, and when it tears (jersey finger) the tip can't bend. Not medical advice.",
+  "hashtags": [
+   "#malletfinger",
+   "#fingerinjury",
+   "#anatomy",
+   "#physicaltherapy",
+   "#basketball"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/mallet-finger-baseball-finger/",
+   "https://www.merckmanuals.com/en-ca/professional/injuries-poisoning/sprains-and-other-soft-tissue-injuries/mallet-finger",
+   "https://www.nhs.uk/conditions/mallet-finger/",
+   "https://www.merckmanuals.com/professional/injuries-poisoning/sports-injury/flexor-digitorum-profundus-fdp-avulsion"
+  ],
+  "send": "Send this to the friend who jams their fingers playing ball 🏀",
+  "goal": "study",
+  "caption_extra": "Save this for your clinicals 📌 Follow for tomorrow's case 👀",
+  "title": "Diagnose this",
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)"
  }
 ]
