@@ -27,7 +27,18 @@ def test_youtube_gets_one_post_a_day_and_the_rest_every_slot():
     from zoneinfo import ZoneInfo
     et = ZoneInfo("America/New_York")
     yt = [t for t in publish.CONFIG["slots"] if "youtube" in publish.platforms_for(datetime(2026, 11, 28, int(t[:2]), int(t[3:]), tzinfo=et))]
-    assert yt == ["16:00"]
+    assert yt == ["09:30"], "the movement videos' slot (Yashas, Dec 26, 2026)"
     for t in publish.CONFIG["slots"]:
         at = datetime(2026, 11, 28, int(t[:2]), int(t[3:]), tzinfo=et)
         assert {"instagram", "tiktok"} <= set(publish.platforms_for(at))
+
+
+def test_youtube_titles_are_never_cut_off_mid_question():
+    """Until Dec 26, 2026 a long title and question were cut at 91 characters ("4 knee movements. Can you na #shorts")."""
+    from anatomy import series
+    knee = {"title": "4 basic movements of your knee, and a main muscle behind each",
+            "question": "4 knee movements. Can you name the muscle behind each one?"}
+    assert series.youtube_title(knee) == f"{knee['title']} #shorts"
+    assert series.youtube_title({"title": "Diagnose this", "question": "Which nerve?"}) == "Diagnose this: Which nerve? #shorts"
+    long = series.youtube_title({"title": "word " * 30, "question": "Why?"})
+    assert len(long) <= 100 and long.endswith("word #shorts")

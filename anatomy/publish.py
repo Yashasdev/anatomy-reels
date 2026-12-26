@@ -32,7 +32,7 @@ HINTS = ROOT / "hints.json"  # id -> "Hint: ..." for the Instagram first comment
 
 def platforms_for(at: datetime) -> list[str]:
     """The platforms a post at `at` goes to. Buffer caps YouTube posts per channel per day (2 from about Nov 22, 2026;
-    1 since about Dec 21) and a refusal fails the daily run, so config "platform_slots" keeps YouTube to 16:00.
+    1 since about Dec 21) and a refusal fails the daily run, so config "platform_slots" keeps YouTube to 09:30.
     Instagram and TikTok get every slot, except where the 3-a-day test narrows Instagram."""
     rules = dict(CONFIG.get("platform_slots", {}))
     local = at.astimezone(ZoneInfo("America/New_York"))

@@ -244,7 +244,9 @@ def youtube_title(q: dict) -> str:
         return f"{q['youtube_title'][:91]} #shorts"
     title = q["title"].rstrip("?!:. ")
     head = q["question"] if title.lower() in q["question"].lower() else f"{title}: {q['question']}"
-    return f"{head[:91]} #shorts"
+    if len(head) > 91:  # YouTube allows 100: the title alone reads better than a question cut off mid-word
+        head = title
+    return f"{head if len(head) <= 91 else head[:91].rsplit(' ', 1)[0]} #shorts"
 
 
 def download(q: dict, out: Path) -> float:
