@@ -608,7 +608,7 @@ F_PALM = view(0, 10)       # the palm: the palmar interossei
 PI_BOX = [[-0.27, -0.08, 0.73], [-0.222, -0.015, 0.845]]
 FINGER_SHOWS = {
     "flexion": slide(finger_show(swings(STRAIGHT, FIST, T_F), scalar_swings(0, 100, T_F), F_SIDE, [*FDS, FDP],
-                                 [note("FLEXOR\nDIGITORUM\nSUPERFICIALIS", ["L3", "END"], on(FDS[0], [0.41, 0.343, 0.338]), [640, 389], CREAM),
+                                 [note("FLEXOR\nDIGITORUM\nSUPERFICIALIS", ["L3", "END"], on(FDS[0], [0.532, 0.394, 0.413]), [640, 389], CREAM),
                                   note("FLEXOR\nDIGITORUM\nPROFUNDUS", ["L3+0.6", "END"], on(FDP, [0.63, 0.457, 0.316]), [639, 589], BLUE)]),
                      -75, 0.045),
     "extension": finger_show(swings(FIST, STRAIGHT, T_F), scalar_swings(0, 100, T_F),  # (brightest as it contracts)
