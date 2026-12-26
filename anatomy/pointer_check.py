@@ -11,7 +11,8 @@ thing the centre ray hits (hidden shows, ghosted parts
 and the atlas's cutting planes are skipped) must be the pinned part, or a part of the same muscle the note names
 (a TRAPEZIUS note may land on any trapezius part); at most 2 ring rays may land on another muscle (a dot on the edge
 of a neighbouring muscle fails) and at most 2 on anything more than 2 mm in front of the dot (a thin tendon may spill
-onto the bone behind it). That also catches a pin on a muscle hidden behind bone. Then, on
+onto the bone behind it). That also catches a pin on a muscle hidden behind bone. A dot that passes with more than
+35% of its area (16 rays, 6 and 12 px out) off the named muscle is printed as a WARN: a dot on a muscle's edge. Then, on
 the label layout (1080 x 1920), no note's leader may cross another note's box or the yellow movement label, and the
 yellow label's leader may not cross a note's box. Prints one line per check and exits 1 if any fails; writes
 <work>/pointer_check.json. --overlap also looks for poke-through: something that sat behind a moving bone when its
@@ -103,6 +104,16 @@ def _dot(_dg, _P, _ghost):
     return _out
 
 
+def _inner(_dg, _P, _ghost):
+    """What 8 points halfway out on the dot (6 px) first hit: with the ring, the dot's area (the edge warning)."""
+    _origin = cam.matrix_world.translation.copy()
+    _pc = cam.matrix_world.inverted() @ _P
+    _fr = cam.data.view_frame(scene=scene)
+    _px = (max(v.x for v in _fr) - min(v.x for v in _fr)) / 1080.0 * (-_pc.z / -_fr[0].z)
+    return [_cast(_dg, _origin, cam.matrix_world @ (_pc + Vector((math.cos(i * math.pi / 4), math.sin(i * math.pi / 4), 0))
+                                                     * 6 * _px), _ghost) for i in range(8)]
+
+
 _cands = {}  # (show, text, j): {vertex index: [frames it passed]}
 for _k in sorted(_pick):
     scene.frame_set(_k)
@@ -121,8 +132,9 @@ for _k in sorted(_pick):
             _want = _sp.get("part") or _sp.get("obj")
             _hits = [None if h is None else _by_obj.get(h, h.name) for h in _dot(_dg, _ob.matrix_world @ _co, _ghost)]
             _dd = [None if v is None else v / _sh.scale * 1000 for v in _DIST["ring"]]  # mm in body units
+            _inn = [None if h is None else _by_obj.get(h, h.name) for h in _inner(_dg, _ob.matrix_world @ _co, _ghost)]
             _res.append({"frame": _k, "show": _it["show"], "note": _n["text"], "want": _want, "hit": _hits[0],
-                         "ring": _hits[1:], "dist": _dd, "xy": _onscreen(_ob.matrix_world @ _co)})
+                         "ring": _hits[1:], "inner": _inn, "dist": _dd, "xy": _onscreen(_ob.matrix_world @ _co)})
             if spec.get("suggest") and _want in _sh.parts:  # score a spread of the muscle's own (deformed) vertices
                 _mo = _sh.parts[_want]
                 _zone = _spec_notes[_n["text"]].get("zone")
@@ -148,7 +160,8 @@ for _k in sorted(_pick):
                     _mus = sum(h is not None and h is not _mo and "muscle" in h.name.lower() for h in _hs[1:])
                     _blk = sum(h is not None and h is not _mo and _rd[i + 1] is not None and _rd[0] is not None
                                and _rd[i + 1] < _rd[0] - 0.002 * _sh.scale for i, h in enumerate(_hs[1:]))
-                    if _hs[0] is _mo and _mus <= 2 and _blk <= 2:  # the check's rule
+                    _edge = sum(h is not _mo for h in _hs[1:])  # (and the edge warning: most of the ring on it)
+                    if _hs[0] is _mo and _mus <= 2 and _blk <= 2 and _edge <= 2:  # the check's rule
                         _seen["ok"][_vi] = _seen["ok"].get(_vi, 0) + 1
 # --- poke-through (spec "overlap"): something that sat BEHIND a moving bone when its shot began must not come out in
 # front of it later (the 174 review: the blade sank into the ribs and the serratus and rib ends showed through it).
@@ -355,6 +368,13 @@ ALIAS = {"scm": ["sternocleidomastoid"], "hamstrings": ["biceps femoris", "semit
          "quadriceps": ["rectus femoris", "vastus"], "erector": ["longissimus", "iliocostalis", "spinalis"]}  # group names and abbreviations a note may use
 
 
+# Dec 26 (176 review: the FLEXOR DIGITORUM SUPERFICIALIS dot sat on its tendon's edge, half over the wrist bone
+# behind it, and passed: the bone behind doesn't count against the ring): WARN when more than this share of the dot's
+# area (16 rays, 6 and 12 px out) is off the named muscle, even with the centre on it. --suggest only proposes spots
+# whose 12 px ring is at least 6/8 on the muscle.
+EDGE_WARN = 0.35
+
+
 def hit_ok(note: str, want: str | None, hit: str | None) -> bool:
     """The hit is the pinned part, or a part whose name carries one of the note's words (stems of 6 letters, so
     SCALENES matches "Scalenus medius"; SCM is the sternocleidomastoid). Bones never pass by name."""
@@ -497,6 +517,11 @@ def check(q: dict, suggest: bool = False) -> tuple[list[dict], list[dict]]:
         h["onscreen"] = SAFE[0] <= x <= SAFE[1] and SAFE[2] <= y <= SAFE[3]
         h["ok"] = hit_ok(h["note"], h["want"], h["hit"]) and len(others) <= 2 and h["onscreen"]
         h["ring_other"] = sorted(set(others))
+        area = list(h.get("ring", [])) + list(h.get("inner", []))  # 8 rays 12 px out and 8 rays 6 px out
+        off = [r for r in area if not hit_ok(h["note"], h["want"], r)]
+        h["edge"] = round(len(off) / len(area), 2) if area else 0.0
+        h["edge_warn"] = h["ok"] and h["edge"] > EDGE_WARN
+        h["edge_on"] = sorted({r for r in off if r is not None})
     t0 = {sg["name"]: sg["start"] for sg in segs if sg["kind"] == "type"}
     for h in hits:
         h["video_s"] = round(h["frame"] / T.FPS, 2)
@@ -531,6 +556,9 @@ def main(args: list[str]) -> int:
             print(f"{mark} {qid} {h['video_s']:6.2f}s {h['show']:12s} {h['note'].replace(chr(10), ' '):34s} "
                   f"pin on {h['want']} -> first hit {h['hit']}" + (f"; ring also on {h['ring_other']}" if h["ring_other"] else "")
                   + ("" if h["onscreen"] else f"; OFF SCREEN at {[round(v) for v in h['xy']]}"))
+            if h.get("edge_warn"):
+                print(f"WARN {qid} {h['video_s']:6.2f}s {h['show']:12s} {h['note'].replace(chr(10), ' '):34s} "
+                      f"dot on the EDGE: {round(h['edge'] * 100)}% of its area off {h['want']} (on {h['edge_on']})")
         for c in crossings:
             bad += 1
             print(f"FAIL {qid} {c['video_s']:6.2f}s {c['show']:12s} line of {c['line'].replace(chr(10), ' ')} crosses "

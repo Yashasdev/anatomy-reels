@@ -1668,7 +1668,7 @@
         "pins": [
          {
           "part": "Humero-ulnar head of flexor digitorum superficialis muscle.r",
-          "at": [0.41, 0.343, 0.338],
+          "at": [0.532, 0.394, 0.413],
           "follow": true
          }
         ],
