@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-26T18:06:12+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51986952790",
+ "generated_at": "2026-12-26T18:35:50+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51990765794",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -29,7 +29,7 @@
    ],
    "from": "2026-11-07",
    "cycle": null,
-   "posted": 41
+   "posted": 42
   },
   "formats": {
    "slots": [
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 156
+   "posted": 155
   }
  },
  "banks": {
@@ -130,7 +130,7 @@
    ],
    "date": "2026-12-22",
    "until": "2026-12-26",
-   "left": 10,
+   "left": 11,
    "make_more": false
   }
  ],
@@ -514,10 +514,10 @@
   {
    "slot": "2026-12-27T12:30:00-05:00",
    "day": 286,
-   "id": "fmt-types-67",
+   "id": "dd-only-palmaris",
    "organ": null,
-   "title": "Osteoblast vs osteoclast: 5 bone ideas you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-27-1230-fmt-types-67.mp4",
+   "title": "Do you have this tendon?",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-27-1230-dd-only-palmaris.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -551,10 +551,10 @@
   {
    "slot": "2026-12-27T20:00:00-05:00",
    "day": 289,
-   "id": "fmt-diagnose-37",
+   "id": "fmt-types-143",
    "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-27-2000-fmt-diagnose-37.mp4",
+   "title": "Top 5 most serious back injuries (our ranking)",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-27-2000-fmt-types-143.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -564,10 +564,10 @@
   {
    "slot": "2026-12-28T09:30:00-05:00",
    "day": 290,
-   "id": "fmt-types-74",
+   "id": "fmt-types-166",
    "organ": null,
-   "title": "Cerebrum vs cerebellum: 7 brain parts you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-28-0930-fmt-types-74.mp4",
+   "title": "6 basic movements of your ankle and foot, and a main muscle behind each",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-28-0930-fmt-types-166.mp4",
    "platforms": [
     "instagram",
     "tiktok",
