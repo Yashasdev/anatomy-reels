@@ -21,7 +21,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from exp_habits_bank import CREAM, note  # noqa: E402
-from joints_shoulder_bank import BLUE  # noqa: E402
+from joints_shoulder_bank import BLUE, hook_copies  # noqa: E402
 from moves_sequels_bank import TAIL, glow_keys, nth, swings as scalar_swings, tissue, types_of, view  # noqa: E402
 from moves_set3_bank import (BACK_BONES, BLADE_SKIN, BLADE_SOFT, LTRAP, PH_SERR, PH_TRAP, SERR, SPINE, UTRAP,  # noqa: E402
                              on)
@@ -72,20 +72,27 @@ LIFT_SKIN = {**BLADE_SKIN, DELT: [ACROMION, DELT_TUB], SUPRA: [FOSSA, TUBERCLE],
              LTRAP: [SPINE, SPINE_ROOT]}  # (on 174's whole-spine bone the sheet folded at 57 degrees of turn)
 LIFT_SOFT = {**BLADE_SOFT, DELT: 0.03, SUPRA: 0.02, LTRAP: 0.06}
 GIRDLE = ["Clavicle.r", "Scapula.r", *ARM_BONES]
-A_BOX = [[-0.34, -0.06, 0.9], [0.02, 0.16, 1.5]]       # the resting arm and the blade
+A_BOX = [[-0.34, -0.06, 0.9], [0.02, 0.16, 1.5]]  # the resting arm and the blade
 A_OVER = [[-0.36, -0.06, 0.92], [0.06, 0.16, 2.14]]      # room above for the arm overhead, to the fingertips
 A_TOP = [[-0.26, -0.04, 1.26], [0.0, 0.14, 1.5]]       # the shoulder: the first few degrees
 
 
+GOLD = [1.0, 0.72, 0.25]  # a BONE that matters (the shoulder blade) glows pale gold: in this series red means muscle
+
+
 def lift_show(stops, scalar, orient, lit, notes, box, focus, zoom=0.85, chart_t=2.4, faded=(), bones=BACK_BONES,
-              pin=None):
+              pin=None, gold=(), cam=None):
     """The arm lifting out to the side (one continuous girdle motion), the named muscles lit."""
     shown = [*lit, *faded]
     s = {"model": "abduct_mm", "parts": [*bones, *GIRDLE, *[m for m in shown if m not in GIRDLE]],
          "orient": list(orient), "frame": box, "moves": lift_moves(stops),
          "pin": pin or pt("Humerus.r", [0.5, 0.5, 0.55]), "focus": xyz(focus), "zoom": zoom, "chart_t": chart_t,
          "clear_parts": GIRDLE,
-         "organ": {"tissue": tissue(shown), "glow": [glow_keys(list(lit), scalar, 100)], "notes": list(notes)}}
+         "organ": {"tissue": {**tissue(shown), **{g: "bone" for g in gold}}, "notes": list(notes),
+                   "glow": ([glow_keys(list(lit), scalar, 100)] if lit else []) +
+                           ([{**glow_keys(list(gold), scalar, 100), "color": GOLD}] if gold else [])}}
+    if cam:  # (render/types_scene.py "cam path": replaces the push-in for the whole shot)
+        s["cam"] = cam
     skins = [{"part": m, "bones": LIFT_SKIN[m], "soft": LIFT_SOFT.get(m, 0.025)} for m in shown if m in LIFT_SKIN]
     if skins:
         s["skins"] = skins
@@ -100,23 +107,32 @@ ST_START, SC_START = swings(REST_A, arm_up(15), T_A, 1.2), scalar_swings(0, 100,
 ST_90, SC_90 = swings(REST_A, arm_up(90), T_A, 1.6), scalar_swings(0, 100, T_A, 1.6)
 T_FULL = (1.0, 5.4, 14.2)  # (the whole lift takes longer: its second go starts later; the third rides the try-it)
 ST_FULL, SC_FULL = swings(REST_A, arm_up(170), T_FULL, 2.2), scalar_swings(0, 100, T_FULL, 2.2)
-ST_TOP, SC_TOP = swings(arm_up(90), arm_up(170), T_A, 1.4), scalar_swings(0, 100, T_A, 1.4)
+# step 4 (line times from the voice, Dec 26: L1 0-1.3 s, L4 6.0, L5 7.8, end 10.1): the arm reaches overhead while
+# "all the way overhead" is said, holds while the trapezius and serratus are named, then (the camera pushed in on the
+# shoulder from the side by now) drops to shoulder height and lifts again, so the arm bone's outward roll carries the
+# greater tubercle under the acromion on screen.
+ST_TOP = [(0, arm_up(90)), (0.05, arm_up(90)), (1.3, arm_up(170)), (5.6, arm_up(170)), (6.6, arm_up(90)),
+          (6.9, arm_up(90)), (9.0, arm_up(170))]
+SC_TOP = [(0, 60), (1.3, 100), (5.6, 100), (6.6, 60), (9.0, 100)]
 
 LIFT_SHOWS = {
     "start": lift_show(ST_START, SC_START, view(150, 30), [SUPRA],
                        [note("SUPRASPINATUS", ["L2", "END"], on(SUPRA, [0.55, 0.6, 0.5]), [423, 345], CREAM)],
                        A_TOP, (-0.15, 0.05, 1.4)),
     "deltoid": lift_show(ST_90, SC_90, view(140, 14), [DELT],
-                         [note("MIDDLE\nDELTOID", ["L2", "END"], on(DELT, [0.354, 0.615, 0.752]), [367, 427], CREAM)],
-                         A_BOX, (-0.18, 0.05, 1.32)),
-    "blade": lift_show(ST_FULL, SC_FULL, view(180, 8), ["Scapula.r"], [], A_OVER, (-0.14, 0.06, 1.5), zoom=1.0,
-                       pin=pt("Scapula.r", [0.45, 1.0, 0.45])),
-    "overhead": lift_show(ST_TOP, SC_TOP, view(158, 5), [UTRAP, LTRAP, SERR],
-                          [note("UPPER\nTRAPEZIUS", ["L2", "END"], on(UTRAP, [0.74, 0.75, 0.31]), [666, 747], CREAM),
-                           note("LOWER\nTRAPEZIUS", ["L2+0.8", "END"], on(LTRAP, [0.707, 0.72, 0.725]), [626, 1027], BLUE),
-                           note("SERRATUS\nANTERIOR", ["L3", "END"], on(SERR, [0.154, 0.58, 0.328]), [716, 1167],
-                                CREAM)],
-                          A_OVER, (-0.14, 0.06, 1.5), zoom=1.0),
+                         [note("MIDDLE\nDELTOID", ["L2", "END"], on(DELT, [0.354, 0.615, 0.752]), [367, 467], CREAM)],
+                         A_BOX, (-0.18, 0.05, 1.32), pin=pt("Humerus.r", [0.5, 0.5, 0.3])),  # low: under the hook title
+    "blade": lift_show(ST_FULL, SC_FULL, view(180, 8), [], [], A_OVER, (-0.14, 0.06, 1.5), zoom=1.0,
+                       pin=pt("Scapula.r", [0.45, 1.0, 0.45]), gold=["Scapula.r"]),
+    "overhead": lift_show(ST_TOP, SC_TOP, view(115, 8), [UTRAP, LTRAP, SERR],
+                          [note("UPPER\nTRAPEZIUS", ["L2", "L4"], on(UTRAP, [0.826, 0.636, 0.388]), [756, 747], CREAM),
+                           note("LOWER\nTRAPEZIUS", ["L2+0.8", "L4"], on(LTRAP, [0.707, 0.72, 0.725]), [746, 887], BLUE),
+                           note("SERRATUS\nANTERIOR", ["L3", "L4"], on(SERR, [0.039, 0.371, 0.491]), [726, 1047],
+                                CREAM),
+                           note("GREATER\nTUBERCLE", ["L5", "END"], pt("Humerus.r", [0.4, 0.3, 0.93]), [743, 607],
+                                CREAM),
+                           note("ACROMION", ["L5+0.5", "END"], pt("Scapula.r", [0.08, 0.55, 0.97]), [264, 485], BLUE)],
+                          A_OVER, (-0.17, 0.03, 1.4), zoom=0.6, pin=pt("Humerus.r", [0.5, 0.5, 0.4])),
 }
 
 
@@ -129,7 +145,7 @@ def lift_lines():
                   "about 2 degrees for each degree the blade turns.",
                   "Try it: reach across your chest, under your other arm,",
                   "and feel for the bottom tip of that shoulder blade.",
-                  "Now slowly raise the arm above your fingers,",
+                  "Now slowly raise that arm out to the side,",
                   "and feel the tip glide forward around your side."],
         "overhead": [f"{nth(4, 4)}, all the way overhead.",
                      f"Your upper and lower {PH_TRAP}", f"and your {PH_SERR} turn the socket up.",
@@ -142,8 +158,8 @@ LIFT_CHART = {"start": ["1/4 FIRST 15°", "First 15°", "supraspinatus helps sta
               "blade": ["3/4 BLADE TURNS", "Blade turns", "~2° joint : 1° blade"],
               "overhead": ["4/4 OVERHEAD", "Overhead", "trapezius, serratus anterior"]}
 # pointer_check layout: no line crosses a label
-LIFT_PLACES = {"start": [[460, 580], 1], "deltoid": [[500, 340], -1], "blade": [[220, 340], 1],
-               "overhead": [[180, 580], 1]}
+LIFT_PLACES = {"start": [[460, 580], 1], "deltoid": [[860, 940], -1], "blade": [[860, 340], -1],
+               "overhead": [[620, 400], -1]}
 LIFT_WHY = ("Lifting the arm out to the side and overhead (abduction) takes the shoulder joint and the "
             "shoulder blade together. The supraspinatus helps start it, working with the deltoid, which is active from "
             "the start; the middle (acromial) deltoid does most of the lifting to about shoulder height. The shoulder "
@@ -175,6 +191,10 @@ LIFT_ITEM = {
     "caption_second": "The supraspinatus helps start it, the deltoid lifts, and your shoulder blade turns along with it, "
                       "so you can get all the way up. These are main movers, not the only muscles involved.",
     **TAIL}
+
+# the hook montage plays step 2 with the arm already up at the big title: its copy aims higher and pulls back, so the
+# shoulder (and the yellow "2/4 TO 90°") sits under the title (joints_shoulder_bank.hook_copies, as fmt-types-104/113)
+hook_copies(LIFT_ITEM, {"deltoid": (pt("Humerus.r", [0.5, 0.5, 0.15]), (-0.18, 0.05, 1.62), 1.0)}, True)
 
 ITEMS = [("arm_overhead", LIFT_ITEM)]
 

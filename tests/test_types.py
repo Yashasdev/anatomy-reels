@@ -408,8 +408,11 @@ def test_hook_copies_only_change_what_clears_the_captions():
                 (("pin", "focus", "zoom") if h.get("repin") else ())
             if h.get("repin"):  # Dec 17-18 (fmt-types-104): the label's pin moves lower on the subject, under the title,
                 # and the camera may pull back (zoom) and aim (focus) at the shot's action; nothing in the scene changes
-                assert "xyz" in h["show"]["pin"] and "xyz" in t["show"]["pin"] and "focus" in t["show"]
-                assert h["show"]["pin"]["xyz"][2] < t["show"]["pin"]["xyz"][2] and h["show"]["zoom"] >= t["show"]["zoom"]
+                # (Dec 26, fmt-types-177: or a pin on the same moving part, lower on it, so it still rides the arm)
+                hp, tp = h["show"]["pin"], t["show"]["pin"]
+                assert "focus" in t["show"] and h["show"]["zoom"] >= t["show"]["zoom"]
+                assert ("xyz" in hp and "xyz" in tp and hp["xyz"][2] < tp["xyz"][2]) or \
+                    ("part" in hp and hp.get("part") == tp.get("part") and hp["at"][2] < tp["at"][2])
             if h.get("still"):
                 assert h["show"]["moves"] == [] and h["show"]["zoom"] >= t["show"]["zoom"]
             same = {k: v for k, v in h["show"].items() if k not in own}
