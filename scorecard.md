@@ -1,6 +1,6 @@
 # Anatomy Ace scorecard
 
-Updated 2026-12-25T20:57:18Z. Averages per post at the same age (Buffer's numbers). Types: quiz (3D bone/organ quiz), deepdive, and the rotating formats (missing, zoom, diagnose, myth, rank, types). YouTube reports only views, likes and comments through Buffer.
+Updated 2026-12-26T03:27:32Z. Averages per post at the same age (Buffer's numbers). Types: quiz (3D bone/organ quiz), deepdive, and the rotating formats (missing, zoom, diagnose, myth, rank, types). YouTube reports only views, likes and comments through Buffer.
 
 **Main score: shares per person reached** (people who send a reel on are what carries it past its first test audience). Instagram benchmarks: about 0.8% for an average Reel, 2.5% for the top quarter. Tables are sorted by it; judge a type or format by it first, then by views and the share of the video watched.
 
@@ -10,11 +10,11 @@ Saves per 1,000 views at 1 day old, 20 or more with at least 30 saves. Posts ove
 
 | Posted | Post | Id | Saves / 1K views | Views at 1 day | Views now |
 |---|---|---|---|---|---|
-| 2026-12-24 | 6 basic movements of your hip, and a main muscle behind each | fmt-types-162 | 49 | 4,729 | 4,729 |
+| 2026-12-24 | 6 basic movements of your hip, and a main muscle behind each | fmt-types-162 | 49 | 4,729 | 7,278 |
 | 2026-12-22 | 6 basic movements of your shoulder, and a main muscle behind each | fmt-types-148 | 49 | 8,201 | 14,950 |
 | 2026-11-14 | 6 types of joint | fmt-types-03 | 46 | 3,511 | 5,294 |
 | 2026-12-13 | The 12 cranial nerves, in order: 6 steps you'll never mix up again | fmt-types-91 | 38 | 2,916 | 3,164 |
-| 2026-12-23 | Medical words are LEGO: blood vessels | dd-words-vessels | 34 | 2,642 | 2,985 |
+| 2026-12-23 | Medical words are LEGO: blood vessels | dd-words-vessels | 34 | 2,642 | 3,024 |
 | 2026-11-16 | 8 body movement terms, shown on real bones | fmt-types-08 | 32 | 3,765 | 53,691 |
 | 2026-11-14 | 6 fractures and how you get them | fmt-types-05 | 28 | 2,361 | 3,555 |
 | 2026-11-13 | 11 types of fracture | fmt-types-01 | 25 | 204,142 | 1,132,029 |
@@ -29,8 +29,8 @@ Saves per 1,000 views at 1 day old, 20 or more with at least 30 saves. Posts ove
 
 | Type | Posts | Shares / reach | Saves / reach | Views | Likes | Comments | Shares | Saves | Avg watch (s) | Watched |
 |---|---|---|---|---|---|---|---|---|---|---|
-| types | 216 | 1.06% | 0.83% | 14,876 | 551 | 17.3 | 82.6 | 122 | 13.1 | 21% |
-| deepdive | 90 | 0.66% | 1.02% | 634 | 16.7 | 0.1 | 3.3 | 10.0 | 7.3 | 15% |
+| types | 220 | 1.04% | 0.82% | 14,743 | 545 | 17.0 | 81.5 | 121 | 13.2 | 21% |
+| deepdive | 91 | 0.66% | 1.02% | 631 | 16.7 | 0.1 | 3.3 | 10.0 | 7.3 | 15% |
 | diagnose | 83 | 0.59% | 0.54% | 962 | 19.3 | 0.2 | 4.6 | 8.0 | 7.3 | 24% |
 | missing | 14 | 0.33% | 0.18% | 708 | 10.8 | 0.3 | 2.1 | 2.4 | 7.2 | 35% |
 | quiz | 203 | 0.21% | 0.46% | 554 | 10.9 | 0.1 | 1.1 | 4.5 | 5.7 | 27% |
@@ -42,7 +42,7 @@ Saves per 1,000 views at 1 day old, 20 or more with at least 30 saves. Posts ove
 
 | Type | Posts | Shares / reach | Saves / reach | Views | Likes | Comments | Shares | Saves | Avg watch (s) | Watched |
 |---|---|---|---|---|---|---|---|---|---|---|
-| types | 93 | 0.70% | 0.83% | 17,381 | 526 | 12.4 | 104 | 122 | 13.7 | 22% |
+| types | 94 | 0.70% | 0.82% | 17,399 | 527 | 12.3 | 103 | 121 | 13.8 | 22% |
 | deepdive | 37 | 0.61% | 1.02% | 1,194 | 28.0 | 0.2 | 6.0 | 10.0 | 8.3 | 17% |
 | diagnose | 30 | 0.59% | 0.54% | 1,747 | 29.2 | 0.2 | 8.6 | 8.0 | 7.1 | 23% |
 | missing | 5 | 0.30% | 0.18% | 1,676 | 22.0 | 0.8 | 4.0 | 2.4 | 7.9 | 38% |
@@ -56,8 +56,8 @@ Saves per 1,000 views at 1 day old, 20 or more with at least 30 saves. Posts ove
 | Type | Posts | Shares / reach | Saves / reach | Views | Likes | Comments | Shares | Saves | Avg watch (s) | Watched |
 |---|---|---|---|---|---|---|---|---|---|---|
 | missing | 6 | 40.00% | – | 233 | 6.7 | 0.0 | 0.5 | – | 6.6 | 32% |
-| types | 95 | 35.86% | – | 16,670 | 731 | 26.9 | 62.6 | – | 12.6 | 20% |
-| deepdive | 39 | 3.15% | – | 301 | 11.5 | 0.1 | 0.8 | – | 6.4 | 13% |
+| types | 97 | 35.86% | – | 16,441 | 719 | 26.4 | 61.4 | – | 12.5 | 20% |
+| deepdive | 40 | 3.15% | – | 303 | 11.7 | 0.1 | 0.9 | – | 6.3 | 13% |
 | diagnose | 31 | 0.67% | – | 539 | 19.8 | 0.3 | 0.6 | – | 7.6 | 25% |
 | quiz | 75 | 0.56% | – | 267 | 8.1 | 0.0 | 0.3 | – | 5.4 | 26% |
 | myth | 2 | – | – | 204 | 2.5 | 0.0 | 0.0 | – | 4.6 | 20% |
@@ -74,7 +74,7 @@ Saves per 1,000 views at 1 day old, 20 or more with at least 30 saves. Posts ove
 | myth | 2 | – | – | 9.5 | 0.0 | 0.0 | – | – | – | – |
 | quiz | 53 | – | – | 219 | 1.9 | 0.0 | – | – | – | – |
 | rank | 2 | – | – | 51.0 | 1.0 | 0.0 | – | – | – | – |
-| types | 28 | – | – | 653 | 18.1 | 0.5 | – | – | – | – |
+| types | 29 | – | – | 636 | 17.7 | 0.5 | – | – | – | – |
 | zoom | 3 | – | – | 37.7 | 0.3 | 0.0 | – | – | – | – |
 
 ## At 7d old
@@ -141,13 +141,13 @@ Our original background tracks by style, per post type (hand-finished trending-s
 | deepdive / ambient | 24 | 1.10% | 1.35% | 832 | 25.4 | 0.3 | 6.4 | 15.0 | 7.8 | 15% |
 | types / ambient | 106 | 1.09% | 0.75% | 28,577 | 1,072 | 34.6 | 140 | 184 | 15.0 | 24% |
 | deepdive / lofi | 10 | 0.91% | 0.71% | 488 | 9.9 | 0.0 | 2.7 | 5.2 | 7.6 | 16% |
-| types / lofi | 74 | 0.64% | 2.00% | 2,119 | 61.2 | 0.7 | 8.1 | 44.3 | 10.6 | 16% |
+| types / lofi | 77 | 0.57% | 1.71% | 2,429 | 70.6 | 0.8 | 8.3 | 44.5 | 10.8 | 16% |
 | diagnose / lofi | 18 | 0.50% | 0.39% | 999 | 20.5 | 0.1 | 3.7 | 5.1 | 7.6 | 24% |
 | diagnose / ambient | 17 | 0.49% | 0.56% | 1,280 | 33.1 | 0.5 | 3.6 | 7.8 | 7.3 | 23% |
 | missing / pop | 6 | 0.41% | 0.11% | 970 | 15.0 | 0.7 | 3.2 | 1.7 | 7.6 | 35% |
 | types / pop | 4 | 0.39% | 1.08% | 1,392 | 32.0 | 0.8 | 4.5 | 25.0 | 13.1 | 21% |
 | deepdive / house | 2 | 0.37% | 1.12% | 727 | 35.0 | 0.0 | 2.0 | 12.0 | 8.5 | 22% |
-| deepdive / drone | 33 | 0.37% | 0.91% | 752 | 19.2 | 0.1 | 1.8 | 8.9 | 7.1 | 13% |
+| deepdive / drone | 34 | 0.37% | 0.91% | 740 | 19.3 | 0.1 | 1.9 | 8.9 | 7.0 | 13% |
 | diagnose / science | 10 | 0.32% | 0.26% | 1,024 | 15.0 | 0.3 | 2.5 | 4.0 | 6.5 | 21% |
 | quiz / lofi | 27 | 0.31% | 0.43% | 667 | 14.2 | 0.0 | 1.5 | 3.9 | 5.6 | 26% |
 | quiz / pop | 28 | 0.27% | 0.38% | 670 | 13.4 | 0.1 | 1.2 | 3.6 | 5.5 | 26% |
@@ -173,7 +173,7 @@ The 8 PM quiz goes out as Buffer 'Notify me' and is finished by hand with an Ins
 
 | Type / sound | Posts | Shares / reach | Saves / reach | Views | Likes | Comments | Shares | Saves | Avg watch (s) | Watched |
 |---|---|---|---|---|---|---|---|---|---|---|
-| types / original track | 93 | 0.70% | 0.83% | 17,381 | 526 | 12.4 | 104 | 122 | 13.7 | 22% |
+| types / original track | 94 | 0.70% | 0.82% | 17,399 | 527 | 12.3 | 103 | 121 | 13.8 | 22% |
 | deepdive / original track | 36 | 0.61% | 1.02% | 1,194 | 28.0 | 0.2 | 6.0 | 10.0 | 8.3 | 17% |
 | diagnose / original track | 30 | 0.59% | 0.54% | 1,747 | 29.2 | 0.2 | 8.6 | 8.0 | 7.1 | 23% |
 | missing / original track | 5 | 0.30% | 0.18% | 1,676 | 22.0 | 0.8 | 4.0 | 2.4 | 7.9 | 38% |
