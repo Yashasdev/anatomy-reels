@@ -81,8 +81,8 @@ ABD = move_show(
     [SCAP, CLAV, *ARM, AC_DELT, SUPRA], cam("abduction"), ARM_BOX,
     [{"parts": ARM, "pivot": xyz(TOP), "keys": arm_keys(lambda t: track(t, ABD_PTS), "abd", 7.2)}],
     [AC_DELT, SUPRA], [AC_DELT, SUPRA], ABD_PTS, 76,
-    [note("SUPRASPINATUS", ["L3", "END"], on(SUPRA, [0.769, 0.706, 0.676]), [330, 880], BLUE),
-     note("DELTOID", ["L4", "END"], on(AC_DELT, [0.5, 1.0, 0.5]), [540, 1060], CREAM)],
+    [note("SUPRASPINATUS", ["L3", "END"], on(SUPRA, [0.769, 0.706, 0.676]), [463, 905], BLUE),
+     note("DELTOID", ["L4", "END"], on(AC_DELT, [0.5, 1.0, 0.5]), [778, 285], CREAM)],
     pt(HUM, ARM_PIN), xyz((-0.2, 0.05, 1.3)), 0.8, 2.0, spans=abd_spans(), clear_parts=ARM,
     chart_frame=[[-0.8, -0.05, 1.0], [0.02, 0.2, 1.5]])
 
@@ -96,7 +96,7 @@ ADD = move_show(
     [[-0.36, -0.2, 1.0], [0.06, 0.15, 1.5]],
     [{"parts": ARM, "pivot": xyz(TOP), "keys": arm_keys(lambda t: track(t, ADD_PTS_172), "abd", 6.4)}],
     [PEC_S, PEC_C], [PEC_S, PEC_C], ADD_PTS_172, ADD_UP,
-    [note("PECTORALIS MAJOR", ["L3", "END"], on(PEC_S, [0.5, 0.0, 0.5]), [540, 1060], CREAM)],
+    [note("PECTORALIS MAJOR", ["L3", "END"], on(PEC_S, [0.5, 0.0, 0.5]), [581, 945], CREAM)],
     xyz((-0.095, -0.1155, 1.2859)), xyz((-0.15, -0.05, 1.3)), 0.8, ADD_CHART_T,
     spans=[span(PEC_S, [0.05, 0.5, 0.5], [1.0, 0.5, 0.5], 1, 0, slide=True),  # fibres straight from breastbone to arm:
            span(PEC_C, [0.05, 0.5, 0.5], [1.0, 0.5, 0.5], 1, 0, slide=True)],  # bent about the ball, it sagged like a bag
@@ -139,7 +139,7 @@ EXT = move_show(
     [SCAP, *ARM, LAT, *RIBS], cam("extension"), [[-0.3, -0.05, 0.84], [0.06, 0.3, 1.48]],
     [{"parts": ARM, "pivot": xyz(TOP), "keys": arm_keys(lambda t: track(t, EXT_PTS), "ext", 6.8)}],
     [LAT], [LAT], EXT_PTS, 55,
-    [note("LATISSIMUS DORSI", ["L3", "END"], on(LAT, [0.657, 0.766, 0.613]), [540, 1060], CREAM)],
+    [note("LATISSIMUS DORSI", ["L3", "END"], on(LAT, [0.657, 0.766, 0.613]), [445, 285], CREAM)],
     pt(LAT, [0.5, 1.0, 0.6]), xyz((-0.15, 0.1, 1.2)), 0.8, 1.8,
     spans=[span(LAT, [0.5, 0.5, 0.92], [0.5, 0.5, 0.5], 1, 0, BEND)], ghost=RIBS, ghost_alpha=0.14, clear_parts=ARM)
 
@@ -161,9 +161,11 @@ def lines_of(name, i):
 
 
 # Fixed label spots (1080 x 1920, elbow and side) where place_label's pick sat on the ANATOMY ACE mark (top left)
-PLACES = {"adduction": [[560, 1185], 1], "internal": [[560, 930], 1],  # 8 px spare: CI's Linux fonts are wider
-          "extension": [[510, 1185], -1]}  # left of the latissimus's tail (Dec 25 review: it sat on the tail); no spot
-# in this shot clears the muscle for the whole 376 px name, and this one overlaps only the tail's thin left edge
+PLACES = {"abduction": [[420, 760], 1], "adduction": [[540, 880], 1], "internal": [[560, 930], 1],  # 8 px spare: CI's
+          "extension": [[510, 1185], -1]}  # Linux fonts are wider. Extension: left of the latissimus's tail (Dec 25
+# review: it sat on the tail); no spot in this shot clears the muscle for the whole 376 px name, and this one overlaps
+# only the tail's thin left edge. Abduction, adduction and the note boxes: the pointer_check layout (no line crosses a
+# box, Dec 25)
 
 
 def trial_types():
