@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-26T18:35:50+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/51990765794",
+ "generated_at": "2026-12-26T21:09:34+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/52008990837",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -102,7 +102,7 @@
    ],
    "date": "2026-12-26",
    "until": "2026-12-30",
-   "left": 52,
+   "left": 53,
    "make_more": false
   },
   {
@@ -507,7 +507,8 @@
    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-27-0930-fmt-types-165.mp4",
    "platforms": [
     "instagram",
-    "tiktok"
+    "tiktok",
+    "youtube"
    ],
    "sent": []
   },
