@@ -205,6 +205,16 @@ MOVES = {
                                                       "Anterior belly of digastric muscle",
                                                       "Posterior belly of digastric muscle", "Geniohyoid muscle",
                                                       "Mylohyoid muscle", "Articular disc of temporomandibular joint")],
+    # samples 177 and 178 (Dec 26): the arm going overhead with every mover in one file (the deltoid and
+    # supraspinatus of shoulder_mm, the trapezius and serratus of scapula_mm), and the whole spine under the skull
+    # with the ribcage and pelvis, bones only
+    "abduct_mm": ["Manubrium of sternum", "Body of sternum", "Xiphoid process"]
+                 + R("Clavicle", "Scapula", "Humerus", "Radius", "Ulna", "Ascending part of trapezius muscle",
+                     "Transverse part of trapezius muscle", "Descending part of trapezius muscle",
+                     "Serratus anterior muscle", "Supraspinatus muscle", "Acromial part of deltoid muscle",
+                     "Clavicular part of deltoid muscle", "Scapular spinal part of deltoid muscle"),
+    "spine_mm": ["Sacrum", "Coccyx", "Manubrium of sternum", "Body of sternum", "Xiphoid process", "Hip bone.l",
+                 "Hip bone.r"],
 }
 MODELS.update(MOVES)
 MOVES_RENAME = {n: n[:-2] + " muscle" + n[-2:] for m in MOVES.values() for n in m
@@ -229,6 +239,9 @@ MODELS["hand_mm"] += MODELS["hand"]
 MODELS["scapula_mm"] += MODELS["head"] + [n for n in MODELS["spine"] if re.match(r"^(Atlas|Axis|Vertebra [CT])", n)] \
     + [n for n in MODELS["chest"] if n.endswith(".r")]
 MODELS["jaw_mm"] += MODELS["head"] + MODELS["teeth"]
+MODELS["abduct_mm"] += MODELS["head"] + [n for n in MODELS["spine"] if re.match(r"^(Atlas|Axis|Vertebra [CT])", n)] \
+    + [n for n in MODELS["chest"] if n.endswith(".r")]
+MODELS["spine_mm"] += MODELS["head"] + MODELS["spine"] + MODELS["chest"]
 for _m in MOVES:
     MODELS[_m] = list(dict.fromkeys(MODELS[_m]))
 
@@ -290,7 +303,7 @@ for name, wanted in MODELS.items():
         o.matrix_world = mw.Identity(4)
         if name in MOVES and o.name in MOVES_RENAME:
             o.name = MOVES_RENAME[o.name]
-        if name == "scapula_mm" and o.name in RENAME:  # the trapezius's parts by where they are (see RENAME)
+        if name in ("scapula_mm", "abduct_mm") and o.name in RENAME:  # the trapezius's parts by where they are (see RENAME)
             o.name = RENAME[o.name]
         if name in DIAGNOSE and o.name in RENAME:
             o.name = RENAME[o.name]

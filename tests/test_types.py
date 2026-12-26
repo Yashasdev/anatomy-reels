@@ -1487,7 +1487,7 @@ def test_bend_and_follow_are_opt_in_and_used_only_by_172():
     def shows(q):
         return [t["show"] for t in q["types"]] + [h["show"] for h in q.get("hook_shows", {}).values()]
     users = {q["id"] for q in PARTS_ITEMS if types.uses_bend(shows(q))}
-    assert "fmt-types-172" in users and users <= {"fmt-types-172", "fmt-types-165", "fmt-types-166", "fmt-types-167", "fmt-types-168", *SET3}  # set 3 and the 165-168 dot fixes (Dec 25) pin labels on muscles too
+    assert "fmt-types-172" in users and users <= {"fmt-types-172", "fmt-types-165", "fmt-types-166", "fmt-types-167", "fmt-types-168", "fmt-types-177", *SET3}  # set 3, the 165-168 dot fixes (Dec 25) and the 177 sample pin labels on muscles too
     text = (ROOT / "render" / "types_scene.py").read_text()
     assert len(re.findall(r"# --- bend .*?# --- end bend\n\n", text, re.S)) == 1
     stripped = re.sub(r"# --- bend .*?# --- end bend\n\n", "", text, flags=re.S)
@@ -1517,7 +1517,7 @@ def test_skin_is_opt_in_and_used_only_by_set3():
     def shows(q):
         return [t["show"] for t in q["types"]] + [h["show"] for h in q.get("hook_shows", {}).values()]
     users = {q["id"] for q in PARTS_ITEMS if types.uses_skin(shows(q))}
-    assert users and users <= SET3
+    assert users and users <= {*SET3, "fmt-types-177"}  # the Dec 26 arm-overhead sample skins its muscles too
     text = (ROOT / "render" / "types_scene.py").read_text()
     assert len(re.findall(r"# --- skin .*?# --- end skin\n\n", text, re.S)) == 1
     stripped = re.sub(r"# --- skin .*?# --- end skin\n\n", "", text, flags=re.S)
@@ -1534,7 +1534,8 @@ def test_skin_is_opt_in_and_used_only_by_set3():
             for sk in sh.get("skins", []):
                 assert sk["part"] in parts and sk["part"] not in moving | spanned  # a skinned part is still and unhooked
                 groups = {b[0] for b in sk["bones"]}
-                assert 0 in groups and groups <= set(range(len(sh.get("moves", [])) + 1))
+                # set 3 anchors one end on the still body; 177's muscles ride the blade (2) and the arm (3) only
+                assert (0 in groups or q["id"] == "fmt-types-177") and groups <= set(range(len(sh.get("moves", [])) + 1))
 
 
 def test_shoulder_trial_opening_lights_only_the_supraspinatus():
