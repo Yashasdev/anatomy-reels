@@ -2158,7 +2158,13 @@ M_TENDON = {"bands": [{"name": M_BAND, "from": {"xyz": [-0.2809, -0.0567, 0.7280
 # view(-90, 10, 131.7): the finger in profile, swung about the left-right line so its back faces up and the tip droops
 # down (the hand hangs palm forward, so the bare side view had the palm up); M_SIDE2 is view(-70, 15, 131.7)
 M_SIDE, M_SIDE2 = [131.7, 10.0, -90.0], [136.94, 14.08, -69.35]
-M_PALM = [10.0, 0.0, 0.0]  # view(0, 10): the palm, all four flexor tendons
+M_PALM = [10.0, 0.0, 0.0]
+M_PALM_BOX = [[-0.35, -0.12, 0.69], [-0.21, 0.0, 0.86]]  # the hand, thumb to fingertips
+
+
+def xyz_pt(p):
+    return {"xyz": list(p)}
+  # view(0, 10): the palm, all four flexor tendons
 mallet = {
     "id": "fmt-diagnose-46",
     "subtitle": "The fingertip that droops",
@@ -2196,8 +2202,9 @@ mallet = {
         "answer": show("hand_mm", parts=M_ONE, orient=M_SIDE, frame=M_FRAME, moves=copy.deepcopy(M_DROOP),
                        lit=[M_BAND], hurt=[M_BAND], pin=M_TIP_SPOT, focus=M_TIP_SPOT, zoom=0.5,
                        **copy.deepcopy(M_TENDON)),
-        "trap": show("hand_mm", parts=[*M_BONES, M_FDP], orient=M_PALM, frame=M_FRAME, lit=[M_FDP], hurt=[M_FDP],
-                     pin=M_FDP_END, focus=M_FDP_END, zoom=0.9),  # zoom: close/wide distance (bigger is wider)
+        "trap": show("hand_mm", parts=[*M_BONES, M_FDP], orient=M_PALM, frame=M_PALM_BOX, lit=[M_FDP], hurt=[M_FDP],
+                     pin=M_FDP_END, focus=xyz_pt((-0.28, -0.06, 0.765)), zoom=0.9),  # the whole palm and thumb (muted test:
+        # the close-up read as two cut tendons on an unknown side of the hand)  # zoom: close/wide distance (bigger is wider)
         "send": show("hand_mm", parts=M_ONE, orient=M_SIDE2, frame=M_FRAME, moves=copy.deepcopy(M_DROOP),
                      lit=[M_BAND], pin=M_TIP_SPOT, focus=M_TIP_SPOT, zoom=0.65, **copy.deepcopy(M_TENDON)),
     },
