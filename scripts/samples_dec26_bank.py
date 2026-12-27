@@ -182,21 +182,22 @@ LIFT_ITEM = {
     "for": "Gym-goers, physical-therapy, nursing and A&P students who learn the shoulder muscles by name but not how "
            "they share one movement. One lift, rest to overhead, on a real 3D shoulder: each phase's muscle glows as it "
            "works, the blade turns with the arm, and a try-it lets them feel it. The closing grid is the study sheet. "
-           "They send it to their A&P study partner.",
+           "They send it to a friend for the closing joke.",
     "title": "How your arm gets overhead, in 4 steps",
     "question": "Which muscle helps start lifting your arm out to the side?",
     "hook": "Four main muscles work together to lift your arm. Here's who does what.",
-    "hook_title": "WHO LIFTS YOUR ARM?",
+    "hook_title": "WHO LIFTS YOUR ARM?", "hook_title_scale": 1.22,  # v4 (Dec 27): bigger, as 178 and 179, at the
+    # largest size that keeps it to two lines inside x 120-960 (WHO LIFTS / YOUR ARM?): at 1.3 "YOUR ARM?" is 879 px
     "intro": "Here's how your arm gets overhead.", "skip_intro": True,
     "flash": ["start", "deltoid", "blade", "overhead"],
     "types": types_of(LIFT_CHART, lift_lines(), LIFT_SHOWS, LIFT_PLACES),
-    "outro": ["Send this to your A&P study partner."],
+    "outro": ["Send this to someone who skips shoulder day."],
     "grid_title": "HOW YOUR ARM GETS OVERHEAD", "why": LIFT_WHY,
     "hashtags": ["#anatomy", "#shoulder", "#anatomyandphysiology", "#physicaltherapy", "#gymtok"],
     "sources": ["https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
                 "https://www.ncbi.nlm.nih.gov/books/NBK537015/",
                 "https://www.kenhub.com/en/library/anatomy/scapulothoracic-joint"],
-    "credit": CREDIT, "send": "Send this to your A&P study partner 💪", "music": "lofi-3",
+    "credit": CREDIT, "send": "Send this to someone who skips shoulder day 💪", "music": "lofi-3",
     "caption_first": "How your arm gets overhead: 4 main muscles, working as a team 💪",
     "caption_second": "The supraspinatus helps start it, the deltoid lifts, and your shoulder blade turns along with it, "
                       "so you can get all the way up. These are main movers, not the only muscles involved.",
@@ -204,7 +205,15 @@ LIFT_ITEM = {
 
 # the hook montage plays step 2 with the arm already up at the big title: its copy aims higher and pulls back, so the
 # shoulder (and the yellow "2/4 TO 90°") sits under the title (joints_shoulder_bank.hook_copies, as fmt-types-104/113)
-hook_copies(LIFT_ITEM, {"deltoid": (pt("Humerus.r", [0.5, 0.5, 0.15]), (-0.18, 0.05, 1.62), 1.0)}, True)
+# v4 (Dec 27): the bigger title covered the shoulder in all four shots (v3's blade and overhead shots had the blade and
+# skull right behind it), so every shot gets a copy whose caption framing keeps only the shoulder girdle clear (the
+# arm may run on behind the hook's caption), which brings the shoulder and its yellow tag down under the title
+hook_copies(LIFT_ITEM, {"start": (pt("Humerus.r", [0.5, 0.5, 0.4]), (-0.15, 0.05, 1.55), 1.0),
+                        "deltoid": (pt("Humerus.r", [0.5, 0.5, 0.15]), (-0.18, 0.05, 1.55), 1.0),
+                        "blade": (pt("Scapula.r", [0.45, 1.0, 0.3]), (-0.12, 0.06, 1.54), 1.0),
+                        "overhead": (pt("Humerus.r", [0.5, 0.5, 0.36]), (-0.17, 0.03, 1.75), 1.0)}, True)
+for _n in ("start_hook", "deltoid_hook", "overhead_hook"):
+    LIFT_ITEM["hook_shows"][_n]["show"]["clear_parts"] = ["Clavicle.r", "Scapula.r"]
 
 
 # ==================================================================================================== fmt-types-178
