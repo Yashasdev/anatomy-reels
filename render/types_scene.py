@@ -6954,6 +6954,32 @@ for seg in TL:
             cams[k] = look(Vector((0, 0, 0)).lerp(aim(rotz @ world_focus(sh), close), t), WIDE_D + (close - WIDE_D) * t)
 # --- end hold
 
+# --- push (Dec 27, 2026, fmt-types-179: the hand turned palm down, then shown large for the total): a type whose show
+# has "push": {"t": [t0, t1], "zoom": z, "focus": point} keeps the type camera (its slow push, pan and whips) but,
+# from t0 to t1 (seconds after the event), eases its close distance from the show's "zoom" to z and its focus to the
+# point; held after. anatomy/types.py leaves this block out of the 3D cache key when no show has "push".
+for seg in TL:
+    if seg["kind"] != "type" or not SHOWN[seg["name"]].s.get("push"):
+        continue
+    sh = SHOWN[seg["name"]]
+    p = sh.s["push"]
+    a, b = F(seg["start"]), F(seg["end"])
+    event = a + F(seg.get("crack", 0.45))
+    whip = F(0.27)
+    f0, f1 = world_focus(sh), sh.root_rest @ sh.point(p["focus"])[0]
+    for k in range(a, b):
+        u = smooth(min(1.0, max(0.0, ((k - event) / FPS - p["t"][0]) / max(1e-3, p["t"][1] - p["t"][0]))))
+        if u <= 0:
+            continue
+        t = smooth((k - a - F(0.3)) / max(1, b - a - F(0.6)))
+        ang = math.radians(-10 + 22 * (k - a) / max(1, b - a))
+        rotz = Matrix.Rotation(ang, 4, "Z")
+        close = WIDE_D * (sh.zoom + (p["zoom"] - sh.zoom) * u)
+        tgt = Vector((0, 0, 0)).lerp(aim(rotz @ f0.lerp(f1, u), close), t)
+        slide = 1.3 * smooth((k - (b - whip)) / whip) ** 2 if k >= b - whip else 0.0
+        cams[k] = look(tgt, WIDE_D + (close - WIDE_D) * t, slide)
+# --- end push
+
 # --- cam path (Dec 17, fmt-types-105 and 106: one-shot stories): a type whose show has "cam": [[t, zoom, turn,
 # [x, y, z]], ...] gets this camera for its whole shot instead of the push-in with a whip in and out: at each key (t:
 # seconds after the event) the camera is `zoom` times the wide shot's distance from the body point [x, y, z], the

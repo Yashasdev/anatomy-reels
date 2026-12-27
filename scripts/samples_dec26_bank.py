@@ -423,7 +423,7 @@ SPINE_ITEM = {
 # Each group is counted as it is named: its bones turn amber one by one (tissue "amber_late": bone white until its
 # glow comes on) while a big running count ticks up (8 carpals, 5 metacarpals numbered from the thumb, 14 phalanges),
 # then the forearm turns the palm down (the radius rolling over the ulna) and all 27 light for the total.
-from moves_set3_bank import FINGERS4, FJP, FBONES, FIST, STRAIGHT, PALM_N, FX as FX_F, SPREAD as SPREAD_F  # noqa: E402
+from moves_set3_bank import FINGERS4, FJP, FBONES, FIST, STRAIGHT, PALM_N, FX as FX_F, SPREAD as SPREAD_F, FJ as FJ_F  # noqa: E402
 from moves_sequels_bank import F_AXIS, forearm_moves  # noqa: E402
 from value_b_bank import about, rot  # noqa: E402
 from thumb_moves_bank import P1 as THUMB_P, D1 as THUMB_D, PIVOTS as T_PIVOTS, THUMB, posed, thumb_moves, thumb_pose  # noqa: E402
@@ -511,8 +511,42 @@ WRIST_SHOW = hand_show(HAND_PALM, [[-0.296, -0.04, 0.822], [-0.234, -0.005, 0.87
                         *ticks("CARPALS", 8, 0.3, 0.22, (250, 620))],
                        pt("Capitate bone.r", [0.5, 0.0, 0.5]), xyz((-0.265, -0.022, 0.847)))
 # 2. the palm: the metacarpals numbered 1 to 5 from the thumb as the voice says it, then a fist (the knuckles)
-META_FIST = {f: [(0, STRAIGHT), (4.5, STRAIGHT), (5.4, FIST), (60, FIST)] for f in FINGERS4}  # on 'make a fist'
-META_SHOW = hand_show(HAND_BACK, [[-0.325, -0.06, 0.76], [-0.228, 0.0, 0.85]], fingers_each(META_FIST),
+# The fist (Dec 27 review: the little finger curled out past metacarpal 5 and stood up beside the hand, the index a
+# little the other way): each finger bends about its OWN axis across it, in the palm's plane, turned a few degrees so
+# the four converge toward the scaphoid as in a real fist, and folds in front of the palm; "w" eases the axis over
+# from the shared one (STRAIGHT keeps w 0, so the frames before the fist are unchanged).
+FIST_IN = {"m": 68, "p": 84, "d": 46, "w": 1.0}
+CONVERGE = {"second": 4, "third": 2, "fourth": 2, "fifth": 6}  # degrees about the palm's normal (+: toward the thumb side)
+THUMB_FIST = {"b": 5, "a": 35, "m": 40, "i": 10}  # across the index's and middle finger's middle bones, 2 cm clear of them
+
+
+def fist_axis(f, w):
+    d = FJ_F[f][1] - FJ_F[f][0]
+    own = rot(PALM_N, CONVERGE[f]) @ (np.cross(d, PALM_N) / np.linalg.norm(np.cross(d, PALM_N)))
+    a = (1 - w) * np.array(FX_F) + w * own
+    return a / np.linalg.norm(a)
+
+
+def fist_chain(f, q):
+    """One finger's three bones for {"m", "p", "d"} degrees and "w" (0 the shared axis, 1 its own converging one)."""
+    mcp, pip, dip = FJP[f]
+    ax = fist_axis(f, q.get("w", 0))
+    a = about(mcp, rot(ax, q.get("m", 0)))
+    b_ = a @ about(pip, rot(ax, q.get("p", 0)))
+    c = b_ @ about(dip, rot(ax, q.get("d", 0)))
+    return dict(zip(FBONES[f], (a, b_, c)))
+
+
+def fingers_fist(stops_of):
+    return [{"parts": [bone], "pivot": xyz(piv),
+             "keys": keys_for(lambda q, f=f, bone=bone: fist_chain(f, q)[bone], stops_of[f], piv)}
+            for f in FINGERS4 for bone, piv in zip(FBONES[f], FJP[f])]
+
+
+META_FIST = {f: [(0, STRAIGHT), (4.5, STRAIGHT), (5.4, FIST_IN), (60, FIST_IN)] for f in FINGERS4}  # on 'make a fist'
+THUMB_META = [(0, {}), (4.5, {}), (5.4, THUMB_FIST), (60, THUMB_FIST)]
+META_SHOW = hand_show(HAND_BACK, [[-0.325, -0.06, 0.76], [-0.228, 0.0, 0.85]],
+                      [*fingers_fist(META_FIST), *thumb_moves(THUMB_META)],
                       lights(METACARPALS, 2.6, 0.35),
                       [*[{"text": str(i + 1), "when": [f"L1+{round(2.6 + i * 0.35, 2)}", "END"],
                           "pins": [pt(m, [0.5, 1.0, 0.08])], "place": [540, 900], "color": [255, 255, 255],
@@ -559,21 +593,26 @@ FINGERS_SHOW = hand_show(view(40, 10, 180), [[-0.34, -0.1, 0.69], [-0.22, 0.0, 0
                          ticks("PHALANGES", 14, T_BEND, STEP_P, (800, 760)),
                          pt(FBONES["third"][1], [0.5, 0.5, 0.5]), xyz((-0.28, -0.05, 0.76)), chart_t=8.8)  # (the grid: all lit)
 # 4. the forearm: the radius rolls over the ulna as the palm turns down, then all 27 light for the total
-PRO = [(0, 0), (2.9, 0), (4.9, 110), (60, 110)]  # on 'turn your palm down'
+# Dec 27 review: the turn stopped edge-on (110), so the total played on a hand whose bones hid each other. Now the palm
+# turns all the way down (180: the back of the hand to us, the radius across the ulna), then the camera eases in on the
+# flat, open hand, the labels fade, and all 27 light for the total.
+PRO = [(0, 0), (2.9, 0), (5.1, 180), (60, 180)]  # on 'turn your palm down'
+HAND_DOWN = xyz((-0.229, -0.022, 0.765))  # the hand's middle once turned 180 about the ulna's head
 FOREARM_SHOW = hand_show(view(0, 6, 180), [[-0.34, -0.1, 0.64], [-0.2, 0.06, 0.98]],  # the hand and the forearm's far half, fingers up
                          forearm_moves(PRO, bend=0, upper=("Humerus.r",)),
-                         [{"parts": ["Radius.r"], "color": AMBER, "keys": [[0, 0.0], [0.5, G_FULL], [6.2, G_FULL], [6.8, 0.0]]},
+                         [{"parts": ["Radius.r"], "color": AMBER, "keys": [[0, 0.0], [0.5, G_FULL], [5.5, G_FULL], [6.0, 0.0]]},
                           *lights(HAND_ONLY, 6.3, 0.0, ramp=0.6)],
                          # the radius's thumb-side tip starts left of the ulna and rolls to its right, so both labels swap
                          # sides in the half second the ulna passes in front of it: the leaders never cross (Dec 27 review)
                          [note("RADIUS", ["L1+0.8", "L2+1.45"], pt("Radius.r", [0.039, 0.11, 0.036]), [270, 640], CREAM),
                           note("ULNA", ["L1+1.6", "L2+1.45"], pt("Ulna.r", [0.286, 0.083, 0.054]), [800, 790], BLUE),
-                          note("RADIUS", ["L2+2.0", "END"], pt("Radius.r", [0.039, 0.11, 0.036]), [780, 640], CREAM),
-                          note("ULNA", ["L2+2.0", "END"], pt("Ulna.r", [0.286, 0.083, 0.054]), [270, 790], BLUE),
+                          note("RADIUS", ["L2+2.0", "L3-0.3"], pt("Radius.r", [0.039, 0.11, 0.036]), [780, 640], CREAM),
+                          note("ULNA", ["L2+2.0", "L3-0.3"], pt("Ulna.r", [0.286, 0.083, 0.054]), [270, 790], BLUE),
                           {"text": "27\nBONES", "when": ["L3+0.4", "END"], "pins": [pt("Capitate bone.r", [0.5, 0.0, 0.5])],
-                           "place": [250, 470], "color": YELLOW_N, "style": "count"}],
+                           "place": [840, 1000], "color": YELLOW_N, "style": "count"}],  # under the thumb, after RADIUS has gone
                          pt("Radius.r", [0.5, 0.0, 0.5]), xyz((-0.265, -0.02, 0.80)), zoom=1.0,  # the whole lit hand in frame
                          clear=HAND_ONLY)  # the long bones run on under the captions
+FOREARM_SHOW["push"] = {"t": [5.2, 6.4], "zoom": 0.55, "focus": HAND_DOWN}  # in on the turned hand for the total
 
 HAND_SHOWS = {"wrist": WRIST_SHOW, "palm": META_SHOW, "fingers": FINGERS_SHOW, "forearm": FOREARM_SHOW}
 
@@ -643,23 +682,25 @@ HAND_ITEM = {
            "pisiform, the hook of the hamate, the knuckles of a fist, each finger's bones as it bends). The closing "
            "grid is the study sheet. They send it to a friend for the closing joke.",
     "title": "Your hand's 27 bones in 4 steps, found on your own hand",
-    "question": "Which wrist bone sits under the hollow at the base of your thumb?",
+    "question": "Which of your 8 carpal bones breaks most often?",  # (one answer: "wrist bone" lets the radius in)
     "hook": "Your hand has 27 bones. Let's find them on your own hand.",
     "hook_title": "27 BONES IN EACH HAND", "hook_title_scale": 1.3,
     "intro": "Let's find them on your own hand.", "skip_intro": True,
     "hook_shows": {"wave": {"label": "", "sound": "none", "own": True, "show": WAVE_HOOK}},
     "flash": ["wave"], "flash_single": True,
-    "types": types_of(HAND_CHART, hand_lines(), HAND_SHOWS, HAND_PLACES),
+    "types": [{**t, "label_until": "L3-0.3"} if t["name"] == "forearm" else t  # the 4/4 line gone before the total
+              for t in types_of(HAND_CHART, hand_lines(), HAND_SHOWS, HAND_PLACES)],
     "outro": ["Send this to someone with 27 bones in each hand who still can't text back."],
     "grid_title": "YOUR HAND: 27 BONES", "why": HAND_WHY,
     "chart_bottom": 1364,  # (Dec 27 review: the bottom row's lines clear the send line by 20 px)
+    "chart_gap": 64,  # (and the top row's lines clear the pictures under them, as 178)
     "hashtags": ["#anatomy", "#hand", "#anatomyandphysiology", "#nursingstudent", "#physicaltherapy"],
     "sources": ["https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
                 "https://teachmeanatomy.info/upper-limb/bones/hand-carpal-bones/",
                 "https://www.ncbi.nlm.nih.gov/books/NBK525996/"],
     "credit": CREDIT, "send": "Send this to someone with 27 bones in each hand who still can't text back 📱", "music": "lofi-3",
     "caption_first": "27 bones in each hand, and you can find them on your own 🖐️",
-    "caption_second": "8 carpals (the scaphoid, pisiform and hook of the hamate are the ones you can feel), 5 metacarpals "
+    "caption_second": "8 carpals (three you can feel: the scaphoid, pisiform and hook of the hamate), 5 metacarpals "
                       "numbered from the thumb, 14 phalanges. Not counting the tiny sesamoid bones.",
     **TAIL}
 
