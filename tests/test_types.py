@@ -603,9 +603,10 @@ def test_organ_notes_fit_the_phone_and_pin_real_things(q):
             w = max(d.textlength(r, font=types.BOLD(40 if i == 0 else 34)) for i, r in enumerate(rows)) + 44
             h = 52 + 44 * (len(rows) - 1) + 26
             x, y = n["place"]
-            if n.get("style") == "tag":  # a count tag (fmt-types-178): close beside its pin, on one side
-                dx, dy = n["offset"]
-                assert 8 <= abs(dx) <= 80 and abs(dy) <= 40 and len(n["text"]) <= 4, n["text"]
+            if n.get("style") == "tag":  # a count tag (fmt-types-178): close beside its pin, on one side, or (179's
+                dx, dy = n["offset"]  # metacarpals, side by side) straight under its bone's end, a row of numbers
+                assert (8 <= abs(dx) <= 80 and abs(dy) <= 40 or dx == 0 and 40 < abs(dy) <= 120) and len(n["text"]) <= 4, \
+                    n["text"]
                 if "column" in n:  # (its words stay at this x, a hairline to the pin): inside the safe area
                     tw = d.textlength(n["text"], font=types.BOLD(types.TAG_SIZE))
                     x0 = n["column"] - tw if dx < 0 else n["column"]
@@ -1494,6 +1495,47 @@ def test_chart_big_and_caption_follow_are_opt_in():
     base = {"id": "x", "format": "types", "hook": "h", "question": "q?", "why": "w", "send": "s", "credit": "c"}
     assert series.caption(base).split("\n\n#")[0].splitlines()[-1] == series.FOLLOW["formats"]
     assert series.caption({**base, "caption_follow": "More every day"}).split("\n\n#")[0].splitlines()[-1] == "More every day"
+
+
+def _banner_before_dec26(img, text, fade, s):
+    """types.banner as it drew every hook title before "hook_title_scale" (Dec 26): the reference for items without it."""
+    d = ImageDraw.Draw(img)
+    for size in range(104, 40, -2):
+        f = types.font("Montserrat.ttf", int(size * s), 900)
+        rows = types.wrap(d, text, f, int(840 * s))
+        if len(rows) <= 3 and max(d.textlength(r, font=f) for r in rows) <= 840 * s:
+            break
+    col = tuple(int(255 * fade) for _ in range(3))
+    for j, row in enumerate(rows):
+        d.text((img.width / 2, (318 + j * size * 1.08) * s), row, font=f, fill=col, anchor="mt",
+               stroke_width=max(1, int(7 * s)), stroke_fill=(14, 14, 18))
+
+
+def test_hook_title_scale_and_chart_gap_are_opt_in():
+    """Dec 26 (Yashas's review of 178): "hook_title_scale" (a hook title 30%+ bigger) and "chart_gap" (more room
+    between a chart row's lines and the pictures under it) change only the items that set them: every other item's
+    hook title draws pixel for pixel as before, and its chart cells are the old ones."""
+    users = {q["id"] for q in ITEMS if "hook_title_scale" in q or "chart_gap" in q}
+    assert users == {"fmt-types-178", "fmt-types-179"}
+    for q in ITEMS:
+        if q.get("hook_title") and "hook_title_scale" not in q:
+            a, b = Image.new("RGB", (540, 960)), Image.new("RGB", (540, 960))
+            types.banner(a, q["hook_title"], 1.0, 0.5, q.get("hook_title_scale", 1.0))
+            _banner_before_dec26(b, q["hook_title"], 1.0, 0.5)
+            assert (np.asarray(a) == np.asarray(b)).all(), q["id"]
+    assert types.cells(4) == types.cells(4, 0, 78, 26) and types.cells(6, 0, 78) == types.cells(6, 0, 78, 26)
+    for q in ITEMS:  # the bigger title: at least 30% taller than the old largest size, still inside x 120-960
+        if "hook_title_scale" in q:
+            assert q["hook_title_scale"] >= 1.3
+            img = Image.new("RGB", (1080, 1920))
+            types.banner(img, q["hook_title"], 1.0, 1.0, q["hook_title_scale"])
+            px = np.nonzero(np.asarray(img).sum(axis=(0, 2)))[0]
+            py = np.nonzero(np.asarray(img).sum(axis=(1, 2)))[0]
+            assert px.min() >= 120 - 8 and px.max() <= 960 + 8 and py.min() >= 300, q["id"]
+            f = types.font("Montserrat.ttf", 135, 900)
+            assert all(ImageDraw.Draw(img).textlength(r, font=f) <= 840 for r in
+                       types.wrap(ImageDraw.Draw(img), q["hook_title"], f, 840)), q["id"]  # it fits at 135 (104 x 1.3)
+            assert len(types.wrap(ImageDraw.Draw(img), q["hook_title"], f, 840)) <= 3, q["id"]
 
 
 SET3 = {"fmt-types-173", "fmt-types-174", "fmt-types-175", "fmt-types-176"}  # scripts/moves_set3_bank.py

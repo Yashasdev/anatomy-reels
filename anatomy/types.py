@@ -492,11 +492,13 @@ def tag(img: Image.Image, n: dict, s: float) -> None:
 
 def count(img: Image.Image, n: dict, s: float) -> None:
     """A region's big total (fmt-types-178: "7" / "VERTEBRAE"): the number in yellow over the word, at "place",
-    growing in over 0.25 s."""
+    growing in over 0.25 s. "tick": true makes it one step of a running count (no fade)."""
     a = max(0.0, min(1.0, n["age"] / 0.2, n["left"] / 0.2))
+    grow = 0.7 + 0.3 * min(1.0, n["age"] / 0.25)
+    if n.get("tick"):  # a running count's step ("1", "2" ... fmt-types-179): no fade, a quick small pop each
+        a, grow = (1.0 if n["age"] >= 0 and n["left"] > 0 else 0.0), 0.85 + 0.15 * min(1.0, n["age"] / 0.1)
     if a <= 0:
         return
-    grow = 0.7 + 0.3 * min(1.0, n["age"] / 0.25)
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     rows = n["text"].split("\n")
@@ -669,12 +671,12 @@ def crop(img: Image.Image) -> Image.Image:
     return img.crop(box) if box else img
 
 
-def cells(n: int, bottom: float = 0, label_h: float = 78) -> list[tuple[float, float, float, float]]:
+def cells(n: int, bottom: float = 0, label_h: float = 78, gap: float = 26) -> list[tuple[float, float, float, float]]:
     """(x centre, y top, width, height) per picture in the closing chart, in 1080 x 1920 units. Rows that reach
     below y 1100 stay within x 60-900, clear of the like/comment column. `label_h`: the room under each picture for
-    its name and lines (a "chart_big" chart needs more, big_label_h)."""
+    its name and lines (a "chart_big" chart needs more, big_label_h); `gap` between rows (the item's opt-in
+    "chart_gap", Dec 26 review of 178: more room between a row's lines and the pictures under them)."""
     rows = ROWS.get(n, [4] * (n // 4) + ([n % 4] if n % 4 else []))
-    gap = 26
     h = ((bottom or CHART_BOTTOM) - CHART_TOP - (len(rows) - 1) * gap) / len(rows) - label_h
     out = []
     for r, k in enumerate(rows):
@@ -706,12 +708,13 @@ def title(img: Image.Image, text: str, fade: float, s: float, outline: bool = Fa
                **({"stroke_width": max(1, int(5 * s)), "stroke_fill": (18, 18, 22)} if outline else {}))  # over bone
 
 
-def banner(img: Image.Image, text: str, fade: float, s: float) -> None:
+def banner(img: Image.Image, text: str, fade: float, s: float, scale: float = 1.0) -> None:
     """The big title over the hook (fmt-types-14, Yashas Nov 20: bigger on the start page): the heaviest weight, as
     large as fits x 120-960 in at most 3 lines, starting at y 318 so it clears the ANATOMY ACE mark (to y 300),
-    with a dark outline so it reads over bone."""
+    with a dark outline so it reads over bone. `scale` (the item's opt-in "hook_title_scale", Dec 26 review of 178:
+    "30%+ bigger") raises the largest size tried from 104; items without the key draw exactly as before."""
     d = ImageDraw.Draw(img)
-    for size in range(104, 40, -2):
+    for size in range(int(round(104 * scale)), 40, -2):
         f = font("Montserrat.ttf", int(size * s), 900)
         rows = wrap(d, text, f, int(840 * s))
         if len(rows) <= 3 and max(d.textlength(r, font=f) for r in rows) <= 840 * s:
@@ -799,12 +802,12 @@ def series_tag(img: Image.Image, text: str, fade: float, s: float) -> None:
 
 
 def chart(img: Image.Image, thumbs: list[Image.Image], rows: list[list[str]], age: float, s: float,
-          bottom: float = 0, big: bool = False) -> None:
+          bottom: float = 0, big: bool = False, gap: float = 26) -> None:
     """The closing chart (and the cover): every type's picture popping in one by one, its name under it. `big` (the
     item's opt-in "chart_big"): bigger names and lines (CHART_BIG), so the pictures leave them more room."""
     d = ImageDraw.Draw(img)
     room = big_label_h(rows) if big else 78
-    for i, (th, label, (cx, y, w, h)) in enumerate(zip(thumbs, rows, cells(len(thumbs), bottom, room))):
+    for i, (th, label, (cx, y, w, h)) in enumerate(zip(thumbs, rows, cells(len(thumbs), bottom, room, gap))):
         f = min(1.0, max(0.0, (age - 0.15 * i) / 0.35))
         if f <= 0:
             continue
@@ -1265,7 +1268,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
                 # "chart_bottom" (fmt-types-91): a chart whose rows carry three or four small lines ends higher, so the
                 # bottom row's lines stay clear of the closing caption
                 chart(img, thumbs, [charts[t["name"]] for t in q["types"]], t - sg["start"], scale,
-                      CREDIT_TOP if card else q.get("chart_bottom", 0), bool(q.get("chart_big")))
+                      CREDIT_TOP if card else q.get("chart_bottom", 0), bool(q.get("chart_big")), q.get("chart_gap", 26))
                 if card:
                     at = next(c["at"] for c in cues if c["line"] == len(q["script"]) - len(q["outro"]) + card["from_line"])
                     credit_card(img, card, min(1.0, max(0.0, (t - at + 0.1) / 0.35)), scale)
@@ -1314,7 +1317,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             header(img, {"headline": q["step_header"]}, {"n": names.index(sg["name"]) + 1, "of": len(names),
                                                        "label": sg["label"]}, 0, 0.0, scale)
         if q.get("hook_title") and sg["kind"] in ("flash", "intro"):  # the title over the hook (fmt-types-14)
-            banner(img, q["hook_title"], min(1.0, max(0.0, (hook_end(segs) - t) / 0.3)), scale)
+            banner(img, q["hook_title"], min(1.0, max(0.0, (hook_end(segs) - t) / 0.3)), scale,
+                   q.get("hook_title_scale", 1.0))
         if q.get("ask") and sg["kind"] == "flash":  # Ask the Ace's title card, until the opener has been said
             ends = cues[0]["at"] + lines[cues[0]["line"]][1] + 0.4
             ace_card(img, q["ask"], min(1.0, max(0.0, (ends - t) / 0.3)), scale)
@@ -1486,7 +1490,7 @@ def stills(q: dict, folder: Path, scale: float = 0.5) -> Path:
         layer = Image.open(work / "frames" / f"{k:05d}.png").convert("RGBA")
         img.paste(layer, mask=layer)
         if k < 60 and q.get("hook_title"):
-            banner(img, q["hook_title"], 1.0, scale)
+            banner(img, q["hook_title"], 1.0, scale, q.get("hook_title_scale", 1.0))
         d = ImageDraw.Draw(img)
         for ar in anchors.get(k, {}).get("arrows", []):
             force_arrow(img, ar, scale)
@@ -1608,6 +1612,7 @@ def word_check(q: dict) -> list[tuple[str, str]]:
             "halusis": "hallucis", "anconius": "anconeus", "dorsiflection": "dorsiflexion",  # fmt-types-166: said right, spelled as they sound
             "policies": "pollicis", "policis": "pollicis", "polisys": "pollicis", "pollices": "pollicis", "opponents": "opponens", "scapuli": "scapulae", "enterior": "anterior", "pteragoid": "pterygoid", "pterigoid": "pterygoid", "enteroscii": "interossei", "lumbricles": "lumbricals",  # fmt-types-173 to 176: pollicis (PAH-lih-sis), opponens (oh-POH-nenz), scapulae (SKAP-yoo-lee) and anterior, said right, are spelled as they sound or heard as common words
             "sartorias": "sartorius", "ancerine": "anserine",  # fmt-diagnose-45: sartorius (-iəs) and anserine (AN-ser-), said right, spelled as they sound
+            "haymate": "hamate",  # fmt-types-179: hamate is said HAY-mate (hˈeɪmeɪt), and whisper spells it as it sounds
             "seavers": "severs",  # fmt-diagnose-42: Sever's is said SEE-vurz (sˈivɚz, KidsHealth), and whisper spells it like the name Seaver
             "for": "four", "to": "two"}  # fmt-types-147/148: "[4/6](fˈɔːɹ), saddle" is heard "for saddle", "[2/6](tˈuː), extension" "to extension" (same sounds, both sides mapped); fmt-types-144: sac/sack are homophones; 146: arrector is said right, written "erector"  # fmt-types-114: sole/soul, plane/plain are homophones; condyloid (said right) heard "conduloid"  # fmt-types-112: Tailor/Taylor and bunion/Bunyan are homophones  # fmt-types-108: tail and tale are homophones  # fmt-types-102: occipital (said right, "ox-") is written "oxipital"  # (fmt-types-85: cords/chords and miter/mitre are exact homophones; fmt-types-90: halex/hallux; fmt-types-91: cranial nerves, vagus is said right)
     # (fmt-diagnose-26; the surname Osgood, fmt-diagnose-31; palmar, plantar and parasagittal, fmt-types-60 and 61;
