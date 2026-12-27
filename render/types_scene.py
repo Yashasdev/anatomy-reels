@@ -1988,6 +1988,7 @@ TISSUE = {  # base colour (linear), roughness, subsurface, wet coat
     "clot": ((0.16, 0.012, 0.012), 0.42, 0.2, 0.4),
     "plaque": ((0.88, 0.72, 0.30), 0.45, 0.35, 0.3),
     "amber": ((0.80, 0.30, 0.02), 0.42, 0.2, 0.25),       # a BONE being taught (Dec 26): strong amber, not muscle red
+    "amber_late": ((0.80, 0.76, 0.68), 0.45, 0.15, 0.1),  # bone that turns amber as its glow comes on (fmt-types-179)
     "pad": ((0.85, 0.86, 0.88), 0.55, 0.0, 0.2),
     "skin": ((0.78, 0.52, 0.40), 0.48, 0.35, 0.15),
     "gel": ((0.32, 0.52, 0.72), 0.18, 0.0, 0.8),
@@ -2104,6 +2105,15 @@ def organ_mat(tag, kind, alpha=1.0, ridges=False, region=None, glow=None, heart=
         nt.links.new(f, mx.inputs["Factor"])
         base = mx.outputs["Result"]
         nt.links.new(_nodes_math(nt, "MULTIPLY", _nodes_math(nt, "SUBTRACT", 1.0, f), sss), b.inputs["Subsurface Weight"])
+    if kind == "amber_late" and glow:  # (fmt-types-179's count) bone white until its glow G rises, then amber
+        f = _nodes_math(nt, "DIVIDE", _nodes_math(nt, "SUBTRACT", _value(nt, "G", 0.0).outputs[0], 0.2), 0.7)
+        f = _nodes_math(nt, "MINIMUM", _nodes_math(nt, "MAXIMUM", f, 0.0), 1.0)
+        mx = nt.nodes.new("ShaderNodeMix")
+        mx.data_type = "RGBA"
+        nt.links.new(base, mx.inputs["A"])
+        mx.inputs["B"].default_value = (*TISSUE["amber"][0], 1)
+        nt.links.new(f, mx.inputs["Factor"])
+        base = mx.outputs["Result"]
     ao = nt.nodes.new("ShaderNodeAmbientOcclusion")  # darker in the folds, so the shapes read
     ao.inputs["Distance"].default_value = 0.006
     nt.links.new(base, ao.inputs["Color"])
@@ -2120,7 +2130,7 @@ def organ_mat(tag, kind, alpha=1.0, ridges=False, region=None, glow=None, heart=
     nt.links.new(dark.outputs["Result"], b.inputs["Base Color"])
     emit = []
     if glow:
-        g = _value(nt, "G", 0.0).outputs[0]
+        g = (nt.nodes.get("G") or _value(nt, "G", 0.0)).outputs[0]  # (amber_late made it already: one G per material)
         emit.append((glow, g))
     if heart:  # the beat's electric wave (a band moving base to apex) and VF's flicker
         tc = nt.nodes.new("ShaderNodeTexCoord")
@@ -3074,7 +3084,7 @@ class Organ:
                         pins.append(self.sh.anchor(p))
                 out.append({"text": n["text"], "pins": pins, "place": n["place"], "age": te - t0, "left": t1 - te,
                             "color": n.get("color", [255, 255, 255])})
-                for key in ("style", "offset", "column"):  # a count tag or a big count (fmt-types-178)
+                for key in ("style", "offset", "column", "tick"):  # a count tag or a big count (fmt-types-178)
                     if key in n:
                         out[-1][key] = n[key]
         return out

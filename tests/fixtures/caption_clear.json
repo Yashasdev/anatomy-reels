@@ -470,7 +470,14 @@
  },
  "fmt-types-178": {
   "frames": 1434,
-  "key": "fbd73ecfce5006c2",
+  "key": "e6f8065207ef4357",
+  "limit": 1192,
+  "lowest": 1192.0,
+  "overlapping": 0
+ },
+ "fmt-types-179": {
+  "frames": 1287,
+  "key": "a32a39261b3230b8",
   "limit": 1192,
   "lowest": 1192.0,
   "overlapping": 0

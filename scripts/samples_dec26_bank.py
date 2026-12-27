@@ -294,10 +294,10 @@ BUMP = spine_show(view(150, 10), BUMP_BOX, rows_moves(NECK_ROWS, NECK_JOINTS, ch
                   ["Vertebra C7"], [], pt("Vertebra C7", [0.5, 1.0, 0.5]), xyz((0, 0.06, 1.46)), zoom=0.8,
                   clear=["Vertebra C7", *NECK_C, *SKULL])
 
-NECK_NOD = [(0, 0), (4.3, 0), (4.8, 16), (5.3, 0), (5.8, 16), (6.3, 0), (12.2, 0), (12.5, 16), (12.8, 0)]
-NECK_SHAKE = [(0, 0), (7.0, 0), (8.0, 55), (10.0, 55), (11.0, 0), (12.9, 0), (13.3, 45), (13.8, -45), (14.2, 0)]
+NECK_NOD = [(0, 0), (5.7, 0), (6.2, 16), (6.7, 0), (7.2, 16), (7.7, 0), (13.85, 0), (14.15, 16), (14.45, 0)]  # v3 lines: L3 5.6, L6 13.8
+NECK_SHAKE = [(0, 0), (8.4, 0), (9.4, 55), (11.4, 55), (12.4, 0), (14.5, 0), (14.85, 45), (15.3, -45), (15.7, 0)]
 NECK = spine_show(view(115, 6), NECK_BOX,
-                  rows_moves(NECK_ROWS, NECK_JOINTS, neck_motions(NECK_NOD, NECK_SHAKE), 15.0), NECK_C,
+                  rows_moves(NECK_ROWS, NECK_JOINTS, neck_motions(NECK_NOD, NECK_SHAKE), 16.0), NECK_C,
                   [note("ATLAS (C1)", ["L3", "END"], pt("Atlas (C1)", [0.395, 0.302, 0.352]), [300, 500], CREAM),
                    note("AXIS (C2)", ["L4", "END"], pt("Axis (C2)", [0.311, 0.523, 0.282]), [250, 760], BLUE),
                    *counted(NECK_C, [f"C{i}" for i in range(1, 8)], [0.5, 0.0, 0.5], 0.3, 0.22, (24, 0),
@@ -334,10 +334,39 @@ BASE_SHOW = spine_show(view(140, 6), [[-0.05, 0.02, 0.82], [0.05, 0.1, 0.99]], [
 
 SPINE_SHOWS = {"neck": NECK, "chest": CHEST_SHOW, "low": LOW_SHOW, "base": BASE_SHOW}
 
+# The hook (Dec 26 review, v3): "Twist around": from behind, the ribcage and T1-T12 turning well while the amber lower
+# back barely turns, already moving in the first frame. Each lumbar joint takes 1.9 degrees of a 55-degree swing
+# (under 10 in all), the three thoracic joints the rest (45): realistic shares (Fujii 2007: 1-2 per lumbar level).
+HOOK_TWIST_SHARES = [0.035] * 5 + [0.40, 0.30, 0.125]
+HOOK_SWING, HOOK_PERIOD, HOOK_END = 55, 2.6, 3.9  # keys end inside the 4 s hook: no speed-up
+
+
+def hook_twist(t):
+    """The swing in degrees: a sine already a third of the way out at t 0 (moving, not starting from rest)."""
+    return HOOK_SWING * np.sin(2 * np.pi * t / HOOK_PERIOD + 0.35)
+
+
+def twist_motions(shares, angle_t):
+    """The trunk chain twisting by angle_t(t) degrees, each joint its share: one 4x4 per joint, for the bones above."""
+    def above(k):
+        def motion(t):
+            m = np.eye(4)
+            for j, sh in zip(TRUNK_JOINTS[:k + 1], shares):
+                m = m @ about(j, rot(LEFT, sh * angle_t(t)))
+            return m
+        return motion
+    return [above(k) for k in range(len(TRUNK_JOINTS))]
+
+
+assert abs(sum(HOOK_TWIST_SHARES) - 1) < 1e-9
+TWIST_HOOK = spine_show(view(165, 18), [[-0.27, -0.05, 0.56], [0.27, 0.15, 1.52]],
+                        rows_moves(BODY_ROWS, TRUNK_JOINTS, twist_motions(HOOK_TWIST_SHARES, hook_twist), HOOK_END),
+                        LUMBAR, [], pt("Vertebra L3", [0.5, 1.0, 0.5]), xyz((0, 0.05, 1.11)), zoom=0.5, clear=LUMBAR)
+
 
 def spine_lines():
     return {
-        "neck": [f"{nth(1, 4)}, your neck, from C1 down to C7,", "usually the bump you felt.",
+        "neck": [f"{nth(1, 4)}, your neck, from C1 down to C7.", "C7 is usually the bump at the base of your neck.",
                  "Your skull nods yes on C1, the atlas.", "And on C2, the axis, C1 pivots to shake no.",
                  "About half of your head's turning happens there.", "Try it: nod yes, then shake no."],
         "chest": [f"{nth(2, 4)}, your upper back: T1 to T12.", f"Each {PH_THOR} vertebra carries a pair of ribs.",
@@ -367,28 +396,250 @@ SPINE_ITEM = {
     "id": "fmt-types-178", "scene": "parts",
     "for": "A&P, nursing, PT and massage students who memorise C1-C7, T1-T12, L1-L5 as a list. Here each region is "
            "found on their own body (the C7 bump first) and shown doing what it does best on a real 3D spine, with a "
-           "try-it for each. The closing grid is the study sheet. They send it to their A&P study partner.",
+           "try-it for each. The closing grid is the study sheet. They send it to a friend for the closing joke.",
     "title": "Your spine in 4 steps, and what each part does best",
-    "question": "Which part of your spine does most of the twisting?",
-    "hook": "That bump at the base of your neck is usually C7. Here's your whole spine.",
-    "hook_title": "FIND YOUR C7",
-    "intro": "Here's your whole spine.", "skip_intro": True,
-    "hook_shows": {"bump": {"label": "C7", "sound": "none", "own": True, "show": BUMP}},
-    "flash": ["bump"], "flash_single": True,
+    "question": "Which part of your spine turns the most?",
+    "hook": "Twist around. Most of that isn't your low back. Here's what each part does.", "hook_speed": 1.2,
+    "hook_title": "LOW BACK BARELY TWISTS", "hook_title_scale": 1.3,  # 3 lines at 135 px (YOUR LOWER BACK can't fit)
+    "intro": "Here's what each part of your spine does.", "skip_intro": True,
+    "hook_shows": {"twist": {"label": "L1-L5", "sound": "none", "own": True, "show": TWIST_HOOK}},
+    "flash": ["twist"], "flash_single": True,
     "types": types_of(SPINE_CHART, spine_lines(), SPINE_SHOWS, SPINE_PLACES),
-    "outro": ["Send this to your A&P study partner."],
-    "grid_title": "YOUR SPINE, COUNTED", "why": SPINE_WHY,
+    "outro": ["Send this to someone who sits like a shrimp."],
+    "grid_title": "YOUR SPINE, COUNTED", "why": SPINE_WHY, "chart_gap": 64,
     "hashtags": ["#anatomy", "#spine", "#anatomyandphysiology", "#nursingstudent", "#physicaltherapy"],
     "sources": ["https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column",
                 "https://www.ncbi.nlm.nih.gov/books/NBK557616/",
                 "https://teachmeanatomy.info/back/bones/vertebral-column/"],
-    "credit": CREDIT, "send": "Send this to your A&P study partner 💪", "music": "lofi-3",
-    "caption_first": "That bump at the base of your neck? Usually C7, the vertebra prominens (sometimes C6 or T1) 🦴",
+    "credit": CREDIT, "send": "Send this to someone who sits like a shrimp 🦐", "music": "lofi-3",
+    "caption_first": "Twist around: most of that turn isn't your lower back 🦴",
     "caption_second": "C1-C7 turn your head (about half of it between C1 and C2), T1-T12 carry your ribs and twist, L1-L5 "
-                      "bend, then the sacrum (5 fused) and the coccyx (usually 4 fused, 3 to 5).",
+                      "bend, then the sacrum (5 fused) and the coccyx (usually 4 fused, 3 to 5). The bump at the base "
+                      "of your neck is usually C7 (sometimes C6 or T1).",
     **TAIL}
 
-ITEMS = [("arm_overhead", LIFT_ITEM), ("spine_regions", SPINE_ITEM)]
+# ==================================================================================================== fmt-types-179
+# Your hand's 27 bones, found on your own hand (model "hand_mm": the right arm bone, radius, ulna and every hand bone).
+# Each group is counted as it is named: its bones turn amber one by one (tissue "amber_late": bone white until its
+# glow comes on) while a big running count ticks up (8 carpals, 5 metacarpals numbered from the thumb, 14 phalanges),
+# then the forearm turns the palm down (the radius rolling over the ulna) and all 27 light for the total.
+from moves_set3_bank import FINGERS4, FJP, FBONES, FIST, STRAIGHT, PALM_N, FX as FX_F, SPREAD as SPREAD_F  # noqa: E402
+from moves_sequels_bank import F_AXIS, forearm_moves  # noqa: E402
+from value_b_bank import about, rot  # noqa: E402
+from thumb_moves_bank import P1 as THUMB_P, D1 as THUMB_D, PIVOTS as T_PIVOTS, THUMB, posed, thumb_moves, thumb_pose  # noqa: E402
+from value_b_bank import keys_for  # noqa: E402
+from wrist_moves_bank import HAND_ONLY  # noqa: E402
+
+CARPALS = [f"{b} bone.r" for b in ("Scaphoid", "Lunate", "Triquetrum", "Pisiform", "Trapezium", "Trapezoid", "Capitate",
+                                   "Hamate")]
+METACARPALS = [f"{k} metacarpal bone.r" for k in ("First", "Second", "Third", "Fourth", "Fifth")]
+PHALANGES = [THUMB_P, THUMB_D, *[b for f in FINGERS4 for b in FBONES[f]]]  # counted thumb first, then each finger
+HAND_BONES = ["Humerus.r", "Radius.r", "Ulna.r", *HAND_ONLY]
+assert len(CARPALS) + len(METACARPALS) + len(PHALANGES) == 27 and set(CARPALS + METACARPALS + PHALANGES) == set(HAND_ONLY)
+
+
+def lights(parts, t0, step, ramp=0.15):
+    """Glows that turn each part amber in turn: part i from t0 + i * step (seconds after the event)."""
+    return [{"parts": [p_], "color": AMBER, "keys": [[0, 0.0], [round(t0 + i * step, 3), 0.0],
+                                                      [round(t0 + i * step + ramp, 3), G_FULL], [60, G_FULL]]}
+            for i, p_ in enumerate(parts)]
+
+
+G_FULL = 0.9
+
+
+def ticks(word, n, t0, step, place, until="END"):
+    """A running count at `place`: "1", "2" ... each for `step` s from t0 (s after line 1's start), then "n / word"."""
+    out = [{"text": str(i + 1), "when": [f"L1+{round(t0 + i * step, 2)}", f"L1+{round(t0 + (i + 1) * step, 2)}"],
+            "pins": [xyz((-0.27, -0.02, 0.8))], "place": list(place), "color": YELLOW_N, "style": "count", "tick": True}
+           for i in range(n - 1)]
+    return out + [{"text": f"{n}\n{word}", "when": [f"L1+{round(t0 + (n - 1) * step, 2)}", until],
+                   "pins": [xyz((-0.27, -0.02, 0.8))], "place": list(place), "color": YELLOW_N, "style": "count"}]
+
+
+def hand_show(orient, box, moves, glows, notes, pin, focus, zoom=0.85, chart_t=2.4, clear=None):
+    """A hand shot: every bone shown, each part in `glows` amber while its glow is on (tissue "amber_late")."""
+    taught = list(dict.fromkeys(p_ for g in glows for p_ in g["parts"]))
+    return {"model": "hand_mm", "parts": HAND_BONES, "orient": list(orient), "frame": box, "moves": moves,
+            "pin": pin, "focus": focus, "zoom": zoom, "chart_t": chart_t, "clear_parts": list(clear or taught),
+            "organ": {"tissue": {p_: "amber_late" for p_ in taught}, "glow": list(glows), "notes": list(notes)}}
+
+
+def finger_chain(f, q):
+    """One finger's three bones for {"m", "p", "d"} degrees at its knuckles (as moves_set3_bank.finger_pose)."""
+    mcp, pip, dip = FJP[f]
+    a = about(mcp, rot(PALM_N, SPREAD_F[f] * q.get("s", 0)) @ rot(FX_F, q.get("m", 0)))
+    b_ = a @ about(pip, rot(FX_F, q.get("p", 0)))
+    c = b_ @ about(dip, rot(FX_F, q.get("d", 0)))
+    return dict(zip(FBONES[f], (a, b_, c)))
+
+
+def fingers_each(stops_of):
+    """Every finger bone keyed by its OWN finger's stops ({finger: [(t, pose)]}), so they can bend one at a time."""
+    return [{"parts": [bone], "pivot": xyz(piv),
+             "keys": keys_for(lambda q, f=f, bone=bone: finger_chain(f, q)[bone], stops_of[f], piv)}
+            for f in FINGERS4 for bone, piv in zip(FBONES[f], FJP[f])]
+
+
+HAND_PALM = view(0, 6)        # the palm toward us: the thumb on our left, as you see someone else's right hand
+HAND_BACK = view(180, 8)      # the back of the hand
+# 1. the wrist: the 8 carpals light one by one on line 1, then the three you can feel are named as the voice finds them
+TURN_W = [(0, 0), (3.0, 0), (4.0, 95), (8.5, 95), (9.3, 0), (60, 0)]  # thumb side to us on "pull your thumb back"
+THUMB_W = [(0, {}), (3.0, {}), (4.0, {"b": -24, "i": -8}), (8.5, {"b": -24, "i": -8}), (9.3, {}), (60, {})]  # EXT: no deeper, or MC1 runs into the trapezium
+
+
+W_PIVOT = np.array([-0.265, -0.02, 0.845])  # the capitate's centre: the wrist turns in place, so it stays in the shot
+
+
+def turned_thumb(turn, stops):
+    """The forearm and hand turning by `turn` degrees about the forearm's axis through the wrist (+: the thumb side
+    toward us), with the thumb pulled back on top of it: the thumb's own keys carry both, since a part follows one group."""
+    at = posed(stops)
+    spin = lambda t: about(W_PIVOT, rot(F_AXIS, track(t, turn)))  # noqa: E731
+    arm = {"parts": ["Radius.r", "Ulna.r", *[p_ for p_ in HAND_ONLY if p_ not in THUMB]], "pivot": xyz(W_PIVOT),
+           "keys": keys_t(spin, turn[-1][0], W_PIVOT, np.eye(3))}
+    return [arm, *[{"parts": [b], "pivot": xyz(T_PIVOTS[b]),
+                    "keys": keys_t(lambda t, b=b: spin(t) @ thumb_pose(at(t))[b], turn[-1][0], T_PIVOTS[b], np.eye(3))}
+                   for b in THUMB]]
+
+
+WRIST_SHOW = hand_show(HAND_PALM, [[-0.296, -0.04, 0.822], [-0.234, -0.005, 0.872]], turned_thumb(TURN_W, THUMB_W),
+                       lights(CARPALS, 0.3, 0.22),
+                       [note("SCAPHOID", ["L3", "END"], pt("Scaphoid bone.r", [0.4, 0.0, 0.5]), [300, 1000], CREAM),
+                        note("PISIFORM", ["L4", "END"], pt("Pisiform bone.r", [0.714, 0.146, 0.293]), [760, 560], BLUE),
+                        note("HOOK OF\nHAMATE", ["L5", "END"], pt("Hamate bone.r", [0.339, 0.34, 0.406]), [580, 1040], CREAM),
+                        *ticks("CARPALS", 8, 0.3, 0.22, (250, 620))],
+                       pt("Capitate bone.r", [0.5, 0.0, 0.5]), xyz((-0.265, -0.022, 0.847)))
+# 2. the palm: the metacarpals numbered 1 to 5 from the thumb as the voice says it, then a fist (the knuckles)
+META_FIST = {f: [(0, STRAIGHT), (4.5, STRAIGHT), (5.4, FIST), (60, FIST)] for f in FINGERS4}  # on 'make a fist'
+META_SHOW = hand_show(HAND_BACK, [[-0.325, -0.06, 0.76], [-0.228, 0.0, 0.85]], fingers_each(META_FIST),
+                      lights(METACARPALS, 2.6, 0.35),
+                      [*[{"text": str(i + 1), "when": [f"L1+{round(2.6 + i * 0.35, 2)}", "END"],
+                          "pins": [pt(m, [0.5, 1.0, 0.08])], "place": [540, 900], "color": [255, 255, 255],
+                          "style": "tag", **({"offset": [16, 0], "column": 930} if i == 0 else {"offset": [0, 110]})}
+                        for i, m in enumerate(METACARPALS)],  # the thumb's 1 off to the side: below its head it sits on the bone,
+                       {"text": "5\nMETACARPALS", "when": ["L1+4.2", "END"], "pins": [pt("Third metacarpal bone.r", [0.5, 1.0, 0.5])],
+                        "place": [815, 1060], "color": YELLOW_N, "style": "count"}],
+                      pt("Third metacarpal bone.r", [0.5, 1.0, 0.6]), xyz((-0.275, -0.03, 0.805)))
+# 3. the fingers: the thumb's 2 phalanges, then each finger's 3, light as it bends, the count ticking to 14
+T_BEND = 4.4  # (seconds after the event: the try-it line)
+ORDER = [("thumb", 2)] + [(f, 3) for f in FINGERS4]
+STEP_P = 0.3
+STARTS = {}
+_i = 0
+for f, k in ORDER:
+    STARTS[f] = T_BEND + _i * STEP_P
+    _i += k
+BENT = FIST
+FINGER_SEQ = {f: [(0, STRAIGHT), (STARTS[f], STRAIGHT), (STARTS[f] + 0.8, BENT), (60, BENT)] for f in FINGERS4}
+THUMB_SEQ = [(0, {}), (STARTS["thumb"], {}), (STARTS["thumb"] + 0.7, {"a": 25, "m": 15, "i": 35}), (60, {"a": 25, "m": 15, "i": 35})]  # lifted off the palm, clear of the index
+FINGERS_SHOW = hand_show(view(40, 10, 180), [[-0.34, -0.1, 0.69], [-0.22, 0.0, 0.83]],  # fingers up, clear of the captions
+                         [*thumb_moves(THUMB_SEQ, [THUMB_P, THUMB_D]), *fingers_each(FINGER_SEQ)],
+                         lights(PHALANGES, T_BEND, STEP_P),
+                         ticks("PHALANGES", 14, T_BEND, STEP_P, (800, 760)),
+                         pt(FBONES["third"][1], [0.5, 0.5, 0.5]), xyz((-0.28, -0.05, 0.76)))
+# 4. the forearm: the radius rolls over the ulna as the palm turns down, then all 27 light for the total
+PRO = [(0, 0), (2.9, 0), (4.9, 110), (60, 110)]  # on 'turn your palm down'
+FOREARM_SHOW = hand_show(view(0, 6, 180), [[-0.34, -0.1, 0.69], [-0.2, 0.06, 0.98]],  # the hand and the forearm's far half, fingers up
+                         forearm_moves(PRO, bend=0, upper=("Humerus.r",)),
+                         [{"parts": ["Radius.r"], "color": AMBER, "keys": [[0, 0.0], [0.5, G_FULL], [6.2, G_FULL], [6.8, 0.0]]},
+                          *lights(HAND_ONLY, 6.3, 0.0, ramp=0.6)],
+                         [*[note("RADIUS", w, pt("Radius.r", [0.039, 0.11, 0.036]), [780, 640], CREAM)  # its thumb-side tip, off for the
+                            for w in (["L1+0.8", "L2+1.45"], ["L2+2.0", "END"])],  # half second the ulna passes in front of it
+                          note("ULNA", ["L1+1.6", "END"], pt("Ulna.r", [0.286, 0.083, 0.054]), [250, 800], BLUE),
+                          {"text": "27\nBONES", "when": ["L3+0.4", "END"], "pins": [pt("Capitate bone.r", [0.5, 0.0, 0.5])],
+                           "place": [840, 1000], "color": YELLOW_N, "style": "count"}],
+                         pt("Radius.r", [0.5, 0.0, 0.5]), xyz((-0.265, -0.02, 0.84)), zoom=0.95,
+                         clear=HAND_ONLY)  # the long bones run on under the captions
+
+HAND_SHOWS = {"wrist": WRIST_SHOW, "palm": META_SHOW, "fingers": FINGERS_SHOW, "forearm": FOREARM_SHOW}
+
+# The hook (Dec 26 review, v2): all 27 amber from the first frame, the fingers already curling in a wave (the little
+# finger leading, as when you drum them) and the thumb tucking in, the palm toward us, fingers down: the moving
+# fingers sit between the 3-line title and the captions (the palm runs up under the title).
+WAVE_PERIOD, WAVE_END = 1.6, 3.5  # the keys end inside the 3.6 s hook, so it plays at its own pace
+WAVE_PHASE = {"fifth": 0.0, "fourth": 0.7, "third": 1.4, "second": 2.1, "thumb": 2.8}
+
+
+def curl(f, t):
+    """How far finger f is curled at t (0 straight, 1 a fist): a wave already under way at t 0."""
+    return 0.5 - 0.5 * np.cos(2 * np.pi * t / WAVE_PERIOD - WAVE_PHASE[f])
+
+
+def wave_moves():
+    fingers = [{"parts": [bone], "pivot": xyz(piv),
+                "keys": keys_t(lambda t, f=f, bone=bone: finger_chain(f, {k: v * curl(f, t) for k, v in FIST.items()})[bone],
+                               WAVE_END, piv, np.eye(3))}
+               for f in FINGERS4 for bone, piv in zip(FBONES[f], FJP[f])]
+    thumb = [{"parts": [b], "pivot": xyz(T_PIVOTS[b]),
+              "keys": keys_t(lambda t, b=b: thumb_pose({"a": 25 * curl("thumb", t), "m": 15 * curl("thumb", t),
+                                                         "i": 35 * curl("thumb", t)})[b], WAVE_END, T_PIVOTS[b], np.eye(3))}
+             for b in THUMB]
+    return fingers + thumb
+
+
+WAVE_HOOK = hand_show(HAND_PALM, [[-0.403, -0.1, 0.4975], [-0.133, 0.05, 0.9775]], wave_moves(),
+                      [{"parts": list(HAND_ONLY), "color": AMBER, "keys": [[0, G_FULL], [60, G_FULL]]}], [],
+                      pt("Capitate bone.r", [0.5, 0.0, 0.5]), xyz((-0.268, -0.03, 0.77)), zoom=0.72)
+PH_SCAPH, PH_PISI, PH_HAM = ("[scaphoid](skˈæfˌɔɪd)", "[pisiform](pˈaɪsᵻfɔːɹm)", "[hamate](hˈeɪmeɪt)")
+PH_META, PH_PHAL = "[metacarpals](mˌɛɾəkˈɑːɹpəlz)", "[phalanges](fəlˈændʒiːz)"
+
+
+def hand_lines():
+    return {
+        "wrist": [f"{nth(1, 4)}, your wrist: 8 small carpal bones.",
+                  "Try it: pull your thumb back hard and press the hollow at its base.",
+                  f"Under it is the {PH_SCAPH} bone, the most often broken of the eight.",
+                  f"The palm-side bump at the pinky end of your wrist crease: the {PH_PISI}.",
+                  f"A finger-width toward your ring finger, deep in, is the hook of the {PH_HAM}."],
+        "palm": [f"{nth(2, 4)}, the palm: 5 {PH_META},", "numbered 1 to 5, starting at your thumb.",
+                 "Try it: make a fist.", "Your knuckles are the heads of metacarpals 2 to 5."],
+        "fingers": [f"{nth(3, 4)}, your fingers: 3 bones each, the {PH_PHAL},", "but only 2 in your thumb.",
+                    "Try it: bend each finger as you count.", "Thumb first, each finger next: that's 14."],
+        "forearm": [f"{nth(4, 4)}, your forearm: the radius and the ulna.",
+                    "Try it: turn your palm down. The radius rolls over the ulna.",
+                    "8, 5 and 14: that's 27 bones in each hand."]}
+
+
+HAND_CHART = {"wrist": ["1/4 CARPALS", "8 carpals", "feel: scaphoid,", "pisiform, hamate hook"],
+              "palm": ["2/4 METACARPALS", "5 metacarpals", "1 to 5 from", "the thumb"],
+              "fingers": ["3/4 PHALANGES", "14 phalanges", "2 in the thumb,", "3 per finger"],
+              "forearm": ["4/4 FOREARM", "Radius + ulna", "not in the 27:", "radius rolls over"]}
+HAND_PLACES = {"wrist": [[480, 400], 1], "palm": [[480, 400], 1], "fingers": [[300, 400], 1], "forearm": [[480, 400], 1]}
+HAND_WHY = ("Each hand has 27 bones: 8 carpals in the wrist, 5 metacarpals in the palm and 14 phalanges in the fingers "
+            "(2 in the thumb, 3 in each finger); small sesamoid bones, usually two at the thumb's base, are not "
+            "counted. The scaphoid lies in the floor of the anatomical snuffbox, the hollow on the thumb side of the wrist "
+            "that shows when the thumb is pulled back, and is the most commonly fractured carpal bone. The pisiform is the bump at the little-finger side of the "
+            "wrist crease, and the hook of the hamate can be felt deep in the palm, about a finger-width "
+            "from it toward the base of the ring finger. The metacarpals are numbered 1 to 5 from the thumb; their heads are the knuckles of a fist. When "
+            "the palm turns down (pronation), the radius rotates over the ulna.")
+HAND_ITEM = {
+    "id": "fmt-types-179", "scene": "parts",
+    "for": "A&P, nursing, PT and OT students who memorise the hand's bones as a list. Here every group is counted on "
+           "a real 3D hand while they find it on their own (the scaphoid in the hollow at the thumb's base, the "
+           "pisiform, the hook of the hamate, the knuckles of a fist, each finger's bones as it bends). The closing "
+           "grid is the study sheet. They send it to a friend for the closing joke.",
+    "title": "Your hand's 27 bones in 4 steps, found on your own hand",
+    "question": "Which wrist bone sits under the hollow at the base of your thumb?",
+    "hook": "Your hand has 27 bones. Let's find them on your own hand.",
+    "hook_title": "27 BONES IN EACH HAND", "hook_title_scale": 1.3,
+    "intro": "Let's find them on your own hand.", "skip_intro": True,
+    "hook_shows": {"wave": {"label": "", "sound": "none", "own": True, "show": WAVE_HOOK}},
+    "flash": ["wave"], "flash_single": True,
+    "types": types_of(HAND_CHART, hand_lines(), HAND_SHOWS, HAND_PLACES),
+    "outro": ["Send this to someone with 27 bones in each hand who still can't text back."],
+    "grid_title": "YOUR HAND: 27 BONES", "why": HAND_WHY,
+    "hashtags": ["#anatomy", "#hand", "#anatomyandphysiology", "#nursingstudent", "#physicaltherapy"],
+    "sources": ["https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
+                "https://teachmeanatomy.info/upper-limb/bones/hand-carpal-bones/",
+                "https://www.ncbi.nlm.nih.gov/books/NBK525996/"],
+    "credit": CREDIT, "send": "Send this to someone with 27 bones in each hand who still can't text back 📱", "music": "lofi-3",
+    "caption_first": "27 bones in each hand, and you can find them on your own 🖐️",
+    "caption_second": "8 carpals (the scaphoid, pisiform and hook of the hamate are the ones you can feel), 5 metacarpals "
+                      "numbered from the thumb, 14 phalanges. Not counting the tiny sesamoid bones.",
+    **TAIL}
+
+ITEMS = [("arm_overhead", LIFT_ITEM), ("spine_regions", SPINE_ITEM), ("hand_bones", HAND_ITEM)]
 
 if __name__ == "__main__":
     for file, q in ITEMS:
