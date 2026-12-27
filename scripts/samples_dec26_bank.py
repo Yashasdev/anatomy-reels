@@ -701,7 +701,7 @@ HAND_ITEM = {
     "credit": CREDIT, "send": "Send this to someone with 27 bones in each hand who still can't text back 📱", "music": "lofi-3",
     "caption_first": "27 bones in each hand, and you can find them on your own 🖐️",
     "caption_second": "8 carpals (three you can feel: the scaphoid, pisiform and hook of the hamate), 5 metacarpals "
-                      "numbered from the thumb, 14 phalanges. Not counting the tiny sesamoid bones.",
+                      "numbered from the thumb, 14 phalanges. Not counting the small sesamoid bones near the thumb.",
     **TAIL}
 
 ITEMS = [("arm_overhead", LIFT_ITEM), ("spine_regions", SPINE_ITEM), ("hand_bones", HAND_ITEM)]
