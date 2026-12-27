@@ -13,7 +13,7 @@ import PIL
 import pytest
 from PIL import Image, ImageDraw
 
-from anatomy import make, publish, series, types
+from anatomy import make, pointer_check, publish, series, types
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILT = set(re.findall(r'"(\w+)": \w+', re.search(r"BUILDERS = \{(.*?)\}", (ROOT / "render" / "fracture_scene.py")
@@ -371,7 +371,16 @@ def test_fixed_label_places_fit_the_phone_and_clear_the_notes():
                 w = d.textlength(text, font=types.LABEL(74))
                 x0 = ex + 6 if side > 0 else ex - 6 - w
                 assert types.LABEL_X[0] <= x0 and x0 + w <= types.LABEL_X[1], (t["name"], text)
+                wm = pointer_check.WATERMARK  # off the ANATOMY ACE mark (Dec 26 review of 178: "3/4 L1-L5" sat on it)
+                assert x0 > wm[2] or x0 + w < wm[0] or ey - 78 > wm[3], (q["id"], t["name"], text, "ANATOMY ACE mark")
                 for n in (t["show"].get("organ") or {}).get("notes", []):
+                    if n.get("style") == "tag":  # (a count tag sits beside its moving pin: pointer_check lays it out)
+                        continue
+                    if n.get("style") == "count":
+                        bx = types.count_box(n, d)
+                        apart = x0 + w < bx[0] or x0 > bx[2] or ey - 6 < bx[1] or ey - 80 > bx[3]
+                        assert apart, (t["name"], text, n["text"])
+                        continue
                     rows = n["text"].split("\n")
                     nw = max(d.textlength(r, font=types.BOLD(40 if i == 0 else 34)) for i, r in enumerate(rows)) + 44
                     nh = 52 + 44 * (len(rows) - 1) + 26
@@ -594,8 +603,20 @@ def test_organ_notes_fit_the_phone_and_pin_real_things(q):
             w = max(d.textlength(r, font=types.BOLD(40 if i == 0 else 34)) for i, r in enumerate(rows)) + 44
             h = 52 + 44 * (len(rows) - 1) + 26
             x, y = n["place"]
-            assert x - w / 2 >= types.LABEL_X[0] and x + w / 2 <= 900, n["text"]
-            assert 245 <= y - h / 2 and y + h / 2 <= types.CAPTION_Y - 3 * 62 / 2 - 8, n["text"]  # above three caption rows
+            if n.get("style") == "tag":  # a count tag (fmt-types-178): close beside its pin, on one side
+                dx, dy = n["offset"]
+                assert 8 <= abs(dx) <= 80 and abs(dy) <= 40 and len(n["text"]) <= 4, n["text"]
+                if "column" in n:  # (its words stay at this x, a hairline to the pin): inside the safe area
+                    tw = d.textlength(n["text"], font=types.BOLD(types.TAG_SIZE))
+                    x0 = n["column"] - tw if dx < 0 else n["column"]
+                    assert types.LABEL_X[0] <= x0 and x0 + tw <= types.LABEL_X[1], n["text"]
+            elif n.get("style") == "count":  # a region's big total: inside the safe area, above the captions
+                bx = types.count_box(n, d)
+                assert bx[0] >= types.LABEL_X[0] and bx[2] <= types.LABEL_X[1], n["text"]
+                assert 318 <= bx[1] and bx[3] <= types.CAPTION_Y - 3 * 62 / 2 - 8, n["text"]
+            else:
+                assert x - w / 2 >= types.LABEL_X[0] and x + w / 2 <= 900, n["text"]
+                assert 245 <= y - h / 2 and y + h / 2 <= types.CAPTION_Y - 3 * 62 / 2 - 8, n["text"]  # above 3 caption rows
             # a note's colour is drawn by Pillow: three whole numbers 0-255 (a 0-1 glow colour here crashed
             # fmt-types-85's render after 50 minutes of Blender, twice)
             assert all(isinstance(c, int) and 0 <= c <= 255 for c in n.get("color", (255, 255, 255))), n["text"]
@@ -1566,3 +1587,21 @@ def test_shoulder_trial_adduction_stays_low_and_its_pectoralis_slides():
     assert max(v for _, v in add["organ"]["glow"][0]["keys"]) <= 1.0
     old = next(t for t in next(x for x in ITEMS if x["id"] == "fmt-types-148")["types"] if t["name"] == "adduction")["show"]
     assert not any(sp.get("slide") or sp.get("bend") for sp in old["spans"]) and old["chart_t"] != 2.1
+
+
+def test_pointer_check_keeps_step_labels_and_count_tags_off_the_mark_and_each_other():
+    """Dec 26 review of 178: a step label sat on the ANATOMY ACE mark in a step with no notes (the layout check only
+    looked at frames with notes), and count tags need the same 2D rules as notes: off the mark, off the step label,
+    off each other and off every leader."""
+    q = {"types": [{"name": "low", "label": "3/4 L1-L5", "label_place": [[180, 340], 1]},
+                   {"name": "neck", "label": "1/4 C1-C7", "label_place": [[600, 400], 1]}]}
+    bad = pointer_check.layout_checks(q, {"10": {"label": "low", "xy": [540, 900]}})
+    assert [c["crosses"] for c in bad] == ["the ANATOMY ACE mark"]
+    tag = lambda text, xy: {"text": text, "xy": [xy], "style": "tag", "offset": [-16, 0], "age": 1, "left": 1,
+                            "place": [540, 900]}
+    ok = {"20": {"label": "neck", "xy": [540, 900], "notes": [tag("C1", [500, 700]), tag("C2", [500, 780])]}}
+    assert pointer_check.layout_checks(q, ok) == []
+    clash = {"20": {"label": "neck", "xy": [540, 900], "notes": [tag("C1", [500, 700]), tag("C2", [505, 715])]}}
+    assert [(c["line"], c["crosses"]) for c in pointer_check.layout_checks(q, clash)] == [("C1", "C2")]
+    under = {"20": {"label": "neck", "xy": [540, 900], "notes": [tag("C1", [700, 370])]}}
+    assert [c["crosses"] for c in pointer_check.layout_checks(q, under)] == ["1/4 C1-C7"]

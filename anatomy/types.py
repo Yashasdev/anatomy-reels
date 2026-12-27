@@ -448,10 +448,78 @@ def callout(img: Image.Image, pin, text: str, age: float, fade: float, s: float,
     img.paste(layer, mask=layer)
 
 
+TAG_SIZE, COUNT_SIZE = 38, 170  # fmt-types-178's count: a vertebra's number tag, and the region's big total
+
+
+def tag_box(n: dict, d: ImageDraw.ImageDraw, s: float = 1.0) -> tuple[float, float, float, float]:
+    """A count tag's text box, in the frame's pixels (its pin "xy" is projected at the render's size; s = render width
+    / 1080): beside its pin, on its "offset" side ([dx, dy] in 1080 units; dx < 0 puts the text left of the pin,
+    ending dx from it), centred on the pin's height plus dy."""
+    (px, py), (dx, dy) = n["xy"][0], n.get("offset", [-18, 0])
+    w = d.textlength(n["text"], font=BOLD(TAG_SIZE)) * s
+    edge = n["column"] * s if "column" in n else px + dx * s  # a column tag keeps its x (the spine turns, it stays)
+    x0 = edge - w if dx < 0 else edge
+    return x0, py + (dy - TAG_SIZE * 0.55) * s, x0 + w, py + (dy + TAG_SIZE * 0.55) * s
+
+
+def count_box(n: dict, d: ImageDraw.ImageDraw) -> tuple[float, float, float, float]:
+    """A big count's box: the number (Teko, COUNT_SIZE) over one word (bold 34), centred on "place"."""
+    rows = n["text"].split("\n")
+    w = max([d.textlength(rows[0], font=LABEL(COUNT_SIZE))] + [d.textlength(r, font=BOLD(34)) for r in rows[1:]])
+    h = COUNT_SIZE * 0.82 + 44 * (len(rows) - 1)
+    x, y = n["place"]
+    return x - w / 2, y - h / 2, x + w / 2, y + h / 2
+
+
+def tag(img: Image.Image, n: dict, s: float) -> None:
+    """A count tag (fmt-types-178: C1, C2 ... beside each vertebra as the region is counted): white bold text with a
+    dark outline beside its pin, popping in over 0.15 s and staying while the step runs (it follows the pin)."""
+    a = max(0.0, min(1.0, n["age"] / 0.15, n["left"] / 0.2))
+    if a <= 0 or not n.get("xy"):
+        return
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    x0, y0, x1, y1 = tag_box(n, d, s)
+    if "column" in n:  # a hairline from the words to the vertebra they count
+        (px, py), near = n["xy"][0], (x1 + 6 * s if n["offset"][0] < 0 else x0 - 6 * s)
+        if abs(px - near) > 8 * s:
+            d.line([(near, (y0 + y1) / 2), (px, py)], fill=(12, 12, 14, int(150 * a)), width=max(2, int(5 * s)))
+            d.line([(near, (y0 + y1) / 2), (px, py)], fill=(255, 255, 255, int(220 * a)), width=max(1, int(2 * s)))
+    d.text((x0, (y0 + y1) / 2), n["text"], font=BOLD(int(TAG_SIZE * s)), fill=(255, 255, 255, int(255 * a)),
+           anchor="lm", stroke_width=max(2, int(5 * s)), stroke_fill=(12, 12, 14, int(235 * a)))
+    img.paste(layer, mask=layer)
+
+
+def count(img: Image.Image, n: dict, s: float) -> None:
+    """A region's big total (fmt-types-178: "7" / "VERTEBRAE"): the number in yellow over the word, at "place",
+    growing in over 0.25 s."""
+    a = max(0.0, min(1.0, n["age"] / 0.2, n["left"] / 0.2))
+    if a <= 0:
+        return
+    grow = 0.7 + 0.3 * min(1.0, n["age"] / 0.25)
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    rows = n["text"].split("\n")
+    x0, y0, x1, y1 = count_box(n, d)
+    cx = n["place"][0] * s
+    top = y0 * s + (y1 - y0) * s * (1 - grow) / 2
+    d.text((cx, top + COUNT_SIZE * 0.41 * s * grow), rows[0], font=LABEL(int(COUNT_SIZE * s * grow)),
+           fill=YELLOW + (int(255 * a),), anchor="mm", stroke_width=max(2, int(6 * s)), stroke_fill=(12, 12, 14, int(235 * a)))
+    for i, r in enumerate(rows[1:]):
+        d.text((cx, top + (COUNT_SIZE * 0.82 + 22 + 44 * i) * s * grow), r, font=BOLD(int(34 * s * grow)),
+               fill=(255, 255, 255, int(255 * a)), anchor="mm", stroke_width=max(2, int(4 * s)),
+               stroke_fill=(12, 12, 14, int(235 * a)))
+    img.paste(layer, mask=layer)
+
+
 def note(img: Image.Image, n: dict, s: float) -> None:
     """A note (fmt-types-50's cardiac arrest: the breastbone, CPR, the AED pads, the shock): its words in a dark box
     at n["place"] (1080 x 1920 units; "\n" breaks lines, the first line in the note's colour), a line from the box
-    to each pin with a ring on it, fading in and out over 0.2 s."""
+    to each pin with a ring on it, fading in and out over 0.2 s. "style" "tag" / "count" draw a count (above)."""
+    if n.get("style") == "tag":
+        return tag(img, n, s)
+    if n.get("style") == "count":
+        return count(img, n, s)
     a = max(0.0, min(1.0, n["age"] / 0.2, n["left"] / 0.2))
     if a <= 0:
         return
