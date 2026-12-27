@@ -7058,7 +7058,7 @@
       "xyz": [-0.275, -0.03, 0.805]
      },
      "zoom": 0.85,
-     "chart_t": 2.4,
+     "chart_t": 4.4,
      "clear_parts": [
       "First metacarpal bone.r",
       "Second metacarpal bone.r",
@@ -12349,6 +12349,7 @@
   ],
   "grid_title": "YOUR HAND: 27 BONES",
   "why": "Each hand has 27 bones: 8 carpals in the wrist, 5 metacarpals in the palm and 14 phalanges in the fingers (2 in the thumb, 3 in each finger); small sesamoid bones, usually two at the thumb's base, are not counted. The scaphoid lies in the floor of the anatomical snuffbox, the hollow on the thumb side of the wrist that shows when the thumb is pulled back, and is the most commonly fractured carpal bone. The pisiform is the bump at the little-finger side of the wrist crease, and the hook of the hamate can be felt deep in the palm, about a finger-width from it toward the base of the ring finger. The metacarpals are numbered 1 to 5 from the thumb; their heads are the knuckles of a fist. When the palm turns down (pronation), the radius rotates over the ulna.",
+  "chart_bottom": 1364,
   "hashtags": [
    "#anatomy",
    "#hand",

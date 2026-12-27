@@ -261,6 +261,48 @@ def test_the_chart_rows_stay_clear_of_the_closing_caption(q):
         assert end <= caption_top + 4, (row, end, caption_top)
 
 
+def _chart_text_bottom(q: dict) -> float:
+    """The lowest pixel of any chart cell's name or lines, measured with chart_label's own fonts, sizes and steps."""
+    d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    rows = [t.get("chart") or [t["label"].title()] for t in q["types"]]
+    big = bool(q.get("chart_big"))
+    cells = types.cells(len(rows), q.get("chart_bottom", 0), types.big_label_h(rows) if big else 78,
+                        q.get("chart_gap", 26))
+    low = 0
+    for row, (cx, y, w, h) in zip(rows, cells):
+        yy = y + h + 12
+        for j, text in enumerate(row):
+            size = types.CHART_BIG["sizes"][min(j, 1)] if big else (30 if j == 0 else 23)
+            f = types.BOLD if big or j == 0 else types.CAPTION
+            while size > 16 and d.textlength(text, font=f(size)) > w - 8:
+                size -= 1
+            box = d.textbbox((cx, yy), text, font=f(size), anchor="mt",
+                             stroke_width=types.CHART_BIG["stroke"] if big else 0)
+            low = max(low, box[3])
+            yy += types.CHART_BIG["steps"][min(j, 1)] if big else (38 if j == 0 else 29)
+    return low
+
+
+def _send_line_top(q: dict) -> float:
+    """The top pixel of the closing caption (the send line) over the chart, outline included, as caption() draws it."""
+    d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    tops = []
+    for line in q["outro"]:
+        rows = types.wrap(d, types.shown(line), types.CAPTION(52), types.CAPTION_W)
+        y0 = types.CHART_CAPTION_Y - 62 * len(rows) // 2
+        tops.append(d.textbbox((540, y0), rows[0], font=types.CAPTION(52), anchor="mt", stroke_width=4)[1])
+    return min(tops)
+
+
+@pytest.mark.parametrize("q", [q for q in PARTS_ITEMS if q.get("outro") and not q.get("credit_card")],
+                         ids=lambda q: q["id"])
+def test_the_send_line_never_touches_the_chart_text(q):
+    """Dec 27 review of fmt-types-179: its bottom row's third lines ("3 per finger") ran 6 px into the send line.
+    Measured box to box (real fonts, outline included), the send line starts at least 4 px below every chart line;
+    an item whose rows carry more lines sets "chart_bottom" higher."""
+    assert _send_line_top(q) - _chart_text_bottom(q) >= 4, (_chart_text_bottom(q), _send_line_top(q))
+
+
 @pytest.mark.parametrize("n", range(1, 10))
 def test_the_chart_stays_in_the_phone_safe_area(n):
     for cx, y, w, h in types.cells(n):
