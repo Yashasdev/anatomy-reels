@@ -1558,7 +1558,7 @@ def test_hook_title_scale_and_chart_gap_are_opt_in():
     between a chart row's lines and the pictures under it) change only the items that set them: every other item's
     hook title draws pixel for pixel as before, and its chart cells are the old ones."""
     users = {q["id"] for q in ITEMS if "hook_title_scale" in q or "chart_gap" in q}
-    assert users == {"fmt-types-178", "fmt-types-179"}
+    assert users == {"fmt-types-177", "fmt-types-178", "fmt-types-179"}
     for q in ITEMS:
         if q.get("hook_title") and "hook_title_scale" not in q:
             a, b = Image.new("RGB", (540, 960)), Image.new("RGB", (540, 960))
@@ -1568,7 +1568,11 @@ def test_hook_title_scale_and_chart_gap_are_opt_in():
     assert types.cells(4) == types.cells(4, 0, 78, 26) and types.cells(6, 0, 78) == types.cells(6, 0, 78, 26)
     for q in ITEMS:  # the bigger title: at least 30% taller than the old largest size, still inside x 120-960
         if "hook_title_scale" in q:
-            assert q["hook_title_scale"] >= 1.3
+            two = types.font("Montserrat.ttf", int(round(104 * q["hook_title_scale"])), 900)
+            rows2 = types.wrap(ImageDraw.Draw(Image.new("RGB", (8, 8))), q["hook_title"], two, 840)
+            # 30% bigger, or (Dec 27, 177 v4: "WHO LIFTS / YOUR ARM?") at least 20% bigger when that keeps it to two
+            # lines and 1.3 would break it into three
+            assert q["hook_title_scale"] >= 1.3 or (q["hook_title_scale"] >= 1.2 and len(rows2) == 2), q["id"]
             img = Image.new("RGB", (1080, 1920))
             types.banner(img, q["hook_title"], 1.0, 1.0, q["hook_title_scale"])
             px = np.nonzero(np.asarray(img).sum(axis=(0, 2)))[0]
