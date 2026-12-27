@@ -520,7 +520,8 @@ META_SHOW = hand_show(HAND_BACK, [[-0.325, -0.06, 0.76], [-0.228, 0.0, 0.85]], f
                         for i, m in enumerate(METACARPALS)],  # the thumb's 1 off to the side: below its head it sits on the bone,
                        {"text": "5\nMETACARPALS", "when": ["L1+4.2", "END"], "pins": [pt("Third metacarpal bone.r", [0.5, 1.0, 0.5])],
                         "place": [815, 1060], "color": YELLOW_N, "style": "count"}],
-                      pt("Third metacarpal bone.r", [0.5, 1.0, 0.6]), xyz((-0.275, -0.03, 0.805)))
+                      pt("Third metacarpal bone.r", [0.5, 1.0, 0.6]), xyz((-0.275, -0.03, 0.805)),
+                      chart_t=4.4)  # the grid: all 5 lit, before the fist (Dec 27 review)
 # 3. the fingers: the thumb's 2 phalanges, then each finger's 3, light as it bends, the count ticking to 14
 T_BEND = 4.4  # (seconds after the event: the try-it line)
 ORDER = [("thumb", 2)] + [(f, 3) for f in FINGERS4]
@@ -651,6 +652,7 @@ HAND_ITEM = {
     "types": types_of(HAND_CHART, hand_lines(), HAND_SHOWS, HAND_PLACES),
     "outro": ["Send this to someone with 27 bones in each hand who still can't text back."],
     "grid_title": "YOUR HAND: 27 BONES", "why": HAND_WHY,
+    "chart_bottom": 1364,  # (Dec 27 review: the bottom row's lines clear the send line by 20 px)
     "hashtags": ["#anatomy", "#hand", "#anatomyandphysiology", "#nursingstudent", "#physicaltherapy"],
     "sources": ["https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb",
                 "https://teachmeanatomy.info/upper-limb/bones/hand-carpal-bones/",
