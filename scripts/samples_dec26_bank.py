@@ -235,72 +235,100 @@ def neck_motions(nod_pts, turn_pts):
     return [above(k) for k in range(len(NECK_JOINTS))]
 
 
-def spine_show(orient, box, moves, lit, notes, pin, focus, zoom=0.85, chart_t=2.6, glow=None, clear=None):
-    """A spine shot: every bone shown, the region named lit red, its glow on from the event."""
+AMBER = [1.0, 0.55, 0.08]  # a BONE being taught: strong amber (red means muscle in this series)
+
+
+def spine_show(orient, box, moves, lit, notes, pin, focus, zoom=0.85, chart_t=2.6, glow=None, clear=None, later=None):
+    """A spine shot: every bone shown, the bones being taught tinted amber (plaque-yellow base, amber glow) from the
+    event; `later` {part: seconds} tints more bones when their line comes."""
     glow = glow or [(0, 0), (0.6, 1), (60, 1)]
-    return move_show("spine_mm", ALL_BONES, orient, box, moves, lit, lit, glow, 1, notes, pin, focus, zoom, chart_t,
-                     clear_parts=clear or lit)
+    later = later or {}
+    s = move_show("spine_mm", ALL_BONES, orient, box, moves, lit + list(later), lit, glow, 1, notes, pin, focus, zoom,
+                  chart_t, clear_parts=clear or lit)
+    s["organ"]["tissue"] = {p: "amber" for p in [*lit, *later]}
+    s["organ"]["glow"][0]["color"] = AMBER
+    for p_, t0 in later.items():
+        s["organ"]["glow"].append({**glow_keys([p_], [(0, 0), (t0, 0), (t0 + 0.5, 1), (60, 1)], 1), "color": AMBER})
+    return s
 
 
-NECK_BOX = [[-0.08, -0.1, 1.38], [0.08, 0.12, 1.72]]
+def trunk_motions(bend_pts, twist_pts, twist_shares):
+    """The trunk chain bending forward/back (TRUNK_BEND) and twisting (twist_shares) at once: one 4x4 per joint."""
+    def above(k):
+        def motion(t):
+            m = np.eye(4)
+            for j, bend, tw in zip(TRUNK_JOINTS[:k + 1], TRUNK_BEND, twist_shares):
+                m = m @ about(j, rot(FLEX, bend * track(t, bend_pts)) @ rot(LEFT, tw * track(t, twist_pts)))
+            return m
+        return motion
+    return [above(k) for k in range(len(TRUNK_JOINTS))]
+
+
+LUMBAR_ONLY = [0.2, 0.2, 0.2, 0.2, 0.2, 0, 0, 0]  # the lower back's own small turn (the chest rides it, rigid)
+
+
+NECK_BOX = [[-0.05, 0.0, 1.4], [0.05, 0.09, 1.64]]  # C1-C7 fill the frame (the skull's base stays in)
 BUMP_BOX = [[-0.06, 0.0, 1.3], [0.06, 0.12, 1.62]]
 BUMP_FLEX = [(0, 0), (0.5, 0), (1.6, 30)]
 BUMP = spine_show(view(150, 10), BUMP_BOX, rows_moves(NECK_ROWS, NECK_JOINTS, chain(NECK_JOINTS, NECK_BEND, FLEX, BUMP_FLEX), 4.0),
                   ["Vertebra C7"], [], pt("Vertebra C7", [0.5, 1.0, 0.5]), xyz((0, 0.06, 1.46)), zoom=0.8,
                   clear=["Vertebra C7", *NECK_C, *SKULL])
 
-NECK_NOD = [(0, 0), (4.3, 0), (4.8, 16), (5.3, 0), (5.8, 16), (6.3, 0), (12.3, 0), (12.7, 16), (13.1, 0)]
-NECK_SHAKE = [(0, 0), (7.0, 0), (8.0, 55), (10.0, 55), (11.0, 0), (13.2, 0), (13.7, 45), (14.3, -45), (14.8, 0)]
+NECK_NOD = [(0, 0), (4.3, 0), (4.8, 16), (5.3, 0), (5.8, 16), (6.3, 0), (12.2, 0), (12.5, 16), (12.8, 0)]
+NECK_SHAKE = [(0, 0), (7.0, 0), (8.0, 55), (10.0, 55), (11.0, 0), (12.9, 0), (13.3, 45), (13.8, -45), (14.2, 0)]
 NECK = spine_show(view(115, 6), NECK_BOX,
                   rows_moves(NECK_ROWS, NECK_JOINTS, neck_motions(NECK_NOD, NECK_SHAKE), 15.0), NECK_C,
-                  [note("ATLAS (C1)", ["L3", "END"], pt("Atlas (C1)", [0.2, 0.5, 0.5]), [300, 700], CREAM),
-                   note("AXIS (C2)", ["L4", "END"], pt("Axis (C2)", [0.3, 0.4, 0.4]), [300, 900], BLUE)],
+                  [note("C7", ["L2", "L3"], pt("Vertebra C7", [0.31, 0.316, 0.597]), [760, 1145], CREAM),
+                   note("ATLAS (C1)", ["L3", "END"], pt("Atlas (C1)", [0.395, 0.302, 0.352]), [675, 345], CREAM),
+                   note("AXIS (C2)", ["L4", "END"], pt("Axis (C2)", [0.311, 0.523, 0.282]), [240, 825], BLUE)],
                   pt("Vertebra C5", [0.5, 0.5, 0.5]), xyz((0, 0.02, 1.5)), zoom=0.85, clear=[*NECK_C, *SKULL])
 
-TRUNK_BOX = [[-0.2, -0.16, 0.9], [0.2, 0.16, 1.78]]
-CHEST_TWIST = [(0, 0), (1.2, 0), (2.4, 30), (4.6, 30), (5.6, 0), (7.9, 0), (8.9, 30), (10.2, 30), (11.0, 0)]
-CHEST_SHOW = spine_show(view(160, 28), TRUNK_BOX,
+TRUNK_BOX = [[-0.09, 0.0, 1.08], [0.09, 0.09, 1.48]]  # the ribcage and T1-T12 fill the frame
+# lines (Dec 26): L2 2.4 s ribs, L3 5.2 "twists well", L4 7.7 the try-it
+CHEST_TWIST = [(0, 0), (5.1, 0), (6.2, 30), (7.0, 30), (7.7, 0), (8.0, 0), (9.0, 30), (10.2, 30), (11.0, 0)]
+CHEST_SHOW = spine_show(view(165, 14), TRUNK_BOX,
                         rows_moves(BODY_ROWS, TRUNK_JOINTS, chain(TRUNK_JOINTS, TRUNK_TURN, LEFT, CHEST_TWIST), 11.0),
-                        THORACIC, [note("RIBS", ["L2", "END"], pt("Seventh rib.r", [0.3, 0.8, 0.5]), [740, 900], BLUE)],
-                        pt("Vertebra T7", [0.5, 1.0, 0.5]), xyz((0, 0.05, 1.3)), zoom=0.9, clear=[*THORACIC, *CHEST])
+                        THORACIC, [note("RIBS", ["L2", "END"], pt("Seventh rib.r", [0.651, 0.96, 0.855]), [760, 885], BLUE)],
+                        pt("Vertebra T7", [0.5, 1.0, 0.5]), xyz((0, 0.05, 1.29)), zoom=0.65, clear=[*THORACIC, *CHEST])
 
-LOW_BEND = [(0, 0), (1.2, 0), (2.6, 32), (3.6, 32), (4.8, -18), (5.6, -18), (6.4, 0), (8.4, 0), (9.3, 30), (9.8, 30),
+# L2 2.5 s "bend forward and back", L3 5.5 "turn very little" (a small turn of the lower back alone), L4 8.4 try-it
+LOW_BEND = [(0, 0), (2.5, 0), (3.5, 32), (4.0, 32), (4.8, -18), (5.2, -18), (5.6, 0), (8.4, 0), (9.3, 30), (9.8, 30),
             (10.5, -15), (10.9, -15), (11.5, 0)]
-LOW_SHOW = spine_show(view(95, 4), [[-0.15, -0.36, 0.78], [0.15, 0.2, 1.78]],
-                      rows_moves(BODY_ROWS, TRUNK_JOINTS, chain(TRUNK_JOINTS, TRUNK_BEND, FLEX, LOW_BEND), 11.5),
-                      LUMBAR, [], pt("Vertebra L3", [0.5, 1.0, 0.5]), xyz((0, 0.02, 1.05)), zoom=0.9)
+LOW_TWIST = [(0, 0), (5.8, 0), (6.6, 12), (7.2, 12), (7.9, 0)]
+LOW_SHOW = spine_show(view(125, 4), [[-0.06, -0.02, 0.92], [0.06, 0.1, 1.2]],  # back-side: ribs and hips off L1-L5
+                      rows_moves(BODY_ROWS, TRUNK_JOINTS, trunk_motions(LOW_BEND, LOW_TWIST, LUMBAR_ONLY), 11.5),
+                      LUMBAR, [], pt("Vertebra L3", [0.5, 1.0, 0.5]), xyz((0, 0.02, 1.05)), zoom=0.85)
 
-SACRUM_SHOW = spine_show(view(160, 12), [[-0.2, -0.12, 0.74], [0.2, 0.14, 1.1]], [], ["Sacrum"], [],
-                         pt("Sacrum", [0.5, 1.0, 0.6]), xyz((0, 0.05, 0.92)), zoom=0.85)
-COCCYX_SHOW = spine_show(view(130, 2), [[-0.05, 0.03, 0.78], [0.05, 0.12, 0.93]], [], ["Coccyx"], [],
-                         pt("Coccyx", [0.5, 1.0, 0.5]), xyz((0, 0.08, 0.84)), zoom=0.8)
+# L1 the sacrum, L2 (~3.4 s) the coccyx lights as it's named, L4 the try-it
+BASE_SHOW = spine_show(view(140, 6), [[-0.05, 0.02, 0.82], [0.05, 0.1, 0.99]], [], ["Sacrum"],
+                       [note("COCCYX", ["L2", "END"], pt("Coccyx", [0.5, 0.788, 0.603]), [252, 1125], BLUE)],
+                       pt("Sacrum", [0.5, 1.0, 0.6]), xyz((0, 0.06, 0.9)), zoom=0.85, later={"Coccyx": 3.4},
+                       clear=["Sacrum", "Coccyx"])
 
-SPINE_SHOWS = {"neck": NECK, "chest": CHEST_SHOW, "low": LOW_SHOW, "sacrum": SACRUM_SHOW, "coccyx": COCCYX_SHOW}
+SPINE_SHOWS = {"neck": NECK, "chest": CHEST_SHOW, "low": LOW_SHOW, "base": BASE_SHOW}
 
 
 def spine_lines():
     return {
-        "neck": [f"{nth(1, 5)}, your neck, from C1 down to C7,", "usually the bump you felt.",
-                 "Your skull nods yes on C1, the atlas.", "And C1 pivots on C2, the axis, to shake no.",
+        "neck": [f"{nth(1, 4)}, your neck, from C1 down to C7,", "usually the bump you felt.",
+                 "Your skull nods yes on C1, the atlas.", "And on C2, the axis, C1 pivots to shake no.",
                  "About half of your head's turning happens there.", "Try it: nod yes, then shake no."],
-        "chest": [f"{nth(2, 5)}, your upper back: T1 to T12.", f"Each {PH_THOR} vertebra carries a pair of ribs.",
+        "chest": [f"{nth(2, 4)}, your upper back: T1 to T12.", f"Each {PH_THOR} vertebra carries a pair of ribs.",
                   "The ribs limit its bending, but it twists well.", "Try it sitting: cross your arms and gently turn your chest."],
-        "low": [f"{nth(3, 5)}, the lower back: L1 to L5.", "The biggest vertebrae, built to bend forward and back.",
+        "low": [f"{nth(3, 4)}, the lower back: L1 to L5.", "The biggest vertebrae, built to bend forward and back.",
                 "Their joints limit twisting, so they turn very little.", "Try it: gently round your lower back. Now arch it."],
-        "sacrum": [f"{nth(4, 5)}, the {PH_SACRUM}: 5 vertebrae fused into one bone.",
-                   "It anchors your spine to your hip bones."],
-        "coccyx": [f"{nth(5, 5)}, your tailbone, the {PH_COCCYX}.",
-                   "Usually 4 tiny fused vertebrae, but 3 to 5 is normal."],
+        "base": [f"{nth(4, 4)}, the {PH_SACRUM}: 5 vertebrae fused into one bone.",
+                 f"Below it, your tailbone, the {PH_COCCYX}:",
+                 "usually 4 tiny fused vertebrae, but 3 to 5 is normal.",
+                 "Try it: press the hard bone just above the crease between your buttocks."],
     }
 
 
-SPINE_CHART = {"neck": ["1/5 C1-C7", "Cervical C1-C7", "nod at skull-C1,", "turn at C1-C2"],
-               "chest": ["2/5 T1-T12", "Thoracic T1-T12", "twists well,", "ribs limit bending"],
-               "low": ["3/5 L1-L5", "Lumbar L1-L5", "bends well,", "barely twists"],
-               "sacrum": ["4/5 SACRUM", "Sacrum", "5 fused"],
-               "coccyx": ["5/5 COCCYX", "Coccyx", "usually 4 fused", "(3 to 5)"]}
-SPINE_PLACES = {"neck": [[540, 340], 1], "chest": [[540, 340], 1], "low": [[540, 340], 1], "sacrum": [[540, 340], 1],
-                "coccyx": [[540, 340], 1]}
+SPINE_CHART = {"neck": ["1/4 C1-C7", "Cervical C1-C7", "nod at skull-C1,", "turn at C1-C2"],
+               "chest": ["2/4 T1-T12", "Thoracic T1-T12", "twists well,", "ribs limit bending"],
+               "low": ["3/4 L1-L5", "Lumbar L1-L5", "bends well,", "barely twists"],
+               "base": ["4/4 BASE OF SPINE", "Sacrum + coccyx", "5 fused, then", "usually 4 (3 to 5)"]}
+SPINE_PLACES = {"neck": [[220, 340], 1], "chest": [[380, 940], -1], "low": [[180, 340], 1], "base": [[460, 340], 1]}
 SPINE_WHY = ("Your spine has 5 regions. The 7 cervical vertebrae (C1-C7) are in the neck; the bump at its base is "
              "usually C7, the vertebra prominens (sometimes C6 or T1). The skull nods on C1, the atlas (the atlanto-occipital "
              "joint), and C1 turns on C2, the axis (the atlanto-axial joint), where about half of the neck's rotation "
@@ -313,7 +341,7 @@ SPINE_ITEM = {
     "for": "A&P, nursing, PT and massage students who memorise C1-C7, T1-T12, L1-L5 as a list. Here each region is "
            "found on their own body (the C7 bump first) and shown doing what it does best on a real 3D spine, with a "
            "try-it for each. The closing grid is the study sheet. They send it to their A&P study partner.",
-    "title": "The 5 regions of your spine, and what each does best",
+    "title": "Your spine in 4 steps, and what each part does best",
     "question": "Which part of your spine does most of the twisting?",
     "hook": "That bump at the base of your neck is usually C7. Here's your whole spine.",
     "hook_title": "FIND YOUR C7",
