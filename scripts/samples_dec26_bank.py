@@ -83,16 +83,16 @@ GOLD = [1.0, 0.72, 0.25]  # a BONE that matters (the shoulder blade) glows pale 
 
 
 def lift_show(stops, scalar, orient, lit, notes, box, focus, zoom=0.85, chart_t=2.4, faded=(), bones=BACK_BONES,
-              pin=None, gold=(), cam=None):
+              pin=None, gold=(), cam=None, clear=None):
     """The arm lifting out to the side (one continuous girdle motion), the named muscles lit."""
     shown = [*lit, *faded]
     s = {"model": "abduct_mm", "parts": [*bones, *GIRDLE, *[m for m in shown if m not in GIRDLE]],
          "orient": list(orient), "frame": box, "moves": lift_moves(stops),
          "pin": pin or pt("Humerus.r", [0.5, 0.5, 0.55]), "focus": xyz(focus), "zoom": zoom, "chart_t": chart_t,
-         "clear_parts": GIRDLE,
-         "organ": {"tissue": {**tissue(shown), **{g: "bone" for g in gold}}, "notes": list(notes),
+         "clear_parts": clear or GIRDLE,  # (v3 blade: the blade alone, so the hanging arm doesn't pull the camera back)
+         "organ": {"tissue": {**tissue(shown), **{g: "amber" for g in gold}}, "notes": list(notes),
                    "glow": ([glow_keys(list(lit), scalar, 100)] if lit else []) +
-                           ([{**glow_keys(list(gold), scalar, 100), "color": GOLD}] if gold else [])}}
+                           ([{**glow_keys(list(gold), scalar, 100), "color": AMBER}] if gold else [])}}
     if cam:  # (render/types_scene.py "cam path": replaces the push-in for the whole shot)
         s["cam"] = cam
     skins = [{"part": m, "bones": LIFT_SKIN[m], "soft": LIFT_SOFT.get(m, 0.025)} for m in shown if m in LIFT_SKIN]
@@ -107,8 +107,14 @@ REST_A = {}
 T_A = (1.0, 4.4)
 ST_START, SC_START = swings(REST_A, arm_up(15), T_A, 1.2), scalar_swings(0, 100, T_A, 1.2)
 ST_90, SC_90 = swings(REST_A, arm_up(90), T_A, 1.6), scalar_swings(0, 100, T_A, 1.6)
-T_FULL = (1.0, 5.4, 14.2)  # (the whole lift takes longer: its second go starts later; the third rides the try-it)
-ST_FULL, SC_FULL = swings(REST_A, arm_up(170), T_FULL, 2.2), scalar_swings(0, 100, T_FULL, 2.2)
+# step 3 (v3, Dec 26): the whole lift on line 1, again on the 2:1 line, then the arm held DOWN for the try-it while
+# the blade's bottom tip (INFERIOR ANGLE) is found, and raised slowly on "Now slowly raise that arm out to the side"
+# (lines from the voice: L1 0-2.8, L2 3.0-6.3, L3 6.5 try-it, L4 9.4 the bottom tip, L5 11.9 raise, L6 14.1)
+ST_FULL = [(0, REST_A), (0.4, REST_A), (2.4, arm_up(170)), (2.7, arm_up(170)), (3.4, REST_A), (3.5, REST_A),
+           (5.7, arm_up(170)), (6.0, arm_up(170)), (6.8, REST_A), (11.95, REST_A), (14.3, arm_up(170))]
+SC_FULL = [(0, 100), (60, 100)]  # the blade glows amber the whole step
+AMBER = [1.0, 0.55, 0.08]  # a BONE being taught: strong amber (red means muscle in this series)
+B_BOX = [[-0.26, -0.04, 1.12], [0.0, 0.14, 1.5]]  # the blade and the shoulder, as big as steps 1 and 2
 # step 4 (line times from the voice, Dec 26: L1 0-1.3 s, L4 6.0, L5 7.8, end 10.1): the arm reaches overhead while
 # "all the way overhead" is said, holds while the trapezius and serratus are named, then (the camera pushed in on the
 # shoulder from the side by now) drops to shoulder height and lifts again, so the arm bone's outward roll carries the
@@ -124,7 +130,9 @@ LIFT_SHOWS = {
     "deltoid": lift_show(ST_90, SC_90, view(140, 14), [DELT],
                          [note("MIDDLE\nDELTOID", ["L2", "END"], on(DELT, [0.354, 0.615, 0.752]), [367, 467], CREAM)],
                          A_BOX, (-0.18, 0.05, 1.32), pin=pt("Humerus.r", [0.5, 0.5, 0.3])),  # low: under the hook title
-    "blade": lift_show(ST_FULL, SC_FULL, view(180, 8), [], [], A_OVER, (-0.14, 0.06, 1.5), zoom=1.0,
+    "blade": lift_show(ST_FULL, SC_FULL, view(180, 8), [],
+                       [note("INFERIOR\nANGLE", ["L4", "END"], pt("Scapula.r", [0.62, 0.8, 0.12]), [330, 1150], BLUE)],
+                       B_BOX, (-0.12, 0.06, 1.32), zoom=0.85, clear=["Scapula.r", "Clavicle.r"],
                        pin=pt("Scapula.r", [0.45, 1.0, 0.45]), gold=["Scapula.r"]),
     "overhead": lift_show(ST_TOP, SC_TOP, view(115, 8), [UTRAP, LTRAP, SERR],
                           [note("UPPER\nTRAPEZIUS", ["L2", "L4"], on(UTRAP, [0.826, 0.636, 0.388]), [756, 747], CREAM),
@@ -143,8 +151,8 @@ def lift_lines():
         "start": [f"{nth(1, 4)}, the first few degrees.", f"Your {PH_SUPRA} helps start the lift,",
                   f"and your {PH_DELT} is already working too."],
         "deltoid": [f"{nth(2, 4)}, up to shoulder height.", f"The middle of your {PH_DELT} does most of this lifting."],
-        "blade": [f"{nth(3, 4)}, your shoulder blade turns.", "It joins in well before shoulder height.", "On average, your shoulder joint moves",
-                  "about 2 degrees for each degree the blade turns.",
+        "blade": [f"{nth(3, 4)}, your shoulder blade starts turning well before shoulder height.",
+                  "On average: 2 degrees at the joint for each degree of blade.",
                   "Try it: reach across your chest, under your other arm,",
                   "and feel for the bottom tip of that shoulder blade.",
                   "Now slowly raise that arm out to the side,",
@@ -161,7 +169,7 @@ LIFT_CHART = {"start": ["1/4 FIRST 15°", "First 15°", "supraspinatus helps sta
               "overhead": ["4/4 OVERHEAD", "Overhead", "trapezius, serratus anterior"]}
 # pointer_check layout: no line crosses a label
 LIFT_PLACES = {"start": [[460, 580], 1], "deltoid": [[860, 940], -1], "blade": [[860, 340], -1],
-               "overhead": [[620, 400], -1]}
+               "overhead": [[580, 400], 1]}  # (v3: right of the arm, off the skull in the close-up)
 LIFT_WHY = ("Lifting the arm out to the side and overhead (abduction) takes the shoulder joint and the "
             "shoulder blade together. The supraspinatus helps start it, working with the deltoid, which is active from "
             "the start; the middle (acromial) deltoid does most of the lifting to about shoulder height. The shoulder "
@@ -233,9 +241,6 @@ def neck_motions(nod_pts, turn_pts):
             return m
         return motion
     return [above(k) for k in range(len(NECK_JOINTS))]
-
-
-AMBER = [1.0, 0.55, 0.08]  # a BONE being taught: strong amber (red means muscle in this series)
 
 
 def spine_show(orient, box, moves, lit, notes, pin, focus, zoom=0.85, chart_t=2.6, glow=None, clear=None, later=None):
