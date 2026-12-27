@@ -533,23 +533,45 @@ for f, k in ORDER:
 BENT = FIST
 FINGER_SEQ = {f: [(0, STRAIGHT), (STARTS[f], STRAIGHT), (STARTS[f] + 0.8, BENT), (60, BENT)] for f in FINGERS4}
 THUMB_SEQ = [(0, {}), (STARTS["thumb"], {}), (STARTS["thumb"] + 0.7, {"a": 25, "m": 15, "i": 35}), (60, {"a": 25, "m": 15, "i": 35})]  # lifted off the palm, clear of the index
+def phalanx_lights(ramp=0.15):
+    """Step 3's glows (Dec 27 review: the picture does what the voice says): the middle finger's 3 bones light on
+    "3 bones each" and go out before the count, the thumb's 2 on "but only 2 in your thumb" and stay (it is counted
+    first); then the count lights each phalanx in turn, as before."""
+    preview = {b: (1.0 + 0.25 * i, 4.0) for i, b in enumerate(FBONES["third"])}
+    preview |= {THUMB_P: (3.1, None), THUMB_D: (3.35, None)}
+    out = []
+    for i, b in enumerate(PHALANGES):
+        at = round(T_BEND + i * STEP_P, 3)
+        if b in preview:
+            on, off = preview[b]
+            keys = [[0, 0.0], [on, 0.0], [round(on + ramp, 3), G_FULL]]
+            keys += [[off, G_FULL], [off + 0.2, 0.0], [at, 0.0], [round(at + ramp, 3), G_FULL]] if off else []
+        else:
+            keys = [[0, 0.0], [at, 0.0], [round(at + ramp, 3), G_FULL]]
+        out.append({"parts": [b], "color": AMBER, "keys": keys + [[60, G_FULL]]})
+    return out
+
+
 FINGERS_SHOW = hand_show(view(40, 10, 180), [[-0.34, -0.1, 0.69], [-0.22, 0.0, 0.83]],  # fingers up, clear of the captions
                          [*thumb_moves(THUMB_SEQ, [THUMB_P, THUMB_D]), *fingers_each(FINGER_SEQ)],
-                         lights(PHALANGES, T_BEND, STEP_P),
+                         phalanx_lights(),
                          ticks("PHALANGES", 14, T_BEND, STEP_P, (800, 760)),
-                         pt(FBONES["third"][1], [0.5, 0.5, 0.5]), xyz((-0.28, -0.05, 0.76)))
+                         pt(FBONES["third"][1], [0.5, 0.5, 0.5]), xyz((-0.28, -0.05, 0.76)), chart_t=8.8)  # (the grid: all lit)
 # 4. the forearm: the radius rolls over the ulna as the palm turns down, then all 27 light for the total
 PRO = [(0, 0), (2.9, 0), (4.9, 110), (60, 110)]  # on 'turn your palm down'
-FOREARM_SHOW = hand_show(view(0, 6, 180), [[-0.34, -0.1, 0.69], [-0.2, 0.06, 0.98]],  # the hand and the forearm's far half, fingers up
+FOREARM_SHOW = hand_show(view(0, 6, 180), [[-0.34, -0.1, 0.64], [-0.2, 0.06, 0.98]],  # the hand and the forearm's far half, fingers up
                          forearm_moves(PRO, bend=0, upper=("Humerus.r",)),
                          [{"parts": ["Radius.r"], "color": AMBER, "keys": [[0, 0.0], [0.5, G_FULL], [6.2, G_FULL], [6.8, 0.0]]},
                           *lights(HAND_ONLY, 6.3, 0.0, ramp=0.6)],
-                         [*[note("RADIUS", w, pt("Radius.r", [0.039, 0.11, 0.036]), [780, 640], CREAM)  # its thumb-side tip, off for the
-                            for w in (["L1+0.8", "L2+1.45"], ["L2+2.0", "END"])],  # half second the ulna passes in front of it
-                          note("ULNA", ["L1+1.6", "END"], pt("Ulna.r", [0.286, 0.083, 0.054]), [250, 800], BLUE),
+                         # the radius's thumb-side tip starts left of the ulna and rolls to its right, so both labels swap
+                         # sides in the half second the ulna passes in front of it: the leaders never cross (Dec 27 review)
+                         [note("RADIUS", ["L1+0.8", "L2+1.45"], pt("Radius.r", [0.039, 0.11, 0.036]), [270, 640], CREAM),
+                          note("ULNA", ["L1+1.6", "L2+1.45"], pt("Ulna.r", [0.286, 0.083, 0.054]), [800, 790], BLUE),
+                          note("RADIUS", ["L2+2.0", "END"], pt("Radius.r", [0.039, 0.11, 0.036]), [780, 640], CREAM),
+                          note("ULNA", ["L2+2.0", "END"], pt("Ulna.r", [0.286, 0.083, 0.054]), [270, 790], BLUE),
                           {"text": "27\nBONES", "when": ["L3+0.4", "END"], "pins": [pt("Capitate bone.r", [0.5, 0.0, 0.5])],
-                           "place": [840, 1000], "color": YELLOW_N, "style": "count"}],
-                         pt("Radius.r", [0.5, 0.0, 0.5]), xyz((-0.265, -0.02, 0.84)), zoom=0.95,
+                           "place": [250, 470], "color": YELLOW_N, "style": "count"}],
+                         pt("Radius.r", [0.5, 0.0, 0.5]), xyz((-0.265, -0.02, 0.80)), zoom=1.0,  # the whole lit hand in frame
                          clear=HAND_ONLY)  # the long bones run on under the captions
 
 HAND_SHOWS = {"wrist": WRIST_SHOW, "palm": META_SHOW, "fingers": FINGERS_SHOW, "forearm": FOREARM_SHOW}

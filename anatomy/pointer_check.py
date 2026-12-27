@@ -447,6 +447,14 @@ def crosses(a, b, box, pad: float = 2.0) -> bool:
     return t1 - t0 > 0.02
 
 
+def segs_cross(a0, a1, b0, b1) -> bool:
+    """Whether two leader lines cross (properly: touching at an end does not count)."""
+    def side(p, q, r):
+        return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    d1, d2, d3, d4 = side(b0, b1, a0), side(b0, b1, a1), side(a0, a1, b0), side(a0, a1, b1)
+    return (d1 > 0) != (d2 > 0) and (d3 > 0) != (d4 > 0) and 0 not in (d1, d2, d3, d4)
+
+
 def layout_checks(q: dict, anchors: dict) -> list[dict]:
     d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
     places = {t["name"]: t.get("label_place") for t in q["types"]}
@@ -515,6 +523,14 @@ def layout_checks(q: dict, anchors: dict) -> list[dict]:
                 if key not in seen:
                     seen.add(key)
                     out.append({"frame": int(k), "show": a["label"], "line": n["text"], "crosses": labels[a["label"]]})
+        leaders = [(n["text"], (min(max(px, bx[0]), bx[2]), min(max(py, bx[1]), bx[3])), (px, py))
+                   for n, bx in zip(ns, boxes) if not n.get("style") for px, py in n.get("xy", [])]
+        for i, (who, p0, p1) in enumerate(leaders):  # two notes' leaders must not cross (Dec 27 review of 179:
+            for other, q0, q1 in leaders[i + 1:]:     # RADIUS pointed left from the right, ULNA right from the left)
+                key = (a["label"], who, other, "leader")
+                if other != who and key not in seen and segs_cross(p0, p1, q0, q1):
+                    seen.add(key)
+                    out.append({"frame": int(k), "show": a["label"], "line": who, "crosses": f"{other}'s line"})
         for who, p0, p1 in lines:
             for n, bx in zip(ns, boxes):
                 if n["text"] == who:
