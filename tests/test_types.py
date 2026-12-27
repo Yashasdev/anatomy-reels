@@ -473,7 +473,7 @@ def test_hook_copies_only_change_what_clears_the_captions():
 
 def test_new_scene_blocks_stay_out_of_older_videos_keys():
     text = (ROOT / "render" / "types_scene.py").read_text()
-    for block in ("pills", "calm", "props", "surgery", "organs", "loads", "vessels", "sacs", "nerves", "cam path", "loop motion",
+    for block in ("pills", "calm", "props", "surgery", "organs", "loads", "vessels", "sacs", "nerves", "cam path", "loop motion", "push",
                   "stage colours"):
         assert re.search(rf"# --- {block} .*?# --- end {block}\n\n", text, re.S)
 
@@ -1578,6 +1578,28 @@ def test_hook_title_scale_and_chart_gap_are_opt_in():
             assert all(ImageDraw.Draw(img).textlength(r, font=f) <= 840 for r in
                        types.wrap(ImageDraw.Draw(img), q["hook_title"], f, 840)), q["id"]  # it fits at 135 (104 x 1.3)
             assert len(types.wrap(ImageDraw.Draw(img), q["hook_title"], f, 840)) <= 3, q["id"]
+
+
+def test_push_and_label_until_are_opt_in_and_used_only_by_179():
+    """Dec 27 (179 review): after the palm turns down, the camera eases in on the hand for the total (a show's "push",
+    render/types_scene.py's push block) and the step's yellow label fades before the total line ("label_until"). Only
+    179 uses them; build() strips the push block from every other video's 3D cache key, and the label draws as before
+    for every type without the key."""
+    users = {q["id"] for q in PARTS_ITEMS for t in q["types"] if t["show"].get("push")}
+    assert users == {"fmt-types-179"}
+    assert {q["id"] for q in PARTS_ITEMS for t in q["types"] if "label_until" in t} == {"fmt-types-179"}
+    text = (ROOT / "render" / "types_scene.py").read_text()
+    assert len(re.findall(r"# --- push .*?# --- end push\n\n", text, re.S)) == 1
+    stripped = re.sub(r"# --- push .*?# --- end push\n\n", "", text, flags=re.S)
+    assert 's.get("push")' not in stripped and "# --- end hold\n\n" in stripped
+    assert 'if not any(sh.get("push") for sh in shows):' in (ROOT / "anatomy" / "types.py").read_text()
+    q = next(x for x in ITEMS if x["id"] == "fmt-types-179")
+    for t in q["types"]:
+        p = t["show"].get("push")
+        if p:
+            assert 0 <= p["t"][0] < p["t"][1] and 0.3 <= p["zoom"] <= t["show"]["zoom"] and "xyz" in p["focus"]
+        if "label_until" in t:
+            assert types.story_time(t["label_until"], {"beats": [[0, 2], [2.5, 6], [6.2, 9]], "end": 10}) == 5.9
 
 
 SET3 = {"fmt-types-173", "fmt-types-174", "fmt-types-175", "fmt-types-176"}  # scripts/moves_set3_bank.py

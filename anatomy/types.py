@@ -1192,6 +1192,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- stage colours .*?# --- end stage colours\n\n", "", text, flags=re.S)
     if not any(sg.get("hold") for sg in segs):
         text = re.sub(r"# --- hold .*?# --- end hold\n\n", "", text, flags=re.S)
+    if not any(sh.get("push") for sh in shows):  # Dec 27 (fmt-types-179): the camera eases in after a move
+        text = re.sub(r"# --- push .*?# --- end push\n\n", "", text, flags=re.S)
     if not any(sh.get("macro") for sh in shows):  # Dec 21 (fmt-types-144): the detailed close-ups and the flown camera
         for block in MACRO_BLOCKS:
             text = re.sub(rf"# --- {block} .*?# --- end {block}\n\n", "", text, flags=re.S)
@@ -1225,6 +1227,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
     anchors = {int(k): v for k, v in json.loads((work / "frames" / "anchors.json").read_text()).items()}
     labels = {t["name"]: t["label"] for t in q["types"]} | {n: h["label"] for n, h in q.get("hook_shows", {}).items()}
     labels2 = {t["name"]: t["label2"] for t in q["types"] if t.get("label2")}
+    # "label_until" (Dec 27, fmt-types-179): a type's label fades out at that time (seconds after its event, or "L3-0.3")
+    until_beats = beats(q, segs, cues, lines, every=True) if any(t.get("label_until") for t in q["types"]) else {}
     charts = {t["name"]: t.get("chart") or [t["label"].title()] for t in q["types"]}
     places: dict[int, tuple] = {}  # segment -> where its label sits (new items)
     thumbs = [crop(Image.open(work / "frames" / f"thumb_{t['name']}.png").convert("RGBA")) for t in q["types"]
@@ -1289,6 +1293,9 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         elif a:
             crack = sg["start"] + 0.45
             fade = 1.0 if sg.get("hold") else min(1.0, max(0.0, (sg["end"] - 0.12 - t) / 0.25))  # a held shot keeps its label
+            until = next((ty.get("label_until") for ty in q["types"] if ty["name"] == sg.get("name")), None)
+            if until is not None:
+                fade = min(fade, max(0.0, (story_time(until, until_beats.get(sg["name"])) - (t - crack)) / 0.25))
             spot = None
             if q.get("scene") in PARTS_LIKE:
                 if i not in places and a.get("place"):  # the heart scene places its own labels
