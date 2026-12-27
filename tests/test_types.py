@@ -1647,3 +1647,11 @@ def test_pointer_check_keeps_step_labels_and_count_tags_off_the_mark_and_each_ot
     assert [(c["line"], c["crosses"]) for c in pointer_check.layout_checks(q, clash)] == [("C1", "C2")]
     under = {"20": {"label": "neck", "xy": [540, 900], "notes": [tag("C1", [700, 370])]}}
     assert [c["crosses"] for c in pointer_check.layout_checks(q, under)] == ["1/4 C1-C7"]
+    # Dec 27 review of 179: two notes' leaders must not cross (RADIUS on the right pointing left, ULNA the reverse)
+    box = lambda text, place, xy: {"text": text, "place": place, "xy": [xy], "age": 1, "left": 1}
+    crossed = {"20": {"label": "neck", "xy": [540, 1500], "notes": [box("RADIUS", [800, 900], [400, 1100]),
+                                                                     box("ULNA", [260, 900], [650, 1120])]}}
+    assert [(c["line"], c["crosses"]) for c in pointer_check.layout_checks(q, crossed)] == [("RADIUS", "ULNA's line")]
+    apart = {"20": {"label": "neck", "xy": [540, 1500], "notes": [box("RADIUS", [260, 900], [400, 1100]),
+                                                                   box("ULNA", [800, 900], [650, 1120])]}}
+    assert pointer_check.layout_checks(q, apart) == []
