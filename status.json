@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-26T21:09:34+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/52008990837",
+ "generated_at": "2026-12-27T17:31:22+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/52145458896",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -94,23 +94,37 @@
   {
    "series": "types",
    "kind": "formats",
-   "post": "fmt-types-142",
-   "views": 4784,
-   "baseline": 499,
+   "post": "fmt-types-141",
+   "views": 6256,
+   "baseline": 511,
    "by": [
     "views"
    ],
-   "date": "2026-12-26",
-   "until": "2026-12-30",
-   "left": 53,
+   "date": "2026-12-27",
+   "until": "2026-12-31",
+   "left": 55,
+   "make_more": false
+  },
+  {
+   "series": "diagnose",
+   "kind": "formats",
+   "post": "fmt-diagnose-35",
+   "views": 1326,
+   "baseline": 363,
+   "by": [
+    "views"
+   ],
+   "date": "2026-12-27",
+   "until": "2026-12-31",
+   "left": 11,
    "make_more": false
   },
   {
    "series": "onetake",
    "kind": "deepdive",
    "post": "dd-onetake-cuff",
-   "views": 562,
-   "baseline": 328,
+   "views": 651,
+   "baseline": 329,
    "by": [
     "shares"
    ],
@@ -118,20 +132,6 @@
    "until": "2026-12-30",
    "left": 2,
    "make_more": true
-  },
-  {
-   "series": "diagnose",
-   "kind": "formats",
-   "post": "fmt-diagnose-31",
-   "views": 1399,
-   "baseline": 312,
-   "by": [
-    "views"
-   ],
-   "date": "2026-12-22",
-   "until": "2026-12-26",
-   "left": 11,
-   "make_more": false
   }
  ],
  "posts": [
@@ -458,7 +458,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-26T16:00:00-05:00",
@@ -471,7 +474,10 @@
     "tiktok",
     "youtube"
    ],
-   "sent": []
+   "sent": [
+    "tiktok",
+    "youtube"
+   ]
   },
   {
    "slot": "2026-12-26T18:00:00-05:00",
@@ -483,7 +489,9 @@
    "platforms": [
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-26T20:00:00-05:00",
@@ -496,7 +504,10 @@
     "instagram",
     "tiktok"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-27T09:30:00-05:00",
@@ -510,7 +521,10 @@
     "tiktok",
     "youtube"
    ],
-   "sent": []
+   "sent": [
+    "instagram",
+    "tiktok"
+   ]
   },
   {
    "slot": "2026-12-27T12:30:00-05:00",
@@ -578,33 +592,33 @@
   }
  ],
  "metrics": {
-  "updated_at": "2026-12-26T16:59:28Z",
+  "updated_at": "2026-12-27T17:31:16Z",
   "totals": {
-   "views": 9120421,
-   "reactions": 396117,
-   "comments": 9701,
-   "shares": 47737,
-   "saves": 31626
+   "views": 9187878,
+   "reactions": 398311,
+   "comments": 9766,
+   "shares": 48049,
+   "saves": 32051
   },
   "by_platform": [
    {
     "platform": "instagram",
-    "posts": 270,
-    "views": 3986588,
+    "posts": 273,
+    "views": 4021003,
     "watched": 23.4,
-    "watch_samples": 233
+    "watch_samples": 236
    },
    {
     "platform": "tiktok",
-    "posts": 280,
-    "views": 5056953,
+    "posts": 285,
+    "views": 5089414,
     "watched": 21.5,
-    "watch_samples": 257
+    "watch_samples": 262
    },
    {
     "platform": "youtube",
-    "posts": 147,
-    "views": 76880,
+    "posts": 148,
+    "views": 77461,
     "watched": null,
     "watch_samples": 0
    }
