@@ -1953,7 +1953,11 @@ Show.__init__, Show.visible, Show.pose = _surgery_init, _surgery_visible, _surge
 #             "t", "dur"}           an AED unit, a wire to each pad (white foam, blue gel rim, a bolt on a red disc), and
 #                                   at t a bright pulse running along "path" from pad to pad (no flash over the heart)
 #   "notes": [{"text", "when": [t0, t1], "pins": [P or {"obj"}], "place": [x, y], "color"}]   a label (drawn by
-#                                   anatomy/types.py at "place", 1080 x 1920) with a leader to each pin
+#                                   anatomy/types.py at "place", 1080 x 1920) with a leader to each pin;
+#                                   "style": "tag" (Dec 26, fmt-types-178's count) is a small number beside its pin
+#                                   at pin + "offset" [dx, dy] px (no box, no leader, it follows the pin; with
+#                                   "column": x its words stay at that x, a hairline to the pin), "style":
+#                                   "count" a big total ("7\nVERTEBRAE") at "place" (no leader)
 #   heart extras (Dec 5): "vf_parts" (where the squiggles show), "vf_rgb", "wave_rgb", "vf_scale_tex", "vf_width",
 #                                   "vf_mask": [scale, level] (only some squiggles light), "vf_glow", "cpr_glow",
 #                                   "vf_shake" (metres); rhythm mode "cpr_after" (pushes with no VF, after a shock)
@@ -3070,6 +3074,9 @@ class Organ:
                         pins.append(self.sh.anchor(p))
                 out.append({"text": n["text"], "pins": pins, "place": n["place"], "age": te - t0, "left": t1 - te,
                             "color": n.get("color", [255, 255, 255])})
+                for key in ("style", "offset", "column"):  # a count tag or a big count (fmt-types-178)
+                    if key in n:
+                        out[-1][key] = n[key]
         return out
 
     def build_section(self, sc):

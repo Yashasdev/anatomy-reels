@@ -125,7 +125,35 @@ for _k in sorted(_pick):
     _spec_notes = {n["text"]: n for n in _org.o["notes"]}
     _by_obj = {o: n for n, o in _sh.parts.items()}
     for _n in _org.notes_at(poses[_it["show"]][_k]):
-        if (_it["show"], _n["text"]) not in _pick[_k]:
+        if (_it["show"], _n["text"]) not in _pick[_k] or _n.get("style") == "count":
+            continue
+        if _n.get("style") == "tag":  # (fmt-types-178) its words must sit BESIDE the bones being taught
+            _ob, _co = _n["pins"][0]
+            _P = _ob.matrix_world @ _co
+            _pxy = _onscreen(_P)
+            _dx, _dy = _n.get("offset", [-18, 0])
+            _tw, _th = spec.get("tag_w", {}).get(_n["text"], 60), spec.get("tag_h", 40)
+            _edge = _n["column"] if "column" in _n else _pxy[0] + _dx
+            _tx0 = _edge - _tw if _dx < 0 else _edge
+            _lit_t = {_sh.parts[n] for g in (_sh.s.get("organ") or {}).get("glow", []) for n in g.get("parts", [])
+                      if n in _sh.parts}
+            _origin = cam.matrix_world.translation.copy()
+            _vf = cam.data.view_frame(scene=scene)
+            _fx0, _fx1 = min(v.x for v in _vf), max(v.x for v in _vf)
+            _fy0, _fy1 = min(v.y for v in _vf), max(v.y for v in _vf)
+            _cov = set()
+            for _u in (0.05, 0.3, 0.55, 0.8, 0.98):
+                for _v in (-0.3, 0.0, 0.3):
+                    _sx, _sy = _tx0 + _tw * _u, _pxy[1] + _dy + _th * _v
+                    _q = Vector((_fx0 + (_fx1 - _fx0) * _sx / 1080, _fy1 - (_fy1 - _fy0) * _sy / 1920, _vf[0].z))
+                    _h = _cast(_dg, _origin, cam.matrix_world @ _q, _ghost)
+                    if _h is not None and _h in _lit_t:
+                        _cov.add(_by_obj.get(_h, _h.name))
+            _sp = _spec_notes[_n["text"]]["pins"][0]
+            _hits = [None if h is None else _by_obj.get(h, h.name) for h in _dot(_dg, _P, _ghost)]
+            _res.append({"frame": _k, "show": _it["show"], "note": _n["text"], "want": _sp.get("part") or _sp.get("obj"),
+                         "hit": _hits[0], "ring": [], "inner": [], "dist": [None] * 9, "xy": _pxy, "style": "tag",
+                         "covers": sorted(_cov)})
             continue
         for _j, (_ob, _co) in enumerate(_n["pins"]):
             _sp = _spec_notes[_n["text"]]["pins"][_j]
@@ -388,6 +416,10 @@ def hit_ok(note: str, want: str | None, hit: str | None) -> bool:
 
 
 def note_box(n: dict, d: ImageDraw.ImageDraw) -> tuple[float, float, float, float]:
+    if n.get("style") == "tag":  # (fmt-types-178's count: a number beside its pin, a big total)
+        return T.tag_box(n, d)
+    if n.get("style") == "count":
+        return T.count_box(n, d)
     rows = n["text"].split("\n")
     w = max(d.textlength(r, font=T.BOLD(40 if i == 0 else 34)) for i, r in enumerate(rows)) + 44
     h = 52 + 44 * (len(rows) - 1) + 26
@@ -420,25 +452,52 @@ def layout_checks(q: dict, anchors: dict) -> list[dict]:
     places = {t["name"]: t.get("label_place") for t in q["types"]}
     labels = {t["name"]: t["label"] for t in q["types"]}
     out, seen = [], set()
+    def on_mark(bx):
+        return not (bx[2] < WATERMARK[0] or bx[0] > WATERMARK[2] or bx[3] < WATERMARK[1] or bx[1] > WATERMARK[3])
+
     for k, a in sorted(anchors.items(), key=lambda kv: int(kv[0])):
+        if a.get("label") in places and not a.get("small") and places[a["label"]]:
+            # the step's yellow label and its leader stay off the ANATOMY ACE mark in EVERY frame of its step, notes
+            # or none (Dec 26 review of 178: "3/4 L1-L5" sat on the mark in a step with no notes)
+            (elx, ely), side = places[a["label"]]
+            w = d.textlength(labels[a["label"]], font=T.LABEL(74))
+            lb = (elx + 6, ely - 78, elx + 6 + w, ely - 6) if side > 0 else (elx - 6 - w, ely - 78, elx - 6, ely - 6)
+            key = (a["label"], "label", "watermark")
+            if key not in seen and (on_mark(lb) or crosses(tuple(a["xy"]), (elx, ely), WATERMARK)):
+                seen.add(key)
+                out.append({"frame": int(k), "show": a["label"], "line": labels[a["label"]], "crosses": "the ANATOMY ACE mark"})
         ns = [n for n in (a.get("notes") or []) if n.get("age", 1) >= 0.2 and n.get("left", 1) >= 0.25]
         if not ns or a.get("small") or a.get("label") not in places or len(ns) < len(a.get("notes") or []):
             continue  # (only frames with every label fully shown: none fading in, or out during the whip)
         boxes = [note_box(n, d) for n in ns]
+        for i, (n, bx) in enumerate(zip(ns, boxes)):  # count tags and totals: no box on another (fmt-types-178)
+            for m, by in list(zip(ns, boxes))[i + 1:]:
+                if not (n.get("style") or m.get("style")):
+                    continue  # (two boxed notes: their leaders are checked below, as before)
+                if not (bx[2] < by[0] or bx[0] > by[2] or bx[3] < by[1] or bx[1] > by[3]):
+                    key = (a["label"], n["text"], m["text"])
+                    if key not in seen:
+                        seen.add(key)
+                        out.append({"frame": int(k), "show": a["label"], "line": n["text"], "crosses": m["text"]})
         lines = []
         for n, bx in zip(ns, boxes):
+            if n.get("style") == "tag" and "column" in n:  # a column tag's hairline must not cross a label either
+                near = bx[2] + 6 if n["offset"][0] < 0 else bx[0] - 6
+                lines.append((n["text"], (near, (bx[1] + bx[3]) / 2), tuple(n["xy"][0])))
+            if n.get("style"):  # a tag or a total draws no leader and no dot
+                continue
             for px, py in n.get("xy", []):
                 ex, ey = min(max(px, bx[0]), bx[2]), min(max(py, bx[1]), bx[3])
                 lines.append((n["text"], (ex, ey), (px, py)))
         for n, bx in zip(ns, boxes):  # a box must not sit on its own dot (Dec 25 review: DIGASTRIC hid its dot)
-            for px, py in n.get("xy", []):
+            for px, py in ([] if n.get("style") else n.get("xy", [])):
                 if bx[0] - 14 <= px <= bx[2] + 14 and bx[1] - 14 <= py <= bx[3] + 14:
                     key = (a["label"], n["text"], "own dot")
                     if key not in seen:
                         seen.add(key)
                         out.append({"frame": int(k), "show": a["label"], "line": n["text"], "crosses": "its own dot"})
         for n, bx in zip(ns, boxes):  # nothing over the ANATOMY ACE mark (its hairline and name, top left)
-            if not (bx[2] < WATERMARK[0] or bx[0] > WATERMARK[2] or bx[3] < WATERMARK[1] or bx[1] > WATERMARK[3]):
+            if on_mark(bx):
                 key = (a["label"], n["text"], "watermark")
                 if key not in seen:
                     seen.add(key)
@@ -450,11 +509,12 @@ def layout_checks(q: dict, anchors: dict) -> list[dict]:
             w = d.textlength(labels[a["label"]], font=T.LABEL(74))
             lab = (elx + 6, ely - 78, elx + 6 + w, ely - 6) if side > 0 else (elx - 6 - w, ely - 78, elx - 6, ely - 6)
             lines.append(("(movement label)", tuple(a["xy"]), (elx, ely)))
-        if lab and not (lab[2] < WATERMARK[0] or lab[0] > WATERMARK[2] or lab[3] < WATERMARK[1] or lab[1] > WATERMARK[3]):
-            key = (a["label"], "label", "watermark")
-            if key not in seen:
-                seen.add(key)
-                out.append({"frame": int(k), "show": a["label"], "line": labels[a["label"]], "crosses": "the ANATOMY ACE mark"})
+        for n, bx in zip(ns, boxes):  # a count tag or total under the step's yellow label (fmt-types-178)
+            if lab and n.get("style") and not (bx[2] < lab[0] or bx[0] > lab[2] or bx[3] < lab[1] or bx[1] > lab[3]):
+                key = (a["label"], n["text"], "label")
+                if key not in seen:
+                    seen.add(key)
+                    out.append({"frame": int(k), "show": a["label"], "line": n["text"], "crosses": labels[a["label"]]})
         for who, p0, p1 in lines:
             for n, bx in zip(ns, boxes):
                 if n["text"] == who:
@@ -498,6 +558,10 @@ def check(q: dict, suggest: bool = False) -> tuple[list[dict], list[dict]]:
     patched = work / "types_scene_check.py"
     patched.write_text(text.split(cut)[0] + CHECK)
     spec["suggest"] = suggest
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    spec["tag_w"] = {n["text"]: d.textlength(n["text"], font=T.BOLD(T.TAG_SIZE)) for t in q["types"]
+                     for n in (t["show"].get("organ") or {}).get("notes", []) if n.get("style") == "tag"}
+    spec["tag_h"] = T.TAG_SIZE * 1.1
     spec["overlap"] = OVERLAP[0]
     spec["whole"] = WHOLE[0]
     r = subprocess.run([T.blender(), "-b", "--factory-startup", "-t", "6", "--python", str(patched), "--",
@@ -522,6 +586,10 @@ def check(q: dict, suggest: bool = False) -> tuple[list[dict], list[dict]]:
         h["edge"] = round(len(off) / len(area), 2) if area else 0.0
         h["edge_warn"] = h["ok"] and h["edge"] > EDGE_WARN
         h["edge_on"] = sorted({r for r in off if r is not None})
+        if h.get("style") == "tag":  # a count tag draws no dot: its pin in the frame, its words off every lit bone
+            h["onscreen"] = 40 <= x <= 1040 and 40 <= y <= 1240
+            h["ok"] = h["onscreen"] and not h["covers"]
+            h["edge_warn"], h["ring_other"] = False, []
     t0 = {sg["name"]: sg["start"] for sg in segs if sg["kind"] == "type"}
     for h in hits:
         h["video_s"] = round(h["frame"] / T.FPS, 2)
@@ -555,7 +623,8 @@ def main(args: list[str]) -> int:
             bad += not h["ok"]
             print(f"{mark} {qid} {h['video_s']:6.2f}s {h['show']:12s} {h['note'].replace(chr(10), ' '):34s} "
                   f"pin on {h['want']} -> first hit {h['hit']}" + (f"; ring also on {h['ring_other']}" if h["ring_other"] else "")
-                  + ("" if h["onscreen"] else f"; OFF SCREEN at {[round(v) for v in h['xy']]}"))
+                  + ("" if h["onscreen"] else f"; OFF SCREEN at {[round(v) for v in h['xy']]}")
+                  + (f"; its tag covers {h['covers']}" if h.get("covers") else ""))
             if h.get("edge_warn"):
                 print(f"WARN {qid} {h['video_s']:6.2f}s {h['show']:12s} {h['note'].replace(chr(10), ' '):34s} "
                       f"dot on the EDGE: {round(h['edge'] * 100)}% of its area off {h['want']} (on {h['edge_on']})")
