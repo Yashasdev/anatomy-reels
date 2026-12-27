@@ -4911,19 +4911,20 @@
   {
     "slot": "2026-12-28T12:30:00-05:00",
     "day": 291,
-    "id": "fmt-diagnose-37",
+    "id": "fmt-types-158",
     "organ": null,
-    "title": "Diagnose this",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-28-1230-fmt-diagnose-37.mp4",
-    "video_seconds": 40.23,
+    "title": "What actually happens inside a bone when it breaks, and how it heals",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-28-1230-fmt-types-158.mp4",
+    "video_seconds": 48.43,
     "buffer": {
       "instagram": "6b31591cff2c8162da7e5d6a",
       "tiktok": "6b31591d7b4f623d928d2d5d"
     },
     "kind": "formats",
-    "format": "diagnose",
-    "music": "ambient-3",
-    "hot": "diagnose"
+    "format": "types",
+    "music": "ambient-1",
+    "promoted": "2026-12-27",
+    "replaced": "fmt-diagnose-37"
   },
   {
     "slot": "2026-12-28T16:00:00-05:00",
@@ -4958,27 +4959,29 @@
   {
     "slot": "2026-12-28T20:00:00-05:00",
     "day": 294,
-    "id": "fmt-diagnose-40",
+    "id": "fmt-types-153",
     "organ": null,
-    "title": "Diagnose this",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-28-2000-fmt-diagnose-40.mp4",
-    "video_seconds": 40.53,
+    "title": "Guess the sport from the injury, round 5: 5 more",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-28-2000-fmt-types-153.mp4",
+    "video_seconds": 69.43,
     "buffer": {
       "instagram": "6b315922becfa9820193b73b",
       "tiktok": "6b315923becfa9820193b73c"
     },
     "kind": "formats",
-    "format": "diagnose",
-    "music": "science-3"
+    "format": "types",
+    "music": "lofi-3",
+    "promoted": "2026-12-27",
+    "replaced": "fmt-diagnose-40"
   },
   {
     "slot": "2026-12-29T09:30:00-05:00",
     "day": 295,
-    "id": "fmt-types-74",
+    "id": "fmt-types-167",
     "organ": null,
-    "title": "Cerebrum vs cerebellum: 7 brain parts you'll never mix up again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-0930-fmt-types-74.mp4",
-    "video_seconds": 71.33,
+    "title": "4 basic movements of your spine, and a main muscle behind each",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-0930-fmt-types-167.mp4",
+    "video_seconds": 47.5,
     "buffer": {
       "instagram": "6b315925becfa9820193b762",
       "tiktok": "6b315926099bea9d0324b9fc",
@@ -4987,6 +4990,7 @@
     "kind": "formats",
     "format": "types",
     "music": "lofi-3",
-    "hot": "types"
+    "promoted": "2026-12-27",
+    "replaced": "fmt-types-74"
   }
 ]
