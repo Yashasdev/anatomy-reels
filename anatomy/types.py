@@ -1655,6 +1655,7 @@ def word_check(q: dict) -> list[tuple[str, str]]:
               "pre-central": "precentral", "vernicci": "wernicke",
               "atlanto axial": "atlantoaxial",
               "door deflection": "dorsiflexion", "dorsey flexion": "dorsiflexion",  # fmt-types-114: dorsiflexion (said right) heard split
+              "o-lekronon": "olecranon", "o lekronon": "olecranon",  # fmt-types-180: olecranon (oh-LEK-ruh-non), said right, written with a hyphen
               "maze a nerve": "maisonneuve", "say gone": "segond", "peel on": "pilon",  # fmt-types-136: the eponyms Maisonneuve (may-zon-NERV), Segond (seh-GON, silent d) and pilon (PEE-lon), said right, heard as plain words
               "planter flexion": "plantarflexion", "plant reflection": "plantarflexion"}  # fmt-types-102: atlantoaxial heard split  # (fmt-types-93: pre/postcentral heard split; fmt-types-52, 57; fmt-diagnose-28; fmt-types-59, 61, 73, 77, 82, 86, 87, 88: whisper splits protraction, pronation and foramen; fmt-types-85: semilunar, and chordae tendineae heard "Cordy tendini")
     norm = lambda t: [same.get(w, w) for w in re.sub(r"[^a-z0-9 ]", "", re.sub(r"[\s-]+", " ", re.sub(r"#(\d+)", r"number \1", t.lower()))).split()]  # noqa: E731,E501
