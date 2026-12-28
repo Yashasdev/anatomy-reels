@@ -334,6 +334,7 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
         if cut:  # a cut on a frame boundary, so the 3D shot (frame round(t * FPS)) and the 2D layer (the studio light,
             t = round(t * FPS) / FPS  # the caption: frame k at k / FPS) change on the same frame (the render showed
             # the new shot under the old caption for one frame at every cut)
+            segs[-1]["end"] = t  # (the hook montage too: its title showed over the first step's first frame)
         at = t + SAY_AT
         starts, first_cue = [], len(cues)
         pause = ty.get("guess_pause")  # fmt-types-111: seconds of quiet to guess in, before the answer's line (opt-in)
