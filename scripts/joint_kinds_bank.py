@@ -23,7 +23,7 @@ from moves_sequels_bank import (FLEX as SPINE_FLEX, TAIL, TRUNK_BEND, TRUNK_JOIN
                                 spine_moves, types_of, view)
 from moves_set3_bank import finger_moves  # noqa: E402
 from thumb_moves_bank import CMC, N as THUMB_N, THUMB, THUMB_LIFT, posed  # noqa: E402
-from value_b_bank import X, Y, Z, about, compact, keys_t, limb, rot, track, xyz  # noqa: E402
+from value_b_bank import X, Y, Z, about, compact, euler, keys_t, limb, rot, track, xyz  # noqa: E402
 from wrist_moves_bank import HAND_ONLY  # noqa: E402
 from writer_bank import BANK, CREDIT, pt  # noqa: E402
 
@@ -45,9 +45,19 @@ def lit(show, seeds, r, parts):
     return show
 
 
-def steady(show, zoom, focus):
+def steady(show, zoom, focus, push=None):
     show["steady_cam"] = {"zoom": zoom, "turn": 0, "focus": xyz(focus)}
+    if push:  # (PR #272) the close-up on the name or payoff line: eases in over t and holds (a 4th item: back out)
+        show["steady_cam"]["push"] = [{"t": list(push[0]), "zoom": push[1], "focus": xyz(push[2])}]
+        if len(push) > 3:
+            show["steady_cam"]["push"].append({"t": list(push[3])})
     return show
+
+
+def rolled(yaw, pitch=0.0, tip=0.0, roll=0.0):
+    """view(), then the picture turned `roll` degrees in its own plane (a long bone leaves by the side of the frame,
+    not behind the subtitles: tags_off_model counts any mesh under a caption)."""
+    return [round(v, 2) for v in euler(rot(Y, roll) @ rot(X, pitch) @ rot(Z, yaw) @ rot(X, tip))]
 
 
 def sm(t, a, b):
@@ -60,28 +70,29 @@ def sm(t, a, b):
 # thigh only (the shin would run down through the captions).
 HIP, _, _, _ = limb("leg")
 PELVIS = ["Hip bone.r"]  # (the whole pelvis ran under the step tag: tags_off_model)
-HIP_FLEX = [(0, 0), (0.15, 0), (1.1, 35), (1.6, 35), (2.5, 0), (5.0, 0), (5.9, 35), (6.4, 35), (7.2, 0)]
-HIP_ABD = [(0, 0), (2.6, 0), (3.5, 30), (4.0, 30), (4.9, 0)]
+HIP_FLEX = [(0, 0), (0.15, 0), (0.85, 35), (1.15, 35), (1.8, 0), (3.3, 0), (3.9, 30), (9.0, 30)]  # then held forward
+# for the close-up on the payoff line (the thigh leaves by the side of the frame)
+HIP_ABD = [(0, 0), (1.85, 0), (2.4, 30), (2.7, 30), (3.25, 0)]
 
 
 def hip_motion(t):
     return about(HIP, rot(X, -track(t, HIP_FLEX)) @ rot(Y, track(t, HIP_ABD)))
 
 
-BALL = lit({"model": "leg_mm", "parts": [*PELVIS, "Femur.r", "Patella.r"], "orient": list(view(35, 30)),
+BALL = lit({"model": "leg_mm", "parts": [*PELVIS, "Femur.r", "Patella.r"], "orient": rolled(35, 30, 0, -25),
             "frame": [[-0.2, -0.12, 0.45], [0.12, 0.12, 1.05]],
-            "moves": [{"parts": ["Femur.r", "Patella.r"], "pivot": xyz(HIP), "keys": keys_t(hip_motion, 7.2, HIP, np.eye(3))}],
+            "moves": [{"parts": ["Femur.r", "Patella.r"], "pivot": xyz(HIP), "keys": keys_t(hip_motion, 9.0, HIP, np.eye(3))}],
             "pin": xyz(HIP), "focus": xyz((-0.08, -0.02, 0.8)), "zoom": 0.9, "chart_t": 1.4,
-            "clear_parts": [*PELVIS],  # (framed ON the joint, the coordinator's Dec 28 review: the femur's shaft
-            # runs on below, behind the subtitles, as a limb may (render "clear_parts"); the whole hip bone stays clear)
+            "clear_parts": [*PELVIS, "Femur.r", "Patella.r"],
             "chart_frame": [[-0.16, -0.06, 0.74], [0.0, 0.1, 1.0]]},
            [(-0.075, 0.008, 0.865)], 0.036, ["Femur.r", "Hip bone.r"])
 
 # ---------------------------------------------------------------------------------------------------- 2. hinge
 # The elbow from the side, bending and straightening twice: the humerus's trochlea and the ulna's trochlear notch lit.
 _, ELBOW, _, ARM_F = limb("arm")
-ARM_PARTS = ["Humerus.r", "Radius.r", "Ulna.r", *HAND_ONLY]
-BEND = [(0, 10), (0.15, 10), (1.2, 115), (1.8, 115), (2.9, 10), (3.4, 10), (4.5, 115), (5.1, 115), (6.2, 10)]  # (125 ran the
+ARM_PARTS = ["Humerus.r", "Radius.r", "Ulna.r"]  # (no hand: framed on the elbow, it only ran onto the mark)
+BEND = [(0, 10), (0.15, 10), (1.0, 115), (1.4, 115), (2.0, 10), (3.9, 10), (4.7, 115), (5.1, 115), (6.2, 10)]  # (straight
+# through the close-up on line 2, so the forearm leaves by the side, not over the mark)  # (125 ran the
 # humerus into the ulna on our rig: pointer_check poke-through 4%)
 
 
@@ -96,7 +107,7 @@ def elbow_motion(t):
 TROCH = (-0.2125, 0.0445, 1.1025)  # the humerus-ulna contact (mesh, Dec 28)
 HINGE = lit({"model": "arm_mm", "parts": ARM_PARTS, "orient": list(view(-90, 5, -60)),  # (tipped: the forearm swings across the frame, clear of the subtitles)
              "frame": [[-0.3, -0.35, 0.7], [-0.12, 0.12, 1.45]],
-             "moves": [{"parts": ["Radius.r", "Ulna.r", *HAND_ONLY], "pivot": xyz(HINGE_AXIS),
+             "moves": [{"parts": ["Radius.r", "Ulna.r"], "pivot": xyz(HINGE_AXIS),
                         "keys": keys_t(elbow_motion, 6.2, HINGE_AXIS, np.eye(3))}],
              "pin": xyz(TROCH), "focus": xyz((-0.22, -0.08, 1.08)), "zoom": 1.0, "chart_t": 1.5,
              "clear_parts": ["Humerus.r"],
@@ -110,12 +121,12 @@ R_HEAD = (-0.2345, 0.03, 1.089)
 U_NOTCH = (-0.2265, 0.029, 1.0845)
 PRO = [(0, 0), (0.15, 0), (1.5, 160), (2.2, 160), (3.5, 0), (4.0, 0), (5.3, 160), (6.0, 160), (7.0, 0)]  # (80 + 80:
 # WikEM joint ROM table, pronation 80, supination 80; not 179's 180)
-PIVOT = lit({"model": "arm_mm", "parts": ["Humerus.r", "Radius.r", "Ulna.r", *HAND_ONLY], "orient": list(view(0, 6, 180)),
+PIVOT = lit({"model": "arm_mm", "parts": ["Humerus.r", "Radius.r", "Ulna.r", *HAND_ONLY], "orient": rolled(0, 6, 0, -78),  # (the arm across the frame: humerus out at the left, the palm at the right)
              "frame": [[-0.34, -0.1, 0.64], [-0.16, 0.08, 1.2]],
              "moves": forearm_moves(PRO, bend=0, upper=("Humerus.r",)),  # (the humerus back, so "by your elbow" has
              # an elbow; it runs on below, behind the subtitles)
              "pin": xyz(R_HEAD), "focus": xyz((-0.235, 0.0, 0.95)), "zoom": 0.95, "chart_t": 0.15,
-             "clear_parts": ["Radius.r", "Ulna.r"],
+             "clear_parts": ["Humerus.r", "Radius.r", "Ulna.r", *HAND_ONLY],
              "chart_frame": [[-0.28, -0.04, 0.9], [-0.18, 0.08, 1.14]]},
             [R_HEAD, U_NOTCH], 0.016, ["Radius.r", "Ulna.r"])
 
@@ -130,7 +141,7 @@ KNUCK = [(0, {"m": 0}), (0.15, {"m": 0}), (1.0, {"m": 40}), (1.5, {"m": 40}),  #
          (2.3, {"m": 0}),
          (2.6, {"m": 0}), (3.3, {"s": 14}), (3.8, {"s": 14}), (4.7, {"s": -10}), (5.2, {"s": -10}), (5.9, {"m": 0})]
 MCP2 = (-0.2953, -0.0383, 0.7703)
-CONDYLOID = lit({"model": "hand_mm", "parts": list(HAND_ONLY), "orient": list(view(115, 15, 180)),  # (from the thumb side and a little behind: the bend reads)
+CONDYLOID = lit({"model": "hand_mm", "parts": list(HAND_ONLY), "orient": rolled(115, 15, 180, 25),  # (from the thumb side and a little behind: the bend reads)
                  "frame": [[-0.36, -0.13, 0.68], [-0.19, 0.01, 0.88]],
                  "moves": [m for m in finger_moves(KNUCK) if m["parts"][0] in IDX],
                  "pin": xyz(MCP2), "focus": xyz((-0.285, -0.045, 0.78)), "zoom": 0.6, "chart_t": 0.15,
@@ -178,7 +189,7 @@ SADDLE = lit({"model": "hand_mm", "parts": list(HAND_ONLY), "orient": list(view(
 # ---------------------------------------------------------------------------------------------------- 6. plane
 # The lower back bending a little forward and back (167/178's trunk rig, the lumbar vertebrae only, about 5 degrees
 # at each level): the L3/L4 facet joints' surfaces lit, seen from behind and to the side.
-LUMB = ["Vertebra L5", "Vertebra L4", "Vertebra L3", "Vertebra L2"]  # (L1 too and the column ran off the top)
+LUMB = ["Vertebra L4", "Vertebra L3"]  # (the two around the lit facet pair, close: more ran under the subtitles and the mark)
 FACETS = [(0.017, 0.036, 1.029), (-0.017, 0.036, 1.029)]
 BACK = [(0, 0), (0.15, 0), (1.4, 36), (2.2, 36), (3.4, 0), (3.8, 0), (5.0, 36), (5.8, 36), (7.0, 0)]  # forward only:
 # the step's action is "bend forward a little"
@@ -187,19 +198,26 @@ PLANE = lit({"model": "trunk_mm", "parts": LUMB, "orient": list(view(120, 8)),
              "frame": [[-0.08, -0.06, 0.9], [0.08, 0.08, 1.12]],
              "moves": [m for m in ({**m, "parts": [p for p in m["parts"] if p in LUMB]} for m in _moves) if m["parts"]],
              "pin": xyz(FACETS[1]), "focus": xyz((0.0, 0.04, 1.0)), "zoom": 0.45, "chart_t": 1.8,
-             "clear_parts": ["Vertebra L3", "Vertebra L4"],
+             "clear_parts": LUMB,
              "chart_frame": [[-0.05, -0.01, 0.97], [0.05, 0.08, 1.09]]},
             FACETS, 0.009, ["Vertebra L3", "Vertebra L4"])
 
 SHOWS = {"ball": BALL, "hinge": HINGE, "pivot": PIVOT, "condyloid": CONDYLOID, "saddle": SADDLE, "plane": PLANE}
-CAMS = {"ball": (0.8, (-0.075, 0.008, 0.835)), "hinge": (0.6, (-0.2125, 0.0445, 1.08)),
-        "pivot": (0.7, (-0.2345, 0.03, 0.99)), "condyloid": (0.45, (-0.2953, -0.0383, 0.7703)),
-        "saddle": (0.4, (-0.29, -0.035, 0.83)), "plane": (0.3, (-0.017, 0.036, 1.029))}
-for _n, (_z, _p) in CAMS.items():
-    steady(SHOWS[_n], _z, _p)
+CAMS = {  # zoom, focus; the push on the name or payoff line: (t, zoom, focus)
+    "ball": (0.8, (-0.09, 0.0, 0.83), (("L2+0.2", "L2+0.9"), 0.42, (-0.075, 0.008, 0.85))),
+    "hinge": (0.45, (-0.2125, 0.0445, 1.08), (("L2-0.1", "L2+0.5"), 0.2, (-0.2125, 0.0445, 1.1), ("L3-0.4", "L3+0.1"))),
+    "pivot": (0.5, (-0.2345, 0.03, 1.0), (("L3-0.3", "L3+0.6"), 0.3, (-0.2345, 0.03, 1.07))),
+    "condyloid": (0.55, (-0.2953, -0.0383, 0.79), (("L2-0.2", "L2+0.6"), 0.34, (-0.2953, -0.0383, 0.78))),
+    "saddle": (0.4, (-0.29, -0.035, 0.83), (("L3-0.3", "L3+0.6"), 0.27, (-0.287, -0.0275, 0.843))),
+    "plane": (0.4, (-0.017, 0.036, 1.029), (("L2-0.2", "L2+0.6"), 0.28, (-0.017, 0.036, 1.035)))}
+for _n, (_z, _p, _push) in CAMS.items():
+    steady(SHOWS[_n], _z, _p, _push)
 # In the hook montage: wider and lower, each moving joint under the big title; mid-move from its first frame
-FLASH = {"ball": (1.89, 0.026, [0.3, 1.3]), "hinge": (2.0, 0.10, [0.7, 1.7]), "pivot": (2.29, 0.132, [0.4, 1.4]),
-         "saddle": (1.64, 0.126, [0.6, 1.6])}
+FLASH = {"hinge": (0.5, 0.12, [0.2, 1.2]), "saddle": (1.0, 0.3, [0.6, 1.6]), "ball": (0.75, 0.16, [0.15, 1.15]),
+         "pivot": (0.6, 0.05, [0.4, 1.4])}  # (close on each joint, moving from its first frame; the shot's "focus" is the joint)
+FOCUS = {"hinge": TROCH, "saddle": CMC1, "ball": (-0.075, 0.008, 0.865), "pivot": R_HEAD}
+for _n, _f in FOCUS.items():
+    SHOWS[_n]["focus"] = xyz(_f)
 for _n, (_z, _d, _w) in FLASH.items():
     SHOWS[_n].update(flash_zoom=_z, flash_drop=_d, flash_window=_w)
 
@@ -266,7 +284,7 @@ ITEM = {
     "caption_first": "Your body has 6 kinds of freely moving joints. Find each one on yourself right now 👇",
     "caption_second": "Ball and socket (hip), hinge (elbow), pivot (radius at the elbow), condyloid (big knuckles), saddle "
                       "(thumb base), plane (the spine's facet joints). From OpenStax A&P 9.4.",
-    "quick_cuts": True,
+    "quick_cuts": True, "hook_cuts": True,
     **TAIL, "outro_seconds": 0.0, "end_seconds": 3.0}
 
 if __name__ == "__main__":
