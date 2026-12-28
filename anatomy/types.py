@@ -23,6 +23,8 @@ where the label pins; see that file), an optional "chart" (the lines under it in
 ("pop", "thud" or "none" at its event). The fracture item has no "scene" and renders exactly as before.
 An item's "hook_shows" ({name: {"label", "show", "sound"}}) are extra shots only the hook montage uses (fmt-types-16's
 plain pills before the body shots); "flash" can name them.
+"intro_on_hook": true (Dec 28, fmt-types-181) plays the intro line over the hook's single shot, which runs on in the
+hook's close framing, instead of the intro's close-up on the first type.
 "skip_intro": true (Dec 16, 2026, the outlier tests fmt-types-104 to 108) drops the intro: no "intro" line, no intro
 shot. The hook is said from 0 s over the montage with the big title (hook_title) on screen from frame 0, and the first
 type follows the montage. Items without it render exactly as before (tests/fixtures/types_timelines.json).
@@ -297,6 +299,8 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
         end = t if skip else say(max(flash + 0.15, t + 0.25))  # a hook longer than the montage finishes before the intro line
     if not skip:
         segs.append({"kind": "intro", "start": flash, "end": max(flash + INTRO_MIN, end + 0.35)})
+        if q.get("intro_on_hook"):  # fmt-types-181: the intro line plays on over the hook's one shot, in its framing
+            segs[-1]["hook"] = True
     t = segs[-1]["end"]
     for i, ty in enumerate(q["types"]):
         at = t + SAY_AT
@@ -770,11 +774,14 @@ def step_icon_box(t: dict) -> list[float] | None:
 
 def hook_icon_at(q: dict, t: float, end: float) -> tuple[str, list[float], float] | None:
     """The hook's sign icon at t (an item's "hook_icons": [[from, sign, [x, y] its centre], ...], each until the next
-    one's start or the hook's end): (sign, box, alpha). The first may start at 0 (on screen from frame 0)."""
+    one's start or `end`, the montage's end; a None sign shows none): (sign, box, alpha). The first may start at 0."""
     icons = q.get("hook_icons") or []
-    for i, (at, name, (cx, cy)) in enumerate(icons):
+    for i, (at, name, xy) in enumerate(icons):
         until = icons[i + 1][0] if i + 1 < len(icons) else end
         if at <= t < until:
+            if name is None:  # [from, None, None]: no icon (between two signs)
+                return None
+            cx, cy = xy
             g = sign_icon(name, HOOK_ICON_PX)
             box = [cx - g.width / 2, cy - g.height / 2, cx + g.width / 2, cy + g.height / 2]
             alpha = 1.0 if at == 0 else min(1.0, (t - at) / 0.12)
@@ -1417,8 +1424,9 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         if q.get("hook_title") and sg["kind"] in ("flash", "intro"):  # the title over the hook (fmt-types-14)
             banner(img, q["hook_title"], min(1.0, max(0.0, (hook_end(segs) - t) / 0.3)), scale,
                    q.get("hook_title_scale", 1.0))
-        if q.get("hook_icons") and sg["kind"] in ("flash", "intro"):  # each sign's icon beside the hand (fmt-types-181)
-            hi = hook_icon_at(q, t, hook_end(segs))
+        if q.get("hook_icons") and (sg["kind"] == "flash" or sg.get("hook")):  # each sign's icon beside the hand
+            hi = hook_icon_at(q, t, hook_end(segs) if q.get("intro_on_hook") else sg["end"])  # (fmt-types-181), on the
+            # hook's own shot only (its first render's intro, a different shot, kept the scissors icon on the hand)
             if hi:
                 paste_icon(img, hi[0], HOOK_ICON_PX, hi[1][:2], hi[2], scale)
         if q.get("ask") and sg["kind"] == "flash":  # Ask the Ace's title card, until the opener has been said

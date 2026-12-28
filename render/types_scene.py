@@ -6873,6 +6873,7 @@ def shot(seg, a, b, i, n):
 
 
 cams, pivots, pins = {}, {}, {}
+HOOK_RUN = []  # the single hook shot's [name, show, event frame, speed], for an intro that plays on over it
 for seg in TL:
     a, b = F(seg["start"]), F(seg["end"])
     if seg["kind"] == "flash":  # the hook: every type's event, fast, one after another
@@ -6887,7 +6888,11 @@ for seg in TL:
                 speed = (w1 - w0) / max(1e-3, (fb - fa) / FPS)
                 act(sh, fa, fb, fa - w0 * FPS / speed, speed=speed)
             else:
-                act(sh, fa, fb, fa + 1, speed=max(1.0, last / ((fb - fa - 3) / FPS)))
+                sp = max(1.0, last / ((fb - fa - 3) / FPS))
+                if any(x.get("hook") for x in TL if x["kind"] == "intro"):  # it plays on under the intro: real time
+                    sp = 1.0
+                act(sh, fa, fb, fa + 1, speed=sp)
+                HOOK_RUN[:] = [n, sh, fa + 1, sp]
             for k in range(fa, fb):
                 pins[k] = {"show": n, "small": True}
                 cams[k] = look(Vector((0, 0, 0)), WIDE_D * (1.02 - 0.04 * (k - a) / max(1, b - a)))
@@ -6895,6 +6900,14 @@ for seg in TL:
                     d = WIDE_D * sh.zoom * (1.08 - 0.12 * (k - fa) / max(1, fb - fa))
                     cams[k] = look(aim(world_focus(sh), d), d)
                 pivots[k] = 0.0
+    elif seg["kind"] == "intro" and seg.get("hook") and HOOK_RUN:  # fmt-types-181: the hook's one shot plays on, its
+        n, sh, ev, sp = HOOK_RUN                                       # camera still easing in, under the intro line
+        act(sh, a, b, ev, speed=sp)
+        for k in range(a, b):
+            pins[k] = {"show": n, "small": True}
+            d = WIDE_D * sh.zoom * (0.96 - 0.04 * (k - a) / max(1, b - a))
+            cams[k] = look(aim(world_focus(sh), d), d)
+            pivots[k] = 0.0
     elif seg["kind"] == "intro":  # an extreme close-up on the first type, pulling back to the whole thing
         first = SHOWN[next(s["name"] for s in TL if s["kind"] == "type")]
         act(first, a, b, b + 10 ** 6)

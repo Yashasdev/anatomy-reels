@@ -19,7 +19,8 @@ yellow label's leader may not cross a note's box. Prints one line per check and 
 shot began showing in front of it later (a blade sinking into the ribs). --whole flags frames where a lit muscle shows
 as two or more pieces with bone between (a muscle passing behind a bone it should cover). Always (Dec 28, the 181
 review): no hook title, hook sign icon, fixed step label (label_place, with its icon) or note box may sit on the part being shown (the show's
-"clear_parts" and lit muscles; 2+ of 108 rays over the box landing on it fail; --pad=N grows the boxes). --suggest also scores a spread of each pinned muscle's vertices and proposes, per note,
+"clear_parts" and lit muscles; 2+ of 108 rays over the box landing on it fail, on every hook frame and every 6th frame after; --pad=N
+grows the boxes). --suggest also scores a spread of each pinned muscle's vertices and proposes, per note,
 the part-box fractions ("at") of the most central one that passes the check at all three frames.
 """
 from __future__ import annotations
@@ -402,7 +403,7 @@ if _B:
             continue
         _by_obj = {o: n for n, o in _sh.parts.items()}
         _org = getattr(_sh, "organ", None)
-        for _k in _ks[::6]:
+        for _k in [k for j, k in enumerate(_ks) if j % 6 == 0 or pins[k].get("small")]:  # every hook frame
             _it = pins[_k]
             _list = []
             if _B.get("title") and _B["title_frames"][0] <= _k < _B["title_frames"][1]:
@@ -642,10 +643,12 @@ def box_spec(q: dict, segs: list[dict]) -> dict:
         out["title"] = [540 - w / 2 - 7, 318 - 7, 540 + w / 2 + 7, 318 + (len(rows) - 1) * size * 1.08 + size * 0.95]
         out["title_frames"] = [0, int(T.hook_end(segs) * T.FPS)]
     if q.get("hook_icons"):  # the hook's sign icons, each while it shows
-        end = T.hook_end(segs)
+        end = T.hook_end(segs) if q.get("intro_on_hook") else next(g["end"] for g in segs if g["kind"] == "flash")
         out["icons"] = []
         for i, (at, name, _xy) in enumerate(q["hook_icons"]):
             until = q["hook_icons"][i + 1][0] if i + 1 < len(q["hook_icons"]) else end
+            if name is None:
+                continue
             box = T.hook_icon_at(q, at, end)[1]
             out["icons"].append({"text": f"hook icon {name}", "box": box, "frames": [int(at * T.FPS), int(until * T.FPS)]})
     for t in q["types"]:
