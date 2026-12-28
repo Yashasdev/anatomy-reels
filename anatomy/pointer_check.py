@@ -399,6 +399,14 @@ for (_show, _text, _j), _c in _cands.items():
 # the show's meshes fail (the 182 review: a "?" sat on the chin and on the blade, and no box covered it).
 _boxes = []
 _B = spec.get("boxes")
+
+
+def _tag_of(_it, _labels):
+    """A frame's step tag box: box_spec keys "labels" by the type's name, and types_scene's type pins carry it as
+    "show" (Dec 28, the 184 build: looked up by "label", which type pins never carry, no step tag was ever checked)."""
+    return _labels.get(_it.get("label") or _it.get("show") or "")
+
+
 if _B:
     _shots = {}
     for _k in sorted(pins):
@@ -424,7 +432,7 @@ if _B:
             for _ic in _B.get("icons", []) + _B.get("captions", []):
                 if _ic["frames"][0] <= _k < _ic["frames"][1]:
                     _list.append((_ic["text"], _ic["box"]))
-            _lb = _B.get("labels", {}).get(_it.get("label") or "")
+            _lb = _tag_of(_it, _B.get("labels", {}))
             if _lb and not _it.get("small") and _lb["frames"][0] <= _k < _lb["frames"][1]:
                 _list.append((_lb["text"], _lb["box"]))
                 _tag = _lb["text"]

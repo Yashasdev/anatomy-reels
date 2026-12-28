@@ -2214,3 +2214,24 @@ def test_hook_marks_are_checked_on_any_mesh_and_can_be_turned_off():
         box = [x + m["ink"][0], y + m["ink"][1], x + m["ink"][2], y + m["ink"][3]]
         assert box[0] - 1 <= x0 and x1 <= box[2] + 1 and box[1] - 1 <= y0 and y1 <= box[3] + 1, (big, at, box, (x0, y0, x1, y1))
         assert (box[2] - box[0]) * (box[3] - box[1]) <= 2.5 * (x1 - x0 + 1) * (y1 - y0 + 1)  # and not much bigger
+
+
+def test_pointer_check_boxes_find_each_step_tag():
+    """Dec 28 (the 184 build): the boxes rule looked a frame's step tag up by its pin's "label", which types_scene's
+    type pins never carry (they carry "show"), so no step tag was ever box-checked: 184's tags sat on bone and passed.
+    The lookup now takes the pin's "show", the type name box_spec keys "labels" by."""
+    from anatomy import pointer_check as P
+    src = re.search(r"\ndef _tag_of\(.*?\n\n", P.CHECK, re.S).group(0)
+    env: dict = {}
+    exec(src, env)
+    q = next(x for x in PARTS_ITEMS if any(t.get("label_place") for t in x["types"]))
+    segs, _, _ = types.plan(q, [(Path("x"), 2.2)] * len(q["script"]))
+    labels = P.box_spec(q, segs)["labels"]
+    t = next(t for t in q["types"] if t.get("label_place"))
+    tag = labels[t["name"]]
+    assert env["_tag_of"]({"show": t["name"]}, labels) is tag, "a type pin finds its step's tag (so a tag on bone fails)"
+    assert env["_tag_of"]({"show": "no-such-step"}, labels) is None
+    assert env["_tag_of"]({"grid": []}, labels) is None
+    assert "_lb = _tag_of(_it, " in P.CHECK
+    text = (ROOT / "render" / "types_scene.py").read_text()
+    assert 'pins[k] = {"show": seg["name"]}' in text, "type pins carry the step's name as \"show\""
