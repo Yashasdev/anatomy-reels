@@ -1,6 +1,6 @@
 """Writes fmt-types-182 (banks/types/body_moves_2.json), the sequel to fmt-types-08 ("8 body movement terms, shown on
 real bones": supination/pronation, flexion/extension, abduction/adduction, medial/lateral rotation, dorsiflexion/
-plantar flexion, inversion/eversion, circumduction, opposition). Part 2 teaches the moves 08 skipped, all OpenStax A&P
+plantar flexion, inversion/eversion, circumduction, opposition). This one teaches the moves 08 skipped, all OpenStax A&P
 9.5 terms a viewer can do: protraction/retraction and elevation/depression, on the jaw AND the shoulder blade (the
 same words on two bones), the spine's lateral flexion and rotation, and opposition's partner, reposition.
 (Hyperextension is left out: OpenStax defines it as abnormal or excessive extension, an injury word, not a move.)
@@ -38,16 +38,16 @@ def nth(i, of):
     return f"[{i}/{of}]({NUMBER_PH[i]})"
 
 
-def two(rest, a, b):
+def two(rest, a, b, hold=HOLD):
     """A pair's stops: rest -> a on line 1 ("keys"), then a -> b from line 2's start ("keys2"). Each holds after its
     last stop; the first must end before line 2 starts (paired() appends keys2 at the switch, so a later hold stop
     put the keys out of order and the second move never played: the muted test, Dec 28)."""
-    return [(0, rest), (GO, rest), (GO + HOLD, a)], [(0, a), (GO, a), (GO + HOLD, b)]
+    return [(0, rest), (GO, rest), (GO + hold, a)], [(0, a), (GO, a), (GO + hold, b)]
 
 
-def paired_moves(build, rest, a, b):
+def paired_moves(build, rest, a, b, hold=HOLD):
     """build(stops) -> moves; the second move's keys ride along as each part's "keys2"."""
-    s1, s2 = two(rest, a, b)
+    s1, s2 = two(rest, a, b, hold)
     m1, m2 = build(s1), build(s2)
     assert [m["parts"] for m in m1] == [m["parts"] for m in m2]
     return [{**x, "keys2": y["keys"]} for x, y in zip(m1, m2)]
@@ -73,15 +73,28 @@ JAW_FWD = jaw_step(SHUT, FWD_J, SHUT, view(90, 5), (-0.03, -0.04, 1.55), 0.85)  
 
 
 # ---------------------------------------------------------------------------------------------------- the shoulder blade
+# The muted test's weakest clips (Dec 28): the full normal range, slower. The collarbone at the breastbone moves about
+# 45 deg up and 10 down (Physiopedia, "Sternoclavicular Joint"; Kenhub: 40 deg elevation-depression in all) and about
+# 35 deg forward-back in all (Kenhub, GPnotebook). fmt-types-174/175's stops (18/-8, 24/-10) were kept small for their
+# muscles (the rhomboid minor met the blade); 182 shows no muscles. Local stops, so 174/175 render as before.
+ELEV2, DEPR2, PROT2, RETR2 = {"elev": 30}, {"elev": -10}, {"prot": 20}, {"prot": -14}
+BLADE_HOLD = 1.4  # each blade move takes this long (the jaw, spine and thumb take HOLD)
+CRANIUM = {"Occipital bone", "Parietal bone.l", "Parietal bone.r", "Temporal bone.l", "Temporal bone.r"}  # left out
+# of the blade steps (the 182 review): from behind, the skull cap sat over the ANATOMY ACE mark for the whole step, and
+# framing it below the mark shrank the blade, the muted test's weakest clip; the neck (C1 up) still shows which way is up
+
+
 def blade_step(rest, a, b, orient, box, focus, zoom, bones=None):
-    return amber({"model": "scapula_mm", "parts": [*(bones or BACK_BONES), *GIRDLE_BONES], "orient": list(orient),
-                  "frame": box, "moves": paired_moves(lifted_moves, rest, a, b), "pin": pt("Scapula.r", [0.45, 1.0, 0.45]),
-                  "focus": xyz(focus), "zoom": zoom, "chart_t": GO + HOLD, "clear_parts": ["Scapula.r", "Clavicle.r"]},
+    return amber({"model": "scapula_mm", "parts": [*[b for b in (bones or BACK_BONES) if b not in CRANIUM], *GIRDLE_BONES],
+                  "orient": list(orient),
+                  "frame": box, "moves": paired_moves(lifted_moves, rest, a, b, BLADE_HOLD),
+                  "pin": pt("Scapula.r", [0.45, 1.0, 0.45]), "focus": xyz(focus), "zoom": zoom,
+                  "chart_t": GO + BLADE_HOLD, "clear_parts": ["Scapula.r", "Clavicle.r"]},
                  ["Scapula.r", "Clavicle.r"])
 
 
-BLADE_UP = blade_step(REST_G, ELEV, DEPR, view(170, 8), G_NECK, (-0.08, 0.06, 1.42), 0.9, bones=NECK_BONES)  # from behind
-BLADE_FWD = blade_step(REST_G, PROT, RETR, view(150, 55), G_BOX, (-0.1, 0.04, 1.33), 0.85)  # from behind and above
+BLADE_UP = blade_step(REST_G, ELEV2, DEPR2, view(170, 8), G_NECK, (-0.08, 0.06, 1.42), 0.9, bones=NECK_BONES)  # from behind
+BLADE_FWD = blade_step(REST_G, PROT2, RETR2, view(150, 55), G_BOX, (-0.1, 0.04, 1.33), 0.85)  # from behind and above
 
 
 # ---------------------------------------------------------------------------------------------------- the spine
@@ -115,7 +128,18 @@ THUMB_STEP = amber({"model": "arm_mm", "parts": [*FOREARM, *HAND_ONLY], "orient"
 # ---------------------------------------------------------------------------------------------------- the item
 SHOWS = {"jaw_open": JAW_OPEN, "jaw_fwd": JAW_FWD, "blade_up": BLADE_UP, "blade_fwd": BLADE_FWD,
          "spine_side": SPINE_SIDE, "spine_turn": SPINE_TURN, "thumb": THUMB_STEP}
-FLASH_FRAME = {"jaw_fwd": (1.3, 0.1), "blade_fwd": (1.4, 0.12), "spine_side": (1.45, 0.15), "thumb": (1.6, 0.14)}
+# Each step's camera held for its whole shot ("steady_cam": render/types_scene.py "steady cam"), so the second move is
+# as big as the first (the push-in shrank the spine's), the model low with its step tag in the clear space above it
+# and the ANATOMY ACE mark clear (the 182 review): [zoom, turn, body point]
+CAMS = {"jaw_open": (1.04, 0, (-0.01, -0.03, 1.6095)), "jaw_fwd": (1.29, 0, (-0.03, 0.0, 1.624)),
+        "blade_up": (1.12, 0, (-0.08, 0.06, 1.404)), "blade_fwd": (0.92, 0, (-0.1, 0.04, 1.394)),
+        "spine_side": (1.5, 0, (0.0, 0.0, 1.178)), "spine_turn": (1.2, 0, (0.0, 0.0, 1.211)),
+        "thumb": (0.92, 0, (-0.266, -0.045, 0.807))}  # (each moving part's whole range stays above the caption band,
+# so "caption_clear" never has to lift the shot: its lift, eased per shot, ate most of the shrug and the jaw's drop)
+for _n, (_z, _t, _p) in CAMS.items():
+    SHOWS[_n]["steady_cam"] = {"zoom": _z, "turn": _t, "focus": xyz(_p)}
+FLASH_FRAME = {"jaw_open": (1.5, 0.09), "blade_up": (1.5, 0.0), "spine_side": (1.45, 0.1), "thumb": (1.6, 0.095)}
+SHOWS["jaw_open"]["flash_window"] = [1.95, 3.0]  # the hook's first shot: the mouth wide open, closing from frame 0
 for _n, (_z, _f) in FLASH_FRAME.items():  # in the hook montage: wider and lower, so each moving bone clears the big title
     SHOWS[_n].update(flash_zoom=_z, flash_drop=_f)  # (the first stills: the title sat on the clavicle, spine and hand)
 PH = {"pro": "[protraction](pɹoʊtɹˈækʃən)", "re": "[retraction](ɹɪtɹˈækʃən)", "dep": "[depression](dɪpɹˈɛʃən)",
@@ -128,7 +152,7 @@ def cap(ph):
 
 LINES = {  # the same words back to back: the jaw, then the shoulder blade (the exam trap the hook names)
     "jaw_open": [f"{nth(1, 7)}, open your mouth: {PH['dep']}.", f"{cap(PH['elev'])}: close it."],
-    "blade_up": [f"{nth(2, 7)}, shrug: {PH['elev']}.", f"{cap(PH['dep'])}: drop them. Same words as your jaw."],
+    "blade_up": [f"{nth(2, 7)}, shrug your shoulders up: {PH['elev']}.", f"{cap(PH['dep'])}: drop them. Same words as your jaw."],
     "jaw_fwd": [f"{nth(3, 7)}, jaw forward: {PH['pro']}.", f"{cap(PH['re'])}: pull it back."],
     "blade_fwd": [f"{nth(4, 7)}, shoulders forward: {PH['pro']}.", f"{cap(PH['re'])}: squeeze them back. Same words again."],
     "spine_side": [f"{nth(5, 7)}, bend to the side: {PH['lat']} flexion.", f"{cap(PH['lat'])} flexion, other side."],
@@ -148,8 +172,9 @@ CHART_KEEP = {"blade_up": 0.7, "thumb": 0.58}  # the grid picture's top only: th
 # thumb and pinky without the long forearm, so each moving bone is bigger in its cell
 SECOND = {"jaw_open": "ELEVATION", "jaw_fwd": "RETRACTION", "blade_up": "DEPRESSION", "blade_fwd": "RETRACTION",
           "spine_side": "LATERAL FLEXION", "spine_turn": "ROTATION", "thumb": "REPOSITION"}
-PLACES = {**{k: [[150, 400], 1] for k in SHOWS}, "spine_side": [[210, 340], 1], "spine_turn": [[210, 340], 1]}  # on the
-# gray or on still bone, off the moving one (pointer_check's boxes rule); the spine's higher, off the ribs that move with it
+PLACES = {**{k: [[150, 410], 1] for k in SHOWS}, "blade_up": [[590, 440], 1], "blade_fwd": [[505, 420], 1],
+          "thumb": [[560, 420], 1]}  # in the clear space above the model ("tags_off_model": off every bone); the blades'
+# and the thumb's to the right, clear of the skull and the forearm
 WHY = ("All OpenStax A&P 2e section 9.5 terms. Protraction and retraction are anterior-posterior movements of the "
        "scapula or mandible: the lower jaw pushed forward and pulled back; the shoulder moved forward, and the scapula "
        "pulled back toward the spine. Elevation and depression are upward and downward movements of the scapula or "
@@ -165,28 +190,31 @@ ITEM = {
            "caught by the special ones: the same words (protraction/retraction, elevation/depression) on the jaw and "
            "the shoulder blade. Seven opposite pairs, each done on a real 3D bone as it is named, so they can do them "
            "along; the closing grid is the save sheet. They send it to their study partner.",
-    "title": "Body moves part 2: the 7 pairs part 1 skipped",
+    "title": "7 moves you do every day, and their names",
     "question": "Shrugging is elevation. What's opening your mouth?",
-    "hook": "Part 2: same move names on your jaw and shoulder blades. Try them with me.",
-    "hook_title": "PART 2: SAME WORDS, TWO BONES",  # (option B of 3; A "BODY MOVES PART 2", C "7 MOVES YOU DO EVERY DAY")
-    "intro": "Here are 7 more pairs of body moves.", "skip_intro": True,
-    "flash": ["jaw_fwd", "blade_fwd", "spine_side", "thumb"], "flash_close": True,  # (each framed by FLASH_FRAME;
-    # the hook's first two shots are the same word, protraction, on the jaw and then the shoulder blade)
+    "hook": "You do these 7 moves every day. Do you know their names?",
+    "hook_title": "7 MOVES YOU DO EVERY DAY", "hook_title_scale": 0.981,  # (hook C, picked Dec 28; no "part 2"
+    # anywhere: a stranger mustn't feel late. 102 px is the biggest that keeps it on 2 lines inside x 120-960)
+    "intro": "Here are 7 pairs of body moves.", "skip_intro": True,
+    "flash_mystery": ["jaw_open", "blade_up", "spine_side", "thumb"],  # (the hook asks their names: "?" in it)
+    "flash": ["jaw_open", "blade_up", "spine_side", "thumb"], "flash_close": True,  # (each framed by FLASH_FRAME;
+    # frame 0 is the mouth already wide open and closing: an action from the first frame)
     "chart_lead": True, "chart_lead_fit": True,
-    "hook_caption_y": 1470,  # (the hook caption low, under the moving bones the montage shows)
+    "hook_caption_y": 1470, "caption_y": 1470,  # (every caption low: the model sits lower, its tag above it)
+    "tags_off_model": True,
     "types": [{**t, "label2": SECOND[t["name"]], **({"chart_keep": CHART_KEEP[t["name"]]} if t["name"] in CHART_KEEP else {}),
                **({"chart_rotate": 180} if t["name"] == "thumb" else {})}  # (the hand hangs fingers down: turned
               # over in the grid, so keeping the picture's top keeps the hand, not the forearm)
               for t in types_of(CHART, LINES, SHOWS, PLACES)],
     "outro": ["Send this to the friend who shrugs at every exam question."],
-    "grid_title": "BODY MOVES PART 2", "why": WHY,
+    "grid_title": "7 MOVES YOU DO EVERY DAY", "why": WHY,
     "hashtags": ["#anatomy", "#anatomyandphysiology", "#nursingstudent", "#physicaltherapy", "#premed"],
     "sources": [OPENSTAX], "credit": CREDIT,
     "send": "Send this to the friend who shrugs at every exam question 🤷", "music": "lofi-3",
-    "caption_first": "Body moves part 2: the 7 pairs part 1 skipped. Same words, two bones 🤷",
+    "caption_first": "7 moves you do every day. Do you know their names? 🤷",
     "caption_second": "Protraction/retraction and elevation/depression work on the jaw AND the shoulder blade. Plus "
                       "lateral flexion, rotation and reposition. All from OpenStax A&P 9.5.",
-    "caption_extra": "Part 1 is on the page 👀", **TAIL}
+    **TAIL, "end_seconds": 3.8}  # (after TAIL's 1.2: the study sheet held 2.6 s longer, about 45 s in all)
 
 if __name__ == "__main__":
     path = BANK / "body_moves_2.json"

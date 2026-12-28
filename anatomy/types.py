@@ -63,6 +63,9 @@ as before, tests/fixtures/types_timelines.json):
            "hook_caption_y": the hook's captions centred at this y instead of CAPTION_Y (off the hand). Items without
            them draw exactly as before. "chart_lead_fit" (fmt-types-182): a headline's lines share one size and keep
            together when it shrinks, and neighbouring cells with the same headline share it (lead_heads).
+           "caption_y" (fmt-types-182 review: the model lower, its step tag in the clear space above it): every
+           caption but the hook's and the grid's centred at this y instead of CAPTION_Y; the caption band, and so the
+           subject's clearance limit, moves with it (caption_top).
 "stage" (Dec 20, 2026, fmt-types-144's warm look; parts scene): {"key", "fill", "rim", "world", "exposure", "look",
            "key_rgb", "fill_rgb", "rim_rgb", "world_rgb"}: the 3D studio's light strengths, exposure and AgX look, and
            the colours (linear RGB 0-1) of its three lights and the ambient world (render/types_scene.py "stage
@@ -1243,8 +1246,9 @@ def caption_rows(q: dict) -> int:
 
 
 def caption_top(q: dict) -> int:
-    """Where the caption band starts (px from the top, 1080 x 1920): its tallest caption, centred on CAPTION_Y."""
-    return CAPTION_Y - 62 * caption_rows(q) // 2
+    """Where the caption band starts (px from the top, 1080 x 1920): its tallest caption, centred on CAPTION_Y (or the
+    item's "caption_y")."""
+    return q.get("caption_y", CAPTION_Y) - 62 * caption_rows(q) // 2
 
 
 def clear_spec(q: dict) -> dict:
@@ -1416,6 +1420,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- hold .*?# --- end hold\n\n", "", text, flags=re.S)
     if not any(sh.get("push") for sh in shows):  # Dec 27 (fmt-types-179): the camera eases in after a move
         text = re.sub(r"# --- push .*?# --- end push\n\n", "", text, flags=re.S)
+    if not any(sh.get("steady_cam") for sh in shows):  # Dec 28 (fmt-types-182): one framing for a whole shot
+        text = re.sub(r"# --- steady cam .*?# --- end steady cam\n\n", "", text, flags=re.S)
     if not any(sh.get("macro") for sh in shows):  # Dec 21 (fmt-types-144): the detailed close-ups and the flown camera
         for block in MACRO_BLOCKS:
             text = re.sub(rf"# --- {block} .*?# --- end {block}\n\n", "", text, flags=re.S)
@@ -1569,7 +1575,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             grid_y = CHART_CAPTION_Y if q.get("scene") in PARTS_LIKE else 1480
             low = q.get("hook_caption_y") if sg["kind"] == "flash" or sg.get("hook") else None  # (fmt-types-181: the
             # hook's caption lower, on the forearm, off the fist and thumb)
-            caption(img, cue["text"], scale, grid_y if sg["kind"] == "grid" else low or CAPTION_Y)
+            caption(img, cue["text"], scale, grid_y if sg["kind"] == "grid" else low or q.get("caption_y", CAPTION_Y))
         watermark(img, scale)
         enc.stdin.write(img.tobytes())
         last = img

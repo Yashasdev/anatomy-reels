@@ -537,7 +537,7 @@ def test_hook_copies_only_change_what_clears_the_captions():
 def test_new_scene_blocks_stay_out_of_older_videos_keys():
     text = (ROOT / "render" / "types_scene.py").read_text()
     for block in ("pills", "calm", "props", "surgery", "organs", "loads", "vessels", "sacs", "nerves", "cam path", "loop motion", "push",
-                  "stage colours"):
+                  "stage colours", "steady cam"):
         assert re.search(rf"# --- {block} .*?# --- end {block}\n\n", text, re.S)
 
 
@@ -1635,7 +1635,7 @@ def test_hook_title_scale_and_chart_gap_are_opt_in():
     between a chart row's lines and the pictures under it) change only the items that set them: every other item's
     hook title draws pixel for pixel as before, and its chart cells are the old ones."""
     users = {q["id"] for q in ITEMS if "hook_title_scale" in q or "chart_gap" in q}
-    assert users == {"fmt-types-177", "fmt-types-178", "fmt-types-179", "fmt-types-181"}
+    assert users == {"fmt-types-177", "fmt-types-178", "fmt-types-179", "fmt-types-181", "fmt-types-182"}
     for q in ITEMS:
         if q.get("hook_title") and "hook_title_scale" not in q:
             a, b = Image.new("RGB", (540, 960)), Image.new("RGB", (540, 960))
@@ -1655,13 +1655,16 @@ def test_hook_title_scale_and_chart_gap_are_opt_in():
             size = int(round(104 * q["hook_title_scale"]))
             rows_at = lambda z: types.wrap(d, q["hook_title"], types.font("Montserrat.ttf", z, 900), 840)  # noqa: E731
             largest = q["hook_title_scale"] > 1.1 and len(rows_at(size)) == 3 and len(rows_at(size + 2)) > 3
-            assert q["hook_title_scale"] >= 1.3 or (q["hook_title_scale"] >= 1.2 and len(rows2) == 2) or largest, q["id"]
+            # or (Dec 28, 182 review: "7 MOVES YOU / DO EVERY DAY" on 2 lines, as big as fits) the largest size that keeps
+            # it to two rows: 2 px bigger takes a third (the usual 104 would already break it into three)
+            two_max = len(rows_at(size)) == 2 and len(rows_at(size + 2)) > 2 and len(rows_at(104)) > 2
+            assert q["hook_title_scale"] >= 1.3 or (q["hook_title_scale"] >= 1.2 and len(rows2) == 2) or largest or two_max, q["id"]
             img = Image.new("RGB", (1080, 1920))
             types.banner(img, q["hook_title"], 1.0, 1.0, q["hook_title_scale"])
             px = np.nonzero(np.asarray(img).sum(axis=(0, 2)))[0]
             py = np.nonzero(np.asarray(img).sum(axis=(1, 2)))[0]
             assert px.min() >= 120 - 8 and px.max() <= 960 + 8 and py.min() >= 300, q["id"]
-            f = types.font("Montserrat.ttf", 135 if not largest else size, 900)
+            f = types.font("Montserrat.ttf", 135 if not (largest or two_max) else size, 900)
             assert all(ImageDraw.Draw(img).textlength(r, font=f) <= 840 for r in
                        types.wrap(ImageDraw.Draw(img), q["hook_title"], f, 840)), q["id"]  # it fits at 135 (104 x 1.3)
             assert len(types.wrap(ImageDraw.Draw(img), q["hook_title"], f, 840)) <= 3, q["id"]
@@ -1764,7 +1767,7 @@ def test_pointer_check_fails_a_dot_under_the_subtitle():
     sg = next(s for s in segs if s["kind"] == "type")
     cue = next(c for c in cues if sg["start"] <= c["at"] < sg["end"])
     k = str(int((cue["at"] + 0.5) * types.FPS))
-    box = P.caption_box(cue["text"], types.CAPTION_Y)
+    box = P.caption_box(cue["text"], q.get("caption_y", types.CAPTION_Y))
     low = {k: {"label": sg["name"], "xy": [540, (box[1] + box[3]) / 2]}}
     high = {k: {"label": sg["name"], "xy": [540, box[1] - 80]}}
     assert P.caption_dot_checks(q, low, segs, cues, lines) and not P.caption_dot_checks(q, high, segs, cues, lines)
@@ -1787,6 +1790,36 @@ def test_flash_zoom_and_drop_are_opt_in_and_used_only_by_182():
     assert 'd = WIDE_D * sh.zoom * sh.s.get("flash_zoom", 1.0) * (1.08 - 0.12 * (k - fa) / max(1, fb - fa))' in src
     assert 'cams[k] = look(aim(world_focus(sh), d, oy=0.07 - sh.s.get("flash_drop", 0.0)), d)' in src
     assert "def aim(point, d, ox=-0.06, oy=0.07):" in src
+
+
+def test_steady_cam_caption_y_and_tags_off_model_are_opt_in_and_used_only_by_182():
+    """Dec 28 (182 review): "steady_cam" holds one framing for a whole step (the push-in shrank the second move),
+    "caption_y" lowers the step captions so the model can sit lower with its tag above it (the clearance limit moves
+    with them), and "tags_off_model" fails a step tag over any of the model in pointer_check's boxes rule. Only 182
+    uses them; every other video's scene key, captions and checks are as before."""
+    assert {q["id"] for q in PARTS_ITEMS for t in q["types"] if "steady_cam" in t["show"]} == {"fmt-types-182"}
+    assert {q["id"] for q in ITEMS if "caption_y" in q} == {"fmt-types-182"}
+    assert {q["id"] for q in ITEMS if q.get("tags_off_model")} == {"fmt-types-182"}
+    q = next(x for x in PARTS_ITEMS if x["id"] == "fmt-types-182")
+    for t in q["types"]:
+        sc = t["show"]["steady_cam"]
+        assert 0.5 <= sc["zoom"] <= 2.0 and -30 <= sc["turn"] <= 30 and len(sc["focus"]["xyz"]) == 3, t["name"]
+        assert not any(k in t["show"] for k in types.STORY_KEYS), "not a one-shot story"
+    assert q["caption_y"] + 62 * types.caption_rows(q) / 2 <= make.SAFE_BOTTOM
+    assert types.caption_top(q) == q["caption_y"] - 62 * types.caption_rows(q) // 2
+    assert types.caption_top({k: v for k, v in q.items() if k != "caption_y"}) == types.CAPTION_Y - 62 * types.caption_rows(q) // 2
+    text = (ROOT / "render" / "types_scene.py").read_text()
+    stripped = re.sub(r"# --- steady cam .*?# --- end steady cam\n\n", "", text, flags=re.S)
+    assert 'get("steady_cam")' not in stripped and "# --- end push\n\n" in stripped
+    assert 'if not any(sh.get("steady_cam") for sh in shows):' in (ROOT / "anatomy" / "types.py").read_text()
+    from anatomy import pointer_check as P
+    segs, _, _ = types.plan(q, [(Path("x"), 2.2)] * len(q["script"]))
+    bx = P.box_spec(q, segs)
+    assert bx["labels_any"] and not P.box_spec({k: v for k, v in q.items() if k != "tags_off_model"}, segs)["labels_any"]
+    d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    for t in q["types"]:  # the tag's box covers the wider of its two names
+        b = bx["labels"][t["name"]]["box"]
+        assert b[2] - b[0] >= max(d.textlength(x, font=types.LABEL(74)) for x in (t["label"], t["label2"])), t["name"]
 
 
 def test_push_and_label_until_are_opt_in_and_used_only_by_179():

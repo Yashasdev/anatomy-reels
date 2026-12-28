@@ -389,7 +389,8 @@ for (_show, _text, _j), _c in _cands.items():
 # --- boxes (spec "boxes", Dec 28 after the 181 review: "NO title or label ever sits on the part being shown"): every
 # ~0.2 s, rays on a 9 x 4 grid over the hook title (while it shows), each step's fixed yellow label (label_place, once
 # typed in) and each note's box (fully shown) report the subject they land on first: the show's "clear_parts" (the
-# moving hand, say) and its lit muscles. Two or more grid points on the subject fail.
+# moving hand, say) and its lit muscles. Two or more grid points on the subject fail. An item with "tags_off_model"
+# (fmt-types-182 review) counts any of the show's meshes under its step tag, not just the subject.
 _boxes = []
 _B = spec.get("boxes")
 if _B:
@@ -409,7 +410,7 @@ if _B:
         _org = getattr(_sh, "organ", None)
         for _k in [k for j, k in enumerate(_ks) if j % 6 == 0 or pins[k].get("small")]:  # every hook frame
             _it = pins[_k]
-            _list = []
+            _list, _tag = [], None
             if _B.get("title") and _B["title_frames"][0] <= _k < _B["title_frames"][1]:
                 _list.append(("hook title", _B["title"]))
             for _ic in _B.get("icons", []):
@@ -418,6 +419,7 @@ if _B:
             _lb = _B.get("labels", {}).get(_it.get("label") or "")
             if _lb and not _it.get("small") and _lb["frames"][0] <= _k < _lb["frames"][1]:
                 _list.append((_lb["text"], _lb["box"]))
+                _tag = _lb["text"]
             if _org is not None and _org.o.get("notes"):
                 for _n in _org.notes_at(poses[_show][_k]):
                     _dim = _B.get("notes", {}).get(_n["text"])
@@ -439,8 +441,8 @@ if _B:
                         _sx, _sy = _bx[0] + (_bx[2] - _bx[0]) * _u, _bx[1] + (_bx[3] - _bx[1]) * _v
                         _q = Vector((_fx0 + (_fx1 - _fx0) * _sx / 1080, _fy1 - (_fy1 - _fy0) * _sy / 1920, _vf[0].z))
                         _h = _cast(_dg, _origin, cam.matrix_world @ _q, _ghost)
-                        if _h is not None and _h in _subj_o:
-                            _on.append(_by_obj.get(_h, _h.name))
+                        if _h is not None and (_h in _subj_o or (_B.get("labels_any") and _text == _tag and _h in _by_obj)):
+                            _on.append(_by_obj.get(_h, _h.name))  # ("tags_off_model": a step tag on any of the model fails)
                 if len(_on) >= 2:
                     _boxes.append({"frame": _k, "show": _show, "box": _text, "points": len(_on), "on": sorted(set(_on))})
 (out / "boxes.json").write_text(_json.dumps(_boxes))
@@ -636,7 +638,7 @@ def box_spec(q: dict, segs: list[dict]) -> dict:
     can't be known here; with its sign "icon" after it), the hook's sign icons ("hook_icons") and each note's box
     ({text: [w, h]}, the size the note test measures)."""
     d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-    out: dict = {"labels": {}, "notes": {}}
+    out: dict = {"labels": {}, "notes": {}, "labels_any": bool(q.get("tags_off_model"))}
     if q.get("hook_title"):
         for size in range(int(round(104 * q.get("hook_title_scale", 1.0))), 40, -2):
             f = T.font("Montserrat.ttf", size, 900)
@@ -658,7 +660,8 @@ def box_spec(q: dict, segs: list[dict]) -> dict:
     for t in q["types"]:
         if t.get("label_place"):
             (ex, ey), side = t["label_place"]
-            w = d.textlength(t["label"], font=T.LABEL(74)) + 34
+            w = max(d.textlength(x, font=T.LABEL(74)) for x in (t["label"], t.get("label2") or "")) + 34  # (a pair's
+            # second name, "LATERAL FLEXION", can be the wider)
             sg = next(g for g in segs if g["kind"] == "type" and g["name"] == t["name"])
             box = [ex if side > 0 else ex - w, ey - 80, ex + w if side > 0 else ex, ey + 12]
             ib = T.step_icon_box(t)  # its sign icon, after the rule (fmt-types-181)
@@ -697,7 +700,7 @@ def caption_dot_checks(q: dict, anchors: dict, segs: list[dict], cues: list[dict
         sg = next((x for x in segs if x["start"] <= t < x["end"]), None)
         if not cue or not sg or sg["kind"] == "grid" or a.get("small"):
             continue
-        y = (q.get("hook_caption_y") if sg["kind"] == "flash" or sg.get("hook") else None) or T.CAPTION_Y
+        y = (q.get("hook_caption_y") if sg["kind"] == "flash" or sg.get("hook") else None) or q.get("caption_y", T.CAPTION_Y)
         key = (cue["text"], y)
         if key not in boxes:
             boxes[key] = caption_box(cue["text"], y)
