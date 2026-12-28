@@ -20,7 +20,9 @@ shot began showing in front of it later (a blade sinking into the ribs). --whole
 as two or more pieces with bone between (a muscle passing behind a bone it should cover). Always (Dec 28, the 181
 review): no hook title, hook sign icon, fixed step label (label_place, with its icon) or note box may sit on the part being shown (the show's
 "clear_parts" and lit muscles; 2+ of 108 rays over the box landing on it fail, on every hook frame and every 6th frame after; --pad=N
-grows the boxes). --suggest also scores a spread of each pinned muscle's vertices and proposes, per note,
+grows the boxes). Always (Dec 28, the 181 check: a subtitle covered the FLEXOR POLLICIS LONGUS dot): no label or note dot,
+nor the last 20 px of its leader, may sit inside the subtitle's text box (plus CAP_MARGIN px) on any frame
+(caption_dot_checks, on anchors.json; no render). --suggest also scores a spread of each pinned muscle's vertices and proposes, per note,
 the part-box fractions ("at") of the most central one that passes the check at all three frames.
 """
 from __future__ import annotations
@@ -43,6 +45,8 @@ PAD = [0]  # --pad=N: the boxes check grows every box by N px (clear space round
 LAST_WHOLE: list[dict] = []
 LAST_OVERLAP: list[dict] = []
 LAST_BOXES: list[dict] = []
+LAST_CAPDOTS: list[dict] = []
+CAP_MARGIN, CAP_LEAD = 6, 20  # px round the subtitle's text box; how much of a leader's end must stay off it
 SAFE = (60, 1020, 200, 1280)  # where a dot may sit on the 1080 x 1920 frame (off the edges, above the captions)
 WATERMARK = (95, 0, 215, 318)  # the ANATOMY ACE mark's hairline and name (anatomy/types.py watermark), with a margin
 CHECK = r'''
@@ -385,7 +389,8 @@ for (_show, _text, _j), _c in _cands.items():
 # --- boxes (spec "boxes", Dec 28 after the 181 review: "NO title or label ever sits on the part being shown"): every
 # ~0.2 s, rays on a 9 x 4 grid over the hook title (while it shows), each step's fixed yellow label (label_place, once
 # typed in) and each note's box (fully shown) report the subject they land on first: the show's "clear_parts" (the
-# moving hand, say) and its lit muscles. Two or more grid points on the subject fail.
+# moving hand, say) and its lit muscles. Two or more grid points on the subject fail. An item with "tags_off_model"
+# (fmt-types-182 review) counts any of the show's meshes under its step tags and its hook title, not just the subject.
 _boxes = []
 _B = spec.get("boxes")
 if _B:
@@ -405,7 +410,7 @@ if _B:
         _org = getattr(_sh, "organ", None)
         for _k in [k for j, k in enumerate(_ks) if j % 6 == 0 or pins[k].get("small")]:  # every hook frame
             _it = pins[_k]
-            _list = []
+            _list, _tag = [], None
             if _B.get("title") and _B["title_frames"][0] <= _k < _B["title_frames"][1]:
                 _list.append(("hook title", _B["title"]))
             for _ic in _B.get("icons", []):
@@ -414,6 +419,7 @@ if _B:
             _lb = _B.get("labels", {}).get(_it.get("label") or "")
             if _lb and not _it.get("small") and _lb["frames"][0] <= _k < _lb["frames"][1]:
                 _list.append((_lb["text"], _lb["box"]))
+                _tag = _lb["text"]
             if _org is not None and _org.o.get("notes"):
                 for _n in _org.notes_at(poses[_show][_k]):
                     _dim = _B.get("notes", {}).get(_n["text"])
@@ -435,8 +441,10 @@ if _B:
                         _sx, _sy = _bx[0] + (_bx[2] - _bx[0]) * _u, _bx[1] + (_bx[3] - _bx[1]) * _v
                         _q = Vector((_fx0 + (_fx1 - _fx0) * _sx / 1080, _fy1 - (_fy1 - _fy0) * _sy / 1920, _vf[0].z))
                         _h = _cast(_dg, _origin, cam.matrix_world @ _q, _ghost)
-                        if _h is not None and _h in _subj_o:
-                            _on.append(_by_obj.get(_h, _h.name))
+                        if _h is not None and (_h in _subj_o or (_B.get("labels_any") and _text in (_tag, "hook title")
+                                                                 and _h in _by_obj)):
+                            _on.append(_by_obj.get(_h, _h.name))  # ("tags_off_model": a step tag or the hook title on
+                            # any of the model fails)
                 if len(_on) >= 2:
                     _boxes.append({"frame": _k, "show": _show, "box": _text, "points": len(_on), "on": sorted(set(_on))})
 (out / "boxes.json").write_text(_json.dumps(_boxes))
@@ -632,7 +640,7 @@ def box_spec(q: dict, segs: list[dict]) -> dict:
     can't be known here; with its sign "icon" after it), the hook's sign icons ("hook_icons") and each note's box
     ({text: [w, h]}, the size the note test measures)."""
     d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
-    out: dict = {"labels": {}, "notes": {}}
+    out: dict = {"labels": {}, "notes": {}, "labels_any": bool(q.get("tags_off_model"))}
     if q.get("hook_title"):
         for size in range(int(round(104 * q.get("hook_title_scale", 1.0))), 40, -2):
             f = T.font("Montserrat.ttf", size, 900)
@@ -654,7 +662,8 @@ def box_spec(q: dict, segs: list[dict]) -> dict:
     for t in q["types"]:
         if t.get("label_place"):
             (ex, ey), side = t["label_place"]
-            w = d.textlength(t["label"], font=T.LABEL(74)) + 34
+            w = max(d.textlength(x, font=T.LABEL(74)) for x in (t["label"], t.get("label2") or "")) + 34  # (a pair's
+            # second name, "LATERAL FLEXION", can be the wider)
             sg = next(g for g in segs if g["kind"] == "type" and g["name"] == t["name"])
             box = [ex if side > 0 else ex - w, ey - 80, ex + w if side > 0 else ex, ey + 12]
             ib = T.step_icon_box(t)  # its sign icon, after the rule (fmt-types-181)
@@ -667,6 +676,56 @@ def box_spec(q: dict, segs: list[dict]) -> dict:
                 rows = n["text"].split("\n")
                 out["notes"][n["text"]] = [max(d.textlength(r, font=T.BOLD(40 if i == 0 else 34)) for i, r in enumerate(rows)) + 44,
                                            52 + 44 * (len(rows) - 1) + 26]
+    return out
+
+
+def caption_box(text: str, y: float) -> tuple[float, float, float, float]:
+    """The subtitle's text box (1080 x 1920, outline included), as types.caption() draws it centred on y."""
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    f = T.CAPTION(52)
+    rows = T.wrap(d, text, f, T.CAPTION_W)
+    y0 = int(y) - 62 * len(rows) // 2
+    bs = [d.textbbox((540, y0 + i * 62), r, font=f, anchor="mt", stroke_width=4) for i, r in enumerate(rows)]
+    return min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)
+
+
+def caption_dot_checks(q: dict, anchors: dict, segs: list[dict], cues: list[dict], lines: list) -> list[dict]:
+    """Every label's and note's dot, and the last CAP_LEAD px of its leader, stays off the subtitle on screen with it
+    (the 181 check at 0:44: the subtitle covered the FLEXOR POLLICIS LONGUS dot, so its line seemed to run behind)."""
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    places = {t["name"]: t.get("label_place") for t in q["types"]}
+    labels = {t["name"]: t["label"] for t in q["types"]}
+    out, seen, boxes = [], set(), {}
+    for k, a in sorted(anchors.items(), key=lambda kv: int(kv[0])):
+        t = int(k) / T.FPS
+        cue = next((c for c in reversed(cues) if c["at"] - 0.05 <= t < c["at"] + lines[c["line"]][1] + 0.35), None)
+        sg = next((x for x in segs if x["start"] <= t < x["end"]), None)
+        if not cue or not sg or sg["kind"] == "grid" or a.get("small"):
+            continue
+        y = (q.get("hook_caption_y") if sg["kind"] == "flash" or sg.get("hook") else None) or q.get("caption_y", T.CAPTION_Y)
+        key = (cue["text"], y)
+        if key not in boxes:
+            boxes[key] = caption_box(cue["text"], y)
+        b = boxes[key]
+        b = (b[0] - CAP_MARGIN, b[1] - CAP_MARGIN, b[2] + CAP_MARGIN, b[3] + CAP_MARGIN)
+        ends = []  # (who, dot, the leader's other end)
+        if a.get("xy") and places.get(a.get("label")) and not q.get("no_leaders"):  # (no leader, no dot drawn)
+            ends.append((labels[a["label"]], tuple(a["xy"]), tuple(places[a["label"]][0])))
+        for n in a.get("notes") or []:
+            if n.get("style") or n.get("age", 1) < 0.2:
+                continue
+            nb = note_box(n, d)
+            for px, py in n.get("xy", []):
+                ends.append((n["text"], (px, py), (min(max(px, nb[0]), nb[2]), min(max(py, nb[1]), nb[3]))))
+        for who, (px, py), (ex, ey) in ends:
+            ln = max(1e-6, ((ex - px) ** 2 + (ey - py) ** 2) ** 0.5)
+            pts = [(px + (ex - px) * min(1.0, s_ / ln), py + (ey - py) * min(1.0, s_ / ln)) for s_ in range(0, CAP_LEAD + 1, 4)]
+            if any(b[0] <= x <= b[2] and b[1] <= yy <= b[3] for x, yy in pts):
+                kk = (a.get("label"), who)
+                if kk not in seen:
+                    seen.add(kk)
+                    out.append({"frame": int(k), "show": a.get("label"), "who": who, "at": [round(px), round(py)],
+                                "caption": cue["text"]})
     return out
 
 
@@ -725,6 +784,7 @@ def check(q: dict, suggest: bool = False) -> tuple[list[dict], list[dict]]:
     for h in hits:
         h["video_s"] = round(h["frame"] / T.FPS, 2)
     crossings = layout_checks(q, json.loads((work / "frames" / "anchors.json").read_text()))
+    LAST_CAPDOTS[:] = caption_dot_checks(q, json.loads((work / "frames" / "anchors.json").read_text()), segs, cues, lines)
     for c in crossings:
         c["video_s"] = round(c["frame"] / T.FPS, 2)
     wh = work / "frames" / "whole.json"
@@ -783,6 +843,12 @@ def main(args: list[str]) -> int:
             seen_b.add(key)
         if not LAST_BOXES:
             print(f"ok   {qid} no title or label sits on the part being shown")
+        for c in LAST_CAPDOTS:
+            bad += 1
+            print(f"FAIL {qid} {c['frame'] / T.FPS:6.2f}s {str(c['show']):12s} {c['who'].replace(chr(10), ' ')}'s dot (or its "
+                  f"leader's end) at {c['at']} sits in the subtitle \"{c['caption']}\"")
+        if not LAST_CAPDOTS:
+            print(f"ok   {qid} every dot and leader end stays off the subtitles")
         if OVERLAP[0]:
             seen = set()
             for o in LAST_OVERLAP:

@@ -61,7 +61,16 @@ as before, tests/fixtures/types_timelines.json):
            "chart_keep": the top fraction of its chart picture kept (keep_top: a hand bigger, its arm cut shorter),
            after "chart_rotate" turns it (degrees, chart_pic).
            "hook_caption_y": the hook's captions centred at this y instead of CAPTION_Y (off the hand). Items without
-           them draw exactly as before.
+           them draw exactly as before. "chart_lead_fit" (fmt-types-182): a headline's lines share one size and keep
+           together when it shrinks, and neighbouring cells with the same headline share it (lead_heads).
+           "caption_y" (fmt-types-182 review: the model lower, its step tag in the clear space above it): every
+           caption but the hook's and the grid's centred at this y instead of CAPTION_Y; the caption band, and so the
+           subject's clearance limit, moves with it (caption_top). "no_leaders": the step tags draw their name and rule
+           only, no ring or dotted leader to the part (the moving part is amber; a leader would cross the model).
+           A show's "hook_q": {"offset": [dx, dy], "hold": bool}: in the hook montage its small name (the "?") sits
+           centred at the pin plus the offset, held where the pin was on the shot's first frame if "hold" (a thumb
+           tip crossing the palm would drag it over the other bones). "grid_title_clear_mark": a one-line closing-chart title that would touch the ANATOMY ACE mark shrinks
+           until it clears it (title()).
 "stage" (Dec 20, 2026, fmt-types-144's warm look; parts scene): {"key", "fill", "rim", "world", "exposure", "look",
            "key_rgb", "fill_rgb", "rim_rgb", "world_rgb"}: the 3D studio's light strengths, exposure and AgX look, and
            the colours (linear RGB 0-1) of its three lights and the ambient world (render/types_scene.py "stage
@@ -410,7 +419,7 @@ def dotted(d: ImageDraw.ImageDraw, a, b, s: float, fill) -> None:
 
 
 def callout(img: Image.Image, pin, text: str, age: float, fade: float, s: float, clamp: bool = False,
-            place: tuple | None = None) -> None:
+            place: tuple | None = None, leader: bool = True) -> None:
     """The yellow label: the pin ring, a dotted leader up to a thin rule, and the name typing in above it.
     New items ("scene": "parts") pass `place` ((elbow x, y), side), chosen over the gray background by place_label,
     and get a dark outline and soft shadow so the yellow reads over anything; the fracture video is drawn as it was."""
@@ -430,14 +439,16 @@ def callout(img: Image.Image, pin, text: str, age: float, fade: float, s: float,
     tip = (pin[0] + (elbow[0] - pin[0]) * lead, pin[1] + (elbow[1] - pin[1]) * lead)
     white = (255, 255, 255, int(alpha * 0.9))
     r = 9 * s
-    d.ellipse([pin[0] - r, pin[1] - r, pin[0] + r, pin[1] + r], outline=white, width=max(2, int(2.5 * s)))
-    d.ellipse([pin[0] - 2.5 * s, pin[1] - 2.5 * s, pin[0] + 2.5 * s, pin[1] + 2.5 * s], fill=white)
-    if place:  # a dark line under the leader and ring, so they show on white bone
+    if leader:  # (an item's "no_leaders": the name and its rule only, no ring or leader across the model)
+        d.ellipse([pin[0] - r, pin[1] - r, pin[0] + r, pin[1] + r], outline=white, width=max(2, int(2.5 * s)))
+        d.ellipse([pin[0] - 2.5 * s, pin[1] - 2.5 * s, pin[0] + 2.5 * s, pin[1] + 2.5 * s], fill=white)
+    if leader and place:  # a dark line under the leader and ring, so they show on white bone
         dark = (10, 10, 12, int(alpha * 0.55))
         d.ellipse([pin[0] - r - 2 * s, pin[1] - r - 2 * s, pin[0] + r + 2 * s, pin[1] + r + 2 * s], outline=dark,
                   width=max(2, int(2 * s)))
         d.line([pin, tip], fill=dark, width=max(2, int(4 * s)))
-    dotted(d, pin, tip, s, white)
+    if leader:
+        dotted(d, pin, tip, s, white)
     if age > 0.16:
         grow = min(1.0, (age - 0.16) / 0.25)
         rule = (full_w + 34 * s) * grow
@@ -571,12 +582,15 @@ def note(img: Image.Image, n: dict, s: float) -> None:
     img.paste(layer, mask=layer)
 
 
-def small_label(img: Image.Image, pin, text: str, s: float, big: bool = False) -> None:
+def small_label(img: Image.Image, pin, text: str, s: float, big: bool = False, at=None) -> None:
+    """A hook montage's small name (or "?"): 40 px right of the pin, or centred on `at` (a show's "hook_q")."""
     d = ImageDraw.Draw(img)
     if big:  # the new items' hook montage: readable, outlined, inside the safe area
         f = LABEL(int(56 * s))
-        x = min(max(pin[0] + 40 * s, LABEL_X[0] * s), LABEL_X[1] * s - d.textlength(text, font=f))
-        d.text((x, min(max(pin[1], 300 * s), 1200 * s)), text, font=f, fill=YELLOW, anchor="lm",
+        x0 = pin[0] + 40 * s if at is None else at[0] - d.textlength(text, font=f) / 2
+        x = min(max(x0, LABEL_X[0] * s), LABEL_X[1] * s - d.textlength(text, font=f))
+        y = pin[1] if at is None else at[1]
+        d.text((x, min(max(y, 300 * s), 1200 * s)), text, font=f, fill=YELLOW, anchor="lm",
                stroke_width=max(2, int(4 * s)), stroke_fill=(12, 12, 14))
         return
     d.text((pin[0] + 40 * s, pin[1] - 4 * s), text, font=CAPTION(int(22 * s)), fill=(225, 228, 234), anchor="lm")
@@ -734,7 +748,7 @@ def keep_top(img: Image.Image, keep: float | None) -> Image.Image:
     return out
 
 
-def title(img: Image.Image, text: str, fade: float, s: float, outline: bool = False) -> None:
+def title(img: Image.Image, text: str, fade: float, s: float, outline: bool = False, clear_mark: bool = False) -> None:
     """The bold header (the closing chart's title, and fmt-types-14's hook title): one line at y 300 as always; a title
     wider than the safe area (x 120-960) takes two lines, the first no higher than y 245, each within x 215-865 so
     they clear the ANATOMY ACE mark (x 105-195, y 258-300), the font shrinking a little if it must."""
@@ -742,6 +756,11 @@ def title(img: Image.Image, text: str, fade: float, s: float, outline: bool = Fa
     f = BOLD(int(46 * s))
     col = tuple(int(255 * fade) for _ in range(3))
     rows = [text]
+    if clear_mark and 650 * s < d.textlength(text, font=f) <= 840 * s:  # (an item's "grid_title_clear_mark", the 182
+        size = 46  # review: "ACE" touched the "7") one line, shrunk until it starts right of the mark's box (x 215)
+        while size > 34 and d.textlength(text, font=f) > 2 * (540 - 225) * s:
+            size -= 1
+            f = BOLD(int(size * s))
     if d.textlength(text, font=f) > 840 * s:
         size = 46
         while True:
@@ -935,13 +954,15 @@ def series_tag(img: Image.Image, text: str, fade: float, s: float) -> None:
 
 
 def chart(img: Image.Image, thumbs: list[Image.Image], rows: list[list[str]], age: float, s: float,
-          bottom: float = 0, big: bool = False, gap: float = 26, icons: list | None = None) -> None:
+          bottom: float = 0, big: bool = False, gap: float = 26, icons: list | None = None, fit: bool = False) -> None:
     """The closing chart (and the cover): every type's picture popping in one by one, its name under it. `big` (the
     item's opt-in "chart_big"): bigger names and lines (CHART_BIG), so the pictures leave them more room. `icons` (one
     sign or None per cell, given only for a "chart_lead" chart): the lead layout (chart_lead_label)."""
     d = ImageDraw.Draw(img)
     room = lead_rooms(rows) if icons is not None else big_label_h(rows) if big else 78
-    for i, (th, label, (cx, y, w, h)) in enumerate(zip(thumbs, rows, cells(len(thumbs), bottom, room, gap))):
+    boxes = cells(len(thumbs), bottom, room, gap)
+    heads = lead_heads(rows, boxes) if fit else [None] * len(rows)
+    for i, (th, label, (cx, y, w, h)) in enumerate(zip(thumbs, rows, boxes)):
         f = min(1.0, max(0.0, (age - 0.15 * i) / 0.35))
         if f <= 0:
             continue
@@ -951,7 +972,7 @@ def chart(img: Image.Image, thumbs: list[Image.Image], rows: list[list[str]], ag
             pic.putalpha(pic.getchannel("A").point(lambda a: int(a * f)))
         img.paste(pic, (int(cx * s - pic.width / 2), int((y + h) * s - pic.height)), pic)
         if icons is not None:
-            chart_lead_label(img, (cx, y + h + 12), label, icons[i], f, s, w)
+            chart_lead_label(img, (cx, y + h + 12), label, icons[i], f, s, w, heads[i], fit)
         else:
             chart_label(d, (cx * s, (y + h + 12) * s), label, f, s, w, big)
 
@@ -984,30 +1005,60 @@ def lead_rooms(rows: list[list[str]]) -> list[float]:
 
 
 def chart_lead_label(img: Image.Image, xy, rows: list[str], icon: str | None, fade: float, s: float,
-                     width: float) -> None:
+                     width: float, head: tuple | None = None, fit: bool = False) -> None:
     """A "chart_lead" cell's rows (CHART_LEAD), centred at xy (1080 x 1920 units) under its picture; each row shrinks
-    to fit `width`, the second with its sign's icon after the name."""
+    to fit `width`, the second with its sign's icon after the name. `head` (x centre, width, drawn): the headline
+    shared by neighbouring cells, centred across them and drawn by the first only (the others leave its room);
+    `fit` (the item's "chart_lead_fit"): the headline's lines share one size and step down by that size, so a
+    shrunk headline keeps its lines together."""
     d = ImageDraw.Draw(img)
     y = xy[1]
     stroke = (14, 14, 18)
     for j, row in enumerate(rows):
         k = min(j, 2)
-        for part in (row.split("\n") if j == 0 else [row]):
-            size = CHART_LEAD["sizes"][k]
-            f = BOLD if k < 2 else CAPTION
+        parts = row.split("\n") if j == 0 else [row]
+        hx, hw, drawn = head if j == 0 and head else (xy[0], width, True)
+        f = BOLD if k < 2 else CAPTION
+        one = None
+        if fit and j == 0:  # one size for every line of the headline: the largest the longest line allows
+            one = CHART_LEAD["sizes"][0]
+            while one > 16 and max(d.textlength(x, font=f(one)) for x in parts) > hw - 8:
+                one -= 1
+        for part in parts:
+            size = one or CHART_LEAD["sizes"][k]
             gw = sign_icon(icon, CHART_LEAD["icon"]).width + 12 if k == 1 and icon else 0
-            while size > 16 and d.textlength(part, font=f(size)) + gw > width - 8:
+            while size > 16 and d.textlength(part, font=f(size)) + gw > hw - 8:
                 size -= 1
             tw = d.textlength(part, font=f(size))
-            x0 = xy[0] - (tw + gw) / 2
+            x0 = hx - (tw + gw) / 2
             col = tuple(int(c * fade) for c in CHART_LEAD["colors"][k])
-            d.text((x0 * s, y * s), part, font=f(int(size * s)), fill=col, anchor="lt",
-                   stroke_width=max(1, int(CHART_LEAD["stroke"] * s)) if k < 2 else 0,
-                   stroke_fill=tuple(int(c * fade) for c in stroke))
+            if drawn:
+                d.text((x0 * s, y * s), part, font=f(int(size * s)), fill=col, anchor="lt",
+                       stroke_width=max(1, int(CHART_LEAD["stroke"] * s)) if k < 2 else 0,
+                       stroke_fill=tuple(int(c * fade) for c in stroke))
             if gw:
                 paste_icon(img, icon, CHART_LEAD["icon"], (x0 + tw + 12, y + (CHART_LEAD["steps"][1] - 4 -
                                                                          CHART_LEAD["icon"]) / 2), fade, s)
-            y += CHART_LEAD["steps"][k]
+            y += CHART_LEAD["steps"][k] * (one / CHART_LEAD["sizes"][0] if one else 1)
+
+
+def lead_heads(rows: list[list[str]], boxes: list[tuple]) -> list[tuple | None]:
+    """A "chart_lead_fit" chart's shared headlines: neighbouring cells in one chart row with the same headline
+    (182: ELEVATION & DEPRESSION on the jaw and the shoulder blade) get it once, centred across them, as
+    chart_lead_label's `head`; a cell with its own headline gets None."""
+    out: list[tuple | None] = [None] * len(rows)
+    i = 0
+    while i < len(rows):
+        j = i
+        while j + 1 < len(rows) and rows[j + 1][0] == rows[i][0] and boxes[j + 1][1] == boxes[i][1]:
+            j += 1
+        if j > i:
+            lo = boxes[i][0] - boxes[i][2] / 2
+            hi = boxes[j][0] + boxes[j][2] / 2
+            for n in range(i, j + 1):
+                out[n] = ((lo + hi) / 2, hi - lo, n == i)
+        i = j + 1
+    return out
 
 
 def big_label_h(rows: list[list[str]]) -> float:
@@ -1210,8 +1261,9 @@ def caption_rows(q: dict) -> int:
 
 
 def caption_top(q: dict) -> int:
-    """Where the caption band starts (px from the top, 1080 x 1920): its tallest caption, centred on CAPTION_Y."""
-    return CAPTION_Y - 62 * caption_rows(q) // 2
+    """Where the caption band starts (px from the top, 1080 x 1920): its tallest caption, centred on CAPTION_Y (or the
+    item's "caption_y")."""
+    return q.get("caption_y", CAPTION_Y) - 62 * caption_rows(q) // 2
 
 
 def clear_spec(q: dict) -> dict:
@@ -1383,6 +1435,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- hold .*?# --- end hold\n\n", "", text, flags=re.S)
     if not any(sh.get("push") for sh in shows):  # Dec 27 (fmt-types-179): the camera eases in after a move
         text = re.sub(r"# --- push .*?# --- end push\n\n", "", text, flags=re.S)
+    if not any(sh.get("steady_cam") for sh in shows):  # Dec 28 (fmt-types-182): one framing for a whole shot
+        text = re.sub(r"# --- steady cam .*?# --- end steady cam\n\n", "", text, flags=re.S)
     if not any(sh.get("macro") for sh in shows):  # Dec 21 (fmt-types-144): the detailed close-ups and the flown camera
         for block in MACRO_BLOCKS:
             text = re.sub(rf"# --- {block} .*?# --- end {block}\n\n", "", text, flags=re.S)
@@ -1415,6 +1469,9 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             (keep / "key.txt").write_text(key)
     anchors = {int(k): v for k, v in json.loads((work / "frames" / "anchors.json").read_text()).items()}
     labels = {t["name"]: t["label"] for t in q["types"]} | {n: h["label"] for n, h in q.get("hook_shows", {}).items()}
+    hook_q = {n: sh["hook_q"] for n, sh in [(t["name"], t["show"]) for t in q["types"]] +
+              [(n, h["show"]) for n, h in q.get("hook_shows", {}).items()] if sh.get("hook_q")}
+    q_first: dict = {}  # a held "hook_q": where its pin was on the shot's first frame
     labels2 = {t["name"]: t["label2"] for t in q["types"] if t.get("label2")}
     # "label_until" (Dec 27, fmt-types-179): a type's label fades out at that time (seconds after its event, or "L3-0.3")
     until_beats = beats(q, segs, cues, lines, every=True) if any(t.get("label_until") for t in q["types"]) else {}
@@ -1455,14 +1512,14 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             d = ImageDraw.Draw(img)
             fade = min(1.0, (t - sg["start"]) / 0.5)
             col = tuple(int(255 * fade) for _ in range(3))
-            title(img, q["grid_title"], fade, scale)
+            title(img, q["grid_title"], fade, scale, clear_mark=bool(q.get("grid_title_clear_mark")))
             if q.get("scene") in PARTS_LIKE:
                 card = q.get("credit_card")
                 # "chart_bottom" (fmt-types-91): a chart whose rows carry three or four small lines ends higher, so the
                 # bottom row's lines stay clear of the closing caption
                 chart(img, thumbs, [charts[t["name"]] for t in q["types"]], t - sg["start"], scale,
                       CREDIT_TOP if card else q.get("chart_bottom", 0), bool(q.get("chart_big")), q.get("chart_gap", 26),
-                      [t.get("icon") for t in q["types"]] if q.get("chart_lead") else None)
+                      [t.get("icon") for t in q["types"]] if q.get("chart_lead") else None, bool(q.get("chart_lead_fit")))
                 if card:
                     at = next(c["at"] for c in cues if c["line"] == len(q["script"]) - len(q["outro"]) + card["from_line"])
                     credit_card(img, card, min(1.0, max(0.0, (t - at + 0.1) / 0.35)), scale)
@@ -1479,7 +1536,10 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
                 note(img, n, scale)
         elif a and a.get("small"):
             mystery = a["label"] in q.get("flash_mystery", [])  # the hook asks about it: no answer in second 1
-            small_label(img, a["xy"], "?" if mystery else labels[a["label"]], scale, big=q.get("scene") in PARTS_LIKE)
+            hq = hook_q.get(a["label"])  # (a show's "hook_q", fmt-types-182: the "?" off the bones, at the moving tip)
+            p0 = q_first.setdefault(a["label"], a["xy"]) if hq and hq.get("hold") else a["xy"]
+            at = (p0[0] + hq["offset"][0] * scale, p0[1] + hq["offset"][1] * scale) if hq else None
+            small_label(img, a["xy"], "?" if mystery else labels[a["label"]], scale, big=q.get("scene") in PARTS_LIKE, at=at)
         elif a:
             crack = sg["start"] + 0.45
             fade = 1.0 if sg.get("hold") else min(1.0, max(0.0, (sg["end"] - 0.12 - t) / 0.25))  # a held shot keeps its label
@@ -1505,7 +1565,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             text, age = labels[a["label"]], t - crack - 0.12
             if sg.get("switch") is not None and t - crack >= sg["switch"]:  # the pair's second term
                 text, age = labels2[a["label"]], t - crack - sg["switch"]
-            callout(img, a["xy"], text, age, fade, scale, clamp=q.get("scene") in PARTS_LIKE, place=spot)
+            callout(img, a["xy"], text, age, fade, scale, clamp=q.get("scene") in PARTS_LIKE, place=spot,
+                    leader=not q.get("no_leaders"))
             ty = next((ty for ty in q["types"] if ty["name"] == a["label"]), {})
             fixed_here = ty.get("label_place") and spot == (tuple(ty["label_place"][0]), ty["label_place"][1])
             ibox = step_icon_box(ty) if fixed_here else None
@@ -1536,7 +1597,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             grid_y = CHART_CAPTION_Y if q.get("scene") in PARTS_LIKE else 1480
             low = q.get("hook_caption_y") if sg["kind"] == "flash" or sg.get("hook") else None  # (fmt-types-181: the
             # hook's caption lower, on the forearm, off the fist and thumb)
-            caption(img, cue["text"], scale, grid_y if sg["kind"] == "grid" else low or CAPTION_Y)
+            caption(img, cue["text"], scale, grid_y if sg["kind"] == "grid" else low or q.get("caption_y", CAPTION_Y))
         watermark(img, scale)
         enc.stdin.write(img.tobytes())
         last = img
