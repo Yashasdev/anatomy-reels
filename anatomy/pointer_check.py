@@ -2,7 +2,7 @@
 crosses another label (Dec 25, 2026, after the fmt-types-174 review: a SERRATUS ANTERIOR dot sat on bare shoulder
 blade, a LEVATOR SCAPULAE dot on the trapezius above it, and that line ran through the UPPER TRAPEZIUS box).
 
-    python -m anatomy.studio lock -- python -m anatomy.pointer_check ID [ID ...] [--suggest] [--overlap] [--whole]  (lock)
+    python -m anatomy.studio lock -- python -m anatomy.pointer_check ID [ID ...] [--suggest] [--overlap] [--whole] [--pad=N]  (lock)
 
 For each note, at the first and last frame of its window and every ~0.25 s between (the real voice's timing, as the
 render, so every movement's peak under the label is sampled), Blender
@@ -17,7 +17,9 @@ the label layout (1080 x 1920), no note's leader may cross another note's box or
 yellow label's leader may not cross a note's box. Prints one line per check and exits 1 if any fails; writes
 <work>/pointer_check.json. --overlap also looks for poke-through: something that sat behind a moving bone when its
 shot began showing in front of it later (a blade sinking into the ribs). --whole flags frames where a lit muscle shows
-as two or more pieces with bone between (a muscle passing behind a bone it should cover). --suggest also scores a spread of each pinned muscle's vertices and proposes, per note,
+as two or more pieces with bone between (a muscle passing behind a bone it should cover). Always (Dec 28, the 181
+review): no hook title, hook sign icon, fixed step label (label_place, with its icon) or note box may sit on the part being shown (the show's
+"clear_parts" and lit muscles; 2+ of 108 rays over the box landing on it fail; --pad=N grows the boxes). --suggest also scores a spread of each pinned muscle's vertices and proposes, per note,
 the part-box fractions ("at") of the most central one that passes the check at all three frames.
 """
 from __future__ import annotations
@@ -36,8 +38,10 @@ from . import types as T
 LAST_SUGGEST: list[dict] = []
 OVERLAP = [False]
 WHOLE = [False]
+PAD = [0]  # --pad=N: the boxes check grows every box by N px (clear space round a label, the 181 review asked 20)
 LAST_WHOLE: list[dict] = []
 LAST_OVERLAP: list[dict] = []
+LAST_BOXES: list[dict] = []
 SAFE = (60, 1020, 200, 1280)  # where a dot may sit on the 1080 x 1920 frame (off the edges, above the captions)
 WATERMARK = (95, 0, 215, 318)  # the ANATOMY ACE mark's hairline and name (anatomy/types.py watermark), with a margin
 CHECK = r'''
@@ -377,6 +381,64 @@ for (_show, _text, _j), _c in _cands.items():
     _sug.append({"show": _show, "note": _text, "part": _want, "good": len(_good),
                  "at": [round((_c0[i] - _lo[i]) / max(1e-9, _hi[i] - _lo[i]), 3) for i in range(3)]})
 (out / "suggest.json").write_text(_json.dumps(_sug))
+# --- boxes (spec "boxes", Dec 28 after the 181 review: "NO title or label ever sits on the part being shown"): every
+# ~0.2 s, rays on a 9 x 4 grid over the hook title (while it shows), each step's fixed yellow label (label_place, once
+# typed in) and each note's box (fully shown) report the subject they land on first: the show's "clear_parts" (the
+# moving hand, say) and its lit muscles. Two or more grid points on the subject fail.
+_boxes = []
+_B = spec.get("boxes")
+if _B:
+    _shots = {}
+    for _k in sorted(pins):
+        if "grid" not in pins[_k]:
+            _shots.setdefault(pins[_k]["show"], []).append(_k)
+    for _show, _ks in _shots.items():
+        _sh = SHOWN[_show]
+        _ghost = {_sh.parts[g] for g in _sh.s.get("ghost", []) if g in _sh.parts}
+        _subj = set(_sh.s.get("clear_parts") or []) | {n for g in (_sh.s.get("organ") or {}).get("glow", [])
+                                                        for n in g.get("parts", [])}
+        _subj_o = {_sh.parts[n] for n in _subj if n in _sh.parts}
+        if not _subj_o:
+            continue
+        _by_obj = {o: n for n, o in _sh.parts.items()}
+        _org = getattr(_sh, "organ", None)
+        for _k in _ks[::6]:
+            _it = pins[_k]
+            _list = []
+            if _B.get("title") and _B["title_frames"][0] <= _k < _B["title_frames"][1]:
+                _list.append(("hook title", _B["title"]))
+            for _ic in _B.get("icons", []):
+                if _ic["frames"][0] <= _k < _ic["frames"][1]:
+                    _list.append((_ic["text"], _ic["box"]))
+            _lb = _B.get("labels", {}).get(_it.get("label") or "")
+            if _lb and not _it.get("small") and _lb["frames"][0] <= _k < _lb["frames"][1]:
+                _list.append((_lb["text"], _lb["box"]))
+            if _org is not None and _org.o.get("notes"):
+                for _n in _org.notes_at(poses[_show][_k]):
+                    _dim = _B.get("notes", {}).get(_n["text"])
+                    if _dim and _n["age"] >= 0.2 and _n["left"] >= 0.25 and not _n.get("style"):
+                        _x, _y = _n["place"]
+                        _list.append((_n["text"], [_x - _dim[0] / 2, _y - _dim[1] / 2, _x + _dim[0] / 2, _y + _dim[1] / 2]))
+            if not _list:
+                continue
+            scene.frame_set(_k)
+            _dg = bpy.context.evaluated_depsgraph_get()
+            _origin = cam.matrix_world.translation.copy()
+            _vf = cam.data.view_frame(scene=scene)
+            _fx0, _fx1 = min(v.x for v in _vf), max(v.x for v in _vf)
+            _fy0, _fy1 = min(v.y for v in _vf), max(v.y for v in _vf)
+            for _text, _bx in _list:
+                _on = []
+                for _u in [0.02 + 0.96 * j / 17 for j in range(18)]:  # (a 9 x 4 grid missed a fingertip under "4/4 OK")
+                    for _v in (0.05, 0.23, 0.41, 0.59, 0.77, 0.95):
+                        _sx, _sy = _bx[0] + (_bx[2] - _bx[0]) * _u, _bx[1] + (_bx[3] - _bx[1]) * _v
+                        _q = Vector((_fx0 + (_fx1 - _fx0) * _sx / 1080, _fy1 - (_fy1 - _fy0) * _sy / 1920, _vf[0].z))
+                        _h = _cast(_dg, _origin, cam.matrix_world @ _q, _ghost)
+                        if _h is not None and _h in _subj_o:
+                            _on.append(_by_obj.get(_h, _h.name))
+                if len(_on) >= 2:
+                    _boxes.append({"frame": _k, "show": _show, "box": _text, "points": len(_on), "on": sorted(set(_on))})
+(out / "boxes.json").write_text(_json.dumps(_boxes))
 (out / "pointer_check.json").write_text(_json.dumps(_res))
 (out / "anchors.json").write_text(_json.dumps(anchors))
 raise SystemExit(0)
@@ -563,6 +625,48 @@ def zone_checks(q: dict) -> list[dict]:
     return out
 
 
+def box_spec(q: dict, segs: list[dict]) -> dict:
+    """The boxes the "boxes" check casts over (1080 x 1920 units): the hook title while it shows, each step's yellow
+    label where its "label_place" fixes it (from when it has typed in to the whip out; a label placed per render
+    can't be known here; with its sign "icon" after it), the hook's sign icons ("hook_icons") and each note's box
+    ({text: [w, h]}, the size the note test measures)."""
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    out: dict = {"labels": {}, "notes": {}}
+    if q.get("hook_title"):
+        for size in range(int(round(104 * q.get("hook_title_scale", 1.0))), 40, -2):
+            f = T.font("Montserrat.ttf", size, 900)
+            rows = T.wrap(d, q["hook_title"], f, 840)
+            if len(rows) <= 3 and max(d.textlength(r, font=f) for r in rows) <= 840:
+                break
+        w = max(d.textlength(r, font=f) for r in rows)
+        out["title"] = [540 - w / 2 - 7, 318 - 7, 540 + w / 2 + 7, 318 + (len(rows) - 1) * size * 1.08 + size * 0.95]
+        out["title_frames"] = [0, int(T.hook_end(segs) * T.FPS)]
+    if q.get("hook_icons"):  # the hook's sign icons, each while it shows
+        end = T.hook_end(segs)
+        out["icons"] = []
+        for i, (at, name, _xy) in enumerate(q["hook_icons"]):
+            until = q["hook_icons"][i + 1][0] if i + 1 < len(q["hook_icons"]) else end
+            box = T.hook_icon_at(q, at, end)[1]
+            out["icons"].append({"text": f"hook icon {name}", "box": box, "frames": [int(at * T.FPS), int(until * T.FPS)]})
+    for t in q["types"]:
+        if t.get("label_place"):
+            (ex, ey), side = t["label_place"]
+            w = d.textlength(t["label"], font=T.LABEL(74)) + 34
+            sg = next(g for g in segs if g["kind"] == "type" and g["name"] == t["name"])
+            box = [ex if side > 0 else ex - w, ey - 80, ex + w if side > 0 else ex, ey + 12]
+            ib = T.step_icon_box(t)  # its sign icon, after the rule (fmt-types-181)
+            if ib:
+                box = [min(box[0], ib[0]), min(box[1], ib[1]), max(box[2], ib[2]), max(box[3], ib[3])]
+            out["labels"][t["name"]] = {"text": t["label"], "box": box,
+                                        "frames": [int((sg["start"] + 1.05) * T.FPS), int((sg["end"] - 0.3) * T.FPS)]}
+        for n in (t["show"].get("organ") or {}).get("notes", []):
+            if not n.get("style"):
+                rows = n["text"].split("\n")
+                out["notes"][n["text"]] = [max(d.textlength(r, font=T.BOLD(40 if i == 0 else 34)) for i, r in enumerate(rows)) + 44,
+                                           52 + 44 * (len(rows) - 1) + 26]
+    return out
+
+
 def check(q: dict, suggest: bool = False) -> tuple[list[dict], list[dict]]:
     work = Path(tempfile.mkdtemp(prefix="pointers-"))
     lines = T.speak(q["script"], work / "voice", speed=T.line_speeds(q))
@@ -580,6 +684,14 @@ def check(q: dict, suggest: bool = False) -> tuple[list[dict], list[dict]]:
     spec["tag_h"] = T.TAG_SIZE * 1.1
     spec["overlap"] = OVERLAP[0]
     spec["whole"] = WHOLE[0]
+    spec["boxes"] = box_spec(q, segs)
+    if PAD[0]:
+        g = lambda b: [b[0] - PAD[0], b[1] - PAD[0], b[2] + PAD[0], b[3] + PAD[0]]  # noqa: E731
+        bx = spec["boxes"]
+        bx["title"] = g(bx["title"]) if bx.get("title") else bx.get("title")
+        for v in [*bx["labels"].values(), *bx.get("icons", [])]:
+            v["box"] = g(v["box"])
+        bx["notes"] = {k: [w + 2 * PAD[0], h + 2 * PAD[0]] for k, (w, h) in bx["notes"].items()}
     r = subprocess.run([T.blender(), "-b", "--factory-startup", "-t", "6", "--python", str(patched), "--",
                         json.dumps(spec)], capture_output=True, text=True)
     res = work / "frames" / "pointer_check.json"
@@ -616,6 +728,8 @@ def check(q: dict, suggest: bool = False) -> tuple[list[dict], list[dict]]:
     LAST_WHOLE[:] = json.loads(wh.read_text()) if wh.exists() else []
     ov = work / "frames" / "overlap.json"
     LAST_OVERLAP[:] = json.loads(ov.read_text()) if ov.exists() else []
+    bx = work / "frames" / "boxes.json"
+    LAST_BOXES[:] = json.loads(bx.read_text()) if bx.exists() else []
     sug = work / "frames" / "suggest.json"
     sugg = json.loads(sug.read_text()) if sug.exists() else []
     LAST_SUGGEST[:] = sugg
@@ -629,6 +743,7 @@ def main(args: list[str]) -> int:
     suggest = "--suggest" in args
     OVERLAP[0] = "--overlap" in args
     WHOLE[0] = "--whole" in args
+    PAD[0] = next((int(a.split("=")[1]) for a in args if a.startswith("--pad=")), 0)
     ids = [a for a in args if not a.startswith("--")]
     bad = 0
     for qid in ids:
@@ -654,6 +769,17 @@ def main(args: list[str]) -> int:
                   f"it names {z['zone']}")
         if not crossings:
             print(f"ok   {qid} no pointer line crosses another label")
+        seen_b = set()
+        for b in LAST_BOXES:  # (one line per box and show: its first frame on the subject, and how many it covered)
+            key = (b["show"], b["box"])
+            bad += key not in seen_b
+            if key not in seen_b:
+                n = sum((x["show"], x["box"]) == key for x in LAST_BOXES)
+                print(f"FAIL {qid} {b['frame'] / T.FPS:6.2f}s {b['show']:12s} {b['box'].replace(chr(10), ' ')} sits on the part "
+                      f"being shown: {b['points']} of 108 grid points on {b['on']} (in {n} sampled frames)")
+            seen_b.add(key)
+        if not LAST_BOXES:
+            print(f"ok   {qid} no title or label sits on the part being shown")
         if OVERLAP[0]:
             seen = set()
             for o in LAST_OVERLAP:

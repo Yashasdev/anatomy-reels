@@ -434,6 +434,41 @@ def test_fixed_label_places_fit_the_phone_and_clear_the_notes():
     assert 'if i not in places and fixed:' in src
 
 
+def test_sign_icons_are_our_own_glyphs_and_sit_in_empty_space():
+    """Dec 28 (181 review): each step's name ends in its hand sign's icon (a type's "icon"), and the hook shows each
+    sign's icon beside the hand as the sign forms ("hook_icons", the rock's from frame 0). The glyphs are drawn here
+    (SIGN_PARTS), not emoji artwork. An icon follows a fixed label ("label_place") inside the label's safe area and off
+    the ANATOMY ACE mark and the notes; the hook's sit under the title and above the captions. pointer_check's boxes rule
+    keeps them all off the part being shown."""
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    assert {q["id"] for q in ITEMS if q.get("hook_icons") or any(t.get("icon") for t in q["types"])} == {"fmt-types-181"}
+    for q in ITEMS:
+        for t in q["types"]:
+            if not t.get("icon"):
+                continue
+            assert t["icon"] in types.SIGN_PARTS and t.get("label_place"), t["name"]
+            x0, y0, x1, y1 = types.step_icon_box(t)
+            assert types.LABEL_X[0] <= x0 and x1 <= types.LABEL_X[1] and y0 >= 250, (t["name"], x1)
+            wm = pointer_check.WATERMARK
+            assert x0 > wm[2] or x1 < wm[0] or y0 > wm[3], t["name"]
+            for n in (t["show"].get("organ") or {}).get("notes", []):
+                rows = n["text"].split("\n")
+                nw = max(d.textlength(r, font=types.BOLD(40 if i == 0 else 34)) for i, r in enumerate(rows)) + 44
+                nh = 52 + 44 * (len(rows) - 1) + 26
+                nx, ny = n["place"]
+                assert x1 < nx - nw / 2 or x0 > nx + nw / 2 or y1 < ny - nh / 2 or y0 > ny + nh / 2, (t["name"], n["text"])
+        icons = q.get("hook_icons") or []
+        if icons:
+            assert icons[0][0] == 0 and [a for a, *_ in icons] == sorted({a for a, *_ in icons})
+            for at, name, xy in icons:
+                assert name in types.SIGN_PARTS
+                g = types.sign_icon(name, types.HOOK_ICON_PX)
+                x0, y0 = xy[0] - g.width / 2, xy[1] - g.height / 2
+                assert 120 <= x0 and x0 + g.width <= 900 and 700 <= y0 and y0 + g.height <= types.CAPTION_Y - 60, name
+    g = types.sign_icon("rock", 84)
+    assert g.height == 84 and g.mode == "RGBA" and g.getchannel("A").getextrema() == (0, 255)
+
+
 def test_hook_copies_only_change_what_clears_the_captions():
     """Dec 16 (fmt-types-110): a hook show "of" a type is that type's shot, label and sound, except its "clear_parts"
     (what the caption framing keeps clear: the lumbar spine, not the sacrum below it, so the montage's pins and yellow
@@ -1241,7 +1276,20 @@ def test_nerve_tubes_are_opt_in_and_well_formed():
     src = (ROOT / "anatomy" / "types.py").read_text()
     assert 'text = re.sub(r"# --- nerves .*?# --- end nerves' in src
     users = [q["id"] for q in ITEMS for t in q["types"] if t.get("show", {}).get("nerves")]
-    assert users == ["fmt-types-145"]
+    assert sorted(set(users)) == ["fmt-types-145", "fmt-types-181"]  # (Dec 27: 181's arm nerves, from the atlas)
+    q = next(x for x in ITEMS if x["id"] == "fmt-types-181")
+    lines = [(Path("x"), 0.3 + 0.3 * len(types.shown(x).split())) for x in q["script"]]
+    segs, cues, length = types.plan(q, lines)
+    _, spec = types.scene_for(q, segs, int(round(length * types.FPS)), Path("/tmp/x"), 1080, 1920, 32, cues, lines)
+    assert spec["shows"]
+    for name, sh in spec["shows"].items():  # every tube still (no group: no tube crosses a moving joint), lit in order
+        for n in sh["nerves"]:
+            rs = [r for _, r in n["radius"]] if isinstance(n["radius"], list) else [n["radius"]]
+            assert "group" not in n and len(n["path"]) >= 3 and max(rs) >= 0.003, (name, n["name"])
+            for g in n["glows"]:
+                for key in ("keys", "centre"):
+                    ts = [k[0] for k in g.get(key, [])]
+                    assert all(isinstance(x, float) for x in ts) and ts == sorted(ts), (name, n["name"], key)
     q = next(x for x in ITEMS if x["id"] == "fmt-types-145")
     t = q["types"][0]
     got = story_shows(q)[t["name"]]
@@ -1558,7 +1606,7 @@ def test_hook_title_scale_and_chart_gap_are_opt_in():
     between a chart row's lines and the pictures under it) change only the items that set them: every other item's
     hook title draws pixel for pixel as before, and its chart cells are the old ones."""
     users = {q["id"] for q in ITEMS if "hook_title_scale" in q or "chart_gap" in q}
-    assert users == {"fmt-types-177", "fmt-types-178", "fmt-types-179"}
+    assert users == {"fmt-types-177", "fmt-types-178", "fmt-types-179", "fmt-types-181"}
     for q in ITEMS:
         if q.get("hook_title") and "hook_title_scale" not in q:
             a, b = Image.new("RGB", (540, 960)), Image.new("RGB", (540, 960))
@@ -1572,13 +1620,19 @@ def test_hook_title_scale_and_chart_gap_are_opt_in():
             rows2 = types.wrap(ImageDraw.Draw(Image.new("RGB", (8, 8))), q["hook_title"], two, 840)
             # 30% bigger, or (Dec 27, 177 v4: "WHO LIFTS / YOUR ARM?") at least 20% bigger when that keeps it to two
             # lines and 1.3 would break it into three
-            assert q["hook_title_scale"] >= 1.3 or (q["hook_title_scale"] >= 1.2 and len(rows2) == 2), q["id"]
+            # or (Dec 28, 181: "ROCK PAPER / SCISSORS / NERVE TEST") above the usual size and the largest that keeps its
+            # three rows inside 840 px: 2 px bigger takes a fourth row
+            d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+            size = int(round(104 * q["hook_title_scale"]))
+            rows_at = lambda z: types.wrap(d, q["hook_title"], types.font("Montserrat.ttf", z, 900), 840)  # noqa: E731
+            largest = q["hook_title_scale"] > 1.1 and len(rows_at(size)) == 3 and len(rows_at(size + 2)) > 3
+            assert q["hook_title_scale"] >= 1.3 or (q["hook_title_scale"] >= 1.2 and len(rows2) == 2) or largest, q["id"]
             img = Image.new("RGB", (1080, 1920))
             types.banner(img, q["hook_title"], 1.0, 1.0, q["hook_title_scale"])
             px = np.nonzero(np.asarray(img).sum(axis=(0, 2)))[0]
             py = np.nonzero(np.asarray(img).sum(axis=(1, 2)))[0]
             assert px.min() >= 120 - 8 and px.max() <= 960 + 8 and py.min() >= 300, q["id"]
-            f = types.font("Montserrat.ttf", 135, 900)
+            f = types.font("Montserrat.ttf", 135 if not largest else size, 900)
             assert all(ImageDraw.Draw(img).textlength(r, font=f) <= 840 for r in
                        types.wrap(ImageDraw.Draw(img), q["hook_title"], f, 840)), q["id"]  # it fits at 135 (104 x 1.3)
             assert len(types.wrap(ImageDraw.Draw(img), q["hook_title"], f, 840)) <= 3, q["id"]
@@ -1621,7 +1675,7 @@ def test_bend_and_follow_are_opt_in_and_used_only_by_172():
     def shows(q):
         return [t["show"] for t in q["types"]] + [h["show"] for h in q.get("hook_shows", {}).values()]
     users = {q["id"] for q in PARTS_ITEMS if types.uses_bend(shows(q))}
-    assert "fmt-types-172" in users and users <= {"fmt-types-172", "fmt-types-165", "fmt-types-166", "fmt-types-167", "fmt-types-168", "fmt-types-177", *SET3}  # set 3, the 165-168 dot fixes (Dec 25) and the 177 sample pin labels on muscles too
+    assert "fmt-types-172" in users and users <= {"fmt-types-172", "fmt-types-165", "fmt-types-166", "fmt-types-167", "fmt-types-168", "fmt-types-177", "fmt-types-181", *SET3}  # set 3, the 165-168 dot fixes (Dec 25) and the 177 and 181 samples pin labels on muscles too
     text = (ROOT / "render" / "types_scene.py").read_text()
     assert len(re.findall(r"# --- bend .*?# --- end bend\n\n", text, re.S)) == 1
     stripped = re.sub(r"# --- bend .*?# --- end bend\n\n", "", text, flags=re.S)
@@ -1651,7 +1705,7 @@ def test_skin_is_opt_in_and_used_only_by_set3():
     def shows(q):
         return [t["show"] for t in q["types"]] + [h["show"] for h in q.get("hook_shows", {}).values()]
     users = {q["id"] for q in PARTS_ITEMS if types.uses_skin(shows(q))}
-    assert users and users <= {*SET3, "fmt-types-177"}  # the Dec 26 arm-overhead sample skins its muscles too
+    assert users and users <= {*SET3, "fmt-types-177", "fmt-types-181"}  # the Dec 26 arm-overhead sample and 181 skin theirs too
     text = (ROOT / "render" / "types_scene.py").read_text()
     assert len(re.findall(r"# --- skin .*?# --- end skin\n\n", text, re.S)) == 1
     stripped = re.sub(r"# --- skin .*?# --- end skin\n\n", "", text, flags=re.S)
