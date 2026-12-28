@@ -1948,6 +1948,45 @@ def test_push_and_label_until_are_opt_in_and_used_only_by_179():
             assert types.story_time(t["label_until"], {"beats": [[0, 2], [2.5, 6], [6.2, 9]], "end": 10}) == 5.9
 
 
+def test_hook_cuts_and_steady_push_are_opt_in():
+    """Dec 28 (183 review): "hook_cuts" (with "quick_cuts") cuts the hook montage's shots straight on whole frames, so
+    the camera's jump between shots no longer smears a frame either side (the cut blur block gets each shot's first
+    and last frame), and a "steady_cam" "push" eases a quick-cut step's one framing in to a close-up for a line and back
+    (the steady cam block ran after the type "push" block, so a push did nothing on a steady step). Every item without
+    them plans and renders as before: build() strips the steady push block when no show uses it."""
+    assert {q["id"] for q in ITEMS if q.get("hook_cuts")} <= {"fmt-types-183"}
+    assert all(q.get("quick_cuts") for q in ITEMS if q.get("hook_cuts")), "hook cuts go with quick cuts"
+    pushers = {q["id"] for q in PARTS_ITEMS for t in q["types"] if (t["show"].get("steady_cam") or {}).get("push")}
+    assert pushers <= {"fmt-types-183"}
+    for q in PARTS_ITEMS:
+        lines = [(Path("x"), 2.2)] * len(q["script"])
+        segs, cues, _ = types.plan(q, lines)
+        flash = [g for g in segs if g["kind"] == "flash"]
+        assert all(bool(g.get("hook_cut")) == bool(q.get("hook_cuts")) for g in flash), q["id"]
+        if q.get("hook_cuts"):  # the key adds the flag and changes nothing else in the plan
+            bare, bare_cues, _ = types.plan({k: v for k, v in q.items() if k != "hook_cuts"}, lines)
+            assert [{k: v for k, v in g.items() if k != "hook_cut"} for g in segs] == bare and cues == bare_cues
+    q = next(x for x in PARTS_ITEMS if x["id"] == "fmt-types-182")
+    hc = {**q, "hook_cuts": True}
+    lines = [(Path("x"), 2.2)] * len(q["script"])
+    assert next(g for g in types.plan(hc, lines)[0] if g["kind"] == "flash")["hook_cut"]
+    show = {"steady_cam": {"zoom": 1.0, "turn": 0, "focus": {"xyz": [0, 0, 1]},
+                           "push": [{"t": ["L2-0.2", "L2+0.4"], "zoom": 0.5, "focus": {"xyz": [0, 0, 1.2]}},
+                                    {"t": ["E3", 4.5]}]}, "moves": []}
+    out = types.timed(show, {"beats": [[0, 2], [2.5, 4], [4.2, 6]], "end": 7})
+    assert [p["t"] for p in out["steady_cam"]["push"]] == [[2.3, 2.9], [6.0, 4.5]]
+    assert show["steady_cam"]["push"][0]["t"] == ["L2-0.2", "L2+0.4"], "timed() copies"
+    text = (ROOT / "render" / "types_scene.py").read_text()
+    assert len(re.findall(r"# --- steady push .*?# --- end steady push\n\n", text, re.S)) == 1
+    assert text.index("# --- end steady cam") < text.index("# --- steady push"), "it runs after the steady cam block"
+    stripped = re.sub(r"# --- steady push .*?# --- end steady push\n\n", "", text, flags=re.S)
+    assert 'get("push")' not in stripped.split("# --- end push")[1].split("# --- cam path")[0]
+    src = (ROOT / "anatomy" / "types.py").read_text()
+    assert 'if not any((sh.get("steady_cam") or {}).get("push") for sh in shows):' in src
+    blur = re.search(r"# --- cut blur .*?# --- end cut blur\n", text, re.S).group(0)
+    assert 'get("hook_cut")' in blur and "shot(" in blur
+
+
 SET3 = {"fmt-types-173", "fmt-types-174", "fmt-types-175", "fmt-types-176"}  # scripts/moves_set3_bank.py
 
 
