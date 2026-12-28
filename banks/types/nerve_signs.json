@@ -1273,9 +1273,9 @@
     "name": "rock",
     "label": "1/4 ROCK",
     "chart": [
+     "MEDIAN",
      "Rock",
-     "median nerve",
-     "flexor dig. superficialis"
+     "flexor digitorum superficialis"
     ],
     "sound": "none",
     "lines": [
@@ -2290,7 +2290,7 @@
       "xyz": [-0.27, -0.03, 0.82]
      },
      "zoom": 0.9,
-     "chart_t": 2.4,
+     "chart_t": "L4-0.5",
      "clear_parts": [
       "Scaphoid bone.r",
       "Lunate bone.r",
@@ -3281,20 +3281,23 @@
         "color": [255, 128, 112]
        }
       ]
-     }
+     },
+     "chart_nerve_scale": 2.0,
+     "chart_alpha": 0.15
     },
     "label_place": [
      [360, 390],
      1
     ],
-    "icon": "rock"
+    "icon": "rock",
+    "chart_keep": 0.64
    },
    {
     "name": "paper",
     "label": "2/4 PAPER",
     "chart": [
+     "RADIAL",
      "Paper",
-     "radial nerve",
      "extensor digitorum"
     ],
     "sound": "none",
@@ -4213,7 +4216,7 @@
       "xyz": [-0.27, -0.03, 0.8]
      },
      "zoom": 0.9,
-     "chart_t": 2.4,
+     "chart_t": "L3+1.35",
      "clear_parts": [
       "Scaphoid bone.r",
       "Lunate bone.r",
@@ -4636,20 +4639,24 @@
         "color": [255, 128, 112]
        }
       ]
-     }
+     },
+     "chart_nerve_scale": 2.0,
+     "chart_alpha": 0.15
     },
     "label_place": [
      [120, 400],
      1
     ],
-    "icon": "paper"
+    "icon": "paper",
+    "chart_keep": 0.85,
+    "chart_rotate": -45
    },
    {
     "name": "scissors",
     "label": "3/4 SCISSORS",
     "chart": [
+     "ULNAR",
      "Scissors",
-     "ulnar nerve",
      "dorsal interossei"
     ],
     "sound": "none",
@@ -5664,7 +5671,7 @@
       "xyz": [-0.27, -0.03, 0.82]
      },
      "zoom": 1.15,
-     "chart_t": 2.4,
+     "chart_t": "L3+1.6",
      "clear_parts": [
       "Scaphoid bone.r",
       "Lunate bone.r",
@@ -6090,20 +6097,23 @@
         "color": [255, 128, 112]
        }
       ]
-     }
+     },
+     "chart_nerve_scale": 2.0,
+     "chart_alpha": 0.15
     },
     "label_place": [
      [500, 330],
      1
     ],
-    "icon": "scissors"
+    "icon": "scissors",
+    "chart_keep": 0.6
    },
    {
     "name": "ok",
     "label": "4/4 OK",
     "chart": [
+     "ANTERIOR\nINTEROSSEOUS",
      "OK sign",
-     "anterior interosseous n.",
      "flexor pollicis longus"
     ],
     "sound": "none",
@@ -7024,7 +7034,7 @@
       "xyz": [-0.27, -0.03, 0.8]
      },
      "zoom": 0.9,
-     "chart_t": 2.4,
+     "chart_t": "L3-1.1",
      "clear_parts": [
       "Scaphoid bone.r",
       "Lunate bone.r",
@@ -7760,15 +7770,21 @@
         "color": [255, 128, 112]
        }
       ]
-     }
+     },
+     "chart_nerve_scale": 2.0,
+     "chart_alpha": 0.15
     },
     "label_place": [
      [670, 340],
      1
     ],
-    "icon": "ok"
+    "icon": "ok",
+    "chart_keep": 0.9,
+    "chart_rotate": -35
    }
   ],
+  "chart_lead": true,
+  "hook_caption_y": 1505,
   "hook_icons": [
    [
     0,
