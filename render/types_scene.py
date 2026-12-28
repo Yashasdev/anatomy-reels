@@ -4266,6 +4266,27 @@ def _npose(self, t_event, k=None):
 Show.__init__, Show.pose = _ninit, _npose
 # --- end nerves
 
+# --- chart nerves (Dec 28, fmt-types-181's review: in the end grid two of the four lit nerves could hardly be seen, thin
+# and under their see-through muscle). In the closing chart's picture only (the "_grid" copy), a show's opt-in
+# "chart_nerve_scale": k makes its nerves k times thicker, and "chart_alpha": a its organ block's see-through parts
+# that see-through (the muscle stays, the lit nerve under it shows). The video's own shots keep them as they are.
+# anatomy/types.py leaves this block out of every other 3D cache key.
+_cn_init = Show.__init__
+
+
+def _cninit(self, name, s, tag):
+    if tag.endswith("_grid") and (s.get("chart_nerve_scale") or s.get("chart_alpha")):
+        k = s.get("chart_nerve_scale", 1.0)
+        thick = lambda r: [[u, v * k] for u, v in r] if isinstance(r, list) else r * k  # noqa: E731
+        s = {**s, "nerves": [{**nr, "radius": thick(nr.get("radius", 0.006))} for nr in s.get("nerves", [])]}
+        if s.get("chart_alpha") and s.get("organ", {}).get("alpha"):
+            s["organ"] = {**s["organ"], "alpha": {n: min(a, s["chart_alpha"]) for n, a in s["organ"]["alpha"].items()}}
+    _cn_init(self, name, s, tag)
+
+
+Show.__init__ = _cninit
+# --- end chart nerves
+
 # --- deep (Dec 22, fmt-types-158 and 159: the premium immersive look, after PR #200's eye; Yashas reviews it). A show's
 # opt-in "deep" block draws a structure in detail, all procedural (no image files), for the "macro" block's flown camera
 # ("flycam") to ride through. Times are the organ block's ("L2+0.5"); [[t, v], ...] keys are eased (mx_pchip).

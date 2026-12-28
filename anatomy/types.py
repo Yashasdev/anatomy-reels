@@ -55,6 +55,13 @@ as before, tests/fixtures/types_timelines.json):
            lines yellow, outlined dark (CHART_BIG), the pictures leaving them room; pair it with a gray "backdrop"
            "chart". "caption_follow" (same video): replaces the caption's last line before the hashtags (the
            "Follow for..." line, anatomy/series.py). Items without them draw and caption exactly as before.
+"chart_lead" (Dec 28, 2026, the 181 review: the end screen must work as a study sheet by itself): true = each chart
+           cell's first row is a big amber headline (the nerve's name), the second the type's own name with its "icon",
+           the rest smaller (CHART_LEAD, chart_lead_label); each chart row gets the room its cells need. A type's
+           "chart_keep": the top fraction of its chart picture kept (keep_top: a hand bigger, its arm cut shorter),
+           after "chart_rotate" turns it (degrees, chart_pic).
+           "hook_caption_y": the hook's captions centred at this y instead of CAPTION_Y (off the hand). Items without
+           them draw exactly as before.
 "stage" (Dec 20, 2026, fmt-types-144's warm look; parts scene): {"key", "fill", "rim", "world", "exposure", "look",
            "key_rgb", "fill_rgb", "rim_rgb", "world_rgb"}: the 3D studio's light strengths, exposure and AgX look, and
            the colours (linear RGB 0-1) of its three lights and the ambient world (render/types_scene.py "stage
@@ -676,12 +683,23 @@ def crop(img: Image.Image) -> Image.Image:
     return img.crop(box) if box else img
 
 
-def cells(n: int, bottom: float = 0, label_h: float = 78, gap: float = 26) -> list[tuple[float, float, float, float]]:
+def cells(n: int, bottom: float = 0, label_h: float | list[float] = 78,
+          gap: float = 26) -> list[tuple[float, float, float, float]]:
     """(x centre, y top, width, height) per picture in the closing chart, in 1080 x 1920 units. Rows that reach
     below y 1100 stay within x 60-900, clear of the like/comment column. `label_h`: the room under each picture for
-    its name and lines (a "chart_big" chart needs more, big_label_h); `gap` between rows (the item's opt-in
-    "chart_gap", Dec 26 review of 178: more room between a row's lines and the pictures under them)."""
+    its name and lines (a "chart_big" chart needs more, big_label_h), or one room per row (a "chart_lead" chart,
+    lead_rooms); `gap` between rows (the item's opt-in "chart_gap", Dec 26 review of 178: more room between a row's
+    lines and the pictures under them)."""
     rows = ROWS.get(n, [4] * (n // 4) + ([n % 4] if n % 4 else []))
+    if isinstance(label_h, list):  # (fmt-types-181's grid) every picture the same height, each row's own room
+        h = ((bottom or CHART_BOTTOM) - CHART_TOP - (len(rows) - 1) * gap - sum(label_h)) / len(rows)
+        out, y = [], CHART_TOP
+        for r, k in enumerate(rows):
+            lo, hi = (60, 900) if y + h + label_h[r] > 1100 else (60, 1020)
+            w = (hi - lo) / k
+            out += [(lo + w * (c + 0.5), y, w - 16, h) for c in range(k)]
+            y += h + label_h[r] + gap
+        return out
     h = ((bottom or CHART_BOTTOM) - CHART_TOP - (len(rows) - 1) * gap) / len(rows) - label_h
     out = []
     for r, k in enumerate(rows):
@@ -689,6 +707,30 @@ def cells(n: int, bottom: float = 0, label_h: float = 78, gap: float = 26) -> li
         lo, hi = (60, 900) if y + h + label_h > 1100 else (60, 1020)
         w = (hi - lo) / k
         out += [(lo + w * (c + 0.5), y, w - 16, h) for c in range(k)]
+    return out
+
+
+def chart_pic(img: Image.Image, t: dict) -> Image.Image:
+    """A type's closing-chart picture, cropped to what shows; a type's opt-in "chart_rotate" (degrees, counter-clockwise;
+    fmt-types-181's grid: a hand on its long forearm turned diagonal fills the wide cell, so the nerve in the forearm
+    stays in and the hand is bigger) turns it first, then "chart_keep" keeps its top (keep_top)."""
+    img = crop(img)
+    if t.get("chart_rotate"):
+        img = crop(img.rotate(t["chart_rotate"], resample=Image.BICUBIC, expand=True))
+    return keep_top(img, t.get("chart_keep"))
+
+
+def keep_top(img: Image.Image, keep: float | None) -> Image.Image:
+    """A type's opt-in "chart_keep" (fmt-types-181's grid: "make the hands bigger, crop the arms shorter"): only the top
+    `keep` of its closing-chart picture, fading out over the last 12% of what is kept. None: the picture as it is."""
+    if not keep:
+        return img
+    h = max(1, int(round(img.height * keep)))
+    out = img.crop((0, 0, img.width, h))
+    fade = max(1, int(h * 0.12))
+    a = np.asarray(out.getchannel("A")).astype(np.float32)
+    a[h - fade:] *= np.linspace(1.0, 0.0, fade)[:, None]
+    out.putalpha(Image.fromarray(a.astype(np.uint8)))
     return out
 
 
@@ -893,11 +935,12 @@ def series_tag(img: Image.Image, text: str, fade: float, s: float) -> None:
 
 
 def chart(img: Image.Image, thumbs: list[Image.Image], rows: list[list[str]], age: float, s: float,
-          bottom: float = 0, big: bool = False, gap: float = 26) -> None:
+          bottom: float = 0, big: bool = False, gap: float = 26, icons: list | None = None) -> None:
     """The closing chart (and the cover): every type's picture popping in one by one, its name under it. `big` (the
-    item's opt-in "chart_big"): bigger names and lines (CHART_BIG), so the pictures leave them more room."""
+    item's opt-in "chart_big"): bigger names and lines (CHART_BIG), so the pictures leave them more room. `icons` (one
+    sign or None per cell, given only for a "chart_lead" chart): the lead layout (chart_lead_label)."""
     d = ImageDraw.Draw(img)
-    room = big_label_h(rows) if big else 78
+    room = lead_rooms(rows) if icons is not None else big_label_h(rows) if big else 78
     for i, (th, label, (cx, y, w, h)) in enumerate(zip(thumbs, rows, cells(len(thumbs), bottom, room, gap))):
         f = min(1.0, max(0.0, (age - 0.15 * i) / 0.35))
         if f <= 0:
@@ -907,13 +950,64 @@ def chart(img: Image.Image, thumbs: list[Image.Image], rows: list[list[str]], ag
         if f < 1:
             pic.putalpha(pic.getchannel("A").point(lambda a: int(a * f)))
         img.paste(pic, (int(cx * s - pic.width / 2), int((y + h) * s - pic.height)), pic)
-        chart_label(d, (cx * s, (y + h + 12) * s), label, f, s, w, big)
+        if icons is not None:
+            chart_lead_label(img, (cx, y + h + 12), label, icons[i], f, s, w)
+        else:
+            chart_label(d, (cx * s, (y + h + 12) * s), label, f, s, w, big)
 
 
 # "chart_big" (Dec 24, 2026, fmt-types-172's trial of 148: Yashas wanted the muscle names bigger, on the gray studio):
 # the name and each line under it in bold, their sizes and line steps (1080 x 1920 units), the lines in yellow, both
 # outlined dark so they read on gray. Charts without the key draw exactly as before.
 CHART_BIG = {"sizes": (36, 31), "steps": (44, 37), "stroke": 3}
+
+
+# "chart_lead" (Dec 28, 2026, the 181 review: "make the NERVE NAME the big line in amber, with the sign's name and its
+# icon, and the muscle smaller below"; the end screen must work as a study sheet by itself): a cell's first row is the
+# headline, big, bold and amber, outlined dark ("\n" breaks it in two); the second the item's name for it in bold white
+# with the type's "icon" after it; any more rows smaller, light gray. Sizes and steps in 1080 x 1920 units.
+CHART_LEAD = {"sizes": (60, 38, 27), "steps": (64, 46, 33), "stroke": 3, "icon": 42,
+              "colors": ((255, 186, 72), (255, 255, 255), (214, 218, 226))}
+
+
+def lead_label_h(row: list[str]) -> float:
+    """The room one "chart_lead" cell needs under its picture: the 12 px gap, the headline's lines and the rest."""
+    st = CHART_LEAD["steps"]
+    return 12 + st[0] * len(row[0].split("\n")) + sum(st[min(j, 2)] for j in range(1, len(row))) + 6
+
+
+def lead_rooms(rows: list[list[str]]) -> list[float]:
+    """Each chart row's room under its pictures (cells()' per-row `label_h`): its tallest cell's lead_label_h."""
+    k = ROWS.get(len(rows), [4] * (len(rows) // 4) + ([len(rows) % 4] if len(rows) % 4 else []))
+    starts = [sum(k[:r]) for r in range(len(k))]
+    return [max(lead_label_h(row) for row in rows[a:a + n]) for a, n in zip(starts, k)]
+
+
+def chart_lead_label(img: Image.Image, xy, rows: list[str], icon: str | None, fade: float, s: float,
+                     width: float) -> None:
+    """A "chart_lead" cell's rows (CHART_LEAD), centred at xy (1080 x 1920 units) under its picture; each row shrinks
+    to fit `width`, the second with its sign's icon after the name."""
+    d = ImageDraw.Draw(img)
+    y = xy[1]
+    stroke = (14, 14, 18)
+    for j, row in enumerate(rows):
+        k = min(j, 2)
+        for part in (row.split("\n") if j == 0 else [row]):
+            size = CHART_LEAD["sizes"][k]
+            f = BOLD if k < 2 else CAPTION
+            gw = sign_icon(icon, CHART_LEAD["icon"]).width + 12 if k == 1 and icon else 0
+            while size > 16 and d.textlength(part, font=f(size)) + gw > width - 8:
+                size -= 1
+            tw = d.textlength(part, font=f(size))
+            x0 = xy[0] - (tw + gw) / 2
+            col = tuple(int(c * fade) for c in CHART_LEAD["colors"][k])
+            d.text((x0 * s, y * s), part, font=f(int(size * s)), fill=col, anchor="lt",
+                   stroke_width=max(1, int(CHART_LEAD["stroke"] * s)) if k < 2 else 0,
+                   stroke_fill=tuple(int(c * fade) for c in stroke))
+            if gw:
+                paste_icon(img, icon, CHART_LEAD["icon"], (x0 + tw + 12, y + (CHART_LEAD["steps"][1] - 4 -
+                                                                         CHART_LEAD["icon"]) / 2), fade, s)
+            y += CHART_LEAD["steps"][k]
 
 
 def big_label_h(rows: list[list[str]]) -> float:
@@ -1279,6 +1373,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- loop motion .*?# --- end loop motion\n\n", "", text, flags=re.S)
     if not any(sh.get("nerves") for sh in shows):
         text = re.sub(r"# --- nerves .*?# --- end nerves\n\n", "", text, flags=re.S)
+    if not any(sh.get("chart_nerve_scale") or sh.get("chart_alpha") for sh in shows):  # Dec 28 (fmt-types-181's grid)
+        text = re.sub(r"# --- chart nerves .*?# --- end chart nerves\n\n", "", text, flags=re.S)
     if not any(sh.get("cam") for sh in shows):
         text = re.sub(r"# --- cam path .*?# --- end cam path\n\n", "", text, flags=re.S)
     if not any(spec.get(k) for k in STAGE_RGB):
@@ -1324,7 +1420,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
     until_beats = beats(q, segs, cues, lines, every=True) if any(t.get("label_until") for t in q["types"]) else {}
     charts = {t["name"]: t.get("chart") or [t["label"].title()] for t in q["types"]}
     places: dict[int, tuple] = {}  # segment -> where its label sits (new items)
-    thumbs = [crop(Image.open(work / "frames" / f"thumb_{t['name']}.png").convert("RGBA")) for t in q["types"]
+    thumbs = [chart_pic(Image.open(work / "frames" / f"thumb_{t['name']}.png").convert("RGBA"), t) for t in q["types"]
               if q.get("scene") in PARTS_LIKE and any(sg["kind"] == "grid" for sg in segs)]  # none for "end_on_shot"
 
     bd = q.get("backdrop")  # opt-in colours (fmt-types-135); without it, the gray studio as always
@@ -1365,7 +1461,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
                 # "chart_bottom" (fmt-types-91): a chart whose rows carry three or four small lines ends higher, so the
                 # bottom row's lines stay clear of the closing caption
                 chart(img, thumbs, [charts[t["name"]] for t in q["types"]], t - sg["start"], scale,
-                      CREDIT_TOP if card else q.get("chart_bottom", 0), bool(q.get("chart_big")), q.get("chart_gap", 26))
+                      CREDIT_TOP if card else q.get("chart_bottom", 0), bool(q.get("chart_big")), q.get("chart_gap", 26),
+                      [t.get("icon") for t in q["types"]] if q.get("chart_lead") else None)
                 if card:
                     at = next(c["at"] for c in cues if c["line"] == len(q["script"]) - len(q["outro"]) + card["from_line"])
                     credit_card(img, card, min(1.0, max(0.0, (t - at + 0.1) / 0.35)), scale)
@@ -1437,7 +1534,9 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         cue = next((c for c in reversed(cues) if c["at"] - 0.05 <= t < c["at"] + lines[c["line"]][1] + 0.35), None)
         if cue:
             grid_y = CHART_CAPTION_Y if q.get("scene") in PARTS_LIKE else 1480
-            caption(img, cue["text"], scale, grid_y if sg["kind"] == "grid" else CAPTION_Y)
+            low = q.get("hook_caption_y") if sg["kind"] == "flash" or sg.get("hook") else None  # (fmt-types-181: the
+            # hook's caption lower, on the forearm, off the fist and thumb)
+            caption(img, cue["text"], scale, grid_y if sg["kind"] == "grid" else low or CAPTION_Y)
         watermark(img, scale)
         enc.stdin.write(img.tobytes())
         last = img

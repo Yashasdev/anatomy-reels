@@ -320,10 +320,19 @@ def lines():
                "It carries no skin feeling, so a touch test misses it."]}
 
 
-CHART = {"rock": ["1/4 ROCK", "Rock", "median nerve", "flexor dig. superficialis"],
-         "paper": ["2/4 PAPER", "Paper", "radial nerve", "extensor digitorum"],
-         "scissors": ["3/4 SCISSORS", "Scissors", "ulnar nerve", "dorsal interossei"],
-         "ok": ["4/4 OK", "OK sign", "anterior interosseous n.", "flexor pollicis longus"]}
+CHART = {"rock": ["1/4 ROCK", "MEDIAN", "Rock", "flexor digitorum superficialis"],  # (the grid's cells, "chart_lead":
+         "paper": ["2/4 PAPER", "RADIAL", "Paper", "extensor digitorum"],  # the nerve big in amber, the sign and its
+         "scissors": ["3/4 SCISSORS", "ULNAR", "Scissors", "dorsal interossei"],  # icon, the muscle smaller; the
+         "ok": ["4/4 OK", "ANTERIOR\nINTEROSSEOUS", "OK sign", "flexor pollicis longus"]}  # 181 review)
+CHART_T = {"rock": "L4-0.5", "paper": "L3+1.35", "scissors": "L3+1.6", "ok": "L3-1.1"}  # each grid picture's moment:
+# the sign made, its nerve fully lit and no signal running (the first render's chart_t 2.4 came before line 2 for three
+# of the four, so only Rock's nerve was lit)
+CHART_KEEP = {"rock": 0.64, "paper": 0.85, "scissors": 0.6, "ok": 0.9}  # the top of each grid picture kept: the
+# hand bigger, enough forearm for its nerve
+CHART_ROTATE = {"paper": -45, "ok": -35}  # paper's radial and the OK sign's AIN run in the forearm, well below the hand:
+# turned diagonal (as the fist already is), the hand and that stretch of forearm fill the wide cell
+CHART_NERVE, CHART_ALPHA = 2.0, 0.15  # the grid's nerves twice as thick (at cell size the video's 8 mm tube read as a
+# hairline) and its muscles fainter, so paper's radial and the OK sign's AIN show through the muscle over them
 PLACES = {"rock": [[360, 390], 1], "paper": [[120, 400], 1], "scissors": [[500, 330], 1], "ok": [[670, 340], 1]}  # in
 # empty space, off the hand and its lit muscle (the 181 review: three step names sat on the fingertips), with room
 # for the sign's icon after each name
@@ -354,7 +363,12 @@ ITEM = {
     # intro shot, a close-up on step 1's fist, kept the scissors icon on the hand)
     "hook_shows": {"signs": {"label": "", "sound": "none", "own": True, "show": HOOK}},
     "flash": ["signs"], "flash_single": True, "flash_close": True,  # (the hook framed on HOOK_FOCUS at its own zoom)
-    "types": [{**t, "icon": t["name"]} for t in types_of(CHART, lines(), SHOWS, PLACES)],  # each name ends in its sign
+    "types": [{**t, "icon": t["name"], "chart_keep": CHART_KEEP[t["name"]],  # each name ends in its sign
+               **({"chart_rotate": CHART_ROTATE[t["name"]]} if t["name"] in CHART_ROTATE else {}),
+               "show": {**t["show"], "chart_t": CHART_T[t["name"]], "chart_nerve_scale": CHART_NERVE,
+                        "chart_alpha": CHART_ALPHA}}
+              for t in types_of(CHART, lines(), SHOWS, PLACES)],
+    "chart_lead": True, "hook_caption_y": 1505,  # (the hook's caption on the forearm, off the fist and thumb)
     "hook_icons": HOOK_ICONS,
     "outro": ["Send this to the friend who always throws rock."],
     "grid_title": "4 SIGNS, 4 NERVES", "why": WHY,

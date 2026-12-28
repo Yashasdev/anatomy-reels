@@ -2,6 +2,7 @@
 the published fracture video still renders to exactly what it did."""
 
 import hashlib
+import inspect
 import math
 import json
 import re
@@ -197,7 +198,8 @@ def test_parts_items_name_real_parts(q):
         # fits under its picture: 270 (3 across), or a 2-across chart's narrowest cell less 16 (CI fonts are wider)
         room = max(270, min(c[2] for c in types.cells(len(q["types"]), 0, 78)) - 16)
         for j, row in enumerate(t.get("chart") or [t["label"].title()]):
-            assert d.textlength(row, font=types.BOLD(30) if j == 0 else types.CAPTION(23)) < room, row
+            for part in row.split("\n"):  # (a "chart_lead" headline may break in two)
+                assert d.textlength(part, font=types.BOLD(30) if j == 0 else types.CAPTION(23)) < room, row
     assert q["credit"] == ("3D red blood cells: made in Blender for Anatomy Ace" if s["model"] == "cells"
                            else "3D skin layers: made in Blender for Anatomy Ace" if s["model"] == "skin"
                            else "3D bone: made in Blender for Anatomy Ace" if s["model"] == "longbone"
@@ -249,6 +251,8 @@ def test_the_chart_rows_stay_clear_of_the_closing_caption(q):
     lower, and the bottom row's last line must still end above the three caption rows."""
     rows = [t.get("chart") or [t["label"].title()] for t in q["types"]]
     assert max(len(r) for r in rows) <= 5, "a chart cell holds its name and at most four small lines"
+    if q.get("chart_lead"):
+        return  # its own layout: test_chart_lead_is_opt_in_and_reads_as_a_study_sheet
     bottom = types.CREDIT_TOP if q.get("credit_card") else q.get("chart_bottom", types.CHART_BOTTOM)
     assert types.CHART_TOP + 500 <= bottom <= types.CHART_BOTTOM
     cells = types.cells(len(rows), 0 if bottom == types.CHART_BOTTOM else bottom)
@@ -265,6 +269,14 @@ def _chart_text_bottom(q: dict) -> float:
     """The lowest pixel of any chart cell's name or lines, measured with chart_label's own fonts, sizes and steps."""
     d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     rows = [t.get("chart") or [t["label"].title()] for t in q["types"]]
+    if q.get("chart_lead"):  # drawn by chart_lead_label itself, measured on the pixels
+        low = 0
+        for row, t, (cx, y, w, h) in zip(rows, q["types"], types.cells(len(rows), q.get("chart_bottom", 0),
+                                                                     types.lead_rooms(rows), q.get("chart_gap", 26))):
+            img = Image.new("RGB", (1080, 1920))
+            types.chart_lead_label(img, (cx, y + h + 12), row, t.get("icon"), 1.0, 1.0, w)
+            low = max(low, np.nonzero(np.asarray(img).sum(axis=(1, 2)))[0].max())
+        return low
     big = bool(q.get("chart_big"))
     cells = types.cells(len(rows), q.get("chart_bottom", 0), types.big_label_h(rows) if big else 78,
                         q.get("chart_gap", 26))
@@ -1453,6 +1465,7 @@ def test_only_the_premium_videos_use_the_deep_block_and_others_keep_their_keys()
     for block in types.DEEP_BLOCKS:
         stripped = re.sub(rf"# --- {block} .*?# --- end {block}\n\n", "", stripped, flags=re.S)
     assert "dp_" not in stripped and "longbone" not in stripped and '"deep"' not in stripped
+    stripped = re.sub(r"# --- chart nerves .*?# --- end chart nerves\n\n", "", stripped, flags=re.S)  # (Dec 28, 181)
     assert "# --- end nerves\n\n# --- macro" in stripped  # it sits whole between two blocks
     src = (ROOT / "anatomy" / "types.py").read_text()
     assert 'if not any(sh.get("deep") for sh in shows):' in src and "for block in DEEP_BLOCKS:" in src
@@ -1650,6 +1663,56 @@ def test_hook_title_scale_and_chart_gap_are_opt_in():
             assert all(ImageDraw.Draw(img).textlength(r, font=f) <= 840 for r in
                        types.wrap(ImageDraw.Draw(img), q["hook_title"], f, 840)), q["id"]  # it fits at 135 (104 x 1.3)
             assert len(types.wrap(ImageDraw.Draw(img), q["hook_title"], f, 840)) <= 3, q["id"]
+
+
+def test_chart_lead_is_opt_in_and_reads_as_a_study_sheet():
+    """Dec 28 (the 181 review: the end grid said "4 SIGNS, 4 NERVES" but showed one nerve lit and the names small):
+    "chart_lead" draws each cell's nerve as a big amber headline, the sign's name with its icon, the muscle smaller;
+    "chart_keep" crops a picture's arm shorter so the hand is bigger; "hook_caption_y" lowers the hook's captions off
+    the hand. Only 181 uses them; every other chart and caption draws as before."""
+    users = {q["id"] for q in ITEMS if q.get("chart_lead") or q.get("hook_caption_y")
+             or any("chart_keep" in t or "chart_rotate" in t for t in q.get("types", []))}
+    assert users == {"fmt-types-181"}
+    q = next(x for x in ITEMS if x["id"] == "fmt-types-181")
+    assert q["chart_lead"] and all(t.get("icon") and 0.4 <= t["chart_keep"] <= 1 for t in q["types"])
+    assert types.CHART_CAPTION_Y - 62 * 3 / 2 >= 1400 and q["hook_caption_y"] + 62 * 3 / 2 <= make.SAFE_BOTTOM
+    rows = [t["chart"] for t in q["types"]]
+    assert [r[0] for r in rows] == ["MEDIAN", "RADIAL", "ULNAR", "ANTERIOR\nINTEROSSEOUS"]  # the nerve, big
+    assert [r[1] for r in rows] == ["Rock", "Paper", "Scissors", "OK sign"]
+    cells = types.cells(len(rows), 0, types.lead_rooms(rows))
+    assert len({round(h, 3) for *_, h in cells}) == 1 and all(h >= 280 for *_, h in cells)
+    for row, t, (cx, y, w, h) in zip(rows, q["types"], cells):
+        img = Image.new("RGB", (1080, 1920))
+        types.chart_lead_label(img, (cx, y + h + 12), row, t["icon"], 1.0, 1.0, w)
+        a = np.asarray(img)
+        ys, xs = np.nonzero(a.sum(axis=2))
+        assert ys.min() >= y + h + 12 - types.CHART_LEAD["stroke"] - 1 and ys.max() <= y + h + types.lead_label_h(row), t["name"]
+        assert xs.min() >= cx - w / 2 and xs.max() <= cx + w / 2, t["name"]
+        assert ys.max() <= 1100 or xs.max() <= make.SAFE_RIGHT_LOW, t["name"]  # clear of the like/comment column
+        amber = (a[..., 0] > 200) & (a[..., 1] > 130) & (a[..., 1] < 210) & (a[..., 2] < 120)
+        assert amber[int(y + h + 12):int(y + h + 12 + 64)].sum() > 800, t["name"]  # the headline is amber and big
+        f = types.BOLD(types.CHART_LEAD["sizes"][0])
+        size = types.CHART_LEAD["sizes"][0]
+        while ImageDraw.Draw(img).textlength(max(row[0].split("\n"), key=len), font=types.BOLD(size)) > w - 8:
+            size -= 1
+        assert size >= 44 and f, t["name"]  # readable on a phone without zooming
+    assert y + h + types.lead_label_h(rows[-1]) <= types.CHART_CAPTION_Y - 62 * 3 / 2
+    pic = Image.new("RGBA", (100, 200), (255, 255, 255, 255))
+    assert types.keep_top(pic, None) is pic
+    kept = types.keep_top(pic, 0.6)
+    assert kept.size == (100, 120) and kept.getpixel((50, 10))[3] == 255 and kept.getpixel((50, 119))[3] < 30
+    src = inspect.getsource(types.build)
+    assert 'low = q.get("hook_caption_y") if sg["kind"] == "flash" or sg.get("hook") else None' in src
+    assert 'if q.get("chart_lead") else None' in src and 'chart_pic(Image.open(' in src
+    assert types.chart_pic(pic, {}).size == pic.size and types.chart_pic(pic, {"chart_rotate": 90}).size == (200, 100)
+    assert all(abs(t.get("chart_rotate", 0)) <= 60 for t in q["types"])
+    # the grid-only thicker nerves and fainter muscles (render/types_scene.py "chart nerves"): 181 only, and the block is
+    # left out of every other 3D cache key
+    assert {x["id"] for x in PARTS_ITEMS for t in x["types"]
+            if t["show"].get("chart_nerve_scale") or t["show"].get("chart_alpha")} == {"fmt-types-181"}
+    text = (ROOT / "render" / "types_scene.py").read_text()
+    assert len(re.findall(r"# --- chart nerves .*?# --- end chart nerves\n\n", text, re.S)) == 1
+    assert 'text = re.sub(r"# --- chart nerves .*?# --- end chart nerves' in inspect.getsource(types)
 
 
 def test_push_and_label_until_are_opt_in_and_used_only_by_179():
