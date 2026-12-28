@@ -7225,7 +7225,7 @@ if grid:
     a, b = F(grid["start"]), F(grid["end"])
     out_dir = Path(spec["out"])
     out_dir.mkdir(parents=True, exist_ok=True)
-    thumbs = [Show(n, SHOWS[n], n + "_grid") for n in SHOWS]
+    thumbs = [Show(n, SHOWS[n], n + "_grid") for n in SHOWS if not SHOWS[n].get("no_cell")]  # ("no_cell": no cell)
     keep = (scene.render.resolution_x, scene.render.resolution_y, scene.render.use_motion_blur)
     scene.render.resolution_x, scene.render.resolution_y = int(keep[0] * 0.6), int(keep[1] * 0.6)
     scene.render.use_motion_blur = False
@@ -7236,6 +7236,12 @@ if grid:
             o.hide_render = True
     for g in thumbs:
         g.root.parent = pivot
+        cc = SHOWS[g.name].get("chart_cam")  # opt-in (Dec 28, fmt-types-183's grid): the cell framed on one region
+        if cc:  # {"zoom": z, "focus": point}: the camera WIDE_D * z from the point, as a steady cam frames a step
+            _r = Matrix.Rotation(math.radians(spec.get("chart_turn", 8)), 4, "Z")
+            cam.matrix_world = look(aim(_r @ (g.root_rest @ g.point(cc["focus"])[0]), WIDE_D * cc["zoom"]), WIDE_D * cc["zoom"])
+        else:
+            cam.matrix_world = look(Vector((0, 0, 0)), WIDE_D)
         hold = SHOWS[g.name].get("chart_t", 3.0)
         g.pose(hold)
         vis = g.visible(hold)
