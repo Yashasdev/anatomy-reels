@@ -1548,7 +1548,8 @@ def test_riding_spans_are_opt_in():
     """Dec 23 (fmt-types-168's brachioradialis): "ride" on a span blends its two ends exactly, for a muscle that swings
     far. Only the movement videos from 168 on use it, so every earlier video's muscles stay as they rendered."""
     used = {q["id"] for q in ITEMS for t in q["types"] for s in t.get("show", {}).get("spans", []) if "ride" in s}
-    assert used and used <= {"fmt-types-168", "fmt-types-164", "fmt-types-167"}
+    # (Dec 28: fmt-types-185's whiplash shot reuses 164's neck chain and its riding muscles)
+    assert used and used <= {"fmt-types-168", "fmt-types-164", "fmt-types-167", "fmt-types-185"}
 
 
 # --- Dec 24, 2026: fmt-types-172, the trial reel of 148 with a new opening (scripts/shoulder_trial_bank.py) ---------
@@ -1642,7 +1643,7 @@ def test_hook_title_scale_and_chart_gap_are_opt_in():
     between a chart row's lines and the pictures under it) change only the items that set them: every other item's
     hook title draws pixel for pixel as before, and its chart cells are the old ones."""
     users = {q["id"] for q in ITEMS if "hook_title_scale" in q or "chart_gap" in q}
-    assert users == {"fmt-types-177", "fmt-types-178", "fmt-types-179", "fmt-types-181", "fmt-types-182"}
+    assert users == {"fmt-types-177", "fmt-types-178", "fmt-types-179", "fmt-types-181", "fmt-types-182", "fmt-types-185"}
     for q in ITEMS:
         if q.get("hook_title") and "hook_title_scale" not in q:
             a, b = Image.new("RGB", (540, 960)), Image.new("RGB", (540, 960))
@@ -1810,7 +1811,7 @@ def test_steady_cam_caption_y_and_tags_off_model_are_opt_in_and_used_only_by_182
     assert {q["id"] for q in ITEMS if "caption_y" in q} == {"fmt-types-182"}
     assert {q["id"] for q in ITEMS if q.get("tags_off_model")} == {"fmt-types-182"}
     assert {q["id"] for q in ITEMS if q.get("no_leaders")} == {"fmt-types-182"}
-    assert {q["id"] for q in ITEMS if q.get("grid_title_clear_mark")} == {"fmt-types-182"}
+    assert {q["id"] for q in ITEMS if q.get("grid_title_clear_mark")} == {"fmt-types-182", "fmt-types-185"}
     q = next(x for x in PARTS_ITEMS if x["id"] == "fmt-types-182")
     for t in q["types"]:
         sc = t["show"]["steady_cam"]
@@ -2072,7 +2073,7 @@ def test_hook_marks_are_checked_on_any_mesh_and_can_be_turned_off():
     is a "hook mark" box in the boxes check, placed as types.small_label draws it and failing on ANY of the show's
     meshes; "hook_marks": false (182 only) draws none, and every other item draws its marks as before."""
     users = {q["id"] for q in ITEMS if "hook_marks" in q}
-    assert users == {"fmt-types-182"} and all(q["hook_marks"] is False for q in ITEMS if q["id"] in users)
+    assert users == {"fmt-types-182", "fmt-types-185"} and all(q["hook_marks"] is False for q in ITEMS if q["id"] in users)
     src = inspect.getsource(types.build)
     assert 'elif a and a.get("small") and q.get("hook_marks") is False:' in src
     for q in PARTS_ITEMS:
