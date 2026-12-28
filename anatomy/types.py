@@ -329,7 +329,11 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
         if q.get("intro_on_hook"):  # fmt-types-181: the intro line plays on over the hook's one shot, in its framing
             segs[-1]["hook"] = True
     t = segs[-1]["end"]
+    cut = bool(q.get("quick_cuts"))  # (fmt-types-182: no whip, so no time for one; cuts on whole frames)
     for i, ty in enumerate(q["types"]):
+        if cut:  # a cut on a frame boundary, so the 3D shot (frame round(t * FPS)) and the 2D layer (the studio light,
+            t = round(t * FPS) / FPS  # the caption: frame k at k / FPS) change on the same frame (the render showed
+            # the new shot under the old caption for one frame at every cut)
         at = t + SAY_AT
         starts, first_cue = [], len(cues)
         pause = ty.get("guess_pause")  # fmt-types-111: seconds of quiet to guess in, before the answer's line (opt-in)
@@ -338,8 +342,9 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
             at = say(at) + gap
             if pause and j + 1 == ty.get("switch_line", 1):
                 at += pause
-        cut = bool(q.get("quick_cuts"))  # (fmt-types-182: no whip, so no time for one)
         seg_end = max(t + TYPE_MIN, at - gap + ty.get("tail", tail) + (0.0 if cut else WHIP))  # a type can hold longer (fmt-types-50's #1)
+        if cut:
+            seg_end = round(seg_end * FPS) / FPS
         if on_shot and i == len(q["types"]) - 1:  # "end_on_shot": the outro over the last shot, which holds to the end
             for _ in q["outro"]:
                 at = say(at) + gap
@@ -352,7 +357,7 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
             segs[-1]["cut"] = True
             cues[first_cue]["from"] = t
             for c in cues[first_cue:first_cue + len(ty["lines"])]:
-                c["until"] = round(min(c["at"] + lines[c["line"]][1] + 0.35, seg_end), 4)
+                c["until"] = min(c["at"] + lines[c["line"]][1] + 0.35, seg_end)
         if ty.get("label2"):  # a pair (fmt-types-08): the second term's line starts its own move and label
             segs[-1]["switch"] = round(starts[ty.get("switch_line", 1)] - (t + 0.45), 3)
         if "break_line" in ty:  # cause, then effect (fmt-types-52): the force shows from the cause line (after the

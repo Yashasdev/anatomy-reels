@@ -1853,10 +1853,15 @@ def test_quick_cuts_are_opt_in_and_leave_no_blank_between_shots(tmp_path):
         steps = [g for g in segs if g["kind"] == "type"]
         assert all(g["cut"] for g in steps) and not any(g.get("cut") for g in old)
         for i, (g, o) in enumerate(zip(steps, [g for g in old if g["kind"] == "type"])):  # each step loses the whip
-            assert g["end"] - g["start"] == pytest.approx(max(types.TYPE_MIN, o["end"] - o["start"] - types.WHIP))
+            assert g["end"] - g["start"] == pytest.approx(max(types.TYPE_MIN, o["end"] - o["start"] - types.WHIP),
+                                                          abs=1.01 / types.FPS)  # (each cut on a whole frame)
         firsts = [c for c in cues if "from" in c]
         assert [c["from"] for c in firsts] == [g["start"] for g in steps] and not any("from" in c for c in old_cues)
         assert all(c["from"] < c["at"] for c in firsts)
+        for g in steps:  # every cut on a whole frame, so the 3D shot and the 2D layer change together
+            assert all(round(v * types.FPS) / types.FPS == v for v in (g["start"], g["end"]))
+            k = round(g["start"] * types.FPS)  # the frame the 3D shot starts on is the 2D layer's first frame of it
+            assert g["start"] <= k / types.FPS < g["end"] and not g["start"] <= (k - 1) / types.FPS
         for g in steps:  # no step's caption outlasts it (the last one ran on over the grid)
             assert all(types.cue_window(c, lines)[1] <= g["end"] for c in cues if g["start"] <= c["at"] < g["end"])
         grid = next(g for g in segs if g["kind"] == "grid")
