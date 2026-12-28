@@ -141,7 +141,8 @@ KNUCK = [(0, {"m": 0}), (0.15, {"m": 0}), (1.0, {"m": 40}), (1.5, {"m": 40}),  #
          (2.3, {"m": 0}),
          (2.6, {"m": 0}), (3.3, {"s": 14}), (3.8, {"s": 14}), (4.7, {"s": -10}), (5.2, {"s": -10}), (5.9, {"m": 0})]
 MCP2 = (-0.2953, -0.0383, 0.7703)
-CONDYLOID = lit({"model": "hand_mm", "parts": list(HAND_ONLY), "orient": rolled(115, 15, 180, 50),  # (from the thumb side and a little behind: the bend reads)
+CONDYLOID = lit({"model": "hand_mm", "parts": list(HAND_ONLY), "orient": rolled(135, 15, 180, 78),  # (the back of the hand from the thumb side, turned so the
+                 # fingers point across the frame: it reads as a hand, the index knuckle in front)
                  "frame": [[-0.36, -0.13, 0.68], [-0.19, 0.01, 0.88]],
                  "moves": [m for m in finger_moves([(t, {**STRAIGHT, **k}) for t, k in KNUCK]) if m["parts"][0] in IDX] +
                           [m for m in finger_moves([(0, STRAIGHT), (KNUCK[-1][0], STRAIGHT)]) if m["parts"][0] not in IDX],
@@ -209,7 +210,7 @@ CAMS = {  # zoom, focus; the push on the name or payoff line: (t, zoom, focus)
     "ball": (1.9, (-0.135, 0.0, 0.718), (("L2+1.1", "L2+1.2"), 1.5, (-0.116, 0.008, 0.946))),
     "hinge": (0.573, (-0.2125, -0.221, 1.0328), (("L2-0.1", "L2+0.5"), 0.2, (-0.2125, 0.0204, 1.0916), ("L3-0.4", "L3+0.1"))),
     "pivot": (0.66, (-0.2166, 0.03, 0.9464), (("L3-0.3", "L3+0.6"), 0.3, (-0.2345, 0.03, 1.07))),
-    "condyloid": (0.75, (-0.2953, -0.0899, 0.7561), (("L2-0.2", "L2+0.6"), 0.4, (-0.2953, -0.0509, 0.7705))),
+    "condyloid": (0.6, (-0.2477, -0.0527, 0.7768), (("L2-0.2", "L2+0.6"), 0.3, (-0.2885, -0.0499, 0.783))),
     "saddle": (1.09, (-0.29, -0.0622, 0.7289), (("L3-0.3", "L3+0.6"), 0.6, (-0.287, -0.0685, 0.8136))),
     "plane": (0.71, (0.0, 0.0593, 1.054), None)}  # (the whole lower back throughout: no push, the slide is too small to show)
 for _n, (_z, _p, _push) in CAMS.items():
@@ -221,7 +222,7 @@ FLASH = {"hinge": (0.75, 0.16, [0.1, 1.1]), "saddle": (1.6, 0.44, [0.9, 1.9]), "
          "pivot": (0.6, 0.05, [0.4, 1.4])}  # (close on each joint, moving from its first frame; the shot's "focus" is the joint)
 CHART_CAM = {  # (PR #273) each grid cell framed on its joint, the amber large
     "ball": (0.9, (-0.135, 0.0, 0.778)), "hinge": (0.6, (-0.2125, -0.221, 1.0328)), "pivot": (0.45, (-0.225, 0.03, 1.0)),
-    "condyloid": (1.0, (-0.2953, -0.0629, 0.761)), "saddle": (1.4, (-0.29, -0.04, 0.747)), "plane": (0.71, (0.0, 0.0593, 1.061))}
+    "condyloid": (0.7, (-0.2817, -0.0527, 0.7768)), "saddle": (1.4, (-0.29, -0.04, 0.747)), "plane": (0.71, (0.0, 0.0593, 1.061))}
 # (recognisable at phone size: the whole pelvis and thigh, the arm and hand, the whole hand, the lower back)
 for _n, (_z, _f) in CHART_CAM.items():
     SHOWS[_n]["chart_cam"] = {"zoom": _z, "focus": xyz(_f)}
