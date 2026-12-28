@@ -5101,17 +5101,18 @@
   {
     "slot": "2026-12-30T16:00:00-05:00",
     "day": 302,
-    "id": "fmt-diagnose-37",
+    "id": "fmt-types-101",
     "organ": null,
-    "title": "Diagnose this",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-1600-fmt-diagnose-37.mp4",
-    "video_seconds": 40.23,
+    "title": "Radial vs ulnar deviation: 6 hand moves you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-1600-fmt-types-101.mp4",
+    "video_seconds": 70.53,
     "buffer": {
       "tiktok": "6b32ef3e6e77178542f9b4e7"
     },
     "kind": "formats",
-    "format": "diagnose",
-    "music": "ambient-3",
-    "hot": "diagnose"
+    "format": "types",
+    "music": "lofi-2",
+    "promoted": "2026-12-28",
+    "replaced": "fmt-diagnose-37"
   }
 ]
