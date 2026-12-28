@@ -76,6 +76,10 @@ as before, tests/fixtures/types_timelines.json):
            whip out or in (the type segments are marked "cut", plan() leaves out the WHIP's time, the studio light
            changes on the cut, the whoosh lands on it, no motion blur crosses it), each step's first caption shows
            from the cut ("from"), before its line is said, and no caption outlasts its step ("until"). Pair it with "outro_seconds": 0 for a straight cut into the closing chart.
+           The outro's last line (the send line) stays up from when it is said to the last frame. A type's
+           "line_min" (seconds, quick_cuts only; the 182 review: slower moves, each holding its finished pose) starts
+           each of its lines at least that long after the one before and holds the step that long after its last
+           line starts, so a move keyed from its line has finished before the next line or the cut.
 "stage" (Dec 20, 2026, fmt-types-144's warm look; parts scene): {"key", "fill", "rim", "world", "exposure", "look",
            "key_rgb", "fill_rgb", "rim_rgb", "world_rgb"}: the 3D studio's light strengths, exposure and AgX look, and
            the colours (linear RGB 0-1) of its three lights and the ambient world (render/types_scene.py "stage
@@ -343,8 +347,12 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
             at = say(at) + gap
             if pause and j + 1 == ty.get("switch_line", 1):
                 at += pause
+            if cut and ty.get("line_min"):  # (182 review: the move keyed from this line finishes and holds first)
+                at = max(at, starts[-1] + ty["line_min"])
         seg_end = max(t + TYPE_MIN, at - gap + ty.get("tail", tail) + (0.0 if cut else WHIP))  # a type can hold longer (fmt-types-50's #1)
         if cut:
+            if ty.get("line_min"):
+                seg_end = max(seg_end, starts[-1] + ty["line_min"])
             seg_end = round(seg_end * FPS) / FPS
         if on_shot and i == len(q["types"]) - 1:  # "end_on_shot": the outro over the last shot, which holds to the end
             for _ in q["outro"]:
@@ -380,6 +388,8 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
     for _ in q["outro"]:  # the comment question, then who to send it to
         end = say(end + gap)
     segs.append({"kind": "grid", "start": t, "end": end + q["end_seconds"] if "end_seconds" in q else max(t + 4.0, end + 1.6)})
+    if q.get("quick_cuts") and q["outro"]:  # (182 review: the send line stays up to the last frame)
+        cues[-1]["until"] = segs[-1]["end"] + 1.0
     assert k == len(q["script"]), "every script line is said once"
     return segs, cues, segs[-1]["end"]
 

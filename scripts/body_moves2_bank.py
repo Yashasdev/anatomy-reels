@@ -31,6 +31,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from anatomy.types import NUMBER_PH  # noqa: E402
 
 GO, HOLD = 0.15, 1.0  # each move starts this long after its line starts and takes this long, then holds
+SLOW = 1.7  # fmt-types-182's jaw, spine and thumb moves (the 182 review: slower than HOLD, the grid's spare
+# seconds given to the moves; the blades take BLADE_HOLD)
+POSE = 0.3  # each finished pose held this long before the next line or the cut (plan()'s "line_min")
 
 
 def nth(i, of):
@@ -64,8 +67,8 @@ JAW_FRAME = [[-0.08, -0.1, 1.49], [0.08, 0.06, 1.67]]
 
 def jaw_step(rest, a, b, orient, focus, zoom):
     return amber({"model": "jaw_mm", "parts": [*[b for b in SKULL_B if b != "Hyoid bone"], *JAW], "orient": list(orient), "frame": JAW_FRAME,
-                  "moves": paired_moves(jaw_moves, rest, a, b), "pin": pt("Mandible", [0.5, 0.0, 0.2]),
-                  "focus": xyz(focus), "zoom": zoom, "chart_t": GO + HOLD, "clear_parts": ["Mandible"]}, ["Mandible"])
+                  "moves": paired_moves(jaw_moves, rest, a, b, SLOW), "pin": pt("Mandible", [0.5, 0.0, 0.2]),
+                  "focus": xyz(focus), "zoom": zoom, "chart_t": GO + SLOW, "clear_parts": ["Mandible"]}, ["Mandible"])
 
 
 JAW_OPEN = jaw_step(SHUT, OPEN, SHUT, view(30, -4), (-0.01, -0.06, 1.53), 0.62)    # a three-quarter front view: the mouth opens
@@ -78,7 +81,8 @@ JAW_FWD = jaw_step(SHUT, FWD_J, SHUT, view(90, 5), (-0.03, -0.04, 1.55), 0.85)  
 # 35 deg forward-back in all (Kenhub, GPnotebook). fmt-types-174/175's stops (18/-8, 24/-10) were kept small for their
 # muscles (the rhomboid minor met the blade); 182 shows no muscles. Local stops, so 174/175 render as before.
 ELEV2, DEPR2, PROT2, RETR2 = {"elev": 30}, {"elev": -10}, {"prot": 20}, {"prot": -14}
-BLADE_HOLD = 1.4  # each blade move takes this long (the jaw, spine and thumb take HOLD)
+BLADE_HOLD = 2.4  # each blade move takes this long (the jaw, spine and thumb take SLOW): the 182 review, the blade
+# moves (the muted helpers' hardest) slowest (1.4 s before)
 CRANIUM = {"Occipital bone", "Parietal bone.l", "Parietal bone.r", "Temporal bone.l", "Temporal bone.r"}  # left out
 # of the blade steps (the 182 review): from behind, the skull cap sat over the ANATOMY ACE mark for the whole step, and
 # framing it below the mark shrank the blade, the muted test's weakest clip; the neck (C1 up) still shows which way is up
@@ -111,8 +115,8 @@ def spine_step(axis, shares, a, b, orient, zoom):
         return spine_moves(TRUNK_ROWS, TRUNK_JOINTS, shares, axis, stops)[0]
     rows = ["Sacrum", "Coccyx", "Hip bone.r", "Hip bone.l", *[x for row in TRUNK_ROWS for x in row]]
     return amber({"model": "trunk_mm", "parts": rows, "orient": list(orient), "frame": [[-0.14, -0.13, 0.80], [0.14, 0.1, 1.64]],
-                  "moves": paired_moves(build, 0, a, b), "pin": xyz((-0.05, 0.05, 0.98)), "focus": xyz((0, 0, 1.13)),
-                  "zoom": zoom, "chart_t": GO + HOLD, "clear_parts": ["Sacrum", "Hip bone.r", "Hip bone.l",  # (the ribs turn
+                  "moves": paired_moves(build, 0, a, b, SLOW), "pin": xyz((-0.05, 0.05, 0.98)), "focus": xyz((0, 0, 1.13)),
+                  "zoom": zoom, "chart_t": GO + SLOW, "clear_parts": ["Sacrum", "Hip bone.r", "Hip bone.l",  # (the ribs turn
                                                                    *[x for row in TRUNK_ROWS for x in row]]},  # and lean too)
                  VERTEBRAE)
 
@@ -125,9 +129,9 @@ SPINE_TURN = spine_step(LEFT, TRUNK_TURN, 30, -30, view(0, 35), 1.6)  # from the
 # ---------------------------------------------------------------------------------------------------- the thumb
 THUMB_STEP = amber({"model": "arm_mm", "parts": [*FOREARM, *HAND_ONLY], "orient": list(view(25, 8)),
                     "frame": [[-0.36, -0.13, 0.68], [-0.19, 0.01, 0.88]],
-                    "moves": paired_moves(lambda s: thumb_moves(s, THUMB + PINKY), T_REST, OPP, T_REST),
+                    "moves": paired_moves(lambda s: thumb_moves(s, THUMB + PINKY), T_REST, OPP, T_REST, SLOW),
                     "pin": pt("Distal phalanx of first finger of hand.r", [0.5, 0.5, 0.3]),
-                    "focus": xyz((-0.282, -0.045, 0.79)), "zoom": 0.85, "chart_t": GO + HOLD, "clear_parts": HAND_ONLY},
+                    "focus": xyz((-0.282, -0.045, 0.79)), "zoom": 0.85, "chart_t": GO + SLOW, "clear_parts": HAND_ONLY},
                    THUMB)
 
 # ---------------------------------------------------------------------------------------------------- the item
@@ -137,8 +141,9 @@ SHOWS = {"jaw_open": JAW_OPEN, "jaw_fwd": JAW_FWD, "blade_up": BLADE_UP, "blade_
 # as big as the first (the push-in shrank the spine's), the model low with its step tag in the clear space above it
 # and the ANATOMY ACE mark clear (the 182 review): [zoom, turn, body point]
 CAMS = {"jaw_open": (1.04, 0, (-0.01, -0.03, 1.6095)), "jaw_fwd": (1.29, 0, (-0.03, 0.0, 1.624)),
-        "blade_up": (1.12, 0, (-0.08, 0.06, 1.404)), "blade_fwd": (0.92, 0, (-0.1, 0.04, 1.354)),  # (blade_fwd 0.04
-        # lower, so the shot sits ~70 px higher: the arm bone's end off the captions, the render review)
+        "blade_up": (1.12, 0, (-0.08, 0.06, 1.404)), "blade_fwd": (0.92, 0, (-0.1, 0.04, 1.368)),  # (blade_fwd 0.026
+        # lower, so the shot sits ~45 px higher: the arm bone's end off the captions, the render review; 0.04, ~70 px,
+        # put the top of the neck on the ANATOMY ACE mark: pointer_check's "logo" box)
         "spine_side": (1.5, 0, (0.0, 0.0, 1.178)), "spine_turn": (1.2, 0, (0.0, 0.0, 1.211)),
         "thumb": (0.92, 0, (-0.266, -0.045, 0.807))}  # (each moving part's whole range stays above the caption band,
 # so "caption_clear" never has to lift the shot: its lift, eased per shot, ate most of the shrug and the jaw's drop)
@@ -219,7 +224,8 @@ ITEM = {
     "hook_caption_y": 1470, "caption_y": 1470,  # (every caption low: the model sits lower, its tag above it)
     "tags_off_model": True, "no_leaders": True, "grid_title_clear_mark": True,  # (the 182 review: the amber part is
     # what moves, so a leader only crossed the model; the grid title touched the ANATOMY ACE mark)
-    "types": [{**t, "label2": SECOND[t["name"]], **({"chart_keep": CHART_KEEP[t["name"]]} if t["name"] in CHART_KEEP else {}),
+    "types": [{**t, "label2": SECOND[t["name"]], "line_min": GO + (BLADE_HOLD if t["name"].startswith("blade") else SLOW) + POSE,
+               **({"chart_keep": CHART_KEEP[t["name"]]} if t["name"] in CHART_KEEP else {}),
                **({"chart_rotate": 180} if t["name"] == "thumb" else {})}  # (the hand hangs fingers down: turned
               # over in the grid, so keeping the picture's top keeps the hand, not the forearm)
               for t in types_of(CHART, LINES, SHOWS, PLACES)],
@@ -232,9 +238,9 @@ ITEM = {
     "caption_second": "Protraction/retraction and elevation/depression work on the jaw AND the shoulder blade. Plus "
                       "lateral flexion, rotation and reposition. All from OpenStax A&P 9.5.",
     "quick_cuts": True,  # (the render review: straight cuts between steps, no blank whip, each caption up with its shot)
-    **TAIL, "outro_seconds": 0.0, "end_seconds": 6.3}  # (after TAIL's 1.2: the study sheet held 5.1 s longer; no pull
-# back into a speck before it: a straight cut, its 0.64 s given to the sheet's hold, and the straight cuts' 1.9 s too, so
-# the value video stays over the studio's 45 s: the render at 4.45 came out 43.8 s)
+    **TAIL, "outro_seconds": 0.0, "end_seconds": 2.6}  # (no pull back into a speck before the study sheet: a straight
+# cut. The sheet ~6 s, the send line up to the last frame; the 182 review gave its spare seconds to slower moves, each
+# holding its finished pose (SLOW, BLADE_HOLD, POSE), so the value video stays over the studio's 45 s)
 
 _thumb = next(t for t in ITEM["types"] if t["name"] == "thumb")
 ITEM["hook_shows"] = {"thumb_hook": {"label": _thumb["label"], "show": THUMB_HOOK, "sound": _thumb.get("sound", "none"),

@@ -49,6 +49,7 @@ LAST_CAPDOTS: list[dict] = []
 CAP_MARGIN, CAP_LEAD = 6, 20  # px round the subtitle's text box; how much of a leader's end must stay off it
 SAFE = (60, 1020, 200, 1280)  # where a dot may sit on the 1080 x 1920 frame (off the edges, above the captions)
 WATERMARK = (95, 0, 215, 318)  # the ANATOMY ACE mark's hairline and name (anatomy/types.py watermark), with a margin
+LOGO_S = 0.5  # "quick_cuts": the longest a step's model may cover the mark (box "logo") before it fails
 CHECK = r'''
 # --- pointer check (anatomy/pointer_check.py): replaces the render
 import json as _json
@@ -392,7 +393,8 @@ for (_show, _text, _j), _c in _cands.items():
 # moving hand, say) and its lit muscles. Two or more grid points on the subject fail. An item with "tags_off_model"
 # (fmt-types-182 review) counts any of the show's meshes under its step tags, its hook title, its hook subtitle and (the
 # 182 render review: the hanging arm bone ran behind "Same words as your jaw") every step caption (each text box plus
-# CAP_MARGIN, while it shows), not just the subject.
+# CAP_MARGIN, while it shows), not just the subject; with "quick_cuts" also the ANATOMY ACE mark's box ("logo") over
+# every step, which a step's model may pass for LOGO_S at most (the 182 review: the neck sat on it for a whole step).
 _boxes = []
 _B = spec.get("boxes")
 if _B:
@@ -443,7 +445,7 @@ if _B:
                         _sx, _sy = _bx[0] + (_bx[2] - _bx[0]) * _u, _bx[1] + (_bx[3] - _bx[1]) * _v
                         _q = Vector((_fx0 + (_fx1 - _fx0) * _sx / 1080, _fy1 - (_fy1 - _fy0) * _sy / 1920, _vf[0].z))
                         _h = _cast(_dg, _origin, cam.matrix_world @ _q, _ghost)
-                        if _h is not None and (_h in _subj_o or (_B.get("labels_any") and _text in (_tag, "hook title", "hook subtitle", "step caption")
+                        if _h is not None and (_h in _subj_o or (_B.get("labels_any") and _text in (_tag, "hook title", "hook subtitle", "step caption", "logo")
                                                                  and _h in _by_obj)):
                             _on.append(_by_obj.get(_h, _h.name))  # ("tags_off_model": a step tag or the hook title on
                             # any of the model fails)
@@ -674,6 +676,11 @@ def box_spec(q: dict, segs: list[dict], cues: list[dict] | None = None, lines: l
             b = caption_box(c["text"], q.get("caption_y", T.CAPTION_Y))
             out["captions"].append({"text": "step caption", "frames": [int(x * T.FPS) for x in T.cue_window(c, lines)],
                                     "box": [b[0] - CAP_MARGIN, b[1] - CAP_MARGIN, b[2] + CAP_MARGIN, b[3] + CAP_MARGIN]})
+        if q.get("quick_cuts"):  # (the 182 review: lifted ~70 px, the top of the neck sat on the ANATOMY ACE mark for
+            for g in segs:       # the whole step) the mark's box, its margin included, over every step
+                if g["kind"] == "type":
+                    out["captions"].append({"text": "logo", "frames": [int(round(g["start"] * T.FPS)),
+                                                                       int(round(g["end"] * T.FPS))], "box": list(WATERMARK)})
     for t in q["types"]:
         if t.get("label_place"):
             (ex, ey), side = t["label_place"]
@@ -848,6 +855,15 @@ def main(args: list[str]) -> int:
         if not crossings:
             print(f"ok   {qid} no pointer line crosses another label")
         seen_b = set()
+        brief = {}  # a step may pass over the mark for up to LOGO_S (the box check samples every 6th frame)
+        for b in LAST_BOXES:
+            if b["box"] == "logo":
+                brief.setdefault(b["show"], []).append(b)
+        for show, bs in brief.items():
+            if len(bs) * 6 / T.FPS <= LOGO_S:
+                LAST_BOXES[:] = [b for b in LAST_BOXES if (b["show"], b["box"]) != (show, "logo")]
+                print(f"ok   {qid} {bs[0]['frame'] / T.FPS:6.2f}s {show:12s} passes the ANATOMY ACE mark for "
+                      f"{len(bs)} sampled frame(s), under {LOGO_S} s")
         for b in LAST_BOXES:  # (one line per box and show: its first frame on the subject, and how many it covered)
             key = (b["show"], b["box"])
             bad += key not in seen_b
