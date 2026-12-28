@@ -4999,19 +4999,20 @@
   {
     "slot": "2026-12-29T12:30:00-05:00",
     "day": 296,
-    "id": "fmt-diagnose-37",
+    "id": "fmt-types-161",
     "organ": null,
-    "title": "Diagnose this",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-1230-fmt-diagnose-37.mp4",
-    "video_seconds": 40.23,
+    "title": "Why you shouldn't pop a blister",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-1230-fmt-types-161.mp4",
+    "video_seconds": 46.9,
     "buffer": {
       "instagram": "6b32da4426472f34b8899d46",
       "tiktok": "6b32da45b3ada339868d5298"
     },
     "kind": "formats",
-    "format": "diagnose",
-    "music": "ambient-3",
-    "hot": "diagnose"
+    "format": "types",
+    "music": "ambient-1",
+    "promoted": "2026-12-28",
+    "replaced": "fmt-diagnose-37"
   },
   {
     "slot": "2026-12-29T16:00:00-05:00",
@@ -5046,51 +5047,55 @@
   {
     "slot": "2026-12-29T20:00:00-05:00",
     "day": 299,
-    "id": "fmt-diagnose-41",
+    "id": "fmt-types-154",
     "organ": null,
-    "title": "Diagnose this",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-2000-fmt-diagnose-41.mp4",
-    "video_seconds": 36.0,
+    "title": "Top 5 sports hardest on your ankles (our ranking)",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-2000-fmt-types-154.mp4",
+    "video_seconds": 73.5,
     "buffer": {
       "instagram": "6b32da4b342c77b88158dbc2",
       "tiktok": "6b32da4b26472f34b8899d92"
     },
     "kind": "formats",
-    "format": "diagnose",
-    "music": "house-1"
+    "format": "types",
+    "music": "ambient-3",
+    "promoted": "2026-12-28",
+    "replaced": "fmt-diagnose-41"
   },
   {
     "slot": "2026-12-30T09:30:00-05:00",
     "day": 300,
-    "id": "fmt-types-75",
+    "id": "fmt-types-168",
     "organ": null,
-    "title": "Atrium vs ventricle: 7 heart ideas you'll never mix up again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-0930-fmt-types-75.mp4",
-    "video_seconds": 72.07,
+    "title": "4 basic elbow moves, and a main muscle behind each",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-0930-fmt-types-168.mp4",
+    "video_seconds": 46.33,
     "buffer": {
       "instagram": "6b32da4e9efd29bb474084b0",
       "tiktok": "6b32da4efc98c37142582aff"
     },
     "kind": "formats",
     "format": "types",
-    "music": "lofi-4",
-    "hot": "types"
+    "music": "lofi-3",
+    "promoted": "2026-12-28",
+    "replaced": "fmt-types-75"
   },
   {
     "slot": "2026-12-30T12:30:00-05:00",
     "day": 301,
-    "id": "fmt-diagnose-42",
+    "id": "fmt-types-159",
     "organ": null,
-    "title": "Diagnose this",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-1230-fmt-diagnose-42.mp4",
-    "video_seconds": 33.43,
+    "title": "What happens inside your knee when you tear your ACL",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-1230-fmt-types-159.mp4",
+    "video_seconds": 49.37,
     "buffer": {
       "instagram": "6b32da51bea32627000aaa60",
       "tiktok": "6b32da5261da62bb5d37dfa6"
     },
     "kind": "formats",
-    "format": "diagnose",
-    "music": "house-2",
-    "hot": "diagnose"
+    "format": "types",
+    "music": "ambient-1",
+    "promoted": "2026-12-28",
+    "replaced": "fmt-diagnose-42"
   }
 ]
