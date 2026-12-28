@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T21:51:54+00:00",
+ "generated_at": "2026-12-28T21:53:32+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/52393202739",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -10,8 +10,8 @@
  ],
  "per_day": 5,
  "unused": 57,
- "total": 352,
- "posted": 295,
+ "total": 358,
+ "posted": 301,
  "ramp": [
   [
    0,
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 159
+   "posted": 165
   }
  },
  "banks": {
@@ -116,7 +116,7 @@
    ],
    "date": "2026-12-28",
    "until": "2027-01-01",
-   "left": 57,
+   "left": 55,
    "make_more": false
   },
   {
@@ -130,7 +130,7 @@
    ],
    "date": "2026-12-27",
    "until": "2026-12-31",
-   "left": 11,
+   "left": 7,
    "make_more": false
   },
   {
@@ -149,100 +149,6 @@
   }
  ],
  "posts": [
-  {
-   "slot": "2026-12-23T12:30:00-05:00",
-   "day": 266,
-   "id": "dd-words-vessels",
-   "organ": null,
-   "title": "Medical words are LEGO: blood vessels",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-1230-dd-words-vessels.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-23T16:00:00-05:00",
-   "day": 267,
-   "id": "fmt-diagnose-32",
-   "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-1600-fmt-diagnose-32.mp4",
-   "platforms": [
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-12-23T18:00:00-05:00",
-   "day": 268,
-   "id": "fmt-types-61",
-   "organ": null,
-   "title": "Sagittal vs coronal: 6 plane tricks you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-1800-fmt-types-61.mp4",
-   "platforms": [
-    "tiktok"
-   ],
-   "sent": [
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-23T20:00:00-05:00",
-   "day": 269,
-   "id": "fmt-types-138",
-   "organ": null,
-   "title": "Top 5 most painful ligaments to tear (our ranking)",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-23-2000-fmt-types-138.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-24T09:30:00-05:00",
-   "day": 270,
-   "id": "fmt-types-162",
-   "organ": null,
-   "title": "6 basic movements of your hip, and a main muscle behind each",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-24-0930-fmt-types-162.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-24T12:30:00-05:00",
-   "day": 271,
-   "id": "fmt-types-156",
-   "organ": null,
-   "title": "Build a human hand from scratch",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-24-1230-fmt-types-156.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
   {
    "slot": "2026-12-24T16:00:00-05:00",
    "day": 272,
@@ -606,6 +512,82 @@
     "instagram",
     "tiktok",
     "youtube"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-29T12:30:00-05:00",
+   "day": 296,
+   "id": "fmt-diagnose-37",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-1230-fmt-diagnose-37.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-29T16:00:00-05:00",
+   "day": 297,
+   "id": "fmt-types-74",
+   "organ": null,
+   "title": "Cerebrum vs cerebellum: 7 brain parts you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-1600-fmt-types-74.mp4",
+   "platforms": [
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-29T18:00:00-05:00",
+   "day": 298,
+   "id": "fmt-diagnose-40",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-1800-fmt-diagnose-40.mp4",
+   "platforms": [
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-29T20:00:00-05:00",
+   "day": 299,
+   "id": "fmt-diagnose-41",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-2000-fmt-diagnose-41.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-30T09:30:00-05:00",
+   "day": 300,
+   "id": "fmt-types-75",
+   "organ": null,
+   "title": "Atrium vs ventricle: 7 heart ideas you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-0930-fmt-types-75.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-30T12:30:00-05:00",
+   "day": 301,
+   "id": "fmt-diagnose-42",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-1230-fmt-diagnose-42.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
    ],
    "sent": []
   }
