@@ -390,8 +390,9 @@ for (_show, _text, _j), _c in _cands.items():
 # ~0.2 s, rays on a 9 x 4 grid over the hook title (while it shows), each step's fixed yellow label (label_place, once
 # typed in) and each note's box (fully shown) report the subject they land on first: the show's "clear_parts" (the
 # moving hand, say) and its lit muscles. Two or more grid points on the subject fail. An item with "tags_off_model"
-# (fmt-types-182 review) counts any of the show's meshes under its step tags, its hook title and its hook subtitle (the
-# text box plus CAP_MARGIN), not just the subject.
+# (fmt-types-182 review) counts any of the show's meshes under its step tags, its hook title, its hook subtitle and (the
+# 182 render review: the hanging arm bone ran behind "Same words as your jaw") every step caption (each text box plus
+# CAP_MARGIN, while it shows), not just the subject.
 _boxes = []
 _B = spec.get("boxes")
 if _B:
@@ -442,7 +443,7 @@ if _B:
                         _sx, _sy = _bx[0] + (_bx[2] - _bx[0]) * _u, _bx[1] + (_bx[3] - _bx[1]) * _v
                         _q = Vector((_fx0 + (_fx1 - _fx0) * _sx / 1080, _fy1 - (_fy1 - _fy0) * _sy / 1920, _vf[0].z))
                         _h = _cast(_dg, _origin, cam.matrix_world @ _q, _ghost)
-                        if _h is not None and (_h in _subj_o or (_B.get("labels_any") and _text in (_tag, "hook title", "hook subtitle")
+                        if _h is not None and (_h in _subj_o or (_B.get("labels_any") and _text in (_tag, "hook title", "hook subtitle", "step caption")
                                                                  and _h in _by_obj)):
                             _on.append(_by_obj.get(_h, _h.name))  # ("tags_off_model": a step tag or the hook title on
                             # any of the model fails)
@@ -635,11 +636,12 @@ def zone_checks(q: dict) -> list[dict]:
     return out
 
 
-def box_spec(q: dict, segs: list[dict]) -> dict:
+def box_spec(q: dict, segs: list[dict], cues: list[dict] | None = None, lines: list | None = None) -> dict:
     """The boxes the "boxes" check casts over (1080 x 1920 units): the hook title while it shows, each step's yellow
     label where its "label_place" fixes it (from when it has typed in to the whip out; a label placed per render
     can't be known here; with its sign "icon" after it), the hook's sign icons ("hook_icons") and each note's box
-    ({text: [w, h]}, the size the note test measures)."""
+    ({text: [w, h]}, the size the note test measures). With "tags_off_model": the hook subtitle's box and, given the
+    narration's cues and lines, every step caption's box while it shows ("captions")."""
     d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
     out: dict = {"labels": {}, "notes": {}, "labels_any": bool(q.get("tags_off_model"))}
     if q.get("hook_title"):
@@ -665,6 +667,13 @@ def box_spec(q: dict, segs: list[dict]) -> dict:
         b = caption_box(T.shown(q["hook"]), y)
         out["captions"] = [{"text": "hook subtitle", "frames": [0, int(T.hook_end(segs) * T.FPS)],
                             "box": [b[0] - CAP_MARGIN, b[1] - CAP_MARGIN, b[2] + CAP_MARGIN, b[3] + CAP_MARGIN]}]
+        for c in (cues or []) if lines else []:  # every step caption too, while it shows (as types.build draws it)
+            sg = next((g for g in segs if g["start"] <= c["at"] < g["end"]), None)
+            if not sg or sg["kind"] != "type":
+                continue
+            b = caption_box(c["text"], q.get("caption_y", T.CAPTION_Y))
+            out["captions"].append({"text": "step caption", "frames": [int(x * T.FPS) for x in T.cue_window(c, lines)],
+                                    "box": [b[0] - CAP_MARGIN, b[1] - CAP_MARGIN, b[2] + CAP_MARGIN, b[3] + CAP_MARGIN]})
     for t in q["types"]:
         if t.get("label_place"):
             (ex, ey), side = t["label_place"]
@@ -704,7 +713,7 @@ def caption_dot_checks(q: dict, anchors: dict, segs: list[dict], cues: list[dict
     out, seen, boxes = [], set(), {}
     for k, a in sorted(anchors.items(), key=lambda kv: int(kv[0])):
         t = int(k) / T.FPS
-        cue = next((c for c in reversed(cues) if c["at"] - 0.05 <= t < c["at"] + lines[c["line"]][1] + 0.35), None)
+        cue = next((c for c in reversed(cues) if T.cue_window(c, lines)[0] <= t < T.cue_window(c, lines)[1]), None)
         sg = next((x for x in segs if x["start"] <= t < x["end"]), None)
         if not cue or not sg or sg["kind"] == "grid" or a.get("small"):
             continue
@@ -752,7 +761,7 @@ def check(q: dict, suggest: bool = False) -> tuple[list[dict], list[dict]]:
     spec["tag_h"] = T.TAG_SIZE * 1.1
     spec["overlap"] = OVERLAP[0]
     spec["whole"] = WHOLE[0]
-    spec["boxes"] = box_spec(q, segs)
+    spec["boxes"] = box_spec(q, segs, cues, lines)
     if PAD[0]:
         g = lambda b: [b[0] - PAD[0], b[1] - PAD[0], b[2] + PAD[0], b[3] + PAD[0]]  # noqa: E731
         bx = spec["boxes"]
