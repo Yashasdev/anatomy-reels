@@ -2016,11 +2016,14 @@ def test_caption_phrases_break_at_phrases_and_keep_the_row_count():
     d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     f = types.CAPTION(52)
     w = types.CAPTION_W
-    assert types.phrase_wrap(d, "4/4, from the front: turn your forearm in, toward your belly.", f, w) == \
-        ["4/4, from the front:", "turn your forearm in,", "toward your belly."]  # (wrap: "turn / your forearm in")
-    assert types.phrase_wrap(d, "Your supraspinatus, on top of the blade, helps start it.", f, w) == \
-        ["Your supraspinatus,", "on top of the blade,", "helps start it."]
-    assert types.phrase_wrap(d, "Of the 4, only your subscapularis muscle does this.", f, w)[-1].count(" ") >= 1
+    def ends(rows):  # how many row breaks fall after punctuation
+        return sum(r.endswith(types.PHRASE_END) for r in rows[:-1])
+    for text in ("4/4, from the front: turn your forearm in, toward your belly.",  # (wrap: "turn / your forearm in")
+                 "Your supraspinatus, on top of the blade, helps start it.",
+                 "Of the 4, only your subscapularis muscle does this."):  # (the exact rows depend on the font: CI's differ)
+        rows, greedy = types.phrase_wrap(d, text, f, w), types.wrap(d, text, f, w)
+        assert len(rows) == len(greedy) and ends(rows) >= ends(greedy), (rows, greedy)
+        assert len(rows) == 1 or " " in rows[-1], rows
     assert types.phrase_wrap(d, "That's your infraspinatus.", f, w) == ["That's your infraspinatus."]
     assert types.caption_rows_of(d, "Your supraspinatus, on top of the blade, helps start it.", f, w) == \
         types.wrap(d, "Your supraspinatus, on top of the blade, helps start it.", f, w)
