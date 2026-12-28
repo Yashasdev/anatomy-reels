@@ -402,7 +402,7 @@ def test_hook_shows_are_pills_with_labels_that_fit():
                 continue  # a copy of a type's shot (test_hook_copies_only_change_what_clears_the_captions)
             if h.get("trim"):  # Dec 28 (182 review: the forearm ran up behind the hook title): a type's shot with some
                 t = next(x for x in q["types"] if x["name"] == h["trim"])  # of its parts left out, framed for the hook
-                own = ("parts", "flash_zoom", "flash_drop", "steady_cam", "chart_t")
+                own = ("parts", "flash_zoom", "flash_drop", "steady_cam", "chart_t", "hook_q")
                 assert set(h["show"]["parts"]) < set(t["show"]["parts"]) and set(h["show"]["clear_parts"]) <= set(h["show"]["parts"])
                 assert {k: v for k, v in h["show"].items() if k not in own} == {k: v for k, v in t["show"].items() if k not in own}
                 assert h["label"] == t["label"] and n in q.get("flash_mystery", [n])

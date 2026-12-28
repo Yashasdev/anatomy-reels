@@ -1757,7 +1757,10 @@
       }
      },
      "flash_zoom": 1.45,
-     "flash_drop": 0.1
+     "flash_drop": 0.1,
+     "hook_q": {
+      "offset": [120, -40]
+     }
     },
     "label_place": [
      [150, 410],
@@ -3456,8 +3459,12 @@
       },
       "notes": []
      },
-     "flash_zoom": 1.6,
-     "flash_drop": 0.095
+     "flash_zoom": 1.05,
+     "flash_drop": 0.026,
+     "hook_q": {
+      "offset": [-80, 10],
+      "hold": true
+     }
     },
     "sound": "none",
     "trim": "thumb"

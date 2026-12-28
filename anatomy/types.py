@@ -67,7 +67,9 @@ as before, tests/fixtures/types_timelines.json):
            caption but the hook's and the grid's centred at this y instead of CAPTION_Y; the caption band, and so the
            subject's clearance limit, moves with it (caption_top). "no_leaders": the step tags draw their name and rule
            only, no ring or dotted leader to the part (the moving part is amber; a leader would cross the model).
-           "grid_title_clear_mark": a one-line closing-chart title that would touch the ANATOMY ACE mark shrinks
+           A show's "hook_q": {"offset": [dx, dy], "hold": bool}: in the hook montage its small name (the "?") sits
+           centred at the pin plus the offset, held where the pin was on the shot's first frame if "hold" (a thumb
+           tip crossing the palm would drag it over the other bones). "grid_title_clear_mark": a one-line closing-chart title that would touch the ANATOMY ACE mark shrinks
            until it clears it (title()).
 "stage" (Dec 20, 2026, fmt-types-144's warm look; parts scene): {"key", "fill", "rim", "world", "exposure", "look",
            "key_rgb", "fill_rgb", "rim_rgb", "world_rgb"}: the 3D studio's light strengths, exposure and AgX look, and
@@ -580,12 +582,15 @@ def note(img: Image.Image, n: dict, s: float) -> None:
     img.paste(layer, mask=layer)
 
 
-def small_label(img: Image.Image, pin, text: str, s: float, big: bool = False) -> None:
+def small_label(img: Image.Image, pin, text: str, s: float, big: bool = False, at=None) -> None:
+    """A hook montage's small name (or "?"): 40 px right of the pin, or centred on `at` (a show's "hook_q")."""
     d = ImageDraw.Draw(img)
     if big:  # the new items' hook montage: readable, outlined, inside the safe area
         f = LABEL(int(56 * s))
-        x = min(max(pin[0] + 40 * s, LABEL_X[0] * s), LABEL_X[1] * s - d.textlength(text, font=f))
-        d.text((x, min(max(pin[1], 300 * s), 1200 * s)), text, font=f, fill=YELLOW, anchor="lm",
+        x0 = pin[0] + 40 * s if at is None else at[0] - d.textlength(text, font=f) / 2
+        x = min(max(x0, LABEL_X[0] * s), LABEL_X[1] * s - d.textlength(text, font=f))
+        y = pin[1] if at is None else at[1]
+        d.text((x, min(max(y, 300 * s), 1200 * s)), text, font=f, fill=YELLOW, anchor="lm",
                stroke_width=max(2, int(4 * s)), stroke_fill=(12, 12, 14))
         return
     d.text((pin[0] + 40 * s, pin[1] - 4 * s), text, font=CAPTION(int(22 * s)), fill=(225, 228, 234), anchor="lm")
@@ -1464,6 +1469,9 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             (keep / "key.txt").write_text(key)
     anchors = {int(k): v for k, v in json.loads((work / "frames" / "anchors.json").read_text()).items()}
     labels = {t["name"]: t["label"] for t in q["types"]} | {n: h["label"] for n, h in q.get("hook_shows", {}).items()}
+    hook_q = {n: sh["hook_q"] for n, sh in [(t["name"], t["show"]) for t in q["types"]] +
+              [(n, h["show"]) for n, h in q.get("hook_shows", {}).items()] if sh.get("hook_q")}
+    q_first: dict = {}  # a held "hook_q": where its pin was on the shot's first frame
     labels2 = {t["name"]: t["label2"] for t in q["types"] if t.get("label2")}
     # "label_until" (Dec 27, fmt-types-179): a type's label fades out at that time (seconds after its event, or "L3-0.3")
     until_beats = beats(q, segs, cues, lines, every=True) if any(t.get("label_until") for t in q["types"]) else {}
@@ -1528,7 +1536,10 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
                 note(img, n, scale)
         elif a and a.get("small"):
             mystery = a["label"] in q.get("flash_mystery", [])  # the hook asks about it: no answer in second 1
-            small_label(img, a["xy"], "?" if mystery else labels[a["label"]], scale, big=q.get("scene") in PARTS_LIKE)
+            hq = hook_q.get(a["label"])  # (a show's "hook_q", fmt-types-182: the "?" off the bones, at the moving tip)
+            p0 = q_first.setdefault(a["label"], a["xy"]) if hq and hq.get("hold") else a["xy"]
+            at = (p0[0] + hq["offset"][0] * scale, p0[1] + hq["offset"][1] * scale) if hq else None
+            small_label(img, a["xy"], "?" if mystery else labels[a["label"]], scale, big=q.get("scene") in PARTS_LIKE, at=at)
         elif a:
             crack = sg["start"] + 0.45
             fade = 1.0 if sg.get("hold") else min(1.0, max(0.0, (sg["end"] - 0.12 - t) / 0.25))  # a held shot keeps its label

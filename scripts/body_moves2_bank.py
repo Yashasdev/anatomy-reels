@@ -145,7 +145,10 @@ for _n, (_z, _f) in FLASH_FRAME.items():  # in the hook montage: wider and lower
     SHOWS[_n].update(flash_zoom=_z, flash_drop=_f)  # (the first stills: the title sat on the clavicle, spine and hand)
 # The hook's thumb shot: the hand from the wrist down (the forearm ran straight up behind the whole title)
 THUMB_HOOK = {**{k: v for k, v in THUMB_STEP.items() if k not in ("steady_cam", "chart_t")},
-              "parts": list(HAND_ONLY), "flash_zoom": 1.6, "flash_drop": 0.095}
+              "parts": list(HAND_ONLY), "flash_zoom": 1.05, "flash_drop": 0.026,  # (the hand ~700 px: the review)
+              "hook_q": {"offset": [-80, 10], "hold": True}}  # the "?" beside the thumb tip where the shot starts, in
+# the clear space left of the hand (riding the tip, it crossed the palm onto the other bones)
+SHOWS["spine_side"]["hook_q"] = {"offset": [120, -40]}  # the "?" right of the spine, off the hip bone
 PH = {"pro": "[protraction](pɹoʊtɹˈækʃən)", "re": "[retraction](ɹɪtɹˈækʃən)", "dep": "[depression](dɪpɹˈɛʃən)",
       "elev": "[elevation](ˌɛlɪvˈeɪʃən)", "lat": "[lateral](lˈæɾɚɹəl)", "opp": "[opposition](ˌɑːpəzˈɪʃən)",
       "rep": "[reposition](ˌɹiːpəzˈɪʃən)"}
