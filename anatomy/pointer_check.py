@@ -870,6 +870,46 @@ def check(q: dict, suggest: bool = False) -> tuple[list[dict], list[dict]]:
     return hits, crossings
 
 
+# Step tags already approved on a tag over the model (Dec 28: the step tags were never box-checked before the
+# 184 build found the lookup bug; the main tab kept these videos as approved, none re-rendered). Exactly the hits
+# reported then, (id, step, tag): each prints KNOWN instead of FAIL; any other hit on these videos still fails, and
+# nothing from fmt-types-182 on may be listed (test_pointer_check_known_tags_are_old_and_exact).
+KNOWN_TAGS = {
+    ("fmt-types-170", "flexion", "1/6 FLEXION"), ("fmt-types-171", "pad", "5/6 PAD PINCH"),
+    ("fmt-types-172", "abduction", "1/6 ABDUCTION"), ("fmt-types-172", "adduction", "2/6 ADDUCTION"),
+    ("fmt-types-172", "internal", "4/6 INTERNAL"), ("fmt-types-172", "extension", "6/6 EXTENSION"),
+    ("fmt-types-173", "extension", "2/5 EXTENSION"), ("fmt-types-173", "opposition", "5/5 OPPOSITION"),
+    ("fmt-types-174", "elevation", "1/6 ELEVATION"),
+    ("fmt-types-175", "depression", "1/5 DEPRESSION"), ("fmt-types-175", "elevation", "2/5 ELEVATION"),
+    ("fmt-types-175", "retrusion", "4/5 RETRUSION"),
+    ("fmt-types-176", "abduction", "3/4 ABDUCTION"), ("fmt-types-176", "adduction", "4/4 ADDUCTION"),
+    ("fmt-types-177", "start", "1/4 FIRST 15°"), ("fmt-types-177", "deltoid", "2/4 TO 90°"),
+    ("fmt-types-177", "blade", "3/4 BLADE TURNS"), ("fmt-types-177", "overhead", "4/4 OVERHEAD"),
+    ("fmt-types-178", "neck", "1/4 C1-C7"), ("fmt-types-178", "chest", "2/4 T1-T12"),
+    ("fmt-types-178", "low", "3/4 L1-L5"), ("fmt-types-178", "base", "4/4 BASE OF SPINE"),
+    ("fmt-types-179", "fingers", "3/4 PHALANGES"), ("fmt-types-179", "forearm", "4/4 FOREARM"),
+    ("fmt-types-181", "paper", "2/4 PAPER"),
+}
+
+
+def box_lines(qid: str, boxes: list[dict]) -> tuple[list[str], int]:
+    """The boxes rule's report: one line per box and show (its first frame on the subject, and how many sampled
+    frames it covered), FAIL unless it is a KNOWN_TAGS hit; and how many failed."""
+    out, bad, seen = [], 0, set()
+    for b in boxes:
+        key = (b["show"], b["box"])
+        if key in seen:
+            continue
+        seen.add(key)
+        known = (qid, b["show"], b["box"]) in KNOWN_TAGS
+        bad += not known
+        n = sum((x["show"], x["box"]) == key for x in boxes)
+        out.append(f"{'KNOWN' if known else 'FAIL'} {qid} {b['frame'] / T.FPS:6.2f}s {b['show']:12s} "
+                   f"{b['box'].replace(chr(10), ' ')} sits on the part being shown: {b['points']} of 108 grid points on "
+                   f"{b['on']} (in {n} sampled frames)" + (" (approved before the tag check, Dec 28)" if known else ""))
+    return out, bad
+
+
 def main(args: list[str]) -> int:
     suggest = "--suggest" in args
     OVERLAP[0] = "--overlap" in args
@@ -900,7 +940,6 @@ def main(args: list[str]) -> int:
                   f"it names {z['zone']}")
         if not crossings:
             print(f"ok   {qid} no pointer line crosses another label")
-        seen_b = set()
         brief = {}  # a step may pass over the mark for up to LOGO_S (the box check samples every 6th frame)
         for b in LAST_BOXES:
             if b["box"] == "logo":
@@ -910,14 +949,10 @@ def main(args: list[str]) -> int:
                 LAST_BOXES[:] = [b for b in LAST_BOXES if (b["show"], b["box"]) != (show, "logo")]
                 print(f"ok   {qid} {bs[0]['frame'] / T.FPS:6.2f}s {show:12s} passes the ANATOMY ACE mark for "
                       f"{len(bs)} sampled frame(s), under {LOGO_S} s")
-        for b in LAST_BOXES:  # (one line per box and show: its first frame on the subject, and how many it covered)
-            key = (b["show"], b["box"])
-            bad += key not in seen_b
-            if key not in seen_b:
-                n = sum((x["show"], x["box"]) == key for x in LAST_BOXES)
-                print(f"FAIL {qid} {b['frame'] / T.FPS:6.2f}s {b['show']:12s} {b['box'].replace(chr(10), ' ')} sits on the part "
-                      f"being shown: {b['points']} of 108 grid points on {b['on']} (in {n} sampled frames)")
-            seen_b.add(key)
+        out_b, bad_b = box_lines(qid, LAST_BOXES)
+        bad += bad_b
+        for line in out_b:
+            print(line)
         if not LAST_BOXES:
             print(f"ok   {qid} no title or label sits on the part being shown")
         for c in LAST_CAPDOTS:

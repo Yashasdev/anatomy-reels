@@ -2235,3 +2235,24 @@ def test_pointer_check_boxes_find_each_step_tag():
     assert "_lb = _tag_of(_it, " in P.CHECK
     text = (ROOT / "render" / "types_scene.py").read_text()
     assert 'pins[k] = {"show": seg["name"]}' in text, "type pins carry the step's name as \"show\""
+
+
+def test_pointer_check_known_tags_are_old_and_exact():
+    """Dec 28 (the main tab, after the tag check's fix): the step tags the older approved videos sat on the model with
+    report as KNOWN, exactly those (id, step, tag); any other tag hit fails, on those videos too, and nothing from
+    fmt-types-182 on may be listed, so the check stays strict for every new video."""
+    from anatomy import pointer_check as P
+    by_id = {q["id"]: q for q in ITEMS}
+    for qid, step, tag in P.KNOWN_TAGS:
+        assert int(qid.rsplit("-", 1)[1]) < 182, qid
+        t = next(t for t in by_id[qid]["types"] if t["name"] == step)
+        assert t["label"] == tag, (qid, step)
+    hit = lambda show, box: {"frame": 90, "show": show, "box": box, "points": 12, "on": ["Scapula.r"]}  # noqa: E731
+    lines, bad = P.box_lines("fmt-types-178", [hit("neck", "1/4 C1-C7"), hit("neck", "1/4 C1-C7")])
+    assert bad == 0 and len(lines) == 1 and lines[0].startswith("KNOWN")
+    lines, bad = P.box_lines("fmt-types-178", [hit("neck", "hook title"), hit("chest", "step caption")])
+    assert bad == 2 and all(x.startswith("FAIL") for x in lines), "a new hit on a listed video still fails"
+    lines, bad = P.box_lines("fmt-types-183", [hit("supra", "1/4 SUPRASPINATUS")])
+    assert bad == 1 and lines[0].startswith("FAIL"), "182 on: every tag hit fails"
+    lines, bad = P.box_lines("fmt-types-182", [hit("neck", "1/4 C1-C7")])
+    assert bad == 1, "the list is per video"
