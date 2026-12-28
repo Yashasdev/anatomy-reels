@@ -2064,3 +2064,46 @@ def test_pointer_check_keeps_step_labels_and_count_tags_off_the_mark_and_each_ot
     apart = {"20": {"label": "neck", "xy": [540, 1500], "notes": [box("RADIUS", [260, 900], [400, 1100]),
                                                                    box("ULNA", [800, 900], [650, 1120])]}}
     assert pointer_check.layout_checks(q, apart) == []
+
+
+def test_hook_marks_are_checked_on_any_mesh_and_can_be_turned_off():
+    """Dec 28 (the 182 review: the hook's yellow "?" sat on the chin from 0 to ~0.5 s and on the shoulder blade from
+    ~1.0 to 1.4 s, and pointer_check passed it: no box covered the hook's small names at all). Now every hook mark
+    is a "hook mark" box in the boxes check, placed as types.small_label draws it and failing on ANY of the show's
+    meshes; "hook_marks": false (182 only) draws none, and every other item draws its marks as before."""
+    users = {q["id"] for q in ITEMS if "hook_marks" in q}
+    assert users == {"fmt-types-182"} and all(q["hook_marks"] is False for q in ITEMS if q["id"] in users)
+    src = inspect.getsource(types.build)
+    assert 'elif a and a.get("small") and q.get("hook_marks") is False:' in src
+    for q in PARTS_ITEMS:
+        if not q.get("flash"):
+            continue
+        marks = pointer_check.hook_marks(q)
+        if q["id"] in users:
+            assert marks == {}
+            continue
+        labels = {t["name"]: t["label"] for t in q["types"]} | {n: h["label"] for n, h in q.get("hook_shows", {}).items()}
+        want = {n for n in q["flash"] if n in q.get("flash_mystery", []) or labels.get(n)}
+        assert set(marks) == want, q["id"]
+    q182 = {**next(q for q in ITEMS if q["id"] == "fmt-types-182")}
+    q182.pop("hook_marks")  # 182 as it rendered with its "?": its chin and blade marks are both checked now
+    assert {"jaw_open", "blade_up"} <= set(pointer_check.hook_marks(q182))
+    segs, cues, _ = types.plan(q182, [(Path("x"), 2.2)] * len(q182["script"]))
+    assert set(pointer_check.box_spec(q182, segs, cues, [(Path("x"), 2.2)] * len(q182["script"]))["marks"]) >= {"jaw_open", "blade_up"}
+    assert '(_text == "hook mark" and _h in _by_obj)' in pointer_check.CHECK  # any mesh, not only the lit part
+    # the box sits where small_label draws: the drawn ink inside it, for both kinds and a "hook_q" place
+    for big, at in ((True, None), (True, (400.0, 700.0)), (False, None)):
+        img = Image.new("RGB", (1080, 1920))
+        pin = (500.0, 800.0)
+        types.small_label(img, pin, "?", 1.0, big=big, at=at)
+        ink = np.argwhere(np.asarray(img.convert("L")) > 0)
+        (y0, x0), (y1, x1) = ink.min(0), ink.max(0)
+        m = types.small_label_box("?", big)
+        if big:
+            x = pin[0] + 40 if at is None else at[0] - m["w"] / 2
+            x, y = min(max(x, 120), 960 - m["w"]), min(max(pin[1] if at is None else at[1], 300), 1200)
+        else:
+            x, y = pin[0] + 40, pin[1] - 4
+        box = [x + m["ink"][0], y + m["ink"][1], x + m["ink"][2], y + m["ink"][3]]
+        assert box[0] - 1 <= x0 and x1 <= box[2] + 1 and box[1] - 1 <= y0 and y1 <= box[3] + 1, (big, at, box, (x0, y0, x1, y1))
+        assert (box[2] - box[0]) * (box[3] - box[1]) <= 2.5 * (x1 - x0 + 1) * (y1 - y0 + 1)  # and not much bigger
