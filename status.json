@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-28T21:53:32+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/52393202739",
+ "generated_at": "2026-12-28T22:10:26+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/52396166632",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -116,7 +116,7 @@
    ],
    "date": "2026-12-28",
    "until": "2027-01-01",
-   "left": 55,
+   "left": 53,
    "make_more": false
   },
   {
@@ -130,7 +130,7 @@
    ],
    "date": "2026-12-27",
    "until": "2026-12-31",
-   "left": 7,
+   "left": 10,
    "make_more": false
   },
   {
@@ -518,10 +518,10 @@
   {
    "slot": "2026-12-29T12:30:00-05:00",
    "day": 296,
-   "id": "fmt-diagnose-37",
+   "id": "fmt-types-161",
    "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-1230-fmt-diagnose-37.mp4",
+   "title": "Why you shouldn't pop a blister",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-1230-fmt-types-161.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -555,10 +555,10 @@
   {
    "slot": "2026-12-29T20:00:00-05:00",
    "day": 299,
-   "id": "fmt-diagnose-41",
+   "id": "fmt-types-154",
    "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-2000-fmt-diagnose-41.mp4",
+   "title": "Top 5 sports hardest on your ankles (our ranking)",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-2000-fmt-types-154.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -568,10 +568,10 @@
   {
    "slot": "2026-12-30T09:30:00-05:00",
    "day": 300,
-   "id": "fmt-types-75",
+   "id": "fmt-types-168",
    "organ": null,
-   "title": "Atrium vs ventricle: 7 heart ideas you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-0930-fmt-types-75.mp4",
+   "title": "4 basic elbow moves, and a main muscle behind each",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-0930-fmt-types-168.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -581,10 +581,10 @@
   {
    "slot": "2026-12-30T12:30:00-05:00",
    "day": 301,
-   "id": "fmt-diagnose-42",
+   "id": "fmt-types-159",
    "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-1230-fmt-diagnose-42.mp4",
+   "title": "What happens inside your knee when you tear your ACL",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-1230-fmt-types-159.mp4",
    "platforms": [
     "instagram",
     "tiktok"
