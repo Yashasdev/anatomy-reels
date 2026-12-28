@@ -71,7 +71,7 @@ def sm(t, a, b):
 HIP, _, _, _ = limb("leg")
 PELVIS = ["Hip bone.r", "Hip bone.l", "Sacrum", "Coccyx"]  # (the whole pelvis, so the socket reads as part of it;
 # leg_mm has both hip bones, the sacrum and the coccyx)
-HIP_FLEX = [(0, 0), (0.15, 0), (0.85, 35), (1.15, 35), (1.8, 0), (3.3, 0), (4.0, 65), (9.0, 65)]  # then the thigh up and
+HIP_FLEX = [(0, 0), (0.15, 0), (0.85, 35), (1.15, 35), (1.8, 0), (3.0, 0), (3.6, 65), (9.0, 65)]  # then the thigh up and
 # held for the close-up on the name line: from the front and side the raised thigh points across the frame, not down
 # through the captions (65 with the knee straight: the straight-leg raise averages 40-85, Boyd 2012)
 HIP_ABD = [(0, 0), (1.85, 0), (2.4, 30), (2.7, 30), (3.25, 0)]
@@ -206,16 +206,18 @@ PLANE = lit({"model": "trunk_mm", "parts": LUMB, "orient": list(view(120, 8)),
 
 SHOWS = {"ball": BALL, "hinge": HINGE, "pivot": PIVOT, "condyloid": CONDYLOID, "saddle": SADDLE, "plane": PLANE}
 CAMS = {  # zoom, focus; the push on the name or payoff line: (t, zoom, focus)
-    "ball": (1.6, (-0.135, 0.0, 0.792), (("L2+0.5", "L2+1.2"), 1.35, (-0.116, 0.008, 0.936))),
+    "ball": (1.9, (-0.135, 0.0, 0.718), (("L2+1.1", "L2+1.2"), 1.5, (-0.116, 0.008, 0.946))),
     "hinge": (0.573, (-0.2125, -0.221, 1.0328), (("L2-0.1", "L2+0.5"), 0.2, (-0.2125, 0.0204, 1.0916), ("L3-0.4", "L3+0.1"))),
     "pivot": (0.66, (-0.2166, 0.03, 0.9464), (("L3-0.3", "L3+0.6"), 0.3, (-0.2345, 0.03, 1.07))),
     "condyloid": (0.75, (-0.2953, -0.0899, 0.7561), (("L2-0.2", "L2+0.6"), 0.4, (-0.2953, -0.0509, 0.7705))),
     "saddle": (1.09, (-0.29, -0.0622, 0.7289), (("L3-0.3", "L3+0.6"), 0.6, (-0.287, -0.0685, 0.8136))),
-    "plane": (0.71, (0.0, 0.0593, 1.061), None)}  # (the whole lower back throughout: no push, the slide is too small to show)
+    "plane": (0.71, (0.0, 0.0593, 1.054), None)}  # (the whole lower back throughout: no push, the slide is too small to show)
 for _n, (_z, _p, _push) in CAMS.items():
     steady(SHOWS[_n], _z, _p, _push)
+for _n in ("ball", "saddle"):  # (PR #275) a straight cut to the close-up: easing in swept the pelvis and the fingers
+    SHOWS[_n]["steady_cam"]["push"][0]["cut"] = True  # through the step tag for a frame
 # In the hook montage: wider and lower, each moving joint under the big title; mid-move from its first frame
-FLASH = {"hinge": (0.75, 0.16, [0.1, 1.1]), "saddle": (1.6, 0.44, [0.9, 1.9]), "ball": (1.6, 0.34, [0.15, 1.15]),
+FLASH = {"hinge": (0.75, 0.16, [0.1, 1.1]), "saddle": (1.6, 0.44, [0.9, 1.9]), "ball": (1.8, 0.34, [0.15, 1.15]),
          "pivot": (0.6, 0.05, [0.4, 1.4])}  # (close on each joint, moving from its first frame; the shot's "focus" is the joint)
 CHART_CAM = {  # (PR #273) each grid cell framed on its joint, the amber large
     "ball": (0.9, (-0.135, 0.0, 0.778)), "hinge": (0.6, (-0.2125, -0.221, 1.0328)), "pivot": (0.45, (-0.225, 0.03, 1.0)),

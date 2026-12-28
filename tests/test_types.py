@@ -1988,7 +1988,7 @@ def test_hook_cuts_and_steady_push_are_opt_in():
     # a push step's "cut" (Dec 28, 183's "all 4": behind, then a straight cut to the front) jumps at t0, unsmeared
     cutters = {q["id"] for q in PARTS_ITEMS for t in q["types"]
                if any(p.get("cut") for p in (t["show"].get("steady_cam") or {}).get("push", []))}
-    assert cutters <= {"fmt-types-183"}
+    assert cutters <= {"fmt-types-183", "fmt-types-184"}
     push = re.search(r"# --- steady push .*?# --- end steady push\n", text, re.S).group(0)
     assert "STEADY_CUTS = set()" in push and "STEADY_CUTS.add(k)" in push
     assert 'CUT_AT |= globals().get("STEADY_CUTS", set())' in blur
