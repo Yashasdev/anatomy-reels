@@ -1850,11 +1850,19 @@ def test_quick_cuts_are_opt_in_and_leave_no_blank_between_shots(tmp_path):
         lines = [(Path("x"), 2.2)] * len(q["script"])
         segs, cues, _ = types.plan(q, lines)
         old, old_cues, _ = types.plan({k: v for k, v in q.items() if k != "quick_cuts"}, lines)
+        no_min = {**q, "types": [{k: v for k, v in t.items() if k != "line_min"} for t in q["types"]]}
+        assert types.plan({k: v for k, v in no_min.items() if k != "quick_cuts"}, lines)[:2] == (old, old_cues)
         steps = [g for g in segs if g["kind"] == "type"]
         assert all(g["cut"] for g in steps) and not any(g.get("cut") for g in old)
-        for i, (g, o) in enumerate(zip(steps, [g for g in old if g["kind"] == "type"])):  # each step loses the whip
+        bare = [g for g in types.plan(no_min, lines)[0] if g["kind"] == "type"]
+        for i, (g, o) in enumerate(zip(bare, [g for g in old if g["kind"] == "type"])):  # each step loses the whip
             assert g["end"] - g["start"] == pytest.approx(max(types.TYPE_MIN, o["end"] - o["start"] - types.WHIP),
                                                           abs=1.01 / types.FPS)  # (each cut on a whole frame)
+        for g, t in zip(steps, q["types"]):  # "line_min" (the 182 review: slower moves, each finished pose held): each
+            at = [c["at"] for c in cues if g["start"] <= c["at"] < g["end"]]  # line that long after the one before,
+            assert len(at) == len(t["lines"])                                 # the cut that long after the last
+            assert all(b - a >= t["line_min"] - 1e-9 for a, b in zip(at, at[1:])) and g["end"] >= at[-1] + t["line_min"] - 1e-9
+        assert cues[-1]["until"] > segs[-1]["end"], "the send line stays up to the last frame"
         firsts = [c for c in cues if "from" in c]
         assert [c["from"] for c in firsts] == [g["start"] for g in steps] and not any("from" in c for c in old_cues)
         assert all(c["from"] < c["at"] for c in firsts)
@@ -1870,10 +1878,17 @@ def test_quick_cuts_are_opt_in_and_leave_no_blank_between_shots(tmp_path):
         from anatomy import pointer_check as P
         caps = [c for c in P.box_spec(q, segs, cues, lines)["captions"] if c["text"] == "step caption"]
         assert len(caps) == sum(len(t["lines"]) for t in q["types"])  # every step caption counted in the boxes rule
+        logo = [c for c in P.box_spec(q, segs, cues, lines)["captions"] if c["text"] == "logo"]  # and the mark, over
+        assert [c["frames"] for c in logo] == [[round(g["start"] * types.FPS), round(g["end"] * types.FPS)] for g in steps]
     for q in ITEMS:
         if q["id"] not in users and q.get("scene") in types.PARTS_LIKE:
             segs, cues, _ = types.plan(q, [(Path("x"), 2.2)] * len(q["script"]))
             assert not any(g.get("cut") for g in segs) and not any("from" in c or "until" in c for c in cues), q["id"]
+            assert not any("line_min" in t for t in q["types"]), q["id"]
+            if q.get("tags_off_model"):
+                from anatomy import pointer_check as P
+                assert not any(c["text"] == "logo" for c in P.box_spec(q, segs, cues, [(Path("x"), 2.2)] * len(q["script"]))
+                               .get("captions", [])), q["id"]
     src = (ROOT / "anatomy" / "types.py").read_text()
     assert "cue_window(c, lines)[0] <= t < cue_window(c, lines)[1]" in src and 'and not sg.get("cut"):' in src
     block = re.search(r"# --- steady cam .*?# --- end steady cam\n", (ROOT / "render" / "types_scene.py").read_text(), re.S)
