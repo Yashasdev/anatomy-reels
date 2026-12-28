@@ -82,6 +82,11 @@ as before, tests/fixtures/types_timelines.json):
            "line_min" (seconds, quick_cuts only; the 182 review: slower moves, each holding its finished pose) starts
            each of its lines at least that long after the one before and holds the step that long after its last
            line starts, so a move keyed from its line has finished before the next line or the cut.
+           "hook_cuts" (with "quick_cuts"; the 183 review: the hook's frames either side of a shot change smeared
+           with the camera's jump): the hook montage's shots cut straight on whole frames too. A step's "steady_cam"
+           "push": [{"t": [t0, t1], "zoom": z, "focus": point, "turn": deg}, ...] eases its one framing to each in turn
+           (seconds after the event or "L2-0.2"-style line times; a step without "zoom"/"focus"/"turn" goes back to
+           the steady framing's), held after (render/types_scene.py "steady push").
 "stage" (Dec 20, 2026, fmt-types-144's warm look; parts scene): {"key", "fill", "rim", "world", "exposure", "look",
            "key_rgb", "fill_rgb", "rim_rgb", "world_rgb"}: the 3D studio's light strengths, exposure and AgX look, and
            the colours (linear RGB 0-1) of its three lights and the ambient world (render/types_scene.py "stage
@@ -327,6 +332,8 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
         segs.append({"kind": "flash", "start": 0.0, "end": flash, "types": q["flash"]})
         if q.get("flash_close"):
             segs[-1]["close"] = True
+        if q.get("hook_cuts"):  # (fmt-types-183, with "quick_cuts": the montage's shots cut on whole frames, no smear)
+            segs[-1]["hook_cut"] = True
         if q.get("flash_single"):  # fmt-types-15: one shot, played at its own pace (the crack creeping across a bone)
             segs[-1]["single"] = True
         end = t if skip else say(max(flash + 0.15, t + 0.25))  # a hook longer than the montage finishes before the intro line
@@ -1319,6 +1326,8 @@ def timed(show: dict, beat: dict | None) -> dict:
         s["sounds"] = [[T(k[0])] + k[1:] for k in s["sounds"]]
     if "flash_window" in s:
         s["flash_window"] = [T(x) for x in s["flash_window"]]
+    for p in (s.get("steady_cam") or {}).get("push", []):  # Dec 28 (fmt-types-183): a steady push's step times
+        p["t"] = [T(x) for x in p["t"]]
     return s
 
 
@@ -1427,7 +1436,8 @@ def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int,
             spec["shows"][n] = {**spec["shows"][n], "organ": {**spec["shows"][n]["organ"], **b}}
         # (Dec 27, fmt-types-181: a show with nerve tubes gets its "L2"-style glow times turned into seconds too; 145's
         # one show already was, by its "sounds")
-        story = [t["name"] for t in q["types"] if any(k in t["show"] for k in STORY_KEYS) or t["show"].get("nerves")]
+        story = [t["name"] for t in q["types"] if any(k in t["show"] for k in STORY_KEYS) or t["show"].get("nerves")
+                 or (t["show"].get("steady_cam") or {}).get("push")]  # (Dec 28: a steady push's "L2"-style times)
         if story:  # Dec 17: a one-shot story's times, in seconds (opt-in: only shows with STORY_KEYS)
             every = beats(q, segs, cues, lines, every=True)
             for n in story:
@@ -1508,7 +1518,9 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- push .*?# --- end push\n\n", "", text, flags=re.S)
     if not any(sh.get("steady_cam") for sh in shows):  # Dec 28 (fmt-types-182): one framing for a whole shot
         text = re.sub(r"# --- steady cam .*?# --- end steady cam\n\n", "", text, flags=re.S)
-    if not any(sg.get("cut") for sg in segs):  # Dec 28 (fmt-types-182's "quick_cuts"): no blur across a cut
+    if not any((sh.get("steady_cam") or {}).get("push") for sh in shows):  # Dec 28 (fmt-types-183): a push-in
+        text = re.sub(r"# --- steady push .*?# --- end steady push\n\n", "", text, flags=re.S)
+    if not any(sg.get("cut") or sg.get("hook_cut") for sg in segs):  # Dec 28 (fmt-types-182's "quick_cuts"): no blur across a cut
         text = re.sub(r"# --- cut blur .*?# --- end cut blur\n\n", "", text, flags=re.S)
     if not any(sh.get("macro") for sh in shows):  # Dec 21 (fmt-types-144): the detailed close-ups and the flown camera
         for block in MACRO_BLOCKS:

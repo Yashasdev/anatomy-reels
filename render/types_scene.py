@@ -7043,6 +7043,42 @@ for seg in TL:
         pivots[k] = ang
 # --- end steady cam
 
+# --- steady push (Dec 28, 2026, fmt-types-183: the supraspinatus, small from the wide shot, shown large for its name
+# and its fact): a "steady_cam" with "push": [{"t": [t0, t1], "zoom": z, "focus": point, "turn": deg}, ...] eases,
+# from t0 to t1 (seconds after the event, or "L2-0.2"-style line times), from the framing it has to that one, held
+# after; a step without "zoom", "focus" or "turn" goes back to the steady framing's, so [in, out] pushes in and back
+# (a "turn" swings the assembly about the vertical, to see a part from another side). The cuts stay. anatomy/types.py leaves this block out of the 3D cache key when no "steady_cam" has "push".
+for seg in TL:
+    sh = SHOWN.get(seg.get("name"))
+    if seg["kind"] != "type" or "push" not in (sh.s["steady_cam"] if "steady_cam" in sh.s else {}):
+        continue
+    sc = sh.s["steady_cam"]
+    a, b = F(seg["start"]), F(seg["end"])
+    event = a + F(seg.get("crack", 0.45))
+    whip = F(0.27)
+    at = lambda p: sh.root_rest @ sh.point(p)[0]  # noqa: E731
+    z0, f0, r0 = sc["zoom"], at(sc["focus"]), sc.get("turn", 0.0)
+    steps = [(p["t"], p.get("zoom", z0), at(p["focus"]) if "focus" in p else f0, p.get("turn", r0)) for p in sc["push"]]
+    for k in range(a, b):
+        te = (k - event) / FPS
+        z, f, r = z0, f0, r0
+        for (t0, t1), pz, pf, pr in steps:
+            u = smooth(min(1.0, max(0.0, (te - t0) / max(1e-3, t1 - t0))))
+            if u <= 0:
+                break
+            z, f, r = z + (pz - z) * u, f.lerp(pf, u), r + (pr - r) * u
+        ang = math.radians(r)
+        rotz = Matrix.Rotation(ang, 4, "Z")
+        d = WIDE_D * z
+        slide = 0.0
+        if seg.get("whip_in", True) and k < a + whip and not seg.get("cut"):
+            slide = -1.3 * (1 - smooth((k - a) / whip)) ** 2
+        if k >= b - whip and not seg.get("cut"):
+            slide = 1.3 * smooth((k - (b - whip)) / whip) ** 2
+        cams[k] = look(aim(rotz @ f, d), d, slide)
+        pivots[k] = ang
+# --- end steady push
+
 # --- cam path (Dec 17, fmt-types-105 and 106: one-shot stories): a type whose show has "cam": [[t, zoom, turn,
 # [x, y, z]], ...] gets this camera for its whole shot instead of the push-in with a whip in and out: at each key (t:
 # seconds after the event) the camera is `zoom` times the wide shot's distance from the body point [x, y, z], the
@@ -7589,6 +7625,11 @@ for idb in (cam, cam.data):
 # side of a cut is smeared with the other. anatomy/types.py leaves this block out of the 3D cache key when no segment
 # is a "cut".
 CUT_AT = {F(s["start"]) for s in TL if s.get("cut")} | {F(s["end"]) for s in TL if s.get("cut")}
+for _s in TL:  # an item's "hook_cuts" (Dec 28, fmt-types-183): the hook montage's shots cut straight too (no smear)
+    if _s["kind"] == "flash" and _s.get("hook_cut"):
+        _n = 1 if _s.get("single") else len(_s["types"])
+        for _i in range(_n):
+            CUT_AT |= set(shot(_s, F(_s["start"]), F(_s["end"]), _i, _n))
 if CUT_AT:
     scene.render.motion_blur_position = "START"
     for idb in (cam, cam.data, pivot):
