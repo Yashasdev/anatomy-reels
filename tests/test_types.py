@@ -1858,6 +1858,7 @@ def test_quick_cuts_are_opt_in_and_leave_no_blank_between_shots(tmp_path):
         firsts = [c for c in cues if "from" in c]
         assert [c["from"] for c in firsts] == [g["start"] for g in steps] and not any("from" in c for c in old_cues)
         assert all(c["from"] < c["at"] for c in firsts)
+        assert all(a["end"] == b["start"] for a, b in zip(segs, segs[1:])), "back to back, the hook's end too"
         for g in steps:  # every cut on a whole frame, so the 3D shot and the 2D layer change together
             assert all(round(v * types.FPS) / types.FPS == v for v in (g["start"], g["end"]))
             k = round(g["start"] * types.FPS)  # the frame the 3D shot starts on is the 2D layer's first frame of it
