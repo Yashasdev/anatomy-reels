@@ -4822,7 +4822,10 @@
     "replaced": "fmt-types-67",
     "retried": {
       "youtube": "6b302d0b6a8dfd2bf7646d5b"
-    }
+    },
+    "gave_up": [
+      "youtube"
+    ]
   },
   {
     "slot": "2026-12-27T12:30:00-05:00",
@@ -4992,5 +4995,102 @@
     "music": "lofi-3",
     "promoted": "2026-12-27",
     "replaced": "fmt-types-74"
+  },
+  {
+    "slot": "2026-12-29T12:30:00-05:00",
+    "day": 296,
+    "id": "fmt-diagnose-37",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-1230-fmt-diagnose-37.mp4",
+    "video_seconds": 40.23,
+    "buffer": {
+      "instagram": "6b32da4426472f34b8899d46",
+      "tiktok": "6b32da45b3ada339868d5298"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "ambient-3",
+    "hot": "diagnose"
+  },
+  {
+    "slot": "2026-12-29T16:00:00-05:00",
+    "day": 297,
+    "id": "fmt-types-74",
+    "organ": null,
+    "title": "Cerebrum vs cerebellum: 7 brain parts you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-1600-fmt-types-74.mp4",
+    "video_seconds": 71.33,
+    "buffer": {
+      "tiktok": "6b32da47308dc3a0c64c0d75"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-3"
+  },
+  {
+    "slot": "2026-12-29T18:00:00-05:00",
+    "day": 298,
+    "id": "fmt-diagnose-40",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-1800-fmt-diagnose-40.mp4",
+    "video_seconds": 40.53,
+    "buffer": {
+      "tiktok": "6b32da499efd29bb47408147"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "science-3"
+  },
+  {
+    "slot": "2026-12-29T20:00:00-05:00",
+    "day": 299,
+    "id": "fmt-diagnose-41",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-29-2000-fmt-diagnose-41.mp4",
+    "video_seconds": 36.0,
+    "buffer": {
+      "instagram": "6b32da4b342c77b88158dbc2",
+      "tiktok": "6b32da4b26472f34b8899d92"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "house-1"
+  },
+  {
+    "slot": "2026-12-30T09:30:00-05:00",
+    "day": 300,
+    "id": "fmt-types-75",
+    "organ": null,
+    "title": "Atrium vs ventricle: 7 heart ideas you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-0930-fmt-types-75.mp4",
+    "video_seconds": 72.07,
+    "buffer": {
+      "instagram": "6b32da4e9efd29bb474084b0",
+      "tiktok": "6b32da4efc98c37142582aff"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-4",
+    "hot": "types"
+  },
+  {
+    "slot": "2026-12-30T12:30:00-05:00",
+    "day": 301,
+    "id": "fmt-diagnose-42",
+    "organ": null,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-1230-fmt-diagnose-42.mp4",
+    "video_seconds": 33.43,
+    "buffer": {
+      "instagram": "6b32da51bea32627000aaa60",
+      "tiktok": "6b32da5261da62bb5d37dfa6"
+    },
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "house-2",
+    "hot": "diagnose"
   }
 ]
