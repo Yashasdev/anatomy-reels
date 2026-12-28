@@ -69,6 +69,7 @@ without these keys get exactly the spec they got before (tests/fixtures/types_ti
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import math
@@ -708,6 +709,89 @@ def title(img: Image.Image, text: str, fade: float, s: float, outline: bool = Fa
                **({"stroke_width": max(1, int(5 * s)), "stroke_fill": (18, 18, 22)} if outline else {}))  # over bone
 
 
+SIGN_PARTS = {  # Dec 28, 2026 (fmt-types-181): our own simple hand-sign glyphs (no emoji artwork), on a 100 x 120 grid:
+    # ("r", x0, y0, x1, y1, radius) a rounded box, ("c", x0, y0, x1, y1, width) a capsule, ("o", cx, cy, r, width) a ring;
+    # drawn in order, each white with a dark outline, so the parts drawn later show their edges over the earlier ones
+    "rock": [("r", 20, 40, 80, 110, 16), ("r", 20, 30, 36, 62, 8), ("r", 35, 28, 51, 62, 8), ("r", 50, 29, 66, 62, 8),
+             ("r", 65, 33, 80, 62, 8), ("c", 22, 80, 62, 72, 15)],
+    "paper": [("r", 24, 14, 36, 74, 6), ("r", 37, 5, 49, 74, 6), ("r", 50, 9, 62, 74, 6), ("r", 63, 21, 74, 74, 5),
+              ("c", 28, 94, 8, 58, 14), ("r", 22, 58, 78, 112, 15)],
+    "scissors": [("c", 40, 66, 26, 10, 13), ("c", 54, 66, 66, 8, 13), ("r", 22, 58, 78, 112, 15),
+                 ("r", 51, 50, 65, 72, 7), ("r", 64, 52, 78, 72, 7), ("c", 24, 88, 58, 76, 15)],
+    "ok": [("r", 44, 6, 56, 70, 6), ("r", 57, 11, 69, 70, 6), ("r", 70, 23, 81, 70, 5), ("r", 32, 60, 84, 112, 15),
+           ("o", 27, 58, 19, 11)],
+}
+STEP_ICON_PX, STEP_ICON_GAP = 84, 12  # a type's "icon" sits after its yellow label's rule, as tall as the label
+HOOK_ICON_PX = 200                    # an item's "hook_icons" in the hook
+
+
+@functools.lru_cache(maxsize=32)
+def sign_icon(name: str, px: int) -> Image.Image:
+    """A hand sign (SIGN_PARTS) as a white glyph with a dark outline, px tall (drawn at 4x and scaled down)."""
+    k, o = 4, 4.5
+    im = Image.new("RGBA", (112 * k, 132 * k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    dark, white = (12, 12, 14, 255), (250, 250, 250, 255)
+    P = lambda v: (v + 6) * k  # noqa: E731
+    for p in SIGN_PARTS[name]:
+        for col, grow in ((dark, o), (white, 0)):
+            if p[0] == "r":
+                _, x0, y0, x1, y1, r = p
+                d.rounded_rectangle([P(x0 - grow), P(y0 - grow), P(x1 + grow), P(y1 + grow)], radius=(r + grow) * k,
+                                    fill=col)
+            elif p[0] == "c":
+                _, x0, y0, x1, y1, w = p
+                h = w / 2 + grow
+                d.line([P(x0), P(y0), P(x1), P(y1)], fill=col, width=int(2 * h * k))
+                for x, y in ((x0, y0), (x1, y1)):
+                    d.ellipse([P(x - h), P(y - h), P(x + h), P(y + h)], fill=col)
+            else:
+                _, cx, cy, r, w = p
+                R = r + w / 2 + grow
+                d.ellipse([P(cx - R), P(cy - R), P(cx + R), P(cy + R)], fill=col)
+                if col == white:
+                    a, b = r - w / 2, r - w / 2 - o
+                    d.ellipse([P(cx - a), P(cy - a), P(cx + a), P(cy + a)], fill=dark)
+                    d.ellipse([P(cx - b), P(cy - b), P(cx + b), P(cy + b)], fill=(0, 0, 0, 0))
+    im = im.crop(im.getbbox())
+    return im.resize((max(1, round(im.width * px / im.height)), px), Image.LANCZOS)
+
+
+def step_icon_box(t: dict) -> list[float] | None:
+    """Where a type's "icon" sits (1080 x 1920 units): after its fixed label ("label_place") and the label's rule."""
+    if not t.get("icon") or not t.get("label_place"):
+        return None
+    (ex, ey), side = t["label_place"]
+    w = ImageDraw.Draw(Image.new("RGB", (4, 4))).textlength(t["label"], font=LABEL(74)) + 34 + STEP_ICON_GAP
+    iw = sign_icon(t["icon"], STEP_ICON_PX).width
+    x0 = ex + w if side > 0 else ex - w - iw
+    return [x0, ey + 4 - STEP_ICON_PX, x0 + iw, ey + 4]
+
+
+def hook_icon_at(q: dict, t: float, end: float) -> tuple[str, list[float], float] | None:
+    """The hook's sign icon at t (an item's "hook_icons": [[from, sign, [x, y] its centre], ...], each until the next
+    one's start or the hook's end): (sign, box, alpha). The first may start at 0 (on screen from frame 0)."""
+    icons = q.get("hook_icons") or []
+    for i, (at, name, (cx, cy)) in enumerate(icons):
+        until = icons[i + 1][0] if i + 1 < len(icons) else end
+        if at <= t < until:
+            g = sign_icon(name, HOOK_ICON_PX)
+            box = [cx - g.width / 2, cy - g.height / 2, cx + g.width / 2, cy + g.height / 2]
+            alpha = 1.0 if at == 0 else min(1.0, (t - at) / 0.12)
+            return name, box, min(alpha, max(0.0, (end - t) / 0.3))
+    return None
+
+
+def paste_icon(img: Image.Image, name: str, px: int, xy, alpha: float, s: float) -> None:
+    if alpha <= 0:
+        return
+    g = sign_icon(name, max(1, int(round(px * s))))
+    if alpha < 1:
+        g = g.copy()
+        g.putalpha(g.getchannel("A").point(lambda v: int(v * alpha)))
+    img.paste(g, (int(round(xy[0] * s)), int(round(xy[1] * s))), g)
+
+
 def banner(img: Image.Image, text: str, fade: float, s: float, scale: float = 1.0) -> None:
     """The big title over the hook (fmt-types-14, Yashas Nov 20: bigger on the start page): the heaviest weight, as
     large as fits x 120-960 in at most 3 lines, starting at y 318 so it clears the ANATOMY ACE mark (to y 300),
@@ -1117,7 +1201,9 @@ def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int,
                          for t in q["types"]}
         for n, b in beats(q, segs, cues, lines).items():  # an organ show's line times (only organ shows get them)
             spec["shows"][n] = {**spec["shows"][n], "organ": {**spec["shows"][n]["organ"], **b}}
-        story = [t["name"] for t in q["types"] if any(k in t["show"] for k in STORY_KEYS)]
+        # (Dec 27, fmt-types-181: a show with nerve tubes gets its "L2"-style glow times turned into seconds too; 145's
+        # one show already was, by its "sounds")
+        story = [t["name"] for t in q["types"] if any(k in t["show"] for k in STORY_KEYS) or t["show"].get("nerves")]
         if story:  # Dec 17: a one-shot story's times, in seconds (opt-in: only shows with STORY_KEYS)
             every = beats(q, segs, cues, lines, every=True)
             for n in story:
@@ -1316,6 +1402,11 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             if sg.get("switch") is not None and t - crack >= sg["switch"]:  # the pair's second term
                 text, age = labels2[a["label"]], t - crack - sg["switch"]
             callout(img, a["xy"], text, age, fade, scale, clamp=q.get("scene") in PARTS_LIKE, place=spot)
+            ty = next((ty for ty in q["types"] if ty["name"] == a["label"]), {})
+            fixed_here = ty.get("label_place") and spot == (tuple(ty["label_place"][0]), ty["label_place"][1])
+            ibox = step_icon_box(ty) if fixed_here else None
+            if ibox:  # the sign's icon after the label, once the name has typed in (Dec 28, fmt-types-181)
+                paste_icon(img, ty["icon"], STEP_ICON_PX, ibox[:2], fade * min(1.0, max(0.0, (age - 0.58) / 0.2)), scale)
             for n in a.get("notes", []):  # fmt-types-50: a label for everything else that appears
                 note(img, n, scale)
         if q.get("step_header") and sg["kind"] == "type":  # Build it (Dec 21, 2026): the step pill under the title
@@ -1326,6 +1417,10 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         if q.get("hook_title") and sg["kind"] in ("flash", "intro"):  # the title over the hook (fmt-types-14)
             banner(img, q["hook_title"], min(1.0, max(0.0, (hook_end(segs) - t) / 0.3)), scale,
                    q.get("hook_title_scale", 1.0))
+        if q.get("hook_icons") and sg["kind"] in ("flash", "intro"):  # each sign's icon beside the hand (fmt-types-181)
+            hi = hook_icon_at(q, t, hook_end(segs))
+            if hi:
+                paste_icon(img, hi[0], HOOK_ICON_PX, hi[1][:2], hi[2], scale)
         if q.get("ask") and sg["kind"] == "flash":  # Ask the Ace's title card, until the opener has been said
             ends = cues[0]["at"] + lines[cues[0]["line"]][1] + 0.4
             ace_card(img, q["ask"], min(1.0, max(0.0, (ends - t) / 0.3)), scale)
@@ -1620,6 +1715,7 @@ def word_check(q: dict) -> list[tuple[str, str]]:
             "policies": "pollicis", "policis": "pollicis", "polisys": "pollicis", "pollices": "pollicis", "opponents": "opponens", "scapuli": "scapulae", "enterior": "anterior", "pteragoid": "pterygoid", "pterigoid": "pterygoid", "enteroscii": "interossei", "lumbricles": "lumbricals",  # fmt-types-173 to 176: pollicis (PAH-lih-sis), opponens (oh-POH-nenz), scapulae (SKAP-yoo-lee) and anterior, said right, are spelled as they sound or heard as common words
             "sartorias": "sartorius", "ancerine": "anserine",  # fmt-diagnose-45: sartorius (-iəs) and anserine (AN-ser-), said right, spelled as they sound
             "supercondyler": "supracondylar", "supracondyler": "supracondylar", "galliazzi": "galeazzi", "galeotsi": "galeazzi", "galeatsi": "galeazzi", "montegia": "monteggia", "montedgia": "monteggia", "gagliazzi": "galeazzi", "olekronon": "olecranon",  # fmt-types-180: the fracture eponyms Galeazzi (gal-ee-AT-see) and Monteggia (mon-TEJ-uh) and supracondylar (soo-pruh-), said right, spelled as they sound
+            "okay": "ok",  # fmt-types-181: the OK sign, written "OK" and heard "okay"
             "haymate": "hamate",  # fmt-types-179: hamate is said HAY-mate (hˈeɪmeɪt), and whisper spells it as it sounds
             "seavers": "severs",  # fmt-diagnose-42: Sever's is said SEE-vurz (sˈivɚz, KidsHealth), and whisper spells it like the name Seaver
             "for": "four", "to": "two"}  # fmt-types-147/148: "[4/6](fˈɔːɹ), saddle" is heard "for saddle", "[2/6](tˈuː), extension" "to extension" (same sounds, both sides mapped); fmt-types-144: sac/sack are homophones; 146: arrector is said right, written "erector"  # fmt-types-114: sole/soul, plane/plain are homophones; condyloid (said right) heard "conduloid"  # fmt-types-112: Tailor/Taylor and bunion/Bunyan are homophones  # fmt-types-108: tail and tale are homophones  # fmt-types-102: occipital (said right, "ox-") is written "oxipital"  # (fmt-types-85: cords/chords and miter/mitre are exact homophones; fmt-types-90: halex/hallux; fmt-types-91: cranial nerves, vagus is said right)
