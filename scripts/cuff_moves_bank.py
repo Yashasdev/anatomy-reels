@@ -213,7 +213,7 @@ ITEM = {
            "muscles by what each one does, each move done on your own arm while that muscle lights up and pulls the "
            "arm bone. fmt-types-48 only named them; the closing grid is the save sheet.",
     "title": "Your 4 rotator cuff muscles, and what each one does",
-    "question": "Which one turns your arm in?",
+    "question": "Which of the 4 moves was hardest to feel?",
     "hook": "Your rotator cuff is 4 muscles that hold your shoulder in. Try each one.",  # (3 caption rows)
     "hook_title": "4 MUSCLES KEEP YOUR SHOULDER IN PLACE",  # (the muted test: "hold your arm in" read as "keep it
     # tucked in"; hook A of 3 in the sample package)

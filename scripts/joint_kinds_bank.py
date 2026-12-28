@@ -279,7 +279,7 @@ ITEM = {
            "each found on your own body with a one-second move you can do sitting down, while that joint lights up on "
            "a real 3D skeleton. fmt-types-03/147 showed them on other bones; the closing grid is the save sheet.",
     "title": "6 kinds of freely moving joints you can find on yourself",
-    "question": "Which joint is your thumb's base?",
+    "question": "Which one was hardest to find on yourself?",
     "hook": "Your thumb can circle. Your elbow can't. Try these 6 and see why.",  # ("…6 joints and see why" wraps to 4 caption rows; the title says joints)
     "hook_title": "6 JOINTS YOU CAN FIND ON YOURSELF RIGHT NOW",
     "intro": "Here are 6 kinds of freely moving joints.", "skip_intro": True,
