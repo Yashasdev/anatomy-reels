@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T23:21:42+00:00",
+ "generated_at": "2026-12-28T23:22:46+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/52407437165",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -10,8 +10,8 @@
  ],
  "per_day": 5,
  "unused": 57,
- "total": 358,
- "posted": 301,
+ "total": 359,
+ "posted": 302,
  "ramp": [
   [
    0,
@@ -41,7 +41,7 @@
     "types",
     "diagnose"
    ],
-   "posted": 165
+   "posted": 166
   }
  },
  "banks": {
@@ -130,7 +130,7 @@
    ],
    "date": "2026-12-27",
    "until": "2026-12-31",
-   "left": 10,
+   "left": 9,
    "make_more": false
   },
   {
@@ -149,22 +149,6 @@
   }
  ],
  "posts": [
-  {
-   "slot": "2026-12-24T16:00:00-05:00",
-   "day": 272,
-   "id": "fmt-types-62",
-   "organ": null,
-   "title": "Surgical vs anatomical neck: 10 arm bone landmarks in 6 steps you'll never mix up",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-24-1600-fmt-types-62.mp4",
-   "platforms": [
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "tiktok",
-    "youtube"
-   ]
-  },
   {
    "slot": "2026-12-24T18:00:00-05:00",
    "day": 273,
@@ -587,6 +571,18 @@
    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-1230-fmt-types-159.mp4",
    "platforms": [
     "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-30T16:00:00-05:00",
+   "day": 302,
+   "id": "fmt-diagnose-37",
+   "organ": null,
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-1600-fmt-diagnose-37.mp4",
+   "platforms": [
     "tiktok"
    ],
    "sent": []
