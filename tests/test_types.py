@@ -1827,6 +1827,9 @@ def test_steady_cam_caption_y_and_tags_off_model_are_opt_in_and_used_only_by_182
     segs, _, _ = types.plan(q, [(Path("x"), 2.2)] * len(q["script"]))
     bx = P.box_spec(q, segs)
     assert bx["labels_any"] and not P.box_spec({k: v for k, v in q.items() if k != "tags_off_model"}, segs)["labels_any"]
+    cap = bx["captions"][0]  # the hook subtitle's box (+ CAP_MARGIN) counts too, on every hook frame
+    assert cap["text"] == "hook subtitle" and cap["frames"][0] == 0 and cap["box"][1] < q["hook_caption_y"] < cap["box"][3]
+    assert "captions" not in P.box_spec({k: v for k, v in q.items() if k != "tags_off_model"}, segs)
     d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     for t in q["types"]:  # the tag's box covers the wider of its two names
         b = bx["labels"][t["name"]]["box"]
