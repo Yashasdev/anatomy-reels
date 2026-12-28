@@ -218,6 +218,8 @@ ITEM = {
     # anywhere: a stranger mustn't feel late. 102 px is the biggest that keeps it on 2 lines inside x 120-960)
     "intro": "Here are 7 pairs of body moves.", "skip_intro": True,
     "flash_mystery": ["jaw_open", "blade_up", "spine_side", "thumb_hook"],  # (the hook asks their names: "?" in it)
+    "hook_marks": False,  # (the render review: the "?" read as specks on the chin and the blade, and the voice and
+    # subtitle already ask the question: no marks in the hook at all)
     "flash": ["jaw_open", "blade_up", "spine_side", "thumb_hook"], "flash_close": True,  # (each framed by FLASH_FRAME;
     # frame 0 is the mouth already wide open and closing: an action from the first frame)
     "chart_lead": True, "chart_lead_fit": True,

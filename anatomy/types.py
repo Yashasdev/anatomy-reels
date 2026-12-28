@@ -69,7 +69,9 @@ as before, tests/fixtures/types_timelines.json):
            only, no ring or dotted leader to the part (the moving part is amber; a leader would cross the model).
            A show's "hook_q": {"offset": [dx, dy], "hold": bool}: in the hook montage its small name (the "?") sits
            centred at the pin plus the offset, held where the pin was on the shot's first frame if "hold" (a thumb
-           tip crossing the palm would drag it over the other bones). "grid_title_clear_mark": a one-line closing-chart title that would touch the ANATOMY ACE mark shrinks
+           tip crossing the palm would drag it over the other bones). "hook_marks": false (the 182 review: the "?"
+           read as a speck, and the voice and subtitle already ask) draws no small names or "?" in the hook at all.
+           "grid_title_clear_mark": a one-line closing-chart title that would touch the ANATOMY ACE mark shrinks
            until it clears it (title()).
            "quick_cuts" (fmt-types-182 render review: the whips left a blank gray screen between shots, and the hand
            sat without its caption): every type must have a "steady_cam"; each step cuts straight to the next with no
@@ -615,8 +617,21 @@ def note(img: Image.Image, n: dict, s: float) -> None:
     img.paste(layer, mask=layer)
 
 
+def small_label_box(text: str, big: bool) -> dict:
+    """Where small_label() draws (1080 x 1920 units), for anatomy/pointer_check's "hook mark" box: its text width and
+    its ink box round the anchor point (stroke included), so the check places it as small_label() does."""
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    if big:
+        f = LABEL(56)
+        return {"big": True, "w": d.textlength(text, font=f),
+                "ink": list(d.textbbox((0, 0), text, font=f, anchor="lm", stroke_width=4))}
+    return {"big": False, "w": d.textlength(text, font=CAPTION(22)),
+            "ink": list(d.textbbox((0, 0), text, font=CAPTION(22), anchor="lm"))}
+
+
 def small_label(img: Image.Image, pin, text: str, s: float, big: bool = False, at=None) -> None:
-    """A hook montage's small name (or "?"): 40 px right of the pin, or centred on `at` (a show's "hook_q")."""
+    """A hook montage's small name (or "?"): 40 px right of the pin, or centred on `at` (a show's "hook_q"). Placed
+    as anatomy/pointer_check's "hook mark" box assumes (small_label_box): keep the two in step."""
     d = ImageDraw.Draw(img)
     if big:  # the new items' hook montage: readable, outlined, inside the safe area
         f = LABEL(int(56 * s))
@@ -1596,6 +1611,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         elif a and not a.get("small") and not labels[a["label"]]:  # a one-shot story's type (Dec 17): no yellow
             for n in a.get("notes", []):  # name, its notes label each thing as the story reaches it
                 note(img, n, scale)
+        elif a and a.get("small") and q.get("hook_marks") is False:  # (the 182 review: no "?" in the hook at all)
+            pass
         elif a and a.get("small"):
             mystery = a["label"] in q.get("flash_mystery", [])  # the hook asks about it: no answer in second 1
             hq = hook_q.get(a["label"])  # (a show's "hook_q", fmt-types-182: the "?" off the bones, at the moving tip)

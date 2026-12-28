@@ -395,6 +395,8 @@ for (_show, _text, _j), _c in _cands.items():
 # 182 render review: the hanging arm bone ran behind "Same words as your jaw") every step caption (each text box plus
 # CAP_MARGIN, while it shows), not just the subject; with "quick_cuts" also the ANATOMY ACE mark's box ("logo") over
 # every step, which a step's model may pass for LOGO_S at most (the 182 review: the neck sat on it for a whole step).
+# Every item: the hook's small names or "?" ("hook mark", types.small_label; none with "hook_marks": false) on any of
+# the show's meshes fail (the 182 review: a "?" sat on the chin and on the blade, and no box covered it).
 _boxes = []
 _B = spec.get("boxes")
 if _B:
@@ -408,9 +410,11 @@ if _B:
         _subj = set(_sh.s.get("clear_parts") or []) | {n for g in (_sh.s.get("organ") or {}).get("glow", [])
                                                         for n in g.get("parts", [])}
         _subj_o = {_sh.parts[n] for n in _subj if n in _sh.parts}
-        if not _subj_o:
+        _mark = _B.get("marks", {}).get(_show)
+        if not _subj_o and not _mark:
             continue
         _by_obj = {o: n for n, o in _sh.parts.items()}
+        _first = None  # a held "hook_q": the pin where the shot's first hook frame had it (as types.build)
         _org = getattr(_sh, "organ", None)
         for _k in [k for j, k in enumerate(_ks) if j % 6 == 0 or pins[k].get("small")]:  # every hook frame
             _it = pins[_k]
@@ -424,6 +428,22 @@ if _B:
             if _lb and not _it.get("small") and _lb["frames"][0] <= _k < _lb["frames"][1]:
                 _list.append((_lb["text"], _lb["box"]))
                 _tag = _lb["text"]
+            if _mark and _it.get("small"):  # the hook's small name or "?", where types.small_label draws it
+                scene.frame_set(_k)
+                _p = world_to_camera_view(scene, cam, _sh.pin_obj.matrix_world @ _sh.pin_co)
+                _px, _py = _p.x * 1080, (1 - _p.y) * 1920
+                _hq = _mark.get("hook_q")
+                if _first is None:
+                    _first = (_px, _py)
+                _p0 = _first if _hq and _hq.get("hold") else (_px, _py)
+                _w, _ink = _mark["w"], _mark["ink"]
+                if _mark["big"]:
+                    _x = _px + 40 if not _hq else _p0[0] + _hq["offset"][0] - _w / 2
+                    _x = min(max(_x, 120), 960 - _w)
+                    _y = min(max(_py if not _hq else _p0[1] + _hq["offset"][1], 300), 1200)
+                else:
+                    _x, _y = _px + 40, _py - 4
+                _list.append(("hook mark", [_x + _ink[0], _y + _ink[1], _x + _ink[2], _y + _ink[3]]))
             if _org is not None and _org.o.get("notes"):
                 for _n in _org.notes_at(poses[_show][_k]):
                     _dim = _B.get("notes", {}).get(_n["text"])
@@ -445,7 +465,7 @@ if _B:
                         _sx, _sy = _bx[0] + (_bx[2] - _bx[0]) * _u, _bx[1] + (_bx[3] - _bx[1]) * _v
                         _q = Vector((_fx0 + (_fx1 - _fx0) * _sx / 1080, _fy1 - (_fy1 - _fy0) * _sy / 1920, _vf[0].z))
                         _h = _cast(_dg, _origin, cam.matrix_world @ _q, _ghost)
-                        if _h is not None and (_h in _subj_o or (_B.get("labels_any") and _text in (_tag, "hook title", "hook subtitle", "step caption", "logo")
+                        if _h is not None and (_h in _subj_o or (_text == "hook mark" and _h in _by_obj) or (_B.get("labels_any") and _text in (_tag, "hook title", "hook subtitle", "step caption", "logo")
                                                                  and _h in _by_obj)):
                             _on.append(_by_obj.get(_h, _h.name))  # ("tags_off_model": a step tag or the hook title on
                             # any of the model fails)
@@ -638,6 +658,22 @@ def zone_checks(q: dict) -> list[dict]:
     return out
 
 
+def hook_marks(q: dict) -> dict:
+    """The hook's small names or "?" (types.small_label) by show: text, width, ink box and "hook_q", for the boxes
+    check's "hook mark" (any mesh under one fails). None when the item has "hook_marks": false."""
+    if q.get("hook_marks") is False:
+        return {}
+    labels = {t["name"]: t["label"] for t in q["types"]} | {n: h["label"] for n, h in q.get("hook_shows", {}).items()}
+    shows = {t["name"]: t["show"] for t in q["types"]} | {n: h["show"] for n, h in q.get("hook_shows", {}).items()}
+    out = {}
+    for n in dict.fromkeys(q.get("flash") or []):
+        text = "?" if n in q.get("flash_mystery", []) else labels.get(n, "")
+        if text:
+            out[n] = {**T.small_label_box(text, q.get("scene") in T.PARTS_LIKE), "text": text,
+                      "hook_q": shows.get(n, {}).get("hook_q")}
+    return out
+
+
 def box_spec(q: dict, segs: list[dict], cues: list[dict] | None = None, lines: list | None = None) -> dict:
     """The boxes the "boxes" check casts over (1080 x 1920 units): the hook title while it shows, each step's yellow
     label where its "label_place" fixes it (from when it has typed in to the whip out; a label placed per render
@@ -681,6 +717,8 @@ def box_spec(q: dict, segs: list[dict], cues: list[dict] | None = None, lines: l
                 if g["kind"] == "type":
                     out["captions"].append({"text": "logo", "frames": [int(round(g["start"] * T.FPS)),
                                                                        int(round(g["end"] * T.FPS))], "box": list(WATERMARK)})
+    if q.get("hook_marks") is not False:  # the hook's small names or "?", each placed in Blender at its pin as
+        out["marks"] = hook_marks(q)     # build() places it (the 182 review: a "?" sat on the chin and on the blade)
     for t in q["types"]:
         if t.get("label_place"):
             (ex, ey), side = t["label_place"]

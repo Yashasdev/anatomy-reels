@@ -16,6 +16,7 @@
    "spine_side",
    "thumb_hook"
   ],
+  "hook_marks": false,
   "flash": [
    "jaw_open",
    "blade_up",
