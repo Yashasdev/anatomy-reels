@@ -86,7 +86,8 @@ as before, tests/fixtures/types_timelines.json):
            with the camera's jump): the hook montage's shots cut straight on whole frames too. A step's "steady_cam"
            "push": [{"t": [t0, t1], "zoom": z, "focus": point, "turn": deg}, ...] eases its one framing to each in turn
            (seconds after the event or "L2-0.2"-style line times; a step without "zoom"/"focus"/"turn" goes back to
-           the steady framing's), held after (render/types_scene.py "steady push").
+           the steady framing's), held after (render/types_scene.py "steady push"); a step with "cut": true jumps
+           to its framing at t0, a straight cut inside the shot with no smear (fmt-types-183's "all 4": behind, then front).
            A show's "chart_cam": {"zoom": z, "focus": point} frames its closing-chart picture on that point (the
            camera WIDE_D * z from it, as a steady cam frames a step) instead of the wide shot, so a cell can show
            one region large (fmt-types-183: the shoulder, not the whole arm); a show's "no_cell": true gives its
@@ -1559,7 +1560,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- steady cam .*?# --- end steady cam\n\n", "", text, flags=re.S)
     if not any((sh.get("steady_cam") or {}).get("push") for sh in shows):  # Dec 28 (fmt-types-183): a push-in
         text = re.sub(r"# --- steady push .*?# --- end steady push\n\n", "", text, flags=re.S)
-    if not any(sg.get("cut") or sg.get("hook_cut") for sg in segs):  # Dec 28 (fmt-types-182's "quick_cuts"): no blur across a cut
+    push_cut = any(p.get("cut") for sh in shows for p in (sh.get("steady_cam") or {}).get("push", []))
+    if not (push_cut or any(sg.get("cut") or sg.get("hook_cut") for sg in segs)):  # Dec 28 (fmt-types-182's "quick_cuts"): no blur across a cut
         text = re.sub(r"# --- cut blur .*?# --- end cut blur\n\n", "", text, flags=re.S)
     if not any(sh.get("macro") for sh in shows):  # Dec 21 (fmt-types-144): the detailed close-ups and the flown camera
         for block in MACRO_BLOCKS:

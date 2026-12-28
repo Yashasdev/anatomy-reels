@@ -1985,6 +1985,18 @@ def test_hook_cuts_and_steady_push_are_opt_in():
     assert 'if not any((sh.get("steady_cam") or {}).get("push") for sh in shows):' in src
     blur = re.search(r"# --- cut blur .*?# --- end cut blur\n", text, re.S).group(0)
     assert 'get("hook_cut")' in blur and "shot(" in blur
+    # a push step's "cut" (Dec 28, 183's "all 4": behind, then a straight cut to the front) jumps at t0, unsmeared
+    cutters = {q["id"] for q in PARTS_ITEMS for t in q["types"]
+               if any(p.get("cut") for p in (t["show"].get("steady_cam") or {}).get("push", []))}
+    assert cutters <= {"fmt-types-183"}
+    push = re.search(r"# --- steady push .*?# --- end steady push\n", text, re.S).group(0)
+    assert "STEADY_CUTS = set()" in push and "STEADY_CUTS.add(k)" in push
+    assert 'CUT_AT |= globals().get("STEADY_CUTS", set())' in blur
+    assert "push_cut = any(" in src
+    out = types.timed({**show, "steady_cam": {**show["steady_cam"], "push": [{"t": ["L2+0.5", "L2+0.5"], "turn": 180,
+                                                                              "cut": True}]}},
+                      {"beats": [[0, 2], [2.5, 4], [4.2, 6]], "end": 7})
+    assert out["steady_cam"]["push"] == [{"t": [3.0, 3.0], "turn": 180, "cut": True}]
 
 
 def test_chart_cam_and_no_cell_are_opt_in():
