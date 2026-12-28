@@ -232,8 +232,9 @@ ITEM = {
     "caption_second": "Protraction/retraction and elevation/depression work on the jaw AND the shoulder blade. Plus "
                       "lateral flexion, rotation and reposition. All from OpenStax A&P 9.5.",
     "quick_cuts": True,  # (the render review: straight cuts between steps, no blank whip, each caption up with its shot)
-    **TAIL, "outro_seconds": 0.0, "end_seconds": 4.45}  # (after TAIL's 1.2: the study sheet held 3.25 s longer; no pull
-# back into a speck before it: a straight cut, its 0.64 s given to the sheet's hold)
+    **TAIL, "outro_seconds": 0.0, "end_seconds": 6.3}  # (after TAIL's 1.2: the study sheet held 5.1 s longer; no pull
+# back into a speck before it: a straight cut, its 0.64 s given to the sheet's hold, and the straight cuts' 1.9 s too, so
+# the value video stays over the studio's 45 s: the render at 4.45 came out 43.8 s)
 
 _thumb = next(t for t in ITEM["types"] if t["name"] == "thumb")
 ITEM["hook_shows"] = {"thumb_hook": {"label": _thumb["label"], "show": THUMB_HOOK, "sound": _thumb.get("sound", "none"),
