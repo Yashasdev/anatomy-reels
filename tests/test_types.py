@@ -1957,7 +1957,7 @@ def test_hook_cuts_and_steady_push_are_opt_in():
     assert {q["id"] for q in ITEMS if q.get("hook_cuts")} <= {"fmt-types-183", "fmt-types-184"}
     assert all(q.get("quick_cuts") for q in ITEMS if q.get("hook_cuts")), "hook cuts go with quick cuts"
     pushers = {q["id"] for q in PARTS_ITEMS for t in q["types"] if (t["show"].get("steady_cam") or {}).get("push")}
-    assert pushers <= {"fmt-types-183"}
+    assert pushers <= {"fmt-types-183", "fmt-types-184"}
     for q in PARTS_ITEMS:
         lines = [(Path("x"), 2.2)] * len(q["script"])
         segs, cues, _ = types.plan(q, lines)

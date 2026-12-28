@@ -201,7 +201,7 @@ PLANE = lit({"model": "trunk_mm", "parts": LUMB, "orient": list(view(120, 8)),
 SHOWS = {"ball": BALL, "hinge": HINGE, "pivot": PIVOT, "condyloid": CONDYLOID, "saddle": SADDLE, "plane": PLANE}
 CAMS = {  # zoom, focus; the push on the name or payoff line: (t, zoom, focus)
     "ball": (0.8, (-0.09, 0.0, 0.83), (("L2+0.2", "L2+0.9"), 0.42, (-0.075, 0.008, 0.85))),
-    "hinge": (0.3, (-0.2125, 0.0445, 1.08), (("L2-0.1", "L2+0.5"), 0.2, (-0.2125, 0.0445, 1.1), ("L3-0.4", "L3+0.1"))),
+    "hinge": (0.3, (-0.2125, -0.02, 1.093), (("L2-0.1", "L2+0.5"), 0.2, (-0.2125, 0.0445, 1.1), ("L3-0.4", "L3+0.1"))),
     "pivot": (0.5, (-0.2345, 0.03, 1.0), (("L3-0.3", "L3+0.6"), 0.3, (-0.2345, 0.03, 1.07))),
     "condyloid": (0.4, (-0.2953, -0.0383, 0.79), (("L2-0.2", "L2+0.6"), 0.28, (-0.2953, -0.0383, 0.78))),
     "saddle": (0.4, (-0.29, -0.035, 0.83), (("L3-0.3", "L3+0.6"), 0.27, (-0.287, -0.0275, 0.843))),
@@ -209,7 +209,7 @@ CAMS = {  # zoom, focus; the push on the name or payoff line: (t, zoom, focus)
 for _n, (_z, _p, _push) in CAMS.items():
     steady(SHOWS[_n], _z, _p, _push)
 # In the hook montage: wider and lower, each moving joint under the big title; mid-move from its first frame
-FLASH = {"hinge": (0.5, 0.12, [0.2, 1.2]), "saddle": (1.3, 0.42, [0.6, 1.6]), "ball": (0.75, 0.22, [0.15, 1.15]),
+FLASH = {"hinge": (0.3, 0.17, [0.1, 0.6]), "saddle": (1.45, 0.46, [0.6, 1.6]), "ball": (0.92, 0.29, [0.15, 1.15]),
          "pivot": (0.6, 0.05, [0.4, 1.4])}  # (close on each joint, moving from its first frame; the shot's "focus" is the joint)
 CHART_CAM = {  # (PR #273) each grid cell framed on its joint, the amber large
     "ball": (0.5, (-0.08, 0.01, 0.86)), "hinge": (0.3, (-0.215, 0.0, 1.1)), "pivot": (0.3, (-0.2345, 0.03, 1.07)),
@@ -285,7 +285,7 @@ ITEM = {
     "caption_first": "Your body has 6 kinds of freely moving joints. Find each one on yourself right now 👇",
     "caption_second": "Ball and socket (hip), hinge (elbow), pivot (radius at the elbow), condyloid (big knuckles), saddle "
                       "(thumb base), plane (the spine's facet joints). From OpenStax A&P 9.4.",
-    "quick_cuts": True, "hook_cuts": True,
+    "quick_cuts": True, "hook_cuts": True, "caption_phrases": True,
     **TAIL, "outro_seconds": 0.0, "end_seconds": 3.0}
 
 if __name__ == "__main__":
