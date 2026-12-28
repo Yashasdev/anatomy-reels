@@ -586,7 +586,7 @@ def is_sports(v: dict) -> bool:
 
 def slot_goal(slot: str) -> str | None:
     """settings.json "slot_goals" {"from", "until", "goals": {"09:30": "study", ...}}: which kind of video a slot wants
-    in that window (the Dec 22-30, 2026 3-a-day test: two study slots and one reach slot on Instagram)."""
+    in that window (the 3-a-day plan, from Dec 22, 2026: two study slots and one reach slot on Instagram)."""
     t = CONFIG.get("test_3_a_day_sports") or {}  # one switch, shared with the GitHub plan (publish.platforms_for)
     at = datetime.fromisoformat(slot).astimezone(TZ)
     if not t.get("enabled") or not t["from"] <= at.date().isoformat() <= t["until"]:
@@ -600,6 +600,8 @@ def goal_fits(h: dict, v: dict) -> bool:
         return is_sports(v)
     if want == "study" and is_sports(v):  # a sports video tagged study ("Guess the sport") isn't a study slot's (1 a day)
         return False
+    if want == "reach" and is_sports(v):  # any sports video is a reach video, however it's tagged
+        return True
     return want is None or v.get("_goal", v.get("goal", "reach")) == want
 
 
