@@ -138,7 +138,7 @@ CAMS = {"jaw_open": (1.04, 0, (-0.01, -0.03, 1.6095)), "jaw_fwd": (1.29, 0, (-0.
 # so "caption_clear" never has to lift the shot: its lift, eased per shot, ate most of the shrug and the jaw's drop)
 for _n, (_z, _t, _p) in CAMS.items():
     SHOWS[_n]["steady_cam"] = {"zoom": _z, "turn": _t, "focus": xyz(_p)}
-FLASH_FRAME = {"jaw_open": (1.95, 0.13), "blade_up": (1.7, 0.04), "spine_side": (1.45, 0.1)}  # (the 182 review: the
+FLASH_FRAME = {"jaw_open": (1.95, 0.13), "spine_side": (1.45, 0.1)}  # (the 182 review: the
 # title off every bone, not just the moving one: "tags_off_model" fails the hook title over any of the model)
 SHOWS["jaw_open"]["flash_window"] = [1.95, 3.0]  # the hook's first shot: the mouth wide open, closing from frame 0
 for _n, (_z, _f) in FLASH_FRAME.items():  # in the hook montage: wider and lower, so each moving bone clears the big title
@@ -149,6 +149,10 @@ THUMB_HOOK = {**{k: v for k, v in THUMB_STEP.items() if k not in ("steady_cam", 
               "hook_q": {"offset": [-80, 10], "hold": True}}  # the "?" beside the thumb tip where the shot starts, in
 # the clear space left of the hand (riding the tip, it crossed the palm onto the other bones)
 SHOWS["spine_side"]["hook_q"] = {"offset": [120, -40]}  # the "?" right of the spine, off the hip bone
+# The hook's shrug: the arm bone left out (hanging, it ran down into the hook's subtitle; the whole arm above the band
+# would have shrunk the shrug ~10%), framed as before
+BLADE_HOOK = {**{k: v for k, v in BLADE_UP.items() if k not in ("steady_cam", "chart_t")},
+              "parts": [b for b in BLADE_UP["parts"] if b != "Humerus.r"], "flash_zoom": 1.7, "flash_drop": 0.04}
 PH = {"pro": "[protraction](pɹoʊtɹˈækʃən)", "re": "[retraction](ɹɪtɹˈækʃən)", "dep": "[depression](dɪpɹˈɛʃən)",
       "elev": "[elevation](ˌɛlɪvˈeɪʃən)", "lat": "[lateral](lˈæɾɚɹəl)", "opp": "[opposition](ˌɑːpəzˈɪʃən)",
       "rep": "[reposition](ˌɹiːpəzˈɪʃən)"}
@@ -203,8 +207,8 @@ ITEM = {
     "hook_title": "7 MOVES YOU DO EVERY DAY", "hook_title_scale": 0.981,  # (hook C, picked Dec 28; no "part 2"
     # anywhere: a stranger mustn't feel late. 102 px is the biggest that keeps it on 2 lines inside x 120-960)
     "intro": "Here are 7 pairs of body moves.", "skip_intro": True,
-    "flash_mystery": ["jaw_open", "blade_up", "spine_side", "thumb_hook"],  # (the hook asks their names: "?" in it)
-    "flash": ["jaw_open", "blade_up", "spine_side", "thumb_hook"], "flash_close": True,  # (each framed by FLASH_FRAME;
+    "flash_mystery": ["jaw_open", "blade_hook", "spine_side", "thumb_hook"],  # (the hook asks their names: "?" in it)
+    "flash": ["jaw_open", "blade_hook", "spine_side", "thumb_hook"], "flash_close": True,  # (each framed by FLASH_FRAME;
     # frame 0 is the mouth already wide open and closing: an action from the first frame)
     "chart_lead": True, "chart_lead_fit": True,
     "hook_caption_y": 1470, "caption_y": 1470,  # (every caption low: the model sits lower, its tag above it)
@@ -225,7 +229,10 @@ ITEM = {
     **TAIL, "end_seconds": 3.8}  # (after TAIL's 1.2: the study sheet held 2.6 s longer, about 45 s in all)
 
 _thumb = next(t for t in ITEM["types"] if t["name"] == "thumb")
-ITEM["hook_shows"] = {"thumb_hook": {"label": _thumb["label"], "show": THUMB_HOOK, "sound": _thumb.get("sound", "none"),
+_blade = next(t for t in ITEM["types"] if t["name"] == "blade_up")
+ITEM["hook_shows"] = {"blade_hook": {"label": _blade["label"], "show": BLADE_HOOK, "sound": _blade.get("sound", "none"),
+                                     "trim": "blade_up"},
+                      "thumb_hook": {"label": _thumb["label"], "show": THUMB_HOOK, "sound": _thumb.get("sound", "none"),
                                      "trim": "thumb"}}
 
 if __name__ == "__main__":

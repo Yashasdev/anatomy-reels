@@ -390,7 +390,8 @@ for (_show, _text, _j), _c in _cands.items():
 # ~0.2 s, rays on a 9 x 4 grid over the hook title (while it shows), each step's fixed yellow label (label_place, once
 # typed in) and each note's box (fully shown) report the subject they land on first: the show's "clear_parts" (the
 # moving hand, say) and its lit muscles. Two or more grid points on the subject fail. An item with "tags_off_model"
-# (fmt-types-182 review) counts any of the show's meshes under its step tags and its hook title, not just the subject.
+# (fmt-types-182 review) counts any of the show's meshes under its step tags, its hook title and its hook subtitle (the
+# text box plus CAP_MARGIN), not just the subject.
 _boxes = []
 _B = spec.get("boxes")
 if _B:
@@ -413,7 +414,7 @@ if _B:
             _list, _tag = [], None
             if _B.get("title") and _B["title_frames"][0] <= _k < _B["title_frames"][1]:
                 _list.append(("hook title", _B["title"]))
-            for _ic in _B.get("icons", []):
+            for _ic in _B.get("icons", []) + _B.get("captions", []):
                 if _ic["frames"][0] <= _k < _ic["frames"][1]:
                     _list.append((_ic["text"], _ic["box"]))
             _lb = _B.get("labels", {}).get(_it.get("label") or "")
@@ -441,7 +442,7 @@ if _B:
                         _sx, _sy = _bx[0] + (_bx[2] - _bx[0]) * _u, _bx[1] + (_bx[3] - _bx[1]) * _v
                         _q = Vector((_fx0 + (_fx1 - _fx0) * _sx / 1080, _fy1 - (_fy1 - _fy0) * _sy / 1920, _vf[0].z))
                         _h = _cast(_dg, _origin, cam.matrix_world @ _q, _ghost)
-                        if _h is not None and (_h in _subj_o or (_B.get("labels_any") and _text in (_tag, "hook title")
+                        if _h is not None and (_h in _subj_o or (_B.get("labels_any") and _text in (_tag, "hook title", "hook subtitle")
                                                                  and _h in _by_obj)):
                             _on.append(_by_obj.get(_h, _h.name))  # ("tags_off_model": a step tag or the hook title on
                             # any of the model fails)
@@ -659,6 +660,11 @@ def box_spec(q: dict, segs: list[dict]) -> dict:
                 continue
             box = T.hook_icon_at(q, at, end)[1]
             out["icons"].append({"text": f"hook icon {name}", "box": box, "frames": [int(at * T.FPS), int(until * T.FPS)]})
+    if q.get("tags_off_model") and q.get("hook"):  # (182 review: the humerus ran down into the hook's subtitle) the
+        y = q.get("hook_caption_y") or q.get("caption_y", T.CAPTION_Y)  # hook subtitle's text box, plus CAP_MARGIN
+        b = caption_box(T.shown(q["hook"]), y)
+        out["captions"] = [{"text": "hook subtitle", "frames": [0, int(T.hook_end(segs) * T.FPS)],
+                            "box": [b[0] - CAP_MARGIN, b[1] - CAP_MARGIN, b[2] + CAP_MARGIN, b[3] + CAP_MARGIN]}]
     for t in q["types"]:
         if t.get("label_place"):
             (ex, ey), side = t["label_place"]
