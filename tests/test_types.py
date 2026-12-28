@@ -400,6 +400,13 @@ def test_hook_shows_are_pills_with_labels_that_fit():
             assert n in q["flash"] and n not in {t["name"] for t in q["types"]}
             if "of" in h:
                 continue  # a copy of a type's shot (test_hook_copies_only_change_what_clears_the_captions)
+            if h.get("trim"):  # Dec 28 (182 review: the forearm ran up behind the hook title): a type's shot with some
+                t = next(x for x in q["types"] if x["name"] == h["trim"])  # of its parts left out, framed for the hook
+                own = ("parts", "flash_zoom", "flash_drop", "steady_cam", "chart_t")
+                assert set(h["show"]["parts"]) < set(t["show"]["parts"]) and set(h["show"]["clear_parts"]) <= set(h["show"]["parts"])
+                assert {k: v for k, v in h["show"].items() if k not in own} == {k: v for k, v in t["show"].items() if k not in own}
+                assert h["label"] == t["label"] and n in q.get("flash_mystery", [n])
+                continue
             if h.get("own"):  # fmt-types-172 (Dec 24): the single opening shot, its own camera on the types' model
                 assert q.get("flash_single") and q["flash"] == [n]
                 assert h["show"]["model"] in {t["show"]["model"] for t in q["types"]}
@@ -1770,6 +1777,8 @@ def test_pointer_check_fails_a_dot_under_the_subtitle():
     box = P.caption_box(cue["text"], q.get("caption_y", types.CAPTION_Y))
     low = {k: {"label": sg["name"], "xy": [540, (box[1] + box[3]) / 2]}}
     high = {k: {"label": sg["name"], "xy": [540, box[1] - 80]}}
+    assert not P.caption_dot_checks(q, low, segs, cues, lines), "182's step tags have no dot (no_leaders)"
+    q = {k: v for k, v in q.items() if k != "no_leaders"}
     assert P.caption_dot_checks(q, low, segs, cues, lines) and not P.caption_dot_checks(q, high, segs, cues, lines)
     assert box[0] < 540 < box[2] and P.CAP_MARGIN >= 4 and P.CAP_LEAD >= 20
     assert "LAST_CAPDOTS[:] = caption_dot_checks(" in inspect.getsource(P.check)
@@ -1785,7 +1794,7 @@ def test_flash_zoom_and_drop_are_opt_in_and_used_only_by_182():
     assert q["flash_close"]
     for t in q["types"]:
         if "flash_zoom" in t["show"]:
-            assert t["name"] in q["flash"] and 1.0 <= t["show"]["flash_zoom"] <= 1.6 and 0 <= t["show"]["flash_drop"] <= 0.2
+            assert t["name"] in q["flash"] and 1.0 <= t["show"]["flash_zoom"] <= 2.0 and 0 <= t["show"]["flash_drop"] <= 0.2
     src = (ROOT / "render" / "types_scene.py").read_text()
     assert 'd = WIDE_D * sh.zoom * sh.s.get("flash_zoom", 1.0) * (1.08 - 0.12 * (k - fa) / max(1, fb - fa))' in src
     assert 'cams[k] = look(aim(world_focus(sh), d, oy=0.07 - sh.s.get("flash_drop", 0.0)), d)' in src
@@ -1800,6 +1809,8 @@ def test_steady_cam_caption_y_and_tags_off_model_are_opt_in_and_used_only_by_182
     assert {q["id"] for q in PARTS_ITEMS for t in q["types"] if "steady_cam" in t["show"]} == {"fmt-types-182"}
     assert {q["id"] for q in ITEMS if "caption_y" in q} == {"fmt-types-182"}
     assert {q["id"] for q in ITEMS if q.get("tags_off_model")} == {"fmt-types-182"}
+    assert {q["id"] for q in ITEMS if q.get("no_leaders")} == {"fmt-types-182"}
+    assert {q["id"] for q in ITEMS if q.get("grid_title_clear_mark")} == {"fmt-types-182"}
     q = next(x for x in PARTS_ITEMS if x["id"] == "fmt-types-182")
     for t in q["types"]:
         sc = t["show"]["steady_cam"]
@@ -1820,6 +1831,24 @@ def test_steady_cam_caption_y_and_tags_off_model_are_opt_in_and_used_only_by_182
     for t in q["types"]:  # the tag's box covers the wider of its two names
         b = bx["labels"][t["name"]]["box"]
         assert b[2] - b[0] >= max(d.textlength(x, font=types.LABEL(74)) for x in (t["label"], t["label2"])), t["name"]
+
+
+def test_new_grid_titles_clear_the_anatomy_ace_mark():
+    """Dec 28 (182 review: the grid title's "7" touched "ACE"): from 182 on, the closing chart's title keeps off the
+    ANATOMY ACE mark's box (pointer_check.WATERMARK); older items' titles draw exactly as before."""
+    wm = pointer_check.WATERMARK
+    for q in ITEMS:
+        if not q.get("grid_title") or int(q["id"].split("-")[-1]) < 182:
+            continue
+        img = Image.new("RGB", (1080, 1920))
+        types.title(img, q["grid_title"], 1.0, 1.0, clear_mark=bool(q.get("grid_title_clear_mark")))
+        a = np.asarray(img)
+        assert not a[wm[1]:wm[3] + 1, wm[0]:wm[2] + 1].any(), q["id"]
+        assert a[280:320].any(), q["id"]  # (still drawn, on its line)
+    a, b = Image.new("RGB", (1080, 1920)), Image.new("RGB", (1080, 1920))
+    types.title(a, "THE 11 TYPES OF FRACTURE YOU NEED TO KNOW", 1.0, 1.0)
+    types.title(b, "THE 11 TYPES OF FRACTURE YOU NEED TO KNOW", 1.0, 1.0, clear_mark=False)
+    assert (np.asarray(a) == np.asarray(b)).all()
 
 
 def test_push_and_label_until_are_opt_in_and_used_only_by_179():
