@@ -61,7 +61,8 @@ as before, tests/fixtures/types_timelines.json):
            "chart_keep": the top fraction of its chart picture kept (keep_top: a hand bigger, its arm cut shorter),
            after "chart_rotate" turns it (degrees, chart_pic).
            "hook_caption_y": the hook's captions centred at this y instead of CAPTION_Y (off the hand). Items without
-           them draw exactly as before.
+           them draw exactly as before. "chart_lead_fit" (fmt-types-182): a headline's lines share one size and keep
+           together when it shrinks, and neighbouring cells with the same headline share it (lead_heads).
 "stage" (Dec 20, 2026, fmt-types-144's warm look; parts scene): {"key", "fill", "rim", "world", "exposure", "look",
            "key_rgb", "fill_rgb", "rim_rgb", "world_rgb"}: the 3D studio's light strengths, exposure and AgX look, and
            the colours (linear RGB 0-1) of its three lights and the ambient world (render/types_scene.py "stage
@@ -935,13 +936,15 @@ def series_tag(img: Image.Image, text: str, fade: float, s: float) -> None:
 
 
 def chart(img: Image.Image, thumbs: list[Image.Image], rows: list[list[str]], age: float, s: float,
-          bottom: float = 0, big: bool = False, gap: float = 26, icons: list | None = None) -> None:
+          bottom: float = 0, big: bool = False, gap: float = 26, icons: list | None = None, fit: bool = False) -> None:
     """The closing chart (and the cover): every type's picture popping in one by one, its name under it. `big` (the
     item's opt-in "chart_big"): bigger names and lines (CHART_BIG), so the pictures leave them more room. `icons` (one
     sign or None per cell, given only for a "chart_lead" chart): the lead layout (chart_lead_label)."""
     d = ImageDraw.Draw(img)
     room = lead_rooms(rows) if icons is not None else big_label_h(rows) if big else 78
-    for i, (th, label, (cx, y, w, h)) in enumerate(zip(thumbs, rows, cells(len(thumbs), bottom, room, gap))):
+    boxes = cells(len(thumbs), bottom, room, gap)
+    heads = lead_heads(rows, boxes) if fit else [None] * len(rows)
+    for i, (th, label, (cx, y, w, h)) in enumerate(zip(thumbs, rows, boxes)):
         f = min(1.0, max(0.0, (age - 0.15 * i) / 0.35))
         if f <= 0:
             continue
@@ -951,7 +954,7 @@ def chart(img: Image.Image, thumbs: list[Image.Image], rows: list[list[str]], ag
             pic.putalpha(pic.getchannel("A").point(lambda a: int(a * f)))
         img.paste(pic, (int(cx * s - pic.width / 2), int((y + h) * s - pic.height)), pic)
         if icons is not None:
-            chart_lead_label(img, (cx, y + h + 12), label, icons[i], f, s, w)
+            chart_lead_label(img, (cx, y + h + 12), label, icons[i], f, s, w, heads[i], fit)
         else:
             chart_label(d, (cx * s, (y + h + 12) * s), label, f, s, w, big)
 
@@ -984,30 +987,60 @@ def lead_rooms(rows: list[list[str]]) -> list[float]:
 
 
 def chart_lead_label(img: Image.Image, xy, rows: list[str], icon: str | None, fade: float, s: float,
-                     width: float) -> None:
+                     width: float, head: tuple | None = None, fit: bool = False) -> None:
     """A "chart_lead" cell's rows (CHART_LEAD), centred at xy (1080 x 1920 units) under its picture; each row shrinks
-    to fit `width`, the second with its sign's icon after the name."""
+    to fit `width`, the second with its sign's icon after the name. `head` (x centre, width, drawn): the headline
+    shared by neighbouring cells, centred across them and drawn by the first only (the others leave its room);
+    `fit` (the item's "chart_lead_fit"): the headline's lines share one size and step down by that size, so a
+    shrunk headline keeps its lines together."""
     d = ImageDraw.Draw(img)
     y = xy[1]
     stroke = (14, 14, 18)
     for j, row in enumerate(rows):
         k = min(j, 2)
-        for part in (row.split("\n") if j == 0 else [row]):
-            size = CHART_LEAD["sizes"][k]
-            f = BOLD if k < 2 else CAPTION
+        parts = row.split("\n") if j == 0 else [row]
+        hx, hw, drawn = head if j == 0 and head else (xy[0], width, True)
+        f = BOLD if k < 2 else CAPTION
+        one = None
+        if fit and j == 0:  # one size for every line of the headline: the largest the longest line allows
+            one = CHART_LEAD["sizes"][0]
+            while one > 16 and max(d.textlength(x, font=f(one)) for x in parts) > hw - 8:
+                one -= 1
+        for part in parts:
+            size = one or CHART_LEAD["sizes"][k]
             gw = sign_icon(icon, CHART_LEAD["icon"]).width + 12 if k == 1 and icon else 0
-            while size > 16 and d.textlength(part, font=f(size)) + gw > width - 8:
+            while size > 16 and d.textlength(part, font=f(size)) + gw > hw - 8:
                 size -= 1
             tw = d.textlength(part, font=f(size))
-            x0 = xy[0] - (tw + gw) / 2
+            x0 = hx - (tw + gw) / 2
             col = tuple(int(c * fade) for c in CHART_LEAD["colors"][k])
-            d.text((x0 * s, y * s), part, font=f(int(size * s)), fill=col, anchor="lt",
-                   stroke_width=max(1, int(CHART_LEAD["stroke"] * s)) if k < 2 else 0,
-                   stroke_fill=tuple(int(c * fade) for c in stroke))
+            if drawn:
+                d.text((x0 * s, y * s), part, font=f(int(size * s)), fill=col, anchor="lt",
+                       stroke_width=max(1, int(CHART_LEAD["stroke"] * s)) if k < 2 else 0,
+                       stroke_fill=tuple(int(c * fade) for c in stroke))
             if gw:
                 paste_icon(img, icon, CHART_LEAD["icon"], (x0 + tw + 12, y + (CHART_LEAD["steps"][1] - 4 -
                                                                          CHART_LEAD["icon"]) / 2), fade, s)
-            y += CHART_LEAD["steps"][k]
+            y += CHART_LEAD["steps"][k] * (one / CHART_LEAD["sizes"][0] if one else 1)
+
+
+def lead_heads(rows: list[list[str]], boxes: list[tuple]) -> list[tuple | None]:
+    """A "chart_lead_fit" chart's shared headlines: neighbouring cells in one chart row with the same headline
+    (182: ELEVATION & DEPRESSION on the jaw and the shoulder blade) get it once, centred across them, as
+    chart_lead_label's `head`; a cell with its own headline gets None."""
+    out: list[tuple | None] = [None] * len(rows)
+    i = 0
+    while i < len(rows):
+        j = i
+        while j + 1 < len(rows) and rows[j + 1][0] == rows[i][0] and boxes[j + 1][1] == boxes[i][1]:
+            j += 1
+        if j > i:
+            lo = boxes[i][0] - boxes[i][2] / 2
+            hi = boxes[j][0] + boxes[j][2] / 2
+            for n in range(i, j + 1):
+                out[n] = ((lo + hi) / 2, hi - lo, n == i)
+        i = j + 1
+    return out
 
 
 def big_label_h(rows: list[list[str]]) -> float:
@@ -1462,7 +1495,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
                 # bottom row's lines stay clear of the closing caption
                 chart(img, thumbs, [charts[t["name"]] for t in q["types"]], t - sg["start"], scale,
                       CREDIT_TOP if card else q.get("chart_bottom", 0), bool(q.get("chart_big")), q.get("chart_gap", 26),
-                      [t.get("icon") for t in q["types"]] if q.get("chart_lead") else None)
+                      [t.get("icon") for t in q["types"]] if q.get("chart_lead") else None, bool(q.get("chart_lead_fit")))
                 if card:
                     at = next(c["at"] for c in cues if c["line"] == len(q["script"]) - len(q["outro"]) + card["from_line"])
                     credit_card(img, card, min(1.0, max(0.0, (t - at + 0.1) / 0.35)), scale)

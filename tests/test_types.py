@@ -271,10 +271,12 @@ def _chart_text_bottom(q: dict) -> float:
     rows = [t.get("chart") or [t["label"].title()] for t in q["types"]]
     if q.get("chart_lead"):  # drawn by chart_lead_label itself, measured on the pixels
         low = 0
-        for row, t, (cx, y, w, h) in zip(rows, q["types"], types.cells(len(rows), q.get("chart_bottom", 0),
-                                                                     types.lead_rooms(rows), q.get("chart_gap", 26))):
+        boxes = types.cells(len(rows), q.get("chart_bottom", 0), types.lead_rooms(rows), q.get("chart_gap", 26))
+        fit = bool(q.get("chart_lead_fit"))
+        heads = types.lead_heads(rows, boxes) if fit else [None] * len(rows)
+        for row, t, hd, (cx, y, w, h) in zip(rows, q["types"], heads, boxes):
             img = Image.new("RGB", (1080, 1920))
-            types.chart_lead_label(img, (cx, y + h + 12), row, t.get("icon"), 1.0, 1.0, w)
+            types.chart_lead_label(img, (cx, y + h + 12), row, t.get("icon"), 1.0, 1.0, w, hd, fit)
             low = max(low, np.nonzero(np.asarray(img).sum(axis=(1, 2)))[0].max())
         return low
     big = bool(q.get("chart_big"))
@@ -1672,10 +1674,14 @@ def test_chart_lead_is_opt_in_and_reads_as_a_study_sheet():
     the hand. Only 181 uses them; every other chart and caption draws as before."""
     users = {q["id"] for q in ITEMS if q.get("chart_lead") or q.get("hook_caption_y")
              or any("chart_keep" in t or "chart_rotate" in t for t in q.get("types", []))}
-    assert users == {"fmt-types-181"}
+    assert users == {"fmt-types-181", "fmt-types-182"}  # (182: the same layout, Dec 28)
+    assert {q["id"] for q in ITEMS if q.get("chart_lead_fit")} == {"fmt-types-182"}
+    for q in [x for x in ITEMS if x.get("hook_caption_y")]:  # the hook's subtitle, however many rows, in the safe area
+        rows = types.wrap(ImageDraw.Draw(Image.new("RGB", (8, 8))), types.shown(q["hook"]), types.CAPTION(52), types.CAPTION_W)
+        assert q["hook_caption_y"] + 62 * len(rows) / 2 <= make.SAFE_BOTTOM, q["id"]
     q = next(x for x in ITEMS if x["id"] == "fmt-types-181")
     assert q["chart_lead"] and all(t.get("icon") and 0.4 <= t["chart_keep"] <= 1 for t in q["types"])
-    assert types.CHART_CAPTION_Y - 62 * 3 / 2 >= 1400 and q["hook_caption_y"] + 62 * 3 / 2 <= make.SAFE_BOTTOM
+    assert types.CHART_CAPTION_Y - 62 * 3 / 2 >= 1400
     rows = [t["chart"] for t in q["types"]]
     assert [r[0] for r in rows] == ["MEDIAN", "RADIAL", "ULNAR", "ANTERIOR\nINTEROSSEOUS"]  # the nerve, big
     assert [r[1] for r in rows] == ["Rock", "Paper", "Scissors", "OK sign"]
@@ -1706,6 +1712,22 @@ def test_chart_lead_is_opt_in_and_reads_as_a_study_sheet():
     assert 'if q.get("chart_lead") else None' in src and 'chart_pic(Image.open(' in src
     assert types.chart_pic(pic, {}).size == pic.size and types.chart_pic(pic, {"chart_rotate": 90}).size == (200, 100)
     assert all(abs(t.get("chart_rotate", 0)) <= 60 for t in q["types"])
+    # 182 (Dec 28): the same words share one headline across the jaw's and the shoulder blade's cells; each cell's pair
+    # in amber, readable, the move and the bone under it, and every headline line sized together
+    q2 = next(x for x in ITEMS if x["id"] == "fmt-types-182")
+    rows2 = [t["chart"] for t in q2["types"]]
+    boxes2 = types.cells(len(rows2), q2.get("chart_bottom", 0), types.lead_rooms(rows2))
+    heads = types.lead_heads(rows2, boxes2)
+    assert [h is not None for h in heads] == [True, True, True, True, False, False, False]
+    assert all(len(r) == 3 for r in rows2) and len({round(h, 3) for *_, h in boxes2}) == 1
+    d2 = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    for row, h, (cx, y, w, hh) in zip(rows2, heads, boxes2):
+        hw = h[1] if h else w
+        size = types.CHART_LEAD["sizes"][0]
+        while max(d2.textlength(x, font=types.BOLD(size)) for x in row[0].split("\n")) > hw - 8:
+            size -= 1
+        assert size >= 34, row  # the pair readable on a phone (4 across, the shared headline spans two cells)
+    assert _send_line_top(q2) - _chart_text_bottom(q2) >= 4
     # the grid-only thicker nerves and fainter muscles (render/types_scene.py "chart nerves"): 181 only, and the block is
     # left out of every other 3D cache key
     assert {x["id"] for x in PARTS_ITEMS for t in x["types"]
@@ -1713,6 +1735,58 @@ def test_chart_lead_is_opt_in_and_reads_as_a_study_sheet():
     text = (ROOT / "render" / "types_scene.py").read_text()
     assert len(re.findall(r"# --- chart nerves .*?# --- end chart nerves\n\n", text, re.S)) == 1
     assert 'text = re.sub(r"# --- chart nerves .*?# --- end chart nerves' in inspect.getsource(types)
+
+
+@pytest.mark.parametrize("q", [q for q in PARTS_ITEMS if int(q["id"].rsplit("-", 1)[1]) >= 182
+                               and any(mv.get("keys2") for t in q["types"] for mv in t["show"].get("moves", []))],
+                         ids=lambda q: q["id"])
+def test_a_pair_plays_its_second_move_after_its_first(q):
+    """Dec 28 (182's muted test: the second move of every pair never played): paired() appends each move's "keys2"
+    at the switch, so the first move's keys must all end before it, or the keys run out of order (Blender sorts them
+    by frame, and a late hold key pulls the bone back). Checked at the stills' timing (2.2 s a line) and at a fast
+    1.5 s a line, for items from 182 on (older posted items, 60 to 140, are left as they rendered)."""
+    for secs in (2.2, 1.5):
+        segs, _, _ = types.plan(q, [(Path("x"), secs)] * len(q["script"]))
+        for t in q["types"]:
+            sw = next((sg.get("switch") for sg in segs if sg.get("name") == t["name"]), None)
+            for mv in types.paired(t["show"], sw)["moves"]:
+                times = [k[0] for k in mv["keys"]]
+                assert times == sorted(times), (t["name"], secs)
+
+
+def test_pointer_check_fails_a_dot_under_the_subtitle():
+    """Dec 28 (the 181 check: at 0:44 the subtitle covered the FLEXOR POLLICIS LONGUS dot): pointer_check fails a
+    label's or note's dot, or its leader's last 20 px, inside the subtitle's text box; a dot well above passes."""
+    from anatomy import pointer_check as P
+    q = next(x for x in PARTS_ITEMS if x["id"] == "fmt-types-182")
+    lines = [(Path("x"), 2.2)] * len(q["script"])
+    segs, cues, _ = types.plan(q, lines)
+    sg = next(s for s in segs if s["kind"] == "type")
+    cue = next(c for c in cues if sg["start"] <= c["at"] < sg["end"])
+    k = str(int((cue["at"] + 0.5) * types.FPS))
+    box = P.caption_box(cue["text"], types.CAPTION_Y)
+    low = {k: {"label": sg["name"], "xy": [540, (box[1] + box[3]) / 2]}}
+    high = {k: {"label": sg["name"], "xy": [540, box[1] - 80]}}
+    assert P.caption_dot_checks(q, low, segs, cues, lines) and not P.caption_dot_checks(q, high, segs, cues, lines)
+    assert box[0] < 540 < box[2] and P.CAP_MARGIN >= 4 and P.CAP_LEAD >= 20
+    assert "LAST_CAPDOTS[:] = caption_dot_checks(" in inspect.getsource(P.check)
+
+
+def test_flash_zoom_and_drop_are_opt_in_and_used_only_by_182():
+    """Dec 28 (182's first stills: the big hook title sat on the clavicle, the spine and the hand): in a "flash_close"
+    hook montage a show's "flash_zoom" widens its shot and "flash_drop" lowers its focus, so the moving bone clears the
+    title; the step shots and every other video's hook are framed as before (aim()'s default oy is 0.07)."""
+    users = {q["id"] for q in PARTS_ITEMS for t in q["types"] if "flash_zoom" in t["show"] or "flash_drop" in t["show"]}
+    assert users == {"fmt-types-182"}
+    q = next(x for x in PARTS_ITEMS if x["id"] == "fmt-types-182")
+    assert q["flash_close"]
+    for t in q["types"]:
+        if "flash_zoom" in t["show"]:
+            assert t["name"] in q["flash"] and 1.0 <= t["show"]["flash_zoom"] <= 1.6 and 0 <= t["show"]["flash_drop"] <= 0.2
+    src = (ROOT / "render" / "types_scene.py").read_text()
+    assert 'd = WIDE_D * sh.zoom * sh.s.get("flash_zoom", 1.0) * (1.08 - 0.12 * (k - fa) / max(1, fb - fa))' in src
+    assert 'cams[k] = look(aim(world_focus(sh), d, oy=0.07 - sh.s.get("flash_drop", 0.0)), d)' in src
+    assert "def aim(point, d, ox=-0.06, oy=0.07):" in src
 
 
 def test_push_and_label_until_are_opt_in_and_used_only_by_179():

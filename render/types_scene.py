@@ -485,6 +485,8 @@ def sample(keys, t):
 #   blobs with "shape": "box", "kind": "slab": a glowing see-through pane (a body plane, fmt-types-12)
 #   a "pin" with "group": rides that move's group, so the label's pin slides between two spots (fmt-types-13)
 #   "flash_window": [t0, t1]: in the hook montage, play this stretch of the type's timeline (fmt-types-12)
+#   "flash_zoom": z, "flash_drop": f: in a "flash_close" hook montage, this show's shot z times wider and its focus f of
+#       the frame's height lower, so the moving part clears the big hook title (fmt-types-182); the step shot is as before
 KINDS.update({
     "disc": ((0.70, 0.80, 0.88), 0.35, 0.3),     # intervertebral disc: pale blue-white, like the menisci
     "nucleus": ((0.93, 0.85, 0.55), 0.3, 0.4),   # the disc's soft centre, pushed out
@@ -6918,8 +6920,8 @@ for seg in TL:
                 pins[k] = {"show": n, "small": True}
                 cams[k] = look(Vector((0, 0, 0)), WIDE_D * (1.02 - 0.04 * (k - a) / max(1, b - a)))
                 if seg.get("close"):  # framed on the injury itself, pushing in (fmt-types-14)
-                    d = WIDE_D * sh.zoom * (1.08 - 0.12 * (k - fa) / max(1, fb - fa))
-                    cams[k] = look(aim(world_focus(sh), d), d)
+                    d = WIDE_D * sh.zoom * sh.s.get("flash_zoom", 1.0) * (1.08 - 0.12 * (k - fa) / max(1, fb - fa))
+                    cams[k] = look(aim(world_focus(sh), d, oy=0.07 - sh.s.get("flash_drop", 0.0)), d)
                 pivots[k] = 0.0
     elif seg["kind"] == "intro" and seg.get("hook") and HOOK_RUN:  # fmt-types-181: the hook's one shot plays on, its
         n, sh, ev, sp = HOOK_RUN                                       # camera still easing in, under the intro line
