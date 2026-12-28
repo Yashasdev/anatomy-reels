@@ -702,14 +702,14 @@ def box_spec(q: dict, segs: list[dict], cues: list[dict] | None = None, lines: l
             out["icons"].append({"text": f"hook icon {name}", "box": box, "frames": [int(at * T.FPS), int(until * T.FPS)]})
     if q.get("tags_off_model") and q.get("hook"):  # (182 review: the humerus ran down into the hook's subtitle) the
         y = q.get("hook_caption_y") or q.get("caption_y", T.CAPTION_Y)  # hook subtitle's text box, plus CAP_MARGIN
-        b = caption_box(T.shown(q["hook"]), y)
+        b = caption_box(T.shown(q["hook"]), y, bool(q.get("caption_phrases")))
         out["captions"] = [{"text": "hook subtitle", "frames": [0, int(T.hook_end(segs) * T.FPS)],
                             "box": [b[0] - CAP_MARGIN, b[1] - CAP_MARGIN, b[2] + CAP_MARGIN, b[3] + CAP_MARGIN]}]
         for c in (cues or []) if lines else []:  # every step caption too, while it shows (as types.build draws it)
             sg = next((g for g in segs if g["start"] <= c["at"] < g["end"]), None)
             if not sg or sg["kind"] != "type":
                 continue
-            b = caption_box(c["text"], q.get("caption_y", T.CAPTION_Y))
+            b = caption_box(c["text"], q.get("caption_y", T.CAPTION_Y), bool(q.get("caption_phrases")))
             out["captions"].append({"text": "step caption", "frames": [int(x * T.FPS) for x in T.cue_window(c, lines)],
                                     "box": [b[0] - CAP_MARGIN, b[1] - CAP_MARGIN, b[2] + CAP_MARGIN, b[3] + CAP_MARGIN]})
         if q.get("quick_cuts"):  # (the 182 review: lifted ~70 px, the top of the neck sat on the ANATOMY ACE mark for
@@ -739,11 +739,11 @@ def box_spec(q: dict, segs: list[dict], cues: list[dict] | None = None, lines: l
     return out
 
 
-def caption_box(text: str, y: float) -> tuple[float, float, float, float]:
+def caption_box(text: str, y: float, phrases: bool = False) -> tuple[float, float, float, float]:
     """The subtitle's text box (1080 x 1920, outline included), as types.caption() draws it centred on y."""
     d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
     f = T.CAPTION(52)
-    rows = T.wrap(d, text, f, T.CAPTION_W)
+    rows = T.caption_rows_of(d, text, f, T.CAPTION_W, phrases)
     y0 = int(y) - 62 * len(rows) // 2
     bs = [d.textbbox((540, y0 + i * 62), r, font=f, anchor="mt", stroke_width=4) for i, r in enumerate(rows)]
     return min(b[0] for b in bs), min(b[1] for b in bs), max(b[2] for b in bs), max(b[3] for b in bs)
@@ -765,7 +765,7 @@ def caption_dot_checks(q: dict, anchors: dict, segs: list[dict], cues: list[dict
         y = (q.get("hook_caption_y") if sg["kind"] == "flash" or sg.get("hook") else None) or q.get("caption_y", T.CAPTION_Y)
         key = (cue["text"], y)
         if key not in boxes:
-            boxes[key] = caption_box(cue["text"], y)
+            boxes[key] = caption_box(cue["text"], y, bool(q.get("caption_phrases")))
         b = boxes[key]
         b = (b[0] - CAP_MARGIN, b[1] - CAP_MARGIN, b[2] + CAP_MARGIN, b[3] + CAP_MARGIN)
         ends = []  # (who, dot, the leader's other end)

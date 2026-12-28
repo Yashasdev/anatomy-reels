@@ -91,6 +91,9 @@ as before, tests/fixtures/types_timelines.json):
            camera WIDE_D * z from it, as a steady cam frames a step) instead of the wide shot, so a cell can show
            one region large (fmt-types-183: the shoulder, not the whole arm); a show's "no_cell": true gives its
            step no cell in the closing chart (a payoff shot after the counted steps).
+           "caption_phrases" (item; the 183 review: "…does / it." and "turn it / in,"): every caption keeps wrap()'s
+           number of rows but breaks after punctuation where it fits and never leaves one word alone on its last
+           row (phrase_wrap); pointer_check's caption boxes use the same rows.
 "stage" (Dec 20, 2026, fmt-types-144's warm look; parts scene): {"key", "fill", "rim", "world", "exposure", "look",
            "key_rgb", "fill_rgb", "rim_rgb", "world_rgb"}: the 3D studio's light strengths, exposure and AgX look, and
            the colours (linear RGB 0-1) of its three lights and the ambient world (render/types_scene.py "stage
@@ -109,6 +112,7 @@ from __future__ import annotations
 
 import functools
 import hashlib
+import itertools
 import json
 import math
 import os
@@ -440,12 +444,43 @@ def wrap(d: ImageDraw.ImageDraw, text: str, f, width: int) -> list[str]:
     return out + [cur] if cur else out
 
 
-def caption(img: Image.Image, text: str, s: float, y: int = CAPTION_Y) -> None:
-    """White captions with a dark outline, centred low on the screen."""
+PHRASE_END = (",", ".", ":", ";", "!", "?")
+
+
+def phrase_wrap(d: ImageDraw.ImageDraw, text: str, f, width: int) -> list[str]:
+    """wrap()'s rows, re-broken (Dec 28, the 183 review: "…does / it." and "turn it / in,"): the same number of rows,
+    each within `width`, breaking after a comma, colon or full stop where one fits, and never one word alone on the
+    last row when another break avoids it; ties keep the rows even."""
+    rows = wrap(d, text, f, width)
+    words = text.split()
+    n, r = len(words), len(rows)
+    if r < 2:
+        return rows
+    best = None
+    for cut in itertools.combinations(range(1, n), r - 1):
+        parts = [" ".join(words[a:b]) for a, b in zip((0, *cut), (*cut, n))]
+        ws = [d.textlength(x, font=f) for x in parts]
+        if max(ws) > width:
+            continue
+        cost = sum(0 if words[c - 1].endswith(PHRASE_END) else 2 for c in cut)
+        cost += 4 if len(parts[-1].split()) == 1 else 0
+        cost += sum(((width - w) / width) ** 2 for w in ws[:-1])
+        if best is None or cost < best[0] - 1e-9:
+            best = (cost, parts)
+    return best[1] if best else rows
+
+
+def caption_rows_of(d: ImageDraw.ImageDraw, text: str, f, width: int, phrases: bool = False) -> list[str]:
+    """A caption's rows: wrap(), or phrase_wrap() for an item with "caption_phrases"."""
+    return phrase_wrap(d, text, f, width) if phrases else wrap(d, text, f, width)
+
+
+def caption(img: Image.Image, text: str, s: float, y: int = CAPTION_Y, phrases: bool = False) -> None:
+    """White captions with a dark outline, centred low on the screen ("phrases": phrase_wrap's breaks)."""
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     f = CAPTION(int(52 * s))
-    rows = wrap(d, text, f, int(CAPTION_W * s))
+    rows = caption_rows_of(d, text, f, int(CAPTION_W * s), phrases)
     lh = int(62 * s)
     y0 = int(y * s) - lh * len(rows) // 2
     for i, row in enumerate(rows):
@@ -1693,7 +1728,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             grid_y = CHART_CAPTION_Y if q.get("scene") in PARTS_LIKE else 1480
             low = q.get("hook_caption_y") if sg["kind"] == "flash" or sg.get("hook") else None  # (fmt-types-181: the
             # hook's caption lower, on the forearm, off the fist and thumb)
-            caption(img, cue["text"], scale, grid_y if sg["kind"] == "grid" else low or q.get("caption_y", CAPTION_Y))
+            caption(img, cue["text"], scale, grid_y if sg["kind"] == "grid" else low or q.get("caption_y", CAPTION_Y),
+                    bool(q.get("caption_phrases")))
         watermark(img, scale)
         enc.stdin.write(img.tobytes())
         last = img
