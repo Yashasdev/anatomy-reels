@@ -83,8 +83,7 @@ BALL = lit({"model": "leg_mm", "parts": [*PELVIS, "Femur.r", "Patella.r"], "orie
             "frame": [[-0.2, -0.12, 0.45], [0.12, 0.12, 1.05]],
             "moves": [{"parts": ["Femur.r", "Patella.r"], "pivot": xyz(HIP), "keys": keys_t(hip_motion, 9.0, HIP, np.eye(3))}],
             "pin": xyz(HIP), "focus": xyz((-0.08, -0.02, 0.8)), "zoom": 0.9, "chart_t": 1.4,
-            "clear_parts": [*PELVIS, "Femur.r", "Patella.r"],
-            "chart_frame": [[-0.16, -0.06, 0.74], [0.0, 0.1, 1.0]]},
+            "clear_parts": [*PELVIS, "Femur.r", "Patella.r"]},
            [(-0.075, 0.008, 0.865)], 0.036, ["Femur.r", "Hip bone.r"])
 
 # ---------------------------------------------------------------------------------------------------- 2. hinge
@@ -110,8 +109,7 @@ HINGE = lit({"model": "arm_mm", "parts": ARM_PARTS, "orient": list(view(-90, 5, 
              "moves": [{"parts": ["Radius.r", "Ulna.r"], "pivot": xyz(HINGE_AXIS),
                         "keys": keys_t(elbow_motion, 6.2, HINGE_AXIS, np.eye(3))}],
              "pin": xyz(TROCH), "focus": xyz((-0.22, -0.08, 1.08)), "zoom": 1.0, "chart_t": 1.5,
-             "clear_parts": ["Humerus.r"],
-             "chart_frame": [[-0.29, -0.1, 1.02], [-0.14, 0.1, 1.2]]},
+             "clear_parts": ["Humerus.r"]},
             [TROCH], 0.022, ["Humerus.r", "Ulna.r"])
 
 # ---------------------------------------------------------------------------------------------------- 3. pivot
@@ -126,8 +124,7 @@ PIVOT = lit({"model": "arm_mm", "parts": ["Humerus.r", "Radius.r", "Ulna.r", *HA
              "moves": forearm_moves(PRO, bend=0, upper=("Humerus.r",)),  # (the humerus back, so "by your elbow" has
              # an elbow; it runs on below, behind the subtitles)
              "pin": xyz(R_HEAD), "focus": xyz((-0.235, 0.0, 0.95)), "zoom": 0.95, "chart_t": 0.15,
-             "clear_parts": ["Humerus.r", "Radius.r", "Ulna.r", *HAND_ONLY],
-             "chart_frame": [[-0.28, -0.04, 0.9], [-0.18, 0.08, 1.14]]},
+             "clear_parts": ["Humerus.r", "Radius.r", "Ulna.r", *HAND_ONLY]},
             [R_HEAD, U_NOTCH], 0.016, ["Radius.r", "Ulna.r"])
 
 # ---------------------------------------------------------------------------------------------------- 4. condyloid
@@ -141,11 +138,11 @@ KNUCK = [(0, {"m": 0}), (0.15, {"m": 0}), (1.0, {"m": 40}), (1.5, {"m": 40}),  #
          (2.3, {"m": 0}),
          (2.6, {"m": 0}), (3.3, {"s": 14}), (3.8, {"s": 14}), (4.7, {"s": -10}), (5.2, {"s": -10}), (5.9, {"m": 0})]
 MCP2 = (-0.2953, -0.0383, 0.7703)
-CONDYLOID = lit({"model": "hand_mm", "parts": list(HAND_ONLY), "orient": rolled(115, 15, 180, 25),  # (from the thumb side and a little behind: the bend reads)
+CONDYLOID = lit({"model": "hand_mm", "parts": list(HAND_ONLY), "orient": rolled(115, 15, 180, 50),  # (from the thumb side and a little behind: the bend reads)
                  "frame": [[-0.36, -0.13, 0.68], [-0.19, 0.01, 0.88]],
                  "moves": [m for m in finger_moves(KNUCK) if m["parts"][0] in IDX],
                  "pin": xyz(MCP2), "focus": xyz((-0.285, -0.045, 0.78)), "zoom": 0.6, "chart_t": 0.15,
-                 "clear_parts": HAND_ONLY, "chart_frame": [[-0.34, -0.09, 0.71], [-0.24, 0.01, 0.84]]},
+                 "clear_parts": HAND_ONLY},
                 [MCP2], 0.011, ["Second metacarpal bone.r", IDX[0]])
 
 # ---------------------------------------------------------------------------------------------------- 5. saddle
@@ -183,7 +180,7 @@ SADDLE = lit({"model": "hand_mm", "parts": list(HAND_ONLY), "orient": list(view(
               "frame": [[-0.36, -0.13, 0.68], [-0.19, 0.01, 0.88]],
               "moves": saddle_moves(thumb_circle()),
               "pin": xyz(CMC1), "focus": xyz((-0.295, -0.04, 0.81)), "zoom": 0.6, "chart_t": 1.7,
-              "clear_parts": HAND_ONLY, "chart_frame": [[-0.34, -0.09, 0.76], [-0.25, 0.0, 0.88]]},
+              "clear_parts": HAND_ONLY},
              [CMC1], 0.011, ["Trapezium bone.r", "First metacarpal bone.r"])
 
 # ---------------------------------------------------------------------------------------------------- 6. plane
@@ -198,23 +195,27 @@ PLANE = lit({"model": "trunk_mm", "parts": LUMB, "orient": list(view(120, 8)),
              "frame": [[-0.08, -0.06, 0.9], [0.08, 0.08, 1.12]],
              "moves": [m for m in ({**m, "parts": [p for p in m["parts"] if p in LUMB]} for m in _moves) if m["parts"]],
              "pin": xyz(FACETS[1]), "focus": xyz((0.0, 0.04, 1.0)), "zoom": 0.45, "chart_t": 1.8,
-             "clear_parts": LUMB,
-             "chart_frame": [[-0.05, -0.01, 0.97], [0.05, 0.08, 1.09]]},
+             "clear_parts": LUMB},
             FACETS, 0.009, ["Vertebra L3", "Vertebra L4"])
 
 SHOWS = {"ball": BALL, "hinge": HINGE, "pivot": PIVOT, "condyloid": CONDYLOID, "saddle": SADDLE, "plane": PLANE}
 CAMS = {  # zoom, focus; the push on the name or payoff line: (t, zoom, focus)
     "ball": (0.8, (-0.09, 0.0, 0.83), (("L2+0.2", "L2+0.9"), 0.42, (-0.075, 0.008, 0.85))),
-    "hinge": (0.45, (-0.2125, 0.0445, 1.08), (("L2-0.1", "L2+0.5"), 0.2, (-0.2125, 0.0445, 1.1), ("L3-0.4", "L3+0.1"))),
+    "hinge": (0.3, (-0.2125, 0.0445, 1.08), (("L2-0.1", "L2+0.5"), 0.2, (-0.2125, 0.0445, 1.1), ("L3-0.4", "L3+0.1"))),
     "pivot": (0.5, (-0.2345, 0.03, 1.0), (("L3-0.3", "L3+0.6"), 0.3, (-0.2345, 0.03, 1.07))),
-    "condyloid": (0.55, (-0.2953, -0.0383, 0.79), (("L2-0.2", "L2+0.6"), 0.34, (-0.2953, -0.0383, 0.78))),
+    "condyloid": (0.4, (-0.2953, -0.0383, 0.79), (("L2-0.2", "L2+0.6"), 0.28, (-0.2953, -0.0383, 0.78))),
     "saddle": (0.4, (-0.29, -0.035, 0.83), (("L3-0.3", "L3+0.6"), 0.27, (-0.287, -0.0275, 0.843))),
     "plane": (0.4, (-0.017, 0.036, 1.029), (("L2-0.2", "L2+0.6"), 0.28, (-0.017, 0.036, 1.035)))}
 for _n, (_z, _p, _push) in CAMS.items():
     steady(SHOWS[_n], _z, _p, _push)
 # In the hook montage: wider and lower, each moving joint under the big title; mid-move from its first frame
-FLASH = {"hinge": (0.5, 0.12, [0.2, 1.2]), "saddle": (1.0, 0.3, [0.6, 1.6]), "ball": (0.75, 0.16, [0.15, 1.15]),
+FLASH = {"hinge": (0.5, 0.12, [0.2, 1.2]), "saddle": (1.3, 0.42, [0.6, 1.6]), "ball": (0.75, 0.22, [0.15, 1.15]),
          "pivot": (0.6, 0.05, [0.4, 1.4])}  # (close on each joint, moving from its first frame; the shot's "focus" is the joint)
+CHART_CAM = {  # (PR #273) each grid cell framed on its joint, the amber large
+    "ball": (0.5, (-0.08, 0.01, 0.86)), "hinge": (0.3, (-0.215, 0.0, 1.1)), "pivot": (0.3, (-0.2345, 0.03, 1.07)),
+    "condyloid": (0.3, (-0.2953, -0.0383, 0.78)), "saddle": (0.3, (-0.29, -0.03, 0.83)), "plane": (0.32, (0.0, 0.036, 1.03))}
+for _n, (_z, _f) in CHART_CAM.items():
+    SHOWS[_n]["chart_cam"] = {"zoom": _z, "focus": xyz(_f)}
 FOCUS = {"hinge": TROCH, "saddle": CMC1, "ball": (-0.075, 0.008, 0.865), "pivot": R_HEAD}
 for _n, _f in FOCUS.items():
     SHOWS[_n]["focus"] = xyz(_f)
