@@ -247,8 +247,12 @@ CHART = {  # (chart_lead, the 181/182 study sheet): the kind big in amber, the e
     "saddle": ["5/6 SADDLE", "SADDLE", "Thumb base", "Two ways"],
     "plane": ["6/6 PLANE", "PLANE", "Spine facets", "Slides a little"],
 }
-PLACES = {"ball": [[116, 410], 1], "hinge": [[640, 410], 1], "pivot": [[116, 410], 1], "condyloid": [[566, 410], 1],
-          "saddle": [[640, 410], 1], "plane": [[116, 410], 1]}
+# Each step tag where its shot leaves room all the way through the step, push included (measured on the stills: no
+# bone in the tag's box widened by 60-120 px). pointer_check doesn't box-check step tags yet (its type pins carry
+# "show", not "label"), so this is checked from the frames. The plane push fills the frame: its tag fades first.
+PLACES = {"ball": [[960, 330], -1], "hinge": [[120, 1185], 1], "pivot": [[540, 330], 1], "condyloid": [[960, 1185], -1],
+          "saddle": [[120, 1155], 1], "plane": [[116, 410], 1]}
+LABEL_UNTIL = {"plane": "L2-0.3"}
 POSE = 0.3
 LINE_MIN = {"ball": 2.6, "hinge": 2.0, "pivot": 2.41, "condyloid": 2.41, "saddle": 2.2, "plane": 2.42}  # (2.41-2.42: the
 # step cut rounds to a whole frame and 2.4 rounded it 0.2 frame short of the hold quick_cuts promises)
@@ -276,7 +280,8 @@ ITEM = {
     "hook_marks": False,
     "chart_lead": True, "chart_lead_fit": True, "hook_caption_y": 1470, "caption_y": 1470,
     "tags_off_model": True, "no_leaders": True, "grid_title_clear_mark": True,
-    "types": [{**t, "line_min": LINE_MIN[t["name"]]} for t in types_of(CHART, LINES, SHOWS, PLACES)],
+    "types": [{**t, "line_min": LINE_MIN[t["name"]], **({"label_until": LABEL_UNTIL[t["name"]]} if t["name"] in LABEL_UNTIL
+                                                        else {})} for t in types_of(CHART, LINES, SHOWS, PLACES)],
     "outro": ["Send this to the friend who dances like a door hinge."],
     "grid_title": "6 KINDS OF FREELY MOVING JOINTS", "why": WHY,
     "hashtags": ["#anatomy", "#anatomyandphysiology", "#joints", "#physicaltherapy", "#nursingstudent"],

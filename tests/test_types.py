@@ -1933,7 +1933,7 @@ def test_push_and_label_until_are_opt_in_and_used_only_by_179():
     for every type without the key."""
     users = {q["id"] for q in PARTS_ITEMS for t in q["types"] if t["show"].get("push")}
     assert users == {"fmt-types-179"}
-    assert {q["id"] for q in PARTS_ITEMS for t in q["types"] if "label_until" in t} == {"fmt-types-179"}
+    assert {q["id"] for q in PARTS_ITEMS for t in q["types"] if "label_until" in t} == {"fmt-types-179", "fmt-types-184"}
     text = (ROOT / "render" / "types_scene.py").read_text()
     assert len(re.findall(r"# --- push .*?# --- end push\n\n", text, re.S)) == 1
     stripped = re.sub(r"# --- push .*?# --- end push\n\n", "", text, flags=re.S)
