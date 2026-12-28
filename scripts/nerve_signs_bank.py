@@ -278,7 +278,9 @@ SHOWS = {"rock": ROCK_SHOW, "paper": PAPER_SHOW, "scissors": SCISSORS_SHOW, "ok"
 # nerve stays put), all nerves lit. The thumb lets go before the fingers open (it wraps them).
 OPEN = flat(**{f: STRAIGHT for f in FINGERS4})
 HOOK_STOPS = [(0, ROCK), (0.5, ROCK), (0.62, fingers_of(ROCK)), (0.85, OPEN), (1.45, OPEN), (1.65, fingers_of(SCISSORS)),
-              (1.8, SCISSORS)]  # (it holds scissors to the hook's end)
+              (1.8, SCISSORS), (4.9, SCISSORS), (5.05, fingers_of(SCISSORS)), (5.5, OPEN), (6.2, OK)]  # then, on
+# the intro line ("... The last one is easy to miss.", from 3.5 s), the same hand makes the OK sign (the 181 render's intro cut to
+# a close-up with the scissors icon on it: the whole hook now stays in this one framing; it holds OK to the first step)
 ALL_NERVES = [nerve("Median nerve", MEDIAN, 0, ()), *[nerve(f"Median nerve palm {i + 1}", p, 0, (), taper(R_BRANCH))
                                                      for i, p in enumerate(MEDIAN_PALM)],
               nerve("Anterior interosseous nerve", AIN, 0, (), taper(R_TRUNK)),
@@ -294,7 +296,8 @@ HOOK_VIEW = view(40, 20, 180)  # the back turned toward the thumb, a little from
 HOOK = {**sign_show(HOOK_VIEW, HOOK_BOX, HOOK_FOCUS, HOOK_STOPS, [], ALL_NERVES, [], pt("Third metacarpal bone.r", [0.5, 1.0, 0.5]),
                     0, zoom=1.0, clear=PHALANGES)}  # close: the hand fills the room under the title
 HOOK.pop("skins")
-HOOK_ICONS = [[0, "rock", [800, 960]], [0.7, "paper", [800, 960]], [1.65, "scissors", [800, 960]]]  # each sign's icon
+HOOK_ICONS = [[0, "rock", [800, 960]], [0.7, "paper", [800, 960]], [1.65, "scissors", [800, 960]], [4.9, None, None],
+              [6.0, "ok", [800, 960]]]  # each sign's icon only while its sign is made (none as scissors becomes OK)
 # beside the hand as the sign forms (the rock's from frame 0): the 181 review's answer to a bone fist that reads as a claw
 
 PH_ULN = "[ulnar](ˈʌlnɚ)"
@@ -347,6 +350,8 @@ ITEM = {
     "hook_title": "ROCK PAPER SCISSORS NERVE TEST", "hook_title_scale": 1.135,  # 3 lines (ROCK PAPER / SCISSORS /
     # NERVE TEST) at 118 px, the largest that keeps ROCK PAPER inside the 840 px width (at 120, 4 lines)
     "intro": "Doctors check your arm's nerves with these 4. The last one is easy to miss.",
+    "intro_on_hook": True,  # (the intro line plays on over the hook's hand, which makes the OK sign: the 181 render's
+    # intro shot, a close-up on step 1's fist, kept the scissors icon on the hand)
     "hook_shows": {"signs": {"label": "", "sound": "none", "own": True, "show": HOOK}},
     "flash": ["signs"], "flash_single": True, "flash_close": True,  # (the hook framed on HOOK_FOCUS at its own zoom)
     "types": [{**t, "icon": t["name"]} for t in types_of(CHART, lines(), SHOWS, PLACES)],  # each name ends in its sign

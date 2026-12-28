@@ -461,10 +461,24 @@ def test_sign_icons_are_our_own_glyphs_and_sit_in_empty_space():
         if icons:
             assert icons[0][0] == 0 and [a for a, *_ in icons] == sorted({a for a, *_ in icons})
             for at, name, xy in icons:
+                if name is None:  # (no icon between two signs)
+                    continue
                 assert name in types.SIGN_PARTS
                 g = types.sign_icon(name, types.HOOK_ICON_PX)
                 x0, y0 = xy[0] - g.width / 2, xy[1] - g.height / 2
                 assert 120 <= x0 and x0 + g.width <= 900 and 700 <= y0 and y0 + g.height <= types.CAPTION_Y - 60, name
+    src = (ROOT / "anatomy" / "types.py").read_text()  # the hook's own shot only (181's first render: the scissors
+    assert 'if q.get("hook_icons") and (sg["kind"] == "flash" or sg.get("hook")):' in src  # icon stayed on the intro's)
+    # "intro_on_hook" (opt-in, 181): the intro line plays over the hook's single shot, in its framing, at real time
+    users = [q for q in ITEMS if q.get("intro_on_hook")]
+    assert [q["id"] for q in users] == ["fmt-types-181"]
+    for q in users:
+        assert q.get("flash_single") and q.get("flash_close") and not q.get("skip_intro")
+        segs, _, _ = types.plan(q, [(Path("x"), 2.2)] * len(q["script"]))
+        assert [sg.get("hook") for sg in segs if sg["kind"] == "intro"] == [True]
+    assert 'if q.get("intro_on_hook"):' in src  # (the intro seg's "hook" is set only then)
+    scene = (ROOT / "render" / "types_scene.py").read_text()
+    assert 'elif seg["kind"] == "intro" and seg.get("hook") and HOOK_RUN:' in scene
     g = types.sign_icon("rock", 84)
     assert g.height == 84 and g.mode == "RGBA" and g.getchannel("A").getextrema() == (0, 255)
 
