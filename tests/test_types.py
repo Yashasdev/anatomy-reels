@@ -1836,6 +1836,56 @@ def test_steady_cam_caption_y_and_tags_off_model_are_opt_in_and_used_only_by_182
         assert b[2] - b[0] >= max(d.textlength(x, font=types.LABEL(74)) for x in (t["label"], t["label2"])), t["name"]
 
 
+def test_quick_cuts_are_opt_in_and_leave_no_blank_between_shots(tmp_path):
+    """Dec 28 (the 182 render review: a whip showed an empty gray screen between shots, the hand sat without its
+    caption, and the last hand flew off into a speck before the grid): "quick_cuts" cuts straight from step to step
+    (no whip, so no time for one), each step's first caption up from the cut, and "outro_seconds": 0 cuts the last shot
+    straight into the grid. Only 182 uses it; every other item's timeline and captions are as before. The render
+    fails a quick-cut video whose 3D layer is (almost) empty for over 0.15 s outside the grid (empty_runs)."""
+    users = {q["id"] for q in ITEMS if q.get("quick_cuts")}
+    assert users == {"fmt-types-182"}
+    for q in [x for x in PARTS_ITEMS if x["id"] in users]:
+        assert all("steady_cam" in t["show"] for t in q["types"]), "a cut is made in the steady cam block"
+        assert q["outro_seconds"] == 0.0
+        lines = [(Path("x"), 2.2)] * len(q["script"])
+        segs, cues, _ = types.plan(q, lines)
+        old, old_cues, _ = types.plan({k: v for k, v in q.items() if k != "quick_cuts"}, lines)
+        steps = [g for g in segs if g["kind"] == "type"]
+        assert all(g["cut"] for g in steps) and not any(g.get("cut") for g in old)
+        for i, (g, o) in enumerate(zip(steps, [g for g in old if g["kind"] == "type"])):  # each step loses the whip
+            assert g["end"] - g["start"] == pytest.approx(max(types.TYPE_MIN, o["end"] - o["start"] - types.WHIP))
+        firsts = [c for c in cues if "from" in c]
+        assert [c["from"] for c in firsts] == [g["start"] for g in steps] and not any("from" in c for c in old_cues)
+        assert all(c["from"] < c["at"] for c in firsts)
+        for g in steps:  # no step's caption outlasts it (the last one ran on over the grid)
+            assert all(types.cue_window(c, lines)[1] <= g["end"] for c in cues if g["start"] <= c["at"] < g["end"])
+        grid = next(g for g in segs if g["kind"] == "grid")
+        assert grid["start"] == steps[-1]["end"], "the last shot cuts straight into the grid"
+        from anatomy import pointer_check as P
+        caps = [c for c in P.box_spec(q, segs, cues, lines)["captions"] if c["text"] == "step caption"]
+        assert len(caps) == sum(len(t["lines"]) for t in q["types"])  # every step caption counted in the boxes rule
+    for q in ITEMS:
+        if q["id"] not in users and q.get("scene") in types.PARTS_LIKE:
+            segs, cues, _ = types.plan(q, [(Path("x"), 2.2)] * len(q["script"]))
+            assert not any(g.get("cut") for g in segs) and not any("from" in c or "until" in c for c in cues), q["id"]
+    src = (ROOT / "anatomy" / "types.py").read_text()
+    assert "cue_window(c, lines)[0] <= t < cue_window(c, lines)[1]" in src and 'and not sg.get("cut"):' in src
+    block = re.search(r"# --- steady cam .*?# --- end steady cam\n", (ROOT / "render" / "types_scene.py").read_text(), re.S)
+    assert block.group(0).count('not seg.get("cut")') == 2
+    blur = re.search(r"# --- cut blur .*?# --- end cut blur\n", (ROOT / "render" / "types_scene.py").read_text(), re.S)
+    assert "if CUT_AT:" in blur.group(0)  # (the block runs in every render; only a cut changes the blur)
+    frames = tmp_path / "frames"  # empty_runs: a 6-frame blank (0.2 s) is caught, a 4-frame one (0.13 s) isn't
+    frames.mkdir()
+    for k in range(40):
+        img = Image.new("RGBA", (108, 192), (0, 0, 0, 0))
+        if not (10 <= k < 16 or 25 <= k < 29):
+            ImageDraw.Draw(img).rectangle([30, 60, 70, 120], fill=(255, 255, 255, 255))
+        img.save(frames / f"{k:05d}.png")
+    segs = [{"kind": "type", "start": 0.0, "end": 40 / types.FPS + 0.5}]
+    assert types.empty_runs(frames, segs) == [(round(10 / types.FPS, 2), round(16 / types.FPS, 2))]
+    assert types.empty_runs(frames, [{"kind": "grid", "start": 0.0, "end": 2.0}]) == []
+
+
 def test_new_grid_titles_clear_the_anatomy_ace_mark():
     """Dec 28 (182 review: the grid title's "7" touched "ACE"): from 182 on, the closing chart's title keeps off the
     ANATOMY ACE mark's box (pointer_check.WATERMARK); older items' titles draw exactly as before."""

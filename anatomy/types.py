@@ -71,6 +71,11 @@ as before, tests/fixtures/types_timelines.json):
            centred at the pin plus the offset, held where the pin was on the shot's first frame if "hold" (a thumb
            tip crossing the palm would drag it over the other bones). "grid_title_clear_mark": a one-line closing-chart title that would touch the ANATOMY ACE mark shrinks
            until it clears it (title()).
+           "quick_cuts" (fmt-types-182 render review: the whips left a blank gray screen between shots, and the hand
+           sat without its caption): every type must have a "steady_cam"; each step cuts straight to the next with no
+           whip out or in (the type segments are marked "cut", plan() leaves out the WHIP's time, the studio light
+           changes on the cut, the whoosh lands on it, no motion blur crosses it), each step's first caption shows
+           from the cut ("from"), before its line is said, and no caption outlasts its step ("until"). Pair it with "outro_seconds": 0 for a straight cut into the closing chart.
 "stage" (Dec 20, 2026, fmt-types-144's warm look; parts scene): {"key", "fill", "rim", "world", "exposure", "look",
            "key_rgb", "fill_rgb", "rim_rgb", "world_rgb"}: the 3D studio's light strengths, exposure and AgX look, and
            the colours (linear RGB 0-1) of its three lights and the ambient world (render/types_scene.py "stage
@@ -269,6 +274,12 @@ def speak(texts: list[str], out: Path, voice: str = VOICE, speed: float | list[f
 
 
 # --- timeline ----------------------------------------------------------------------------------------------
+def cue_window(c: dict, lines: list) -> tuple[float, float]:
+    """When a line's caption shows: from just before it is said to 0.35 s after; a "quick_cuts" step's (plan()) from
+    its cut ("from", its first line) and never past its next cut ("until")."""
+    return c.get("from", c["at"] - 0.05), c.get("until", c["at"] + lines[c["line"]][1] + 0.35)
+
+
 def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[list[dict], list[dict], float]:
     """Segments for Blender and the narration cues (line index, start, text), from how long each line takes. An item
     can tighten its pace (fmt-types-16): "line_gap" (seconds between lines, default 0.42), "type_tail" (after a type's
@@ -320,14 +331,15 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
     t = segs[-1]["end"]
     for i, ty in enumerate(q["types"]):
         at = t + SAY_AT
-        starts = []
+        starts, first_cue = [], len(cues)
         pause = ty.get("guess_pause")  # fmt-types-111: seconds of quiet to guess in, before the answer's line (opt-in)
         for j, _ in enumerate(ty["lines"]):
             starts.append(at)
             at = say(at) + gap
             if pause and j + 1 == ty.get("switch_line", 1):
                 at += pause
-        seg_end = max(t + TYPE_MIN, at - gap + ty.get("tail", tail) + WHIP)  # a type can hold longer (fmt-types-50's #1)
+        cut = bool(q.get("quick_cuts"))  # (fmt-types-182: no whip, so no time for one)
+        seg_end = max(t + TYPE_MIN, at - gap + ty.get("tail", tail) + (0.0 if cut else WHIP))  # a type can hold longer (fmt-types-50's #1)
         if on_shot and i == len(q["types"]) - 1:  # "end_on_shot": the outro over the last shot, which holds to the end
             for _ in q["outro"]:
                 at = say(at) + gap
@@ -336,6 +348,11 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
                      "whip_in": i > 0})
         if on_shot and i == len(q["types"]) - 1:
             segs[-1]["hold"] = True
+        if cut:  # "quick_cuts": straight cuts, the step's first caption up from the cut, and none left over after it
+            segs[-1]["cut"] = True
+            cues[first_cue]["from"] = t
+            for c in cues[first_cue:first_cue + len(ty["lines"])]:
+                c["until"] = round(min(c["at"] + lines[c["line"]][1] + 0.35, seg_end), 4)
         if ty.get("label2"):  # a pair (fmt-types-08): the second term's line starts its own move and label
             segs[-1]["switch"] = round(starts[ty.get("switch_line", 1)] - (t + 0.45), 3)
         if "break_line" in ty:  # cause, then effect (fmt-types-52): the force shows from the cause line (after the
@@ -660,6 +677,29 @@ def coverage(frames: Path, a: int, b: int) -> np.ndarray:
         acc = x if acc is None else acc + x
         n += 1
     return acc / n if acc is not None else np.zeros((240, 135), np.float32)
+
+
+def empty_runs(frames: Path, segs: list[dict], longest: float = 0.15, least: float = 0.003) -> list[tuple[float, float]]:
+    """Stretches longer than `longest` seconds where the 3D layer is empty or almost (under `least` of the frame
+    covered, at 1/8 size), outside the closing chart and the last 0.5 s (the 182 render review: a whip showed a blank
+    gray screen between shots, and the last hand flew off into a speck for a second before the chart)."""
+    end = max(sg["end"] for sg in segs) - 0.5
+    keep = [(sg["start"], sg["end"]) for sg in segs if sg["kind"] != "grid"]
+    runs, start, k = [], None, 0
+    while True:
+        f = frames / f"{k:05d}.png"
+        t = k / FPS
+        live = f.exists() and t < end and any(a <= t < b for a, b in keep)
+        empty = live and float((np.asarray(Image.open(f).getchannel("A").resize((135, 240), Image.BILINEAR)) > 128).mean()) < least
+        if empty and start is None:
+            start = t
+        if not empty and start is not None:
+            if t - start > longest:
+                runs.append((round(start, 2), round(t, 2)))
+            start = None
+        if not f.exists():
+            return runs
+        k += 1
 
 
 def place_label(cover: np.ndarray, pin, text_w: float, s: float) -> tuple:
@@ -1437,6 +1477,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- push .*?# --- end push\n\n", "", text, flags=re.S)
     if not any(sh.get("steady_cam") for sh in shows):  # Dec 28 (fmt-types-182): one framing for a whole shot
         text = re.sub(r"# --- steady cam .*?# --- end steady cam\n\n", "", text, flags=re.S)
+    if not any(sg.get("cut") for sg in segs):  # Dec 28 (fmt-types-182's "quick_cuts"): no blur across a cut
+        text = re.sub(r"# --- cut blur .*?# --- end cut blur\n\n", "", text, flags=re.S)
     if not any(sh.get("macro") for sh in shows):  # Dec 21 (fmt-types-144): the detailed close-ups and the flown camera
         for block in MACRO_BLOCKS:
             text = re.sub(rf"# --- {block} .*?# --- end {block}\n\n", "", text, flags=re.S)
@@ -1468,6 +1510,10 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             shutil.copytree(work / "frames", keep / "frames")
             (keep / "key.txt").write_text(key)
     anchors = {int(k): v for k, v in json.loads((work / "frames" / "anchors.json").read_text()).items()}
+    if q.get("quick_cuts"):  # (the 182 render review) no blank or near-blank screen between shots
+        gaps = empty_runs(work / "frames", segs)
+        if gaps:
+            raise SystemExit(f"{q['id']}: the 3D layer is (almost) empty for over 0.15 s at {gaps}")
     labels = {t["name"]: t["label"] for t in q["types"]} | {n: h["label"] for n, h in q.get("hook_shows", {}).items()}
     hook_q = {n: sh["hook_q"] for n, sh in [(t["name"], t["show"]) for t in q["types"]] +
               [(n, h["show"]) for n, h in q.get("hook_shows", {}).items()] if sh.get("hook_q")}
@@ -1499,7 +1545,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         i = seg_at(t)
         sg = segs[i]
         img = backs[which[i]].copy()
-        if sg["kind"] == "type" and t < sg["start"] + WHIP and i > 0 and segs[i - 1]["kind"] == "type":
+        if sg["kind"] == "type" and t < sg["start"] + WHIP and i > 0 and segs[i - 1]["kind"] == "type" and not sg.get("cut"):
             # the studio light changes during the whip, so the cut hides in the motion blur
             a = (t - sg["start"]) / WHIP
             img = Image.blend(backs[which[i - 1]], backs[which[i]], a)
@@ -1592,7 +1638,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             ace_card(img, q["ask"], min(1.0, max(0.0, (ends - t) / 0.3)), scale)
         if q.get("series_tag") and sg["kind"] in ("flash", "intro"):  # the series' name over the hook (fmt-types-15)
             series_tag(img, q["series_tag"], min(1.0, max(0.0, (hook_end(segs) - t) / 0.3)), scale)
-        cue = next((c for c in reversed(cues) if c["at"] - 0.05 <= t < c["at"] + lines[c["line"]][1] + 0.35), None)
+        cue = next((c for c in reversed(cues) if cue_window(c, lines)[0] <= t < cue_window(c, lines)[1]), None)
         if cue:
             grid_y = CHART_CAPTION_Y if q.get("scene") in PARTS_LIKE else 1480
             low = q.get("hook_caption_y") if sg["kind"] == "flash" or sg.get("hook") else None  # (fmt-types-181: the
@@ -1673,7 +1719,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
                 add(event_sound(kind, 120 + j), sg["start"] + 0.45 + at, 0.75)
             # a held last shot ("end_on_shot") doesn't whip out, nor does a story's camera
             if not sg.get("hold") and not story.get(sg["name"], {}).get("cam"):
-                add(whoosh(), sg["end"] - WHIP - 0.05, 0.7)
+                add(whoosh(), sg["end"] - (0.12 if sg.get("cut") else WHIP + 0.05), 0.7)  # (a cut: on the cut)
         if sg["kind"] == "intro":
             add(whoosh(0.6), sg["start"], 0.4)
     track = music.render(q["music"], total).mean(axis=1)

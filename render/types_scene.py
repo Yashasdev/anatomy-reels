@@ -7020,8 +7020,9 @@ for seg in TL:
 # --- steady cam (Dec 28, 2026, fmt-types-182 review: "keep the second move as big as the first"): a type whose show has
 # "steady_cam": {"zoom": z, "turn": deg, "focus": point} keeps one framing for its whole shot instead of the slow push
 # from the wide shot (at a zoom over 1 that pulled back while a pair's second move played): the camera WIDE_D * z from
-# the body point, the assembly turned `turn` degrees; its whips in and out kept. anatomy/types.py leaves this block out
-# of the 3D cache key when no show has "steady_cam".
+# the body point, the assembly turned `turn` degrees; its whips in and out kept, unless the segment is a "cut" (an
+# item's "quick_cuts", the 182 render review: the whips showed an empty gray screen between shots). anatomy/types.py
+# leaves this block out of the 3D cache key when no show has "steady_cam".
 for seg in TL:
     if seg["kind"] != "type" or not SHOWN[seg["name"]].s.get("steady_cam"):
         continue
@@ -7034,9 +7035,9 @@ for seg in TL:
     tgt = aim(Matrix.Rotation(ang, 4, "Z") @ (sh.root_rest @ sh.point(sc["focus"])[0]), d)
     for k in range(a, b):
         slide = 0.0
-        if seg.get("whip_in", True) and k < a + whip:
+        if seg.get("whip_in", True) and k < a + whip and not seg.get("cut"):
             slide = -1.3 * (1 - smooth((k - a) / whip)) ** 2
-        if k >= b - whip:
+        if k >= b - whip and not seg.get("cut"):
             slide = 1.3 * smooth((k - (b - whip)) / whip) ** 2
         cams[k] = look(tgt, d, slide)
         pivots[k] = ang
@@ -7581,6 +7582,22 @@ for idb in (cam, cam.data):
             for kp in fc.keyframe_points:
                 kp.interpolation = "LINEAR"
 # --- end flylens
+
+# --- cut blur (Dec 28, 2026, the 182 render review: straight cuts): an item's "quick_cuts" segments ("cut") cut with no
+# whip, so the motion blur, centred on each frame, smeared the old shot into a new shot's first frame. Here the blur
+# runs forward from each frame, and the camera holds on the frame before each cut (constant to the cut), so neither
+# side of a cut is smeared with the other. anatomy/types.py leaves this block out of the 3D cache key when no segment
+# is a "cut".
+CUT_AT = {F(s["start"]) for s in TL if s.get("cut")} | {F(s["end"]) for s in TL if s.get("cut")}
+if CUT_AT:
+    scene.render.motion_blur_position = "START"
+    for idb in (cam, cam.data, pivot):
+        if idb.animation_data and idb.animation_data.action:
+            for fc in idb.animation_data.action.fcurves:
+                for kp in fc.keyframe_points:
+                    if int(round(kp.co[0])) + 1 in CUT_AT:
+                        kp.interpolation = "CONSTANT"
+# --- end cut blur
 
 # where each label pin lands on screen, per frame
 W_, H_ = scene.render.resolution_x, scene.render.resolution_y

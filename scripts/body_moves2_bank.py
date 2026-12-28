@@ -95,6 +95,11 @@ def blade_step(rest, a, b, orient, box, focus, zoom, bones=None):
 
 BLADE_UP = blade_step(REST_G, ELEV2, DEPR2, view(170, 8), G_NECK, (-0.08, 0.06, 1.42), 0.9, bones=NECK_BONES)  # from behind
 BLADE_FWD = blade_step(REST_G, PROT2, RETR2, view(150, 55), G_BOX, (-0.1, 0.04, 1.33), 0.85)  # from behind and above
+BLADE_UP["parts"] = [b for b in BLADE_UP["parts"] if b != "Humerus.r"]
+BLADE_UP["moves"] = [m for m in ({**m, "parts": [b for b in m["parts"] if b != "Humerus.r"]} for m in BLADE_UP["moves"])
+                     if m["parts"]]  # (the render review: the hanging arm bone ran
+# down through the captions, to ~1610 px; moving the shot up the ~115 px free under the mark couldn't clear it, and
+# zooming out would shrink the blade. As in its hook shot, the blade, collarbone and neck show the shrug)
 
 
 # ---------------------------------------------------------------------------------------------------- the spine
@@ -132,7 +137,8 @@ SHOWS = {"jaw_open": JAW_OPEN, "jaw_fwd": JAW_FWD, "blade_up": BLADE_UP, "blade_
 # as big as the first (the push-in shrank the spine's), the model low with its step tag in the clear space above it
 # and the ANATOMY ACE mark clear (the 182 review): [zoom, turn, body point]
 CAMS = {"jaw_open": (1.04, 0, (-0.01, -0.03, 1.6095)), "jaw_fwd": (1.29, 0, (-0.03, 0.0, 1.624)),
-        "blade_up": (1.12, 0, (-0.08, 0.06, 1.404)), "blade_fwd": (0.92, 0, (-0.1, 0.04, 1.394)),
+        "blade_up": (1.12, 0, (-0.08, 0.06, 1.404)), "blade_fwd": (0.92, 0, (-0.1, 0.04, 1.354)),  # (blade_fwd 0.04
+        # lower, so the shot sits ~70 px higher: the arm bone's end off the captions, the render review)
         "spine_side": (1.5, 0, (0.0, 0.0, 1.178)), "spine_turn": (1.2, 0, (0.0, 0.0, 1.211)),
         "thumb": (0.92, 0, (-0.266, -0.045, 0.807))}  # (each moving part's whole range stays above the caption band,
 # so "caption_clear" never has to lift the shot: its lift, eased per shot, ate most of the shrug and the jaw's drop)
@@ -149,10 +155,9 @@ THUMB_HOOK = {**{k: v for k, v in THUMB_STEP.items() if k not in ("steady_cam", 
               "hook_q": {"offset": [-80, 10], "hold": True}}  # the "?" beside the thumb tip where the shot starts, in
 # the clear space left of the hand (riding the tip, it crossed the palm onto the other bones)
 SHOWS["spine_side"]["hook_q"] = {"offset": [120, -40]}  # the "?" right of the spine, off the hip bone
-# The hook's shrug: the arm bone left out (hanging, it ran down into the hook's subtitle; the whole arm above the band
-# would have shrunk the shrug ~10%), framed as before
-BLADE_HOOK = {**{k: v for k, v in BLADE_UP.items() if k not in ("steady_cam", "chart_t")},
-              "parts": [b for b in BLADE_UP["parts"] if b != "Humerus.r"], "flash_zoom": 1.7, "flash_drop": 0.04}
+# The hook's shrug: the step's own show now (its arm bone left out of both, the render review), framed as the hook's
+# trimmed shot was
+BLADE_UP.update(flash_zoom=1.7, flash_drop=0.04)
 PH = {"pro": "[protraction](pɹoʊtɹˈækʃən)", "re": "[retraction](ɹɪtɹˈækʃən)", "dep": "[depression](dɪpɹˈɛʃən)",
       "elev": "[elevation](ˌɛlɪvˈeɪʃən)", "lat": "[lateral](lˈæɾɚɹəl)", "opp": "[opposition](ˌɑːpəzˈɪʃən)",
       "rep": "[reposition](ˌɹiːpəzˈɪʃən)"}
@@ -179,8 +184,8 @@ CHART = {"jaw_open": ["1/7 DEPRESSION", "ELEVATION &\nDEPRESSION", "Close & open
          "spine_side": ["5/7 SIDE BEND", "LATERAL\nFLEXION", "Bend side to side", "Spine"],
          "spine_turn": ["6/7 ROTATION", "ROTATION", "Turn, hips still", "Spine"],
          "thumb": ["7/7 OPPOSITION", "OPPOSITION\nREPOSITION", "Thumb to pinky", "Thumb"]}
-CHART_KEEP = {"blade_up": 0.7, "thumb": 0.58}  # the grid picture's top only: the shrug without the whole hanging arm, the
-# thumb and pinky without the long forearm, so each moving bone is bigger in its cell
+CHART_KEEP = {"thumb": 0.58}  # the grid picture's top only: the thumb and pinky without the long forearm, so the moving
+# bones are bigger in the cell (the shrug's arm bone, which blade_up's 0.7 cut off, is left out of its shots now)
 SECOND = {"jaw_open": "ELEVATION", "jaw_fwd": "RETRACTION", "blade_up": "DEPRESSION", "blade_fwd": "RETRACTION",
           "spine_side": "LATERAL FLEXION", "spine_turn": "ROTATION", "thumb": "REPOSITION"}
 PLACES = {**{k: [[150, 410], 1] for k in SHOWS}, "blade_up": [[590, 440], 1], "blade_fwd": [[505, 420], 1],
@@ -207,8 +212,8 @@ ITEM = {
     "hook_title": "7 MOVES YOU DO EVERY DAY", "hook_title_scale": 0.981,  # (hook C, picked Dec 28; no "part 2"
     # anywhere: a stranger mustn't feel late. 102 px is the biggest that keeps it on 2 lines inside x 120-960)
     "intro": "Here are 7 pairs of body moves.", "skip_intro": True,
-    "flash_mystery": ["jaw_open", "blade_hook", "spine_side", "thumb_hook"],  # (the hook asks their names: "?" in it)
-    "flash": ["jaw_open", "blade_hook", "spine_side", "thumb_hook"], "flash_close": True,  # (each framed by FLASH_FRAME;
+    "flash_mystery": ["jaw_open", "blade_up", "spine_side", "thumb_hook"],  # (the hook asks their names: "?" in it)
+    "flash": ["jaw_open", "blade_up", "spine_side", "thumb_hook"], "flash_close": True,  # (each framed by FLASH_FRAME;
     # frame 0 is the mouth already wide open and closing: an action from the first frame)
     "chart_lead": True, "chart_lead_fit": True,
     "hook_caption_y": 1470, "caption_y": 1470,  # (every caption low: the model sits lower, its tag above it)
@@ -226,13 +231,12 @@ ITEM = {
     "caption_first": "7 moves you do every day. Do you know their names? 🤷",
     "caption_second": "Protraction/retraction and elevation/depression work on the jaw AND the shoulder blade. Plus "
                       "lateral flexion, rotation and reposition. All from OpenStax A&P 9.5.",
-    **TAIL, "end_seconds": 3.8}  # (after TAIL's 1.2: the study sheet held 2.6 s longer, about 45 s in all)
+    "quick_cuts": True,  # (the render review: straight cuts between steps, no blank whip, each caption up with its shot)
+    **TAIL, "outro_seconds": 0.0, "end_seconds": 4.45}  # (after TAIL's 1.2: the study sheet held 3.25 s longer; no pull
+# back into a speck before it: a straight cut, its 0.64 s given to the sheet's hold)
 
 _thumb = next(t for t in ITEM["types"] if t["name"] == "thumb")
-_blade = next(t for t in ITEM["types"] if t["name"] == "blade_up")
-ITEM["hook_shows"] = {"blade_hook": {"label": _blade["label"], "show": BLADE_HOOK, "sound": _blade.get("sound", "none"),
-                                     "trim": "blade_up"},
-                      "thumb_hook": {"label": _thumb["label"], "show": THUMB_HOOK, "sound": _thumb.get("sound", "none"),
+ITEM["hook_shows"] = {"thumb_hook": {"label": _thumb["label"], "show": THUMB_HOOK, "sound": _thumb.get("sound", "none"),
                                      "trim": "thumb"}}
 
 if __name__ == "__main__":
