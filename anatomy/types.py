@@ -61,7 +61,11 @@ as before, tests/fixtures/types_timelines.json):
            "chart_keep": the top fraction of its chart picture kept (keep_top: a hand bigger, its arm cut shorter),
            after "chart_rotate" turns it (degrees, chart_pic).
            "hook_caption_y": the hook's captions centred at this y instead of CAPTION_Y (off the hand). Items without
-           them draw exactly as before. "chart_lead_fit" (fmt-types-182): a headline's lines share one size and keep
+           them draw exactly as before. "chart_lead_even" (fmt-types-183, with "chart_lead_fit"): every headline at
+           one size, with LEAD_EVEN_PAD px clear each side of the widest (chart()). "chart_low_centred" (fmt-types-183): the
+           chart's low rows in x 120-900, nearly centred, from the safe area's left edge to the like/comment column
+           (cells()). "chart_lead_rank" [a, b] (fmt-types-183): a cell's move line at most a px under its headline's
+           size, its place b px under (chart_lead_label), so the name stays the biggest line. "chart_lead_fit" (fmt-types-182): a headline's lines share one size and keep
            together when it shrinks, and neighbouring cells with the same headline share it (lead_heads).
            "caption_y" (fmt-types-182 review: the model lower, its step tag in the clear space above it): every
            caption but the hook's and the grid's centred at this y instead of CAPTION_Y; the caption band, and so the
@@ -816,18 +820,21 @@ def crop(img: Image.Image) -> Image.Image:
 
 
 def cells(n: int, bottom: float = 0, label_h: float | list[float] = 78,
-          gap: float = 26) -> list[tuple[float, float, float, float]]:
+          gap: float = 26, centre_low: bool = False) -> list[tuple[float, float, float, float]]:
     """(x centre, y top, width, height) per picture in the closing chart, in 1080 x 1920 units. Rows that reach
     below y 1100 stay within x 60-900, clear of the like/comment column. `label_h`: the room under each picture for
     its name and lines (a "chart_big" chart needs more, big_label_h), or one room per row (a "chart_lead" chart,
     lead_rooms); `gap` between rows (the item's opt-in "chart_gap", Dec 26 review of 178: more room between a row's
-    lines and the pictures under them)."""
+    lines and the pictures under them). `centre_low` (the item's opt-in "chart_low_centred"; the 183 review: "bottom
+    row centred"; round 8, "the bottom cells a bit bigger, inside the safe area"): those low rows sit in x 120-900
+    (LABEL_X's left edge to the column) instead, nearly centred (on x 510)."""
     rows = ROWS.get(n, [4] * (n // 4) + ([n % 4] if n % 4 else []))
+    low = (LABEL_X[0], 900) if centre_low else (60, 900)
     if isinstance(label_h, list):  # (fmt-types-181's grid) every picture the same height, each row's own room
         h = ((bottom or CHART_BOTTOM) - CHART_TOP - (len(rows) - 1) * gap - sum(label_h)) / len(rows)
         out, y = [], CHART_TOP
         for r, k in enumerate(rows):
-            lo, hi = (60, 900) if y + h + label_h[r] > 1100 else (60, 1020)
+            lo, hi = low if y + h + label_h[r] > 1100 else (60, 1020)
             w = (hi - lo) / k
             out += [(lo + w * (c + 0.5), y, w - 16, h) for c in range(k)]
             y += h + label_h[r] + gap
@@ -836,7 +843,7 @@ def cells(n: int, bottom: float = 0, label_h: float | list[float] = 78,
     out = []
     for r, k in enumerate(rows):
         y = CHART_TOP + r * (h + label_h + gap)
-        lo, hi = (60, 900) if y + h + label_h > 1100 else (60, 1020)
+        lo, hi = low if y + h + label_h > 1100 else (60, 1020)
         w = (hi - lo) / k
         out += [(lo + w * (c + 0.5), y, w - 16, h) for c in range(k)]
     return out
@@ -1072,14 +1079,24 @@ def series_tag(img: Image.Image, text: str, fade: float, s: float) -> None:
 
 
 def chart(img: Image.Image, thumbs: list[Image.Image], rows: list[list[str]], age: float, s: float,
-          bottom: float = 0, big: bool = False, gap: float = 26, icons: list | None = None, fit: bool = False) -> None:
+          bottom: float = 0, big: bool = False, gap: float = 26, icons: list | None = None, fit: bool = False,
+          even: bool = False, centre_low: bool = False, rank: list | None = None) -> None:
     """The closing chart (and the cover): every type's picture popping in one by one, its name under it. `big` (the
     item's opt-in "chart_big"): bigger names and lines (CHART_BIG), so the pictures leave them more room. `icons` (one
-    sign or None per cell, given only for a "chart_lead" chart): the lead layout (chart_lead_label)."""
+    sign or None per cell, given only for a "chart_lead" chart): the lead layout (chart_lead_label). `even` (the
+    item's opt-in "chart_lead_even", with "chart_lead_fit"; the 183 muted test: SUBSCAPULARIS came out smaller than
+    the other names, and two long names almost touched): every headline at one size, the largest that leaves
+    LEAD_EVEN_PAD px clear on each side of the widest."""
     d = ImageDraw.Draw(img)
     room = lead_rooms(rows) if icons is not None else big_label_h(rows) if big else 78
-    boxes = cells(len(thumbs), bottom, room, gap)
+    boxes = cells(len(thumbs), bottom, room, gap, centre_low)  # ("chart_low_centred": the low rows centred, cells())
     heads = lead_heads(rows, boxes) if fit else [None] * len(rows)
+    one = None
+    if even and fit and icons is not None:
+        one = CHART_LEAD["sizes"][0]
+        while one > 16 and any(d.textlength(x, font=BOLD(one)) > (hd[1] if hd else w) - 8 - 2 * LEAD_EVEN_PAD
+                               for r, hd, (_, _, w, _) in zip(rows, heads, boxes) for x in r[0].split("\n")):
+            one -= 1
     for i, (th, label, (cx, y, w, h)) in enumerate(zip(thumbs, rows, boxes)):
         f = min(1.0, max(0.0, (age - 0.15 * i) / 0.35))
         if f <= 0:
@@ -1090,7 +1107,7 @@ def chart(img: Image.Image, thumbs: list[Image.Image], rows: list[list[str]], ag
             pic.putalpha(pic.getchannel("A").point(lambda a: int(a * f)))
         img.paste(pic, (int(cx * s - pic.width / 2), int((y + h) * s - pic.height)), pic)
         if icons is not None:
-            chart_lead_label(img, (cx, y + h + 12), label, icons[i], f, s, w, heads[i], fit)
+            chart_lead_label(img, (cx, y + h + 12), label, icons[i], f, s, w, heads[i], fit, one, rank)
         else:
             chart_label(d, (cx * s, (y + h + 12) * s), label, f, s, w, big)
 
@@ -1107,6 +1124,7 @@ CHART_BIG = {"sizes": (36, 31), "steps": (44, 37), "stroke": 3}
 # with the type's "icon" after it; any more rows smaller, light gray. Sizes and steps in 1080 x 1920 units.
 CHART_LEAD = {"sizes": (60, 38, 27), "steps": (64, 46, 33), "stroke": 3, "icon": 42,
               "colors": ((255, 186, 72), (255, 255, 255), (214, 218, 226))}
+LEAD_EVEN_PAD = 22  # "chart_lead_even": px kept clear each side of the widest headline
 
 
 def lead_label_h(row: list[str]) -> float:
@@ -1123,22 +1141,28 @@ def lead_rooms(rows: list[list[str]]) -> list[float]:
 
 
 def chart_lead_label(img: Image.Image, xy, rows: list[str], icon: str | None, fade: float, s: float,
-                     width: float, head: tuple | None = None, fit: bool = False) -> None:
+                     width: float, head: tuple | None = None, fit: bool = False, even: int | None = None,
+                     rank: list | None = None) -> None:
     """A "chart_lead" cell's rows (CHART_LEAD), centred at xy (1080 x 1920 units) under its picture; each row shrinks
     to fit `width`, the second with its sign's icon after the name. `head` (x centre, width, drawn): the headline
     shared by neighbouring cells, centred across them and drawn by the first only (the others leave its room);
     `fit` (the item's "chart_lead_fit"): the headline's lines share one size and step down by that size, so a
-    shrunk headline keeps its lines together."""
+    shrunk headline keeps its lines together. `rank` (the item's opt-in "chart_lead_rank" [a, b], the 183 review:
+    long names shrunk below the move line): the second row at most a px under the headline's size, the rest b px,
+    each stepping down with its size."""
     d = ImageDraw.Draw(img)
     y = xy[1]
     stroke = (14, 14, 18)
+    top = None
     for j, row in enumerate(rows):
         k = min(j, 2)
         parts = row.split("\n") if j == 0 else [row]
         hx, hw, drawn = head if j == 0 and head else (xy[0], width, True)
         f = BOLD if k < 2 else CAPTION
         one = None
-        if fit and j == 0:  # one size for every line of the headline: the largest the longest line allows
+        if fit and j == 0 and even:  # "chart_lead_even": the chart's one headline size (chart())
+            one = even
+        elif fit and j == 0:  # one size for every line of the headline: the largest the longest line allows
             one = CHART_LEAD["sizes"][0]
             while one > 16 and max(d.textlength(x, font=f(one)) for x in parts) > hw - 8:
                 one -= 1
@@ -1147,6 +1171,10 @@ def chart_lead_label(img: Image.Image, xy, rows: list[str], icon: str | None, fa
             gw = sign_icon(icon, CHART_LEAD["icon"]).width + 12 if k == 1 and icon else 0
             while size > 16 and d.textlength(part, font=f(size)) + gw > hw - 8:
                 size -= 1
+            if j == 0:
+                top = size
+            elif rank and top:  # "chart_lead_rank": under the headline's size
+                size = min(size, top - rank[k - 1])
             tw = d.textlength(part, font=f(size))
             x0 = hx - (tw + gw) / 2
             col = tuple(int(c * fade) for c in CHART_LEAD["colors"][k])
@@ -1157,7 +1185,8 @@ def chart_lead_label(img: Image.Image, xy, rows: list[str], icon: str | None, fa
             if gw:
                 paste_icon(img, icon, CHART_LEAD["icon"], (x0 + tw + 12, y + (CHART_LEAD["steps"][1] - 4 -
                                                                          CHART_LEAD["icon"]) / 2), fade, s)
-            y += CHART_LEAD["steps"][k] * (one / CHART_LEAD["sizes"][0] if one else 1)
+            y += CHART_LEAD["steps"][k] * (one / CHART_LEAD["sizes"][0] if one else
+                                           min(1.0, size / CHART_LEAD["sizes"][k]) if rank and j else 1)
 
 
 def lead_heads(rows: list[list[str]], boxes: list[tuple]) -> list[tuple | None]:
@@ -1650,7 +1679,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
                 # bottom row's lines stay clear of the closing caption
                 chart(img, thumbs, [charts[t["name"]] for t in cells_of], t - sg["start"], scale,
                       CREDIT_TOP if card else q.get("chart_bottom", 0), bool(q.get("chart_big")), q.get("chart_gap", 26),
-                      [t.get("icon") for t in cells_of] if q.get("chart_lead") else None, bool(q.get("chart_lead_fit")))
+                      [t.get("icon") for t in cells_of] if q.get("chart_lead") else None, bool(q.get("chart_lead_fit")),
+                      bool(q.get("chart_lead_even")), bool(q.get("chart_low_centred")), q.get("chart_lead_rank"))
                 if card:
                     at = next(c["at"] for c in cues if c["line"] == len(q["script"]) - len(q["outro"]) + card["from_line"])
                     credit_card(img, card, min(1.0, max(0.0, (t - at + 0.1) / 0.35)), scale)
@@ -2039,6 +2069,7 @@ def word_check(q: dict) -> list[tuple[str, str]]:
               "semi tendinosus": "semitendinosus", "semi-tendinosis": "semitendinosus",
               "semi tendinosis": "semitendinosus", "semi-membranosis": "semimembranosus",
               "semi membranosis": "semimembranosus",
+              "warm ups": "warmups", "warm-ups": "warmups",  # fmt-types-183: one word or two, said the same
               "knee cap": "kneecap", "knee-cap": "kneecap", "take downs": "takedowns", "take-downs": "takedowns",
               "collar bone": "collarbone", "pro traction": "protraction", "for raymond": "foramen", "for rayman": "foramen",
               "carp eye": "carpi",  # fmt-types-163

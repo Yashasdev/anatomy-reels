@@ -682,6 +682,10 @@ def hook_marks(q: dict) -> dict:
     return out
 
 
+TITLE_GAP = 8  # px clear under the hook title's last line (the 183 review, Dec 28: a shoulder touched "IN PLACE";
+# the box ended at the letters' foot)
+
+
 def box_spec(q: dict, segs: list[dict], cues: list[dict] | None = None, lines: list | None = None) -> dict:
     """The boxes the "boxes" check casts over (1080 x 1920 units): the hook title while it shows, each step's yellow
     label where its "label_place" fixes it (from when it has typed in to the whip out; a label placed per render
@@ -697,7 +701,8 @@ def box_spec(q: dict, segs: list[dict], cues: list[dict] | None = None, lines: l
             if len(rows) <= 3 and max(d.textlength(r, font=f) for r in rows) <= 840:
                 break
         w = max(d.textlength(r, font=f) for r in rows)
-        out["title"] = [540 - w / 2 - 7, 318 - 7, 540 + w / 2 + 7, 318 + (len(rows) - 1) * size * 1.08 + size * 0.95]
+        out["title"] = [540 - w / 2 - 7, 318 - 7, 540 + w / 2 + 7,
+                        318 + (len(rows) - 1) * size * 1.08 + size * 0.95 + TITLE_GAP]
         out["title_frames"] = [0, int(T.hook_end(segs) * T.FPS)]
     if q.get("hook_icons"):  # the hook's sign icons, each while it shows
         end = T.hook_end(segs) if q.get("intro_on_hook") else next(g["end"] for g in segs if g["kind"] == "flash")
