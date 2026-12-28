@@ -176,7 +176,9 @@ ITEM = {
     "title": "6 ways you can hurt your neck, from whiplash to a broken C2",
     "question": "6 ways people hurt their neck. Which one have you had?",
     "hook": "6 ways you can hurt your neck. One of them starts in a swimming pool.",
-    "hook_title": "6 WAYS YOU CAN HURT YOUR NECK", "hook_title_scale": 1.154,  # 120 px: the largest that keeps 3 rows
+    # (no hook_title_scale: the usual 104 px already fills 3 rows, and the largest 3-row size differs between the Mac's
+    # fonts and CI's, so no bigger size passes the opt-in test on both)
+    "hook_title": "6 WAYS YOU CAN HURT YOUR NECK",
     "intro": "Here are 6.",  # (short: the full script planned 78.7 s of the 80 s cap)
     # (whiplash is left out of the hook: its wide shot puts the skull under the title, pointer_check's hook rule)
     "flash": ["jefferson", "hangman", "stinger", "dens"], "flash_seconds": 2.0, "flash_close": True,

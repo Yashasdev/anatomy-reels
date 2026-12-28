@@ -1643,7 +1643,7 @@ def test_hook_title_scale_and_chart_gap_are_opt_in():
     between a chart row's lines and the pictures under it) change only the items that set them: every other item's
     hook title draws pixel for pixel as before, and its chart cells are the old ones."""
     users = {q["id"] for q in ITEMS if "hook_title_scale" in q or "chart_gap" in q}
-    assert users == {"fmt-types-177", "fmt-types-178", "fmt-types-179", "fmt-types-181", "fmt-types-182", "fmt-types-185"}
+    assert users == {"fmt-types-177", "fmt-types-178", "fmt-types-179", "fmt-types-181", "fmt-types-182"}
     for q in ITEMS:
         if q.get("hook_title") and "hook_title_scale" not in q:
             a, b = Image.new("RGB", (540, 960)), Image.new("RGB", (540, 960))
