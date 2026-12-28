@@ -1987,6 +1987,26 @@ def test_hook_cuts_and_steady_push_are_opt_in():
     assert 'get("hook_cut")' in blur and "shot(" in blur
 
 
+def test_chart_cam_and_no_cell_are_opt_in():
+    """Dec 28 (183 review: the grid's muscles were small next to whole arms; the "all 4" close-up is a step with no
+    cell): a show's "chart_cam" frames its closing-chart picture on one point, and "no_cell" leaves its step out of
+    the chart (the 3D thumbnails and the 2D cells, names and icons alike). Every other item's chart is as before."""
+    users = {q["id"] for q in PARTS_ITEMS for t in q["types"] if "chart_cam" in t["show"] or "no_cell" in t["show"]}
+    assert users <= {"fmt-types-183", "fmt-types-184"}
+    for q in PARTS_ITEMS:
+        for t in q["types"]:
+            cc = t["show"].get("chart_cam")
+            if cc:
+                assert 0.2 <= cc["zoom"] <= 2.0 and set(cc) == {"zoom", "focus"}, (q["id"], t["name"])
+        if any(t["show"].get("no_cell") for t in q["types"]):
+            assert sum(not t["show"].get("no_cell") for t in q["types"]) >= 2, q["id"]
+    text = (ROOT / "render" / "types_scene.py").read_text()
+    assert 'for n in SHOWS if not SHOWS[n].get("no_cell")]' in text and 'cc = SHOWS[g.name].get("chart_cam")' in text
+    src = inspect.getsource(types.build)
+    assert 'cells_of = [t for t in q["types"] if not t["show"].get("no_cell")]' in src
+    assert src.count("cells_of") == 4, "the pictures, the names and the icons all skip a no_cell step"
+
+
 SET3 = {"fmt-types-173", "fmt-types-174", "fmt-types-175", "fmt-types-176"}  # scripts/moves_set3_bank.py
 
 

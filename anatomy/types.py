@@ -87,6 +87,10 @@ as before, tests/fixtures/types_timelines.json):
            "push": [{"t": [t0, t1], "zoom": z, "focus": point, "turn": deg}, ...] eases its one framing to each in turn
            (seconds after the event or "L2-0.2"-style line times; a step without "zoom"/"focus"/"turn" goes back to
            the steady framing's), held after (render/types_scene.py "steady push").
+           A show's "chart_cam": {"zoom": z, "focus": point} frames its closing-chart picture on that point (the
+           camera WIDE_D * z from it, as a steady cam frames a step) instead of the wide shot, so a cell can show
+           one region large (fmt-types-183: the shoulder, not the whole arm); a show's "no_cell": true gives its
+           step no cell in the closing chart (a payoff shot after the counted steps).
 "stage" (Dec 20, 2026, fmt-types-144's warm look; parts scene): {"key", "fill", "rim", "world", "exposure", "look",
            "key_rgb", "fill_rgb", "rim_rgb", "world_rgb"}: the 3D studio's light strengths, exposure and AgX look, and
            the colours (linear RGB 0-1) of its three lights and the ambient world (render/types_scene.py "stage
@@ -1566,7 +1570,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
     until_beats = beats(q, segs, cues, lines, every=True) if any(t.get("label_until") for t in q["types"]) else {}
     charts = {t["name"]: t.get("chart") or [t["label"].title()] for t in q["types"]}
     places: dict[int, tuple] = {}  # segment -> where its label sits (new items)
-    thumbs = [chart_pic(Image.open(work / "frames" / f"thumb_{t['name']}.png").convert("RGBA"), t) for t in q["types"]
+    cells_of = [t for t in q["types"] if not t["show"].get("no_cell")]  # (a "no_cell" step: no grid cell, Dec 28)
+    thumbs = [chart_pic(Image.open(work / "frames" / f"thumb_{t['name']}.png").convert("RGBA"), t) for t in cells_of
               if q.get("scene") in PARTS_LIKE and any(sg["kind"] == "grid" for sg in segs)]  # none for "end_on_shot"
 
     bd = q.get("backdrop")  # opt-in colours (fmt-types-135); without it, the gray studio as always
@@ -1606,9 +1611,9 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
                 card = q.get("credit_card")
                 # "chart_bottom" (fmt-types-91): a chart whose rows carry three or four small lines ends higher, so the
                 # bottom row's lines stay clear of the closing caption
-                chart(img, thumbs, [charts[t["name"]] for t in q["types"]], t - sg["start"], scale,
+                chart(img, thumbs, [charts[t["name"]] for t in cells_of], t - sg["start"], scale,
                       CREDIT_TOP if card else q.get("chart_bottom", 0), bool(q.get("chart_big")), q.get("chart_gap", 26),
-                      [t.get("icon") for t in q["types"]] if q.get("chart_lead") else None, bool(q.get("chart_lead_fit")))
+                      [t.get("icon") for t in cells_of] if q.get("chart_lead") else None, bool(q.get("chart_lead_fit")))
                 if card:
                     at = next(c["at"] for c in cues if c["line"] == len(q["script"]) - len(q["outro"]) + card["from_line"])
                     credit_card(img, card, min(1.0, max(0.0, (t - at + 0.1) / 0.35)), scale)
