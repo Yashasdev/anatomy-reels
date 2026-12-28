@@ -334,6 +334,15 @@ def test_the_3_a_day_test_is_one_switch(monkeypatch):
     assert studio.slot_goal("2026-12-22T20:00:00-05:00") is None
 
 
+def test_a_reach_slot_takes_injury_and_sports_videos_but_not_study_ones(monkeypatch):
+    monkeypatch.setitem(studio.CONFIG, "test_3_a_day_sports", {"enabled": True, "from": "2030-01-01",
+                                                               "until": "2030-02-28", "goals": {"20:00": "reach"}})
+    h = {"slot": "2030-01-03T20:00:00-05:00"}
+    assert studio.goal_fits(h, {"id": "a", "_goal": "reach", "title": "6 ways you can break your arm"})
+    assert studio.goal_fits(h, {"id": "b", "_goal": "study", "sports": True, "title": "Guess the sport"})
+    assert not studio.goal_fits(h, {"id": "c", "_goal": "study", "title": "Talus vs calcaneus"})
+
+
 def test_a_pin_never_posts_a_video_under_review_and_its_slot_gets_a_study_video(monkeypatch):
     """Dec 23, 2026: Build a heart 157 was pinned to Dec 26 12:30 (a study slot in the 3-a-day test), then rejected."""
     monkeypatch.setattr(studio, "jobs", lambda: [{"id": "fmt-types-157", "kind": "types", "status": "done",

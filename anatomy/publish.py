@@ -30,16 +30,18 @@ HISTORY = ROOT / "history.json"
 HINTS = ROOT / "hints.json"  # id -> "Hint: ..." for the Instagram first comment (first_comment_for)
 
 
-def platforms_for(at: datetime) -> list[str]:
-    """The platforms a post at `at` goes to. Buffer caps YouTube posts per channel per day (2 from about Nov 22, 2026;
+def platforms_for(at: datetime, vid: str | None = None) -> list[str]:
+    """The platforms a post of video `vid` at `at` goes to. Buffer caps YouTube posts per channel per day (2 from about Nov 22, 2026;
     1 since about Dec 21) and a refusal fails the daily run, so config "platform_slots" keeps YouTube to 09:30.
-    Instagram and TikTok get every slot, except where the 3-a-day test narrows Instagram."""
+    Instagram and TikTok get every slot, except where the 3-a-day plan narrows Instagram: outside its slots, only a
+    video named in "instagram_extra" ({"16:00": [ids]}, the strong ones) goes there too; anything else stays off it."""
     rules = dict(CONFIG.get("platform_slots", {}))
     local = at.astimezone(ZoneInfo("America/New_York"))
     hhmm, day = local.strftime("%H:%M"), local.date().isoformat()
-    t = CONFIG.get("test_3_a_day_sports") or {}  # Dec 22-30, 2026: Instagram 3 a day; "enabled": false reverts it
+    t = CONFIG.get("test_3_a_day_sports") or {}  # from Dec 22, 2026: Instagram 3 a day; "enabled": false reverts it
     if t.get("enabled") and t["from"] <= day <= t["until"]:
-        rules["instagram"] = t["instagram_slots"]
+        extra = vid in t.get("instagram_extra", {}).get(hhmm, [])
+        rules["instagram"] = t["instagram_slots"] + ([hhmm] if extra else [])
     return [p for p in CONFIG["platforms"] if p not in rules or hhmm in rules[p]]
 
 
@@ -318,7 +320,7 @@ def retry_failed(hist: list[dict], channels: list[dict]) -> int:
         if datetime.fromisoformat(h["slot"]) < now - timedelta(days=3):
             continue
         for service, pid in list(h["buffer"].items()):
-            if service not in platforms_for(datetime.fromisoformat(h["slot"])) or service in h.get("dropped", []):
+            if service not in platforms_for(datetime.fromisoformat(h["slot"]), h["id"]) or service in h.get("dropped", []):
                 continue  # a YouTube post outside its daily slot: Buffer would refuse a retry too
             try:
                 if buffer.post_status(pid).get("status") != "error":
@@ -388,7 +390,7 @@ def post() -> int:
         url = storage.upload_to_r2(out, out.name, CONFIG["r2"])
         cover_ms = int((seconds - 0.25) * 1000)  # the designed cover frame is the last half second
         posts, sent_comment = {}, {}
-        for service in platforms_for(at):
+        for service in platforms_for(at, q["id"]):
             try:
                 ch = buffer.channel_for(service, channels, CONFIG["channels"].get(service))
                 hand = notify_for(at)
@@ -436,7 +438,7 @@ def publish(dry: bool) -> int:
         url = storage.upload_to_r2(out, f"{name}.mp4", CONFIG["r2"])
         cover_ms = int((seconds - 0.25) * 1000)  # the designed cover frame is the last half second
         posts, sent_comment = {}, {}
-        for service in platforms_for(at):
+        for service in platforms_for(at, q["id"]):
             try:
                 ch = buffer.channel_for(service, channels, CONFIG["channels"].get(service))
                 hand = notify_for(at)
@@ -565,6 +567,7 @@ def promote(spec: str, now: datetime | None = None) -> int:
     now = now or datetime.now(ZoneInfo("UTC"))
     hist, failed = history(), 0
     used = {h["id"] for h in hist}
+    uneven = set()  # slots whose new video goes to other platforms than the old one (a strong video at 16:00)
     for slot, vid in promotions(spec):
         h = next((x for x in hist if x["slot"] == slot), None)
         if h is None or datetime.fromisoformat(slot) <= now + timedelta(minutes=30):
@@ -608,22 +611,27 @@ def promote(spec: str, now: datetime | None = None) -> int:
         hist[hist.index(h)] = new
         used.add(vid)
         HISTORY.write_text(json.dumps(hist, indent=2) + "\n")
+        at = datetime.fromisoformat(slot)
+        if set(platforms_for(at, vid)) != set(platforms_for(at, h["id"])):
+            uneven.add(slot)
+    if uneven:
+        failed += fill_missing(now, uneven)
     return 1 if failed else 0
 
 
-def fill_missing(now: datetime | None = None) -> int:
+def fill_missing(now: datetime | None = None, slots: set[str] | None = None) -> int:
     """Queued posts missing a platform in CONFIG["platforms"] (a network refused it, or its channel was down): schedule
     that platform now with the post's own video, caption and time. History gets the new post id. Posts on a platform
     their slot no longer uses (platforms_for changed after they were queued) are deleted; history keeps the old id
-    under "dropped"."""
+    under "dropped". `slots` limits it to those slots (promote uses it)."""
     from . import buffer
     now = now or datetime.now(ZoneInfo("UTC"))
     hist, channels, failed = history(), buffer.channels(), 0
     for h in hist:
         at = datetime.fromisoformat(h["slot"])
-        if at <= now + timedelta(minutes=20):
+        if at <= now + timedelta(minutes=20) or (slots is not None and h["slot"] not in slots):
             continue
-        extra = [s for s in h["buffer"] if s in CONFIG["platforms"] and s not in platforms_for(at)]
+        extra = [s for s in h["buffer"] if s in CONFIG["platforms"] and s not in platforms_for(at, h["id"])]
         for service in extra:  # a slot rule changed after it was queued (the 3-a-day test): that post comes out
             try:
                 buffer.delete_post(h["buffer"][service])
@@ -632,7 +640,7 @@ def fill_missing(now: datetime | None = None) -> int:
             except Exception as e:
                 failed += 1
                 print(f"::error::couldn't remove {service} from {h['id']}: {e}", file=sys.stderr)
-        missing = [s for s in platforms_for(at) if s not in h["buffer"]]
+        missing = [s for s in platforms_for(at, h["id"]) if s not in h["buffer"]]
         if not missing:
             if extra:
                 HISTORY.write_text(json.dumps(hist, indent=2) + "\n")

@@ -60,3 +60,43 @@ def test_the_8pm_quiz_uses_the_hit_track_from_nov_17(monkeypatch):
     plan = dict((at.isoformat(), q) for at, q in publish.plan(datetime(2026, 11, 17, 12, 0, tzinfo=ZoneInfo("UTC"))))
     eight = [q for at, q in plan.items() if at.startswith("2026-11-17T20:00")]
     assert eight and eight[0].get("music") == "ambient-2" and eight[0].get("kind") not in ("deepdive",)
+
+
+def test_a_strong_video_promoted_to_16_00_also_goes_to_instagram_and_filler_never_does(monkeypatch, tmp_path):
+    """Dec 27, 2026: Instagram has 3 slots a day plus 16:00 for the videos named in "instagram_extra"."""
+    monkeypatch.setattr(publish, "HISTORY", tmp_path / "history.json")
+    monkeypatch.setattr(publish, "ROOT", tmp_path)
+    monkeypatch.setitem(publish.CONFIG, "platforms", ["instagram", "tiktok"])
+    monkeypatch.setitem(publish.CONFIG, "platform_slots", {})
+    monkeypatch.setitem(publish.CONFIG, "test_3_a_day_sports", {
+        "enabled": True, "from": "2030-01-01", "until": "2030-02-28", "instagram_slots": ["09:30", "12:30", "20:00"],
+        "instagram_extra": {"16:00": ["strong"]}})
+    ny = ZoneInfo("America/New_York")
+    assert publish.platforms_for(datetime(2030, 1, 2, 16, 0, tzinfo=ny), "strong") == ["instagram", "tiktok"]
+    assert publish.platforms_for(datetime(2030, 1, 2, 16, 0, tzinfo=ny), "filler") == ["tiktok"]
+    assert publish.platforms_for(datetime(2030, 1, 2, 18, 0, tzinfo=ny), "strong") == ["tiktok"]
+    slot = "2030-01-02T16:00:00-05:00"
+    base = {"day": 9, "title": "t", "kind": "formats", "format": "types", "video_url": "https://x/o.mp4", "video_seconds": 20}
+    other = {**base, "slot": "2030-01-02T18:00:00-05:00", "id": "other", "buffer": {"tiktok": "t2"}}
+    (tmp_path / "history.json").write_text(json.dumps([{**base, "slot": slot, "id": "old", "buffer": {"tiktok": "t1"}}, other]))
+    vids = [{"id": i, "format": "types", "title": "T", "hook": "H.", "question": "Q?", "choices": [], "answer": "", "why": "W.",
+             "seconds": 50.0, "music": "pop-2", "hashtags": ["#a"], "send": "Send this."} for i in ("strong", "filler")]
+    monkeypatch.setattr(series, "index", lambda name: vids if name == "formats" else [])
+    monkeypatch.setattr(series, "never_post", lambda: set())
+    monkeypatch.setattr(publish, "render", lambda q, out: 50.0)
+    monkeypatch.setattr(storage, "upload_to_r2", lambda path, name, r2: f"https://r2/{name}")
+    monkeypatch.setattr(buffer, "replace_video", lambda pid, *a, **k: pid)
+    monkeypatch.setattr(buffer, "channels", lambda: [])
+    monkeypatch.setattr(buffer, "channel_for", lambda s, c, p: {"id": "c", "service": s})
+    queued, deleted = [], []
+    monkeypatch.setattr(publish, "queue_post", lambda ch, q, url, *a, **k: queued.append((ch["service"], q["id"], url)) or ("ig-new", None))
+    monkeypatch.setattr(buffer, "delete_post", deleted.append)
+    now = datetime(2030, 1, 1, tzinfo=ZoneInfo("UTC"))
+    assert publish.promote("2030-01-02 16:00=strong", now) == 0
+    after = json.loads((tmp_path / "history.json").read_text())
+    assert after[0]["buffer"] == {"tiktok": "t1", "instagram": "ig-new"} and after[0]["id"] == "strong"
+    assert [q[:2] for q in queued] == [("instagram", "strong")] and queued[0][2] == after[0]["video_url"]
+    assert after[1] == other, "only the promoted slot is touched"
+    assert publish.promote("2030-01-02 16:00=filler", now) == 0  # swapped back out: Instagram comes off again
+    after = json.loads((tmp_path / "history.json").read_text())
+    assert deleted == ["ig-new"] and after[0]["buffer"] == {"tiktok": "t1"}

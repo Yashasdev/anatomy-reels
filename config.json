@@ -219,7 +219,7 @@
   "test_3_a_day_sports": {
     "enabled": true,
     "from": "2026-12-22",
-    "until": "2026-12-30",
+    "until": "2027-02-28",
     "instagram_slots": [
       "09:30",
       "12:30",
@@ -228,9 +228,12 @@
     "goals": {
       "09:30": "study",
       "12:30": "study",
-      "20:00": "sports"
+      "20:00": "reach"
     },
-    "note": "Yashas Dec 21, 2026: 9-day test, Instagram 3 a day = 2 study + 1 sports-anatomy (20:00). TikTok and YouTube keep their slots. Judge Dec 31 vs Dec 13-21. To revert at any time, set enabled to false: Instagram goes back to all 5 slots and the Mac's 3 study + 2 reach mix, with nothing else changed."
+    "instagram_extra": {
+      "16:00": ["fmt-types-178", "fmt-types-179", "dd-calf-pump", "dd-build-abs", "dd-benign-malignant", "dd-stitches"]
+    },
+    "note": "Yashas Dec 21, 2026: Instagram 3 a day, 2 study + 1 reach at 20:00 (sports at most 1 a day). Dec 27, 2026: kept after the 9-day test, plus a 4th Instagram post at 16:00 only for a video named in instagram_extra (a strong, approved one); any other video at 16:00 goes to TikTok only. Add a new strong video's id there before its slot is queued. TikTok and YouTube keep their slots. To revert at any time, set enabled to false: Instagram goes back to all 5 slots and the Mac's 3 study + 2 reach mix."
   },
   "never_post": {
     "ids": ["fmt-types-169", "fmt-types-170"],
