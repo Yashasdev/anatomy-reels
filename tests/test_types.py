@@ -2007,6 +2007,41 @@ def test_chart_cam_and_no_cell_are_opt_in():
     assert src.count("cells_of") == 4, "the pictures, the names and the icons all skip a no_cell step"
 
 
+def test_caption_phrases_break_at_phrases_and_keep_the_row_count():
+    """Dec 28 (183 review: "…subscapularis muscle does / it." left one word alone, "turn it / in, toward your belly"
+    broke a phrase): an item's "caption_phrases" re-breaks each caption's rows after punctuation where one fits, never
+    leaves one word alone on the last row when another break avoids it, and keeps wrap()'s row count, so the caption
+    band (caption_rows, the clearance limit) is unchanged. Each of its captions starts a phrase (a capital or a
+    digit). Items without it wrap as before; pointer_check's caption boxes follow the same rows."""
+    d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    f = types.CAPTION(52)
+    w = types.CAPTION_W
+    def ends(rows):  # how many row breaks fall after punctuation
+        return sum(r.endswith(types.PHRASE_END) for r in rows[:-1])
+    for text in ("4/4, from the front: turn your forearm in, toward your belly.",  # (wrap: "turn / your forearm in")
+                 "Your supraspinatus, on top of the blade, helps start it.",
+                 "Of the 4, only your subscapularis muscle does this."):  # (the exact rows depend on the font: CI's differ)
+        rows, greedy = types.phrase_wrap(d, text, f, w), types.wrap(d, text, f, w)
+        assert len(rows) == len(greedy) and ends(rows) >= ends(greedy), (rows, greedy)
+        assert len(rows) == 1 or " " in rows[-1], rows
+    assert types.phrase_wrap(d, "That's your infraspinatus.", f, w) == ["That's your infraspinatus."]
+    assert types.caption_rows_of(d, "Your supraspinatus, on top of the blade, helps start it.", f, w) == \
+        types.wrap(d, "Your supraspinatus, on top of the blade, helps start it.", f, w)
+    for q in ITEMS:
+        for x in q["script"]:
+            text = types.shown(x)
+            rows = types.caption_rows_of(d, text, f, w, bool(q.get("caption_phrases")))
+            assert len(rows) == len(types.wrap(d, text, f, w)) and " ".join(rows) == " ".join(text.split()), q["id"]
+            assert all(d.textlength(r, font=f) <= w for r in rows if " " in r), (q["id"], text)
+            if q.get("caption_phrases"):
+                assert text[:1].isupper() or text[:1].isdigit(), (q["id"], text)
+                assert len(rows) == 1 or " " in rows[-1], (q["id"], rows)
+    from anatomy import pointer_check as P
+    a = P.caption_box("4/4, from the front: turn your forearm in, toward your belly.", 1470, True)
+    b = P.caption_box("4/4, from the front: turn your forearm in, toward your belly.", 1470)
+    assert a[1] == b[1] and a[3] == b[3], "same rows, same height"
+
+
 SET3 = {"fmt-types-173", "fmt-types-174", "fmt-types-175", "fmt-types-176"}  # scripts/moves_set3_bank.py
 
 
