@@ -21,7 +21,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from moves_sequels_bank import (FLEX as SPINE_FLEX, TAIL, TRUNK_BEND, TRUNK_JOINTS, TRUNK_ROWS, forearm_moves,  # noqa: E402
                                 spine_moves, types_of, view)
-from moves_set3_bank import finger_moves  # noqa: E402
+from moves_set3_bank import STRAIGHT, finger_moves  # noqa: E402
 from thumb_moves_bank import CMC, N as THUMB_N, THUMB, THUMB_LIFT, posed  # noqa: E402
 from value_b_bank import X, Y, Z, about, compact, euler, keys_t, limb, rot, track, xyz  # noqa: E402
 from wrist_moves_bank import HAND_ONLY  # noqa: E402
@@ -69,9 +69,11 @@ def sm(t, a, b):
 # The hip: the thigh swings forward, back, then out to the side and back (sitting, you can do both). The pelvis and
 # thigh only (the shin would run down through the captions).
 HIP, _, _, _ = limb("leg")
-PELVIS = ["Hip bone.r"]  # (the whole pelvis ran under the step tag: tags_off_model)
-HIP_FLEX = [(0, 0), (0.15, 0), (0.85, 35), (1.15, 35), (1.8, 0), (3.3, 0), (3.9, 30), (9.0, 30)]  # then held forward
-# for the close-up on the payoff line (the thigh leaves by the side of the frame)
+PELVIS = ["Hip bone.r", "Hip bone.l", "Sacrum", "Coccyx"]  # (the whole pelvis, so the socket reads as part of it;
+# leg_mm has both hip bones, the sacrum and the coccyx)
+HIP_FLEX = [(0, 0), (0.15, 0), (0.85, 35), (1.15, 35), (1.8, 0), (3.3, 0), (4.0, 65), (9.0, 65)]  # then the thigh up and
+# held for the close-up on the name line: from the front and side the raised thigh points across the frame, not down
+# through the captions (65 with the knee straight: the straight-leg raise averages 40-85, Boyd 2012)
 HIP_ABD = [(0, 0), (1.85, 0), (2.4, 30), (2.7, 30), (3.25, 0)]
 
 
@@ -79,7 +81,8 @@ def hip_motion(t):
     return about(HIP, rot(X, -track(t, HIP_FLEX)) @ rot(Y, track(t, HIP_ABD)))
 
 
-BALL = lit({"model": "leg_mm", "parts": [*PELVIS, "Femur.r", "Patella.r"], "orient": rolled(35, 30, 0, -25),
+BALL = lit({"model": "leg_mm", "parts": [*PELVIS, "Femur.r", "Patella.r"], "orient": list(view(45, 12)),  # (from the front and the right: forward
+            # and out to the side swing the knee opposite ways across the frame)
             "frame": [[-0.2, -0.12, 0.45], [0.12, 0.12, 1.05]],
             "moves": [{"parts": ["Femur.r", "Patella.r"], "pivot": xyz(HIP), "keys": keys_t(hip_motion, 9.0, HIP, np.eye(3))}],
             "pin": xyz(HIP), "focus": xyz((-0.08, -0.02, 0.8)), "zoom": 0.9, "chart_t": 1.4,
@@ -89,8 +92,8 @@ BALL = lit({"model": "leg_mm", "parts": [*PELVIS, "Femur.r", "Patella.r"], "orie
 # ---------------------------------------------------------------------------------------------------- 2. hinge
 # The elbow from the side, bending and straightening twice: the humerus's trochlea and the ulna's trochlear notch lit.
 _, ELBOW, _, ARM_F = limb("arm")
-ARM_PARTS = ["Humerus.r", "Radius.r", "Ulna.r"]  # (no hand: framed on the elbow, it only ran onto the mark)
-BEND = [(0, 10), (0.15, 10), (1.0, 115), (1.4, 115), (2.0, 10), (3.9, 10), (4.7, 115), (5.1, 115), (6.2, 10)]  # (straight
+ARM_PARTS = ["Humerus.r", "Radius.r", "Ulna.r", *HAND_ONLY]  # (the forearm and hand: an arm, not any two bones)
+BEND = [(0, 10), (0.15, 10), (1.0, 110), (1.4, 110), (2.0, 10), (3.9, 10), (4.7, 110), (5.1, 110), (6.2, 10)]  # (straight
 # through the close-up on line 2, so the forearm leaves by the side, not over the mark)  # (125 ran the
 # humerus into the ulna on our rig: pointer_check poke-through 4%)
 
@@ -106,9 +109,9 @@ def elbow_motion(t):
 TROCH = (-0.2125, 0.0445, 1.1025)  # the humerus-ulna contact (mesh, Dec 28)
 HINGE = lit({"model": "arm_mm", "parts": ARM_PARTS, "orient": list(view(-90, 5, -60)),  # (tipped: the forearm swings across the frame, clear of the subtitles)
              "frame": [[-0.3, -0.35, 0.7], [-0.12, 0.12, 1.45]],
-             "moves": [{"parts": ["Radius.r", "Ulna.r"], "pivot": xyz(HINGE_AXIS),
+             "moves": [{"parts": ["Radius.r", "Ulna.r", *HAND_ONLY], "pivot": xyz(HINGE_AXIS),
                         "keys": keys_t(elbow_motion, 6.2, HINGE_AXIS, np.eye(3))}],
-             "pin": xyz(TROCH), "focus": xyz((-0.22, -0.08, 1.08)), "zoom": 1.0, "chart_t": 1.5,
+             "pin": xyz(TROCH), "focus": xyz((-0.22, -0.08, 1.08)), "zoom": 1.0, "chart_t": 1.2,
              "clear_parts": ["Humerus.r"]},
             [TROCH], 0.022, ["Humerus.r", "Ulna.r"])
 
@@ -140,9 +143,10 @@ KNUCK = [(0, {"m": 0}), (0.15, {"m": 0}), (1.0, {"m": 40}), (1.5, {"m": 40}),  #
 MCP2 = (-0.2953, -0.0383, 0.7703)
 CONDYLOID = lit({"model": "hand_mm", "parts": list(HAND_ONLY), "orient": rolled(115, 15, 180, 50),  # (from the thumb side and a little behind: the bend reads)
                  "frame": [[-0.36, -0.13, 0.68], [-0.19, 0.01, 0.88]],
-                 "moves": [m for m in finger_moves(KNUCK) if m["parts"][0] in IDX],
-                 "pin": xyz(MCP2), "focus": xyz((-0.285, -0.045, 0.78)), "zoom": 0.6, "chart_t": 0.15,
-                 "clear_parts": HAND_ONLY},
+                 "moves": [m for m in finger_moves([(t, {**STRAIGHT, **k}) for t, k in KNUCK]) if m["parts"][0] in IDX] +
+                          [m for m in finger_moves([(0, STRAIGHT), (KNUCK[-1][0], STRAIGHT)]) if m["parts"][0] not in IDX],
+                 "pin": xyz(MCP2), "focus": xyz((-0.285, -0.045, 0.78)), "zoom": 0.6, "chart_t": 1.2,
+                 "clear_parts": ["Second metacarpal bone.r", *IDX]},  # (the wrist leaves by the corner)
                 [MCP2], 0.011, ["Second metacarpal bone.r", IDX[0]])
 
 # ---------------------------------------------------------------------------------------------------- 5. saddle
@@ -186,34 +190,37 @@ SADDLE = lit({"model": "hand_mm", "parts": list(HAND_ONLY), "orient": list(view(
 # ---------------------------------------------------------------------------------------------------- 6. plane
 # The lower back bending a little forward and back (167/178's trunk rig, the lumbar vertebrae only, about 5 degrees
 # at each level): the L3/L4 facet joints' surfaces lit, seen from behind and to the side.
-LUMB = ["Vertebra L4", "Vertebra L3"]  # (the two around the lit facet pair, close: more ran under the subtitles and the mark)
-FACETS = [(0.017, 0.036, 1.029), (-0.017, 0.036, 1.029)]
+LUMB = [f"Vertebra L{i}" for i in range(1, 6)]  # (the whole lower back, so it reads as a spine bending)
+FACETS = [(s * x, y, z) for x, y, z in ((0.0126, 0.0374, 1.0829), (0.0134, 0.0359, 1.0563), (0.0164, 0.0373, 1.0282),
+                                       (0.0212, 0.0389, 1.002)) for s in (1, -1)]  # (the facet contacts, L1/L2 to
+# L4/L5, read from the mesh Dec 28)
 BACK = [(0, 0), (0.15, 0), (1.4, 36), (2.2, 36), (3.4, 0), (3.8, 0), (5.0, 36), (5.8, 36), (7.0, 0)]  # forward only:
 # the step's action is "bend forward a little"
 _moves, _ = spine_moves(TRUNK_ROWS, TRUNK_JOINTS, TRUNK_BEND, SPINE_FLEX, BACK)
 PLANE = lit({"model": "trunk_mm", "parts": LUMB, "orient": list(view(120, 8)),
              "frame": [[-0.08, -0.06, 0.9], [0.08, 0.08, 1.12]],
              "moves": [m for m in ({**m, "parts": [p for p in m["parts"] if p in LUMB]} for m in _moves) if m["parts"]],
-             "pin": xyz(FACETS[1]), "focus": xyz((0.0, 0.04, 1.0)), "zoom": 0.45, "chart_t": 1.8,
+             "pin": xyz(FACETS[5]), "focus": xyz((0.0, 0.04, 1.0)), "zoom": 0.45, "chart_t": 1.8,
              "clear_parts": LUMB},
-            FACETS, 0.009, ["Vertebra L3", "Vertebra L4"])
+            FACETS, 0.008, LUMB)
 
 SHOWS = {"ball": BALL, "hinge": HINGE, "pivot": PIVOT, "condyloid": CONDYLOID, "saddle": SADDLE, "plane": PLANE}
 CAMS = {  # zoom, focus; the push on the name or payoff line: (t, zoom, focus)
-    "ball": (0.8, (-0.09, 0.0, 0.83), (("L2+0.2", "L2+0.9"), 0.42, (-0.075, 0.008, 0.85))),
-    "hinge": (0.3, (-0.2125, -0.02, 1.093), (("L2-0.1", "L2+0.5"), 0.2, (-0.2125, 0.0445, 1.1), ("L3-0.4", "L3+0.1"))),
-    "pivot": (0.5, (-0.2345, 0.03, 1.0), (("L3-0.3", "L3+0.6"), 0.3, (-0.2345, 0.03, 1.07))),
-    "condyloid": (0.4, (-0.2953, -0.0383, 0.79), (("L2-0.2", "L2+0.6"), 0.28, (-0.2953, -0.0383, 0.78))),
-    "saddle": (0.4, (-0.29, -0.035, 0.83), (("L3-0.3", "L3+0.6"), 0.27, (-0.287, -0.0275, 0.843))),
-    "plane": (0.4, (-0.017, 0.036, 1.029), (("L2-0.2", "L2+0.6"), 0.28, (-0.017, 0.036, 1.035)))}
+    "ball": (1.6, (-0.135, 0.0, 0.792), (("L2+0.5", "L2+1.2"), 1.35, (-0.116, 0.008, 0.936))),
+    "hinge": (0.573, (-0.2125, -0.221, 1.0328), (("L2-0.1", "L2+0.5"), 0.2, (-0.2125, 0.0204, 1.0916), ("L3-0.4", "L3+0.1"))),
+    "pivot": (0.66, (-0.2166, 0.03, 0.9464), (("L3-0.3", "L3+0.6"), 0.3, (-0.2345, 0.03, 1.07))),
+    "condyloid": (0.75, (-0.2953, -0.0899, 0.7561), (("L2-0.2", "L2+0.6"), 0.4, (-0.2953, -0.0509, 0.7705))),
+    "saddle": (1.09, (-0.29, -0.0622, 0.7289), (("L3-0.3", "L3+0.6"), 0.6, (-0.287, -0.0685, 0.8136))),
+    "plane": (0.71, (0.0, 0.0593, 1.061), None)}  # (the whole lower back throughout: no push, the slide is too small to show)
 for _n, (_z, _p, _push) in CAMS.items():
     steady(SHOWS[_n], _z, _p, _push)
 # In the hook montage: wider and lower, each moving joint under the big title; mid-move from its first frame
-FLASH = {"hinge": (0.3, 0.17, [0.1, 0.6]), "saddle": (1.45, 0.46, [0.6, 1.6]), "ball": (0.92, 0.29, [0.15, 1.15]),
+FLASH = {"hinge": (0.75, 0.16, [0.1, 1.1]), "saddle": (1.6, 0.44, [0.9, 1.9]), "ball": (1.6, 0.34, [0.15, 1.15]),
          "pivot": (0.6, 0.05, [0.4, 1.4])}  # (close on each joint, moving from its first frame; the shot's "focus" is the joint)
 CHART_CAM = {  # (PR #273) each grid cell framed on its joint, the amber large
-    "ball": (0.5, (-0.08, 0.01, 0.86)), "hinge": (0.3, (-0.215, 0.0, 1.1)), "pivot": (0.3, (-0.2345, 0.03, 1.07)),
-    "condyloid": (0.3, (-0.2953, -0.0383, 0.78)), "saddle": (0.3, (-0.29, -0.03, 0.83)), "plane": (0.32, (0.0, 0.036, 1.03))}
+    "ball": (0.9, (-0.135, 0.0, 0.778)), "hinge": (0.6, (-0.2125, -0.221, 1.0328)), "pivot": (0.45, (-0.225, 0.03, 1.0)),
+    "condyloid": (1.0, (-0.2953, -0.0629, 0.761)), "saddle": (1.4, (-0.29, -0.04, 0.747)), "plane": (0.71, (0.0, 0.0593, 1.061))}
+# (recognisable at phone size: the whole pelvis and thigh, the arm and hand, the whole hand, the lower back)
 for _n, (_z, _f) in CHART_CAM.items():
     SHOWS[_n]["chart_cam"] = {"zoom": _z, "focus": xyz(_f)}
 FOCUS = {"hinge": TROCH, "saddle": CMC1, "ball": (-0.075, 0.008, 0.865), "pivot": R_HEAD}
@@ -228,7 +235,7 @@ LINES = {
     "ball": [f"{nth(1)}, swing a thigh forward, then out to the side.", "Your hip is a [ball-and-socket](bˈɔːl ænd sˈɑːkɪt) joint.",
              "A round head in a cup moves in many directions."],
     "hinge": [f"{nth(2)}, bend your elbow.", "It's a hinge, like a door.", "It only bends and straightens."],
-    "pivot": [f"{nth(3)}, hand up, then turn the palm to you and away.",
+    "pivot": [f"{nth(3)}, turn your palm up, then down.",
               "That's a pivot joint, by your elbow.",
               f"The head of your {PH['rad']} spins inside a ring."],
     "condyloid": [f"{nth(4)}, bend a big knuckle, then straighten it and wiggle it side to side.",
@@ -236,8 +243,8 @@ LINES = {
                   "Round end, shallow cup: it moves two ways."],
     "saddle": [f"{nth(5)}, circle your thumb.", "Its base is a saddle joint.",
                "Two saddle shapes let it tip both ways, so it circles."],
-    "plane": [f"{nth(6)}, bend forward a little.", "Small joints in the back of your spine slide just a bit.",
-              "Those are plane joints. That's the point."],
+    "plane": [f"{nth(6)}, bend forward a little.", "Each small joint in the back of your spine only slides a bit.",
+              "Joints that slide like that are plane joints."],
 }
 CHART = {  # (chart_lead, the 181/182 study sheet): the kind big in amber, the example, what it does
     "ball": ["1/6 BALL & SOCKET", "BALL &\nSOCKET", "Hip", "Moves many ways"],
@@ -245,14 +252,12 @@ CHART = {  # (chart_lead, the 181/182 study sheet): the kind big in amber, the e
     "pivot": ["3/6 PIVOT", "PIVOT", "Radius head", "Turns your palm"],
     "condyloid": ["4/6 CONDYLOID", "CONDYLOID", "Big knuckle", "Two ways"],
     "saddle": ["5/6 SADDLE", "SADDLE", "Thumb base", "Two ways"],
-    "plane": ["6/6 PLANE", "PLANE", "Spine facets", "Slides a little"],
+    "plane": ["6/6 PLANE", "PLANE", "Spine facets", "Slide a little"],
 }
-# Each step tag where its shot leaves room all the way through the step, push included (measured on the stills: no
-# bone in the tag's box widened by 60-120 px). pointer_check doesn't box-check step tags yet (its type pins carry
-# "show", not "label"), so this is checked from the frames. The plane push fills the frame: its tag fades first.
-PLACES = {"ball": [[960, 330], -1], "hinge": [[120, 1185], 1], "pivot": [[540, 330], 1], "condyloid": [[960, 1185], -1],
-          "saddle": [[120, 1155], 1], "plane": [[116, 410], 1]}
-LABEL_UNTIL = {"plane": "L2-0.3"}
+# Every model framed below its step tag for the whole step, push included (pointer_check's tag box check, with the
+# type pins' "show" read as the tag's: the 183 writer's fix).
+PLACES = {n: [[150, 410], 1] for n in LINES}  # (every step tag in one place, above the model, as 182)
+LABEL_UNTIL = {}
 POSE = 0.3
 LINE_MIN = {"ball": 2.6, "hinge": 2.0, "pivot": 2.41, "condyloid": 2.41, "saddle": 2.2, "plane": 2.42}  # (2.41-2.42: the
 # step cut rounds to a whole frame and 2.4 rounded it 0.2 frame short of the hold quick_cuts promises)
@@ -272,21 +277,21 @@ ITEM = {
            "a real 3D skeleton. fmt-types-03/147 showed them on other bones; the closing grid is the save sheet.",
     "title": "6 kinds of freely moving joints you can find on yourself",
     "question": "Which joint is your thumb's base?",
-    "hook": "Your body has 6 kinds of freely moving joints, and you can try them all.",
+    "hook": "Your thumb can circle. Your elbow can't. Try these 6 and see why.",  # ("…6 joints and see why" wraps to 4 caption rows; the title says joints)
     "hook_title": "6 JOINTS YOU CAN FIND ON YOURSELF RIGHT NOW",
     "intro": "Here are 6 kinds of freely moving joints.", "skip_intro": True,
-    "flash": ["hinge", "saddle", "ball", "pivot"], "flash_close": True,
-    "flash_mystery": ["hinge", "saddle", "ball", "pivot"],
+    "flash": ["saddle", "hinge", "ball", "pivot"], "flash_close": True,
+    "flash_mystery": ["saddle", "hinge", "ball", "pivot"],
     "hook_marks": False,
     "chart_lead": True, "chart_lead_fit": True, "hook_caption_y": 1470, "caption_y": 1470,
     "tags_off_model": True, "no_leaders": True, "grid_title_clear_mark": True,
     "types": [{**t, "line_min": LINE_MIN[t["name"]], **({"label_until": LABEL_UNTIL[t["name"]]} if t["name"] in LABEL_UNTIL
                                                         else {})} for t in types_of(CHART, LINES, SHOWS, PLACES)],
-    "outro": ["Send this to the friend who dances like a door hinge."],
+    "outro": ["Send this to the friend whose joints sound like popcorn."],
     "grid_title": "6 KINDS OF FREELY MOVING JOINTS", "why": WHY,
     "hashtags": ["#anatomy", "#anatomyandphysiology", "#joints", "#physicaltherapy", "#nursingstudent"],
     "sources": [OPENSTAX], "credit": CREDIT,
-    "send": "Send this to the friend who dances like a door hinge 🕺", "music": "lofi-3",
+    "send": "Send this to the friend whose joints sound like popcorn 🍿", "music": "lofi-3",
     "caption_first": "Your body has 6 kinds of freely moving joints. Find each one on yourself right now 👇",
     "caption_second": "Ball and socket (hip), hinge (elbow), pivot (radius at the elbow), condyloid (big knuckles), saddle "
                       "(thumb base), plane (the spine's facet joints). From OpenStax A&P 9.4.",
