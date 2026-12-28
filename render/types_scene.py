@@ -7047,7 +7047,11 @@ for seg in TL:
 # and its fact): a "steady_cam" with "push": [{"t": [t0, t1], "zoom": z, "focus": point, "turn": deg}, ...] eases,
 # from t0 to t1 (seconds after the event, or "L2-0.2"-style line times), from the framing it has to that one, held
 # after; a step without "zoom", "focus" or "turn" goes back to the steady framing's, so [in, out] pushes in and back
-# (a "turn" swings the assembly about the vertical, to see a part from another side). The cuts stay. anatomy/types.py leaves this block out of the 3D cache key when no "steady_cam" has "push".
+# (a "turn" swings the assembly about the vertical, to see a part from another side). The cuts stay. A step with
+# "cut": true jumps at t0 instead (t1 ignored): a straight cut inside the shot, which the cut blur block below keeps
+# unsmeared (fmt-types-183's "all 4": from behind, then cut to the front; a turn swept the arm bone through the
+# caption). anatomy/types.py leaves this block out of the 3D cache key when no "steady_cam" has "push".
+STEADY_CUTS = set()
 for seg in TL:
     sh = SHOWN.get(seg.get("name"))
     if seg["kind"] != "type" or "push" not in (sh.s["steady_cam"] if "steady_cam" in sh.s else {}):
@@ -7058,12 +7062,18 @@ for seg in TL:
     whip = F(0.27)
     at = lambda p: sh.root_rest @ sh.point(p)[0]  # noqa: E731
     z0, f0, r0 = sc["zoom"], at(sc["focus"]), sc.get("turn", 0.0)
-    steps = [(p["t"], p.get("zoom", z0), at(p["focus"]) if "focus" in p else f0, p.get("turn", r0)) for p in sc["push"]]
+    steps = [(p["t"], p.get("zoom", z0), at(p["focus"]) if "focus" in p else f0, p.get("turn", r0), bool(p.get("cut")))
+             for p in sc["push"]]
     for k in range(a, b):
         te = (k - event) / FPS
         z, f, r = z0, f0, r0
-        for (t0, t1), pz, pf, pr in steps:
-            u = smooth(min(1.0, max(0.0, (te - t0) / max(1e-3, t1 - t0))))
+        for (t0, t1), pz, pf, pr, jump in steps:
+            if jump:
+                u = 1.0 if te >= t0 else 0.0
+                if u and (k - 1 - event) / FPS < t0 and k > a:
+                    STEADY_CUTS.add(k)
+            else:
+                u = smooth(min(1.0, max(0.0, (te - t0) / max(1e-3, t1 - t0))))
             if u <= 0:
                 break
             z, f, r = z + (pz - z) * u, f.lerp(pf, u), r + (pr - r) * u
@@ -7636,6 +7646,7 @@ for _s in TL:  # an item's "hook_cuts" (Dec 28, fmt-types-183): the hook montage
         _n = 1 if _s.get("single") else len(_s["types"])
         for _i in range(_n):
             CUT_AT |= set(shot(_s, F(_s["start"]), F(_s["end"]), _i, _n))
+CUT_AT |= globals().get("STEADY_CUTS", set())  # a steady push's "cut" steps (Dec 28, fmt-types-183)
 if CUT_AT:
     scene.render.motion_blur_position = "START"
     for idb in (cam, cam.data, pivot):
