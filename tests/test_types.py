@@ -1685,8 +1685,8 @@ def test_chart_lead_is_opt_in_and_reads_as_a_study_sheet():
     the hand. Only 181 uses them; every other chart and caption draws as before."""
     users = {q["id"] for q in ITEMS if q.get("chart_lead") or q.get("hook_caption_y")
              or any("chart_keep" in t or "chart_rotate" in t for t in q.get("types", []))}
-    assert users == {"fmt-types-181", "fmt-types-182"}  # (182: the same layout, Dec 28)
-    assert {q["id"] for q in ITEMS if q.get("chart_lead_fit")} == {"fmt-types-182"}
+    assert users == {"fmt-types-181", "fmt-types-182", "fmt-types-184"}  # (182: the same layout, Dec 28)
+    assert {q["id"] for q in ITEMS if q.get("chart_lead_fit")} == {"fmt-types-182", "fmt-types-184"}
     for q in [x for x in ITEMS if x.get("hook_caption_y")]:  # the hook's subtitle, however many rows, in the safe area
         rows = types.wrap(ImageDraw.Draw(Image.new("RGB", (8, 8))), types.shown(q["hook"]), types.CAPTION(52), types.CAPTION_W)
         assert q["hook_caption_y"] + 62 * len(rows) / 2 <= make.SAFE_BOTTOM, q["id"]
@@ -1790,7 +1790,7 @@ def test_flash_zoom_and_drop_are_opt_in_and_used_only_by_182():
     hook montage a show's "flash_zoom" widens its shot and "flash_drop" lowers its focus, so the moving bone clears the
     title; the step shots and every other video's hook are framed as before (aim()'s default oy is 0.07)."""
     users = {q["id"] for q in PARTS_ITEMS for t in q["types"] if "flash_zoom" in t["show"] or "flash_drop" in t["show"]}
-    assert users == {"fmt-types-182"}
+    assert users == {"fmt-types-182", "fmt-types-184"}
     q = next(x for x in PARTS_ITEMS if x["id"] == "fmt-types-182")
     assert q["flash_close"]
     for t in q["types"]:
@@ -1807,11 +1807,11 @@ def test_steady_cam_caption_y_and_tags_off_model_are_opt_in_and_used_only_by_182
     "caption_y" lowers the step captions so the model can sit lower with its tag above it (the clearance limit moves
     with them), and "tags_off_model" fails a step tag over any of the model in pointer_check's boxes rule. Only 182
     uses them; every other video's scene key, captions and checks are as before."""
-    assert {q["id"] for q in PARTS_ITEMS for t in q["types"] if "steady_cam" in t["show"]} == {"fmt-types-182"}
-    assert {q["id"] for q in ITEMS if "caption_y" in q} == {"fmt-types-182"}
-    assert {q["id"] for q in ITEMS if q.get("tags_off_model")} == {"fmt-types-182"}
-    assert {q["id"] for q in ITEMS if q.get("no_leaders")} == {"fmt-types-182"}
-    assert {q["id"] for q in ITEMS if q.get("grid_title_clear_mark")} == {"fmt-types-182", "fmt-types-185"}
+    assert {q["id"] for q in PARTS_ITEMS for t in q["types"] if "steady_cam" in t["show"]} == {"fmt-types-182", "fmt-types-184"}
+    assert {q["id"] for q in ITEMS if "caption_y" in q} == {"fmt-types-182", "fmt-types-184"}
+    assert {q["id"] for q in ITEMS if q.get("tags_off_model")} == {"fmt-types-182", "fmt-types-184"}
+    assert {q["id"] for q in ITEMS if q.get("no_leaders")} == {"fmt-types-182", "fmt-types-184"}
+    assert {q["id"] for q in ITEMS if q.get("grid_title_clear_mark")} == {"fmt-types-182", "fmt-types-184", "fmt-types-185"}
     q = next(x for x in PARTS_ITEMS if x["id"] == "fmt-types-182")
     for t in q["types"]:
         sc = t["show"]["steady_cam"]
@@ -1844,7 +1844,7 @@ def test_quick_cuts_are_opt_in_and_leave_no_blank_between_shots(tmp_path):
     straight into the grid. Only 182 uses it; every other item's timeline and captions are as before. The render
     fails a quick-cut video whose 3D layer is (almost) empty for over 0.15 s outside the grid (empty_runs)."""
     users = {q["id"] for q in ITEMS if q.get("quick_cuts")}
-    assert users == {"fmt-types-182"}
+    assert users == {"fmt-types-182", "fmt-types-184"}
     for q in [x for x in PARTS_ITEMS if x["id"] in users]:
         assert all("steady_cam" in t["show"] for t in q["types"]), "a cut is made in the steady cam block"
         assert q["outro_seconds"] == 0.0
@@ -2179,7 +2179,7 @@ def test_hook_marks_are_checked_on_any_mesh_and_can_be_turned_off():
     is a "hook mark" box in the boxes check, placed as types.small_label draws it and failing on ANY of the show's
     meshes; "hook_marks": false (182 only) draws none, and every other item draws its marks as before."""
     users = {q["id"] for q in ITEMS if "hook_marks" in q}
-    assert users == {"fmt-types-182", "fmt-types-185"} and all(q["hook_marks"] is False for q in ITEMS if q["id"] in users)
+    assert users == {"fmt-types-182", "fmt-types-184", "fmt-types-185"} and all(q["hook_marks"] is False for q in ITEMS if q["id"] in users)
     src = inspect.getsource(types.build)
     assert 'elif a and a.get("small") and q.get("hook_marks") is False:' in src
     for q in PARTS_ITEMS:
