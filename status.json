@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-28T23:22:46+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/52407437165",
+ "generated_at": "2026-12-28T23:41:06+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/52410296559",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -116,7 +116,7 @@
    ],
    "date": "2026-12-28",
    "until": "2027-01-01",
-   "left": 53,
+   "left": 52,
    "make_more": false
   },
   {
@@ -130,7 +130,7 @@
    ],
    "date": "2026-12-27",
    "until": "2026-12-31",
-   "left": 9,
+   "left": 10,
    "make_more": false
   },
   {
@@ -578,10 +578,10 @@
   {
    "slot": "2026-12-30T16:00:00-05:00",
    "day": 302,
-   "id": "fmt-diagnose-37",
+   "id": "fmt-types-101",
    "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-1600-fmt-diagnose-37.mp4",
+   "title": "Radial vs ulnar deviation: 6 hand moves you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-1600-fmt-types-101.mp4",
    "platforms": [
     "tiktok"
    ],
