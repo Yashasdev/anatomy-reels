@@ -65,7 +65,9 @@ as before, tests/fixtures/types_timelines.json):
            one size, with LEAD_EVEN_PAD px clear each side of the widest (chart()). "chart_low_centred" (fmt-types-183): the
            chart's low rows in x 120-900, nearly centred, from the safe area's left edge to the like/comment column
            (cells()). "chart_lead_rank" [a, b] (fmt-types-183): a cell's move line at most a px under its headline's
-           size, its place b px under (chart_lead_label), so the name stays the biggest line. "chart_lead_fit" (fmt-types-182): a headline's lines share one size and keep
+           size, its place b px under (chart_lead_label), so the name stays the biggest line. "chart_rows" (fmt-types-187):
+           the chart's pictures per row, e.g. [2, 1] for three cells (grid_rows; ROWS otherwise). "hook_title_rows"
+           (fmt-types-187): the hook title in at most this many lines (banner(); 3 otherwise). "chart_lead_fit" (fmt-types-182): a headline's lines share one size and keep
            together when it shrinks, and neighbouring cells with the same headline share it (lead_heads).
            "caption_y" (fmt-types-182 review: the model lower, its step tag in the clear space above it): every
            caption but the hook's and the grid's centred at this y instead of CAPTION_Y; the caption band, and so the
@@ -819,16 +821,26 @@ def crop(img: Image.Image) -> Image.Image:
     return img.crop(box) if box else img
 
 
+def grid_rows(n: int, rows: list[int] | None = None) -> list[int]:
+    """How many pictures each closing-chart row holds: ROWS, or an item's opt-in "chart_rows" (fmt-types-187: three
+    cells as [2, 1], so each name has half the width, not a third)."""
+    if rows:
+        assert sum(rows) == n, (rows, n)
+        return list(rows)
+    return ROWS.get(n, [4] * (n // 4) + ([n % 4] if n % 4 else []))
+
+
 def cells(n: int, bottom: float = 0, label_h: float | list[float] = 78,
-          gap: float = 26, centre_low: bool = False) -> list[tuple[float, float, float, float]]:
+          gap: float = 26, centre_low: bool = False, rows: list[int] | None = None) -> list[tuple[float, float, float, float]]:
     """(x centre, y top, width, height) per picture in the closing chart, in 1080 x 1920 units. Rows that reach
     below y 1100 stay within x 60-900, clear of the like/comment column. `label_h`: the room under each picture for
     its name and lines (a "chart_big" chart needs more, big_label_h), or one room per row (a "chart_lead" chart,
     lead_rooms); `gap` between rows (the item's opt-in "chart_gap", Dec 26 review of 178: more room between a row's
     lines and the pictures under them). `centre_low` (the item's opt-in "chart_low_centred"; the 183 review: "bottom
     row centred"; round 8, "the bottom cells a bit bigger, inside the safe area"): those low rows sit in x 120-900
-    (LABEL_X's left edge to the column) instead, nearly centred (on x 510)."""
-    rows = ROWS.get(n, [4] * (n // 4) + ([n % 4] if n % 4 else []))
+    (LABEL_X's left edge to the column) instead, nearly centred (on x 510). `rows`: the item's opt-in "chart_rows"
+    (grid_rows)."""
+    rows = grid_rows(n, rows)
     low = (LABEL_X[0], 900) if centre_low else (60, 900)
     if isinstance(label_h, list):  # (fmt-types-181's grid) every picture the same height, each row's own room
         h = ((bottom or CHART_BOTTOM) - CHART_TOP - (len(rows) - 1) * gap - sum(label_h)) / len(rows)
@@ -985,16 +997,18 @@ def paste_icon(img: Image.Image, name: str, px: int, xy, alpha: float, s: float)
     img.paste(g, (int(round(xy[0] * s)), int(round(xy[1] * s))), g)
 
 
-def banner(img: Image.Image, text: str, fade: float, s: float, scale: float = 1.0) -> None:
+def banner(img: Image.Image, text: str, fade: float, s: float, scale: float = 1.0, most: int = 3) -> None:
     """The big title over the hook (fmt-types-14, Yashas Nov 20: bigger on the start page): the heaviest weight, as
     large as fits x 120-960 in at most 3 lines, starting at y 318 so it clears the ANATOMY ACE mark (to y 300),
     with a dark outline so it reads over bone. `scale` (the item's opt-in "hook_title_scale", Dec 26 review of 178:
-    "30%+ bigger") raises the largest size tried from 104; items without the key draw exactly as before."""
+    "30%+ bigger") raises the largest size tried from 104; items without the key draw exactly as before. `most` (the
+    item's opt-in "hook_title_rows", fmt-types-187: two rows, so the moving model under it can be twice as big): the
+    most lines it may take, shrinking until it fits them."""
     d = ImageDraw.Draw(img)
     for size in range(int(round(104 * scale)), 40, -2):
         f = font("Montserrat.ttf", int(size * s), 900)
         rows = wrap(d, text, f, int(840 * s))
-        if len(rows) <= 3 and max(d.textlength(r, font=f) for r in rows) <= 840 * s:
+        if len(rows) <= most and max(d.textlength(r, font=f) for r in rows) <= 840 * s:
             break
     col = tuple(int(255 * fade) for _ in range(3))
     for j, row in enumerate(rows):
@@ -1080,16 +1094,16 @@ def series_tag(img: Image.Image, text: str, fade: float, s: float) -> None:
 
 def chart(img: Image.Image, thumbs: list[Image.Image], rows: list[list[str]], age: float, s: float,
           bottom: float = 0, big: bool = False, gap: float = 26, icons: list | None = None, fit: bool = False,
-          even: bool = False, centre_low: bool = False, rank: list | None = None) -> None:
+          even: bool = False, centre_low: bool = False, rank: list | None = None, grid: list[int] | None = None) -> None:
     """The closing chart (and the cover): every type's picture popping in one by one, its name under it. `big` (the
     item's opt-in "chart_big"): bigger names and lines (CHART_BIG), so the pictures leave them more room. `icons` (one
     sign or None per cell, given only for a "chart_lead" chart): the lead layout (chart_lead_label). `even` (the
     item's opt-in "chart_lead_even", with "chart_lead_fit"; the 183 muted test: SUBSCAPULARIS came out smaller than
     the other names, and two long names almost touched): every headline at one size, the largest that leaves
-    LEAD_EVEN_PAD px clear on each side of the widest."""
+    LEAD_EVEN_PAD px clear on each side of the widest. `grid`: the item's opt-in "chart_rows" (grid_rows)."""
     d = ImageDraw.Draw(img)
-    room = lead_rooms(rows) if icons is not None else big_label_h(rows) if big else 78
-    boxes = cells(len(thumbs), bottom, room, gap, centre_low)  # ("chart_low_centred": the low rows centred, cells())
+    room = lead_rooms(rows, grid) if icons is not None else big_label_h(rows) if big else 78
+    boxes = cells(len(thumbs), bottom, room, gap, centre_low, grid)  # ("chart_low_centred": the low rows centred, cells())
     heads = lead_heads(rows, boxes) if fit else [None] * len(rows)
     one = None
     if even and fit and icons is not None:
@@ -1133,9 +1147,10 @@ def lead_label_h(row: list[str]) -> float:
     return 12 + st[0] * len(row[0].split("\n")) + sum(st[min(j, 2)] for j in range(1, len(row))) + 6
 
 
-def lead_rooms(rows: list[list[str]]) -> list[float]:
-    """Each chart row's room under its pictures (cells()' per-row `label_h`): its tallest cell's lead_label_h."""
-    k = ROWS.get(len(rows), [4] * (len(rows) // 4) + ([len(rows) % 4] if len(rows) % 4 else []))
+def lead_rooms(rows: list[list[str]], grid: list[int] | None = None) -> list[float]:
+    """Each chart row's room under its pictures (cells()' per-row `label_h`): its tallest cell's lead_label_h. `grid`:
+    the item's opt-in "chart_rows" (grid_rows)."""
+    k = grid_rows(len(rows), grid)
     starts = [sum(k[:r]) for r in range(len(k))]
     return [max(lead_label_h(row) for row in rows[a:a + n]) for a, n in zip(starts, k)]
 
@@ -1680,7 +1695,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
                 chart(img, thumbs, [charts[t["name"]] for t in cells_of], t - sg["start"], scale,
                       CREDIT_TOP if card else q.get("chart_bottom", 0), bool(q.get("chart_big")), q.get("chart_gap", 26),
                       [t.get("icon") for t in cells_of] if q.get("chart_lead") else None, bool(q.get("chart_lead_fit")),
-                      bool(q.get("chart_lead_even")), bool(q.get("chart_low_centred")), q.get("chart_lead_rank"))
+                      bool(q.get("chart_lead_even")), bool(q.get("chart_low_centred")), q.get("chart_lead_rank"),
+                      q.get("chart_rows"))
                 if card:
                     at = next(c["at"] for c in cues if c["line"] == len(q["script"]) - len(q["outro"]) + card["from_line"])
                     credit_card(img, card, min(1.0, max(0.0, (t - at + 0.1) / 0.35)), scale)
@@ -1744,7 +1760,7 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
                                                        "label": sg["label"]}, 0, 0.0, scale)
         if q.get("hook_title") and sg["kind"] in ("flash", "intro"):  # the title over the hook (fmt-types-14)
             banner(img, q["hook_title"], min(1.0, max(0.0, (hook_end(segs) - t) / 0.3)), scale,
-                   q.get("hook_title_scale", 1.0))
+                   q.get("hook_title_scale", 1.0), q.get("hook_title_rows", 3))
         if q.get("hook_icons") and (sg["kind"] == "flash" or sg.get("hook")):  # each sign's icon beside the hand
             hi = hook_icon_at(q, t, hook_end(segs) if q.get("intro_on_hook") else sg["end"])  # (fmt-types-181), on the
             # hook's own shot only (its first render's intro, a different shot, kept the scissors icon on the hand)
@@ -1924,7 +1940,7 @@ def stills(q: dict, folder: Path, scale: float = 0.5) -> Path:
         layer = Image.open(work / "frames" / f"{k:05d}.png").convert("RGBA")
         img.paste(layer, mask=layer)
         if k < 60 and q.get("hook_title"):
-            banner(img, q["hook_title"], 1.0, scale, q.get("hook_title_scale", 1.0))
+            banner(img, q["hook_title"], 1.0, scale, q.get("hook_title_scale", 1.0), q.get("hook_title_rows", 3))
         d = ImageDraw.Draw(img)
         for ar in anchors.get(k, {}).get("arrows", []):
             force_arrow(img, ar, scale)

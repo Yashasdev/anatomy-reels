@@ -698,7 +698,7 @@ def box_spec(q: dict, segs: list[dict], cues: list[dict] | None = None, lines: l
         for size in range(int(round(104 * q.get("hook_title_scale", 1.0))), 40, -2):
             f = T.font("Montserrat.ttf", size, 900)
             rows = T.wrap(d, q["hook_title"], f, 840)
-            if len(rows) <= 3 and max(d.textlength(r, font=f) for r in rows) <= 840:
+            if len(rows) <= q.get("hook_title_rows", 3) and max(d.textlength(r, font=f) for r in rows) <= 840:
                 break
         w = max(d.textlength(r, font=f) for r in rows)
         out["title"] = [540 - w / 2 - 7, 318 - 7, 540 + w / 2 + 7,
