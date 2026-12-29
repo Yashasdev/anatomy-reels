@@ -134,6 +134,9 @@ GMIN_STEP = move_show(
     ON, 1, [], pt(GMIN, [0.4, 0.6, 0.6]), xyz((-0.1, 0.04, 0.84)), 0.9, 1.7, spans=[SPAN_GMIN],
     clear_parts=[*PELVIS, GMIN])  # (only the hip and the muscle count for the caption clearance: see the push below)
 GMIN_STEP["organ"]["clip"] = {FEMUR: CLIP_Z}
+# (round 2 review: left on screen, the dark lifted medius was bigger and stronger than the minimus and read as "it")
+# once lifted, the medius fades out completely by 1.2 s (the organ "window" alpha), so only the minimus is on the bone
+GMIN_STEP["organ"]["window"] = {"parts": [GMED], "keys": [[0, 1.0], [0.8, 1.0], [1.2, 0.0], [60, 0.0]]}
 _g = GMIN_STEP["organ"]["glow"][0]
 GMIN_STEP["organ"]["glow"] = [{**_g, "parts": [GMED], "keys": [[0, 0.9], [0.75, 0.9], [0.95, 0.1], [60, 0.1]]},
                               {**_g, "parts": [GMIN], "keys": [[0, 0.1], [0.6, 0.1], [0.9, 0.9], [60, 0.9]]}]

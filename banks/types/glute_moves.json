@@ -832,6 +832,17 @@
       "notes": [],
       "clip": {
        "Femur.r": 0.62
+      },
+      "window": {
+       "parts": [
+        "Gluteus medius muscle.r"
+       ],
+       "keys": [
+        [0, 1.0],
+        [0.8, 1.0],
+        [1.2, 0.0],
+        [60, 0.0]
+       ]
       }
      },
      "spans": [
