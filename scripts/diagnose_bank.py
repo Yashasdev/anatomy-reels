@@ -2224,9 +2224,83 @@ mallet = {
     **STUDY,
 }
 
+# --- 47: a toddler swung by the arms won't use one arm (pulled elbow: the head of the radius slips in its ring-shaped
+# ligament), a broken lower humerus (supracondylar fracture, fmt-types-180's shot) the trap. Dec 29. Model "forearm"
+# (the arm bone, radius, ulna and hand). The case: a pull on the hand (an arrow down) jerks the forearm, a pain spot on
+# the outer elbow; the answer: the radius (with the hand) slides 4 mm down past the ulna, so a gap opens at its head.
+PE_HAND = [p for p in PARTS["forearm"] if p not in ("Humerus.r", "Radius.r", "Ulna.r")]
+PE_ALL = PARTS["forearm"]
+PE_HEAD = pt("Radius.r", [0.5, 0.5, 0.985])       # the top of the radius, its head, on the outer elbow
+PE_FRAME = [[-0.31, -0.08, 0.96], [-0.15, 0.08, 1.2]]
+PE_WIDE = [[-0.33, -0.1, 0.7], [-0.13, 0.1, 1.25]]  # the elbow down to the fingertips (the pull on the hand in sight)
+PE_JERK = [{"parts": ["Radius.r", "Ulna.r", *PE_HAND], "pivot": {"xyz": [-0.235, 0.02, 1.08]},
+            "keys": [[0, 0, 0, 0, 0, 0, 0], [0.1, 0, 0, 0, 0, 0, 0], [0.22, 0, 0, 0, 0, 0, -0.008],
+                     [0.5, 0, 0, 0, 0, 0, -0.002], [4.0, 0, 0, 0, 0, 0, -0.002]]}]
+PE_SLIP = [{"parts": ["Radius.r", *PE_HAND], "pivot": {"xyz": [-0.235, 0.02, 1.08]},
+            "keys": [[0, 0, 0, 0, 0, 0, 0], [0.3, 0, 0, 0, 0, 0, 0], [0.6, 0, 0, 0, 0, 0, -0.004],
+                     [6.0, 0, 0, 0, 0, 0, -0.004]]}]
+PE_PULL = {"arrows": [{"name": "pull", "to": pt("Capitate bone.r", [0.5, 0.5, 0.0]), "dir": [0, 0, -1], "len": 0.07,
+                       "r": 0.005, "at": [0.1]}]}
+SUPRA = type_shot("break_arm", "supra")
+pulled = {
+    "id": "fmt-diagnose-47",
+    "subtitle": "The toddler who won't use one arm",
+    "for": "Parents, grandparents, aunts and uncles of toddlers, babysitters, and nursing, PT, EMT and pre-med students "
+           "(pulled elbow vs a supracondylar fracture is a classic pediatric case). They send it to the uncle or "
+           "parent who swings the kids around by their arms (a tease that protects: a sudden pull on the hand is "
+           "exactly how it happens), and students send it to their study group.",
+    "hook_title": "SWUNG BY THE ARMS, NOW WON'T USE ONE",
+    "lines": {
+        "case": ["Your toddler was swung around by the arms.",
+                 "Now they cry, and won't use one arm.", "They hold it close, slightly bent."],
+        "ask": ["Which bone slipped?", "Comment your answer."],
+        "reveal": ["It's A, the radius head, at the elbow.",
+                   "A sudden pull can slip it partly out of the ring of ligament around it.",
+                   "This is called pulled elbow, or nursemaid's elbow.",
+                   "It's common in kids under five.", "A doctor can usually put it back quickly."],
+        "trap": ["A broken lower humerus is the trap.",
+                 "That usually comes from a fall on an outstretched arm, and the elbow swells."],
+        "send": ["Send this to the uncle who swings the kids by their arms."],
+        "close": CLOSE,
+    },
+    "question": "Which bone slipped?",
+    "choices": ["Radius head", "Lower humerus", "Ulna", "Collarbone"],
+    "answer": "A", "trap": "B",
+    "symptom_label": "WON'T USE THE ARM",
+    "answer_label": "RADIUS HEAD (PULLED ELBOW)",
+    "trap_label": "TRAP: BROKEN LOWER HUMERUS",
+    "shows": {
+        "case": show("forearm", parts=PE_ALL, orient=[0, 0, 30], frame=PE_WIDE, moves=copy.deepcopy(PE_JERK),
+                     pin={"part": "pain", "at": [0.5, 0.5, 0.5]}, focus=PE_HEAD, zoom=0.8,
+                     **{**pain(PE_HEAD, 0.008), **PE_PULL}),
+        "question": show("forearm", parts=PE_ALL, orient=[0, 0, 45], frame=PE_FRAME, pin=PE_HEAD, zoom=0.8),
+        "answer": show("forearm", parts=PE_ALL, orient=[0, 0, 30], frame=PE_FRAME, moves=copy.deepcopy(PE_SLIP),
+                       lit=["Radius.r"], pin=PE_HEAD, focus=PE_HEAD, zoom=0.5),
+        "trap": SUPRA,
+        "send": show("forearm", parts=PE_ALL, orient=[0, 0, 40], frame=PE_FRAME, moves=copy.deepcopy(PE_SLIP),
+                     lit=["Radius.r"], pin=PE_HEAD, focus=PE_HEAD, zoom=0.7),
+    },
+    "why": "Pulled elbow (nursemaid's elbow, radial head subluxation) is common in young children, mostly ages 1 to 4. "
+           "A sudden pull on the hand or forearm, such as lifting or swinging a child by the arms, lets the head of "
+           "the radius slip partly out of the annular ligament, the ring of ligament that holds it against the ulna. "
+           "The child cries, then won't use the arm and holds it close to the body, slightly bent; there is usually "
+           "little or no swelling. A doctor can usually put it back with a quick, gentle movement. A broken lower "
+           "humerus just above the elbow (supracondylar fracture, B) is the trap: it usually comes from a fall onto an "
+           "outstretched arm, and the elbow swells and hurts a lot. Not medical advice: a child who won't use an arm "
+           "should be seen by a doctor.",
+    "hashtags": ["#nursemaidselbow", "#pediatrics", "#anatomy", "#nursingstudent", "#parenting"],
+    "sources": ["https://www.orthoinfo.org/en/diseases--conditions/nursemaids-elbow/",
+                "https://www.healthychildren.org/English/health-issues/conditions/orthopedic/Pages/Nursemaids-Elbow.aspx",
+                "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/pulled-elbow-radial-head-subluxation/",
+                "https://www.rch.org.au/kidsinfo/fact_sheets/Pulled_elbow/",
+                "https://www.rch.org.au/clinicalguide/guideline_index/Fractures/Supracondylar_fracture_of_the_humerus_Emergency_Department/"],
+    "send": "Send this to the uncle who swings the kids by their arms 🧸",
+    **STUDY,
+}
+
 items = [tennis, heel, hamstring, phone, wrist, night, jaw, cough, pebble, gout, achilles, runners_knee, shin,
          impingement, pop, groin, rolled, funny, itband,
-         scaphoid, locking, golfer, osgood, spot, sciatica, kneecap, separated, skier, tennis_leg, jumpers, severs, frozen, popeye, pes, mallet]
+         scaphoid, locking, golfer, osgood, spot, sciatica, kneecap, separated, skier, tennis_leg, jumpers, severs, frozen, popeye, pes, mallet, pulled]
 for q in items:
     q.setdefault("title", "Diagnose this")
     q.setdefault("credit", CREDIT)
