@@ -1815,7 +1815,7 @@ def test_steady_cam_caption_y_and_tags_off_model_are_opt_in_and_used_only_by_182
     assert {q["id"] for q in ITEMS if "caption_y" in q} == {"fmt-types-182", "fmt-types-183", "fmt-types-184"}
     assert {q["id"] for q in ITEMS if q.get("tags_off_model")} == {"fmt-types-182", "fmt-types-183", "fmt-types-184"}
     assert {q["id"] for q in ITEMS if q.get("no_leaders")} == {"fmt-types-182", "fmt-types-183", "fmt-types-184"}
-    assert {q["id"] for q in ITEMS if q.get("grid_title_clear_mark")} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-185"}
+    assert {q["id"] for q in ITEMS if q.get("grid_title_clear_mark")} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-185", "fmt-types-186"}
     q = next(x for x in PARTS_ITEMS if x["id"] == "fmt-types-182")
     for t in q["types"]:
         sc = t["show"]["steady_cam"]
@@ -2184,7 +2184,7 @@ def test_hook_marks_are_checked_on_any_mesh_and_can_be_turned_off():
     is a "hook mark" box in the boxes check, placed as types.small_label draws it and failing on ANY of the show's
     meshes; "hook_marks": false (182 only) draws none, and every other item draws its marks as before."""
     users = {q["id"] for q in ITEMS if "hook_marks" in q}
-    assert users == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-185"} and all(q["hook_marks"] is False for q in ITEMS if q["id"] in users)
+    assert users == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-185", "fmt-types-186"} and all(q["hook_marks"] is False for q in ITEMS if q["id"] in users)
     src = inspect.getsource(types.build)
     assert 'elif a and a.get("small") and q.get("hook_marks") is False:' in src
     for q in PARTS_ITEMS:
