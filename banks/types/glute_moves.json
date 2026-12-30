@@ -239,8 +239,8 @@
        "at": [0.5, 0.5, 0.5]
       }
      },
-     "flash_zoom": 1.58,
-     "flash_drop": 0.0,
+     "flash_zoom": 1.069,
+     "flash_drop": 0.0513,
      "flash_window": [0.6, 1.6]
     },
     "label_place": [
@@ -455,8 +455,8 @@
       "Coccyx",
       "Hip bone.l"
      ],
-     "flash_zoom": 1.58,
-     "flash_drop": 0.0,
+     "flash_zoom": 1.03,
+     "flash_drop": 0.083,
      "flash_window": [0.6, 1.6]
     },
     "label_place": [
@@ -897,8 +897,8 @@
       "Hip bone.l",
       "Gluteus medius muscle.r"
      ],
-     "flash_zoom": 1.58,
-     "flash_drop": 0.0,
+     "flash_zoom": 1.1,
+     "flash_drop": 0.096,
      "flash_window": [1.6, 2.6]
     },
     "label_place": [
@@ -1484,8 +1484,8 @@
        "xyz": [-0.1, 0.05, 0.842]
       }
      },
-     "flash_zoom": 1.58,
-     "flash_drop": 0.0,
+     "flash_zoom": 1.443,
+     "flash_drop": -0.0182,
      "flash_window": [4.2, 5.2]
     },
     "label_place": [
