@@ -164,7 +164,7 @@ for _n, (_z, _p) in {"gmax": (0.6, pt(GMAX, [0.5, 0.5, 0.5])), "gmed": (0.6, pt(
 # the right hip bone only, and 3's without the lifted medius
 SHOWS["gmed"]["chart_hide"] = ["Sacrum", "Coccyx", "Hip bone.l"]
 SHOWS["gmin"]["chart_hide"] = ["Sacrum", "Coccyx", "Hip bone.l", GMED]
-FLASH_FRAME = {"gmax": (1.58, 0.0), "gmed": (1.58, 0.0), "gmin": (1.58, 0.0), "all3": (1.58, 0.0)}
+FLASH_FRAME = {"gmax": (1.069, 0.0513), "gmed": (1.03, 0.083), "gmin": (1.1, 0.096), "all3": (1.443, -0.0182)}
 FLASH_WINDOW = {"gmax": [0.6, 1.6], "gmed": [0.6, 1.6], "gmin": [1.6, 2.6], "all3": [4.2, 5.2]}  # (3: the lid open)
 for _n, (_z, _f) in FLASH_FRAME.items():  # (all3 last, its layers peeled back)
     SHOWS[_n].update(flash_zoom=_z, flash_drop=_f, flash_window=FLASH_WINDOW[_n])
