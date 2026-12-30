@@ -6831,6 +6831,164 @@ def _root_pose_(self, t_event, k=None):
 Show.__init__, Show.pose = _root_init_, _root_pose_
 # --- end root keys
 
+# --- tip and windows (Dec 30, 2026, fmt-types-188's squat). Both opt-in; anatomy/types.py leaves this block out of
+#   the 3D cache key when no show uses them, and a show without them is built and posed exactly as before.
+#   span "tip": {"from": P, "to": P, "group": g}   (with "bend" or "slide" only) after the span's own hooks, the
+#           muscle's far stretch, ramping in from "from" to "to", is shifted by how far group g carries the "to" point
+#           beyond where the span's moving group carries it: the rectus femoris bends off the hip bone and rides the
+#           thigh, and only its tendon end is pulled onto the kneecap, which glides on its own round the thigh bone.
+#           + "turn": true  that stretch also turns with group g (beyond the turn the span already gave it: a slide
+#           gives none, a bend its moving group's), so a slid sheet's end lies along its bone (the glute max's end on
+#           the thigh bone, not hanging under it)
+#   organ "windows": [{"parts", "keys": [[t, alpha]]}]   several "window"s, each its own fade (one muscle dissolving
+#           out while another dissolves in, with the pose and camera unchanged); not with "window"
+#   band "ride": true   a strap whose two ends both move rides its "from" group whole and is only pulled toward
+#           "to" (one hook, an exact blend): two hooks in a row, each with a big move, fold its middle into a loop
+#           (the patellar ligament between the gliding kneecap and the shin)
+#   show "swap": {"at": t, "hide": [names], "clip": {name: z}}   from t (seconds after the event) these parts leave
+#           and each "clip" part shows cut off below height z instead (a capped copy, as organ "clip" cuts): a step
+#           that cuts from the whole body to a close-up (the glute lockout: the hip, the lower back and the thigh bone
+#           cut mid-shaft, so nothing runs down into the caption)
+def _tip_move(self, g, p, t_event):
+    """Move g's turn at t_event and where it carries point p (body coordinates, on the root)."""
+    if g == 0:
+        return Matrix.Identity(3), p.copy()
+    mv = self.moves[g - 1]
+    r, tr = sample(mv["keys"], t_event)
+    f = mv["_axes"]
+    rot = f @ Euler([math.radians(a) for a in r]).to_matrix() @ f.transposed()
+    piv = mv["_pivot"]
+    return rot, piv + f @ Vector(tr) + rot @ (p - piv)
+
+
+_tip_init, _tip_pose = Show.__init__, Show.pose
+
+
+def _tip_init_(self, name, s, tag):
+    _tip_init(self, name, s, tag)
+    self.tips = []
+    for sp in s.get("spans", []):
+        if not sp.get("tip"):
+            continue
+        if not (sp.get("bend") or sp.get("slide")):
+            raise ValueError(f"{name}: a span \"tip\" needs \"bend\" or \"slide\" ({sp['part']})")
+        o = self.parts[sp["part"]]
+        (pa, ga), (pb, gb) = self.point(sp["from"]), self.point(sp["to"])
+        gm = gb if ga == 0 else ga
+        tp = sp["tip"]
+        qa, qb = self.point(tp["from"])[0], self.point(tp["to"])[0]
+        d = qb - qa
+        vg = o.vertex_groups.new(name="tip")
+        for v in o.data.vertices:
+            w = min(1.0, max(0.0, (v.co - qa).dot(d) / d.length_squared))
+            w = w * w * (3 - 2 * w)
+            if w > 0:
+                vg.add([v.index], w, "REPLACE")
+        e = bpy.data.objects.new(o.name + ":tip", None)
+        scene.collection.objects.link(e)
+        e.parent = self.root  # at rest on the root; pose keys its shift (and turn) after the span's own hooks
+        e.rotation_mode = "QUATERNION"
+        bpy.context.view_layer.update()
+        m = o.modifiers.new("tip", "HOOK")
+        m.object, m.vertex_group, m.falloff_type = e, vg.name, "NONE"
+        m.matrix_inverse = e.matrix_world.inverted() @ o.matrix_world
+        self.tips.append((e, gm, tp["group"], qb.copy(), bool(tp.get("turn")), bool(sp.get("bend"))))
+    for b in s.get("bands", []):
+        if not b.get("ride"):
+            continue
+        o = self.parts[b["name"]]
+        (pa, ga), (pb, gb) = self.point(b["from"]), self.point(b["to"])
+        if ga == 0 or ga == gb:
+            raise ValueError(f"{name}: a band \"ride\" needs two different moving groups ({b['name']})")
+        for m in [m for m in o.modifiers if m.type == "HOOK"]:
+            e = m.object
+            o.modifiers.remove(m)
+            bpy.data.objects.remove(e)
+        for vg in list(o.vertex_groups):
+            o.vertex_groups.remove(vg)
+        self.attach(o, ga)
+        self.hook(o, pa, pb, ga, gb, ga)
+    self.swap = None
+    sw = s.get("swap")
+    if sw:
+        twins = {}
+        for n, z in sw.get("clip", {}).items():
+            o = self.parts[n]
+            tw = o.copy()  # (its parent, the group it rides, comes along)
+            tw.data = o.data.copy()
+            tw.name = o.name + ":cut"
+            scene.collection.objects.link(tw)
+            bm = bmesh.new()
+            bm.from_mesh(tw.data)
+            res = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, z),
+                                         plane_no=(0, 0, 1), clear_inner=True)
+            cut = [e for e in res["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
+            if cut:
+                bmesh.ops.holes_fill(bm, edges=cut, sides=0)
+            bm.to_mesh(tw.data)
+            bm.free()
+            twins[o] = tw
+            self.parts[n + ":cut"] = tw
+            self.group_of[n + ":cut"] = self.group_of.get(n, 0)
+            if n in self.mats:
+                self.mats[n + ":cut"] = self.mats[n]
+            self.objs.append(tw)
+        gone = {self.parts[n] for n in sw.get("hide", []) if n in self.parts}
+        self.swap = (float(sw["at"]), gone, twins)
+
+
+def _tip_pose_(self, t_event, k=None):
+    _tip_pose(self, t_event, k)
+    for e, gm, g, p, turn, bent in getattr(self, "tips", []):
+        r_g, at_g = _tip_move(self, g, p, t_event)
+        r_m, at_m = _tip_move(self, gm, p, t_event)
+        r = (r_g @ r_m.transposed() if bent else r_g) if turn else Matrix.Identity(3)
+        e.rotation_quaternion = r.to_quaternion()
+        e.location = at_g - r @ at_m  # (x -> r x + this: the span's end point lands where group g carries it)
+        if k is not None:
+            e.keyframe_insert("rotation_quaternion", frame=k)
+            e.keyframe_insert("location", frame=k)
+
+
+_win_init = Organ.__init__
+
+
+def _win_init_(self, sh, o, tag, name):
+    wins = o.get("windows")
+    if not wins:
+        return _win_init(self, sh, o, tag, name)
+    if o.get("window"):
+        raise ValueError(f"{name}: \"windows\" and \"window\" together")
+    every = [n for w in wins for n in w["parts"]]
+    _win_init(self, sh, {**o, "window": {"parts": every, "keys": [[0, 1.0]]}}, tag, name)  # (their see-through materials)
+    self.keyed = [run for run in self.keyed if getattr(run, "__name__", "") != "win_run"]
+    for w in wins:
+        wks = self.keys(w["keys"])
+
+        def wins_run(t, k, wks=wks, parts=w["parts"]):
+            v = curve(wks, t, 1.0)
+            for n in parts:
+                if n in sh.mats:
+                    self.key_node(n, "A", v, k)
+        self.keyed.append(wins_run)
+
+
+_swap_visible = Show.visible
+
+
+def _swap_visible_(self, t_event):
+    out = _swap_visible(self, t_event)
+    if not getattr(self, "swap", None):
+        return out
+    at, gone, twins = self.swap
+    if t_event < at:
+        return [o for o in out if o not in twins.values()]
+    return [o for o in out if o not in gone and o not in twins]
+
+
+Show.__init__, Show.pose, Show.visible, Organ.__init__ = _tip_init_, _tip_pose_, _swap_visible_, _win_init_
+# --- end tip and windows
+
 SHOWN = {n: Show(n, s, n) for n, s in SHOWS.items()}
 
 
