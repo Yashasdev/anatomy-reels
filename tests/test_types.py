@@ -56,7 +56,8 @@ def test_item(q):
     elif q.get("scene") not in types.PARTS_LIKE:
         assert set(names) <= BUILT, "a type the fracture script builds"
     assert set(q["flash"]) <= set(names) | set(q.get("hook_shows", {})) and 4 <= len(q["flash"]) <= 6 or \
-        q["id"] in ("fmt-types-12", "fmt-types-155") and len(q["flash"]) == 3 or \
+        q["id"] == "fmt-types-12" and len(q["flash"]) == 3 or \
+        q["id"] == "fmt-types-155" and q["flash"] == ["h_football"] and q.get("flash_single") or \
         q["id"] in ("fmt-types-188", "fmt-types-191") and len(q["flash"]) == 2 or \
         q.get("flash_single") and len(q["flash"]) == 1 and q["flash"][0] in names or \
         q.get("flash_single") and len(q["flash"]) == 1 and q.get("hook_shows", {}).get(q["flash"][0], {}).get("own")  # one shot (fmt-types-15, 172)
@@ -538,7 +539,7 @@ def test_hook_copies_only_change_what_clears_the_captions():
                 assert set(h["show"]["clear_parts"]) <= set(h["show"]["parts"]) | {b["name"] for b in h["show"].get("blobs", [])}
             own = ("clear_parts", "organ") + (("moves", "zoom") if h.get("still") else ()) + \
                 (("pin", "focus", "zoom") if h.get("repin") else ()) + \
-                (("flash_window", "orient", "tears") if h.get("close") else ())
+                (("moves", "zoom", "focus", "impacts", "steady_cam", "chart_t", "flash_drop") if h.get("close") else ())
             if h.get("repin"):  # Dec 17-18 (fmt-types-104): the label's pin moves lower on the subject, under the title,
                 # and the camera may pull back (zoom) and aim (focus) at the shot's action; nothing in the scene changes
                 # (Dec 26, fmt-types-177: or a pin on the same moving part, lower on it, so it still rides the arm)
@@ -548,15 +549,20 @@ def test_hook_copies_only_change_what_clears_the_captions():
                     ("part" in hp and hp.get("part") == tp.get("part") and hp["at"][2] < tp["at"][2])
             if h.get("still"):
                 assert h["show"]["moves"] == [] and h["show"]["zoom"] >= t["show"]["zoom"]
-            if h.get("close"):  # Dec 30 (fmt-types-155's fix): a montage close-up on the elbow from frame 0: framed closer
-                # (its frame box is the elbow), red from its first frame (flash_window), upright (orient), no chips flying on into the
-                # next shot ("chips": 0); the shot, its parts and its moves are the type's, and the caption framing is off
-                assert h["show"]["clear_parts"] == [] and "flash_zoom" not in h["show"]
-                assert [{k: v for k, v in x.items() if k != "chips"} for x in h["show"].get("tears", [])] == \
-                    [{k: v for k, v in x.items() if k != "chips"} for x in t["show"].get("tears", [])]
+            if h.get("close"):  # Dec 31 (fmt-types-155's hook, Main's review): #1's own shot as the hook's one shot,
+                # framed close on the elbow by the hook camera (zoom, focus: #1's steady framing), the same moves on a
+                # 5 s clock (the slide at the same seconds), a thud as the bones slide (impacts), caption framing on
+                assert q["id"] == "fmt-types-155" and q.get("flash_single") and q["flash"] == [n]
+                hm, tm = h["show"]["moves"], t["show"]["moves"]
+                assert [{k: v for k, v in m.items() if k != "keys"} for m in hm] == \
+                    [{k: v for k, v in m.items() if k != "keys"} for m in tm]
+                assert [m["keys"][:-1] for m in hm] == [m["keys"][:-1] for m in tm]
+                assert all(m["keys"][-1][1:] == m2["keys"][-1][1:] and m["keys"][-1][0] <= 5.5 for m, m2 in zip(hm, tm))
+                assert h["show"]["focus"] == t["show"]["steady_cam"]["focus"]
+                assert all(2.4 <= x <= 3.5 for x in h["show"]["impacts"])
             same = {k: v for k, v in h["show"].items() if k not in own}
             assert same == {k: v for k, v in t["show"].items() if k not in own}
-            assert "clear_parts" not in t["show"] or t["show"]["clear_parts"] != h["show"]["clear_parts"] or h.get("repin")
+            assert "clear_parts" not in t["show"] or t["show"]["clear_parts"] != h["show"]["clear_parts"] or h.get("repin") or h.get("close")
     assert {q["id"] for q in ITEMS for h in q.get("hook_shows", {}).values() if h.get("close")} <= {"fmt-types-155"}
 
 
@@ -976,7 +982,7 @@ def test_skip_intro_with_a_phrased_hook():
     users = [q for q in ITEMS if q.get("skip_intro") and q.get("hook_lines")]
     assert {q["id"] for q in users} == {"fmt-types-155"}
     for q in users:
-        assert q.get("hook_title") and len(q["hook_lines"]) == len(q["flash"])
+        assert q.get("hook_title") and (len(q["hook_lines"]) == len(q["flash"]) or q.get("flash_single"))
         assert q["script"] == q["hook_lines"] + [x for t in q["types"] for x in t["lines"]] + q["outro"]
         assert " ".join(types.shown(x) for x in q["hook_lines"]) == types.shown(q["hook"])
         lines = [(Path("x"), 1.0 + 0.137 * (i % 7)) for i in range(len(q["script"]))]
@@ -984,7 +990,10 @@ def test_skip_intro_with_a_phrased_hook():
         assert "intro" not in [s["kind"] for s in segs] and segs[1]["kind"] == "type"
         said = cues[len(q["hook_lines"]) - 1]["at"] + lines[len(q["hook_lines"]) - 1][1]
         assert segs[0]["kind"] == "flash" and segs[0]["end"] == pytest.approx(said + types.HOOK_BEAT)
-        assert segs[0]["cuts"] == [0.0] + [round(c["at"] - 0.05, 3) for c in cues[1:len(q["hook_lines"])]]
+        if q.get("flash_single"):  # Dec 31: one shot under every phrase, no cuts, framed close
+            assert segs[0].get("single") and "cuts" not in segs[0] and segs[0].get("close") == bool(q.get("flash_close"))
+        else:
+            assert segs[0]["cuts"] == [0.0] + [round(c["at"] - 0.05, 3) for c in cues[1:len(q["hook_lines"])]]
         assert cues[len(q["hook_lines"])]["at"] == pytest.approx(segs[1]["start"] + types.SAY_AT)
 
 
@@ -2534,3 +2543,24 @@ def test_tear_hurt_at_and_show_from_are_opt_in_and_used_only_by_155():
     outside = text.replace(block, "")
     assert 'hurt_at' in block and 'show_from' in block and 'hurt_at' not in outside and 'show_from' not in outside
     assert 'if t.get("hurt_at"):' in block and 'if t.get("show_from") is not None and' in block
+
+
+def test_short_whip_and_clear_pieces_are_opt_in_and_used_only_by_155():
+    """Dec 31 (fmt-types-155, Main's review): an item's "whip" (seconds) plays the whips between shots faster, and a
+    show's "clear_pieces" keeps a torn part's halves clear of the caption. Both live in their own blocks, which every
+    other item's 3D cache key and clearance key leave out, so no other video's frames or measurements change."""
+    assert {q["id"] for q in ITEMS if q.get("whip")} == {"fmt-types-155"}
+    assert {(q["id"], t["name"]) for q in ITEMS for t in q["types"] if t.get("show", {}).get("clear_pieces")} == \
+        {("fmt-types-155", "lifting")}
+    q = next(x for x in ITEMS if x["id"] == "fmt-types-155")
+    assert 0.1 <= q["whip"] < 0.27
+    text = (ROOT / "render" / "types_scene.py").read_text()
+    whip = re.search(r"# --- short whip .*?# --- end short whip\n\n", text, re.S).group(0)
+    pieces = re.search(r" *# --- clear pieces .*?# --- end clear pieces\n\n", text, re.S).group(0)
+    assert 'spec.get("whip")' in whip and 'spec.get("whip")' not in text.replace(whip, "")
+    assert 'clear_pieces' in pieces and 'clear_pieces' not in text.replace(pieces, "")
+    other = next(x for x in ITEMS if x.get("caption_clear") and x["id"] != "fmt-types-155")
+    lines = [(Path("x"), 1.0)] * len(other["script"])
+    segs, _, length = types.plan(other, lines)
+    _, spec = types.scene_for(other, segs, int(length * types.FPS), Path("/tmp/x"), 540, 960, 1)
+    assert "whip" not in spec

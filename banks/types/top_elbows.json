@@ -20,9 +20,7 @@
   "hook": "Top 5 sports hardest on your elbows. Our [#1](nˈʌmbɚ wˈʌn) might surprise you. Ranked by how bad it can get.",
   "hook_title": "TOP 5 SPORTS HARDEST ON YOUR ELBOWS",
   "flash": [
-   "h_tennis",
-   "h_lifting",
-   "h_skate"
+   "h_football"
   ],
   "flash_seconds": 2.0,
   "flash_close": true,
@@ -334,6 +332,7 @@
       [-0.3, -0.1, 0.96],
       [-0.16, 0.05, 1.18]
      ],
+     "clear_pieces": true,
      "clear_parts": [
       "Humerus.r",
       "Biceps tendon"
@@ -542,241 +541,88 @@
   ],
   "hook_speed": 1.2,
   "hook_shows": {
-   "h_tennis": {
-    "of": "tennis",
+   "h_football": {
+    "of": "football",
     "close": true,
-    "label": "#5 TENNIS",
-    "sound": "pop",
+    "label": "#1 FOOTBALL",
+    "sound": "thud",
     "show": {
-     "model": "elbow",
+     "model": "forearm",
      "orient": [0, 0, 90],
-     "frame": [
-      [-0.3, -0.04, 0.96],
-      [-0.14, 0.07, 1.26]
-     ],
-     "pin": {
-      "part": "Extensor carpi radialis brevis muscle.r",
-      "at": [0.2, 0.6, 1.0]
-     },
-     "zoom": 0.62,
-     "chart_t": 1.0,
-     "hurt": [
-      "Extensor carpi radialis brevis muscle.r"
-     ],
-     "pulse": 1.2,
-     "parts": [
-      "Capitate bone.r",
-      "Distal phalanx of fifth finger of hand.r",
-      "Distal phalanx of first finger of hand.r",
-      "Distal phalanx of fourth finger of hand.r",
-      "Distal phalanx of second finger of hand.r",
-      "Distal phalanx of third finger of hand.r",
-      "Fifth metacarpal bone.r",
-      "First metacarpal bone.r",
-      "Fourth metacarpal bone.r",
-      "Hamate bone.r",
-      "Humerus.r",
-      "Lunate bone.r",
-      "Middle phalanx of fifth finger of hand.r",
-      "Middle phalanx of fourth finger of hand.r",
-      "Middle phalanx of second finger of hand.r",
-      "Middle phalanx of third finger of hand.r",
-      "Pisiform bone.r",
-      "Proximal phalanx of fifth finger of hand.r",
-      "Proximal phalanx of first finger of hand.r",
-      "Proximal phalanx of fourth finger of hand.r",
-      "Proximal phalanx of second finger of hand.r",
-      "Proximal phalanx of third finger of hand.r",
-      "Radius.r",
-      "Scaphoid bone.r",
-      "Second metacarpal bone.r",
-      "Third metacarpal bone.r",
-      "Trapezium bone.r",
-      "Trapezoid bone.r",
-      "Triquetrum bone.r",
-      "Ulna.r",
-      "Extensor carpi radialis brevis muscle.r"
-     ],
-     "steady_cam": {
-      "zoom": 0.32,
-      "focus": {
-       "part": "Humerus.r",
-       "at": [0.0, 0.5, 0.06]
-      },
-      "push": [
-       {
-        "t": [0.0, 8.0],
-        "zoom": 0.27
-       }
-      ]
-     },
-     "clear_parts": [],
-     "flash_window": [0.5, 1.9]
-    }
-   },
-   "h_lifting": {
-    "of": "lifting",
-    "close": true,
-    "label": "#3 WEIGHTLIFTING",
-    "sound": "snap",
-    "show": {
-     "model": "forearm",
-     "orient": [0, 0, 70],
-     "frame": [
-      [-0.3, -0.1, 0.96],
-      [-0.16, 0.05, 1.18]
-     ],
-     "moves": [
-      {
-       "parts": [
-        "Radius.r",
-        "Ulna.r",
-        "Capitate bone.r",
-        "Hamate bone.r",
-        "Lunate bone.r",
-        "Pisiform bone.r",
-        "Scaphoid bone.r",
-        "Trapezium bone.r",
-        "Trapezoid bone.r",
-        "Triquetrum bone.r",
-        "First metacarpal bone.r",
-        "Second metacarpal bone.r",
-        "Third metacarpal bone.r",
-        "Fourth metacarpal bone.r",
-        "Fifth metacarpal bone.r",
-        "Proximal phalanx of first finger of hand.r",
-        "Distal phalanx of first finger of hand.r",
-        "Proximal phalanx of second finger of hand.r",
-        "Middle phalanx of second finger of hand.r",
-        "Distal phalanx of second finger of hand.r",
-        "Proximal phalanx of third finger of hand.r",
-        "Middle phalanx of third finger of hand.r",
-        "Distal phalanx of third finger of hand.r",
-        "Proximal phalanx of fourth finger of hand.r",
-        "Middle phalanx of fourth finger of hand.r",
-        "Distal phalanx of fourth finger of hand.r",
-        "Proximal phalanx of fifth finger of hand.r",
-        "Middle phalanx of fifth finger of hand.r",
-        "Distal phalanx of fifth finger of hand.r"
-       ],
-       "pivot": {
-        "part": "Humerus.r",
-        "at": [0.5, 0.5, 0.04],
-        "snap": false
-       },
-       "keys": [
-        [0, -75, 0, 0],
-        [1.9, -75, 0, 0],
-        [3.4, -15, 0, 0],
-        [9.0, -15, 0, 0]
-       ]
-      }
-     ],
-     "bands": [
-      {
-       "name": "Biceps tendon",
-       "from": {
-        "part": "Humerus.r",
-        "at": [0.5, 0.0, 0.16]
-       },
-       "to": {
-        "part": "Radius.r",
-        "at": [0.5, 0.0, 0.86]
-       },
-       "width": 0.011,
-       "thick": 0.005
-      }
-     ],
-     "tears": [
-      {
-       "part": "Biceps tendon",
-       "at": {
-        "part": "Biceps tendon",
-        "at": [0.5, 0.5, 0.3]
-       },
-       "normal": [0, 0, 1],
-       "groups": [0, 1],
-       "gap": 0.008,
-       "delay": 4.8
-      }
-     ],
-     "hurt": [
-      "Biceps tendon"
-     ],
-     "pin": {
-      "part": "Biceps tendon",
-      "at": [0.5, 0.0, 0.8]
-     },
-     "focus": {
-      "part": "Humerus.r",
-      "at": [0.5, 0.5, 0.05]
-     },
-     "zoom": 0.32,
-     "chart_t": 1.0,
-     "chart_frame": [
-      [-0.3, -0.1, 0.96],
-      [-0.16, 0.05, 1.18]
-     ],
-     "clear_parts": []
-    }
-   },
-   "h_skate": {
-    "of": "skate",
-    "close": true,
-    "label": "#2 SKATEBOARDING",
-    "sound": "snap",
-    "show": {
-     "model": "forearm",
-     "orient": [0, 0, 70],
      "frame": [
       [-0.31, -0.08, 0.98],
       [-0.16, 0.07, 1.22]
      ],
-     "tears": [
-      {
-       "part": "Radius.r",
-       "at": {
-        "part": "Radius.r",
-        "at": [0.5, 0.5, 0.94]
-       },
-       "normal": [0, 0.2, 1],
-       "jagged": 0.0015,
-       "seed": 7,
-       "gap": 0.003,
-       "delay": 7.2,
-       "chips": 0,
-       "show_from": 0.0,
-       "hurt_at": {
-        "part": "Radius.r",
-        "at": [0.5, 0.5, 0.97]
-       }
-      }
-     ],
      "hurt": [
+      "Ulna.r",
       "Radius.r"
      ],
      "pin": {
       "part": "Radius.r",
-      "at": [0.0, 0.5, 0.94]
+      "at": [0.5, 0.5, 0.85]
      },
-     "focus": {
-      "part": "Radius.r",
-      "at": [0.5, 0.5, 0.94]
-     },
-     "zoom": 0.42,
-     "chart_t": 1.0,
-     "push": {
-      "t": [5.2, 6.2],
-      "zoom": 0.25,
-      "focus": {
-       "part": "Radius.r",
-       "at": [-1.6, 0.5, 0.97]
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Distal phalanx of fifth finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Fifth metacarpal bone.r",
+        "First metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Pisiform bone.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Radius.r",
+        "Scaphoid bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "Ulna.r"
+       ],
+       "pivot": {
+        "xyz": [-0.216, 0.034, 1.097]
+       },
+       "keys": [
+        [0, -85, 0, 0, 0, 0, 0],
+        [2.4, -85, 0, 0, 0, 0, 0],
+        [2.8, -85, 0, 0, 0, 0.002, -0.012],
+        [3.15, -85, 0, 0, 0, 0.012, -0.024],
+        [3.5, -85, 0, 0, 0, 0.02, -0.028],
+        [5.0, -85, 0, 0, 0, 0.02, -0.028]
+       ]
       }
+     ],
+     "clear_parts": [
+      "Humerus.r",
+      "Radius.r",
+      "Ulna.r"
+     ],
+     "zoom": 0.55,
+     "flash_drop": 0.07,
+     "focus": {
+      "part": "Humerus.r",
+      "at": [0.5, 0.5, 0.03]
      },
-     "clear_parts": [],
-     "flash_window": [5.0, 8.0]
+     "impacts": [2.55]
     }
    }
-  }
+  },
+  "flash_single": true,
+  "whip": 0.1
  }
 ]

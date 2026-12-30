@@ -7507,6 +7507,30 @@ if FLY:
         cam.data.dof.aperture_fstop = fst
 # --- end flycam
 
+# --- short whip (Dec 31, 2026, fmt-types-155: the whips into #2 and #1 left 0.2 s of empty screen): an item's "whip"
+# (seconds, under the 0.27 s whip) plays each whip between two types' shots in that time. The whip's own camera frames
+# are sped up (the same slide, fewer frames) and the camera holds still for the frames saved, so the shots, poses and
+# timings are untouched. anatomy/types.py leaves this block out of the 3D cache key unless the item has "whip".
+if spec.get("whip"):
+    W0, W1 = F(0.27), max(1, min(F(0.27), F(spec["whip"])))
+    for s0, s1 in zip(TL, TL[1:]):
+        if s0["kind"] != "type" or s1["kind"] != "type" or s0.get("hold") or s0.get("cut") or s1.get("cut"):
+            continue
+        b = F(s0["end"])
+        old = {k: cams[k] for k in range(b - W0 - 1, b + W0 + 1) if k in cams}
+        if len(old) < 2 * W0 + 2:
+            continue
+        for k in range(b - W0, b - W1):  # out: hold the last frame before the whip, then the slide, faster
+            cams[k] = old[b - W0 - 1]
+        for k in range(b - W1, b):
+            cams[k] = old[b - W0 + round((k - (b - W1) + 1) * W0 / W1) - 1]
+        if s1.get("whip_in", True):  # in: the slide, faster, then hold the first frame after the whip
+            for k in range(b, b + W1):
+                cams[k] = old[b + round((k - b) * W0 / W1)]
+            for k in range(b + W1, b + W0):
+                cams[k] = old[b + W0]
+# --- end short whip
+
 # the closing chart: anatomy/types.py lays it out in 2D from one still per type (thumb_<name>.png: a second copy of
 # the type after its event, alone, in its wide shot), so long bones are cropped the way the wide shot crops them
 grid = next((s for s in TL if s["kind"] == "grid"), None)
@@ -7766,6 +7790,13 @@ if CLEAR or spec.get("measure"):
         vis = [o for o in shown.get(k, ()) if o.type == "MESH" and not o.hide_render]
         if sh.s.get("clear_parts") is not None:
             keep = {id(sh.parts[n]) for n in sh.s["clear_parts"] if n in sh.parts}
+            # --- clear pieces (Dec 31, 2026, fmt-types-155's biceps tear: the caption covered the torn lower end): a
+            # show's "clear_pieces": true counts a torn part's halves as the part. anatomy/types.py leaves this
+            # block out of the 3D cache key when no show asks for it.
+            if sh.s.get("clear_pieces"):
+                keep |= {id(h) for t in sh.tears if t["part"] in sh.s["clear_parts"] for h, _, _ in t["pieces"]}
+            # --- end clear pieces
+
             vis = [o for o in vis if id(o) in keep]
         if not vis:
             return None

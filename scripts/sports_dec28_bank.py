@@ -279,6 +279,7 @@ LIFT = _by["lifting"]["show"]
 LIFT["moves"][0]["keys"] = [[0, -75, 0, 0], [1.9, -75, 0, 0], [3.4, -15, 0, 0], [9.0, -15, 0, 0]]
 LIFT["tears"][0]["delay"] = 4.8
 LIFT["zoom"] = 0.32
+LIFT["clear_pieces"] = True  # the torn tendon's lower end stays above "can bunch up" (Main's review, Dec 31)
 LIFT["pin"] = pt("Biceps tendon", [0.5, 0.0, 0.8])  # the tag on the tendon part the bent elbow leaves in view (muted check)
 LIFT["clear_parts"] = ["Humerus.r", "Biceps tendon"]  # the elbow and the tendon above the subtitle (the forearm runs behind it)
 
@@ -309,22 +310,25 @@ _by["tennis"]["label_place"] = [[150, 520], 1]  # the tags above the model, wher
 _by["football"]["label_place"] = [[600, 470], 1]  # these two under it); #1's right of the arm bone
 
 
-def hook_copy(name, **own):
-    """The type's shot for the montage (its own frame box is the elbow, so it fills the phone), the caption framing
-    off (the arm runs behind the title and the hook's subtitle, as on the knees video)."""
-    t = _by[name]
-    return {"of": name, "close": True, "label": t["label"], "sound": t["sound"],
-            "show": {**copy.deepcopy(t["show"]), "clear_parts": [], **own}}
+# The hook (Dec 31, Main's review of the e18e9637 render: the 4-shot montage opened on a tall thin arm with the elbow
+# small): ONE shot, #1's own, under all three phrases. The elbow bent, from the side, filling the width between the
+# title and the caption; in place on frame 0; on "Our number 1 might surprise you" the forearm bones drop and slide
+# out of place, as in #1, with no tag (it teases #1 without naming it). Its own time: the slide 2.4-3.5 s after
+# frame 1, a thud as it goes; the last key at 5 s so the shot plays at real speed.
+HOOK_FOOT = copy.deepcopy(FOOT)
+for _k in ("steady_cam", "chart_t"):
+    HOOK_FOOT.pop(_k)
+HOOK_FOOT["moves"][0]["keys"][-1][0] = 5.0
+HOOK_FOOT.update({"zoom": 0.55, "flash_drop": 0.07, "focus": FOOT["steady_cam"]["focus"], "impacts": [2.55], "clear_parts": ELBOW_BONES})
+E155["hook_shows"] = {"h_football": {"of": "football", "close": True, "label": _by["football"]["label"],
+                                     "sound": _by["football"]["sound"], "show": HOOK_FOOT}}
+E155["flash"] = ["h_football"]
+E155["flash_single"] = True
+E155["flash_close"] = True
 
-
-E155["hook_shows"] = {
-    "h_tennis": hook_copy("tennis", flash_window=[0.5, 1.9],  # red from frame 0,
-                          orient=[0, 0, 90]),  # upright, as it rendered before: the elbow fills the frame under the title
-    "h_lifting": hook_copy("lifting"),
-    "h_skate": hook_copy("skate", flash_window=[5.0, 8.0],  # the break 1.2 s into its shot,
-                         tears=[{**_by["skate"]["show"]["tears"][0], "chips": 0}]),  # no chips flying on into #5
-}
-E155["flash"] = list(E155["hook_shows"])
+# the whips between shots in 0.1 s, not 0.27 s: the close shots left 0.2 s of empty screen at two of them (Main's
+# blank-frame measure on e18e9637; 154 has 0.13 s)
+E155["whip"] = 0.1
 
 ITEMS = [ROUND5, ANKLES, ELBOWS]
 
