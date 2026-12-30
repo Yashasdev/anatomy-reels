@@ -45,6 +45,12 @@ Stock is counted in days: ready videos (published, not posted or queued, not on 
   twice or fails its check, disk is under 4 GB, the Mac was off or asleep for a day, a promotion didn't land, or any
   format has under 3 days of stock (renders included).
 
+## Changing the caption of a queued post
+
+Change `caption_text` (or the caption fields) in the video's JSON and `index.json` on its release first. Then run the daily
+workflow with action `recaption` and the ids in "only": it edits the same Buffer posts, keeps their time and video, and prints
+each post read back (4 Buffer calls for one video). The public index can be a few minutes old, so wait before running it.
+
 ## The daily Short (anatomy/shorts.py, from Dec 31, 2026)
 
 Buffer's free plan stopped publishing Shorts on Dec 28, so Yashas chose uploading straight to YouTube. Buffer gets no YouTube posts

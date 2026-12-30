@@ -154,6 +154,13 @@ def post_status(post_id: str) -> dict:
     raise last
 
 
+def read_posts(post_ids: list[str]) -> dict[str, dict]:
+    """Text, time, state and video of a few posts, in one request."""
+    ask = " ".join(f"p{k}: post(input: {{id: {json.dumps(pid)}}}) {{ status text dueAt assets {{ source }} }}" for k, pid in enumerate(post_ids))
+    data = _gql(f"query {{ {ask} }}")
+    return {pid: data[f"p{k}"] for k, pid in enumerate(post_ids)}
+
+
 def first_comment(post_id: str) -> str | None:
     """The first comment Buffer has stored on an Instagram post (Post.metadata is a union per network; the Instagram
     member, InstagramPostMetadata, has firstComment). None if it wasn't kept."""

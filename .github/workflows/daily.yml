@@ -9,7 +9,7 @@ on:
         description: What to do
         type: choice
         default: render-only
-        options: [render-only, publish, rerender-queued, promote, fill-missing, check-setup, list-channels, plan, show-posts]
+        options: [render-only, publish, rerender-queued, promote, fill-missing, recaption, check-setup, list-channels, plan, show-posts]
       limit:
         description: Render at most this many (0 = all)
         default: "0"
@@ -17,7 +17,7 @@ on:
         description: 'promote only: queued slots to turn into series videos, "2026-11-14 12:30=fmt-types-02; ..."'
         default: ""
       only:
-        description: 'rerender-queued only: just these video ids, "fmt-types-164, fmt-types-165" (blank = every queued post)'
+        description: 'rerender-queued and recaption: just these video ids, "fmt-types-164, fmt-types-165" (blank = every queued post; recaption needs them)'
         default: ""
 
 concurrency:

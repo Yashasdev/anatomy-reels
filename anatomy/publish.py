@@ -548,6 +548,49 @@ def swap_queued() -> int:
     return 1 if failed else 0
 
 
+def recaption(now: datetime | None = None) -> int:
+    """Put a series video's current caption and title (its index entry) on the posts already in Buffer: same posts, time
+    and video link. ONLY must name the videos. Reads every post before the first edit and once after the last, and
+    changes nothing if a post isn't exactly what history says."""
+    from . import buffer
+    if not os.environ.get("ONLY", "").strip():
+        print("::error::recaption needs the video ids in \"only\"", file=sys.stderr)
+        return 1
+    todo = [(h, queued_question(h)) for h in queued(now)]
+    before = buffer.read_posts([pid for h, _ in todo for pid in h["buffer"].values()]) if todo else {}
+    if not todo:
+        print("::error::no queued post for " + os.environ["ONLY"], file=sys.stderr)
+        return 1
+    for h, _ in todo:
+        for service, pid in h["buffer"].items():
+            p = before.get(pid) or {}
+            if p.get("status") != "scheduled" or not p.get("dueAt") or datetime.fromisoformat(p["dueAt"]) != datetime.fromisoformat(h["slot"]):
+                print(f"::error::{service} {pid} isn't waiting for {h['slot']} ({p.get('status')}, {p.get('dueAt')}); nothing changed", file=sys.stderr)
+                return 1
+    if all((before[pid].get("text") or "").strip() == caption(q).strip() for h, q in todo for pid in h["buffer"].values()):
+        print("::error::Buffer already has this caption. If it was just changed, the index may still be the old copy; try again in 10 minutes", file=sys.stderr)
+        return 1
+    failed = 0
+    for h, q in todo:
+        for service, pid in h["buffer"].items():
+            try:
+                buffer.replace_video(pid, service, h["video_url"], int((h["video_seconds"] - 0.25) * 1000), title=youtube_title(q), text=caption(q),
+                                     **({"first_comment": h["first_comment"]} if service == "instagram" and h.get("first_comment") else {}))
+            except Exception as e:
+                failed += 1
+                print(f"::error::{service} caption not changed for {h['id']}: {e}", file=sys.stderr)
+    after = buffer.read_posts(list(before))
+    for h, q in todo:
+        for service, pid in h["buffer"].items():
+            a, b = after.get(pid) or {}, before[pid]
+            same = {k: a.get(k) == b.get(k) for k in ("status", "dueAt", "assets")}
+            ok = (a.get("text") or "").strip() == caption(q).strip() and all(same.values())
+            failed += not ok
+            print(f"{'ok' if ok else '::error::check this post'}: {h['id']} {service} {pid} due {a.get('dueAt')}; unchanged: {same}\n"
+                  f"video: {json.dumps(a.get('assets'))} (before: {json.dumps(b.get('assets'))})\n{a.get('text')}\n")
+    return 1 if failed else 0
+
+
 def promotions(spec: str) -> list[tuple[str, str]]:
     """PROMOTE="2026-11-14 12:30=fmt-types-02; 2026-11-14 16:00=fmt-types-03": queued slots (Eastern) and the
     series video each should post instead."""
@@ -715,6 +758,8 @@ def main() -> int:
         return render_queued(sys.argv[2])
     if action == "swap-queued":
         return swap_queued()
+    if action == "recaption":
+        return recaption()
     if action == "fill-missing":
         return fill_missing()
     if action == "promote":
