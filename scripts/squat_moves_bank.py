@@ -432,7 +432,7 @@ ITEM = {
     "hashtags": ["#anatomy", "#anatomyandphysiology", "#squats", "#physicaltherapy", "#nursingstudent"],
     "sources": SOURCES, "credit": CREDIT,
     "send": SEND, "music": "lofi-3",
-    "caption_first": "A squat bends your knees and hips. Feel what straightens each one 🦵",
+    "caption_first": "Two of your biggest muscles power your squat. Feel each one 🦵",
     "caption_second": "The four parts of the quadriceps straighten your knee, the gluteus maximus straightens your hip, "
                       "and it works harder going up than down. The hamstrings help, and the adductor magnus is a big "
                       "hip straightener too, more so as you go deeper. From OpenStax A&P 11.6, NASM and Straub & Powers 2024.",
