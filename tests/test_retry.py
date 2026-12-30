@@ -21,16 +21,26 @@ def test_retry_once_then_report_once(monkeypatch, tmp_path):
     assert publish.retry_failed(hist, []) == 0 and len(sent) == 1
 
 
-def test_youtube_gets_one_post_a_day_and_the_rest_every_slot():
-    """Buffer refuses a 2nd YouTube post a day on this channel (2 were allowed until about Dec 21, 2026), and a refusal
-    fails the daily run. If Buffer allows 2 again, add 20:00 back in config "platform_slots" and here."""
+def test_buffer_never_gets_a_youtube_post_and_the_rest_get_every_slot():
+    """Shorts go straight to YouTube from the Mac (anatomy/shorts.py, Dec 30, 2026): a Buffer post too would be a double."""
     from zoneinfo import ZoneInfo
     et = ZoneInfo("America/New_York")
     yt = [t for t in publish.CONFIG["slots"] if "youtube" in publish.platforms_for(datetime(2026, 11, 28, int(t[:2]), int(t[3:]), tzinfo=et))]
-    assert yt == ["09:30"], "the movement videos' slot (Yashas, Dec 26, 2026)"
+    assert yt == [] and publish.CONFIG["youtube_direct"]["enabled"] and publish.CONFIG["youtube_direct"]["slot"] == "09:30"
     for t in publish.CONFIG["slots"]:
         at = datetime(2026, 11, 28, int(t[:2]), int(t[3:]), tzinfo=et)
         assert {"instagram", "tiktok"} <= set(publish.platforms_for(at))
+
+
+def test_a_failed_youtube_post_left_in_buffer_is_not_retried(monkeypatch, tmp_path):
+    """fmt-types-167's Short failed in Buffer on Dec 29, 2026, the day before Shorts moved to the direct route."""
+    monkeypatch.setattr(publish, "HISTORY", tmp_path / "history.json")
+    at = (datetime.now(ZoneInfo("America/New_York")) - timedelta(days=1)).replace(hour=9, minute=30, second=0, microsecond=0)
+    hist = [{"slot": at.isoformat(), "day": 1, "id": "heart-01", "organ": "heart", "title": "The Heart",
+             "video_url": "https://x/v.mp4", "video_seconds": 18.5, "buffer": {"youtube": "old"}}]
+    monkeypatch.setattr(buffer, "post_status", lambda pid: {"status": "error"})
+    monkeypatch.setattr(buffer, "schedule_video", lambda *a, **k: 1 / 0)
+    assert publish.retry_failed(hist, []) == 0 and hist[0]["buffer"] == {"youtube": "old"} and "retried" not in hist[0]
 
 
 def test_youtube_titles_are_never_cut_off_mid_question():

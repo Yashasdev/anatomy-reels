@@ -32,7 +32,8 @@ HINTS = ROOT / "hints.json"  # id -> "Hint: ..." for the Instagram first comment
 
 def platforms_for(at: datetime, vid: str | None = None) -> list[str]:
     """The platforms a post of video `vid` at `at` goes to. Buffer caps YouTube posts per channel per day (2 from about Nov 22, 2026;
-    1 since about Dec 21) and a refusal fails the daily run, so config "platform_slots" keeps YouTube to 09:30.
+    1 since about Dec 21, none on the free plan since Dec 28), so config "platform_slots" gives YouTube no slot: the Mac
+    uploads the daily Short itself (anatomy/shorts.py).
     Instagram and TikTok get every slot, except where the 3-a-day plan narrows Instagram: outside its slots, only a
     video named in "instagram_extra" ({"16:00": [ids]}, the strong ones) goes there too; anything else stays off it."""
     rules = dict(CONFIG.get("platform_slots", {}))

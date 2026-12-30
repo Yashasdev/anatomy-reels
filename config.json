@@ -40,11 +40,19 @@
     "youtube"
   ],
   "platform_slots": {
-    "youtube": [
-      "09:30"
-    ]
+    "youtube": []
   },
-  "platform_slots_note": "Dec 25, 2026: Buffer now takes 1 YouTube post a day on this channel ('maximum number of posts YouTube allows in a day (1)', first seen Dec 21), down from 2. The one Short is the 09:30 post since Dec 27, where the movement videos go (Yashas, Dec 26); it was 16:00. If Buffer goes back to 2, add \"20:00\" to youtube.",
+  "youtube_direct": {
+    "enabled": true,
+    "slot": "09:30",
+    "from": "2026-12-31",
+    "upload_after": "18:00",
+    "monday_after": "21:00",
+    "monday_latest": "23:00",
+    "after_full_monday": "03:15",
+    "note": "Dec 30, 2026 (Yashas: go with 1): Buffer's free plan stopped publishing Shorts, so the Mac's studio pass uploads the 09:30 video straight to YouTube the evening before (anatomy/shorts.py), private until its slot. On Mondays the long-form uploads go first: the Short waits until monday_after (monday_latest if one is still running), or until after_full_monday on Tuesday when two went up."
+  },
+  "platform_slots_note": "Dec 25, 2026: Buffer now takes 1 YouTube post a day on this channel ('maximum number of posts YouTube allows in a day (1)', first seen Dec 21), down from 2. The one Short is the 09:30 post since Dec 27, where the movement videos go (Yashas, Dec 26); it was 16:00. If Buffer goes back to 2, add \"20:00\" to youtube. Dec 30, 2026: none, so Buffer never gets a YouTube post (or a retry of one): Shorts go straight to YouTube, see youtube_direct. Keep this empty while that is on, or a Short posts twice.",
   "channels": {
     "instagram": "6ae1203a2f1f5ed648f190d3",
     "tiktok": "6ae120752f1f5ed648f198f2",
