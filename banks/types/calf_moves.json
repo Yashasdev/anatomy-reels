@@ -4021,7 +4021,7 @@
     "lines": [
      "[2/2](tˈuː), sit and lift your heels, knees bent.",
      "Under the [gastrocnemius](ɡˌæstɹɑːknˈiːmiəs) sits your [soleus](sˈoʊliəs).",
-     "Bent knees shift the work toward the [soleus](sˈoʊliəs); the [gastrocnemius](ɡˌæstɹɑːknˈiːmiəs) still helps a little."
+     "Bent knees favor the [soleus](sˈoʊliəs); the [gastrocnemius](ɡˌæstɹɑːknˈiːmiəs) still helps a little."
     ],
     "show": {
      "model": "leg_mm",
@@ -7984,7 +7984,7 @@
     ],
     "sound": "none",
     "lines": [
-     "Straight knees use both, and both pull on your Achilles tendon.",
+     "Both work with straight knees, and both pull on your Achilles tendon.",
      "That lifts your heel every time you walk, run or jump."
     ],
     "show": {
@@ -15856,7 +15856,8 @@
      ],
      "flash_window": [0.37, 1.37]
     },
-    "sound": "none"
+    "sound": "none",
+    "own": true
    }
   }
  }

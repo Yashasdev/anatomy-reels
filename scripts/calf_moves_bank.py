@@ -281,8 +281,8 @@ LINES = {
                 "It crosses both your knee and your ankle."],
     "soleus": [f"{nth(2)}, sit and lift your heels, knees bent.",
                f"Under the {PH_GAS} sits your {PH_SOL}.",
-               f"Bent knees shift the work toward the {PH_SOL}; the {PH_GAS} still helps a little."],
-    "both": ["Straight knees use both, and both pull on your Achilles tendon.",
+               f"Bent knees favor the {PH_SOL}; the {PH_GAS} still helps a little."],
+    "both": ["Both work with straight knees, and both pull on your Achilles tendon.",
              "That lifts your heel every time you walk, run or jump."],
 }
 CHART = {
@@ -334,7 +334,7 @@ ITEM = {
     "quick_cuts": True,
     **TAIL, "outro_seconds": 0.0, "end_seconds": 3.0}
 
-ITEM["hook_shows"] = {"sit_hook": {"label": "2/2 SOLEUS", "show": SIT_HOOK, "sound": "none"}}
+ITEM["hook_shows"] = {"sit_hook": {"label": "2/2 SOLEUS", "show": SIT_HOOK, "sound": "none", "own": True}}
 
 if __name__ == "__main__":
     path = BANK / "calf_moves.json"
