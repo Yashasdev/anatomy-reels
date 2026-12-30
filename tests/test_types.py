@@ -57,6 +57,7 @@ def test_item(q):
         assert set(names) <= BUILT, "a type the fracture script builds"
     assert set(q["flash"]) <= set(names) | set(q.get("hook_shows", {})) and 4 <= len(q["flash"]) <= 6 or \
         q["id"] == "fmt-types-12" and len(q["flash"]) == 3 or \
+        q["id"] == "fmt-types-188" and len(q["flash"]) == 2 or \
         q.get("flash_single") and len(q["flash"]) == 1 and q["flash"][0] in names or \
         q.get("flash_single") and len(q["flash"]) == 1 and q.get("hook_shows", {}).get(q["flash"][0], {}).get("own")  # one shot (fmt-types-15, 172)
     assert len(names) <= 11, "the closing chart has 11 places (rows of 4, 4 and 3)"
@@ -164,7 +165,7 @@ def test_parts_items_name_real_parts(q):
         assert parts <= set(model), t["name"]
         bands = {b["name"] for b in s.get("bands", [])} | {b["name"] for b in s.get("blobs", [])}
         bands |= {p["name"] for p in s.get("props", [])} | {p["name"] for c in s.get("cuts", []) for p in c["pieces"] if p.get("name")}
-        known = parts | bands
+        known = parts | bands | ({"Floor shadow"} if s.get("floor") else set())  # (the root keys block's contact shadow)
         for key in ("smooth", "lit", "hurt", "ghost", "chart_hide"):
             assert set(s.get(key, [])) <= known, (t["name"], key)
         for x in s.get("tint", []):
@@ -1557,7 +1558,7 @@ def test_riding_spans_are_opt_in():
     far. Only the movement videos from 168 on use it, so every earlier video's muscles stay as they rendered."""
     used = {q["id"] for q in ITEMS for t in q["types"] for s in t.get("show", {}).get("spans", []) if "ride" in s}
     # (Dec 28: fmt-types-185's whiplash shot reuses 164's neck chain and its riding muscles)
-    assert used and used <= {"fmt-types-168", "fmt-types-164", "fmt-types-167", "fmt-types-185"}
+    assert used and used <= {"fmt-types-168", "fmt-types-164", "fmt-types-167", "fmt-types-185", "fmt-types-188"}
 
 
 # --- Dec 24, 2026: fmt-types-172, the trial reel of 148 with a new opening (scripts/shoulder_trial_bank.py) ---------
@@ -1693,8 +1694,8 @@ def test_chart_lead_is_opt_in_and_reads_as_a_study_sheet():
     the hand. Only 181 uses them; every other chart and caption draws as before."""
     users = {q["id"] for q in ITEMS if q.get("chart_lead") or q.get("hook_caption_y")
              or any("chart_keep" in t or "chart_rotate" in t for t in q.get("types", []))}
-    assert users == {"fmt-types-181", "fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187"}  # (182, 183, 184: the same layout)
-    assert {q["id"] for q in ITEMS if q.get("chart_lead_fit")} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187"}
+    assert users == {"fmt-types-181", "fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188"}  # (182, 183, 184: the same layout)
+    assert {q["id"] for q in ITEMS if q.get("chart_lead_fit")} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188"}
     for q in [x for x in ITEMS if x.get("hook_caption_y")]:  # the hook's subtitle, however many rows, in the safe area
         rows = types.wrap(ImageDraw.Draw(Image.new("RGB", (8, 8))), types.shown(q["hook"]), types.CAPTION(52), types.CAPTION_W)
         assert q["hook_caption_y"] + 62 * len(rows) / 2 <= make.SAFE_BOTTOM, q["id"]
@@ -1816,11 +1817,11 @@ def test_steady_cam_caption_y_and_tags_off_model_are_opt_in_and_used_only_by_182
     "caption_y" lowers the step captions so the model can sit lower with its tag above it (the clearance limit moves
     with them), and "tags_off_model" fails a step tag over any of the model in pointer_check's boxes rule. Only 182
     uses them (and 183 and 184, the same layout); every other video's scene key, captions and checks are as before."""
-    assert {q["id"] for q in PARTS_ITEMS for t in q["types"] if "steady_cam" in t["show"]} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187"}
-    assert {q["id"] for q in ITEMS if "caption_y" in q} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187"}
-    assert {q["id"] for q in ITEMS if q.get("tags_off_model")} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187"}
-    assert {q["id"] for q in ITEMS if q.get("no_leaders")} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187"}
-    assert {q["id"] for q in ITEMS if q.get("grid_title_clear_mark")} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-185", "fmt-types-186", "fmt-types-187"}
+    assert {q["id"] for q in PARTS_ITEMS for t in q["types"] if "steady_cam" in t["show"]} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188"}
+    assert {q["id"] for q in ITEMS if "caption_y" in q} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188"}
+    assert {q["id"] for q in ITEMS if q.get("tags_off_model")} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188"}
+    assert {q["id"] for q in ITEMS if q.get("no_leaders")} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188"}
+    assert {q["id"] for q in ITEMS if q.get("grid_title_clear_mark")} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-185", "fmt-types-186", "fmt-types-187", "fmt-types-188"}
     q = next(x for x in PARTS_ITEMS if x["id"] == "fmt-types-182")
     for t in q["types"]:
         sc = t["show"]["steady_cam"]
@@ -1853,7 +1854,7 @@ def test_quick_cuts_are_opt_in_and_leave_no_blank_between_shots(tmp_path):
     straight into the grid. Only 182 and 183 use it; every other item's timeline and captions are as before. The render
     fails a quick-cut video whose 3D layer is (almost) empty for over 0.15 s outside the grid (empty_runs)."""
     users = {q["id"] for q in ITEMS if q.get("quick_cuts")}
-    assert users == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187"}  # (183, 184: the same rule)
+    assert users == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188"}  # (183, 184: the same rule)
     for q in [x for x in PARTS_ITEMS if x["id"] in users]:
         assert all("steady_cam" in t["show"] for t in q["types"]), "a cut is made in the steady cam block"
         assert q["outro_seconds"] == 0.0
@@ -1964,10 +1965,10 @@ def test_hook_cuts_and_steady_push_are_opt_in():
     and last frame), and a "steady_cam" "push" eases a quick-cut step's one framing in to a close-up for a line and back
     (the steady cam block ran after the type "push" block, so a push did nothing on a steady step). Every item without
     them plans and renders as before: build() strips the steady push block when no show uses it."""
-    assert {q["id"] for q in ITEMS if q.get("hook_cuts")} <= {"fmt-types-183", "fmt-types-184", "fmt-types-187"}
+    assert {q["id"] for q in ITEMS if q.get("hook_cuts")} <= {"fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188"}
     assert all(q.get("quick_cuts") for q in ITEMS if q.get("hook_cuts")), "hook cuts go with quick cuts"
     pushers = {q["id"] for q in PARTS_ITEMS for t in q["types"] if (t["show"].get("steady_cam") or {}).get("push")}
-    assert pushers <= {"fmt-types-183", "fmt-types-184", "fmt-types-187"}
+    assert pushers <= {"fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188"}
     for q in PARTS_ITEMS:
         lines = [(Path("x"), 2.2)] * len(q["script"])
         segs, cues, _ = types.plan(q, lines)
@@ -1998,7 +1999,7 @@ def test_hook_cuts_and_steady_push_are_opt_in():
     # a push step's "cut" (Dec 28, 183's "all 4": behind, then a straight cut to the front) jumps at t0, unsmeared
     cutters = {q["id"] for q in PARTS_ITEMS for t in q["types"]
                if any(p.get("cut") for p in (t["show"].get("steady_cam") or {}).get("push", []))}
-    assert cutters <= {"fmt-types-183", "fmt-types-184", "fmt-types-187"}
+    assert cutters <= {"fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188"}
     push = re.search(r"# --- steady push .*?# --- end steady push\n", text, re.S).group(0)
     assert "STEADY_CUTS = set()" in push and "STEADY_CUTS.add(k)" in push
     assert 'CUT_AT |= globals().get("STEADY_CUTS", set())' in blur
@@ -2014,7 +2015,7 @@ def test_chart_cam_and_no_cell_are_opt_in():
     cell): a show's "chart_cam" frames its closing-chart picture on one point, and "no_cell" leaves its step out of
     the chart (the 3D thumbnails and the 2D cells, names and icons alike). Every other item's chart is as before."""
     users = {q["id"] for q in PARTS_ITEMS for t in q["types"] if "chart_cam" in t["show"] or "no_cell" in t["show"]}
-    assert users <= {"fmt-types-183", "fmt-types-184", "fmt-types-187"}
+    assert users <= {"fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188"}
     for q in PARTS_ITEMS:
         for t in q["types"]:
             cc = t["show"].get("chart_cam")
@@ -2079,10 +2080,11 @@ def test_bend_and_follow_are_opt_in_and_used_only_by_172():
     def shows(q):
         return [t["show"] for t in q["types"]] + [h["show"] for h in q.get("hook_shows", {}).values()]
     users = {q["id"] for q in PARTS_ITEMS if types.uses_bend(shows(q))}
-    assert "fmt-types-172" in users and users <= {"fmt-types-172", "fmt-types-165", "fmt-types-166", "fmt-types-167", "fmt-types-168", "fmt-types-177", "fmt-types-181", "fmt-types-183", *SET3}  # set 3, the 165-168 dot fixes (Dec 25) and the 177, 181 and 183 samples pin labels on muscles too
+    assert "fmt-types-172" in users and users <= {"fmt-types-172", "fmt-types-165", "fmt-types-166", "fmt-types-167", "fmt-types-168", "fmt-types-177", "fmt-types-181", "fmt-types-183", "fmt-types-188", *SET3}  # set 3, the 165-168 dot fixes (Dec 25) and the 177, 181, 183 and 188 samples pin labels on muscles too
     text = (ROOT / "render" / "types_scene.py").read_text()
     assert len(re.findall(r"# --- bend .*?# --- end bend\n\n", text, re.S)) == 1
     stripped = re.sub(r"# --- bend .*?# --- end bend\n\n", "", text, flags=re.S)
+    stripped = re.sub(r"# --- tip and windows .*?# --- end tip and windows\n\n", "", stripped, flags=re.S)  # (188's tip builds on bend and slide)
     assert "_bend_" not in stripped and "_FOLLOW" not in stripped and 'p.get("follow")' not in stripped
     assert "_slide_" not in stripped and 'sp.get("slide")' not in stripped
     stripped = re.sub(r"# --- skin .*?# --- end skin\n\n", "", stripped, flags=re.S)  # (the skin block follows it)
@@ -2116,6 +2118,7 @@ def test_skin_is_opt_in_and_used_only_by_set3():
     stripped = re.sub(r"# --- skin .*?# --- end skin\n\n", "", text, flags=re.S)
     assert "_skin_init" not in stripped and "_skin_pose" not in stripped and "ARMATURE" not in stripped
     stripped = re.sub(r"# --- root keys .*?# --- end root keys\n\n", "", stripped, flags=re.S)  # (root keys follow it)
+    stripped = re.sub(r"# --- tip and windows .*?# --- end tip and windows\n\n", "", stripped, flags=re.S)  # (and then tip and windows)
     assert "# --- end bend\n\nSHOWN = {" in stripped
     assert 'if not uses_skin(shows):' in (ROOT / "anatomy" / "types.py").read_text()
 
@@ -2125,11 +2128,11 @@ def test_root_keys_and_floor_are_opt_in_and_unused_on_main():
     it stays the still group the glute max bends off, the planted foot still on screen) and "floor" lays a soft contact
     shadow under a foot. Both live in render/types_scene.py's "root keys" block, which build() strips from the 3D cache
     key of every video that doesn't use them, and which does nothing for a show without them, so every existing video
-    keeps its key and its render. No committed item uses them yet."""
+    keeps its key and its render. Only the squat (fmt-types-188) uses them."""
     def shows(q):
         return [t["show"] for t in q["types"]] + [h["show"] for h in q.get("hook_shows", {}).values()]
     users = {q["id"] for q in PARTS_ITEMS if any(sh.get("root_keys") or sh.get("floor") for sh in shows(q))}
-    assert users == set()
+    assert users == {"fmt-types-188"}
     text = (ROOT / "render" / "types_scene.py").read_text()
     blocks = re.findall(r"# --- root keys .*?# --- end root keys\n\n", text, re.S)
     assert len(blocks) == 1
@@ -2137,6 +2140,7 @@ def test_root_keys_and_floor_are_opt_in_and_unused_on_main():
     assert '    if self.root_keys:' in block and '    if s.get("floor"):' in block  # (off unless a show asks)
     stripped = text.replace(block, "")
     assert "_root_" not in stripped and "root_keys" not in stripped and "Floor shadow" not in stripped
+    stripped = re.sub(r"# --- tip and windows .*?# --- end tip and windows\n\n", "", stripped, flags=re.S)  # (it follows)
     assert "# --- end skin\n\nSHOWN = {" in stripped  # it sits whole between the skin block and the shows
     src = (ROOT / "anatomy" / "types.py").read_text()
     assert 'if not any(sh.get("root_keys") or sh.get("floor") for sh in shows):' in src
@@ -2153,6 +2157,34 @@ def test_root_keys_and_floor_are_opt_in_and_unused_on_main():
                 groups = {b[0] for b in sk["bones"]}
                 # set 3 anchors one end on the still body; 177's muscles ride the blade (2) and the arm (3) only
                 assert (0 in groups or q["id"] == "fmt-types-177") and groups <= set(range(len(sh.get("moves", [])) + 1))
+
+
+def test_tip_windows_ride_and_swap_are_opt_in_and_used_only_by_188():
+    """Dec 30 (fmt-types-188, the squat): span "tip" pulls a muscle's end onto a moving bone (the quads onto the
+    kneecap), organ "windows" dissolves muscles in and out, band "ride" carries a ligament between two moving bones
+    without folding it, and show "swap" cuts a step from the whole body to a close-up (parts hidden, a bone cut through).
+    All four live in render/types_scene.py's "tip and windows" block, which build() strips from the 3D cache key of
+    every video that uses none of them, and with it stripped the script is the one before it existed."""
+    def shows(q):
+        return [t["show"] for t in q["types"]] + [h["show"] for h in q.get("hook_shows", {}).values()]
+
+    def uses(sh):
+        return (any(sp.get("tip") for sp in sh.get("spans", [])) or sh.get("organ", {}).get("windows")
+                or any(b.get("ride") for b in sh.get("bands", [])) or sh.get("swap"))
+    users = {q["id"] for q in PARTS_ITEMS if any(uses(sh) for sh in shows(q))}
+    assert users == {"fmt-types-188"}
+    text = (ROOT / "render" / "types_scene.py").read_text()
+    blocks = re.findall(r"# --- tip and windows .*?# --- end tip and windows\n\n", text, re.S)
+    assert len(blocks) == 1
+    stripped = text.replace(blocks[0], "")
+    for word in ("_tip_", "_win_", "_swap_", 'get("swap")', 'b.get("ride")', 'get("windows")', 'get("tip")'):
+        assert word not in stripped
+    assert "# --- end root keys\n\nSHOWN = {" in stripped  # it sits whole between the root keys block and the shows
+    src = (ROOT / "anatomy" / "types.py").read_text()
+    assert 'text = re.sub(r"# --- tip and windows .*?# --- end tip and windows\\n\\n", "", text, flags=re.S)' in src
+    q = next(x for x in ITEMS if x["id"] == "fmt-types-188")
+    sw = next(t["show"]["swap"] for t in q["types"] if t["show"].get("swap"))
+    assert sw["at"] > 0 and sw["clip"] and set(sw["clip"]) <= set(sw["hide"]) | set(PARTS["leg_mm"]) - set(sw["hide"])
 
 
 def test_shoulder_trial_opening_lights_only_the_supraspinatus():
@@ -2214,7 +2246,7 @@ def test_hook_marks_are_checked_on_any_mesh_and_can_be_turned_off():
     is a "hook mark" box in the boxes check, placed as types.small_label draws it and failing on ANY of the show's
     meshes; "hook_marks": false (182 only) draws none, and every other item draws its marks as before."""
     users = {q["id"] for q in ITEMS if "hook_marks" in q}
-    assert users == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-185", "fmt-types-186", "fmt-types-187"} and all(q["hook_marks"] is False for q in ITEMS if q["id"] in users)
+    assert users == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-185", "fmt-types-186", "fmt-types-187", "fmt-types-188"} and all(q["hook_marks"] is False for q in ITEMS if q["id"] in users)
     src = inspect.getsource(types.build)
     assert 'elif a and a.get("small") and q.get("hook_marks") is False:' in src
     for q in PARTS_ITEMS:
@@ -2256,7 +2288,7 @@ def test_chart_lead_even_is_opt_in_and_sets_every_headline_to_one_size():
     INFRASPINATUS almost touched): "chart_lead_even" draws every headline at one size, with LEAD_EVEN_PAD px clear
     each side of the widest. Only 183 uses it; every other chart is drawn as before."""
     users = {q["id"] for q in ITEMS if q.get("chart_lead_even")}
-    assert users == {"fmt-types-183", "fmt-types-187"} and all(q.get("chart_lead_fit") for q in ITEMS if q["id"] in users)
+    assert users == {"fmt-types-183", "fmt-types-187", "fmt-types-188"} and all(q.get("chart_lead_fit") for q in ITEMS if q["id"] in users)
     src = inspect.getsource(types.build)
     assert ('bool(q.get("chart_lead_fit")),\n                      bool(q.get("chart_lead_even")), '
             'bool(q.get("chart_low_centred")), q.get("chart_lead_rank"),') in src
@@ -2285,7 +2317,7 @@ def test_chart_low_centred_is_opt_in_and_centres_the_low_rows():
     """Dec 28 (the 183 review: "bottom row centred"; round 8: "a bit bigger, inside the safe area"): "chart_low_centred"
     sets a chart's low rows in x 120-900, from the safe area's left edge (LABEL_X) to the like/comment column (x > 900),
     wider than the default low cells; every other chart's cells are as before."""
-    assert {q["id"] for q in ITEMS if q.get("chart_low_centred")} <= {"fmt-types-183", "fmt-types-187"}
+    assert {q["id"] for q in ITEMS if q.get("chart_low_centred")} <= {"fmt-types-183", "fmt-types-187", "fmt-types-188"}
     for n in (3, 4, 5, 6, 8):
         assert types.cells(n) == types.cells(n, 0, 78, 26, False)
     rows = [["SUPRASPINATUS", "x"], ["INFRASPINATUS", "x"], ["TERES MINOR", "x"], ["SUBSCAPULARIS", "x"]]
@@ -2301,7 +2333,7 @@ def test_chart_lead_rank_keeps_the_name_the_biggest_line():
     """Dec 28 (the 183 round 8 review: the long muscle names came out smaller than the move line; "181's hierarchy: the
     NAME biggest, then the move, then the place"): "chart_lead_rank" [a, b] caps a chart_lead cell's second row at a px
     under its headline's size and the rest at b px under. Only 183 uses it; other charts draw as before."""
-    assert {q["id"] for q in ITEMS if q.get("chart_lead_rank")} <= {"fmt-types-183", "fmt-types-187"}
+    assert {q["id"] for q in ITEMS if q.get("chart_lead_rank")} <= {"fmt-types-183", "fmt-types-187", "fmt-types-188"}
     row = ["SUBSCAPULARIS", "Turns your arm in", "Front of the blade"]
     drawn = {}
     orig = ImageDraw.ImageDraw.text
@@ -2324,7 +2356,7 @@ def test_hook_title_rows_is_opt_in_and_keeps_the_title_to_its_rows():
     hook title's lines (banner shrinks it until it fits them); pointer_check's title box uses the same rows. Only 187
     uses it; every other title draws as before (test_hook_title_scale_and_chart_gap_are_opt_in's pixel check)."""
     users = {q["id"] for q in ITEMS if "hook_title_rows" in q}
-    assert users <= {"fmt-types-187"}
+    assert users <= {"fmt-types-187", "fmt-types-188"}
     d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     for q in [x for x in ITEMS if x["id"] in users]:
         img = Image.new("RGB", (1080, 1920))
@@ -2345,7 +2377,7 @@ def test_chart_rows_is_opt_in_and_gives_three_cells_half_the_width():
     small for a study sheet): "chart_rows" sets the chart's pictures per row, [2, 1] for three. Only 187 uses it;
     every other chart keeps ROWS, so it draws exactly as before."""
     users = {q["id"] for q in ITEMS if q.get("chart_rows")}
-    assert users <= {"fmt-types-187"}
+    assert users <= {"fmt-types-187", "fmt-types-188"}
     for n in range(1, 10):
         assert types.grid_rows(n) == types.ROWS[n] and types.cells(n) == types.cells(n, rows=None)
     rows = [["GLUTEUS MAXIMUS", "Swings your leg back", "Top layer, the biggest"],
