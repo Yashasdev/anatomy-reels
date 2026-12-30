@@ -58,7 +58,7 @@ def mac(tmp_path, monkeypatch):
     monkeypatch.setattr(shorts, "bridge", lambda: m.yt)
     monkeypatch.setattr(shorts.subprocess, "run", gh)
     shorts.save({"a": {"at": SLOT, "title": "A", "youtube_id": "yt1"}, "_limit": {"day": "2027-01-01"},
-                 "next": {"at": "2027-01-07T09:30:00-05:00", "youtube_id": "yt2"},
+                 "next": {"at": "2027-01-08T09:30:00-05:00", "youtube_id": "yt2"},
                  "gone": {"at": SLOT, "youtube_id": "yt3", "parked": "2027-01-04T00:00:00+00:00"},
                  "open": {"at": SLOT, "session": "s"},
                  "old": {"at": "2026-11-01T09:30:00-05:00", "youtube_id": "yt4"}})
