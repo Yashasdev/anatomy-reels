@@ -14,6 +14,7 @@ launchd runs `python -m anatomy.studio run` every 30 minutes. Each run:
      publishes it to its release without "hold" (Yashas's Nov 29 rule), copies the sample, and logs it.
   5. Promotes ready studio videos into the next queued quiz slots (the daily workflow's promote action): never over
      a studio video, deep dives first into 18:00.
+  6. The evening before, uploads the next 09:30 video straight to YouTube as the day's Short (anatomy/shorts.py).
 
 Yashas's decisions live in ~/.anatomy-studio/settings.json (approved, approve_after, pins, mix, study, avoid_slots;
 the queue only reads it). Its own state lives outside the repo, in ~/.anatomy-studio (STUDIO_HOME): queue.json (the jobs), ledger.jsonl (everything
@@ -1093,6 +1094,8 @@ def run() -> int:
             promote_pass(state)
         except Exception as e:
             log(f"promote pass failed: {e}")
+        from . import shorts  # last, so the Short is the slot's final pick; it never raises
+        shorts.daily(state)
     finally:
         save_state(state)
     return 0

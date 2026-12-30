@@ -13,6 +13,7 @@ drags the file into its `Veto` folder, and the queue puts it on hold and swaps i
 | Stock check | `python -m anatomy.stock` (config.json `studio`) | every queue run; also on GitHub (watchdog) |
 | Render queue | `python -m anatomy.studio run`, launchd `com.anatomyace.studio-queue` | every 30 minutes on the Mac |
 | Writer | Claude Code task `~/.claude/scheduled-tasks/anatomy-studio-writer/SKILL.md`, launchd `com.anatomyace.studio-writer` | daily 11:15 AM, only when a format has under 7 days |
+| Daily Short | `anatomy/shorts.py`, at the end of every queue run (config `youtube_direct`) | uploads the next 09:30 video straight to YouTube from 6 PM the evening before |
 | Watchdog | the `studio-watchdog` job in daily.yml | daily; fails (GitHub emails Yashas) when the Mac has been quiet for 36 h |
 
 State lives on the Mac in `~/.anatomy-studio/`: `settings.json` (Yashas's decisions: approved, pins, the daily mix; edit this one, the queue only reads it), `queue.json`, `ledger.jsonl` (every render, publish and promotion;
@@ -43,6 +44,19 @@ Stock is counted in days: ready videos (published, not posted or queued, not on 
 - Texts Yashas (`~/ysq/bin/text-me.sh`, at most once a day per problem, never 10 PM to 8 AM) when a render fails
   twice or fails its check, disk is under 4 GB, the Mac was off or asleep for a day, a promotion didn't land, or any
   format has under 3 days of stock (renders included).
+
+## The daily Short (anatomy/shorts.py, from Dec 31, 2026)
+
+Buffer's free plan stopped publishing Shorts on Dec 28, so Yashas chose uploading straight to YouTube. Buffer gets no YouTube posts
+at all now (config `platform_slots.youtube` is empty; keep it empty, or a Short posts twice).
+
+- From 6 PM ET the evening before, the video queued for the next 09:30 slot goes up through the long-form line's bridge
+  (`~/anatomy-longform/yt.py`): private, public at its slot, with Instagram's file and caption. One a day.
+- The record is `~/.anatomy-studio/shorts/ledger.json` (video id -> YouTube id). Never delete it: it stops double uploads.
+- If the slot's video changes, the old Short is parked (private, no date) and the new one goes up. Bridge only, never YouTube Studio.
+- Mondays: the long-form uploads (at most 2) go first. After two of them, Tuesday's Short goes up from 03:15 on Tuesday.
+- A daily limit stops it until the next day. Every problem is an `attention` line in `ledger.jsonl` (keys `shorts:...`).
+- Look: `python -m anatomy.shorts status`. Off: config `youtube_direct.enabled` false.
 
 ## Anatomy Ace is a study and anatomy channel first (Yashas, Dec 11, 2026)
 
