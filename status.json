@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30T16:47:09+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/52795094706",
+ "generated_at": "2026-12-30T16:58:02+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/52797041437",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -566,10 +566,10 @@
   {
    "slot": "2026-12-30T20:00:00-05:00",
    "day": 304,
-   "id": "fmt-types-155",
+   "id": "fmt-types-173",
    "organ": null,
-   "title": "Top 5 sports hardest on your elbows (our ranking)",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-2000-fmt-types-155.mp4",
+   "title": "5 basic movements of your thumb, and a main muscle behind each",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-2000-fmt-types-173.mp4",
    "platforms": [
     "instagram",
     "tiktok"
