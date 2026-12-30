@@ -5166,5 +5166,85 @@
     "music": "none",
     "promoted": "2026-12-29",
     "replaced": "fmt-types-75"
+  },
+  {
+    "slot": "2026-12-31T12:30:00-05:00",
+    "day": 306,
+    "id": "fmt-types-75",
+    "organ": null,
+    "title": "Atrium vs ventricle: 7 heart ideas you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-1230-fmt-types-75.mp4",
+    "video_seconds": 72.07,
+    "buffer": {
+      "instagram": "6b3566540ddb17bb3e0dd630",
+      "tiktok": "6b356656066df54c82b10bff"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-4",
+    "hot": "types"
+  },
+  {
+    "slot": "2026-12-31T16:00:00-05:00",
+    "day": 307,
+    "id": "fmt-types-73",
+    "organ": null,
+    "title": "Semitendinosus vs semimembranosus: 8 thigh muscle terms you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-1600-fmt-types-73.mp4",
+    "video_seconds": 75.27,
+    "buffer": {
+      "tiktok": "6b356659897ea29066b1a198"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-2"
+  },
+  {
+    "slot": "2026-12-31T18:00:00-05:00",
+    "day": 308,
+    "id": "fmt-types-76",
+    "organ": null,
+    "title": "Talus vs calcaneus: all 7 tarsal bones you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-1800-fmt-types-76.mp4",
+    "video_seconds": 76.93,
+    "buffer": {
+      "tiktok": "6b35665b897ea29066b1a1b4"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-3"
+  },
+  {
+    "slot": "2026-12-31T20:00:00-05:00",
+    "day": 309,
+    "id": "fmt-types-80",
+    "organ": null,
+    "title": "Dislocated vs separated shoulder: 6 shoulder terms you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-2000-fmt-types-80.mp4",
+    "video_seconds": 73.33,
+    "buffer": {
+      "instagram": "6b35665d0ddb17bb3e0de667",
+      "tiktok": "6b35665e0ddb17bb3e0de730"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-2"
+  },
+  {
+    "slot": "2027-01-01T09:30:00-05:00",
+    "day": 310,
+    "id": "fmt-types-81",
+    "organ": null,
+    "title": "Spondylolysis vs spondylolisthesis: 5 back terms you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-0930-fmt-types-81.mp4",
+    "video_seconds": 71.33,
+    "buffer": {
+      "instagram": "6b35665f066df54c82b1125b",
+      "tiktok": "6b356660bb0f54f22d7d2c0c"
+    },
+    "kind": "formats",
+    "format": "types",
+    "music": "lofi-2",
+    "hot": "types"
   }
 ]
