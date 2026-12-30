@@ -333,11 +333,17 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
             starts.append(t)
             t = say(t) + HOOK_BEAT
         n = len(q["flash"])
-        flash = starts[n] - 0.05 if len(starts) > n else t
+        single = bool(q.get("flash_single"))  # (Dec 31, fmt-types-155: one shot under every phrase, no cuts)
+        flash = starts[n] - 0.05 if len(starts) > n and not single else t
         segs.append({"kind": "flash", "start": 0.0, "end": flash, "types": q["flash"],
                      "cuts": [0.0] + [round(x - 0.05, 3) for x in starts[1:n]]})
         if q.get("hook_cuts"):  # (Dec 30, fmt-types-155: a phrased hook's shots cut on whole frames too, no smear)
             segs[-1]["hook_cut"] = True
+        if single:
+            segs[-1]["single"] = True
+            del segs[-1]["cuts"]
+            if q.get("flash_close"):  # framed on the injury itself (render/types_scene.py's "close")
+                segs[-1]["close"] = True
         end = t - HOOK_BEAT if skip else say(t - HOOK_BEAT + 0.35)
     else:
         t = say(first_at)
@@ -1498,6 +1504,8 @@ def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int,
         raise ValueError(f"{q['id']}: \"end_on_shot\" needs \"scene\": \"parts\" (render/types_scene.py's hold block)")
     spec = {"root": str(ROOT), "out": str(out), "fps": FPS, "width": W, "height": H,
             "samples": samples, "frames": frames, "timeline": segs}
+    if q.get("whip"):  # Dec 31 (fmt-types-155): each whip between two shots in this many seconds (render/types_scene.py)
+        spec["whip"] = q["whip"]
     if q.get("scene") == "remake":  # fmt-types-52: the cause-then-effect remake of the fracture video
         return ROOT / "render" / "fracture_remake_scene.py", {**spec, "types": [t["name"] for t in q["types"]]}
     if q.get("scene") == "heart":  # fmt-types-84 v2: the cut-open translucent heart, its valves and the blood's path
@@ -1587,8 +1595,12 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- loads .*?# --- end loads\n\n", "", text, flags=re.S)
     if not any(sh.get("blobs") or sh.get("chart_hide") or sh.get("ghost_alpha") or sh.get("chart_frame") or sh.get("model") in ("cells", "skeleton") or sh.get("pin", {}).get("group") for sh in shows):
         text = re.sub(r"# --- extras .*?# --- end extras\n\n", "", text, flags=re.S)
+    if not any(sh.get("clear_pieces") for sh in shows):  # Dec 31 (fmt-types-155): a torn part's halves stay clear
+        text = re.sub(r" *# --- clear pieces .*?# --- end clear pieces\n\n", "", text, flags=re.S)
     if not spec.get("clear"):
         text = re.sub(r"# --- clear .*?# --- end clear\n\n", "", text, flags=re.S)
+    if not spec.get("whip"):  # Dec 31 (fmt-types-155): shorter whips between shots
+        text = re.sub(r"# --- short whip .*?# --- end short whip\n\n", "", text, flags=re.S)
     if not any(sh.get("sacs") or sh.get("flares") or sh.get("nerves") for sh in shows):
         text = re.sub(r"# --- sacs .*?# --- end sacs\n\n", "", text, flags=re.S)
     if not uses_loop_motion(shows):
@@ -2018,6 +2030,8 @@ def clear_key(q: dict) -> str:
     "clear" code. A change to any of them needs a new measurement (tests/test_types.py checks)."""
     scene = ROOT / "render" / ("heart_path_scene.py" if q.get("scene") == "heart" else "types_scene.py")
     text = scene.read_text()
+    if not any(t["show"].get("clear_pieces") for t in q["types"]):  # (Dec 31, fmt-types-155's opt-in sub-block)
+        text = re.sub(r" *# --- clear pieces .*?# --- end clear pieces\n\n", "", text, flags=re.S)
     block = re.search(r"# --- clear .*?# --- end clear\n", text, re.S) if q.get("scene") != "heart" else \
         re.search(r"    # --- clear \(opt-in.*?    # --- every frame\n", text, re.S)
     body = {"shows": [t["show"] for t in q["types"]], "script": q["script"], "clear": clear_spec(q),
