@@ -46,7 +46,8 @@ FEMUR, PATELLA = THIGH
 RF, VASTI = QUADS[0], QUADS[1:]
 PH_QUADS = "[quadriceps](kwˈɑːdɹᵻsˌɛps)"
 E, E4 = np.eye(3), np.eye(4)
-END = 14.0  # (the moves' keys run this long after each step's event; every pose holds after its last stop)
+END = 18.0  # (the moves' keys run this long after each step's event; every pose holds after its last stop. Dec 30: was
+# 14.0, but the slower squat step runs 16.3 s and its last rise was cut off mid-way, frozen half up to the end)
 
 
 def nth(i, of=2):
