@@ -911,11 +911,32 @@ def _binit(self, name, s, tag):
             h.parent = rec
             pieces.append((h, rec, nrm * sign * t.get("gap", 0.004)))
             self.objs.append(h)
-        tears.append({"part": t["part"], "obj": o, "pieces": pieces, "delay": t.get("delay", 0.0)})
+        if t.get("hurt_at"):  # (Dec 30, fmt-types-155's radial head) only the piece nearest this point turns red
+            near = self.point(t["hurt_at"])[0]
+            keep = min((h for h, _, _ in pieces), key=lambda h: min((v.co - near).length for v in h.data.vertices))
+            plain = part_material(f"{tag}:{t['part']}:plain", kind_of(t["part"]))  # (bone: bumped as every bone)
+            for h, _, _ in pieces:
+                if h is not keep:
+                    for i, m in enumerate(h.data.materials):
+                        if m is self.mats[t["part"]]:
+                            h.data.materials[i] = plain
+        tears.append({"part": t["part"], "obj": o, "pieces": pieces, "delay": t.get("delay", 0.0),
+                      "show_from": t.get("show_from")})
     self.tears = tears
 
 
-Show.__init__ = _binit
+def _bvisible(self, t_event):
+    """A jagged tear's "show_from" (Dec 30, fmt-types-155): its two pieces, still touching, replace the whole part from
+    that time (so one piece can be red before the break opens at "delay"). Tears without it show as before."""
+    out = _break_visible(self, t_event)
+    for t in self.tears:
+        if t.get("show_from") is not None and t["show_from"] <= t_event < t["delay"]:
+            out = [o for o in out if o is not t["obj"]] + [h for h, _, _ in t["pieces"]]
+    return out
+
+
+_break_visible = Show.visible
+Show.__init__, Show.visible = _binit, _bvisible
 # --- end breaks
 
 # --- pills (fmt-types-16 on): "model": "pills": no atlas file; a generic pharmacy still life built here, z up, front -y:

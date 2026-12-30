@@ -336,6 +336,8 @@ def plan(q: dict, lines: list[tuple[Path, float]], gap: float = 0.42) -> tuple[l
         flash = starts[n] - 0.05 if len(starts) > n else t
         segs.append({"kind": "flash", "start": 0.0, "end": flash, "types": q["flash"],
                      "cuts": [0.0] + [round(x - 0.05, 3) for x in starts[1:n]]})
+        if q.get("hook_cuts"):  # (Dec 30, fmt-types-155: a phrased hook's shots cut on whole frames too, no smear)
+            segs[-1]["hook_cut"] = True
         end = t - HOOK_BEAT if skip else say(t - HOOK_BEAT + 0.35)
     else:
         t = say(first_at)
