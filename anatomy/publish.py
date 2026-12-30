@@ -591,6 +591,27 @@ def recaption(now: datetime | None = None) -> int:
     return 1 if failed else 0
 
 
+def read_queued(now: datetime | None = None) -> int:
+    """Read-only, one Buffer call: is each queued post named in ONLY really waiting at its time, with the video in history
+    and that video's caption?"""
+    from . import buffer
+    todo = queued(now) if os.environ.get("ONLY", "").strip() else []
+    if not todo:
+        print("::error::no queued post for these ids (put them in \"only\")", file=sys.stderr)
+        return 1
+    posts, bad = buffer.read_posts([pid for h in todo for pid in h["buffer"].values()]), 0
+    for h in todo:
+        for service, pid in h["buffer"].items():
+            p = posts.get(pid) or {}
+            right = {"waiting": p.get("status") == "scheduled",
+                     "time": bool(p.get("dueAt")) and datetime.fromisoformat(p["dueAt"]) == datetime.fromisoformat(h["slot"]),
+                     "video": [a.get("source") for a in p.get("assets") or []] == [h["video_url"]],
+                     "caption": (p.get("text") or "").strip() == caption(queued_question(h)).strip()}
+            bad += not all(right.values())
+            print(f"{'ok' if all(right.values()) else '::error::check this post'}: {h['id']} {service} {pid} due {p.get('dueAt')} {right}\n{p.get('text')}\n")
+    return 1 if bad else 0
+
+
 def promotions(spec: str) -> list[tuple[str, str]]:
     """PROMOTE="2026-11-14 12:30=fmt-types-02; 2026-11-14 16:00=fmt-types-03": queued slots (Eastern) and the
     series video each should post instead."""
@@ -758,6 +779,8 @@ def main() -> int:
         return render_queued(sys.argv[2])
     if action == "swap-queued":
         return swap_queued()
+    if action == "read-queued":
+        return read_queued()
     if action == "recaption":
         return recaption()
     if action == "fill-missing":

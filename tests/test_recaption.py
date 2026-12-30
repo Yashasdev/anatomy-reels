@@ -65,3 +65,16 @@ def test_it_needs_the_ids(rig, monkeypatch):
     assert publish.recaption() == 1 and rig.reads == 0
     monkeypatch.setenv("ONLY", "dd-zzz")
     assert publish.recaption() == 1 and rig.reads == 0
+
+
+def test_read_queued_checks_time_video_and_caption_and_edits_nothing(rig, capsys, monkeypatch):
+    for p in ("ig", "tt"):
+        rig.posts[p].update(text="new line", assets=[{"source": "https://r2/a.mp4"}])
+    assert publish.read_queued() == 0 and rig.reads == 1 and rig.edits == []
+    for wrong in ({"text": "old"}, {"assets": [{"source": "https://r2/x.mp4"}]}, {"dueAt": None}, {"status": "error"}):
+        keep = dict(rig.posts["tt"])
+        rig.posts["tt"].update(wrong)
+        assert publish.read_queued() == 1 and "check this post: dd-a tiktok" in capsys.readouterr().out
+        rig.posts["tt"] = keep
+    monkeypatch.setenv("ONLY", "")
+    assert publish.read_queued() == 1
