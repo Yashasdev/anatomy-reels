@@ -1512,6 +1512,9 @@ def scene_for(q: dict, segs: list[dict], frames: int, out: Path, W: int, H: int,
         if bad:
             raise ValueError(f"{q['id']}: unknown \"stage\" keys {sorted(bad)}")
         spec.update(q.get("stage", {}))  # opt-in (Dec 20, fmt-types-144): the 3D lights' strengths and colours
+        if q.get("chart_turn") is not None:  # opt-in (Dec 31, fmt-types-191): the closing grid's cells turned about
+            # the vertical by this many degrees (render/types_scene.py's default 8), seen from another side than the steps
+            spec["chart_turn"] = q["chart_turn"]
         if q.get("caption_clear"):  # Dec 12: the subject ends 50 px above the caption band (render/types_scene.py "clear")
             spec["clear"] = clear_spec(q)
         spec["shows"] = {t["name"]: paired(t["show"], next((s.get("switch") for s in segs if s.get("name") == t["name"]), None))
@@ -1624,6 +1627,9 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
                for sh in shows):  # Dec 30 (fmt-types-188): a tendon end pulled onto the kneecap, muscles dissolving,
         # a ligament between two moving bones, a step cutting from the whole body to a close-up
         text = re.sub(r"# --- tip and windows .*?# --- end tip and windows\n\n", "", text, flags=re.S)
+    if not any(sh.get("organ", {}).get("clip_above") or sh.get("swap", {}).get("clip_above")
+               for sh in shows):  # Dec 31 (fmt-types-191): a thigh bone cut off above the knee
+        text = re.sub(r"# --- clip above .*?# --- end clip above\n\n", "", text, flags=re.S)
     key = hashlib.sha256((json.dumps({**spec, "out": ""}, sort_keys=True) + text).encode()).hexdigest()
     if cache:
         keep = Path(cache).expanduser() / q["id"]

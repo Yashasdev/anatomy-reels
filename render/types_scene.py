@@ -6991,6 +6991,61 @@ def _swap_visible_(self, t_event):
 Show.__init__, Show.pose, Show.visible, Organ.__init__ = _tip_init_, _tip_pose_, _swap_visible_, _win_init_
 # --- end tip and windows
 
+# --- clip above (Dec 31, 2026, fmt-types-191's calves). Opt-in; anatomy/types.py leaves this block out of the 3D
+#   cache key when no show uses it, and a show without it is built exactly as before.
+#   organ "clip_above": {name: z}   cut a part off ABOVE height z (rest-body coordinates), capped, as organ "clip" cuts
+#           below: the thigh bone kept only from the knee to mid-shaft, so a calf step shows the knee (straight or bent)
+#           without the bone running up into the step tag
+#   show "swap" "clip_above": {name: z}   (with "swap") from the swap's time the part shows cut off above height z
+#           instead (a capped copy, as the swap's "clip" cuts below): a closing-grid cell cut to the same height in two
+#           shows whose steps keep different lengths of the bone
+_clipa_init, _clipa_show_init = Organ.__init__, Show.__init__
+
+
+def _clipa_cut(me, z):
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    res = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, z),
+                                 plane_no=(0, 0, 1), clear_outer=True)
+    cut = [e for e in res["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
+    if cut:
+        bmesh.ops.holes_fill(bm, edges=cut, sides=0)
+    bm.to_mesh(me)
+    bm.free()
+    for p_ in me.polygons:
+        p_.use_smooth = True
+
+
+def _clipa_init_(self, sh, o, tag, name):
+    _clipa_init(self, sh, o, tag, name)
+    for n, z in o.get("clip_above", {}).items():
+        _clipa_cut(sh.parts[n].data, z)
+
+
+def _clipa_show_init_(self, name, s, tag):
+    _clipa_show_init(self, name, s, tag)
+    above = s.get("swap", {}).get("clip_above")
+    if not above:
+        return
+    at, gone, twins = self.swap
+    for n, z in above.items():
+        o = self.parts[n]
+        tw = o.copy()  # (its parent, the group it rides, comes along)
+        tw.data = o.data.copy()
+        tw.name = o.name + ":top"
+        scene.collection.objects.link(tw)
+        _clipa_cut(tw.data, z)
+        twins[o] = tw
+        self.parts[n + ":top"] = tw
+        self.group_of[n + ":top"] = self.group_of.get(n, 0)
+        if n in self.mats:
+            self.mats[n + ":top"] = self.mats[n]
+        self.objs.append(tw)
+
+
+Organ.__init__, Show.__init__ = _clipa_init_, _clipa_show_init_
+# --- end clip above
+
 SHOWN = {n: Show(n, s, n) for n, s in SHOWS.items()}
 
 
