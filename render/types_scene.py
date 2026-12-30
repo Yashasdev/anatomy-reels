@@ -6788,6 +6788,49 @@ def _skin_pose_(self, t_event, k=None):
 Show.__init__, Show.pose = _skin_init_, _skin_pose_
 # --- end skin
 
+# --- root keys (Dec 30, 2026, fmt-types-188's squat): a show's opt-in "root_keys" ([[t, rx, ry, rz, dx, dy, dz]], the
+#   moves' key format, degrees and metres in body coordinates) carry the WHOLE model, every group with it, about
+#   "root_pivot" (a point spec) while the camera stays put: a squat's pelvis drops and leans with the body while it stays
+#   the still group 0 that the muscles "bend" off, and the planted foot keeps still on screen. anatomy/types.py leaves
+#   this block out of the 3D cache key when no show uses it, and without the key a show is posed exactly as before.
+#   "floor": {"at": point spec, "r": [rx, ry], "group": g}  a soft contact shadow (the pills' disc) flat under a foot,
+#   riding group g (the foot's), so a planted foot reads as standing on something.
+_root_init, _root_pose = Show.__init__, Show.pose
+
+
+def _root_init_(self, name, s, tag):
+    _root_init(self, name, s, tag)
+    self.root_keys = s.get("root_keys")
+    if self.root_keys:
+        self.root_pivot = self.point(s["root_pivot"])[0]
+        self.root.rotation_mode = "XYZ"
+    if s.get("floor"):
+        fl = s["floor"]
+        o = disc(f"{tag}:floor", self.point(fl["at"])[0], *fl["r"], rings=8)
+        o.data.materials.append(part_material(f"{tag}:floor", "shadow"))
+        o.visible_shadow = False
+        scene.collection.objects.link(o)
+        self.attach(o, fl.get("group", 0))
+        self.objs.append(o)
+        self.parts["Floor shadow"] = o  # (visible() shows a show's parts)
+        self.group_of["Floor shadow"] = fl.get("group", 0)
+
+
+def _root_pose_(self, t_event, k=None):
+    _root_pose(self, t_event, k)
+    if self.root_keys:
+        r, tr = sample(self.root_keys, t_event)
+        turn = Euler([math.radians(a) for a in r]).to_matrix().to_4x4()
+        p = self.root_pivot
+        self.root.matrix_basis = self.root_rest @ Matrix.Translation(p + Vector(tr)) @ turn @ Matrix.Translation(-p)
+        if k is not None:
+            for path in ("location", "rotation_euler", "scale"):
+                self.root.keyframe_insert(path, frame=k)
+
+
+Show.__init__, Show.pose = _root_init_, _root_pose_
+# --- end root keys
+
 SHOWN = {n: Show(n, s, n) for n, s in SHOWS.items()}
 
 

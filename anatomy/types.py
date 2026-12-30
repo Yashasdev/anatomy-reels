@@ -1617,6 +1617,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- bend .*?# --- end bend\n\n", "", text, flags=re.S)
     if not uses_skin(shows):  # Dec 25 (fmt-types-173 on): tendons skinned to the finger bones they cross
         text = re.sub(r"# --- skin .*?# --- end skin\n\n", "", text, flags=re.S)
+    if not any(sh.get("root_keys") or sh.get("floor") for sh in shows):  # Dec 30 (fmt-types-188): a squat's lean, its floor
+        text = re.sub(r"# --- root keys .*?# --- end root keys\n\n", "", text, flags=re.S)
     key = hashlib.sha256((json.dumps({**spec, "out": ""}, sort_keys=True) + text).encode()).hexdigest()
     if cache:
         keep = Path(cache).expanduser() / q["id"]

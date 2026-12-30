@@ -2086,6 +2086,7 @@ def test_bend_and_follow_are_opt_in_and_used_only_by_172():
     assert "_bend_" not in stripped and "_FOLLOW" not in stripped and 'p.get("follow")' not in stripped
     assert "_slide_" not in stripped and 'sp.get("slide")' not in stripped
     stripped = re.sub(r"# --- skin .*?# --- end skin\n\n", "", stripped, flags=re.S)  # (the skin block follows it)
+    stripped = re.sub(r"# --- root keys .*?# --- end root keys\n\n", "", stripped, flags=re.S)  # (and then root keys)
     assert "# --- end macro\n\nSHOWN = {" in stripped  # it sits whole between the macro block and the shows
     src = (ROOT / "anatomy" / "types.py").read_text()
     assert 'if not uses_bend(shows):' in src
@@ -2114,8 +2115,32 @@ def test_skin_is_opt_in_and_used_only_by_set3():
     assert len(re.findall(r"# --- skin .*?# --- end skin\n\n", text, re.S)) == 1
     stripped = re.sub(r"# --- skin .*?# --- end skin\n\n", "", text, flags=re.S)
     assert "_skin_init" not in stripped and "_skin_pose" not in stripped and "ARMATURE" not in stripped
+    stripped = re.sub(r"# --- root keys .*?# --- end root keys\n\n", "", stripped, flags=re.S)  # (root keys follow it)
     assert "# --- end bend\n\nSHOWN = {" in stripped
     assert 'if not uses_skin(shows):' in (ROOT / "anatomy" / "types.py").read_text()
+
+
+def test_root_keys_and_floor_are_opt_in_and_unused_on_main():
+    """Dec 30 (fmt-types-188's squat draft): a show's "root_keys" carry the whole model (the pelvis drops and leans while
+    it stays the still group the glute max bends off, the planted foot still on screen) and "floor" lays a soft contact
+    shadow under a foot. Both live in render/types_scene.py's "root keys" block, which build() strips from the 3D cache
+    key of every video that doesn't use them, and which does nothing for a show without them, so every existing video
+    keeps its key and its render. No committed item uses them yet."""
+    def shows(q):
+        return [t["show"] for t in q["types"]] + [h["show"] for h in q.get("hook_shows", {}).values()]
+    users = {q["id"] for q in PARTS_ITEMS if any(sh.get("root_keys") or sh.get("floor") for sh in shows(q))}
+    assert users == set()
+    text = (ROOT / "render" / "types_scene.py").read_text()
+    blocks = re.findall(r"# --- root keys .*?# --- end root keys\n\n", text, re.S)
+    assert len(blocks) == 1
+    block = blocks[0]
+    assert '    if self.root_keys:' in block and '    if s.get("floor"):' in block  # (off unless a show asks)
+    stripped = text.replace(block, "")
+    assert "_root_" not in stripped and "root_keys" not in stripped and "Floor shadow" not in stripped
+    assert "# --- end skin\n\nSHOWN = {" in stripped  # it sits whole between the skin block and the shows
+    src = (ROOT / "anatomy" / "types.py").read_text()
+    assert 'if not any(sh.get("root_keys") or sh.get("floor") for sh in shows):' in src
+    assert 'text = re.sub(r"# --- root keys .*?# --- end root keys\\n\\n", "", text, flags=re.S)' in src
     for q in PARTS_ITEMS:
         if q["id"] not in users:
             continue
