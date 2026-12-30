@@ -118,7 +118,9 @@ UPPER_STEP = show([*TOP_BONES, UPPER], view(35, 0),  # (from the front-left, -20
 # says: the hand goes down), held down for the name
 MID_O, MID_I = (-0.04, -0.11, 1.3), (-0.1874, 0.0125, 1.3278)  # the middle part's two ends: the breastbone, the arm bone
 # (muted test round 1: with "bend" its top bunched into a hump over the shoulder; swung as the upper part)
-PRESS_T = stops((0, 65), (0.6, 65), (1.6, 10), (2.2, 10), (3.0, 65), (3.4, 65), (4.4, 10), (9.0, 10))  # (coordinator,
+PRESS_T = stops((0, 65), (0.6, 65), (1.6, 10), (2.2, 10), (3.0, 65), (3.4, 65), (4.4, 10), (4.6, 10), (5.2, 65),
+                (5.3, 65), (6.3, 10), (9.0, 10))  # (v2, the main tab's Dec 30 review: raised and pressed down once more
+# at "It pulls a raised arm back down", 5.25 s after the step's event)  # (coordinator,
 # round 5: the straight arm clearly raised in front and held a beat, so the step's first frame reads "arm up in front",
 # then pressed down)  # (main tab, round
 # 4: the arm out in FRONT first, then pressed down to the side, the extension job; from 50 seen from the front-left the
@@ -144,14 +146,16 @@ MIDDLE_STEP["organ"]["swell"] = [{"part": MIDDLE, "by": 0.0055, "keys": [[t, rou
 
 # 3. palms together in front of the belly: the elbow bent to 90 at the side, the arm bone turning in (the forearm and
 # hand swing across the belly), twice, held in for the name
-TURN_T = stops((0, -10), (0.15, -10), (1.1, 30), (1.9, 30), (2.8, -10), (3.1, -10), (3.9, 30), (9.0, 30))  # (55 ran
+TURN_T = stops((0, -10), (0.15, -10), (1.1, 30), (1.9, 30), (2.8, -10), (3.1, -10), (3.9, 30), (8.2, 30),
+               (8.9, -10), (9.1, -10), (10.0, 30), (12.0, 30))  # (v2: out and in once more at "All 3 parts pull your
+# arm in, and turn it in", 9.08 s after the step's event)  # (55 ran
 # the forearm into the ninth rib's cartilage, pointer_check)
-TURN = long_axis_moves("arm", [([HUM], "top"), (HAND, "far")], 9.0, lambda t: track(t, TURN_T), lambda t: 90.0)
+TURN = long_axis_moves("arm", [([HUM], "top"), (HAND, "far")], 12.0, lambda t: track(t, TURN_T), lambda t: 90.0)
 _TOP, _LOW, _AXIS, _ = limb("arm")
 LOW_O, LOW_I = (-0.07, -0.1, 1.19), (-0.1837, 0.0147, 1.3371)  # the lower part's two ends: low by the abs, up at the arm bone
 # (round 1: hooked to the turning arm bone with "bend", its middle swung in behind the ribs; these helper groups only
 # swing it, keeping it pointed from one end to the other: swing_groups, as fmt-types-165)
-LOW_SWING = swing_groups(LOW_O, LOW_I, lambda t: about(_TOP, rot(_AXIS, track(t, TURN_T))), 9.0)
+LOW_SWING = swing_groups(LOW_O, LOW_I, lambda t: about(_TOP, rot(_AXIS, track(t, TURN_T))), 12.0)
 LOWER_STEP = show([*BONES, LOWER], view(15, 0), [*TURN, *LOW_SWING], [LOWER], pt(LOWER, [0.5, 0.0, 0.4]),
                   spans=[mspan(LOWER, LOW_O, LOW_I, 3, 4)])
 LOW_SWELL = [{"part": LOWER, "by": 0.002, "keys": [[0, 1.0], [60, 1.0]]}]  # (muted rounds 1-2: the thin slip read as a
@@ -296,6 +300,11 @@ FLASH_WINDOW = {"upper": [0.8, 1.7], "middle": [0.0, 0.9], "lower": [0.6, 1.6], 
 # close, its arm off the left edge)
 for _n, (_z, _f) in FLASH_FRAME.items():
     SHOWS[_n].update(flash_zoom=_z, flash_drop=_f, flash_window=FLASH_WINDOW[_n])
+# v2 (the main tab's Dec 30 review: still from 26.1 to 33.7 s): the lower step's camera eases out a little through "The
+# lowest part starts over the top of your abs" and back in through "Most anatomy books" (wider than the checked
+# framing, never closer: a push-in lifted the chest under the tag, round 3)
+SHOWS["lower"]["steady_cam"]["push"] = [{"t": ["L2", "L2+3.5"], "zoom": round(CAMS["lower"][0] * 1.1, 3)},
+                                        {"t": ["L3", "L3+2.4"]}]
 
 # ---------------------------------------------------------------------------------------------------- the words
 PH = {"clav": "[clavicular](klæˈvɪkjʊlɚ)", "stern": "[sternocostal](stˌɜːnoʊkˈɑːstəl)",
