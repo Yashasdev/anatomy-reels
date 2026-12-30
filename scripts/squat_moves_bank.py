@@ -18,8 +18,8 @@ atlas has no separate patellar ligament; their tendon strands past it hung in fr
 vasti ride the thigh bone and their tendon end is pulled onto the gliding kneecap (a helper group turning with the thigh,
 so the blend is a pure slide); the rectus femoris bends off the hip bone (AIIS) and follows the thigh to the kneecap (a
 helper whose turn is the thigh's and whose shift is solved so the bend's far end lands on the kneecap's top edge). The
-glute max's thin iliotibial strip under the femur is cut off (at z 0.82, just above the gluteal tuberosity: lower, its
-last tab poked into the thigh bone and read as a red spike) and its slid stretch turns with the thigh bone.
+glute max is whole (round 3's cut at z 0.82 left a square end; whole, it tapers along the thigh bone as in 187) and its
+slid stretch turns with the thigh bone, which keeps its lower end out of the bone in the squat.
 Facts (independently verified, Dec 30): OpenStax A&P 2e 11.6 (the quadriceps straighten the knee; the gluteus maximus
 straightens the hip); NASM (down: the muscles lengthen under control, eccentric; up: they shorten, concentric; the glute
 max works hardest on the way up; adductor magnus helps more with depth); Straub & Powers 2024, Int J Sports Phys Ther
@@ -111,8 +111,8 @@ AIIS = (-0.1065, -0.0094, 0.9047)  # the rectus femoris' top (its origin on the 
 VASTI_FROM = (-0.09, 0.0, 0.62)  # above here the vasti ride the thigh bone whole
 GMAX_END = (-0.122, 0.034, 0.793)  # the glute max's end on the back of the thigh bone (the gluteal tuberosity)
 GMAX_FROM = (-0.06, 0.085, 0.86)  # its broad top on the back of the hip bone and sacrum
-CLIP_GMAX = 0.82  # (the thin iliotibial strip under it, which dangled below the femur, cut off; at 0.79-0.81 its last
-# tab, under the thigh bone, ran into the bone in the squat and read as "a small red tip", muted tests 1 and 4; 0.80-0.81 still did)
+# (the glute max is not clipped: round 3's cut at 0.82 left a square end beside the thigh bone; whole, it tapers along
+# the bone as in 187, and pointer_check finds no poke-through in the squat now that its stretch turns with the thigh)
 RF_BEND = 8
 
 
@@ -159,7 +159,7 @@ GMAX_TURN = GMAX_FROM  # its whole slid stretch also turns with the thigh bone (
 SPAN_GMAX = {"part": GMAX, "from": {**xyz(GMAX_FROM), "group": 0}, "to": {**xyz(GMAX_END), "group": 2}, "slide": True,
              "tip": {"from": xyz(GMAX_TURN), "to": xyz(GMAX_END), "group": 2, "turn": True}}  # (its end along the bone)
 SPANS = {RF: SPAN_RF, **{v: s for v, s in zip(VASTI, SPAN_V)}, GMAX: SPAN_GMAX}
-CLIPS = {**{q: CLIP_QUADS for q in QUADS}, GMAX: CLIP_GMAX}
+CLIPS = {q: CLIP_QUADS for q in QUADS}
 # the patellar ligament, a drawn strap (the atlas has none): from the kneecap's lower tip to the bump on the front of
 # the shin bone, so the quadriceps' pull reaches the shin (muted test 1: "the kneecap looks loose")
 # (Dec 30, muted test 2: a thin strap in front of the shin read as a loose plate; now a thicker cord that starts
@@ -190,7 +190,7 @@ def show(pose, muscles, floor_group, zoom, focus, lit=None, **extra):
                   lit, ON, 1, [], pt(lit[0], [0.5, 0.5, 0.5]), xyz(focus), zoom, 1.7,
                   clear_parts=[*PELVIS, *LUMBAR, *LEG, *muscles], spans=[SPANS[m] for m in muscles],
                   root_keys=keys_t(lambda t: pose(t)["pelvis"], END, HIP, E), root_pivot=xyz(HIP), floor=floor, **extra)
-    s["organ"]["clip"] = {m: CLIPS[m] for m in muscles}
+    s["organ"]["clip"] = {m: CLIPS[m] for m in muscles if m in CLIPS}
     s["bands"] = [PATELLAR]
     s["steady_cam"] = {"zoom": zoom, "turn": 0, "focus": xyz(focus)}
     return s
@@ -342,17 +342,29 @@ HOOK_ROOM, HOOK_ROOM_Y = (980.0, 740.0), 935.0  # (the floor shadow pokes below 
 # (round-2 review: the standing glute shot was tall and thin, the muscle tiny; the hook is now the two wide shapes,
 # the seated knee straightening and the squat sinking to the bottom with both lit, each as big as the room allows;
 # the squat shot is the last of the descent and the hold at the bottom, so the fit isn't set by the standing height)
-_BW = [L("both", 2, 1.6), L("both", 2, 3.4)]
+# (main tab, round 3: open on the squat, both lit, from frame 0, then the seated knee; a seated leg under a squat title
+# didn't connect. The squat shot starts at the bottom and holds there, the first rise just starting at its end)
+_BW = [L("both", 2, 1.95), L("both", 2, 3.75)]
 HOOK = {"quads": (cam(KNEE_POSE, 0.4, 1.4, fill=1.0), [0.4, 1.4]),
         "both": (cam(BOTH_POSE, *_BW, room=HOOK_ROOM, room_y=HOOK_ROOM_Y), _BW)}
 for _n, ((_z, _f), _w) in HOOK.items():
     SHOWS[_n].update(zoom=_z, focus=xyz(_f), flash_window=_w)
 # the closing grid's cells: each muscle close (the quadriceps sitting, the glute max standing)
-CELL_Q, CELL_G = 0.2, 0.3  # (sitting: the thigh and the upright shin fill a tall cell; standing, before the close-up)
-SHOWS["quads"].update(chart_t=CELL_Q, chart_cam={"zoom": 0.70, "focus": xyz((KNEE_POSE(CELL_Q)["thigh"] @ [-0.1, -0.03, 0.70, 1])[:3])})
-SHOWS["gmax"].update(chart_t=CELL_G, chart_cam={"zoom": 0.48, "focus": xyz((HIP_POSE(CELL_G)["pelvis"] @ [-0.1, 0.07, 0.82, 1])[:3])})
-SHOWS["quads"]["chart_hide"] = ["Floor shadow"]  # (the cells fit what shows: the shadow shrank the thigh)
-SHOWS["gmax"]["chart_hide"] = ["Floor shadow"]
+# (main tab, round 3: the cells must match, both muscles about the same size and as large as the cells allow, no cell
+# edge through a bone) the glute max's cell is step 2's close-up at the stand-tall lockout (the thigh bone cut
+# mid-shaft); the quadriceps' is the seated thigh and knee, its hip bone kept (the rectus femoris starts on it): the
+# lower back, the other hip bone and the sacrum, the foot, the bench and the shadow hidden and the shin cut a hand below
+# the knee. The quadriceps' cut is a "swap" long after its step has ended (at 30 s,
+# a time its step never reaches), so only its cell uses it
+CELL_Q, CELL_G = 30.0, L("gmax", 1, 2.7)
+CELL_SHIN_CUT = 0.30  # (rest-pose height: the tibia's top is at about 0.43)
+CELL_Q_TURN = -60.0  # (the seated thigh turned down the cell, the hip bone at its top: level, it was a thin strip
+# half the glute max's size; turned, both muscles fill their cells' height)
+SHOWS["quads"]["swap"] = {"at": CELL_Q - 1.0, "hide": [*LUMBAR, *[p for p in PELVIS if p != "Hip bone.r"], *SHIN[2:], "Floor shadow", "Bench"],
+                          "clip": {SHIN[0]: CELL_SHIN_CUT, SHIN[1]: CELL_SHIN_CUT}}
+SHOWS["quads"].update(chart_t=CELL_Q, chart_cam={"zoom": 0.7, "focus": xyz((KNEE_POSE(CELL_Q)["thigh"] @ [-0.1, -0.03, 0.66, 1])[:3])})
+
+SHOWS["gmax"].update(chart_t=CELL_G, chart_cam={"zoom": 0.6, "focus": xyz((HIP_POSE(CELL_G)["pelvis"] @ [-0.1, 0.05, 0.86, 1])[:3])})
 # the muscles switch with a dissolve, the pose and the camera unchanged across the cut (the main tab: a muscle simply
 # switching off read as "removed"): step 3 opens on step 2's last frame, the quadriceps fading back in (engine
 # "windows"); step 2 stands where step 1 sat, so it opens on a straight cut with the glute max alone
@@ -394,16 +406,16 @@ ITEM = {
            "grid is the save sheet.",
     "title": "2 big squat muscles: which one works when",
     "question": "Which one could you feel the most?",
-    "hook": "A squat bends your knees and hips. Feel what straightens each one.",
+    "hook": "Two of your biggest muscles power your squat. Feel each one.",  # (blind check: TRUE, OpenStax 11.6, Ward 2009)
     "hook_title": "TRY 2 BIG SQUAT MUSCLES", "hook_title_rows": 2,
     "intro": "Here are your squat muscles.", "skip_intro": True,
-    "flash": ["quads", "both"], "flash_close": True, "hook_cuts": True, "caption_phrases": True,
+    "flash": ["both", "quads"], "flash_close": True, "hook_cuts": True, "caption_phrases": True,
     "hook_marks": False,
     "chart_lead": True, "chart_lead_fit": True, "chart_lead_even": True, "chart_low_centred": True,
     "chart_lead_rank": [6, 10], "chart_rows": [2],
     "hook_caption_y": 1470, "caption_y": 1470,
     "tags_off_model": True, "no_leaders": True, "grid_title_clear_mark": True,
-    "types": [{**t, "line_min": GAP_S[t["name"]]} for t in types_of(CHART, LINES, SHOWS, PLACES)],
+    "types": [{**t, "line_min": GAP_S[t["name"]], **({"chart_rotate": CELL_Q_TURN} if t["name"] == "quads" else {})} for t in types_of(CHART, LINES, SHOWS, PLACES)],
     "outro": [SEND.rsplit(" ", 1)[0] + "."],
     "grid_title": "SQUAT MUSCLES", "why": WHY,
     "hashtags": ["#anatomy", "#anatomyandphysiology", "#squats", "#physicaltherapy", "#nursingstudent"],

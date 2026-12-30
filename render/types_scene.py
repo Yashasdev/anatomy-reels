@@ -6848,7 +6848,8 @@ Show.__init__, Show.pose = _root_init_, _root_pose_
 #   show "swap": {"at": t, "hide": [names], "clip": {name: z}}   from t (seconds after the event) these parts leave
 #           and each "clip" part shows cut off below height z instead (a capped copy, as organ "clip" cuts): a step
 #           that cuts from the whole body to a close-up (the glute lockout: the hip, the lower back and the thigh bone
-#           cut mid-shaft, so nothing runs down into the caption)
+#           cut mid-shaft, so nothing runs down into the caption). "hide" may name props too (the bench). At a time
+#           its step never reaches it changes only the closing grid's cell (the squat's quadriceps: the thigh alone)
 def _tip_move(self, g, p, t_event):
     """Move g's turn at t_event and where it carries point p (body coordinates, on the root)."""
     if g == 0:
@@ -6933,7 +6934,8 @@ def _tip_init_(self, name, s, tag):
             if n in self.mats:
                 self.mats[n + ":cut"] = self.mats[n]
             self.objs.append(tw)
-        gone = {self.parts[n] for n in sw.get("hide", []) if n in self.parts}
+        props = {f"{self.tag}:{n}" for n in sw.get("hide", [])}  # (a prop by its name: its object is "<tag>:<name>")
+        gone = {self.parts[n] for n in sw.get("hide", []) if n in self.parts} | {o for o in self.objs if o.name in props}
         self.swap = (float(sw["at"]), gone, twins)
 
 

@@ -5,14 +5,14 @@
   "for": "A&P, nursing, PT and kinesiology students (and anyone who squats): the two big movers of a squat, each felt with a one-second try-it while it lights up on a real 3D leg, then both through a full squat; the closing grid is the save sheet.",
   "title": "2 big squat muscles: which one works when",
   "question": "Which one could you feel the most?",
-  "hook": "A squat bends your knees and hips. Feel what straightens each one.",
+  "hook": "Two of your biggest muscles power your squat. Feel each one.",
   "hook_title": "TRY 2 BIG SQUAT MUSCLES",
   "hook_title_rows": 2,
   "intro": "Here are your squat muscles.",
   "skip_intro": true,
   "flash": [
-   "quads",
-   "both"
+   "both",
+   "quads"
   ],
   "flash_close": true,
   "hook_cuts": true,
@@ -1584,7 +1584,7 @@
       "xyz": [-0.0616, 0.1137, 0.4479]
      },
      "zoom": 1.025,
-     "chart_t": 0.2,
+     "chart_t": 30.0,
      "organ": {
       "tissue": {
        "Rectus femoris muscle.r": "myocardium",
@@ -2049,21 +2049,64 @@
       }
      ],
      "flash_window": [0.4, 1.4],
+     "swap": {
+      "at": 29.0,
+      "hide": [
+       "Vertebra L1",
+       "Vertebra L2",
+       "Vertebra L3",
+       "Vertebra L4",
+       "Vertebra L5",
+       "Hip bone.l",
+       "Sacrum",
+       "Coccyx",
+       "Talus.r",
+       "Calcaneus.r",
+       "Navicular bone.r",
+       "Cuboid bone.r",
+       "Medial cuneiform bone.r",
+       "Intermediate cuneiform bone.r",
+       "Lateral cuneiform bone.r",
+       "First metatarsal bone.r",
+       "Second metatarsal bone.r",
+       "Third metatarsal bone.r",
+       "Fourth metatarsal bone.r",
+       "Fifth metatarsal bone.r",
+       "Proximal phalanx of first finger of foot.r",
+       "Distal phalanx of first finger of foot.r",
+       "Proximal phalanx of second finger of foot.r",
+       "Middle phalanx of second finger of foot.r",
+       "Distal phalanx of second finger of foot.r",
+       "Proximal phalanx of third finger of foot.r",
+       "Middle phalanx of third finger of foot.r",
+       "Distal phalanx of third finger of foot.r",
+       "Proximal phalanx of fourth finger of foot.r",
+       "Middle phalanx of fourth finger of foot.r",
+       "Distal phalanx of fourth finger of foot.r",
+       "Proximal phalanx of fifth finger of foot.r",
+       "Middle phalanx of fifth finger of foot.r",
+       "Distal phalanx of fifth finger of foot.r",
+       "Floor shadow",
+       "Bench"
+      ],
+      "clip": {
+       "Tibia.r": 0.3,
+       "Fibula.r": 0.3
+      }
+     },
      "chart_cam": {
       "zoom": 0.7,
       "focus": {
-       "xyz": [-0.0957, 0.2731, 0.5156]
+       "xyz": [-0.0966, 0.2331, 0.5156]
       }
-     },
-     "chart_hide": [
-      "Floor shadow"
-     ]
+     }
     },
     "label_place": [
      [150, 410],
      1
     ],
-    "line_min": 3.6
+    "line_min": 3.6,
+    "chart_rotate": -60.0
    },
    {
     "name": "gmax",
@@ -3616,7 +3659,7 @@
       "xyz": [-0.017, 0.0696, 0.657]
      },
      "zoom": 1.32,
-     "chart_t": 0.3,
+     "chart_t": 2.57,
      "organ": {
       "tissue": {
        "Gluteus maximus muscle.r": "myocardium"
@@ -3634,9 +3677,7 @@
        }
       ],
       "notes": [],
-      "clip": {
-       "Gluteus maximus muscle.r": 0.82
-      }
+      "clip": {}
      },
      "clear_parts": [
       "Hip bone.r",
@@ -4042,14 +4083,11 @@
       }
      },
      "chart_cam": {
-      "zoom": 0.48,
+      "zoom": 0.6,
       "focus": {
-       "xyz": [-0.1, 0.07, 0.82]
+       "xyz": [-0.1, -0.0045, 0.8497]
       }
-     },
-     "chart_hide": [
-      "Floor shadow"
-     ]
+     }
     },
     "label_place": [
      [150, 410],
@@ -5610,9 +5648,9 @@
       "at": [0.5, 0.5, 0.5]
      },
      "focus": {
-      "xyz": [-0.0053, 0.1684, 0.5391]
+      "xyz": [-0.008, 0.1673, 0.5263]
      },
-     "zoom": 1.066,
+     "zoom": 1.04,
      "chart_t": 1.7,
      "organ": {
       "tissue": {
@@ -5643,8 +5681,7 @@
        "Rectus femoris muscle.r": 0.458,
        "Vastus lateralis muscle.r": 0.458,
        "Vastus medialis muscle.r": 0.458,
-       "Vastus intermedius muscle.r": 0.458,
-       "Gluteus maximus muscle.r": 0.82
+       "Vastus intermedius muscle.r": 0.458
       },
       "windows": [
        {
@@ -6103,7 +6140,7 @@
        }
       ]
      },
-     "flash_window": [4.87, 6.67],
+     "flash_window": [5.22, 7.02],
      "no_cell": true
     },
     "label_place": [
