@@ -232,6 +232,100 @@ ELBOWS[1]["sources"] = [
 for _f, _q in (ANKLES, ELBOWS):
     _q["question"] = "What would you put at number one?"
 
+# ====================================================================== fmt-types-155: the Dec 30 fix (Main's review)
+# 154, built the same way, got 1,164 views in 16 h against 572K for the knees ranking (fmt-types-55): the opening lost
+# people (a thin whole arm under the title, the sport tags behind it, #5 at 8.4 s). 155 now opens like the knees video:
+# the full title over sharp close-ups of the elbow from frame 0, the ranking basis said in the hook (no intro line), #5
+# by about 6 s. And the picture does what the voice says: #3 starts bent and is forced straight on screen, #2 lights
+# only the radial head (the radius breaks just below it), #5 and #1 start close on the elbow, #1's bones slip back out
+# of the joint where you can see it, above the subtitle. Facts, order, the other lines, the send line and the caption
+# are unchanged; "can" added to "Your biceps bunches up" (OrthoInfo: it "often" pulls back toward the shoulder).
+# White bones, red only on the named part: no yellow "lit", no see-through muscles. Times in the moves are seconds
+# after each type's event (0.45 s into its shot), from the voice's line times (the narration is Kokoro, the same every run).
+E155 = ELBOWS[1]
+E155["hook"] = ("Top 5 sports hardest on your elbows. Our [#1](nˈʌmbɚ wˈʌn) might surprise you. "
+                "Ranked by how bad it can get.")
+E155["hook_title"] = "TOP 5 SPORTS HARDEST ON YOUR ELBOWS"
+E155["skip_intro"] = True  # the basis is the hook's last sentence; the caption keeps the full version
+E155.pop("intro", None)
+E155["hook_marks"] = False  # no sport names in the montage: nothing behind or touching the title
+E155["hook_cuts"] = True  # straight cuts on whole frames, so frame 0 and every cut are sharp
+_by = {t["name"]: t for t in ELBOW5}
+for _t in ELBOW5:
+    _t["show"].pop("lit", None)
+_by["lifting"]["lines"][2] = "Your biceps can bunch up toward your shoulder."
+ELBOW_BONES = ["Humerus.r", "Radius.r", "Ulna.r"]
+E155["hook_lines"] = ["Top 5 sports hardest on your elbows.", "Our [#1](nˈʌmbɚ wˈʌn) might surprise you.",
+                      "Ranked by how bad it can get."]  # one phrase per montage shot (all of it is 4 caption rows)
+E155["hook_speed"] = 1.2  # the hook only (5.3 s with its two beats): #5 starts at about 5.9 s
+
+# #5 tennis: the elbow's bones and the one red muscle (ECRB) only, close on the outer elbow from the first frame
+TEN = _by["tennis"]["show"]
+TEN.pop("ghost", None)
+TEN["parts"] = [p for p in json.loads((BANK.parent.parent / "assets" / "models" / "parts.json").read_text())["elbow"]
+                if "muscle" not in p] + ["Extensor carpi radialis brevis muscle.r"]
+LAT_EPI = pt("Humerus.r", [0.0, 0.5, 0.06])
+TEN["orient"] = [-90, 0, 90]  # the arm across the screen, the outer elbow toward you: all of it above the subtitle
+TEN["steady_cam"] = {"zoom": 0.32, "focus": LAT_EPI, "push": [{"t": [0.0, 8.0], "zoom": 0.27}]}
+TEN["clear_parts"] = ELBOW_BONES + ["Extensor carpi radialis brevis muscle.r"]
+
+# #4 baseball: as before (white bones, the UCL red), its two hardest bends 20 degrees less and less twisted, so the
+# radius doesn't run into the end of the arm bone (pointer_check --overlap)
+_by["baseball"]["show"]["moves"][0]["keys"] = [[0, -70, 0, 0], [0.45, -85, 0, -15], [0.8, -40, 0, -5], [1.3, -85, 0, -15],
+                                               [2.8, -85, 0, -15], [3.8, -80, 0, -20]]
+
+# #3 weightlifting: starts bent, forced straight while "forces your bent elbow straight" is said, then the tendon tears
+LIFT = _by["lifting"]["show"]
+LIFT["moves"][0]["keys"] = [[0, -75, 0, 0], [1.9, -75, 0, 0], [3.4, -15, 0, 0], [9.0, -15, 0, 0]]
+LIFT["tears"][0]["delay"] = 4.8
+LIFT["zoom"] = 0.32
+LIFT["pin"] = pt("Biceps tendon", [0.5, 0.0, 0.8])  # the tag on the tendon part the bent elbow leaves in view (muted check)
+LIFT["clear_parts"] = ["Humerus.r", "Biceps tendon"]  # the elbow and the tendon above the subtitle (the forearm runs behind it)
+
+# #2 skateboarding: the radius splits just below its head from the start, only the head red; the break opens with
+# chips on "can break"; the camera closes in on the radial head for line 3
+SK = _by["skate"]["show"]
+RAD_HEAD = pt("Radius.r", [0.5, 0.5, 0.97])
+SK["tears"][0].update({"show_from": 0.0, "delay": 7.2, "hurt_at": RAD_HEAD})
+# the push aims a little to the side of the head, so the arm bone stays clear of the logo (muted check, Dec 31)
+SK["push"] = {"t": [5.2, 6.2], "zoom": 0.25, "focus": pt("Radius.r", [-1.6, 0.5, 0.97])}
+SK["clear_parts"] = ["Humerus.r"]
+
+# #1 football: the elbow bent, seen from the side, close from the first frame; on "can force the forearm bones out of
+# place" both forearm bones drop out of the joint and slide back, leaving a clear gap under the arm bone (the
+# muted check read the old "back and up behind it" end as bones passing through each other)
+FOREARM = old("hurt_elbow", "ucl")["moves"][0]["parts"]
+FOOT = {"model": "forearm", "orient": [0, 0, 90], "frame": [[-0.31, -0.08, 0.98], [-0.16, 0.07, 1.22]],
+        "hurt": ["Ulna.r", "Radius.r"], "pin": pt("Radius.r", [0.5, 0.5, 0.85]),
+        "moves": [{"parts": FOREARM, "pivot": {"xyz": [-0.216, 0.034, 1.097]},  # the elbow's axis (fmt-types-142)
+                   # down out of the joint first, then back, ending clear of the arm bone
+                   "keys": [[0, -85, 0, 0, 0, 0, 0], [2.4, -85, 0, 0, 0, 0, 0], [2.8, -85, 0, 0, 0, 0.002, -0.012],
+                            [3.15, -85, 0, 0, 0, 0.012, -0.024], [3.5, -85, 0, 0, 0, 0.02, -0.028],
+                            [9.0, -85, 0, 0, 0, 0.02, -0.028]]}],
+        "steady_cam": {"zoom": 0.5, "focus": pt("Humerus.r", [0.5, 0.5, 0.03])},
+        "clear_parts": ELBOW_BONES, "zoom": 0.42, "chart_t": 4.0}
+_by["football"]["show"] = FOOT
+_by["tennis"]["label_place"] = [[150, 520], 1]  # the tags above the model, where the others sit (place_label put
+_by["football"]["label_place"] = [[600, 470], 1]  # these two under it); #1's right of the arm bone
+
+
+def hook_copy(name, **own):
+    """The type's shot for the montage (its own frame box is the elbow, so it fills the phone), the caption framing
+    off (the arm runs behind the title and the hook's subtitle, as on the knees video)."""
+    t = _by[name]
+    return {"of": name, "close": True, "label": t["label"], "sound": t["sound"],
+            "show": {**copy.deepcopy(t["show"]), "clear_parts": [], **own}}
+
+
+E155["hook_shows"] = {
+    "h_tennis": hook_copy("tennis", flash_window=[0.5, 1.9],  # red from frame 0,
+                          orient=[0, 0, 90]),  # upright, as it rendered before: the elbow fills the frame under the title
+    "h_lifting": hook_copy("lifting"),
+    "h_skate": hook_copy("skate", flash_window=[5.0, 8.0],  # the break 1.2 s into its shot,
+                         tears=[{**_by["skate"]["show"]["tears"][0], "chips": 0}]),  # no chips flying on into #5
+}
+E155["flash"] = list(E155["hook_shows"])
+
 ITEMS = [ROUND5, ANKLES, ELBOWS]
 
 if __name__ == "__main__":
