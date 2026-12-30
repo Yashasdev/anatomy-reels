@@ -89,6 +89,8 @@ DIAGNOSE = {
 RENAME = {"Ascending part of trapezius muscle.r": "Upper trapezius muscle.r",
           "Transverse part of trapezius muscle.r": "Middle trapezius muscle.r",
           "Descending part of trapezius muscle.r": "Lower trapezius muscle.r",
+          "(Abdominal part of pectoralis major muscle).r": "Abdominal part of pectoralis major muscle.r",  # (the atlas's
+          # brackets: the regex for shoulder_mm never matched it)
           "Extensor carpi radialis brevis.r": "Extensor carpi radialis brevis muscle.r",
           "Extensor carpi radialis longus.r": "Extensor carpi radialis longus muscle.r",
           "Flexor carpi radialis.r": "Flexor carpi radialis muscle.r",
@@ -215,6 +217,14 @@ MOVES = {
                      "Clavicular part of deltoid muscle", "Scapular spinal part of deltoid muscle"),
     "spine_mm": ["Sacrum", "Coccyx", "Manubrium of sternum", "Body of sternum", "Xiphoid process", "Hip bone.l",
                  "Hip bone.r"],
+    # chest and back (189, 190, Dec 30): the pectoralis major's three parts and the pectoralis minor in front, the
+    # latissimus dorsi, trapezius and rhomboids behind, over the ribcage, the blade and the whole arm with its hand
+    "girdle_mm": ["Manubrium of sternum", "Body of sternum", "Xiphoid process"]
+                 + R("Clavicle", "Scapula", "Humerus", "Radius", "Ulna", "Clavicular head of pectoralis major muscle",
+                     "Sternocostal head of pectoralis major muscle", "(Abdominal part of pectoralis major muscle)",
+                     "Pectoralis minor muscle", "Serratus anterior muscle", "Latissimus dorsi muscle",
+                     "Teres major muscle", "Ascending part of trapezius muscle", "Transverse part of trapezius muscle",
+                     "Descending part of trapezius muscle", "Rhomboid major muscle", "Rhomboid minor muscle"),
 }
 MODELS.update(MOVES)
 MOVES_RENAME = {n: n[:-2] + " muscle" + n[-2:] for m in MOVES.values() for n in m
@@ -242,6 +252,8 @@ MODELS["jaw_mm"] += MODELS["head"] + MODELS["teeth"]
 MODELS["abduct_mm"] += MODELS["head"] + [n for n in MODELS["spine"] if re.match(r"^(Atlas|Axis|Vertebra [CT])", n)] \
     + [n for n in MODELS["chest"] if n.endswith(".r")]
 MODELS["spine_mm"] += MODELS["head"] + MODELS["spine"] + MODELS["chest"]
+MODELS["girdle_mm"] += MODELS["head"] + [n for n in MODELS["spine"] if re.match(r"^(Atlas|Axis|Vertebra [CTL])", n)] \
+    + MODELS["chest"] + MODELS["hand"] + ["Clavicle.l"]  # (both sides' ribs: the right half alone read as half a body)
 for _m in MOVES:
     MODELS[_m] = list(dict.fromkeys(MODELS[_m]))
 
@@ -303,7 +315,7 @@ for name, wanted in MODELS.items():
         o.matrix_world = mw.Identity(4)
         if name in MOVES and o.name in MOVES_RENAME:
             o.name = MOVES_RENAME[o.name]
-        if name in ("scapula_mm", "abduct_mm") and o.name in RENAME:  # the trapezius's parts by where they are (see RENAME)
+        if name in ("scapula_mm", "abduct_mm", "girdle_mm") and o.name in RENAME:  # the trapezius's parts by where they are (see RENAME)
             o.name = RENAME[o.name]
         if name in DIAGNOSE and o.name in RENAME:
             o.name = RENAME[o.name]
