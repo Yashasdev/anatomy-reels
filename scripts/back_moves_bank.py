@@ -96,7 +96,13 @@ def skins(muscles):
 # twice, held down for the name. The lat is skinned: still along the spine and the lower ribs, its armpit end riding the
 # arm bone (group 3), with a long soft blend so the sheet stretches instead of folding
 HIGH = {"up": 26, "arm": 56}  # (174's tipped pose: past it the arm bone met the acromion)
-LAT_ST, _ = girdle_swings(HIGH, {}, (0.6, 3.0), out=1.0, back=0.8)  # held up 0.6 s, down, up, down
+LAT_ST, _ = girdle_swings(HIGH, {}, (0.6, 3.6), out=1.0, back=0.8)  # held up 0.6 s, down, up, down (the second
+# pull held through "Feel it tighten")
+# v2 (the main tab's Dec 30 review: the lats step stood still from 7.3 s to 23.2 s): the pull again at "It pulls your arm
+# down and back" and at "Pull-ups, rows and swimming" (seconds after the step's event, from the real voice: those lines
+# start at 15.07 and 17.65), each raised out 0.8 s, then pulled down 1.0 s
+for _up in (14.6, 17.35):
+    LAT_ST += [(_up, {}), (round(_up + 0.8, 2), HIGH), (round(_up + 0.9, 2), HIGH), (round(_up + 1.9, 2), {})]
 LAT_SKIN = [[0, xyz((0.0, 0.08, 0.93)), xyz((0.0, 0.075, 1.27))],   # its inner edge on the spine, z 0.93-1.27
             SPINE,                                                   # 174's spine line, up to the neck
             [0, xyz((-0.11, 0.06, 1.0)), xyz((-0.14, 0.04, 1.12))],   # the lower ribs at the side
@@ -160,6 +166,11 @@ CAMS = {"lats": (1.245, 0, (0.095, 0.08, 1.327)), "traps": (0.65, 0, (0.07, 0.07
 for _n, (_z, _t, _p) in CAMS.items():
     SHOWS[_n]["steady_cam"] = {"zoom": _z, "turn": _t, "focus": xyz(_p)}
     SHOWS[_n]["focus"] = xyz(_p)
+# v2: the camera eases out a little through "That's your lat" and "Latissimus means widest" (the whole width), then
+# pushes back in along "It runs from your lower back all the way to your arm bone" (to the checked framing; wider
+# than it stays clear of the label and the captions)
+SHOWS["lats"]["steady_cam"]["push"] = [{"t": ["L3", "L4+3.3"], "zoom": round(CAMS["lats"][0] * 1.12, 3)},
+                                       {"t": ["L5", "L5+2.5"]}]
 # the closing grid's cells (the 188/189 study sheet: every muscle large and about the same size in its cell, no cell
 # edge through a bone): each cell is its step's held end pose, the far bones left out and the arm bone cut short (a
 # "swap" at a time the step never reaches, so only the cell uses it). The cell picture is cropped to what shows
