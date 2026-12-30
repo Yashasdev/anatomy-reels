@@ -50,6 +50,7 @@ Stock is counted in days: ready videos (published, not posted or queued, not on 
 Change `caption_text` (or the caption fields) in the video's JSON and `index.json` on its release first. Then run the daily
 workflow with action `recaption` and the ids in "only": it edits the same Buffer posts, keeps their time and video, and prints
 each post read back (4 Buffer calls for one video). The public index can be a few minutes old, so wait before running it.
+Action `read-queued` (ids in "only") changes nothing: it checks that the queued posts have the right time, video and caption.
 
 ## The daily Short (anatomy/shorts.py, from Dec 31, 2026)
 
