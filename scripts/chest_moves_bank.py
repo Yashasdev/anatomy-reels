@@ -167,9 +167,18 @@ ALL_ON = ("L1+2.0", "L1+2.2")  # all three up together once "lower" is lit
 ALL3_SETTLE = 0.35  # (183 round 8b: the one being counted brightest, the ones counted before lighter than unlit)
 
 
-ELBOW_UP = long_axis_moves("arm", [(HAND, "far")], 9.0, lambda t: 0.0, lambda t: 90.0)  # (the forearm forward at the
-# elbow, the arm bone still, so the three stay on it: hanging, the forearm ran under the hook's subtitle and the first
-# step's caption once all 3 closed the hook, pointer_check run 35)
+RELAX = (0.6, 1.6)  # the forearm lowers from bent 90 to hanging between these (seconds after the step's event)
+
+
+def _relax(t):
+    f = min(1.0, max(0.0, (t - RELAX[0]) / (RELAX[1] - RELAX[0])))
+    return 90.0 * (1 - f * f * (3 - 2 * f))
+
+
+ELBOW_UP = long_axis_moves("arm", [(HAND, "far")], 9.0, lambda t: 0.0, _relax)  # (the step opens with the elbow bent,
+# as the lower step ends, for the hook's last shot: hanging, the forearm ran under the hook's subtitle (pointer_check
+# run 35); then it relaxes, so the arm hangs before the cut to the pec minor, whose close framing can't hold a bent
+# forearm (run 38) and which jumped from bent to hanging at the cut (round 8 strip))
 ALL3_STEP = show([*BONES, *MAJOR], view(15, 0), ELBOW_UP, MAJOR, pt(MIDDLE, [0.5, 0.0, 0.5]),
                  no_cell=True)
 _g = ALL3_STEP["organ"]["glow"][0]
@@ -177,7 +186,7 @@ _order = list(COUNT.items())
 ALL3_STEP["organ"]["glow"] = []
 for _i, (_m, _t) in enumerate(_order):
     _nxt = _order[_i + 1][1] if _i + 1 < len(_order) else None
-    _k = [[0, 0.1], [f"L1+{_t:.2f}", 0.1], [f"L1+{_t + 0.3:.2f}", 0.9]]
+    _k = [[0, 0.9], [RELAX[0], 0.9], [round(RELAX[0] + 0.3, 2), 0.1], [f"L1+{_t:.2f}", 0.1], [f"L1+{_t + 0.3:.2f}", 0.9]]
     if _nxt is not None:
         _k += [[f"L1+{_nxt:.2f}", 0.9], [f"L1+{_nxt + 0.3:.2f}", ALL3_SETTLE]]
     _k += [[ALL_ON[0], _k[-1][1]], [ALL_ON[1], 0.9], ["L2+0.5", 0.9], ["L2+0.9", 0.1], [60, 0.1]]  # (all 3 lit once
@@ -223,7 +232,8 @@ def girdle_arm_moves(st):  # (the plain girdle ran the fifth rib into the blade 
     # joined)
     return [move(["Clavicle.r"], lambda q: joined_girdle(q)["clav"], SC, st),
             move(["Scapula.r"], lambda q: joined_girdle(q)["blade"], AC, st),
-            move(ARM, lambda q: joined_girdle(q)["arm"], GH, st, frame=ARM_FRAME)]
+            move(ARM, lambda q: joined_girdle(q)["arm"], GH, st, frame=ARM_FRAME)]  # (the forearm hangs: bent, its
+    # hand sat under the step caption in this close framing, pointer_check run 38)
 
 
 ST_ROLL, SC_ROLL = girdle_swings({}, {"prot": 15}, (1.4, 4.4))  # (coordinator, round 5: 12 too small to see; muted rounds
@@ -281,7 +291,7 @@ for _n, (_z, _p, _hide, _cut) in CELLS.items():
                      swap={"at": CELL_T - 1.0, "hide": [h for h in _hide if h in _parts], "clip": {HUM: _cut}})
 FLASH_FRAME = {"upper": (1.0, 0.03), "middle": (1.25, 0.06), "lower": (1.4, 0.06), "minor": (0.65, 0.11), "all3": (1.4, 0.06)}  # (lower: the
 # first ribs ran under the two-row title, round 5)
-FLASH_WINDOW = {"upper": [0.8, 1.7], "middle": [0.0, 0.9], "lower": [0.6, 1.6], "minor": [1.3, 2.3], "all3": ["L1+2.2", "L2+0.5"]}  # (each while the arm is up or bent:
+FLASH_WINDOW = {"upper": [0.8, 1.7], "middle": [0.0, 0.9], "lower": [0.6, 1.6], "minor": [1.3, 2.3], "all3": [0.0, 0.6]}  # (each while the arm is up or bent:
 # hanging, the forearm ran under the hook subtitle, round 4; all 3 left out of the hook for that reason, the pec minor
 # close, its arm off the left edge)
 for _n, (_z, _f) in FLASH_FRAME.items():

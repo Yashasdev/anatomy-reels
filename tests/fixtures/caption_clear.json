@@ -524,6 +524,13 @@
   "lowest": 1176.8,
   "overlapping": 0
  },
+ "fmt-types-189": {
+  "frames": 1225,
+  "key": "33989b2d5e0fb147",
+  "limit": 1327,
+  "lowest": 1327.2,
+  "overlapping": 0
+ },
  "fmt-types-191": {
   "frames": 1173,
   "key": "72aca72d88e88747",
@@ -578,13 +585,6 @@
   "key": "d27ada21a404a13b",
   "limit": 1192,
   "lowest": 1192.0,
-  "overlapping": 0
- },
- "fmt-types-189": {
-  "frames": 1225,
-  "key": "a1a94158e863a74c",
-  "limit": 1327,
-  "lowest": 1327.2,
   "overlapping": 0
  }
 }
