@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from anatomy import stock, studio
+from anatomy import series, stock, studio
 
 
 @pytest.fixture(autouse=True)
@@ -51,9 +51,36 @@ def test_stock_counts_ready_videos_in_days():
     assert s["types"]["queued_posts"] == ["fmt-types-17"]
     assert s["deepdive"]["ready"] == ["dd-knuckle-crack"] and s["deepdive"]["days"] == round(1 / stock.per_day()["deepdive"], 1)
     assert "myth" not in s  # dropped formats aren't stock
-    assert stock.low(s, 3) == ["types", "diagnose", "deepdive"]
+    assert "diagnose" not in s and stock.low(s, 3) == ["types", "deepdive"]  # switched off Dec 30, 2026: never "low"
     # a held video Yashas's rule approved counts
     assert "fmt-types-24" in stock.count(HIST, INDEXES, [], NOW, approved={"fmt-types-24"})["types"]["ready"]
+
+
+def test_a_format_switched_off_is_a_backup_only(monkeypatch):
+    """Diagnose, from Dec 30, 2026: no new jobs, no alert, finished ones only where nothing else is ready."""
+    monkeypatch.setitem(stock.CONFIG["studio"], "per_day", {"types": 4.5, "diagnose": 0, "deepdive": 0.5})
+    job = {"id": "fmt-diagnose-99", "kind": "diagnose", "commit": "a"}
+    assert any("switched off" in b for b in studio.validate(job))
+    idx = {"formats": [{"id": "fmt-diagnose-13", "format": "diagnose"}, {"id": "fmt-types-23", "format": "types"}], "deepdive": []}
+    vids = studio.promotable(idx, HIST, set(), {}, frozenset({"diagnose"}))  # last even while its series is hot
+    assert [v["id"] for v in vids] == ["fmt-types-23", "fmt-diagnose-13"]
+    one = [quiz("2026-12-02T20:00:00-05:00", "arm-13")]
+    assert studio.pick_slots(vids, one, NOW, {}, False) == [("2026-12-02T20:00:00-05:00", "fmt-types-23")]
+    # switched back on, it counts again
+    monkeypatch.setitem(stock.CONFIG["studio"], "per_day", {"types": 3.5, "diagnose": 1, "deepdive": 0.5})
+    assert "diagnose" in stock.count(HIST, INDEXES, [], NOW)
+    assert not any("switched off" in b for b in studio.validate(job))
+
+
+def test_the_daily_plan_uses_a_backup_format_only_when_the_cycle_is_empty(monkeypatch):
+    at = datetime.fromisoformat("2027-01-02T18:00:00-05:00")
+    monkeypatch.setitem(series.CONFIG, "formats", {"slots": ["12:30", "16:00"], "from": "2026-11-08", "cycle": ["types"],
+                                                   "backup": ["diagnose"]})
+    monkeypatch.setitem(series._INDEX, "formats", [{"id": "fmt-diagnose-47", "format": "diagnose"},
+                                                   {"id": "fmt-types-75", "format": "types"}])
+    assert series.next_video("formats", at, [], ("types",))["id"] == "fmt-types-75"  # even a second Types that day
+    assert series.next_video("formats", at, [], (), ("diagnose",))["id"] == "fmt-types-75"  # or while Diagnose is hot
+    assert series.next_video("formats", at, ["fmt-types-75"])["id"] == "fmt-diagnose-47"
 
 
 def test_promotions_fill_quiz_slots_never_studio_ones():

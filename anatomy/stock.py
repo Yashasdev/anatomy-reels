@@ -34,6 +34,12 @@ def per_day() -> dict[str, float]:
     return settings().get("per_day", {"types": 2, "diagnose": 1, "deepdive": 1})
 
 
+def is_off(fmt: str | None) -> bool:
+    """A format whose daily need is 0 (Diagnose, from Dec 30, 2026): none are made, counted or missed. Finished ones stay
+    as a backup for a slot nothing else can fill."""
+    return per_day().get(fmt) == 0
+
+
 def series_of(fmt: str) -> str:
     return "deepdive" if fmt == "deepdive" else "formats"
 
@@ -72,6 +78,8 @@ def count(hist: list[dict], indexes: dict[str, list[dict]], jobs: list[dict] = (
     used = {h["id"] for h in hist}
     out = {}
     for fmt, need in per_day().items():
+        if is_off(fmt):
+            continue
         name = series_of(fmt)
         vids = [v for v in indexes.get(name, []) if format_of(name, v) == fmt and not series.is_trial(v)]
         ready = [v["id"] for v in vids if v["id"] not in used and (not v.get("hold") or v["id"] in approved)]

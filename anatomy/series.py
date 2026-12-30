@@ -10,7 +10,8 @@ the caption needs. A series in config.json names its release and the daily slots
 
 A slot of a series posts its next unposted video; with a "cycle", the day's slots take the next formats in turn
 (two slots a day over six formats: every format twice in six days, never twice on one day), and if that format
-has nothing ready the next one in the cycle steps in. With nothing ready at all, the slot posts a quiz.
+has nothing ready the next one in the cycle steps in, then any format in "backup" (finished videos of a format we no
+longer make). With nothing ready at all, the slot posts a quiz.
 
     python -m anatomy.series publish SERIES DIR     # upload DIR/<id>.mp4 + .json, rebuild index.json (on the Mac)
 """
@@ -161,6 +162,7 @@ def next_video(name: str, at: datetime, used: list[str], today: tuple[str, ...] 
     cycle = settings(name)["cycle"]
     order = [cycle[(cycle.index(want) + k) % len(cycle)] for k in range(len(cycle))]
     order = [f for f in order if f not in today] + [f for f in order if f in today]
+    order += [f for f in settings(name).get("backup", []) if f not in order]
     for fmt in order:  # the wanted format, else the next one in the cycle that has a video ready
         pick = next((v for v in fresh if v.get("format") == fmt), None)
         if pick:
