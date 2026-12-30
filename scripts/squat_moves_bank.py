@@ -201,7 +201,10 @@ def show(pose, muscles, floor_group, zoom, focus, lit=None, **extra):
 # their lines whatever the voice's exact lengths: line j starts at L0 + (j - 1) * GAP_S (L0: the first line, 0.13 s
 # before the event).
 L0 = -0.13
-GAP_S = {"quads": 3.6, "gmax": 3.6, "both": 3.4}
+GAP_S = {"quads": 4.6, "gmax": 5.0, "both": 4.0}
+# (main tab, Dec 30: the studio's types videos run 45-80 s and the 3.6/3.6/3.4 spacing made 40.0 s; "a 45 s minimum is
+# met with slower moves, not a longer grid": each try-it gets one more rep, the squat one more slow rep and a longer
+# hold at the bottom on "like brakes", and the lines a little more breath; the hook and every line's words unchanged)
 
 
 def L(step, j, plus=0.0):
@@ -210,7 +213,8 @@ def L(step, j, plus=0.0):
 
 # 1. the knee (sitting): the try-it (straighten, hold, bend back), then again close up for the payoff line; ends sitting
 KICK = [(0, 90), (L("quads", 1, 0.55), 90), (L("quads", 1, 1.3), 8), (L("quads", 1, 2.1), 8), (L("quads", 1, 2.9), 90),
-        (L("quads", 2, 0.45), 90), (L("quads", 2, 1.55), 8), (L("quads", 2, 2.25), 8), (L("quads", 2, 2.95), 90)]
+        (L("quads", 1, 3.0), 90), (L("quads", 1, 3.7), 8), (L("quads", 1, 4.2), 8), (L("quads", 1, 4.9), 90),  # (rep 2)
+        (L("quads", 2, 0.45), 90), (L("quads", 2, 1.8), 8), (L("quads", 2, 3.0), 8), (L("quads", 2, 3.8), 90)]
 # 2. the hip, standing (no bench): the try-it, then again close on the hip for the payoff line
 if STEP2 == "a":
     TRY = [(0, STAND), (L("gmax", 1, 1.0), STAND), (L("gmax", 1, 2.0), HINGE_A), (L("gmax", 1, 2.3), HINGE_A),
@@ -218,13 +222,17 @@ if STEP2 == "a":
            (L("gmax", 2, 1.2), HINGE_A), (L("gmax", 2, 2.4), STAND)]
 else:
     TRY = [(0, STAND), (L("gmax", 1, 0.9), STAND), (L("gmax", 1, 1.5), HINGE_B), (L("gmax", 1, 2.4), LOCK),
-           (L("gmax", 1, 3.0), LOCK), (L("gmax", 1, 3.5), STAND), (L("gmax", 2, 0.4), STAND), (L("gmax", 2, 1.2), HINGE_B),
-           (L("gmax", 2, 1.4), HINGE_B), (L("gmax", 2, 2.5), LOCK), (L("gmax", 2, 2.9), LOCK), (L("gmax", 2, 3.5), STAND)]
+           (L("gmax", 1, 3.0), LOCK), (L("gmax", 1, 3.5), STAND), (L("gmax", 1, 4.0), HINGE_B), (L("gmax", 1, 4.8), LOCK),
+           (L("gmax", 1, 5.1), LOCK), (L("gmax", 2, 0.4), STAND),  # (rep 2 of the squeeze, standing again for line 2)
+           (L("gmax", 2, 1.4), HINGE_B), (L("gmax", 2, 1.7), HINGE_B), (L("gmax", 2, 2.9), LOCK), (L("gmax", 2, 3.6), LOCK),
+           (L("gmax", 2, 4.3), STAND)]
     # (voiced: "push your hips forward" at about 1.5-2.5 s into line 1, "straightens your hip" 1.9-2.9 s into line 2;
     # step 2 ends 7.1 s after its event, standing, as step 3 opens)
 # 3. both: standing; down slowly on "going down" (they lengthen like brakes), up on "going up"; then once more, the
 # glute max brightest on the way up ("works harder going up than down")
-SQUAT = [(0, STAND), (L("both", 2, 0.15), STAND), (L("both", 2, 2.0), BOTTOM), (L("both", 3, 0.1), BOTTOM),
+SQUAT = [(0, STAND), (L("both", 1, 0.9), STAND), (L("both", 1, 2.3), BOTTOM), (L("both", 1, 2.5), BOTTOM),
+         (L("both", 1, 3.7), STAND),  # (one slow rep on "Both work in a squat")
+         (L("both", 2, 0.15), STAND), (L("both", 2, 2.0), BOTTOM), (L("both", 3, 0.1), BOTTOM),
          (L("both", 3, 1.5), STAND), (L("both", 4, 0.1), STAND), (L("both", 4, 1.4), BOTTOM), (L("both", 4, 1.6), BOTTOM),
          (L("both", 4, 2.9), STAND)]
 KNEE_POSE, HIP_POSE, BOTH_POSE = kick_pose(KICK), squat_pose(TRY), squat_pose(SQUAT)
@@ -267,7 +275,7 @@ def cam(pose, t0, t1, parts=("lumbar", "sacrum", "hip", "knee", "heel", "toes"),
 
 
 C1 = cam(KNEE_POSE, 0, 6)  # sitting, the knee straightening: the whole leg
-C1_CLOSE = cam(KNEE_POSE, L("quads", 2, 0.85), L("quads", 2, 2.25), ("lumbar", "sacrum", "knee", "kneecap", "shin"),
+C1_CLOSE = cam(KNEE_POSE, L("quads", 2, 0.85), L("quads", 2, 3.0), ("lumbar", "sacrum", "knee", "kneecap", "shin"),
                room_y=ROOM_Y + 50)  # (50 px lower: the floor shadow under the far foot sat on the caption's corner)
 # (the thigh large for its name, the knee and the top of the shin in, so the straightening still shows)
 C2 = cam(HIP_POSE, 0, L("gmax", 2, -0.1))  # the try-it, the whole body large and centred
@@ -283,10 +291,10 @@ def place(p, x, y, z):
 # back and the thigh bone cut mid-shaft (engine "swap"), the glute max large between the tag and the caption, as the
 # hip goes from the slight hinge to tall, held through the payoff line
 SWAP_T = L("gmax", 1, 1.2)
-C2_CLOSE = cam(HIP_POSE, SWAP_T, L("gmax", 2, 3.5), ("lumbar", "sacrum", "glute", "hip", "femur_cut"))
+C2_CLOSE = cam(HIP_POSE, SWAP_T, L("gmax", 2, 4.3), ("lumbar", "sacrum", "glute", "hip", "femur_cut"))
 # step 3 (the coordinator's round-1 review: one wide shot left the bottom pose small): framed per phase, standing
 # tall in the room, and the bottom filling it; the camera eases between them with the body, over the same seconds
-C3_STAND = cam(BOTH_POSE, 0.6, L("both", 2, 0.15), room=(940.0, 750.0), room_y=923.0)  # (L1 rose into the step tag)
+C3_STAND = cam(BOTH_POSE, 0.6, L("both", 1, 0.9), room=(940.0, 750.0), room_y=923.0)  # (L1 rose into the step tag)
 C3_BOTTOM = cam(BOTH_POSE, L("both", 2, 2.0), L("both", 3, 0.1))
 
 
@@ -299,15 +307,16 @@ SHOWS = {"quads": show(KNEE_POSE, QUADS, 0, *C1), "gmax": show(HIP_POSE, [GMAX],
 SHOWS["gmax"]["swap"] = {"at": SWAP_T, "hide": [p for p in LEG if p != FEMUR] + ["Patellar ligament", "Floor shadow"],
                          "clip": {FEMUR: FEMUR_CUT}}
 SHOWS["quads"]["steady_cam"]["push"] = [{**push(L("quads", 2, 0.85), 0, C1_CLOSE), "cut": True},
-                                         {**push(L("quads", 2, 2.25), 0, C1), "cut": True}]
+                                         {**push(L("quads", 2, 3.0), 0, C1), "cut": True}]
 # (straight cuts in for the name, once the shin is up off the captions' line, and back out as it bends: a push, or
 # the bent shin in the close framing, lifted the lower back through the step tag)
 SHOWS["gmax"]["steady_cam"]["push"] = [{**push(SWAP_T, 0, C2_CLOSE), "cut": True}]
 # (straight cuts into and out of the hip's close-up: a push swept the legs through the caption's words)
+_D1, _U1 = (L("both", 1, 0.9), L("both", 1, 2.3)), (L("both", 1, 2.5), L("both", 1, 3.7))
 _D2, _U3, _D4, _U4 = (L("both", 2, 0.15), L("both", 2, 2.0)), (L("both", 3, 0.1), L("both", 3, 1.5)), \
     (L("both", 4, 0.1), L("both", 4, 1.4)), (L("both", 4, 1.6), L("both", 4, 2.9))
 # (step 3 opens on a straight cut to the whole body standing, the quadriceps dissolving in within that framing)
-SHOWS["both"]["steady_cam"]["push"] = [push(*_D2, C3_BOTTOM),
+SHOWS["both"]["steady_cam"]["push"] = [push(*_D1, C3_BOTTOM), push(*_U1, C3_STAND), push(*_D2, C3_BOTTOM),
                                        push(*_U3, C3_STAND), push(*_D4, C3_BOTTOM), push(*_U4, C3_STAND)]
 
 for _n in ("gmax", "both"):
@@ -344,7 +353,8 @@ HOOK_ROOM, HOOK_ROOM_Y = (980.0, 740.0), 935.0  # (the floor shadow pokes below 
 # the squat shot is the last of the descent and the hold at the bottom, so the fit isn't set by the standing height)
 # (main tab, round 3: open on the squat, both lit, from frame 0, then the seated knee; a seated leg under a squat title
 # didn't connect. The squat shot starts at the bottom and holds there, the first rise just starting at its end)
-_BW = [L("both", 2, 1.95), L("both", 2, 3.75)]
+_BW = [L("both", 3, -1.45), L("both", 3, 0.35)]  # (1.55 s at the bottom, then 0.25 s of the rise, as before Dec 30's
+# longer steps: the same shot)
 HOOK = {"quads": (cam(KNEE_POSE, 0.4, 1.4, fill=1.0), [0.4, 1.4]),
         "both": (cam(BOTH_POSE, *_BW, room=HOOK_ROOM, room_y=HOOK_ROOM_Y), _BW)}
 for _n, ((_z, _f), _w) in HOOK.items():
