@@ -4,7 +4,9 @@
 
 metrics.json has one record per post per platform, keyed by Buffer post ID: what the post was (type: quiz, deep
 dive or one of the rotating formats; organ; length; music), "latest" numbers, and "snapshots" at 1, 3, 7 and 30
-days old so posts are compared at the same age. scorecard.md compares the types; the Strategist reads both.
+days old so posts are compared at the same age. YouTube Shorts uploaded straight from the Mac (from Dec 30, 2026) aren't in
+Buffer: the Mac reads their counts and leaves them in shorts.json on the formats release, and `add_shorts` merges them
+here under "yt-<YouTube id>". This job is the only one that writes metrics.json. scorecard.md compares the types; the Strategist reads both.
 
 The main score is shares per person reached (Nov 10, 2026): on Instagram a reel only reaches people past its first
 test audience when viewers send it on, and Anatomy Ace's reels stalled at 1,000-1,400 views with 0.26% shares per
@@ -77,6 +79,42 @@ def update(hist: list[dict], data: dict, now: datetime, fetch, recent_hours: flo
         if age >= MILESTONES["30d"] * 24 + GRACE_HOURS or "30d" in rec["snapshots"]:
             rec["done"] = True
     data["updated_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    return notes
+
+
+def fetch_shorts() -> dict:
+    from . import series
+    return json.loads(series.fetch(f"{series.source('formats')}/shorts.json"))
+
+
+def add_shorts(hist: list[dict], data: dict, info: dict) -> list[str]:
+    """The Mac's readings of the direct Shorts, each at the age it was really read. A reading without a view count is
+    skipped, so a missing number stays missing."""
+    notes = []
+    for s in info["shorts"]:
+        readings = sorted((r for r in s["readings"] if r.get("views") is not None), key=lambda r: r["checked_at"])
+        entry = next((h for h in hist if h["id"] == s["id"] and parse_time(h["slot"]) == parse_time(s["slot"])), None)
+        if entry is None:
+            notes.append(f"Short {s['youtube_id']}: no {s['id']} at {s['slot']} in history.json")
+        if entry is None or not readings:
+            continue
+        rec = data["posts"].setdefault(f"yt-{s['youtube_id']}", {"snapshots": {}})
+        if rec.get("done"):
+            continue
+        rec.update(describe(entry, "youtube"), sent_at=s["sent_at"], link=f"https://www.youtube.com/shorts/{s['youtube_id']}")
+        for r in readings:
+            age = (parse_time(r["checked_at"]) - parse_time(s["sent_at"])).total_seconds() / 3600
+            snap = {"checked_at": r["checked_at"], "age_hours": round(age, 1),
+                    **{m: r[m] for m in ("views", "reactions", "comments") if r.get(m) is not None}}
+            if r["views"] and "reactions" in snap and "comments" in snap:  # as Buffer works it out
+                snap["engagementRate"] = round(100 * (r["reactions"] + r["comments"]) / r["views"], 2)
+            if snap["checked_at"] >= rec.get("latest", snap)["checked_at"]:
+                rec["latest"] = snap
+            for name, days in MILESTONES.items():
+                if name not in rec["snapshots"] and days * 24 <= age < days * 24 + GRACE_HOURS:
+                    rec["snapshots"][name] = snap
+            if age >= MILESTONES["30d"] * 24 + GRACE_HOURS or "30d" in rec["snapshots"]:
+                rec["done"] = True
     return notes
 
 
@@ -154,7 +192,7 @@ def scorecard(data: dict) -> str:
     out = ["# Anatomy Ace scorecard", "",
            f"Updated {data.get('updated_at', '?')}. Averages per post at the same age (Buffer's numbers). "
            "Types: quiz (3D bone/organ quiz), deepdive, and the rotating formats (missing, zoom, diagnose, myth, rank, types). "
-           "YouTube reports only views, likes and comments through Buffer.", "",
+           "YouTube has only views, likes and comments here.", "",
            "**Main score: shares per person reached** (people who send a reel on are what carries it past its first "
            "test audience). Instagram benchmarks: about 0.8% for an average Reel, 2.5% for the top quarter. Tables are "
            "sorted by it; judge a type or format by it first, then by views and the share of the video watched.", ""]
@@ -222,11 +260,16 @@ def scorecard(data: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-def run(now: datetime, fetch, recent_hours: float | None = None) -> list[str]:
+def run(now: datetime, fetch, recent_hours: float | None = None, shorts=None) -> list[str]:
     hist = json.loads((ROOT / "history.json").read_text())
     path = ROOT / "metrics.json"
     data = json.loads(path.read_text()) if path.exists() else {"posts": {}}
     notes = update(hist, data, now, fetch, recent_hours)
+    if shorts:
+        try:
+            notes += add_shorts(hist, data, shorts())
+        except Exception as e:  # the Shorts keep the numbers they had; the other posts' are saved as usual
+            notes.append(f"::warning::No new numbers for the direct YouTube Shorts ({e!r})")
     path.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
     (ROOT / "scorecard.md").write_text(scorecard(data))
     return notes
@@ -235,7 +278,7 @@ def run(now: datetime, fetch, recent_hours: float | None = None) -> list[str]:
 def main() -> int:
     from .buffer import post_metrics
     recent = float(sys.argv[sys.argv.index("--recent") + 1]) if "--recent" in sys.argv else None
-    for note in run(datetime.now(timezone.utc), post_metrics, recent):
+    for note in run(datetime.now(timezone.utc), post_metrics, recent, fetch_shorts):
         print(note)
     print("metrics.json and scorecard.md updated")
     return 0
