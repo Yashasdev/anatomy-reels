@@ -279,6 +279,7 @@ LIFT = _by["lifting"]["show"]
 LIFT["moves"][0]["keys"] = [[0, -75, 0, 0], [1.9, -75, 0, 0], [3.4, -15, 0, 0], [9.0, -15, 0, 0]]
 LIFT["tears"][0]["delay"] = 4.8
 LIFT["zoom"] = 0.32
+LIFT["pin"] = pt("Biceps tendon", [0.5, 0.0, 0.8])  # the tag on the tendon part the bent elbow leaves in view (muted check)
 LIFT["clear_parts"] = ["Humerus.r", "Biceps tendon"]  # the elbow and the tendon above the subtitle (the forearm runs behind it)
 
 # #2 skateboarding: the radius splits just below its head from the start, only the head red; the break opens with
@@ -286,20 +287,21 @@ LIFT["clear_parts"] = ["Humerus.r", "Biceps tendon"]  # the elbow and the tendon
 SK = _by["skate"]["show"]
 RAD_HEAD = pt("Radius.r", [0.5, 0.5, 0.97])
 SK["tears"][0].update({"show_from": 0.0, "delay": 7.2, "hurt_at": RAD_HEAD})
-SK["push"] = {"t": [5.2, 6.2], "zoom": 0.22, "focus": RAD_HEAD}
+# the push aims a little to the side of the head, so the arm bone stays clear of the logo (muted check, Dec 31)
+SK["push"] = {"t": [5.2, 6.2], "zoom": 0.25, "focus": pt("Radius.r", [-1.6, 0.5, 0.97])}
 SK["clear_parts"] = ["Humerus.r"]
 
 # #1 football: the elbow bent, seen from the side, close from the first frame; on "can force the forearm bones out of
-# place" both forearm bones slide back and up behind the end of the arm bone (a posterior dislocation, the usual kind)
+# place" both forearm bones drop out of the joint and slide back, leaving a clear gap under the arm bone (the
+# muted check read the old "back and up behind it" end as bones passing through each other)
 FOREARM = old("hurt_elbow", "ucl")["moves"][0]["parts"]
 FOOT = {"model": "forearm", "orient": [0, 0, 90], "frame": [[-0.31, -0.08, 0.98], [-0.16, 0.07, 1.22]],
         "hurt": ["Ulna.r", "Radius.r"], "pin": pt("Radius.r", [0.5, 0.5, 0.85]),
         "moves": [{"parts": FOREARM, "pivot": {"xyz": [-0.216, 0.034, 1.097]},  # the elbow's axis (fmt-types-142)
-                   # out of the joint first (down and away from the arm bone), then back and up behind it, so no bone
-                   # passes through another
-                   "keys": [[0, -85, 0, 0, 0, 0, 0], [2.4, -85, 0, 0, 0, 0, 0], [2.8, -84, 0, 0, 0, 0.004, -0.012],
-                            [3.15, -82, 0, 0, 0, 0.03, -0.01], [3.5, -80, 0, 0, 0, 0.045, -0.004],
-                            [9.0, -80, 0, 0, 0, 0.045, -0.004]]}],
+                   # down out of the joint first, then back, ending clear of the arm bone
+                   "keys": [[0, -85, 0, 0, 0, 0, 0], [2.4, -85, 0, 0, 0, 0, 0], [2.8, -85, 0, 0, 0, 0.002, -0.012],
+                            [3.15, -85, 0, 0, 0, 0.012, -0.024], [3.5, -85, 0, 0, 0, 0.02, -0.028],
+                            [9.0, -85, 0, 0, 0, 0.02, -0.028]]}],
         "steady_cam": {"zoom": 0.5, "focus": pt("Humerus.r", [0.5, 0.5, 0.03])},
         "clear_parts": ELBOW_BONES, "zoom": 0.42, "chart_t": 4.0}
 _by["football"]["show"] = FOOT
