@@ -5170,81 +5170,89 @@
   {
     "slot": "2026-12-31T12:30:00-05:00",
     "day": 306,
-    "id": "fmt-types-75",
+    "id": "fmt-types-183",
     "organ": null,
-    "title": "Atrium vs ventricle: 7 heart ideas you'll never mix up again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-1230-fmt-types-75.mp4",
-    "video_seconds": 72.07,
+    "title": "Your 4 rotator cuff muscles, and what each one does",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-1230-fmt-types-183.mp4",
+    "video_seconds": 53.43,
     "buffer": {
       "instagram": "6b3566540ddb17bb3e0dd630",
       "tiktok": "6b356656066df54c82b10bff"
     },
     "kind": "formats",
     "format": "types",
-    "music": "lofi-4",
-    "hot": "types"
+    "music": "lofi-3",
+    "promoted": "2026-12-30",
+    "replaced": "fmt-types-75"
   },
   {
     "slot": "2026-12-31T16:00:00-05:00",
     "day": 307,
-    "id": "fmt-types-73",
+    "id": "dd-calf-pump",
     "organ": null,
-    "title": "Semitendinosus vs semimembranosus: 8 thigh muscle terms you'll never mix up again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-1600-fmt-types-73.mp4",
-    "video_seconds": 75.27,
+    "title": "Your leg has a second heart",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-1600-dd-calf-pump.mp4",
+    "video_seconds": 36.34,
     "buffer": {
-      "tiktok": "6b356659897ea29066b1a198"
+      "tiktok": "6b356659897ea29066b1a198",
+      "instagram": "6b356a7aefeef029ca3f87e7"
     },
-    "kind": "formats",
-    "format": "types",
-    "music": "lofi-2"
+    "kind": "deepdive",
+    "music": "drone-A",
+    "promoted": "2026-12-30",
+    "replaced": "fmt-types-73"
   },
   {
     "slot": "2026-12-31T18:00:00-05:00",
     "day": 308,
-    "id": "fmt-types-76",
+    "id": "fmt-diagnose-42",
     "organ": null,
-    "title": "Talus vs calcaneus: all 7 tarsal bones you'll never mix up again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-1800-fmt-types-76.mp4",
-    "video_seconds": 76.93,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-1800-fmt-diagnose-42.mp4",
+    "video_seconds": 33.43,
     "buffer": {
       "tiktok": "6b35665b897ea29066b1a1b4"
     },
     "kind": "formats",
-    "format": "types",
-    "music": "lofi-3"
+    "format": "diagnose",
+    "music": "house-2",
+    "promoted": "2026-12-30",
+    "replaced": "fmt-types-76"
   },
   {
     "slot": "2026-12-31T20:00:00-05:00",
     "day": 309,
-    "id": "fmt-types-80",
+    "id": "fmt-types-160",
     "organ": null,
-    "title": "Dislocated vs separated shoulder: 6 shoulder terms you'll never mix up again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-2000-fmt-types-80.mp4",
-    "video_seconds": 73.33,
+    "title": "Ask the Ace #3: 6 gymnastics injuries, and the anatomy behind each one",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-2000-fmt-types-160.mp4",
+    "video_seconds": 61.97,
     "buffer": {
       "instagram": "6b35665d0ddb17bb3e0de667",
       "tiktok": "6b35665e0ddb17bb3e0de730"
     },
     "kind": "formats",
     "format": "types",
-    "music": "lofi-2"
+    "music": "ambient-4",
+    "promoted": "2026-12-30",
+    "replaced": "fmt-types-80"
   },
   {
     "slot": "2027-01-01T09:30:00-05:00",
     "day": 310,
-    "id": "fmt-types-81",
+    "id": "fmt-types-175",
     "organ": null,
-    "title": "Spondylolysis vs spondylolisthesis: 5 back terms you'll never mix up again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-0930-fmt-types-81.mp4",
-    "video_seconds": 71.33,
+    "title": "5 basic movements of your jaw, and a main muscle behind each",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-0930-fmt-types-175.mp4",
+    "video_seconds": 45.23,
     "buffer": {
       "instagram": "6b35665f066df54c82b1125b",
       "tiktok": "6b356660bb0f54f22d7d2c0c"
     },
     "kind": "formats",
     "format": "types",
-    "music": "lofi-2",
-    "hot": "types"
+    "music": "lofi-3",
+    "promoted": "2026-12-30",
+    "replaced": "fmt-types-81"
   }
 ]
