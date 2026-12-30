@@ -5135,20 +5135,20 @@
   {
     "slot": "2026-12-30T20:00:00-05:00",
     "day": 304,
-    "id": "fmt-types-155",
+    "id": "fmt-types-173",
     "organ": null,
-    "title": "Top 5 sports hardest on your elbows (our ranking)",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-2000-fmt-types-155.mp4",
-    "video_seconds": 61.9,
+    "title": "5 basic movements of your thumb, and a main muscle behind each",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-30-2000-fmt-types-173.mp4",
+    "video_seconds": 49.33,
     "buffer": {
       "instagram": "6b341c8383506ddaddeb6166",
       "tiktok": "6b341c83131484acae29482b"
     },
     "kind": "formats",
     "format": "types",
-    "music": "ambient-3",
-    "promoted": "2026-12-29",
-    "replaced": "fmt-diagnose-37"
+    "music": "lofi-3",
+    "promoted": "2026-12-30",
+    "replaced": "fmt-types-155"
   },
   {
     "slot": "2026-12-31T09:30:00-05:00",
