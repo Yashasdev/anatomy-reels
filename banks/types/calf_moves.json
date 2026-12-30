@@ -7951,12 +7951,12 @@
        "Proximal phalanx of fifth finger of foot.r",
        "Middle phalanx of fifth finger of foot.r",
        "Distal phalanx of fifth finger of foot.r",
-       "Floor shadow"
+       "Floor shadow",
+       "Calcaneal tendon.r"
       ],
       "clip": {
-       "Tibia.r": 0.15,
-       "Fibula.r": 0.15,
-       "Calcaneal tendon.r": 0.15
+       "Tibia.r": 0.2,
+       "Fibula.r": 0.2
       },
       "clip_above": {
        "Femur.r": 0.55
@@ -8025,7 +8025,7 @@
       "Soleus muscle.r",
       "Calcaneal tendon.r"
      ],
-     "orient": [-9.67, 2.58, -165.22],
+     "orient": [-7.11, -7.05, 135.44],
      "frame": [
       [-0.2, -0.5, 0.0],
       [0.1, 0.25, 1.2]
@@ -11394,9 +11394,9 @@
       "at": [0.5, 0.5, 0.5]
      },
      "focus": {
-      "xyz": [-0.0424, -0.0742, 0.3916]
+      "xyz": [-0.0321, -0.0129, 0.3913]
      },
-     "zoom": 0.763,
+     "zoom": 0.75,
      "chart_t": 1.7,
      "organ": {
       "tissue": {
@@ -11912,10 +11912,10 @@
       }
      ],
      "steady_cam": {
-      "zoom": 0.763,
+      "zoom": 0.75,
       "turn": 0,
       "focus": {
-       "xyz": [-0.0424, -0.0742, 0.3916]
+       "xyz": [-0.0321, -0.0129, 0.3913]
       }
      }
     },
@@ -11998,7 +11998,7 @@
       "Soleus muscle.r",
       "Calcaneal tendon.r"
      ],
-     "orient": [-1.75, 9.85, -100.15],
+     "orient": [-6.2, 7.86, -128.43],
      "frame": [
       [-0.2, -0.5, 0.0],
       [0.1, 0.25, 1.2]
@@ -15367,9 +15367,9 @@
       "at": [0.5, 0.5, 0.5]
      },
      "focus": {
-      "xyz": [-0.1381, 0.0751, 0.3682]
+      "xyz": [-0.115, -0.0293, 0.3707]
      },
-     "zoom": 0.678,
+     "zoom": 0.681,
      "chart_t": 1.7,
      "organ": {
       "tissue": {
@@ -15389,7 +15389,7 @@
       ],
       "notes": [],
       "clip_above": {
-       "Femur.r": 0.86,
+       "Femur.r": 0.7,
        "Calcaneal tendon.r": 0.17
       }
      },

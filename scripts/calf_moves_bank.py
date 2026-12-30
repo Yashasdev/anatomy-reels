@@ -229,8 +229,8 @@ def cam(pose, t0, t1, parts=ALL, fill=1.0, room=None, room_y=None, yaw=None):
 
 C_G = cam(G_POSE, 0, 14)
 C_S = cam(S_POSE, 0, 14)
-B_YAW = -165  # step 3 from behind: the soleus shows beside the
-# gastrocnemius (from 1 and 2's side view the gastrocnemius hid it)
+B_YAW = 135  # step 3 from behind and the outer side (coordinator, round 1: from straight behind the soleus showed only as
+# edges; 45 deg toward the outside shows its long band under and beside the gastrocnemius, more than the inner side)
 C_B = cam(B_POSE, 0, 9, yaw=B_YAW, room=(940.0, 760.0), room_y=945.0)  # (the full room put the thigh bone on
 # the step tag, pointer_check)
 SHOWS = {"gastroc": show(G_POSE, GASTROC, GASTROC, *C_G),
@@ -242,7 +242,8 @@ SHOWS = {"gastroc": show(G_POSE, GASTROC, GASTROC, *C_G),
 # is wide (the 187 standard: about 55% of the frame's width from frame 0; a standing lower leg is tall and thin, so it
 # can't be); then the standing raise as big as the room's height allows
 HOOK_ROOM, HOOK_ROOM_Y = (980.0, 740.0), 975.0  # (820 put the rising thigh bone on the title, pointer_check)
-HOOK_TOP, HOOK_YAW = 0.86, -100
+HOOK_TOP, HOOK_YAW = 0.70, -128  # (-128: 24% more calf at frame 0 than -100; -150 put the thigh on the title) (coordinator, round 1: at 0.86 the long thigh across the top kept the calf small
+# and ran close to the title)
 HOOK_POSE = raise_pose(S_STOPS, SIT_K, True, HOOK_TOP)
 HOOK = {"sit_hook": (HOOK_POSE, [L("soleus", 1, 0.5), L("soleus", 1, 1.5)], HOOK_YAW),
         "gastroc": (G_POSE, [L("gastroc", 1, 0.5), L("gastroc", 1, 1.5)], YAW)}
@@ -252,6 +253,8 @@ del SIT_HOOK["steady_cam"]
 for _n, (_pose, _w, _y) in HOOK.items():
     _z, _f = cam(_pose, *_w, room=HOOK_ROOM, room_y=HOOK_ROOM_Y, yaw=_y)
     (SIT_HOOK if _n == "sit_hook" else SHOWS[_n]).update(zoom=_z, focus=xyz(_f), flash_window=_w)
+# (no flash_zoom: tried 0.93-0.95 for a bigger frame 0, but the caption clearance pins the bottom and the push's end then
+# ran the rising knee into the title; at the fit the end gap to the title measures 15 px)
 
 # (no bench: tried under the thigh, from the steps' view it sat in front of the calf and hid the soleus; both muted
 # helpers read the seated raise without it)
@@ -262,6 +265,11 @@ for _n in ("gastroc", "soleus"):  # (both stand there, heel down: raise_pose; th
     SHOWS[_n]["swap"] = {"at": CELL_T - 1.0, "hide": [*FOOT, "Floor shadow"],
                          "clip": {TIBIA: CELL_CUT, FIBULA: CELL_CUT, ACHILLES: CELL_CUT}}
 SHOWS["soleus"]["swap"]["clip_above"] = {FEMUR: STAND_TOP}
+SOL_CUT = 0.20  # (coordinator, round 2: at 0.15 the cut shin-bone ends showed as a flat white block under the belly;
+# at 0.20 they end hidden behind it)
+SHOWS["soleus"]["swap"]["clip"] = {TIBIA: SOL_CUT, FIBULA: SOL_CUT}
+SHOWS["soleus"]["swap"]["hide"].append(ACHILLES)  # (coordinator, round 1: its clipped start was a flat white block
+# under the belly in the cell)
 SHOWS["soleus"]["organ"]["clip_above"][ACHILLES] = ACH_SIT_TOP
 for _n in ("gastroc", "soleus"):
     SHOWS[_n].update(chart_t=CELL_T, chart_cam={"zoom": 0.45, "focus": xyz((-0.08, 0.06, 0.33))})
