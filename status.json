@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T20:14:06+00:00",
+ "generated_at": "2026-12-30T20:15:37+00:00",
  "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/52831259863",
  "publishing": true,
  "name": "Anatomy Ace",
@@ -10,8 +10,8 @@
  ],
  "per_day": 5,
  "unused": 57,
- "total": 362,
- "posted": 305,
+ "total": 367,
+ "posted": 310,
  "ramp": [
   [
    0,
@@ -40,7 +40,7 @@
    "cycle": [
     "types"
    ],
-   "posted": 168
+   "posted": 173
   }
  },
  "banks": {
@@ -101,7 +101,7 @@
    ],
    "date": "2026-12-30",
    "until": "2027-01-03",
-   "left": 56,
+   "left": 51,
    "make_more": false
   },
   {
@@ -148,84 +148,6 @@
   }
  ],
  "posts": [
-  {
-   "slot": "2026-12-25T12:30:00-05:00",
-   "day": 276,
-   "id": "fmt-types-104",
-   "organ": null,
-   "title": "How orthopedic surgeons fix a snapped thigh bone in 7 steps",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-25-1230-fmt-types-104.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-25T16:00:00-05:00",
-   "day": 277,
-   "id": "fmt-types-65",
-   "organ": null,
-   "title": "Artery vs vein: 6 facts you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-25-1600-fmt-types-65.mp4",
-   "platforms": [
-    "tiktok",
-    "youtube"
-   ],
-   "sent": [
-    "tiktok",
-    "youtube"
-   ]
-  },
-  {
-   "slot": "2026-12-25T18:00:00-05:00",
-   "day": 278,
-   "id": "fmt-diagnose-35",
-   "organ": null,
-   "title": "Diagnose this",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-25-1800-fmt-diagnose-35.mp4",
-   "platforms": [
-    "tiktok"
-   ],
-   "sent": [
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-25T20:00:00-05:00",
-   "day": 279,
-   "id": "fmt-types-142",
-   "organ": null,
-   "title": "Top 5 most serious dislocations (our ranking)",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-25-2000-fmt-types-142.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
-  {
-   "slot": "2026-12-26T09:30:00-05:00",
-   "day": 280,
-   "id": "fmt-types-164",
-   "organ": null,
-   "title": "4 basic movements of your neck, and a main muscle behind each",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-26-0930-fmt-types-164.mp4",
-   "platforms": [
-    "instagram",
-    "tiktok"
-   ],
-   "sent": [
-    "instagram",
-    "tiktok"
-   ]
-  },
   {
    "slot": "2026-12-26T12:30:00-05:00",
    "day": 281,
@@ -596,6 +518,69 @@
    "organ": null,
    "title": "Name a bone of the skull",
    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-0930-dd-rarefind-skull.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-31T12:30:00-05:00",
+   "day": 306,
+   "id": "fmt-types-75",
+   "organ": null,
+   "title": "Atrium vs ventricle: 7 heart ideas you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-1230-fmt-types-75.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-31T16:00:00-05:00",
+   "day": 307,
+   "id": "fmt-types-73",
+   "organ": null,
+   "title": "Semitendinosus vs semimembranosus: 8 thigh muscle terms you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-1600-fmt-types-73.mp4",
+   "platforms": [
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-31T18:00:00-05:00",
+   "day": 308,
+   "id": "fmt-types-76",
+   "organ": null,
+   "title": "Talus vs calcaneus: all 7 tarsal bones you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-1800-fmt-types-76.mp4",
+   "platforms": [
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2026-12-31T20:00:00-05:00",
+   "day": 309,
+   "id": "fmt-types-80",
+   "organ": null,
+   "title": "Dislocated vs separated shoulder: 6 shoulder terms you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-2000-fmt-types-80.mp4",
+   "platforms": [
+    "instagram",
+    "tiktok"
+   ],
+   "sent": []
+  },
+  {
+   "slot": "2027-01-01T09:30:00-05:00",
+   "day": 310,
+   "id": "fmt-types-81",
+   "organ": null,
+   "title": "Spondylolysis vs spondylolisthesis: 5 back terms you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-0930-fmt-types-81.mp4",
    "platforms": [
     "instagram",
     "tiktok"
