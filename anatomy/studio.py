@@ -150,6 +150,8 @@ def validate(job: dict) -> list[str]:
         bad.append(f"kind must be one of {sorted(LENGTHS)}")
     if not re.fullmatch(r"(fmt-(types|diagnose)|dd)-[a-z0-9-]+", job.get("id", "")):
         bad.append("id looks wrong (fmt-types-NN, fmt-diagnose-NN or dd-<topic>)")
+    if stock.is_off(job.get("kind")):
+        bad.append(f"{job['kind']} is switched off (config studio.per_day is 0): make a movement (Types) video instead")
     for key in ("fact_check", "whisper"):
         report = read_json(Path(job.get(key, "")).expanduser(), None) if job.get(key) else None
         if not report or report.get("verdict") != "pass" or report.get("id") != job.get("id"):
@@ -562,7 +564,8 @@ def promotable(indexes: dict[str, list[dict]], hist: list[dict], approved: set[s
             if fmt in want and v["id"] not in used and free and not series.is_trial(v):
                 out.append({**v, "_fmt": fmt, "_hot": run in hot})
     late = set(decisions().get("deprioritize", []))  # weak performers go last (Dec 19, 2026)
-    return sorted(out, key=lambda v: (not v["_hot"], v["id"] in late, not is_value(v), order_key(v)))
+    # a format that is switched off goes last of all, even after a hit: only a slot nothing else fills gets one
+    return sorted(out, key=lambda v: (stock.is_off(v["_fmt"]), not v["_hot"], v["id"] in late, not is_value(v), order_key(v)))
 
 
 def goal_of(v: dict, study: set[str] = frozenset()) -> str:

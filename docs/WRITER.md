@@ -44,7 +44,7 @@ renders each new question from 8 angles and fails it if the glowing part is hard
 - Viewer-request sequels are fine ("You asked: the sports you said we missed", the wrestling knee video) when every
   item teaches real anatomy: which structure, how it gets hurt, the mechanism. The sport or the comment is only the hook.
 - Sports content is a small side dish, at most 1 a day. The core is the Never Mix Them Up series, every-type-of sets,
-  Diagnose This and deep dives.
+  movement videos and deep dives (Diagnose This is switched off since Dec 30, 2026).
 
 ## Rules
 

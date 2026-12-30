@@ -19,7 +19,11 @@ State lives on the Mac in `~/.anatomy-studio/`: `settings.json` (Yashas's decisi
 read it before promoting anything by hand), `state.json`, `reserved.json` (ids another chat has claimed),
 `renders/<id>/render.log`. Logs: `~/Library/Logs/AnatomyStudio-queue.log` and `AnatomyStudio-writer.log`.
 
-**Daily need** (config `studio.per_day`): Types 2 (the winner slot and the experiment slot), Diagnose 1, deep dive 1.
+**Daily need** (config `studio.per_day`): Types 4.5, deep dive 0.5, Diagnose 0.
+**Diagnose this is switched off (Yashas, Dec 30, 2026): write and render no new ones.** Movement videos (Types) replace it. A
+format at 0 is not counted, never sets off a low-stock text, and `anatomy.studio add` refuses it. Finished Diagnose videos stay as a
+backup for a slot nothing else can fill (config `formats.backup`). To switch it back: `per_day` diagnose 1 and types 3.5, and move
+"diagnose" from `formats.backup` to `formats.cycle`.
 Stock is counted in days: ready videos (published, not posted or queued, not on hold) divided by that need.
 
 ## The queue's rules (anatomy/studio.py)
@@ -47,7 +51,7 @@ Stock is counted in days: ready videos (published, not posted or queued, not on 
 - Viewer-request sequels are fine ("You asked: the sports you said we missed", the wrestling knee video) when every
   item teaches real anatomy: which structure, how it gets hurt, the mechanism. The sport or the comment is only the hook.
 - Sports content is a small side dish, at most 1 a day. The core is the Never Mix Them Up series, every-type-of sets,
-  Diagnose This and deep dives.
+  movement videos and deep dives (Diagnose This is switched off since Dec 30, 2026).
 
 ## Writing new items (the writer follows this)
 
@@ -83,7 +87,7 @@ blocks that already rendered well) and run it. Then:
    each pin sits on the right bone, labels stay in the safe area (header at y ≥ 245, nothing important below
    about 1600, below y 1100 within x 60-900), and the break or tear is visible.
 
-### Diagnose this (`scripts/diagnose_bank.py` → `banks/diagnose/studio.json`)
+### Diagnose this, switched off Dec 30, 2026 (`scripts/diagnose_bank.py` → `banks/diagnose/studio.json`)
 Append a case to the script, rerun it, then `python -m anatomy.diagnose say ID` and
 `python -m anatomy.studio lock -- python -m anatomy.diagnose stills ID DIR`. Four choices with a real trap,
 the answer spread across A-D, and the cover never shows the answer.
