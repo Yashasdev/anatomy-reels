@@ -13,7 +13,11 @@ video that comes back is rescheduled, not uploaded again.
 On Mondays the long-form uploads go first (its data/videos.json is read, never written). Anything that goes wrong is an
 "attention" line in ledger.jsonl for the studio chat; it never touches the Instagram and TikTok posts.
 
-    python -m anatomy.shorts status     # the next Short, and what's recorded
+Once a day (`views`, from "read_after") it reads how the Shorts already out are doing. Every reading, watch time included,
+stays in ~/.anatomy-studio/shorts/views.json; only views, likes and comments go to shorts.json on the formats release,
+which GitHub's Tracker (anatomy/track.py) merges into metrics.json. The Mac never writes metrics.json itself.
+
+    python -m anatomy.shorts status     # the next Short, what's recorded, and the latest numbers
 """
 
 from __future__ import annotations
@@ -27,12 +31,15 @@ import time
 from datetime import datetime, time as clock, timedelta
 from pathlib import Path
 
-from . import publish, stock, studio
+from . import publish, series, stock, studio
 
 LONGFORM = Path.home() / "anatomy-longform"
 CUTOFF = timedelta(minutes=45)  # no upload starts closer than this to its slot (YouTube still has to process it)
 MAX_TRIES = 5  # uploads opened for one slot before giving up on it
 BUDGET = 20 * 60  # seconds one pass may spend sending a video
+READ_DAYS = 33  # the Tracker's last snapshot is at 30 days, taken up to 2 days late
+COUNTS = {"views": "viewCount", "reactions": "likeCount", "comments": "commentCount"}  # Buffer's names: YouTube's
+WATCH = "views,averageViewDuration,averageViewPercentage"
 # how YouTube says the channel or the API is out of uploads for the day
 LIMIT_WORDS = ("uploadLimitExceeded", "exceeded the number of videos", "quotaExceeded", "exceeded your quota", "rateLimitExceeded")
 
@@ -339,11 +346,101 @@ def daily(state: dict, now: datetime | None = None) -> None:
         problem(state, "shorts:pass", f"the pass stopped ({str(e)[:200]})")
 
 
+# --- the numbers ----------------------------------------------------------------------------------------------
+def views_path() -> Path:
+    return studio.HOME / "shorts" / "views.json"
+
+
+def read_counts(yt, led: dict, data: dict, now: datetime) -> dict:
+    """One reading of every public Short. A number YouTube doesn't give is left out, never written as 0.
+    Returns the readings by YouTube id, for the watch time."""
+    due = {r["youtube_id"]: (vid, r) for vid, r in led.items() if not vid.startswith("_") and r.get("youtube_id")
+           and not r.get("parked") and timedelta(0) <= now - datetime.fromisoformat(r["at"]) <= timedelta(days=READ_DAYS)}
+    out = {}
+    for x in yt.call("videos", ids=list(due)) if due else []:
+        if x["id"] not in due or x["status"].get("privacyStatus") != "public":
+            continue
+        vid, row = due[x["id"]]
+        counts = {k: int(x["statistics"][v]) for k, v in COUNTS.items() if (x.get("statistics") or {}).get(v) is not None}
+        if not counts:
+            continue
+        rec = data["shorts"].setdefault(x["id"], {"readings": []})
+        published = datetime.fromisoformat(x["snippet"]["publishedAt"].replace("Z", "+00:00"))
+        rec.update(id=vid, slot=row["at"], sent_at=stamp(max(published, datetime.fromisoformat(row["at"]))))
+        out[x["id"]] = {"checked_at": stamp(now), **counts}
+        rec["readings"].append(out[x["id"]])
+    if missing := sorted(due[i][0] for i in set(due) - set(out)):
+        if not out:
+            raise RuntimeError(f"YouTube gave no numbers for {', '.join(missing)}")
+        studio.log(f"shorts: no numbers for {', '.join(missing)}")
+    return out
+
+
+def read_watch(yt, readings: dict, data: dict, now: datetime) -> None:
+    """Average watch time so far, from YouTube Analytics (days behind the view count, so it carries its own views)."""
+    first = min(data["shorts"][i]["sent_at"] for i in readings)[:10]
+    res = yt.call("analytics", startDate=first, endDate=stamp(now)[:10], filters="video==" + ",".join(readings),
+                  dimensions="video", metrics=WATCH, sort="-views", maxResults=200)
+    names = [c["name"] for c in res["columnHeaders"]]
+    for r in res.get("rows") or []:
+        got = dict(zip(names, r))
+        if (i := got.pop("video")) in readings:
+            readings[i]["watch"] = {k: v for k, v in got.items() if v is not None}
+
+
+def stamp(at: datetime) -> str:
+    return at.astimezone(studio.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def publish_counts(data: dict, now: datetime) -> None:
+    """The public part, for the Tracker: the same three counts Buffer used to give, and nothing else."""
+    recent = stamp(now - timedelta(days=READ_DAYS + 7))
+    info = {"updated_at": stamp(now), "shorts": [
+        {"youtube_id": i, "id": s["id"], "slot": s["slot"], "sent_at": s["sent_at"],
+         "readings": [{k: r[k] for k in ("checked_at", *COUNTS) if k in r} for r in s["readings"]]}
+        for i, s in data["shorts"].items() if s["sent_at"] >= recent]}
+    path = studio.HOME / "shorts" / "shorts.json"
+    studio.write_json(path, info)
+    subprocess.run(["gh", "release", "upload", series.release("formats"), "-R", series.REPO, "--clobber", str(path)],
+                   check=True, capture_output=True, timeout=300)
+
+
+def views(state: dict, now: datetime | None = None) -> None:
+    """Once a day, after the upload work. Never raises. A read that fails is tried again next pass; a day without one
+    stays a gap."""
+    now = now or studio.now_utc()
+    local = now.astimezone(studio.TZ)
+    today = local.date().isoformat()
+    if not cfg().get("read_after") or f"{local:%H:%M}" < cfg()["read_after"]:
+        return
+    try:
+        data = json.loads(views_path().read_text()) if views_path().exists() else {"shorts": {}}
+        if data.get("read_on") != today:
+            yt = bridge()
+            readings = read_counts(yt, load(), data, now)
+            if readings:
+                try:
+                    read_watch(yt, readings, data, now)
+                except (Exception, SystemExit) as e:  # noqa: BLE001
+                    problem(state, "shorts:watch", f"no watch time today ({str(e)[:200]})")
+            data.update(read_on=today, published=not readings)
+            studio.write_json(views_path(), data)
+            studio.log(f"shorts: read the numbers of {len(readings)} Short(s)")
+        if not data["published"]:
+            publish_counts(data, now)
+            data["published"] = True
+            studio.write_json(views_path(), data)
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        problem(state, "shorts:views", f"couldn't read or publish the view counts, trying again next pass ({str(e)[:200]})")
+
+
 def status() -> int:
     now = studio.now_utc()
     h = next_post(stock.remote_history(), now)
     print(f"next: {h['id']} at {h['slot'][:16]}, upload window {'open' if window_open(h['slot'], now) else 'closed'}" if h else "next: nothing queued")
     print(json.dumps(load(), indent=1, ensure_ascii=False))
+    for s in studio.read_json(views_path(), {}).get("shorts", {}).values():
+        print(f"{s['slot'][:10]} {s['id']}: {s['readings'][-1]}")
     return 0
 
 

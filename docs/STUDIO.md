@@ -56,6 +56,9 @@ at all now (config `platform_slots.youtube` is empty; keep it empty, or a Short 
 - If the slot's video changes, the old Short is parked (private, no date) and the new one goes up. Bridge only, never YouTube Studio.
 - Mondays: the long-form uploads (at most 2) go first. After two of them, Tuesday's Short goes up from 03:15 on Tuesday.
 - A daily limit stops it until the next day. Every problem is an `attention` line in `ledger.jsonl` (keys `shorts:...`).
+- Numbers: once a day from 14:30 ET the pass reads the Shorts already out. Every reading, watch time included, stays in
+  `~/.anatomy-studio/shorts/views.json`. Views, likes and comments go to `shorts.json` on the formats release, and GitHub's
+  Tracker merges them into `metrics.json` (keys `yt-<YouTube id>`). Only the Tracker writes `metrics.json`; never do it from the Mac.
 - Look: `python -m anatomy.shorts status`. Off: config `youtube_direct.enabled` false.
 
 ## Anatomy Ace is a study and anatomy channel first (Yashas, Dec 11, 2026)

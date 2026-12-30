@@ -1096,6 +1096,7 @@ def run() -> int:
             log(f"promote pass failed: {e}")
         from . import shorts  # last, so the Short is the slot's final pick; it never raises
         shorts.daily(state)
+        shorts.views(state)  # once a day: how the Shorts already out are doing
     finally:
         save_state(state)
     return 0
