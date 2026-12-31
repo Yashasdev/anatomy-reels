@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-31T20:33:40+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/53033830144",
+ "generated_at": "2026-12-31T20:37:48+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/53034567726",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -101,7 +101,7 @@
    ],
    "date": "2026-12-30",
    "until": "2027-01-03",
-   "left": 52,
+   "left": 54,
    "make_more": false
   },
   {
@@ -129,7 +129,7 @@
    ],
    "date": "2026-12-27",
    "until": "2026-12-31",
-   "left": 9,
+   "left": 8,
    "make_more": false
   }
  ],
@@ -511,10 +511,10 @@
   {
    "slot": "2027-01-01T12:30:00-05:00",
    "day": 311,
-   "id": "fmt-types-75",
+   "id": "fmt-types-144",
    "organ": null,
-   "title": "Atrium vs ventricle: 7 heart ideas you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-1230-fmt-types-75.mp4",
+   "title": "Why does your nose run when you cry?",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-1230-fmt-types-144.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -524,11 +524,12 @@
   {
    "slot": "2027-01-01T16:00:00-05:00",
    "day": 312,
-   "id": "fmt-types-73",
+   "id": "dd-build-abs",
    "organ": null,
-   "title": "Semitendinosus vs semimembranosus: 8 thigh muscle terms you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-1600-fmt-types-73.mp4",
+   "title": "Build your abs",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-1600-dd-build-abs.mp4",
    "platforms": [
+    "instagram",
     "tiktok"
    ],
    "sent": []
@@ -536,10 +537,10 @@
   {
    "slot": "2027-01-01T18:00:00-05:00",
    "day": 313,
-   "id": "dd-rarefind-limb",
+   "id": "fmt-diagnose-45",
    "organ": null,
-   "title": "Name a bone of the lower limb",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-1800-dd-rarefind-limb.mp4",
+   "title": "Diagnose this",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-1800-fmt-diagnose-45.mp4",
    "platforms": [
     "tiktok"
    ],
@@ -548,10 +549,10 @@
   {
    "slot": "2027-01-01T20:00:00-05:00",
    "day": 314,
-   "id": "fmt-types-76",
+   "id": "fmt-types-180",
    "organ": null,
-   "title": "Talus vs calcaneus: all 7 tarsal bones you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-2000-fmt-types-76.mp4",
+   "title": "6 ways you can break your arm, from the shoulder to the wrist",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-2000-fmt-types-180.mp4",
    "platforms": [
     "instagram",
     "tiktok"
@@ -561,10 +562,10 @@
   {
    "slot": "2027-01-02T09:30:00-05:00",
    "day": 315,
-   "id": "fmt-types-80",
+   "id": "fmt-types-184",
    "organ": null,
-   "title": "Dislocated vs separated shoulder: 6 shoulder terms you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-02-0930-fmt-types-80.mp4",
+   "title": "6 kinds of freely moving joints you can find on yourself",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-02-0930-fmt-types-184.mp4",
    "platforms": [
     "instagram",
     "tiktok"
