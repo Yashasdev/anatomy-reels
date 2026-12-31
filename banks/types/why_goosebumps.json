@@ -2246,7 +2246,7 @@
         ],
         "pins": [
          {
-          "xyz": [-0.0132, -0.0299, -0.007]
+          "xyz": [-0.0183, -0.0299, -0.007]
          }
         ],
         "place": [330, 1080],
@@ -2260,7 +2260,7 @@
         ],
         "pins": [
          {
-          "xyz": [-0.0062, -0.0299, -0.0052]
+          "xyz": [-0.0068, -0.0299, -0.0045]
          }
         ],
         "place": [660, 1110],
@@ -2384,6 +2384,7 @@
   "series_name": "Why does your body do that?",
   "experiment": "body mystery",
   "goal": "study",
-  "value": true
+  "value": true,
+  "youtube_title": "Why do you get goosebumps?"
  }
 ]

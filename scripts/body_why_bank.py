@@ -166,8 +166,8 @@ GOOSE_SHOW = {
             ["E10", 0.66, -8, [0.0, -0.01, -0.002]], ["END+4", 0.6, 4, [0.0, -0.01, -0.002]]],
     "flash_window": ["L5", "L6+1.5"],
     "organ": {"notes": [
-        note("Hair follicle", ["L1+0.5", "E1+0.3"], {"xyz": [-0.0132, FACE_Y, -0.007]}, [330, 1080]),
-        note("Arrector pili\n(a tiny muscle)", ["L2+0.6", "E2+0.3"], {"xyz": [-0.0062, FACE_Y, -0.0052]}, [660, 1110],
+        note("Hair follicle", ["L1+0.5", "E1+0.3"], {"xyz": [-0.0183, FACE_Y, -0.007]}, [330, 1080]),  # on hair 2's follicle, 7 mm down its 50-degree slant (Dec 31: at -0.0132 it ended on bare dermis)
+        note("Arrector pili\n(a tiny muscle)", ["L2+0.6", "E2+0.3"], {"xyz": [-0.0068, FACE_Y, -0.0045]}, [660, 1110],
              RED_N),
         note("Smooth muscle:\nworks automatically", ["L3+0.4", "E3+0.2"], [], [540, 1120], WHITE),
         note("Fight-or-flight\nnerve signal", ["L4+0.5", "E4+0.3"], [], [540, 1120], GOLD_N),
@@ -208,7 +208,7 @@ GOOSE = item(
     "friend who gets chills at every song (\"this is you\"); A&P and nursing students keep it for the integumentary "
     "system (arrector pili, sympathetic control, piloerection).",
     "Why do you get goosebumps? There's a tiny muscle on your hairs, and it's an old reflex 🥶",
-    credit="3D skin layers: made in Blender for Anatomy Ace")
+    youtube_title="Why do you get goosebumps?", credit="3D skin layers: made in Blender for Anatomy Ace")
 
 # =====================================================================================================================
 # fmt-types-144: why your nose runs when you cry. REBUILT Dec 21 after Yashas's review of the PR #191 cut ("the modeling
