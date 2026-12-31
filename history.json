@@ -5259,79 +5259,89 @@
   {
     "slot": "2027-01-01T12:30:00-05:00",
     "day": 311,
-    "id": "fmt-types-75",
+    "id": "fmt-types-144",
     "organ": null,
-    "title": "Atrium vs ventricle: 7 heart ideas you'll never mix up again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-1230-fmt-types-75.mp4",
-    "video_seconds": 72.07,
+    "title": "Why does your nose run when you cry?",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-1230-fmt-types-144.mp4",
+    "video_seconds": 49.9,
     "buffer": {
       "instagram": "6b36bc075871fb99d5107457",
       "tiktok": "6b36bc08e2ea5b48367e10d2"
     },
     "kind": "formats",
     "format": "types",
-    "music": "lofi-4"
+    "music": "ambient-1",
+    "promoted": "2026-12-31",
+    "replaced": "fmt-types-75"
   },
   {
     "slot": "2027-01-01T16:00:00-05:00",
     "day": 312,
-    "id": "fmt-types-73",
+    "id": "dd-build-abs",
     "organ": null,
-    "title": "Semitendinosus vs semimembranosus: 8 thigh muscle terms you'll never mix up again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-1600-fmt-types-73.mp4",
-    "video_seconds": 75.27,
+    "title": "Build your abs",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-1600-dd-build-abs.mp4",
+    "video_seconds": 40.25,
     "buffer": {
-      "tiktok": "6b36bc0a897ea29066447cd3"
+      "tiktok": "6b36bc0a897ea29066447cd3",
+      "instagram": "6b36bd18bb0f54f22d12d7a9"
     },
-    "kind": "formats",
-    "format": "types",
-    "music": "lofi-2"
+    "kind": "deepdive",
+    "music": "drone-A",
+    "promoted": "2026-12-31",
+    "replaced": "fmt-types-73"
   },
   {
     "slot": "2027-01-01T18:00:00-05:00",
     "day": 313,
-    "id": "dd-rarefind-limb",
+    "id": "fmt-diagnose-45",
     "organ": null,
-    "title": "Name a bone of the lower limb",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-1800-dd-rarefind-limb.mp4",
-    "video_seconds": 25.9,
+    "title": "Diagnose this",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-1800-fmt-diagnose-45.mp4",
+    "video_seconds": 37.43,
     "buffer": {
       "tiktok": "6b36bc0b7dc5efb273de43fa"
     },
-    "kind": "deepdive",
-    "music": "none"
+    "kind": "formats",
+    "format": "diagnose",
+    "music": "science-2",
+    "promoted": "2026-12-31",
+    "replaced": "dd-rarefind-limb"
   },
   {
     "slot": "2027-01-01T20:00:00-05:00",
     "day": 314,
-    "id": "fmt-types-76",
+    "id": "fmt-types-180",
     "organ": null,
-    "title": "Talus vs calcaneus: all 7 tarsal bones you'll never mix up again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-2000-fmt-types-76.mp4",
-    "video_seconds": 76.93,
+    "title": "6 ways you can break your arm, from the shoulder to the wrist",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-01-2000-fmt-types-180.mp4",
+    "video_seconds": 73.3,
     "buffer": {
       "instagram": "6b36bc0dbb0f54f22d126fca",
       "tiktok": "6b36bc0e2d966fc1e362f72a"
     },
     "kind": "formats",
     "format": "types",
-    "music": "lofi-3"
+    "music": "ambient-2",
+    "promoted": "2026-12-31",
+    "replaced": "fmt-types-76"
   },
   {
     "slot": "2027-01-02T09:30:00-05:00",
     "day": 315,
-    "id": "fmt-types-80",
+    "id": "fmt-types-184",
     "organ": null,
-    "title": "Dislocated vs separated shoulder: 6 shoulder terms you'll never mix up again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-02-0930-fmt-types-80.mp4",
-    "video_seconds": 73.33,
+    "title": "6 kinds of freely moving joints you can find on yourself",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-02-0930-fmt-types-184.mp4",
+    "video_seconds": 58.37,
     "buffer": {
       "instagram": "6b36bc107dc5efb273de440e",
       "tiktok": "6b36bc111ce30ac4b7ac531a"
     },
     "kind": "formats",
     "format": "types",
-    "music": "lofi-2",
-    "hot": "types"
+    "music": "lofi-3",
+    "promoted": "2026-12-31",
+    "replaced": "fmt-types-80"
   }
 ]
