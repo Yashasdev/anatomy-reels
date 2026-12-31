@@ -249,8 +249,8 @@
     "note": "Yashas Dec 21, 2026: Instagram 3 a day, 2 study + 1 reach at 20:00 (sports at most 1 a day). Dec 27, 2026: kept after the 9-day test, plus a 4th Instagram post at 16:00 only for a video named in instagram_extra (a strong, approved one); any other video at 16:00 goes to TikTok only. Add a new strong video's id there before its slot is queued. TikTok and YouTube keep their slots. To revert at any time, set enabled to false: Instagram goes back to all 5 slots and the Mac's 3 study + 2 reach mix."
   },
   "never_post": {
-    "ids": ["fmt-types-169", "fmt-types-170"],
-    "note": "Rejected videos: no route posts them (plan, pins, approvals, promote by hand). fmt-types-169 is the first CPR video, rejected by Yashas Dec 23, 2026; its rebuild gets a new id. fmt-types-170 is the first thumb video (no muscles), replaced by fmt-types-173 (main tab, Dec 25, 2026)."
+    "ids": ["fmt-types-169", "fmt-types-170", "fmt-types-150", "fmt-types-151", "fmt-types-152"],
+    "note": "Rejected videos and trials posted by hand: no route posts them (plan, pins, approvals, promote by hand). fmt-types-169 is the first CPR video, rejected by Yashas Dec 23, 2026; its rebuild gets a new id. fmt-types-170 is the first thumb video (no muscles), replaced by fmt-types-173 (main tab, Dec 25, 2026). fmt-types-150, 151 and 152 (yawns, stomach growl, brain freeze) go out only as Instagram trials, put straight into Buffer (main tab, Dec 31, 2026)."
   },
   "not_hot": {
     "series": ["words"],
