@@ -193,6 +193,25 @@ def battery_pauses() -> bool:
     return not CONFIG.get("studio", {}).get("render_on_battery", False)
 
 
+def charge() -> int | None:
+    """The battery's level in percent; None on a Mac without one (or if it can't be read)."""
+    m = re.search(r"(\d+)%", subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout)
+    return int(m[1]) if m else None
+
+
+def power_wait(running: bool = False) -> str | None:
+    """Why a render has to wait for power, or None (Main, Dec 31, 2026; config "studio" "min_charge"): one starts with 60% on
+    battery or 40% on AC, and a running one pauses when an unplugged Mac falls under 40%."""
+    unplugged, level = on_battery(), charge()
+    if unplugged and battery_pauses():
+        return "on battery; renders wait for AC power"
+    need = CONFIG.get("studio", {}).get("min_charge", {})
+    least = need.get("running" if running else "battery", 0) if unplugged else 0 if running else need.get("ac", 0)
+    if level is not None and level < least:
+        return f"{'on battery' if unplugged else 'charging'} at {level}%; renders need {least}%"
+    return None
+
+
 def blender_threads() -> str:
     """Blender's thread count (config "studio" "blender_threads"; 4 kept the old Mac cool, the M5 has 10 cores)."""
     return str(CONFIG.get("studio", {}).get("blender_threads", 4))
@@ -259,21 +278,24 @@ class Lock:
 
 
 def run_paused_on_battery(cmd: list[str], cwd: Path, env: dict, out) -> int:
-    """Run cmd in its own process group; pause it on battery, resume on AC; keep the Mac awake on AC meanwhile."""
+    """Run cmd in its own process group; pause it while power_wait says so, and keep the Mac awake only while it runs."""
     p = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
     # -s keeps it awake on AC only (a paused render lets it sleep); rendering on battery keeps it awake on both (-i)
     # -i: no idle sleep mid-render, on battery too (Dec 4-5 a render died when the Mac slept); -s: no sleep on AC
-    awake = subprocess.Popen(["caffeinate", "-is", "-w", str(p.pid)])
+    stay_awake = lambda: subprocess.Popen(["caffeinate", "-is", "-w", str(p.pid)])  # noqa: E731
+    awake = stay_awake()
     paused = False
     while p.poll() is None:
-        battery = on_battery() and battery_pauses()
-        if battery and not paused:
-            log(f"on battery: pausing the render (pid {p.pid})")
+        wait = power_wait(running=True)
+        if wait and not paused:
+            log(f"{wait}: pausing the render (pid {p.pid})")
             os.killpg(p.pid, signal.SIGSTOP)
+            awake.terminate()  # a paused render mustn't drain the battery by keeping the Mac awake
             paused = True
-        elif not battery and paused:
-            log("back on AC: resuming the render")
+        elif not wait and paused:
+            log("enough power again: resuming the render")
             os.killpg(p.pid, signal.SIGCONT)
+            awake = stay_awake()
             paused = False
         time.sleep(30)
     awake.wait(timeout=30)
@@ -1134,8 +1156,8 @@ def render_next(state: dict) -> None:
         alert(state, "disk", f"Anatomy: only {gb:.0f} GB free on the Mac, so studio renders stopped. Free up some space "
                              "(empty the Trash, delete big downloads) and they'll start again.")
         return
-    if on_battery() and battery_pauses():
-        log("on battery; renders wait for AC power")
+    if wait := power_wait():
+        log(wait)
         return
     other = busy()
     if other:

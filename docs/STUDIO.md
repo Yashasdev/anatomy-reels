@@ -29,7 +29,8 @@ Stock is counted in days: ready videos (published, not posted or queued, not on 
 
 ## The queue's rules (anatomy/studio.py)
 
-- One render at a time, on AC power only (a render is paused on battery), never alongside another Blender, Remotion
+- One render at a time. It starts with at least 60% battery, or 40% when plugged in, and pauses if the Mac is unplugged under 40%
+  (config `studio.min_charge`; Main, Dec 31, 2026), so jobs can simply wait in the queue for power. Never alongside another Blender, Remotion
   or Manim job, Blender on 4 threads, 2 minutes of cool-down between renders, and no render with under 4 GB free.
 - Each job renders from a temporary checkout of the writer's commit, so `~/anatomy-reels` (and other chats' work)
   is never touched. Temporary frames are deleted after every job; no 3D cache is kept.
