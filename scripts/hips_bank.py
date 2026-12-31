@@ -70,19 +70,19 @@ def jolt(t, drop=0.006):
 CREST = pt("Hip bone.r", [0.0, 0.2, 0.9])
 POINTER["moves"][0]["keys"] = [[0, 0, 0, 0, 0, 0, 0]] + jolt(4.2)  # on "can slam the top ridge"
 POINTER["impacts"] = [4.2]
-# a band of bruise along the top ridge, front to back, not one round dot (stock tab's review of the 12:03 stills):
-# four flat discs snapped onto the crest, growing on "slam" with the jolt; the label's pin stays at the front one
-CREST_RUN = [[0.05, 0.15, 0.9], [0.0, 0.35, 0.98], [0.1, 0.55, 1.0], [0.3, 0.75, 0.97]]
-POINTER["blobs"] = [{"name": f"Bruise {i + 1}", "at": {"part": "Hip bone.r", "at": at, "group": 1},
-                     "size": [0.011, 0.011, 0.011], "kind": "disc", "grow": [4.2 + 0.08 * i, 4.8 + 0.08 * i]}
-                    for i, at in enumerate(CREST_RUN)]
-POINTER["hurt"] = [b["name"] for b in POINTER["blobs"]]
-POINTER.update({"steady_cam": {"zoom": 0.45, "focus": CREST}, "clear_parts": ["Hip bone.r"], "chart_t": 6.0})
+# the ridge itself is lit, not dots on it (review of the 12:03 stills): a cut with no gap makes the top strip of the hip
+# bone its own piece, and only that piece is red (155's "show_from"/"hurt_at"); the jolt lands on "slam"
+CREST_MID = pt("Hip bone.r", [0.1, 0.5, 1.0])
+POINTER.pop("blobs", None)
+POINTER["tears"] = [{"part": "Hip bone.r", "at": pt("Hip bone.r", [0.0, 0.3, 0.82]), "normal": [0, -0.7, 1], "jagged": 0.0002,
+                     "seed": 5, "gap": 0.0, "delay": 60.0, "chips": 0, "show_from": 0.0, "hurt_at": CREST_MID}]
+POINTER["hurt"] = ["Hip bone.r"]
+POINTER.update({"steady_cam": {"zoom": 0.42, "focus": pt("Hip bone.r", [0.1, 0.4, 0.85])}, "clear_parts": [], "chart_t": 6.0})
 
 GROIN["tears"][0].update({"delay": 6.7, "at": pt("Adductor longus.r", [0.6, 0.3, 0.93])})  # on "can often tear up high",
 GROIN["pin"] = pt("Adductor longus.r", [0.6, 0.2, 0.93])  # at the top, next to the pubic bone (stock tab's review)
 GROIN.update({"steady_cam": {"zoom": 0.55, "focus": pt("Adductor longus.r", [0.5, 0.5, 0.92])},
-              "clear_parts": ["Hip bone.r", "Adductor longus.r"], "chart_t": 7.5})
+              "clear_parts": ["Hip bone.r"], "chart_t": 7.5})  # the muscle may run behind the captions, or the shot goes wide
 
 AVULSION["moves"][0]["keys"] = [[0, 0, 0, 0, 0, 0, 0], [8.2, 0, 0, 0, 0, 0, 0], [8.35, 0, 0, 0, 0, 0.004, -0.03],
                                 [9.8, 0, 0, 0, 0, 0.004, -0.03], [10.8, 0, 0, 0, 0, 0.002, -0.022]]  # on "can tear right off"
@@ -99,13 +99,26 @@ STRESS["impacts"] = CRACKS
 # as 155's radial head (the pieces shown touching from the start, only the one nearest the neck red)
 STRESS["tears"][0].update({"delay": 7.1, "chips": 0, "jagged": 0.0012, "show_from": 0.0, "hurt_at": NECK})
 STRESS["hurt"] = ["Femur.r"]
+# the break sits mid-neck, 8 mm further from the ball, so the red piece shows the neck and not only the ball; the tiny
+# crack grows along the same line the bone then breaks on
+_n = (1 + 0.8 ** 2) ** 0.5
+_x, _y, _z = NECK["xyz"]
+_x, _z = _x - 0.008 / _n, _z - 0.8 * 0.008 / _n
+for _p in (NECK, STRESS["tears"][0]["at"]):
+    _p["xyz"] = [round(_x, 4), _y, round(_z, 4)]
+# (points measured on the front of the neck along the break's line: one short stretch of crack per jolt)
+FRONT = [[-0.1112, -0.0030, 0.8545], [-0.1082, -0.0060, 0.8507], [-0.1048, -0.0059, 0.8464], [-0.1014, -0.0050, 0.8422],
+         [-0.0973, -0.0040, 0.8371], [-0.0929, -0.0011, 0.8316]]
+STRESS["cracks"] = [{"part": "Femur.r", "from": {"xyz": a}, "to": {"xyz": b}, "steps": [s], "width": 0.0011, "jag": 0.0005, "seed": 11 + k}
+                    for k, (a, b, s) in enumerate(zip(FRONT, FRONT[1:], CRACKS))]
+STRESS["tears"][0]["hurt_at"] = {"xyz": [round(_x + 0.02 / _n, 4), _y, round(_z + 0.016 / _n, 4)]}
 STRESS.update({"steady_cam": {"zoom": 0.35, "focus": NECK}, "clear_parts": ["Hip bone.r"], "chart_t": 8.5})
 
 HIP_JOINT = {"xyz": [-0.078, 0.006, 0.863]}
 DISLOC["moves"][0]["keys"] = [[0, 0, 0, 0], [4.4, 0, 0, 0, 0, 0, 0], [4.6, -20, 0, 12, 0, 0.028, 0.012],
                               [9.0, -20, 0, 12, 0, 0.028, 0.012]]  # on "shoved out the back of its socket"
 DISLOC["impacts"] = [4.5]
-DISLOC.update({"steady_cam": {"zoom": 0.7, "focus": HIP_JOINT}, "chart_t": 5.5})  # (0.45 hid the socket: Dec 31 stills)
+DISLOC.update({"steady_cam": {"zoom": 0.5, "focus": {"xyz": [-0.078, 0.02, 0.863]}}, "chart_t": 5.5})
 
 HIPS = ("top_hips", ranking(
     "fmt-types-196", "Top 5 sports hardest on your hips (our ranking)", "dangerous sports for your hips",
@@ -162,15 +175,17 @@ H["sources"] = [
 HOOK_DIS = copy.deepcopy(DISLOC)
 for _k in ("chart_t", "steady_cam"):
     HOOK_DIS.pop(_k, None)
-# Stock tab's review (Main: frame 0 matters most): red from frame 0 and the ball already on its way out. The shot
+# Stock tab's review (Main: frame 0 matters most): a big red close-up of the ball coming out of its socket. The shot
 # plays its own timeline from 0.4 s ("flash_window"), so the red (which ramps in 0.05-0.35 s after the event) is full
-# on frame 0; the ball creeps out of the socket from frame 0, then pops all the way out the back at about 3.2 s, before
-# "emergency" (3.8 s). Close on the ball and neck (zoom 0.5, as the 11:39 set) and lowered off the title (flash_drop).
+# on frame 0. The ball is already partly out on frame 0, creeps on, then pops all the way out the back at about 3.2 s,
+# before "emergency" (3.8 s). Zoom 0.38, the ball between the title and the captions (flash_drop), a little right of
+# the joint so it stays in the frame when it's out.
 # The thud: types.py times a single shot's impacts from frame 1 without the window, so 3.2 is the pop's real time.
-HOOK_DIS["moves"][0]["keys"] = [[0, 0, 0, 0, 0, 0, 0], [0.4, 0, 0, 0, 0, 0, 0], [3.2, -6, 0, 4, 0, 0.008, 0.004],
+HOOK_DIS["moves"][0]["keys"] = [[0, -4, 0, 2.5, 0, 0.006, 0.003], [0.4, -4, 0, 2.5, 0, 0.006, 0.003], [3.2, -9, 0, 5.5, 0, 0.013, 0.006],
                                 [3.6, -20, 0, 12, 0, 0.028, 0.012], [5.6, -20, 0, 12, 0, 0.028, 0.012]]
 HOOK_DIS["impacts"] = [3.2]
-HOOK_DIS.update({"zoom": 0.5, "focus": HIP_JOINT, "flash_drop": 0.12, "flash_window": [0.4, 6.2]})
+HOOK_DIS.update({"zoom": 0.38, "focus": {"xyz": [-0.078, 0.02, 0.863]}, "flash_drop": 0.14, "flash_window": [0.4, 6.2],
+                 "clear_parts": []})  # only the ball matters here: the caption rule kept pushing the ball up under the title
 H["hook_shows"] = {"h_football": {"own": True, "label": "#1 FOOTBALL", "sound": "thud", "show": HOOK_DIS}}
 H["flash"] = ["h_football"]
 H["flash_single"] = True
