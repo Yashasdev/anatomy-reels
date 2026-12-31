@@ -1837,7 +1837,7 @@ def test_flash_zoom_and_drop_are_opt_in_and_used_only_by_182():
     title; the step shots and every other video's hook are framed as before (aim()'s default oy is 0.07). (183's
     supraspinatus, its arm lifted out to the side, sits a little higher: a small negative drop.)"""
     users = {q["id"] for q in PARTS_ITEMS for t in q["types"] if "flash_zoom" in t["show"] or "flash_drop" in t["show"]}
-    assert users == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-189", "fmt-types-190"}  # (183, 184: the same hook layout)
+    assert users == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-189", "fmt-types-190", "fmt-types-195"}  # (183, 184: the same hook layout)
     for q in [x for x in PARTS_ITEMS if x["id"] in {"fmt-types-182", "fmt-types-183"}]:  # (184 frames its own, as on main)
         assert q["flash_close"]
         for t in q["types"]:
@@ -2123,7 +2123,7 @@ def test_bend_and_follow_are_opt_in_and_used_only_by_172():
     def shows(q):
         return [t["show"] for t in q["types"]] + [h["show"] for h in q.get("hook_shows", {}).values()]
     users = {q["id"] for q in PARTS_ITEMS if types.uses_bend(shows(q))}
-    assert "fmt-types-172" in users and users <= {"fmt-types-172", "fmt-types-165", "fmt-types-166", "fmt-types-167", "fmt-types-168", "fmt-types-177", "fmt-types-181", "fmt-types-183", "fmt-types-188", "fmt-types-191", "fmt-types-195", *SET3}  # set 3, the 165-168 dot fixes (Dec 25) and the 177, 181, 183 and 188 samples pin labels on muscles too
+    assert "fmt-types-172" in users and users <= {"fmt-types-172", "fmt-types-165", "fmt-types-166", "fmt-types-167", "fmt-types-168", "fmt-types-177", "fmt-types-181", "fmt-types-183", "fmt-types-188", "fmt-types-191", *SET3}  # set 3, the 165-168 dot fixes (Dec 25) and the 177, 181, 183 and 188 samples pin labels on muscles too
     text = (ROOT / "render" / "types_scene.py").read_text()
     assert len(re.findall(r"# --- bend .*?# --- end bend\n\n", text, re.S)) == 1
     stripped = re.sub(r"# --- bend .*?# --- end bend\n\n", "", text, flags=re.S)
@@ -2156,7 +2156,7 @@ def test_skin_is_opt_in_and_used_only_by_set3():
     def shows(q):
         return [t["show"] for t in q["types"]] + [h["show"] for h in q.get("hook_shows", {}).values()]
     users = {q["id"] for q in PARTS_ITEMS if types.uses_skin(shows(q))}
-    assert users and users <= {*SET3, "fmt-types-177", "fmt-types-181", "fmt-types-189", "fmt-types-190"}  # the Dec 26 arm-overhead sample and 181 skin theirs too
+    assert users and users <= {*SET3, "fmt-types-177", "fmt-types-181", "fmt-types-189", "fmt-types-190", "fmt-types-195"}  # the Dec 26 arm-overhead sample and 181 skin theirs too
     text = (ROOT / "render" / "types_scene.py").read_text()
     assert len(re.findall(r"# --- skin .*?# --- end skin\n\n", text, re.S)) == 1
     stripped = re.sub(r"# --- skin .*?# --- end skin\n\n", "", text, flags=re.S)
@@ -2218,7 +2218,7 @@ def test_tip_windows_ride_and_swap_are_opt_in_and_used_only_by_188():
         return (any(sp.get("tip") for sp in sh.get("spans", [])) or sh.get("organ", {}).get("windows")
                 or any(b.get("ride") for b in sh.get("bands", [])) or sh.get("swap"))
     users = {q["id"] for q in PARTS_ITEMS if any(uses(sh) for sh in shows(q))}
-    assert users == {"fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191"}
+    assert users == {"fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191", "fmt-types-195"}
     text = (ROOT / "render" / "types_scene.py").read_text()
     blocks = re.findall(r"# --- tip and windows .*?# --- end tip and windows\n\n", text, re.S)
     assert len(blocks) == 1

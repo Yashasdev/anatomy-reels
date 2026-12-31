@@ -24,12 +24,12 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from joints_shoulder_bank import (AC_DELT, ARM, CL_DELT, CLAV, HUM, SCAP, TOP, arm_keys, move_show,  # noqa: E402
-                                  span, stops)
+from joints_shoulder_bank import AC_DELT, CL_DELT, CLAV, HUM, SCAP, TOP, arm_keys, move_show  # noqa: E402
 from moves_sequels_bank import TAIL, types_of, view  # noqa: E402
-from shoulder_trial_bank import BEND  # noqa: E402
-from value_b_bank import compact, track, xyz  # noqa: E402
+from value_b_bank import GH, Z, compact, rot, track, xyz  # noqa: E402
 from writer_bank import BANK, CREDIT, pt  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -40,8 +40,11 @@ DELTS = [CL_DELT, AC_DELT, PS_DELT]
 FOREARM = ["Radius.r", "Ulna.r"]
 RIBS = [f"{w} rib.r" for w in ("First", "Second", "Third", "Fourth", "Fifth", "Sixth")]
 STERNUM = ["Manubrium of sternum", "Body of sternum"]
-SPINE = [f"Vertebra T{i}" for i in range(1, 7)]
-TRUNK = [*STERNUM, *RIBS, *SPINE, CLAV, SCAP]
+SPINE = [f"Vertebra T{i}" for i in range(3, 7)]  # (T1-T2 stood up under the step tag and the hook title,
+# pointer_check run 1)
+CART = [f"Costal cartilage of {w} rib.r" for w in ("first", "second", "third", "fourth", "fifth", "sixth")]  # (without
+# them the breastbone floated apart from the ribs: all 3 muted helpers, round 8)
+TRUNK = [*STERNUM, *CART, *RIBS, *SPINE, CLAV, SCAP]
 END = 18.0  # moves keyed this long after each step's event (188's lesson: past it a show holds its last key)
 
 
@@ -61,74 +64,132 @@ def reps(peak, starts, out=1.0, hold=0.6, back=0.9, rest=0.0):
     return pts + [(END, rest)]
 
 
-def step(lit, orient, kind, pts, pin, spans, trunk=TRUNK, **extra):
-    moves = [{"parts": ARM, "pivot": xyz(TOP), "keys": arm_keys(lambda t: track(t, pts), kind, END)}] if pts else []
-    return move_show([*trunk, *ARM, *lit], orient, [[-0.3, -0.12, 0.84], [0.04, 0.14, 1.5]], moves, lit, lit, ON, 1,
-                     [], pin, xyz((-0.17, 0.0, 1.3)), 0.8, 1.5, spans=spans, clear_parts=[*trunk, *ARM, *lit], **extra)
+GIRDLE = [CLAV, SCAP]
+FRONT_YAW, MID_YAW, BACK_YAW, ALL3_YAW = 85, 20, 100, 66  # each step's view (0 the front, 90 the right side)
+FRONT_CELL_YAW = 45  # the front step's body turn, which its study-sheet cell keeps; the step itself turns on to
+# FRONT_YAW with its steady cam's "turn" (from the side, the arm rises forward across the screen: at 45 it came at the
+# camera and 2 of 3 muted helpers, round 8, half read it as "across the chest"; at 85 the cell's part was thin)
+
+
+def aside(p, yaw, right):
+    """Body point p moved so the subject sits `right` metres further right on screen (moves_sequels_bank.slide)."""
+    return tuple(np.array(p, float) - rot(Z, yaw).T @ np.array([right, 0.0, 0.0]))
+
+BOX = [[-0.26, -0.08, 1.16], [0.0, 0.12, 1.46]]  # the shoulder: collarbone, blade, the arm bone's top half
+
+
+def step(lit, orient, kind, pts, pin, moves=None, **extra):
+    """One part's step: the arm bone alone (a whole bone, its elbow end kept; pointer_check runs 1-3: with the forearm,
+    a straight arm swinging forward or back always swept the hand through the caption band at any framing that keeps
+    the deltoid large, and 189's muted tests ruled out the front-left view that sends it off the edge). Only the shoulder girdle and the lit part are kept above the captions ("clear_parts", as 189
+    and 190 keep the trunk and the muscle): with the arm in it, the caption-clear fit zoomed out for the hanging arm
+    and back in as it rose (round 2 stills: the picture jumped between rest and peak)."""
+    moves = moves or ([{"parts": [HUM], "pivot": xyz(TOP), "keys": arm_keys(lambda t: track(t, pts), kind, END)}]
+                      if pts else [])
+    s = move_show([*TRUNK, HUM, *lit], orient, BOX, moves, lit, lit, ON, 1, [], pin, xyz((-0.17, 0.0, 1.3)), 0.8,
+                  1.5, clear_parts=[*GIRDLE, *lit], **extra)
+    s["model"] = "abduct_mm"  # (177's model: the same atlas pieces as shoulder_mm plus the rib cartilage, which
+    return s                  # shoulder_mm lacks; without it the breastbone floated apart from the ribs, muted round 8)
 
 
 # ---------------------------------------------------------------------------------------------------- the moves
-# each part bends only between its still top and the ball's centre, spread over BEND steps (172's fix: 148's two-hook
-# blend caved the deltoid in two on the lift); the part along the arm bone turns whole with it
+# Each part is skinned as 177's deltoid (approved): its top on a line along the bone it starts on (still, group 0) and
+# its lower part on a line down the arm bone from the ball's centre to its own tip (the arm, group 1), with a soft blend
+# between. Bent about the ball instead (148/172's "bend" span), the middle part ran into the arm bone mid-lift, and swung
+# between its ends (189's swing groups) it did too (pointer_check runs 1-6). Tips measured in shoulder_mm (/tmp tips.json)
+DELT_SKIN = {
+    CL_DELT: [[0, xyz((-0.09, 0.0, 1.42)), xyz((-0.16, 0.012, 1.42))],            # along the outer collarbone
+              [1, xyz(GH), xyz((-0.2072, 0.0175, 1.2844))]],                       # down the arm bone to its tip
+    AC_DELT: [[0, xyz((-0.128, 0.042, 1.424)), xyz((-0.165, 0.032, 1.418))],      # the acromion (177's line)
+              [1, xyz(GH), xyz((-0.21, 0.0256, 1.2737))]],
+    PS_DELT: [[0, xyz((-0.09, 0.1, 1.4)), xyz((-0.165, 0.07, 1.402))],            # along the blade's spine
+              [1, xyz(GH), xyz((-0.2138, 0.0377, 1.2581))]],
+}
+
+
+def skins(parts):
+    return [{"part": p, "bones": DELT_SKIN[p], "soft": 0.03} for p in parts]
+
+
 # Line starts after each step's event (real voice, speed 1.1, line gap 0.4; tools/length.py): front -0.13, 2.01, 3.95,
-# 5.65 (step ends 8.72); middle -0.13, 1.97, 4.47 (9.05); back -0.13, 2.30, 4.66 (8.15); all3 -0.13, 1.75, 4.90 (8.38).
+# 5.63 (step ends 8.88); middle -0.13, 1.97, 4.48 (8.95); back -0.13, 2.08, 5.00 (8.49); all3 -0.13, 1.75, 5.16 (9.56).
 # A rep starts on every line that names the move or what the part does (the main tab's rule, Dec 31: when the voice
 # names a movement it happens then; nothing still for more than ~4 s); the "where it starts" lines push in instead
-FRONT_T = reps(80, (0.1, 2.1, 5.7))  # (under 80: the keys gimbal-lock)
-MID_T = reps(76, (0.1, 2.1)) [:-1] + reps(76, (4.6,), out=1.4, hold=0.8, back=1.2)[1:]  # (the third lift slower:
+FRONT_T = reps(75, (0.1,))[:-1] + reps(75, (2.1,), hold=2.5)[1:-1] + reps(75, (6.5,), out=0.9, hold=0.5, back=0.8)[1:]  # (under 80: the keys
+# gimbal-lock; the second lift held up through "It starts on your collarbone" and its push-in: hanging, the forearm ran
+# behind the caption once pushed in, pointer_check run 2)
+MID_T = reps(70, (0.1, 2.1))[:-1] + reps(70, (4.6,), out=1.4, hold=0.8, back=1.2)[1:]  # (76: the
+# part ran into the arm bone at the top, pointer_check run 1)  # (the third lift slower:
 # "a small cuff muscle helps start the lift, then this part does most of it")
-BACK_T = reps(50, (0.1, 2.4, 4.8))
-FRONT_STEP = step([CL_DELT], view(65, 5), "flex", FRONT_T, pt(CL_DELT, [0.5, 0.0, 0.6]),
-                  [span(CL_DELT, [0.5, 0.5, 1.0], [0.5, 0.5, 0.7], 0, 1, BEND)])
-MID_STEP = step([AC_DELT], view(20, 5), "abd", MID_T, pt(AC_DELT, [0.5, 0.0, 0.5]),
-                [span(AC_DELT, [0.5, 0.5, 1.0], [0.5, 0.5, 0.72], 0, 1, BEND)])
-BACK_STEP = step([PS_DELT], view(115, 5), "ext", BACK_T, pt(PS_DELT, [0.5, 1.0, 0.5]),
-                 [span(PS_DELT, [0.5, 0.5, 1.0], [0.5, 0.5, 0.72], 0, 1, BEND)])
+BACK_T = reps(50, (0.1, 2.2, 5.0))
+FRONT_STEP = step([CL_DELT], view(FRONT_CELL_YAW, 5), "flex", FRONT_T, pt(CL_DELT, [0.5, 0.0, 0.6]), skins=skins([CL_DELT]))
+MID_STEP = step([AC_DELT], view(MID_YAW, 5), "abd", MID_T, pt(AC_DELT, [0.5, 0.0, 0.5]), skins=skins([AC_DELT]))
+BACK_STEP = step([PS_DELT], view(BACK_YAW, 5), "ext", BACK_T, pt(PS_DELT, [0.5, 1.0, 0.5]), skins=skins([PS_DELT]))
 # all 3, counted front, middle, back (183/189's count: the one being counted brightest, the ones before settle to 0.35),
 # from the right side, where the three make the triangle the name comes from
-ALL3_STEP = step(DELTS, view(80, 5), None, None, pt(AC_DELT, [0.5, 0.0, 0.5]), [], no_cell=True)
+ALL3_T = [(0, 50), (0.9, 65), (1.6, 60), (3.0, 35), (4.6, 55), (6.2, 35), (7.8, 50), (END, 50)]  # the arm held out
+# to the side, rising and settling slowly the whole step (when all its fibres contract together the deltoid is the prime
+# mover of abduction, Wikipedia): the hook's first shot opens mid-lift, and with the arm never hanging the shoulder can
+# sit near the middle of the frame, clear of the captions
+ALL3_STEP = step(DELTS, view(ALL3_YAW, 5), "abd", ALL3_T, pt(AC_DELT, [0.0, 0.5, 0.5]), skins=skins(DELTS),
+                 no_cell=True)
 COUNT = {CL_DELT: 0.55, AC_DELT: 0.85, PS_DELT: 1.2}  # each name's time in the line ("L1+x")
-ALL3_SETTLE = 0.35
+ALL3_SETTLE = 0.35  # (183/189's count, turned round: all three stay lit, and while one is named the other two settle
+# lighter, so the hook's first shot (the step's opening) is all three at full)
 _g = ALL3_STEP["organ"]["glow"][0]
-_order = list(COUNT.items())
+_names = list(COUNT.items())
 ALL3_STEP["organ"]["glow"] = []
-for _i, (_m, _t) in enumerate(_order):
-    _nxt = _order[_i + 1][1] if _i + 1 < len(_order) else None
-    _k = [[0, 0.9], [0.4, 0.9], [0.6, 0.1], [f"L1+{_t:.2f}", 0.1], [f"L1+{_t + 0.3:.2f}", 0.9]]  # (all lit at the
-    # opening: the hook plays it)
-    if _nxt is not None:
-        _k += [[f"L1+{_nxt:.2f}", 0.9], [f"L1+{_nxt + 0.3:.2f}", ALL3_SETTLE]]
-    _k += [["L1+1.6", _k[-1][1]], ["L1+1.8", 0.9], [60, 0.9]]  # (all three up together once counted)
+for _m, _ in _names:
+    _k = [[0, 0.9]]
+    for _o, _t in _names:
+        _v = 0.9 if _o == _m else ALL3_SETTLE
+        _k += [[f"L1+{_t - 0.15:.2f}", _k[-1][1]], [f"L1+{_t + 0.1:.2f}", _v]]
+    _k += [["L1+1.6", _k[-1][1]], ["L1+1.85", 0.9], [60, 0.9]]  # (all three up together once counted)
     ALL3_STEP["organ"]["glow"].append({**_g, "parts": [_m], "keys": _k})
-ALL3_TAGS = [(CL_DELT, "1", [0.5, 0.0, 0.6], [8, 0], 930), (AC_DELT, "2", [0.5, 0.0, 0.5], [8, 0], 930),
-             (PS_DELT, "3", [0.5, 1.0, 0.5], [8, 0], 930)]  # (column tags, as 183-190)
+ALL3_TAGS = [(CL_DELT, "1", [0.3, 0.0, 0.7], [8, 0], 930), (AC_DELT, "2", [0.0, 0.4, 0.5], [8, 0], 930),
+             (PS_DELT, "3", [0.0, 0.85, 0.35], [8, 0], 930)]  # (on each part's face toward the camera, from 60:
+# the front and the outer side, top to bottom so the column lines don't cross, pointer_check run 3)  # (column tags, as 183-190)
 ALL3_STEP["organ"]["notes"] = [{"text": n, "when": [f"L1+{COUNT[m]:.2f}", "END"], "pins": [pt(m, a)],
                                 "place": [540, 900], "color": [255, 255, 255], "style": "tag", "offset": off,
                                 "column": col} for m, n, a, off, col in ALL3_TAGS]
 
 SHOWS = {"front": FRONT_STEP, "middle": MID_STEP, "back": BACK_STEP, "all3": ALL3_STEP}
-CAMS = {"front": (0.42, 0, (-0.17, 0.0, 1.26)), "middle": (0.42, 0, (-0.15, 0.03, 1.26)),
-        "back": (0.42, 0, (-0.17, 0.04, 1.26)), "all3": (0.42, 0, (-0.17, 0.02, 1.26))}
+CAMS = {"front": (0.9, FRONT_YAW - FRONT_CELL_YAW, aside((-0.17, 0.0, 1.30), FRONT_YAW, 0.0)),
+        "middle": (1.0, 0, aside((-0.15, 0.03, 1.285), MID_YAW, -0.06)),
+        "back": (1.3, 0, aside((-0.17, 0.04, 1.28), BACK_YAW, 0.0)),
+        "all3": (1.1, 0, aside((-0.17, 0.02, 1.3), ALL3_YAW, 0.02))}  # (each hanging arm beside the captions:
+# pointer_check fails a bone behind a step caption, the 182 review; the front views' arm down the left edge, the back
+# view's down the right)
 for _n, (_z, _t, _p) in CAMS.items():
     SHOWS[_n]["steady_cam"] = {"zoom": _z, "turn": _t, "focus": xyz(_p)}
     SHOWS[_n]["focus"] = xyz(_p)
+# the hook montage repeats each step's framing (190's formula: the hook's push runs 1.08 to 0.96 of zoom 0.8)
+HOOK_SMALL = 1.08 / (0.8 * 1.02)
+HOOK_FIT = {"all3": (0.62, 0.14), "front": (0.85, 0.1), "middle": (1.1, 0.07), "back": (1.1, 0.07)}  # (size, drop)
+FLASH_WINDOW = {"all3": [0.0, 0.45], "front": [1.0, 1.9], "middle": [0.6, 1.5], "back": [0.6, 1.5]}  # (mid-move)
+for _n, (_k, _d) in HOOK_FIT.items():
+    SHOWS[_n].update(flash_zoom=round(CAMS[_n][0] * HOOK_SMALL * _k, 3), flash_drop=_d, flash_window=FLASH_WINDOW[_n])
 # the "where it starts / where it ends" lines: a slow push-in on that end (the main tab's rule: a push-in or a highlight
 # on lines about where a part runs), then back out for the next rep
-SHOWS["front"]["steady_cam"]["push"] = [{"t": ["L3", "L3+1.2"], "zoom": 0.32, "focus": pt(CL_DELT, [0.5, 0.5, 0.9])},
-                                        {"t": ["L4", "L4+0.6"], "zoom": 0.42, "focus": xyz(CAMS["front"][2])}]
-SHOWS["all3"]["steady_cam"]["push"] = [{"t": ["L2", "L2+1.6"], "zoom": 0.32, "focus": pt(AC_DELT, [0.5, 0.5, 0.2])},
-                                       {"t": ["L3", "L3+2.4"], "zoom": 0.42, "focus": xyz(CAMS["all3"][2])}]
+SHOWS["front"]["steady_cam"]["push"] = [{"t": ["L3", "L3+1.0"], "zoom": round(CAMS["front"][0] * 0.78, 3),
+                                         "focus": xyz(np.array(CAMS["front"][2]) + [0, 0, 0.04])},  # (in on the steady focus: aimed at
+# the collarbone end, the frame slid and the forearm ran behind the caption, pointer_check run 1)
+                                        {"t": ["L3+1.1", "L3+1.7"], "zoom": CAMS["front"][0], "focus": xyz(CAMS["front"][2])}]  # (back out
+# before the arm comes down at 5.6 s: pushed in, the hanging arm bone reached the caption, pointer_check run 4)
+SHOWS["all3"]["steady_cam"]["push"] = [{"t": ["L2", "L2+1.6"], "zoom": 0.8, "focus": pt(AC_DELT, [0.5, 0.5, 0.2])},
+                                       {"t": ["L3", "L3+2.4"], "zoom": 1.1, "focus": xyz(CAMS["all3"][2])}]  # (a turn to the side swept
+# the arm through the caption, pointer_check run 1; the arm keeps moving through the line)
 # the closing grid's cells (the 188-190 study sheet: every part large and about the same size in its cell, no cell edge
 # through a bone): each cell is its step's view at rest (a time after every rep ends, before END), framed on the part,
 # only the bone it starts on and the arm bone cut short below where the part ends (a "swap" at a time the step never
 # reaches, so only the cell uses it). The picture is cropped to what shows (chart_pic), so the part is made large by
 # hiding bones, not by a tight camera
 CELL_T = 16.5
-_TRUNKB = [*STERNUM, *RIBS, *SPINE]
+_TRUNKB = [*STERNUM, *CART, *RIBS, *SPINE]
 CELLS = {  # step: (zoom, focus, hidden, arm bone cut at height z)
-    "front": (0.5, pt(CL_DELT, [0.5, 0.5, 0.5]), [*FOREARM, *_TRUNKB, SCAP], 1.2),
-    "middle": (0.5, pt(AC_DELT, [0.5, 0.5, 0.5]), [*FOREARM, *_TRUNKB, CLAV], 1.2),
-    "back": (0.5, pt(PS_DELT, [0.5, 0.5, 0.5]), [*FOREARM, *_TRUNKB, CLAV], 1.2),
+    "front": (0.5, pt(CL_DELT, [0.5, 0.5, 0.5]), [*FOREARM, *_TRUNKB, SCAP], 1.25),
+    "middle": (0.5, pt(AC_DELT, [0.5, 0.5, 0.5]), [*FOREARM, *_TRUNKB, CLAV], 1.22),
+    "back": (0.5, pt(PS_DELT, [0.5, 0.5, 0.5]), [*FOREARM, *_TRUNKB, CLAV], 1.1),
 }
 for _n, (_z, _p, _hide, _cut) in CELLS.items():
     _parts = set(SHOWS[_n]["parts"])
@@ -141,8 +202,8 @@ LINES = {
     "front": [f"{nth(1)}, raise your arm up in front of you.", f"That's the front part of your {PH['delt']}.",
               "It starts on your collarbone.", "It lifts your arm forward, with help from your chest."],
     "middle": [f"{nth(2)}, raise your arm out to the side.", "That's the middle part, on top of your shoulder.",
-               "A small cuff muscle helps start the lift. Then this part does most of it."],
-    "back": [f"{nth(3)}, now swing your arm back behind you.", "That's the back part, from the ridge of your shoulder blade.",
+               "A small cuff muscle helps start the lift, and this part does most of it."],
+    "back": [f"{nth(3)}, pull your elbow back behind you.", "That's the back part, from the ridge of your shoulder blade.",
              "It helps your lats pull your arm back, like rowing."],
     "all3": ["All 3: front, middle, back.", "They all pull on one spot, about halfway down your arm bone.",
              "[Deltoid](dˈɛltɔɪd) is named for delta, the triangle-shaped Greek letter."],
@@ -150,11 +211,11 @@ LINES = {
 CHART = {  # (chart_lead, as 181-190): the part big in amber, its job, where it starts
     "front": ["1/3 FRONT DELTOID", "FRONT", "Raises your arm forward", "Anterior (from the collarbone)"],
     "middle": ["2/3 MIDDLE DELTOID", "MIDDLE", "Raises your arm to the side", "Lateral (top of the shoulder)"],
-    "back": ["3/3 BACK DELTOID", "BACK", "Pulls your arm back", "Posterior (blade's ridge)"],
+    "back": ["3/3 BACK DELTOID", "BACK", "Pulls your arm back", "Posterior (blade's spine)"],
     "all3": ["ALL 3", "ALL 3", "One muscle, 3 jobs"],  # ("no_cell": not in the grid)
 }
 PLACES = {k: [[150, 410], 1] for k in SHOWS}
-TAILS = {"front": 0.6, "middle": 0.8, "back": 1.2, "all3": 0.5}  # (each step's last rep finishes and holds before the cut)
+TAILS = {"front": 0.8, "middle": 0.8, "back": 1.2, "all3": 0.5}  # (each step's last rep finishes and holds before the cut)
 WHY = ("Kenhub, the deltoid muscle: clavicular, acromial and scapular spinal parts, from the lateral third of the "
        "clavicle, the acromion and the spine of the scapula, inserting on the deltoid tuberosity about halfway down the "
        "lateral humerus; the clavicular fibres flex the arm with pectoralis major, the acromial part is the principal "
@@ -179,8 +240,8 @@ ITEM = {
     "hook_title": "TRY THE 3 PARTS OF YOUR DELTOID", "hook_title_rows": 2,
     "hook_speed": 1.22,
     "intro": "Here are the 3 parts of your deltoid.", "skip_intro": True,
-    "flash": ["middle", "front", "back", "all3"], "flash_close": True, "hook_cuts": True,
-    "flash_mystery": ["middle", "front", "back"], "caption_phrases": True,
+    "flash": ["all3", "front", "middle", "back"], "flash_close": True, "hook_cuts": True,
+    "flash_mystery": ["front", "middle", "back"], "caption_phrases": True,
     "hook_marks": False,
     "chart_lead": True, "chart_lead_fit": True, "chart_lead_even": True, "chart_low_centred": True,
     "chart_lead_rank": [6, 10], "chart_rows": [2, 1],
