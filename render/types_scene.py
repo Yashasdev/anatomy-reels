@@ -487,6 +487,8 @@ def sample(keys, t):
 #   "flash_window": [t0, t1]: in the hook montage, play this stretch of the type's timeline (fmt-types-12)
 #   "flash_zoom": z, "flash_drop": f: in a "flash_close" hook montage, this show's shot z times wider and its focus f of
 #       the frame's height lower, so the moving part clears the big hook title (fmt-types-182); the step shot is as before
+#   "flash_turn": deg (opt-in, Dec 31, fmt-types-195): in a "flash_close" hook montage, the assembly turned deg about the
+#       vertical, as a "steady_cam" "turn" turns the step, so the hook's flash shows the step's own view; unset, 0 as before
 #   "steady_cam": {"zoom", "turn", "focus"}: the step's shot keeps one framing throughout (the "steady cam" block)
 KINDS.update({
     "disc": ((0.70, 0.80, 0.88), 0.35, 0.3),     # intervertebral disc: pale blue-white, like the menisci
@@ -7199,10 +7201,12 @@ for seg in TL:
             for k in range(fa, fb):
                 pins[k] = {"show": n, "small": True}
                 cams[k] = look(Vector((0, 0, 0)), WIDE_D * (1.02 - 0.04 * (k - a) / max(1, b - a)))
+                ft = math.radians(sh.s.get("flash_turn", 0.0)) if seg.get("close") else 0.0
                 if seg.get("close"):  # framed on the injury itself, pushing in (fmt-types-14)
                     d = WIDE_D * sh.zoom * sh.s.get("flash_zoom", 1.0) * (1.08 - 0.12 * (k - fa) / max(1, fb - fa))
-                    cams[k] = look(aim(world_focus(sh), d, oy=0.07 - sh.s.get("flash_drop", 0.0)), d)
-                pivots[k] = 0.0
+                    fp = Matrix.Rotation(ft, 4, "Z") @ world_focus(sh) if ft else world_focus(sh)
+                    cams[k] = look(aim(fp, d, oy=0.07 - sh.s.get("flash_drop", 0.0)), d)
+                pivots[k] = ft
     elif seg["kind"] == "intro" and seg.get("hook") and HOOK_RUN:  # fmt-types-181: the hook's one shot plays on, its
         n, sh, ev, sp = HOOK_RUN                                       # camera still easing in, under the intro line
         act(sh, a, b, ev, speed=sp)
