@@ -337,6 +337,8 @@ def test_render_order_lets_later_jobs_jump_ahead(monkeypatch):
                {"id": "fmt-types-133", "kind": "types"}]
     assert studio.next_job(waiting, 5.0, {"deepdive": 9.0})["id"] == "fmt-types-133"
     assert studio.next_job(waiting[:2], 5.0, {"deepdive": 9.0})["id"] == "fmt-types-128"
+    value = {"id": "fmt-types-134", "kind": "types", "value": True}
+    assert studio.next_job([value, *waiting], 5.0, {"deepdive": 9.0})["id"] == "fmt-types-133"  # the list beats value videos
 
 
 def test_the_3_a_day_test_is_one_switch(monkeypatch):
