@@ -425,3 +425,41 @@ def test_a_pinned_video_that_landed_is_never_swapped_back_out(monkeypatch):
     monkeypatch.setattr(studio, "dispatch", lambda pairs: (sent.extend(pairs), False)[1])
     studio.promote_pass({}, now=datetime(2030, 1, 1, tzinfo=timezone.utc))
     assert slot not in {s for s, _ in sent}, sent
+
+
+def test_a_render_waits_for_enough_power(monkeypatch):
+    """Dec 31, 2026: the Mac was unplugged at 21% with a job waiting; the queue would have run it flat."""
+    def at(unplugged, level):
+        monkeypatch.setattr(studio, "on_battery", lambda: unplugged)
+        monkeypatch.setattr(studio, "charge", lambda: level)
+        return bool(studio.power_wait()), bool(studio.power_wait(running=True))
+    assert [at(True, n) for n in (60, 59, 40, 39)] == [(False, False), (True, False), (True, False), (True, True)]
+    assert [at(False, n) for n in (40, 39, 2)] == [(False, False), (True, False), (True, False)]  # plugged in: never pauses
+    assert at(False, None) == (False, False)  # no battery at all
+
+
+def test_a_low_battery_pauses_a_running_render_and_lets_the_mac_sleep(monkeypatch, tmp_path):
+    calls, waits = [], iter(["on battery at 39%", None])
+
+    class P:
+        pid, returncode, n = 7, 0, 0
+
+        def __init__(self, cmd, **k):
+            self.name = cmd[0]
+            calls.append(f"start {self.name}")
+
+        def poll(self):
+            self.n += 1
+            return None if self.n <= 2 else 0
+
+        def terminate(self):
+            calls.append(f"end {self.name}")
+
+        def wait(self, timeout=None):
+            return 0
+    monkeypatch.setattr(studio.subprocess, "Popen", P)
+    monkeypatch.setattr(studio.os, "killpg", lambda pid, sig: calls.append(sig.name))
+    monkeypatch.setattr(studio.time, "sleep", lambda s: None)
+    monkeypatch.setattr(studio, "power_wait", lambda running=False: next(waits))
+    assert studio.run_paused_on_battery(["render"], tmp_path, {}, None) == 0
+    assert calls == ["start render", "start caffeinate", "SIGSTOP", "end caffeinate", "SIGCONT", "start caffeinate"]

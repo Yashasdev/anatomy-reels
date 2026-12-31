@@ -29,7 +29,8 @@ Stock is counted in days: ready videos (published, not posted or queued, not on 
 
 ## The queue's rules (anatomy/studio.py)
 
-- One render at a time, on AC power only (a render is paused on battery), never alongside another Blender, Remotion
+- One render at a time. It starts with at least 60% battery, or 40% when plugged in, and pauses if the Mac is unplugged under 40%
+  (config `studio.min_charge`; Main, Dec 31, 2026), so jobs can simply wait in the queue for power. Never alongside another Blender, Remotion
   or Manim job, Blender on 4 threads, 2 minutes of cool-down between renders, and no render with under 4 GB free.
 - Each job renders from a temporary checkout of the writer's commit, so `~/anatomy-reels` (and other chats' work)
   is never touched. Temporary frames are deleted after every job; no 3D cache is kept.
@@ -78,7 +79,7 @@ stock with its DENS label on the wrong bone, and a look at everything pinned for
 - `python -m anatomy.cleared list` shows what waits, soonest post first. `sheet ID [SECONDS]` makes frames to look at (no
   Blender). Look at each label's dot at full size, also **while the view turns or zooms**: a dot can slide onto a neighbour
   or behind the bone. For Types videos also read `~/.anatomy-studio/checks/pointer/ID.txt`, which the queue fills in by
-  itself (on AC power or with at least half a battery, soonest post first). That Blender check can't see loose markers
+  itself (with at least half a battery, or 40% on the charger, soonest post first). That Blender check can't see loose markers
   ("Landmark" blobs) or the yellow label's own line, so a clean report alone is not enough.
 - Then `ok ID "what was checked, small flaws"`, which also takes off that hold, or `block ID "what is wrong"`. A label on the
   wrong structure blocks the video; a small overlap or graze is noted and doesn't.
