@@ -77,9 +77,12 @@ POINTER.pop("blobs", None)
 POINTER["tears"] = [{"part": "Hip bone.r", "at": pt("Hip bone.r", [0.0, 0.3, 0.82]), "normal": [0, -0.7, 1], "jagged": 0.0002,
                      "seed": 5, "gap": 0.0, "delay": 60.0, "chips": 0, "show_from": 0.0, "hurt_at": CREST_MID}]
 POINTER["hurt"] = ["Hip bone.r"]
-POINTER.update({"steady_cam": {"zoom": 0.42, "focus": pt("Hip bone.r", [0.1, 0.4, 0.85])}, "clear_parts": [], "chart_t": 6.0})
+# seen from the side (85, not 60): the muted test read the old angle as "a shoe or a cup"
+POINTER.update({"orient": [0, 0, 85], "steady_cam": {"zoom": 0.6, "focus": pt("Hip bone.r", [0.1, 0.5, 0.72])}, "clear_parts": [], "chart_t": 6.0})
 
 GROIN["tears"][0].update({"delay": 6.7, "at": pt("Adductor longus.r", [0.6, 0.3, 0.93])})  # on "can often tear up high",
+GROIN["parts"] = [p for p in GROIN["parts"] if p != "Gracilis muscle.r"]  # never named; the muted test asked what it was
+GROIN.pop("ghost", None)
 GROIN["pin"] = pt("Adductor longus.r", [0.6, 0.2, 0.93])  # at the top, next to the pubic bone (stock tab's review)
 GROIN.update({"steady_cam": {"zoom": 0.55, "focus": pt("Adductor longus.r", [0.5, 0.5, 0.92])},
               "clear_parts": ["Hip bone.r"], "chart_t": 7.5})  # the muscle may run behind the captions, or the shot goes wide
