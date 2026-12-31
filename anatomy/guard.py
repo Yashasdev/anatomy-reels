@@ -378,7 +378,7 @@ def status() -> int:
         for s in ("instagram", "tiktok"):
             for a in AGES:
                 if n := r.get(s, {}).get(a):
-                    print(f"{i} {s} at {n['age_hours']} h: " + ", ".join(f"{k} {n[k]}" for k in ("views", "averageTimeWatched", "shares", "saves", "comments") if k in n))
+                    print(f"{i} {s}, as it was at {n['numbers_age_hours']} h (read at {n['age_hours']} h): " + ", ".join(f"{k} {n[k]}" for k in ("views", "averageTimeWatched", "shares", "saves", "comments") if k in n))
     return 0
 
 
