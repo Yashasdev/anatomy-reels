@@ -132,7 +132,7 @@ MID_STEP = step([AC_DELT], view(MID_YAW, 5), "abd", MID_T, pt(AC_DELT, [0.5, 0.0
 BACK_STEP = step([PS_DELT], view(BACK_CELL_YAW, 5), "ext", BACK_T, pt(PS_DELT, [0.5, 1.0, 0.5]), skins=skins([PS_DELT]), trunk=SIDE_TRUNK)
 # all 3, counted front, middle, back (183/189's count: the one being counted brightest, the ones before settle to 0.35),
 # from the right side, where the three make the triangle the name comes from
-ALL3_T = [(0, 50), (0.9, 65), (1.6, 60), (3.0, 35), (4.6, 55), (6.2, 35), (7.8, 50), (END, 50)]  # the arm held out
+ALL3_T = [(0, 50), (0.45, 56), (1.4, 30), (3.0, 24), (4.6, 40), (6.2, 26), (7.8, 36), (END, 36)]  # the arm held out
 # to the side, rising and settling slowly the whole step (when all its fibres contract together the deltoid is the prime
 # mover of abduction, Wikipedia): the hook's first shot opens mid-lift, and with the arm never hanging the shoulder can
 # sit near the middle of the frame, clear of the captions
@@ -151,16 +151,17 @@ for _m, _ in _names:
         _k += [[f"L1+{_t - 0.15:.2f}", _k[-1][1]], [f"L1+{_t + 0.1:.2f}", _v]]
     _k += [["L1+1.6", _k[-1][1]], ["L1+1.85", 0.9], [60, 0.9]]  # (all three up together once counted)
     ALL3_STEP["organ"]["glow"].append({**_g, "parts": [_m], "keys": _k})
-ALL3_TAGS = [(CL_DELT, "1", [0.3, 0.0, 0.7], [8, 0], 930), (AC_DELT, "2", [0.0, 0.4, 0.5], [8, 0], 930),
-             (PS_DELT, "3", [0.0, 0.85, 0.35], [8, 0], 930)]  # (on each part's face toward the camera, from 60:
-# the front and the outer side, top to bottom so the column lines don't cross, pointer_check run 3)  # (column tags, as 183-190)
+ALL3_TAGS = [(CL_DELT, "1", [0.3, 0.3, 0.55], [14, 0], 720), (AC_DELT, "2", [0.0, 0.5, 0.97], [0, -120], 430),
+             (PS_DELT, "3", [0.3, 0.6, 0.6], [-14, 0], 230)]  # each number beside the muscle with a short hairline that
+# ends on its own band's outer face, seen from the side (main tab, Dec 31: the long column lines ran across the ribs;
+# muted rounds 4-5: numbers without lines read as marking the bone at the muscle's edge)
 ALL3_STEP["organ"]["notes"] = [{"text": n, "when": [f"L1+{COUNT[m]:.2f}", "END"], "pins": [pt(m, a)],
                                 "place": [540, 900], "color": [255, 255, 255], "style": "tag", "offset": off,
                                 "column": col} for m, n, a, off, col in ALL3_TAGS]
 
 SHOWS = {"front": FRONT_STEP, "middle": MID_STEP, "back": BACK_STEP, "all3": ALL3_STEP}
 CAMS = {"front": (1.0, FRONT_YAW - FRONT_CELL_YAW, (-0.17, -0.07, 1.29)),
-        "middle": (1.0, 0, aside((-0.15, 0.03, 1.285), MID_YAW, -0.06)),
+        "middle": (1.4, 0, aside((-0.15, 0.03, 1.285), MID_YAW, 0.11)),
         "back": (1.35, BACK_YAW - BACK_CELL_YAW, (-0.17, 0.09, 1.29)),
         "all3": (1.1, 0, aside((-0.17, 0.02, 1.3), ALL3_YAW, 0.02))}  # (each hanging arm beside the captions:
 # pointer_check fails a bone behind a step caption, the 182 review; the front views' arm down the left edge, the back
@@ -183,8 +184,13 @@ SHOWS["front"]["steady_cam"]["push"] = [{"t": ["L3", "L3+1.0"], "zoom": round(CA
 # the collarbone end, the frame slid and the forearm ran behind the caption, pointer_check run 1)
                                         {"t": ["L3+1.1", "L3+1.7"], "zoom": CAMS["front"][0], "focus": xyz(CAMS["front"][2])}]  # (back out
 # before the arm comes down at 5.6 s: pushed in, the hanging arm bone reached the caption, pointer_check run 4)
-SHOWS["all3"]["steady_cam"]["push"] = [{"t": ["L2", "L2+1.6"], "zoom": 0.8, "focus": pt(AC_DELT, [0.5, 0.5, 0.2])},
-                                       {"t": ["L3", "L3+2.4"], "zoom": 1.1, "focus": xyz(CAMS["all3"][2])}]  # (a turn to the side swept
+ALL3_TURN = 24  # (from L1+0.2, after the hook's window, the view swings on to the side, so the back part shows when
+# "back" and its 3 come in: muted round 4, all 3 helpers read the 3 as "the outer side" from 66)
+SHOWS["all3"]["steady_cam"]["push"] = [{"t": ["L1+0.2", "L1+1.1"], "turn": ALL3_TURN},
+                                       {"t": ["L2", "L2+1.6"], "zoom": 0.95, "focus": pt(AC_DELT, [0.5, 0.5, 0.2]),
+                                        "turn": ALL3_TURN},
+                                       {"t": ["L3", "L3+2.4"], "zoom": 1.1, "focus": xyz(CAMS["all3"][2]),
+                                        "turn": ALL3_TURN}]  # (a turn to the side swept
 # the arm through the caption, pointer_check run 1; the arm keeps moving through the line)
 # the closing grid's cells (the 188-190 study sheet: every part large and about the same size in its cell, no cell edge
 # through a bone): each cell is its step's view at rest (a time after every rep ends, before END), framed on the part,
@@ -233,7 +239,9 @@ WHY = ("Kenhub, the deltoid muscle: clavicular, acromial and scapular spinal par
 SOURCES = ["https://www.kenhub.com/en/library/anatomy/the-deltoid-muscle",
            "https://en.wikipedia.org/wiki/Deltoid_muscle",
            "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-           "https://www.kenhub.com/en/library/anatomy/supraspinatus-muscle"]
+           "https://www.kenhub.com/en/library/anatomy/supraspinatus-muscle",
+           "https://www.cdc.gov/flu/hcp/vax-summary/vaccine-dosage-admin.html",
+           "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-6-vaccine-administration.html"]
 SEND = "Send this to the friend whose shoulder day is all front raises 🏋️"
 ITEM = {
     "id": "fmt-types-195", "scene": "parts",
@@ -243,7 +251,7 @@ ITEM = {
            "closing grid is the save sheet.",
     "title": "Try the 3 parts of your shoulder muscle, and feel what each one does",
     "question": "Which part could you feel the most?",
-    "hook": "Your deltoid has 3 parts. Each one moves your arm a different way. Try each.",
+    "hook": "The muscle your flu shot usually goes in has 3 parts. Try each one.",
     "hook_title": "TRY THE 3 PARTS OF YOUR DELTOID", "hook_title_rows": 2,
     "hook_speed": 1.22,
     "intro": "Here are the 3 parts of your deltoid.", "skip_intro": True,
@@ -260,9 +268,11 @@ ITEM = {
     "hashtags": ["#anatomy", "#anatomyandphysiology", "#shoulderday", "#physicaltherapy", "#nursingstudent"],
     "sources": SOURCES, "credit": CREDIT,
     "send": SEND, "music": "lofi-3",
-    "caption_first": "Your deltoid has 3 parts. Each one moves your arm a different way. Try each 💪",
+    "caption_first": "The muscle your flu shot usually goes in has 3 parts. Try each one 💪",
     "caption_second": "The front part raises your arm forward, the middle part raises it out to the side, and the back "
-                      "part helps pull it back. From Kenhub, OpenStax A&P 11.5 and Wikipedia.",
+                      "part helps pull it back. A small cuff muscle helps start the side lift, and the middle part does most "
+                      "of it. For adults the upper arm's deltoid is the usual site for a flu shot (CDC). From the CDC, "
+                      "Kenhub, OpenStax A&P 11.5 and Wikipedia.",
     "quick_cuts": True,
     **TAIL, "line_gap": 0.4, "outro_seconds": 0.0, "end_seconds": 2.6}  # (46-50 s with slower beats, not a
 # longer grid: the main tab's rule)
