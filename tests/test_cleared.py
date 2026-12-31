@@ -180,3 +180,15 @@ def test_a_check_that_never_ends_is_reported_once_and_checks_can_be_paused(mac, 
     cleared.pointer_checks()
     assert tried == ["fmt-types-1", "fmt-types-2"] and len(killed) == 2
     assert "didn't run to the end" in cleared.report("fmt-types-1").read_text()
+
+
+def test_the_look_is_at_full_size_and_asks_for_the_exact_spot(mac, monkeypatch, capsys):
+    cmds = []
+    monkeypatch.setattr(cleared, "download", lambda vid, folder: "v.mp4")
+    monkeypatch.setattr(studio, "ffmpeg", lambda: "ffmpeg")
+    monkeypatch.setattr(cleared.subprocess, "run", lambda cmd, **k: cmds.append(cmd))
+    assert cleared.main(["zoom", "fmt-types-1", "19.5:700:900", "20:1070:10"]) == 0
+    assert [c[c.index("-vf") + 1].split(",")[0] for c in cmds] == ["crop=480:480:460:660", "crop=480:480:600:0"]  # never past an edge
+    assert "exact spot" in capsys.readouterr().out
+    assert cleared.main(["sheet", "fmt-types-1"]) == 0 and "scale=540" in " ".join(cmds[-1])
+    assert "exact spot" in capsys.readouterr().out
