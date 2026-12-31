@@ -612,6 +612,37 @@ def read_queued(now: datetime | None = None) -> int:
     return 1 if bad else 0
 
 
+def check_posts() -> int:
+    """For the Mac's post check (anatomy/guard.py): Buffer's facts about the posts of the videos in ONLY, past or to come,
+    in out/post-check.json. Judges nothing and changes nothing."""
+    from . import buffer
+    ids = {i.strip() for i in os.environ.get("ONLY", "").split(",") if i.strip()}
+    todo = [(h, service, pid) for h in history() if h["id"] in ids for service, pid in h["buffer"].items()]
+    posts = buffer.read_posts([pid for _, _, pid in todo]) if todo else {}
+    now, out = datetime.now(ZoneInfo("UTC")), {}
+
+    def caption_ok(h: dict, p: dict) -> bool | None:
+        if datetime.fromisoformat(h["slot"]) <= now:
+            return None
+        try:
+            return (p.get("text") or "").strip() == caption(queued_question(h)).strip()
+        except (Exception, SystemExit) as e:  # noqa: BLE001 - the video's own text can't be read: not known, not wrong
+            print(f"{h['id']}: no caption to compare ({e})")
+            return None
+
+    for h, service, pid in todo:
+        p = posts.get(pid)
+        out[pid] = p and {"id": h["id"], "service": service, **{k: p.get(k) for k in ("status", "dueAt", "sentAt", "externalLink", "metricsUpdatedAt")},
+                          "video": next((a.get("source") for a in p.get("assets") or []), None),
+                          "caption_ok": caption_ok(h, p),
+                          "metrics": {m["type"]: m["value"] for m in p.get("metrics") or []}}
+    (ROOT / "out").mkdir(exist_ok=True)
+    (ROOT / "out" / "post-check.json").write_text(json.dumps(
+        {"token": os.environ.get("TOKEN", ""), "checked_at": now.isoformat(), "posts": out}, indent=1) + "\n")
+    print(f"{len(out)} posts read")
+    return 0
+
+
 def promotions(spec: str) -> list[tuple[str, str]]:
     """PROMOTE="2026-11-14 12:30=fmt-types-02; 2026-11-14 16:00=fmt-types-03": queued slots (Eastern) and the
     series video each should post instead."""
@@ -779,6 +810,8 @@ def main() -> int:
         return render_queued(sys.argv[2])
     if action == "swap-queued":
         return swap_queued()
+    if action == "check-posts":
+        return check_posts()
     if action == "read-queued":
         return read_queued()
     if action == "recaption":

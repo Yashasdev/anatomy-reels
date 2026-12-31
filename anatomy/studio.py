@@ -1085,6 +1085,9 @@ def run() -> int:
         except Exception as e:  # GitHub unreachable: still render, promote next time
             log(f"couldn't read GitHub for the stock check: {e}")
         veto_pass(state)
+        from . import guard, shorts
+        if any(j["status"] == "waiting" for j in jobs()):
+            guard.run()  # a render can hold this pass for over an hour, so look at the posts first; it never raises
         with Lock(wait=False) as held:
             if held is None:
                 log("the writer's stills (or another render) hold the Blender lock; no render this pass")
@@ -1094,9 +1097,9 @@ def run() -> int:
             promote_pass(state)
         except Exception as e:
             log(f"promote pass failed: {e}")
-        from . import shorts  # last, so the Short is the slot's final pick; it never raises
-        shorts.daily(state)
+        shorts.daily(state)  # after the promotions, so the Short is the slot's final pick; it never raises
         shorts.views(state)  # once a day: how the Shorts already out are doing
+        guard.run()  # are the next day's posts right, and did the last ones go out?
     finally:
         save_state(state)
     return 0

@@ -68,6 +68,17 @@ at all now (config `platform_slots.youtube` is empty; keep it empty, or a Short 
   Tracker merges them into `metrics.json` (keys `yt-<YouTube id>`). Only the Tracker writes `metrics.json`; never do it from the Mac.
 - Look: `python -m anatomy.shorts status`. Off: config `youtube_direct.enabled` false.
 
+## The post check (anatomy/guard.py, from Dec 30, 2026)
+
+Runs in every studio pass, so no chat has to be open. `python -m anatomy.guard` prints the latest results.
+
+- **Before a slot** (posts in the next 24 hours): the queued video is the pinned one and isn't waiting for Yashas; its file is an approved one (only for ids in settings `approved_sha`); it's on the right platforms; Buffer holds that file for that time. The 09:30 Short must be uploaded 2 hours before. From 8 PM the evening before, an empty slot is a problem too.
+- **After it**: it went out on Instagram and TikTok (a problem at once if Buffer reports an error, otherwise after an hour), and the Short is public.
+- **Buffer calls**: one request when a post is queued and one after its slot, through the `check-posts` workflow (GitHub has the key). It asks again only if the post changed or something was wrong, 6 times at most each side.
+- **Approved files**: settings `"approved_sha": {id: {"ok": [sha256, ...], "fallback": folder}}`. If the release holds another file for a pinned video, the copy in `fallback` goes back on the release, and into the queued post. So add a new version's sha to `ok` before publishing it.
+- **Texts Yashas** once per problem, in one sentence, if it lasts 75 minutes or the post is within 2 hours. Between 11 PM and 8 AM only for a post in the next 2 hours. A different caption is only noted. Six hours without a working check is a problem too.
+- **Files** in `~/.anatomy-studio`: `post-check.json` (every result with its time) and `readings.json` (Instagram and TikTok numbers of every studio video at about 24 and 72 hours, with `age_hours` when read and `numbers_age_hours` when Buffer last refreshed them; a missed reading stays missing).
+
 ## Anatomy Ace is a study and anatomy channel first (Yashas, Dec 11, 2026)
 
 - Never make a "re-ranked" video: a ranking reordered because of comments. (fmt-types-53, the re-ranked challenging
