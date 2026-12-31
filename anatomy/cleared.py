@@ -11,8 +11,8 @@ publishes every new render on hold ("hold_why": "unchecked") so GitHub's own dai
     python -m anatomy.cleared ok ID "what was checked, small flaws"
     python -m anatomy.cleared block ID "what is wrong"   # keeps it out; for good, also add it to settings "dont_post"
 
-The Blender part runs by itself in the studio pass (`pointer_checks`), pinned videos first, on AC power or with at least half a
-battery; reports in ~/.anatomy-studio/checks/pointer/ID.txt. It can't see a loose marker ("blobs") or the yellow label's own
+The Blender part runs by itself in the studio pass (`pointer_checks`), pinned videos first, with at least half a battery, or
+40% on the charger; reports in ~/.anatomy-studio/checks/pointer/ID.txt. It can't see a loose marker ("blobs") or the yellow label's own
 line, so a clean report alone never clears a video.
 """
 
@@ -29,7 +29,7 @@ from pathlib import Path
 
 from . import guard, series, stock, studio
 
-MIN_BATTERY = 50
+MIN_BATTERY, MIN_AC = 50, 40  # percent, unplugged and on the charger (Main, Dec 31, 2026: 40% on AC for every Blender job)
 BUDGET = 20 * 60  # seconds of Blender checks in one pass
 
 
@@ -103,7 +103,7 @@ def todo(shas: dict[str, str], hist: list[dict], indexes: dict[str, list[dict]],
 def power_ok(text: str | None = None) -> bool:
     text = text if text is not None else subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True).stdout
     level = re.search(r"(\d+)%", text)
-    return "Battery Power" not in text or bool(level) and int(level[1]) >= MIN_BATTERY
+    return not level or int(level[1]) >= (MIN_BATTERY if "Battery Power" in text else MIN_AC)
 
 
 def report(vid: str) -> Path:

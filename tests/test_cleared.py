@@ -136,7 +136,9 @@ def test_a_video_cleared_by_eye_still_gets_the_blender_check_and_its_flags_come_
 def test_how_much_power_is_enough(monkeypatch):
     battery = "Now drawing from 'Battery Power'\n -InternalBattery-0\t{}%; discharging"
     assert not cleared.power_ok(battery.format(49)) and cleared.power_ok(battery.format(50))
-    assert cleared.power_ok("Now drawing from 'AC Power'\n -InternalBattery-0\t12%; charging")
+    ac = "Now drawing from 'AC Power'\n -InternalBattery-0\t{}%; charging"
+    assert not cleared.power_ok(ac.format(39)) and cleared.power_ok(ac.format(40))
+    assert cleared.power_ok("Now drawing from 'AC Power'")  # a Mac without a battery
 
 
 def test_a_new_render_is_published_on_hold_until_checked_and_still_counts_as_stock(mac, tmp_path, monkeypatch):
