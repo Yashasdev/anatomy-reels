@@ -5225,7 +5225,7 @@
     "id": "fmt-types-160",
     "organ": null,
     "title": "Ask the Ace #3: 6 gymnastics injuries, and the anatomy behind each one",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-2000-fmt-types-160.mp4",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2026-12-31-2000-fmt-types-160-v1605.mp4",
     "video_seconds": 61.97,
     "buffer": {
       "instagram": "6b35665d0ddb17bb3e0de667",
@@ -5235,7 +5235,8 @@
     "format": "types",
     "music": "ambient-4",
     "promoted": "2026-12-30",
-    "replaced": "fmt-types-80"
+    "replaced": "fmt-types-80",
+    "rerendered": "2026-12-31"
   },
   {
     "slot": "2027-01-01T09:30:00-05:00",
