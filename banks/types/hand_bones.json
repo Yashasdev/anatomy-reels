@@ -6620,7 +6620,8 @@
     "label_place": [
      [480, 400],
      1
-    ]
+    ],
+    "label_until": "L2-0.1"
    },
    {
     "name": "palm",

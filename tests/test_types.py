@@ -2015,7 +2015,8 @@ def test_push_and_label_until_are_opt_in_and_used_only_by_179():
         if p:
             assert 0 <= p["t"][0] < p["t"][1] and 0.15 <= p["zoom"] <= t["show"]["zoom"] and "part" in p["focus"]
         if "label_until" in t:
-            assert types.story_time(t["label_until"], {"beats": [[0, 2], [2.5, 6], [6.2, 9]], "end": 10}) == 5.9
+            want = {"forearm": 5.9, "wrist": 2.4}[t["name"]]  # (wrist, Dec 30: gone before the thumb turns under its dot)
+            assert types.story_time(t["label_until"], {"beats": [[0, 2], [2.5, 6], [6.2, 9]], "end": 10}) == want
 
 
 def test_hook_cuts_and_steady_push_are_opt_in():
