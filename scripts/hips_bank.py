@@ -118,10 +118,54 @@ STRESS["tears"][0]["hurt_at"] = {"xyz": [round(_x + 0.02 / _n, 4), _y, round(_z 
 STRESS.update({"steady_cam": {"zoom": 0.35, "focus": NECK}, "clear_parts": ["Hip bone.r"], "chart_t": 8.5})
 
 HIP_JOINT = {"xyz": [-0.078, 0.006, 0.863]}
-DISLOC["moves"][0]["keys"] = [[0, 0, 0, 0], [4.4, 0, 0, 0, 0, 0, 0], [4.6, -20, 0, 12, 0, 0.028, 0.012],
-                              [9.0, -20, 0, 12, 0, 0.028, 0.012]]  # on "shoved out the back of its socket"
+DISLOC["moves"][0]["keys"] = [[0, 0, 0, 0], [1.42, 0, 0, 0, 0, 0, 0], [1.5, -2, 0, 0, 0, 0.003, 0], [1.75, 0, 0, 0, 0, 0, 0], [4.4, 0, 0, 0, 0, 0, 0], [4.6, -20, 0, 12, 0, 0.028, 0.012],
+                              [9.0, -20, 0, 12, 0, 0.028, 0.012]]  # a jolt on "Land hard", then "shoved out the back of its socket"
 DISLOC["impacts"] = [4.5]
 DISLOC.update({"steady_cam": {"zoom": 0.5, "focus": {"xyz": [-0.078, 0.02, 0.863]}}, "chart_t": 5.5})
+
+# Dec 31, Main: "one more fix round for the long still stretches and the two overlapping lines". Nothing on the model
+# stays still for more than about 4 s now: the soccer thigh kicks twice, the water skier's pelvis folds over a straight
+# leg before the tendon goes, and the other shots push in slowly. Voice, wording, facts and frame 0 are unchanged.
+def push(show, *steps):
+    show["steady_cam"]["push"] = [{"t": list(t), **to} for t, to in steps]
+
+
+push(POINTER, ((4.7, 10.2), {"zoom": 0.48}))  # after the jolt, through "a deep bruise"
+
+# "Kick or cut hard": the thigh swings back and out, then through, twice (- rx bends the hip, + ry takes the leg out);
+# the muscle is hooked from the pubic bone to the thigh bone, so it stretches with it. Back at rest before the tear.
+ADD = "Adductor longus.r"
+KICK, WIND, REST = [-32, -6, 0, 0, 0, 0], [12, 16, 0, 0, 0, 0], [0] * 6
+GROIN["moves"] = [{"parts": ["Femur.r"], "pivot": HIP_JOINT, "keys": [
+    [0, *REST], [0.55, *WIND], [0.95, *KICK], [1.6, *WIND], [2.0, *KICK], [2.9, *REST]]}]
+GROIN["spans"] = [{"part": ADD, "from": pt(ADD, [0.6, 0.3, 1.0], group=0), "to": pt(ADD, [0.4, 0.6, 0.0], group=1)}]
+push(GROIN, ((2.9, 8.8), {"zoom": 0.43}))  # onto the top of the muscle, where it tears
+
+# "can fold you forward ... your hip bends hard": the pelvis tips forward over the still, straight leg (+ rx), so the
+# sit bone climbs and pulls the hamstrings long; then their top end lets go and springs back down the thigh. The top
+# end is a group of its own (2, no parts): it follows the pelvis (1) until the tendon goes.
+HAM = ["Long head of biceps femoris muscle.r", "Semitendinosus muscle.r", "Semimembranosus muscle.r"]
+FOLD = [[0, *REST], [2.7, *REST], [4.6, 16, 0, 0, 0, 0, 0], [5.4, 18, 0, 0, 0, 0, 0], [7.2, 34, 0, 0, 0, 0, 0]]
+AVULSION["moves"] = [
+    {"parts": ["Hip bone.r"], "pivot": HIP_JOINT, "keys": FOLD},
+    {"parts": [], "pivot": HIP_JOINT, "keys": FOLD + [[8.15, 34, 0, 0, 0, 0, 0], [8.35, 8, 0, 0, 0, 0.004, -0.03],
+                                                      [9.8, 8, 0, 0, 0, 0.004, -0.03], [10.8, 9, 0, 0, 0, 0.002, -0.024]]}]
+AVULSION["spans"] = [{"part": m, "from": {"xyz": [-0.07, 0.055, 0.8], "group": 2}, "to": {"xyz": [-0.07, 0.03, 0.45], "group": 0}}
+                     for m in HAM]
+# (from behind the fold only looked like the bone getting shorter: the view swings round to the side with it)
+push(AVULSION, ((2.7, 7.2), {"turn": -45}), ((9.0, 13.6), {"turn": -30, "zoom": 0.42}))  # then "It often takes surgery"
+
+push(STRESS, ((7.5, 12.3), {"zoom": 0.28}))  # after the break, through "Pain in your hip"
+# after the ball is out, through "the blood supply": in and a little round, onto the ball and the empty socket
+push(DISLOC, ((4.8, 11.5), {"zoom": 0.45, "turn": -15, "focus": {"xyz": [-0.078, 0.022, 0.873]}}))
+DISLOC["pin"] = pt("Femur.r", [0.5, 0.14, 0.987])  # the ball's front edge, next to the label, so its line never crosses the ball
+
+# the two names that sat on the ANATOMY ACE mark (top left, down to y 300)
+for _t in HIP5:
+    if _t["name"] == "waterski":
+        _t["label_place"] = [[575, 440], -1]
+    if _t["name"] == "football":
+        _t["label_place"] = [[620, 345], 1]
 
 HIPS = ("top_hips", ranking(
     "fmt-types-196", "Top 5 sports hardest on your hips (our ranking)", "dangerous sports for your hips",
@@ -176,6 +220,7 @@ H["sources"] = [
 # emergency" the ball of the thigh bone is shoved out of its socket, with no tag. The dislocation 4 s after frame 1
 # (the third phrase), a thud as it goes; the last key at 5 s so the shot plays at real speed.
 HOOK_DIS = copy.deepcopy(DISLOC)
+HOOK_DIS["pin"] = pt("Femur.r", [0.6, 0.5, 0.97])  # as rendered before: frame 0 stays the same
 for _k in ("chart_t", "steady_cam"):
     HOOK_DIS.pop(_k, None)
 # Stock tab's review (Main: frame 0 matters most): a big red close-up of the ball coming out of its socket. The shot

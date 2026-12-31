@@ -2029,7 +2029,7 @@ def test_hook_cuts_and_steady_push_are_opt_in():
     assert all(q.get("quick_cuts") for q in ITEMS if q.get("hook_cuts") and q["id"] not in ("fmt-types-155", "fmt-types-196")), \
         "hook cuts go with quick cuts (155's fix: a sharp frame 0 and sharp hook cuts, its types still whip)"
     pushers = {q["id"] for q in PARTS_ITEMS for t in q["types"] if (t["show"].get("steady_cam") or {}).get("push")}
-    assert pushers <= {"fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-195", "fmt-types-155"}
+    assert pushers <= {"fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-195", "fmt-types-155", "fmt-types-196"}
     for q in PARTS_ITEMS:
         lines = [(Path("x"), 2.2)] * len(q["script"])
         segs, cues, _ = types.plan(q, lines)
