@@ -82,6 +82,10 @@ YAWN_LINES = [
 OPEN = 34.0  # degrees the jaw drops (the loop's)
 SLIDE = (-0.006, -0.003)  # the loop's slide of the jaw's hinge at full open
 PALATE_PIVOT = {"xyz": [0.0, -0.040, 1.548]}
+# the notes' pins (Dec 31: they sat on the cheekbone and the upper jaw bone): points on the near side of each part that
+# the camera sees for the whole note, riding the part as it moves
+JAW_PIN = {"part": "Mandible", "xyz": [-0.0297, -0.0581, 1.5177]}  # the body of the lower jaw
+PALATE_PIN = {"part": "Soft palate", "xyz": [-0.0144, -0.0293, 1.5462]}  # its back edge, clear of the upper jaw bone
 
 
 def jaw_pose(t, a, scale=1.0):
@@ -168,8 +172,8 @@ YAWN_SHOW = {
         "glow": [{"parts": ["Trachea"], "color": [0.4, 0.8, 1.0],
                   "keys": [[0, 0.0], [L(3, 0.0), 0.0], [L(3, 0.8), 1.0], [E(3, 0.0), 1.0], [L(4, 1.5), 0.0]]}],
         "notes": [
-            note("Jaw opens wide", [L(1, 0.7), E(1, 0.5)], {"xyz": B.CONDYLES}, [560, 1110]),
-            note("Soft palate lifts", [L(2, 1.4), E(2, 0.5)], {"xyz": PALATE_PIVOT["xyz"]}, [430, 1130]),
+            note("Jaw opens wide", [L(1, 0.7), E(1, 0.5)], JAW_PIN, [560, 1110]),
+            note("Soft palate lifts", [L(2, 1.4), E(2, 0.5)], PALATE_PIN, [430, 1130]),
             note("Air pulled in", [L(3, 0.9), E(3, 0.4)], {"xyz": [0.0, -0.013, 1.49]}, [620, 1120], BLUE_N),
             note("One idea:\nit cools the brain", [L(6, 0.3), E(6, 0.4)], [], [540, 1110]),
             note("Yawns can spread", [L(7, 0.8), E(7, 0.4)], [], [540, 1120], WHITE),
@@ -397,6 +401,7 @@ def throb(n0, o0, n1, o1, period=0.6, hi=1.0, lo=0.55):
 
 ART = B.PALATE_ART
 V2, V1 = B.V2, B.V1
+V2_PIN = [-0.0106, -0.0515, 1.5437]  # on V2 where it shows between the artery and the ice cream (Dec 31: V2[4] is behind bone)
 THROBS = throb(3, 3.7, 9, 0.8)
 # the cold tightens the vessels, then they widen and throb; both come back to rest when the scoop leaves (line 12)
 TIGHT = [[0, 0.0], [L(3, 0.3), 0.0], [L(3, 1.7), 1.0], [L(3, 3.0), 1.0], [L(3, 3.6), 0.0]]  # pinched thin as "tighten" is said
@@ -447,8 +452,8 @@ FREEZE_SHOW = {
         "notes": [
             note("Cold on the roof\nof your mouth", [L(1, 1.2), E(1, 0.4)], {"xyz": [0.0, -0.06, 1.545]}, [540, 1120], BLUE_N),
             note("Exact cause\nisn't certain", [L(2, 0.2), E(2, 0.4)], [], [540, 1110], WHITE),
-            note("Blood vessels tighten,\nthen widen (one idea)", [L(3, 0.9), E(3, 0.4)], {"xyz": [0.013, -0.05, 1.5443]}, [480, 1130], RED_N),
-            note("Trigeminal nerve\n(feeling from face + mouth)", [L(5, 0.3), E(6, 0.4)], {"xyz": V2[4]}, [560, 1130]),
+            note("Blood vessels tighten,\nthen widen (one idea)", [L(3, 0.9), E(3, 0.4)], {"xyz": ART[-1][1]}, [480, 1130], RED_N),
+            note("Trigeminal nerve\n(feeling from face + mouth)", [L(5, 0.3), E(6, 0.4)], {"xyz": V2_PIN}, [560, 1130]),
             note("Pain felt in the forehead:\nreferred pain", [L(7, 1.0), E(8, 0.4)], {"xyz": V1[-1]}, [540, 1130], RED_N),
             note("Fades on its own", [L(10, 0.2), E(10, 0.4)], [], [540, 1110], WHITE),
             note("Tongue to roof of mouth,\nor a warm drink:\ncommon tips, not proven", [L(12, 0.6), "END"], [], [540, 1110], BLUE_N),
