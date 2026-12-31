@@ -244,7 +244,7 @@
       "20:00": "reach"
     },
     "instagram_extra": {
-      "16:00": ["fmt-types-178", "fmt-types-179", "dd-calf-pump", "dd-build-abs", "dd-benign-malignant", "dd-stitches", "dd-kidney-transplant", "dd-swan-ganz"]
+      "16:00": ["fmt-types-178", "fmt-types-179", "dd-calf-pump", "dd-build-abs", "dd-benign-malignant", "dd-stitches", "dd-kidney-transplant", "dd-swan-ganz", "dd-bp-sounds"]
     },
     "note": "Yashas Dec 21, 2026: Instagram 3 a day, 2 study + 1 reach at 20:00 (sports at most 1 a day). Dec 27, 2026: kept after the 9-day test, plus a 4th Instagram post at 16:00 only for a video named in instagram_extra (a strong, approved one); any other video at 16:00 goes to TikTok only. Add a new strong video's id there before its slot is queued. TikTok and YouTube keep their slots. To revert at any time, set enabled to false: Instagram goes back to all 5 slots and the Mac's 3 study + 2 reach mix."
   },
