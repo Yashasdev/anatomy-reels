@@ -419,7 +419,8 @@ def publish_job(job: dict, mp4: Path, meta: Path) -> bool:
         # for its series to hit (anatomy/hits.py), then posts first (promotable)
         info["hold"] = True
     else:
-        info.pop("hold", None)
+        # free to post once someone has checked its labels (anatomy/cleared.py); until then not even GitHub's plan takes it
+        info.update(hold=True, hold_why="unchecked")
     info["auto_checked"] = {"date": datetime.now(TZ).date().isoformat(), "fact_check": Path(job["fact_check"]).name,
                             "whisper": Path(job["whisper"]).name, "video": "ok"}
     pub = Path(tempfile.mkdtemp(prefix="studio-pub-"))
@@ -839,6 +840,11 @@ def promote_pass(state: dict, now: datetime | None = None) -> None:
                        if v.get("hold") and v["id"] in pin_ids and v["id"] not in used_ids and not series.is_trial(v)
                        and v["id"] in approved and v["id"] not in review]
     pinnable = [v for v in pinnable if v["id"] not in rendering]
+    from . import cleared
+    checked = cleared.ids()  # its labels were checked, on this very file (Dec 30, 2026)
+    if waits := sorted({v["id"] for v in pinnable if v["id"] in pin_ids} - checked):
+        log(f"pinned but not checked yet, so not promoted: {', '.join(waits)} (python -m anatomy.cleared list)")
+    vids, pinnable = ([v for v in vs if v["id"] in checked] for vs in (vids, pinnable))
     pinned = pin_pairs(decisions(), pinnable, hist, now, pending)
     pinned += sports_cap_pairs(decisions(), vids, hist, now, {**pending, **dict(pinned)}, {i for _, i in pinned})
     for slot, vid in pinned:
@@ -1100,6 +1106,8 @@ def run() -> int:
         shorts.daily(state)  # after the promotions, so the Short is the slot's final pick; it never raises
         shorts.views(state)  # once a day: how the Shorts already out are doing
         guard.run()  # are the next day's posts right, and did the last ones go out?
+        from . import cleared
+        cleared.pointer_checks()  # last: up to 20 minutes of Blender, only with enough power
     finally:
         save_state(state)
     return 0

@@ -36,8 +36,8 @@ Stock is counted in days: ready videos (published, not posted or queued, not on 
 - The video check: its length (Types 45-80 s, Diagnose 20-45 s, deep dives 25-80 s), sound, no blank frames, the
   caption builds with no pronunciation marks left, at most 5 hashtags, no `LABELOUT` (a label off screen) in the log.
   It also writes a contact sheet. A job is only accepted with a passing fact-check report and a passing whisper report.
-- Published without `hold` (or with it, for `"keep_hold": true` jobs Yashas approves one by one, which are never
-  promoted). Then the sample is copied.
+- Published on `hold` until its labels are checked ("Checked first", below), or for `"keep_hold": true` jobs until Yashas
+  approves them one by one (those are never promoted). Then the sample is copied.
 - Promotion: each ready studio video goes into the earliest queued **quiz** slot at least 2 hours away, through
   daily.yml's `promote` action. It never goes over a studio video. Deep dives take 18:00 first, and other formats
   leave a far-off 18:00 to a deep dive that's rendering. A day gets at most two of one format.
@@ -67,6 +67,22 @@ at all now (config `platform_slots.youtube` is empty; keep it empty, or a Short 
   `~/.anatomy-studio/shorts/views.json`. Views, likes and comments go to `shorts.json` on the formats release, and GitHub's
   Tracker merges them into `metrics.json` (keys `yt-<YouTube id>`). Only the Tracker writes `metrics.json`; never do it from the Mac.
 - Look: `python -m anatomy.shorts status`. Off: config `youtube_direct.enabled` false.
+
+## Checked first (anatomy/cleared.py, from Dec 30, 2026)
+
+No video posts, pinned or not, before someone has checked that every label points at the part it names. "Atlas vs axis" sat in
+stock with its DENS label on the wrong bone, and a look at everything pinned for Jan 1-11 found three more (82, 83, 179).
+
+- A new render goes out on hold with `hold_why: "unchecked"`; it still counts as stock. The queue promotes only videos that
+  `~/.anatomy-studio/cleared.json` lists as checked, by the sha256 of the file, so a re-render has to be checked again.
+- `python -m anatomy.cleared list` shows what waits, soonest post first. `sheet ID [SECONDS]` makes frames to look at (no
+  Blender). Look at each label's dot at full size, also **while the view turns or zooms**: a dot can slide onto a neighbour
+  or behind the bone. For Types videos also read `~/.anatomy-studio/checks/pointer/ID.txt`, which the queue fills in by
+  itself (on AC power or with at least half a battery, soonest post first). That Blender check can't see loose markers
+  ("Landmark" blobs) or the yellow label's own line, so a clean report alone is not enough.
+- Then `ok ID "what was checked, small flaws"`, which also takes off that hold, or `block ID "what is wrong"`. A label on the
+  wrong structure blocks the video; a small overlap or graze is noted and doesn't.
+- This comes on top of Yashas's or the main tab's approval; it never replaces it.
 
 ## The post check (anatomy/guard.py, from Dec 30, 2026)
 

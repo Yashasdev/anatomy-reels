@@ -82,8 +82,8 @@ def count(hist: list[dict], indexes: dict[str, list[dict]], jobs: list[dict] = (
             continue
         name = series_of(fmt)
         vids = [v for v in indexes.get(name, []) if format_of(name, v) == fmt and not series.is_trial(v)]
-        ready = [v["id"] for v in vids if v["id"] not in used and (not v.get("hold") or v["id"] in approved)]
-        held = [v["id"] for v in vids if v["id"] not in used and v.get("hold") and v["id"] not in approved]
+        ready = [v["id"] for v in vids if v["id"] not in used and (not v.get("hold") or v.get("hold_why") == "unchecked" or v["id"] in approved)]
+        held = [v["id"] for v in vids if v["id"] not in used and v.get("hold") and v.get("hold_why") != "unchecked" and v["id"] not in approved]
         queued = [h["id"] for h in hist if datetime.fromisoformat(h["slot"]) > now
                   and (h.get("kind") == name and (fmt == "deepdive" or h.get("format") == fmt))]
         coming = [j["id"] for j in jobs if j.get("kind") == fmt and j.get("status") in ("waiting", "rendering")]

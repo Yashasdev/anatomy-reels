@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from anatomy import series, stock, studio
+from anatomy import cleared, series, stock, studio
 
 
 @pytest.fixture(autouse=True)
@@ -415,6 +415,7 @@ def test_a_pinned_video_that_landed_is_never_swapped_back_out(monkeypatch):
     monkeypatch.setattr(studio, "jobs", lambda: [])
     monkeypatch.setattr(studio, "ledger_lines", lambda: [])
     monkeypatch.setattr(studio, "hit_watch", lambda *a, **k: None)
+    monkeypatch.setattr(cleared, "ids", lambda: {"fmt-types-169", "fmt-types-172", "fmt-types-71", "dd-lego-vessels"})
     monkeypatch.setattr(studio, "hot_series", lambda now: {})
     monkeypatch.setattr(studio, "ledger", lambda *a, **k: None)
     monkeypatch.setattr(studio, "alert", lambda *a, **k: None)

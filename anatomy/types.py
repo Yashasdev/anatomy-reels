@@ -1785,7 +1785,9 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
             names = [ty["name"] for ty in q["types"]]
             header(img, {"headline": q["step_header"]}, {"n": names.index(sg["name"]) + 1, "of": len(names),
                                                        "label": sg["label"]}, 0, 0.0, scale)
-        if q.get("hook_title") and sg["kind"] in ("flash", "intro"):  # the title over the hook (fmt-types-14)
+        opener = q.get("ask") and sg["kind"] == "flash" and t < cues[0]["at"] + lines[cues[0]["line"]][1] + 0.4
+        if q.get("hook_title") and sg["kind"] in ("flash", "intro") and not opener:  # the title over the hook
+            # (fmt-types-14); after Ask the Ace's card, never behind it (fmt-types-160 showed both at once)
             banner(img, q["hook_title"], min(1.0, max(0.0, (hook_end(segs) - t) / 0.3)), scale,
                    q.get("hook_title_scale", 1.0), q.get("hook_title_rows", 3))
         if q.get("hook_icons") and (sg["kind"] == "flash" or sg.get("hook")):  # each sign's icon beside the hand
