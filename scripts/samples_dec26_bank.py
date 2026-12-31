@@ -688,7 +688,8 @@ HAND_ITEM = {
     "intro": "Let's find them on your own hand.", "skip_intro": True,
     "hook_shows": {"wave": {"label": "", "sound": "none", "own": True, "show": WAVE_HOOK}},
     "flash": ["wave"], "flash_single": True,
-    "types": [{**t, "label_until": "L3-0.3"} if t["name"] == "forearm" else t  # the 4/4 line gone before the total
+    "types": [{**t, "label_until": {"forearm": "L3-0.3", "wrist": "L2-0.1"}[t["name"]]} if t["name"] in ("forearm", "wrist")
+              else t  # 4/4 gone before the total; 1/4 before the hand turns (its dot slid onto the thumb's metacarpal)
               for t in types_of(HAND_CHART, hand_lines(), HAND_SHOWS, HAND_PLACES)],
     "outro": ["Send this to someone with 27 bones in each hand who still can't text back."],
     "grid_title": "YOUR HAND: 27 BONES", "why": HAND_WHY,
