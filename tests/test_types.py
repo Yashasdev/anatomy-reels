@@ -1845,8 +1845,25 @@ def test_flash_zoom_and_drop_are_opt_in_and_used_only_by_182():
                 assert t["name"] in q["flash"] and 1.0 <= t["show"]["flash_zoom"] <= 2.0 and -0.05 <= t["show"]["flash_drop"] <= 0.2
     src = (ROOT / "render" / "types_scene.py").read_text()
     assert 'd = WIDE_D * sh.zoom * sh.s.get("flash_zoom", 1.0) * (1.08 - 0.12 * (k - fa) / max(1, fb - fa))' in src
-    assert 'cams[k] = look(aim(world_focus(sh), d, oy=0.07 - sh.s.get("flash_drop", 0.0)), d)' in src
+    assert 'cams[k] = look(aim(fp, d, oy=0.07 - sh.s.get("flash_drop", 0.0)), d)' in src
+    assert 'fp = Matrix.Rotation(ft, 4, "Z") @ world_focus(sh) if ft else world_focus(sh)' in src
     assert "def aim(point, d, ox=-0.06, oy=0.07):" in src
+
+
+def test_flash_turn_is_opt_in_and_used_only_by_195():
+    """Dec 31 (195's round 1 review): in a "flash_close" hook montage a show's "flash_turn" turns the assembly about the
+    vertical, as its steady cam's "turn" turns the step, so the hook's flash shows the step's own side view. Unset, the
+    pivot stays 0 and the focus unturned, so every other video's hook is as before."""
+    users = {q["id"] for q in PARTS_ITEMS for t in q["types"] if "flash_turn" in t["show"]}
+    assert users == {"fmt-types-195"}
+    for q in [x for x in PARTS_ITEMS if x["id"] in users]:
+        assert q["flash_close"]
+        for t in q["types"]:
+            if "flash_turn" in t["show"]:  # the same turn as its step's steady cam
+                assert t["show"]["flash_turn"] == t["show"]["steady_cam"]["turn"] and t["name"] in q["flash"]
+    src = (ROOT / "render" / "types_scene.py").read_text()
+    assert 'ft = math.radians(sh.s.get("flash_turn", 0.0)) if seg.get("close") else 0.0' in src
+    assert "                pivots[k] = ft\n" in src
 
 
 def test_steady_cam_caption_y_and_tags_off_model_are_opt_in_and_used_only_by_182():

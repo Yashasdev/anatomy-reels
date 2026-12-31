@@ -45,6 +45,9 @@ SPINE = [f"Vertebra T{i}" for i in range(3, 7)]  # (T1-T2 stood up under the ste
 CART = [f"Costal cartilage of {w} rib.r" for w in ("first", "second", "third", "fourth", "fifth", "sixth")]  # (without
 # them the breastbone floated apart from the ribs: all 3 muted helpers, round 8)
 TRUNK = [*STERNUM, *CART, *RIBS, *SPINE, CLAV, SCAP]
+_LOW = ("Seventh", "Eighth")
+SIDE_TRUNK = [*TRUNK, "Xiphoid process", *[f"{w} rib.r" for w in _LOW], *[f"Costal cartilage of {w.lower()} rib.r" for w in _LOW]]
+# (the side-view steps: down to the eighth rib (the ninth and tenth ran behind the captions), so the cartilage's arch and the breastbone show which side is the front)
 END = 18.0  # moves keyed this long after each step's event (188's lesson: past it a show holds its last key)
 
 
@@ -65,10 +68,12 @@ def reps(peak, starts, out=1.0, hold=0.6, back=0.9, rest=0.0):
 
 
 GIRDLE = [CLAV, SCAP]
-FRONT_YAW, MID_YAW, BACK_YAW, ALL3_YAW = 85, 20, 100, 66  # each step's view (0 the front, 90 the right side)
-FRONT_CELL_YAW = 45  # the front step's body turn, which its study-sheet cell keeps; the step itself turns on to
-# FRONT_YAW with its steady cam's "turn" (from the side, the arm rises forward across the screen: at 45 it came at the
-# camera and 2 of 3 muted helpers, round 8, half read it as "across the chest"; at 85 the cell's part was thin)
+FRONT_YAW, MID_YAW, BACK_YAW, ALL3_YAW = 90, 20, 90, 66  # each step's view (0 the front, 90 the right side)
+FRONT_CELL_YAW, BACK_CELL_YAW = 45, 100  # the front and back steps' body turns, which their study-sheet cells keep;
+# the steps themselves turn on to the same pure side view with their steady cam's "turn" (and the hook's flash with
+# "flash_turn"): the breastbone in front, the shoulder blade behind, the front lift swinging the arm forward and the
+# back pull swinging it back, opposite ways in one view (coordinator's round 1 review; muted round 2: at 45 the lift
+# came at the camera, and from behind the back pull read as out to the side)
 
 
 def aside(p, yaw, right):
@@ -78,7 +83,7 @@ def aside(p, yaw, right):
 BOX = [[-0.26, -0.08, 1.16], [0.0, 0.12, 1.46]]  # the shoulder: collarbone, blade, the arm bone's top half
 
 
-def step(lit, orient, kind, pts, pin, moves=None, **extra):
+def step(lit, orient, kind, pts, pin, moves=None, trunk=None, **extra):
     """One part's step: the arm bone alone (a whole bone, its elbow end kept; pointer_check runs 1-3: with the forearm,
     a straight arm swinging forward or back always swept the hand through the caption band at any framing that keeps
     the deltoid large, and 189's muted tests ruled out the front-left view that sends it off the edge). Only the shoulder girdle and the lit part are kept above the captions ("clear_parts", as 189
@@ -86,7 +91,7 @@ def step(lit, orient, kind, pts, pin, moves=None, **extra):
     and back in as it rose (round 2 stills: the picture jumped between rest and peak)."""
     moves = moves or ([{"parts": [HUM], "pivot": xyz(TOP), "keys": arm_keys(lambda t: track(t, pts), kind, END)}]
                       if pts else [])
-    s = move_show([*TRUNK, HUM, *lit], orient, BOX, moves, lit, lit, ON, 1, [], pin, xyz((-0.17, 0.0, 1.3)), 0.8,
+    s = move_show([*(trunk or TRUNK), HUM, *lit], orient, BOX, moves, lit, lit, ON, 1, [], pin, xyz((-0.17, 0.0, 1.3)), 0.8,
                   1.5, clear_parts=[*GIRDLE, *lit], **extra)
     s["model"] = "abduct_mm"  # (177's model: the same atlas pieces as shoulder_mm plus the rib cartilage, which
     return s                  # shoulder_mm lacks; without it the breastbone floated apart from the ribs, muted round 8)
@@ -122,9 +127,9 @@ MID_T = reps(70, (0.1, 2.1))[:-1] + reps(70, (4.6,), out=1.4, hold=0.8, back=1.2
 # part ran into the arm bone at the top, pointer_check run 1)  # (the third lift slower:
 # "a small cuff muscle helps start the lift, then this part does most of it")
 BACK_T = reps(50, (0.1, 2.2, 5.0))
-FRONT_STEP = step([CL_DELT], view(FRONT_CELL_YAW, 5), "flex", FRONT_T, pt(CL_DELT, [0.5, 0.0, 0.6]), skins=skins([CL_DELT]))
+FRONT_STEP = step([CL_DELT], view(FRONT_CELL_YAW, 5), "flex", FRONT_T, pt(CL_DELT, [0.5, 0.0, 0.6]), skins=skins([CL_DELT]), trunk=SIDE_TRUNK)
 MID_STEP = step([AC_DELT], view(MID_YAW, 5), "abd", MID_T, pt(AC_DELT, [0.5, 0.0, 0.5]), skins=skins([AC_DELT]))
-BACK_STEP = step([PS_DELT], view(BACK_YAW, 5), "ext", BACK_T, pt(PS_DELT, [0.5, 1.0, 0.5]), skins=skins([PS_DELT]))
+BACK_STEP = step([PS_DELT], view(BACK_CELL_YAW, 5), "ext", BACK_T, pt(PS_DELT, [0.5, 1.0, 0.5]), skins=skins([PS_DELT]), trunk=SIDE_TRUNK)
 # all 3, counted front, middle, back (183/189's count: the one being counted brightest, the ones before settle to 0.35),
 # from the right side, where the three make the triangle the name comes from
 ALL3_T = [(0, 50), (0.9, 65), (1.6, 60), (3.0, 35), (4.6, 55), (6.2, 35), (7.8, 50), (END, 50)]  # the arm held out
@@ -154,9 +159,9 @@ ALL3_STEP["organ"]["notes"] = [{"text": n, "when": [f"L1+{COUNT[m]:.2f}", "END"]
                                 "column": col} for m, n, a, off, col in ALL3_TAGS]
 
 SHOWS = {"front": FRONT_STEP, "middle": MID_STEP, "back": BACK_STEP, "all3": ALL3_STEP}
-CAMS = {"front": (0.9, FRONT_YAW - FRONT_CELL_YAW, aside((-0.17, 0.0, 1.30), FRONT_YAW, 0.0)),
+CAMS = {"front": (1.0, FRONT_YAW - FRONT_CELL_YAW, (-0.17, -0.07, 1.29)),
         "middle": (1.0, 0, aside((-0.15, 0.03, 1.285), MID_YAW, -0.06)),
-        "back": (1.3, 0, aside((-0.17, 0.04, 1.28), BACK_YAW, 0.0)),
+        "back": (1.35, BACK_YAW - BACK_CELL_YAW, (-0.17, 0.09, 1.29)),
         "all3": (1.1, 0, aside((-0.17, 0.02, 1.3), ALL3_YAW, 0.02))}  # (each hanging arm beside the captions:
 # pointer_check fails a bone behind a step caption, the 182 review; the front views' arm down the left edge, the back
 # view's down the right)
@@ -165,10 +170,12 @@ for _n, (_z, _t, _p) in CAMS.items():
     SHOWS[_n]["focus"] = xyz(_p)
 # the hook montage repeats each step's framing (190's formula: the hook's push runs 1.08 to 0.96 of zoom 0.8)
 HOOK_SMALL = 1.08 / (0.8 * 1.02)
-HOOK_FIT = {"all3": (0.62, 0.14), "front": (0.85, 0.1), "middle": (1.1, 0.07), "back": (1.1, 0.07)}  # (size, drop)
+HOOK_FIT = {"all3": (0.62, 0.14), "front": (1.0, 0.07), "middle": (1.1, 0.07), "back": (0.9, 0.07)}  # (size, drop)
 FLASH_WINDOW = {"all3": [0.0, 0.45], "front": [1.0, 1.9], "middle": [0.6, 1.5], "back": [0.6, 1.5]}  # (mid-move)
 for _n, (_k, _d) in HOOK_FIT.items():
     SHOWS[_n].update(flash_zoom=round(CAMS[_n][0] * HOOK_SMALL * _k, 3), flash_drop=_d, flash_window=FLASH_WINDOW[_n])
+    if CAMS[_n][1]:
+        SHOWS[_n]["flash_turn"] = CAMS[_n][1]  # (the hook's flash in the step's own side view)
 # the "where it starts / where it ends" lines: a slow push-in on that end (the main tab's rule: a push-in or a highlight
 # on lines about where a part runs), then back out for the next rep
 SHOWS["front"]["steady_cam"]["push"] = [{"t": ["L3", "L3+1.0"], "zoom": round(CAMS["front"][0] * 0.78, 3),
@@ -185,7 +192,7 @@ SHOWS["all3"]["steady_cam"]["push"] = [{"t": ["L2", "L2+1.6"], "zoom": 0.8, "foc
 # reaches, so only the cell uses it). The picture is cropped to what shows (chart_pic), so the part is made large by
 # hiding bones, not by a tight camera
 CELL_T = 16.5
-_TRUNKB = [*STERNUM, *CART, *RIBS, *SPINE]
+_TRUNKB = [n for n in SIDE_TRUNK if n not in (CLAV, SCAP)]
 CELLS = {  # step: (zoom, focus, hidden, arm bone cut at height z)
     "front": (0.5, pt(CL_DELT, [0.5, 0.5, 0.5]), [*FOREARM, *_TRUNKB, SCAP], 1.25),
     "middle": (0.5, pt(AC_DELT, [0.5, 0.5, 0.5]), [*FOREARM, *_TRUNKB, CLAV], 1.22),

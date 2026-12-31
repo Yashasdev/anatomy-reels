@@ -76,6 +76,11 @@
       "Vertebra T6",
       "Clavicle.r",
       "Scapula.r",
+      "Xiphoid process",
+      "Seventh rib.r",
+      "Eighth rib.r",
+      "Costal cartilage of seventh rib.r",
+      "Costal cartilage of eighth rib.r",
       "Humerus.r",
       "Clavicular part of deltoid muscle.r"
      ],
@@ -462,7 +467,7 @@
       "at": [0.5, 0.0, 0.6]
      },
      "focus": {
-      "xyz": [-0.17, 0.0, 1.3]
+      "xyz": [-0.17, -0.07, 1.29]
      },
      "zoom": 0.8,
      "chart_t": 16.5,
@@ -516,10 +521,10 @@
       }
      ],
      "steady_cam": {
-      "zoom": 0.9,
-      "turn": 40,
+      "zoom": 1.0,
+      "turn": 45,
       "focus": {
-       "xyz": [-0.17, 0.0, 1.3]
+       "xyz": [-0.17, -0.07, 1.29]
       },
       "push": [
        {
@@ -527,9 +532,9 @@
          "L3",
          "L3+1.0"
         ],
-        "zoom": 0.702,
+        "zoom": 0.78,
         "focus": {
-         "xyz": [-0.17, 0.0, 1.34]
+         "xyz": [-0.17, -0.07, 1.33]
         }
        },
        {
@@ -537,16 +542,17 @@
          "L3+1.1",
          "L3+1.7"
         ],
-        "zoom": 0.9,
+        "zoom": 1.0,
         "focus": {
-         "xyz": [-0.17, 0.0, 1.3]
+         "xyz": [-0.17, -0.07, 1.29]
         }
        }
       ]
      },
-     "flash_zoom": 1.012,
-     "flash_drop": 0.1,
+     "flash_zoom": 1.324,
+     "flash_drop": 0.07,
      "flash_window": [1.0, 1.9],
+     "flash_turn": 45,
      "chart_cam": {
       "zoom": 0.5,
       "focus": {
@@ -575,6 +581,11 @@
        "Vertebra T4",
        "Vertebra T5",
        "Vertebra T6",
+       "Xiphoid process",
+       "Seventh rib.r",
+       "Eighth rib.r",
+       "Costal cartilage of seventh rib.r",
+       "Costal cartilage of eighth rib.r",
        "Scapula.r"
       ],
       "clip": {
@@ -1152,6 +1163,11 @@
       "Vertebra T6",
       "Clavicle.r",
       "Scapula.r",
+      "Xiphoid process",
+      "Seventh rib.r",
+      "Eighth rib.r",
+      "Costal cartilage of seventh rib.r",
+      "Costal cartilage of eighth rib.r",
       "Humerus.r",
       "Scapular spinal part of deltoid muscle.r"
      ],
@@ -1538,7 +1554,7 @@
       "at": [0.5, 1.0, 0.5]
      },
      "focus": {
-      "xyz": [-0.17, 0.04, 1.28]
+      "xyz": [-0.17, 0.09, 1.29]
      },
      "zoom": 0.8,
      "chart_t": 16.5,
@@ -1592,15 +1608,16 @@
       }
      ],
      "steady_cam": {
-      "zoom": 1.3,
-      "turn": 0,
+      "zoom": 1.35,
+      "turn": -10,
       "focus": {
-       "xyz": [-0.17, 0.04, 1.28]
+       "xyz": [-0.17, 0.09, 1.29]
       }
      },
-     "flash_zoom": 1.893,
+     "flash_zoom": 1.608,
      "flash_drop": 0.07,
      "flash_window": [0.6, 1.5],
+     "flash_turn": -10,
      "chart_cam": {
       "zoom": 0.5,
       "focus": {
@@ -1629,6 +1646,11 @@
        "Vertebra T4",
        "Vertebra T5",
        "Vertebra T6",
+       "Xiphoid process",
+       "Seventh rib.r",
+       "Eighth rib.r",
+       "Costal cartilage of seventh rib.r",
+       "Costal cartilage of eighth rib.r",
        "Clavicle.r"
       ],
       "clip": {
