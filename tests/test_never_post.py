@@ -3,7 +3,7 @@
 from datetime import date, datetime, timezone
 from zoneinfo import ZoneInfo
 
-from anatomy import hits, publish, series, studio
+from anatomy import cleared, hits, publish, series, studio
 
 NY = ZoneInfo("America/New_York")
 CPR = {"id": "fmt-types-169", "format": "types", "title": "CPR", "goal": "study"}  # not even on hold
@@ -34,6 +34,7 @@ def test_a_rejected_video_stays_out_even_when_pinned_and_approved(monkeypatch):
     monkeypatch.setattr(studio, "jobs", lambda: [])
     monkeypatch.setattr(studio, "ledger_lines", lambda: [])
     monkeypatch.setattr(studio, "hit_watch", lambda *a, **k: None)
+    monkeypatch.setattr(cleared, "ids", lambda: {"fmt-types-169", "fmt-types-172", "fmt-types-71", "dd-lego-vessels"})
     monkeypatch.setattr(studio, "hot_series", lambda now: frozenset({"types"}))
     sent = []
     monkeypatch.setattr(studio, "dispatch", lambda pairs: (sent.extend(pairs), False)[1])
