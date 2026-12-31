@@ -1,0 +1,569 @@
+[
+ {
+  "id": "fmt-types-196",
+  "scene": "parts",
+  "for": "Athletes in five hip-heavy sports (hockey, soccer, water skiing, distance running, football) plus anyone with a sore hip or groin: each sees their own sport and argues the order in the comments. They send it to the teammate who's always icing their hip, a gentle tease that also tells them which pain to get checked (hip pain when running). Each entry names the structure, where it is and how the sport hurts it.",
+  "goal": "reach",
+  "sports": true,
+  "value": true,
+  "experiment": {
+   "variable": "a new category for the ranking that went hot (fmt-types-96), with its ranking basis said in the intro; 61+ s for TikTok Creator Rewards",
+   "compare_with": [
+    "fmt-types-155 (Top 5 sports hardest on your elbows, the same opening)",
+    "fmt-types-55 (Top 5 sports hardest on your knees, 572K)"
+   ],
+   "hypothesis": "The 'most painful' ranking pattern travels to new body-part categories when the order is argued in the comments, and a stated basis keeps it honest.",
+   "judge": "TikTok at 1 and 3 days: views and % watched against TikTok's own median (anatomy/hits.py per platform), then shares; Instagram judged separately."
+  },
+  "title": "Top 5 sports hardest on your hips (our ranking)",
+  "question": "What would you put at number one?",
+  "hook": "Top 5 sports hardest on your hips. Ranked by how bad it can get. Our [#1](nˈʌmbɚ wˈʌn) is an emergency.",
+  "hook_title": "TOP 5 SPORTS HARDEST ON YOUR HIPS",
+  "flash": [
+   "h_football"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "pop",
+  "types": [
+   {
+    "name": "hockey",
+    "label": "#5 HOCKEY",
+    "chart": [
+     "#5 Hockey",
+     "hip pointer"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#5](nˈʌmbɚ fˈaɪv), hockey. A check into the boards or a fall on the ice",
+     "can slam the top ridge of your hip bone. That's a hip pointer:",
+     "a deep bruise that can make walking or twisting hurt."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r"
+     ],
+     "orient": [0, 0, 85],
+     "frame": [
+      [-0.16, -0.06, 0.7],
+      [0.0, 0.1, 1.02]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Hip bone.r",
+        "Femur.r"
+       ],
+       "pivot": {
+        "xyz": [-0.078, 0.006, 0.863]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [4.15, 0, 0, 0, 0, 0, 0],
+        [4.2, 0, 0, 0, 0, 0, -0.006],
+        [4.34, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "impacts": [4.2],
+     "hurt": [
+      "Hip bone.r"
+     ],
+     "pulse": 1.2,
+     "pin": {
+      "part": "Hip bone.r",
+      "at": [0.0, 0.2, 0.9]
+     },
+     "zoom": 0.5,
+     "chart_t": 6.0,
+     "tears": [
+      {
+       "part": "Hip bone.r",
+       "at": {
+        "part": "Hip bone.r",
+        "at": [0.0, 0.3, 0.82]
+       },
+       "normal": [0, -0.7, 1],
+       "jagged": 0.0002,
+       "seed": 5,
+       "gap": 0.0,
+       "delay": 60.0,
+       "chips": 0,
+       "show_from": 0.0,
+       "hurt_at": {
+        "part": "Hip bone.r",
+        "at": [0.1, 0.5, 1.0]
+       }
+      }
+     ],
+     "steady_cam": {
+      "zoom": 0.6,
+      "focus": {
+       "part": "Hip bone.r",
+       "at": [0.1, 0.5, 0.72]
+      }
+     },
+     "clear_parts": []
+    }
+   },
+   {
+    "name": "soccer",
+    "label": "#4 SOCCER",
+    "chart": [
+     "#4 Soccer",
+     "groin strain"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#4](nˈʌmbɚ fˈɔːɹ), soccer. Kick or cut hard,",
+     "and the adductor longus, an inner thigh muscle that starts at your pubic bone,",
+     "can often [tear](tˈɛɹ) up high, near that bone."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Adductor longus.r"
+     ],
+     "orient": [0, 0, -35],
+     "frame": [
+      [-0.15, -0.06, 0.55],
+      [0.0, 0.09, 1.02]
+     ],
+     "tears": [
+      {
+       "part": "Adductor longus.r",
+       "at": {
+        "part": "Adductor longus.r",
+        "at": [0.6, 0.3, 0.93]
+       },
+       "normal": [0.26, 0, 0.97],
+       "gap": 0.005,
+       "delay": 6.7
+      }
+     ],
+     "hurt": [
+      "Adductor longus.r"
+     ],
+     "pin": {
+      "part": "Adductor longus.r",
+      "at": [0.6, 0.2, 0.93]
+     },
+     "zoom": 0.5,
+     "chart_t": 7.5,
+     "steady_cam": {
+      "zoom": 0.55,
+      "focus": {
+       "part": "Adductor longus.r",
+       "at": [0.5, 0.5, 0.92]
+      }
+     },
+     "clear_parts": [
+      "Hip bone.r"
+     ]
+    }
+   },
+   {
+    "name": "waterski",
+    "label": "#3 WATER SKIING",
+    "chart": [
+     "#3 Water skiing",
+     "hamstring torn off"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#3](nˈʌmbɚ θɹˈiː), water skiing. A fall or a hard start",
+     "can fold you forward while your knee is straight.",
+     "Your hip bends hard while the hamstring pulls back,",
+     "and the hamstring tendon can [tear](tˈɛɹ) right off your sit bone.",
+     "It often takes surgery to reattach it."
+    ],
+    "show": {
+     "model": "hamstring",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r",
+      "Tibia.r",
+      "Fibula.r",
+      "Long head of biceps femoris muscle.r",
+      "Short head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r"
+     ],
+     "orient": [0, 0, 180],
+     "frame": [
+      [-0.16, -0.06, 0.4],
+      [0.0, 0.1, 0.92]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Long head of biceps femoris muscle.r",
+        "Semitendinosus muscle.r",
+        "Semimembranosus muscle.r"
+       ],
+       "pivot": {
+        "xyz": [-0.07, 0.05, 0.8]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [8.2, 0, 0, 0, 0, 0, 0],
+        [8.35, 0, 0, 0, 0, 0.004, -0.03],
+        [9.8, 0, 0, 0, 0, 0.004, -0.03],
+        [10.8, 0, 0, 0, 0, 0.002, -0.022]
+       ]
+      }
+     ],
+     "hurt": [
+      "Long head of biceps femoris muscle.r",
+      "Semitendinosus muscle.r",
+      "Semimembranosus muscle.r"
+     ],
+     "ghost": [
+      "Short head of biceps femoris muscle.r"
+     ],
+     "pin": {
+      "part": "Hip bone.r",
+      "at": [0.6, 0.8, 0.0]
+     },
+     "focus": {
+      "xyz": [-0.065, 0.06, 0.78]
+     },
+     "zoom": 0.5,
+     "chart_t": 9.0,
+     "steady_cam": {
+      "zoom": 0.5,
+      "focus": {
+       "part": "Hip bone.r",
+       "at": [0.6, 0.8, 0.0]
+      }
+     },
+     "clear_parts": [
+      "Hip bone.r"
+     ]
+    }
+   },
+   {
+    "name": "running",
+    "label": "#2 RUNNING",
+    "chart": [
+     "#2 Running",
+     "femoral neck"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[#2](nˈʌmbɚ tˈuː), distance running. Add miles too fast,",
+     "and tiny cracks can build in the neck of your thigh bone, just below the ball.",
+     "A crack here can break all the way through.",
+     "Pain in your hip when you run? Stop and get it checked fast."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Femur.r",
+      "Hip bone.r"
+     ],
+     "orient": [0, 0, 0],
+     "moves": [
+      {
+       "parts": [
+        "Femur.r",
+        "Hip bone.r"
+       ],
+       "pivot": {
+        "part": "Femur.r",
+        "at": [0.5, 0.5, 0.5],
+        "snap": false
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [3.1500000000000004, 0, 0, 0, 0, 0, 0],
+        [3.2, 0, 0, 0, 0, 0, -0.0035],
+        [3.3400000000000003, 0, 0, 0, 0, 0, 0],
+        [3.85, 0, 0, 0, 0, 0, 0],
+        [3.9, 0, 0, 0, 0, 0, -0.0035],
+        [4.04, 0, 0, 0, 0, 0, 0],
+        [4.55, 0, 0, 0, 0, 0, 0],
+        [4.6, 0, 0, 0, 0, 0, -0.0035],
+        [4.739999999999999, 0, 0, 0, 0, 0, 0],
+        [5.25, 0, 0, 0, 0, 0, 0],
+        [5.3, 0, 0, 0, 0, 0, -0.0035],
+        [5.4399999999999995, 0, 0, 0, 0, 0, 0],
+        [5.95, 0, 0, 0, 0, 0, 0],
+        [6.0, 0, 0, 0, 0, 0, -0.0035],
+        [6.14, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "cracks": [
+      {
+       "part": "Femur.r",
+       "from": {
+        "xyz": [-0.1112, -0.003, 0.8545]
+       },
+       "to": {
+        "xyz": [-0.1082, -0.006, 0.8507]
+       },
+       "steps": [3.2],
+       "width": 0.0011,
+       "jag": 0.0005,
+       "seed": 11
+      },
+      {
+       "part": "Femur.r",
+       "from": {
+        "xyz": [-0.1082, -0.006, 0.8507]
+       },
+       "to": {
+        "xyz": [-0.1048, -0.0059, 0.8464]
+       },
+       "steps": [3.9],
+       "width": 0.0011,
+       "jag": 0.0005,
+       "seed": 12
+      },
+      {
+       "part": "Femur.r",
+       "from": {
+        "xyz": [-0.1048, -0.0059, 0.8464]
+       },
+       "to": {
+        "xyz": [-0.1014, -0.005, 0.8422]
+       },
+       "steps": [4.6],
+       "width": 0.0011,
+       "jag": 0.0005,
+       "seed": 13
+      },
+      {
+       "part": "Femur.r",
+       "from": {
+        "xyz": [-0.1014, -0.005, 0.8422]
+       },
+       "to": {
+        "xyz": [-0.0973, -0.004, 0.8371]
+       },
+       "steps": [5.3],
+       "width": 0.0011,
+       "jag": 0.0005,
+       "seed": 14
+      },
+      {
+       "part": "Femur.r",
+       "from": {
+        "xyz": [-0.0973, -0.004, 0.8371]
+       },
+       "to": {
+        "xyz": [-0.0929, -0.0011, 0.8316]
+       },
+       "steps": [6.0],
+       "width": 0.0011,
+       "jag": 0.0005,
+       "seed": 15
+      }
+     ],
+     "impacts": [3.2, 3.9, 4.6, 5.3, 6.0],
+     "tears": [
+      {
+       "part": "Femur.r",
+       "at": {
+        "xyz": [-0.1032, -0.022, 0.8445]
+       },
+       "normal": [1, 0, 0.8],
+       "jagged": 0.0012,
+       "seed": 11,
+       "gap": 0.008,
+       "delay": 7.1,
+       "chips": 0,
+       "show_from": 0.0,
+       "hurt_at": {
+        "xyz": [-0.0876, -0.022, 0.857]
+       }
+      }
+     ],
+     "pin": {
+      "xyz": [-0.1032, -0.022, 0.8445]
+     },
+     "zoom": 0.3,
+     "chart_t": 8.5,
+     "ghost": [
+      "Hip bone.r"
+     ],
+     "hurt": [
+      "Femur.r"
+     ],
+     "steady_cam": {
+      "zoom": 0.35,
+      "focus": {
+       "xyz": [-0.1032, -0.022, 0.8445]
+      }
+     },
+     "clear_parts": [
+      "Hip bone.r"
+     ]
+    }
+   },
+   {
+    "name": "football",
+    "label": "#1 FOOTBALL",
+    "chart": [
+     "#1 Football",
+     "dislocated hip"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#1](nˈʌmbɚ wˈʌn), football. Land hard on a bent knee during a tackle,",
+     "and the ball of your thigh bone can be shoved out the back of its socket.",
+     "It's rare, but it's an emergency.",
+     "The blood supply to the ball can be damaged."
+    ],
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r"
+     ],
+     "orient": [0, 0, 90],
+     "frame": [
+      [-0.16, -0.06, 0.7],
+      [0.0, 0.1, 1.02]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Femur.r"
+       ],
+       "pivot": {
+        "xyz": [-0.078, 0.006, 0.863]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [4.4, 0, 0, 0, 0, 0, 0],
+        [4.6, -20, 0, 12, 0, 0.028, 0.012],
+        [9.0, -20, 0, 12, 0, 0.028, 0.012]
+       ]
+      }
+     ],
+     "impacts": [4.5],
+     "hurt": [
+      "Femur.r"
+     ],
+     "pin": {
+      "part": "Femur.r",
+      "at": [0.6, 0.5, 0.97]
+     },
+     "zoom": 0.5,
+     "chart_t": 5.5,
+     "clear_parts": [
+      "Hip bone.r"
+     ],
+     "steady_cam": {
+      "zoom": 0.5,
+      "focus": {
+       "xyz": [-0.078, 0.02, 0.863]
+      }
+     }
+    }
+   }
+  ],
+  "outro": [
+   "Send this to the teammate who's always icing their hip."
+  ],
+  "grid_title": "SPORTS HARDEST ON YOUR HIPS",
+  "why": "Our ranking basis, said in the video: how bad a sport's classic hip injury can be (our judgment, not how often it happens; no source ranks these five, and #1 and #2 are close; every fact is sourced). Hockey: a hip pointer is a deep bruise of the iliac crest, the top ridge of the hip bone, from a direct blow such as a check into the boards or a hard fall; it can make walking or twisting hurt. Soccer: kicking and cutting can strain the adductor longus, an inner-thigh muscle that starts at the pubic bone; strains often happen toward its top (a groin strain). Water skiing: a fall or a hard start can fold the body forward over a straight knee, bending the hip hard while the hamstrings contract, and the hamstring tendons can tear off the ischial tuberosity (the sit bone); these tears often need surgery. Distance running: a femoral neck stress fracture, tiny cracks from repeated load, often after a quick rise in training; it can progress to a complete fracture, and groin pain with running should be checked promptly. Football: rare in sports, but a fall or tackle onto a bent knee with the hip bent can drive the head of the femur out the back of the socket (posterior hip dislocation), a medical emergency because the blood vessels to the femoral head can be torn.",
+  "hashtags": [
+   "#hip",
+   "#sportsinjury",
+   "#anatomy",
+   "#sportsmedicine",
+   "#orthopedics"
+  ],
+  "sources": [
+   "https://www.nationwidechildrens.org/conditions/sports-medicine-hip-pointer",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10569248/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC9943812/",
+   "https://www.orthoinfo.org/en/diseases--conditions/hamstring-muscle-injuries/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6226070",
+   "https://www.orthoinfo.org/en/diseases--conditions/stress-fractures/",
+   "https://www.orthoinfo.org/en/diseases--conditions/hip-dislocation",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC2409980"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the teammate who's always icing their hip 🧊",
+  "music": "ambient-3",
+  "line_gap": 0.32,
+  "type_tail": 0.15,
+  "speed": 1.1,
+  "end_seconds": 1.0,
+  "caption_clear": true,
+  "caption_first": "Top 5 sports hardest on your hips (our ranking) 😬",
+  "caption_second": "Five sports ranked by how bad their classic hip injury can be, with the structure and how it gets hurt.",
+  "youtube_title": "Top 5 sports hardest on your hips (our ranking)",
+  "hook_lines": [
+   "Top 5 sports hardest on your hips.",
+   "Ranked by how bad it can get.",
+   "Our [#1](nˈʌmbɚ wˈʌn) is an emergency."
+  ],
+  "skip_intro": true,
+  "hook_marks": false,
+  "hook_cuts": true,
+  "hook_speed": 1.2,
+  "whip": 0.1,
+  "grid_title_clear_mark": true,
+  "hook_shows": {
+   "h_football": {
+    "own": true,
+    "label": "#1 FOOTBALL",
+    "sound": "thud",
+    "show": {
+     "model": "thigh",
+     "parts": [
+      "Hip bone.r",
+      "Femur.r"
+     ],
+     "orient": [0, 0, 90],
+     "frame": [
+      [-0.16, -0.06, 0.7],
+      [0.0, 0.1, 1.02]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Femur.r"
+       ],
+       "pivot": {
+        "xyz": [-0.078, 0.006, 0.863]
+       },
+       "keys": [
+        [0, -4, 0, 2.5, 0, 0.006, 0.003],
+        [0.4, -4, 0, 2.5, 0, 0.006, 0.003],
+        [3.2, -9, 0, 5.5, 0, 0.013, 0.006],
+        [3.6, -20, 0, 12, 0, 0.028, 0.012],
+        [5.6, -20, 0, 12, 0, 0.028, 0.012]
+       ]
+      }
+     ],
+     "impacts": [3.2],
+     "hurt": [
+      "Femur.r"
+     ],
+     "pin": {
+      "part": "Femur.r",
+      "at": [0.6, 0.5, 0.97]
+     },
+     "zoom": 0.38,
+     "clear_parts": [],
+     "focus": {
+      "xyz": [-0.078, 0.02, 0.863]
+     },
+     "flash_drop": 0.14,
+     "flash_window": [0.4, 6.2]
+    }
+   }
+  },
+  "flash_single": true
+ }
+]

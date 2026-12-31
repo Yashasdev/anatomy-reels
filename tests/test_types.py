@@ -980,7 +980,7 @@ def test_skip_intro_with_a_phrased_hook():
     """Dec 30 (fmt-types-155's fix): no intro, and the hook said phrase by phrase (all of it was 4 caption rows), one
     montage shot per phrase, the big title up from frame 0; the first type follows the last phrase and its beat."""
     users = [q for q in ITEMS if q.get("skip_intro") and q.get("hook_lines")]
-    assert {q["id"] for q in users} == {"fmt-types-155"}
+    assert {q["id"] for q in users} == {"fmt-types-155", "fmt-types-196"}  # (196: the hips ranking, same opening)
     for q in users:
         assert q.get("hook_title") and (len(q["hook_lines"]) == len(q["flash"]) or q.get("flash_single"))
         assert q["script"] == q["hook_lines"] + [x for t in q["types"] for x in t["lines"]] + q["outro"]
@@ -1872,11 +1872,11 @@ def test_steady_cam_caption_y_and_tags_off_model_are_opt_in_and_used_only_by_182
     with them), and "tags_off_model" fails a step tag over any of the model in pointer_check's boxes rule. Only 182
     uses them (and 183 and 184, the same layout); every other video's scene key, captions and checks are as before."""
     assert {q["id"] for q in PARTS_ITEMS for t in q["types"] if "steady_cam" in t["show"]} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191",
-                                                                                                    "fmt-types-195", "fmt-types-155"}
+                                                                                                    "fmt-types-195", "fmt-types-155", "fmt-types-196"}
     assert {q["id"] for q in ITEMS if "caption_y" in q} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191", "fmt-types-195"}
     assert {q["id"] for q in ITEMS if q.get("tags_off_model")} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191", "fmt-types-195"}
     assert {q["id"] for q in ITEMS if q.get("no_leaders")} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191", "fmt-types-195"}
-    assert {q["id"] for q in ITEMS if q.get("grid_title_clear_mark")} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-185", "fmt-types-186", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191", "fmt-types-195"}
+    assert {q["id"] for q in ITEMS if q.get("grid_title_clear_mark")} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-185", "fmt-types-186", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191", "fmt-types-195", "fmt-types-196"}
     q = next(x for x in PARTS_ITEMS if x["id"] == "fmt-types-182")
     for t in q["types"]:
         sc = t["show"]["steady_cam"]
@@ -2025,8 +2025,8 @@ def test_hook_cuts_and_steady_push_are_opt_in():
     and last frame), and a "steady_cam" "push" eases a quick-cut step's one framing in to a close-up for a line and back
     (the steady cam block ran after the type "push" block, so a push did nothing on a steady step). Every item without
     them plans and renders as before: build() strips the steady push block when no show uses it."""
-    assert {q["id"] for q in ITEMS if q.get("hook_cuts")} <= {"fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191", "fmt-types-195", "fmt-types-155"}
-    assert all(q.get("quick_cuts") for q in ITEMS if q.get("hook_cuts") and q["id"] != "fmt-types-155"), \
+    assert {q["id"] for q in ITEMS if q.get("hook_cuts")} <= {"fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191", "fmt-types-195", "fmt-types-155", "fmt-types-196"}
+    assert all(q.get("quick_cuts") for q in ITEMS if q.get("hook_cuts") and q["id"] not in ("fmt-types-155", "fmt-types-196")), \
         "hook cuts go with quick cuts (155's fix: a sharp frame 0 and sharp hook cuts, its types still whip)"
     pushers = {q["id"] for q in PARTS_ITEMS for t in q["types"] if (t["show"].get("steady_cam") or {}).get("push")}
     assert pushers <= {"fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-195", "fmt-types-155"}
@@ -2351,7 +2351,7 @@ def test_hook_marks_are_checked_on_any_mesh_and_can_be_turned_off():
     is a "hook mark" box in the boxes check, placed as types.small_label draws it and failing on ANY of the show's
     meshes; "hook_marks": false (182 only) draws none, and every other item draws its marks as before."""
     users = {q["id"] for q in ITEMS if "hook_marks" in q}
-    assert users == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-185", "fmt-types-186", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191", "fmt-types-195", "fmt-types-155"} and all(q["hook_marks"] is False for q in ITEMS if q["id"] in users)
+    assert users == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-185", "fmt-types-186", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191", "fmt-types-195", "fmt-types-155", "fmt-types-196"} and all(q["hook_marks"] is False for q in ITEMS if q["id"] in users)
     src = inspect.getsource(types.build)
     assert 'elif a and a.get("small") and q.get("hook_marks") is False:' in src
     for q in PARTS_ITEMS:
@@ -2554,7 +2554,7 @@ def test_tear_hurt_at_and_show_from_are_opt_in_and_used_only_by_155():
         return [t["show"] for t in q["types"]] + [h["show"] for h in q.get("hook_shows", {}).values()]
     tears = [(q["id"], x) for q in PARTS_ITEMS for sh in shows(q) for x in sh.get("tears", [])
              if x.get("hurt_at") or x.get("show_from") is not None]
-    assert {i for i, _ in tears} == {"fmt-types-155"}
+    assert {i for i, _ in tears} == {"fmt-types-155", "fmt-types-196"}  # (196: the femoral neck, Dec 31)
     assert all(x.get("jagged") and x["show_from"] < x["delay"] for _, x in tears)
     text = (ROOT / "render" / "types_scene.py").read_text()
     block = re.search(r"# --- breaks .*?# --- end breaks\n\n", text, re.S).group(0)
@@ -2567,7 +2567,7 @@ def test_short_whip_and_clear_pieces_are_opt_in_and_used_only_by_155():
     """Dec 31 (fmt-types-155, Main's review): an item's "whip" (seconds) plays the whips between shots faster, and a
     show's "clear_pieces" keeps a torn part's halves clear of the caption. Both live in their own blocks, which every
     other item's 3D cache key and clearance key leave out, so no other video's frames or measurements change."""
-    assert {q["id"] for q in ITEMS if q.get("whip")} == {"fmt-types-155"}
+    assert {q["id"] for q in ITEMS if q.get("whip")} == {"fmt-types-155", "fmt-types-196"}  # (196: the hips ranking, 155's opening)
     assert {(q["id"], t["name"]) for q in ITEMS for t in q["types"] if t.get("show", {}).get("clear_pieces")} == \
         {("fmt-types-155", "lifting")}
     q = next(x for x in ITEMS if x["id"] == "fmt-types-155")
