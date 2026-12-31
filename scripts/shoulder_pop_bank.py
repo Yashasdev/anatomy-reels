@@ -64,7 +64,8 @@ MID = {"arm": 8, "out": 12, "dx": -0.0101, "dy": -0.0179, "dz": -0.0036}  # out 
 BALL_OUT = at(arm_pose(OUT), GH)
 
 # 1. The shallow socket: looking into the socket, the ball drops down off it (a little outward, clear of the rim) so
-# the shallow dish and its rim, the labrum (lit), show; it settles back and drops again for the labrum line.
+# the shallow dish and its rim, the labrum (lit), show,
+# and it stays off for the labrum line (it used to settle back then, under the label's ring: Dec 31).
 FACING = np.array([-0.845, -0.496, 0.200])
 def off(v):
     return {k: round(float(x), 4) for k, x in zip(("dx", "dy", "dz"), v)}
@@ -74,8 +75,7 @@ SIDE = off(0.014 * FACING)                                  # off the socket fir
 APART = off(0.014 * FACING + np.array([0, 0, -0.05]))       # then down
 SOCKET = {"model": "shoulder", "parts": [CLAV, SCAP, HUM, LAB], "smooth": [LAB], "orient": view(62, 6),
           "frame": [[-0.24, -0.04, 1.28], [-0.1, 0.09, 1.44]],
-          "moves": [arm_move([(0, REST), (0.3, REST), (0.6, SIDE), (1.2, APART), (2.6, APART), (2.95, SIDE), (3.3, REST),
-                              (3.8, REST), (4.1, SIDE), (4.6, APART), (9.0, APART)])],
+          "moves": [arm_move([(0, REST), (0.1, REST), (0.35, SIDE), (0.8, APART), (9.0, APART)])],
           "lit": [LAB], "pulse": 3.4,
           "pin": pt(LAB, [0.5, 0.15, 0.25]), "focus": xyz(LAB_C + np.array([0, 0, -0.012])), "zoom": 0.6, "chart_t": 5.0}
 
@@ -131,6 +131,7 @@ BANKART = {"model": "shoulder", "parts": [SCAP, HUM, LAB], "smooth": [LAB], "ori
            "lit": [LAB], "hurt": [LAB], "pin": xyz(FRONT_LOW), "focus": xyz(LAB_C), "zoom": 0.6,
            "chart_t": 1.5}
 
+# (The pin names the arm bone, so its ring rides with the dent; a bare point stays still while the ball moves.)
 # 6. Hill-Sachs: the ball out in front, its back slams into the socket's front edge (a thud) and caves in there (a
 # shape-key dent, red), then the ball goes back in and turns so the dent faces the camera, from behind and outside.
 DENT_AT = GH + 0.0235 * np.array([-0.55, 0.68, 0.48]) / np.linalg.norm([-0.55, 0.68, 0.48])  # the back-top-outside
@@ -144,7 +145,7 @@ HILL = {"model": "shoulder", "parts": BONES, "orient": view(140, -5),
                   "regions": [{"parts": [HUM], "seeds": [{"xyz": [round(float(v), 4) for v in DENT_AT]}],
                                "keys": [[-30, 0.0], [0.25, 0.0], [0.6, 0.009], [300, 0.009]], "dead": [0.75, 0.06, 0.04],
                                "soft": 0.002}]},
-        "impacts": [0.3], "pin": xyz(DENT_AT), "focus": xyz(GH), "zoom": 0.5, "chart_t": 3.6}
+        "impacts": [0.3], "pin": {"part": HUM, **xyz(DENT_AT)}, "focus": xyz(GH), "zoom": 0.5, "chart_t": 3.6}
 
 # 7. The axillary nerve: from behind and below, the nerve drawn running under the ball and round the back of the
 # arm bone's neck; as the ball drops out the front again it is pulled tight under it and turns red.
