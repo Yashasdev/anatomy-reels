@@ -77,8 +77,11 @@ stock with its DENS label on the wrong bone, and a look at everything pinned for
 - A new render goes out on hold with `hold_why: "unchecked"`; it still counts as stock. The queue promotes only videos that
   `~/.anatomy-studio/cleared.json` lists as checked, by the sha256 of the file, so a re-render has to be checked again.
 - `python -m anatomy.cleared list` shows what waits, soonest post first. `sheet ID [SECONDS]` makes frames to look at (no
-  Blender). Look at each label's dot at full size, also **while the view turns or zooms**: a dot can slide onto a neighbour
-  or behind the bone. For Types videos also read `~/.anatomy-studio/checks/pointer/ID.txt`, which the queue fills in by
+  Blender), to find the labels. Then look at each label's dot at full size with `zoom ID T:X:Y ...` (never clear from the sheet:
+  five wrong labels got through that way on Dec 30), also **while the view turns or zooms**: a dot can slide onto a neighbour
+  or behind the bone.
+- When the voice or a caption tells people to **feel or find a spot**, the dot has to be on that exact spot, not just on the
+  right bone (179: on the hamate, but beside its hook). The Blender check can't tell. For Types videos also read `~/.anatomy-studio/checks/pointer/ID.txt`, which the queue fills in by
   itself (with at least half a battery, or 40% on the charger, soonest post first). That Blender check can't see loose markers
   ("Landmark" blobs) or the yellow label's own line, so a clean report alone is not enough.
 - Then `ok ID "what was checked, small flaws"`, which also takes off that hold, or `block ID "what is wrong"`. A label on the

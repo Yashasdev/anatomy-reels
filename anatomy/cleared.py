@@ -7,13 +7,15 @@ new render has to be checked again. The studio queue (anatomy/studio.py) promote
 publishes every new render on hold ("hold_why": "unchecked") so GitHub's own daily plan can't use it either.
 
     python -m anatomy.cleared list                  # what still needs a look, soonest post first
-    python -m anatomy.cleared sheet ID [SECONDS]    # frames to look at (no Blender): checks/eye/ID-*.png, one per SECONDS (2)
+    python -m anatomy.cleared sheet ID [SECONDS]    # frames to find the labels (no Blender): checks/eye/ID-*.png, one per SECONDS (2)
+    python -m anatomy.cleared zoom ID T:X:Y ...     # full-size crops around a pointer's end: second T, X and Y in the 1080x1920 video
     python -m anatomy.cleared ok ID "what was checked, small flaws"
     python -m anatomy.cleared block ID "what is wrong"   # keeps it out; for good, also add it to settings "dont_post"
 
 The Blender part runs by itself in the studio pass (`pointer_checks`), pinned videos first, with at least half a battery, or
 40% on the charger; reports in ~/.anatomy-studio/checks/pointer/ID.txt. It can't see a loose marker ("blobs") or the yellow label's own
-line, so a clean report alone never clears a video.
+line, or tell the right spot from the rest of the right bone, so a clean report alone never clears a video. ASK is what to
+ask of every label.
 """
 
 from __future__ import annotations
@@ -32,6 +34,10 @@ from . import guard, series, stock, studio
 MIN_BATTERY, MIN_AC = 50, 40  # percent, unplugged and on the charger (Main, Dec 31, 2026: 40% on AC for every Blender job)
 BUDGET = 20 * 60  # seconds of Blender checks in one pass
 LIMIT = 40 * 60  # and for one video
+ASK = """For every label, on a full-size crop (python -m anatomy.cleared zoom), not only on the sheet:
+1. Is the pointer's end on the part it names, and does it stay there while the view turns or the part moves?
+2. When the voice or a caption tells people to feel or find a spot, is the pointer on that exact spot, and not just on the
+   right bone? The Blender check can't tell (179: the ring was on the hamate, but beside its hook)."""
 
 
 def path() -> Path:
@@ -153,17 +159,39 @@ def pointer_checks() -> None:
         studio.log(f"pointer checks: {e!r}"[:300])
 
 
-def sheet(vid: str, step: float = 2.0) -> int:
+def download(vid: str, folder: str) -> str:
+    stock.gh("release", "download", series.release("deepdive" if vid.startswith("dd-") else "formats"), "-R", series.REPO, "-p", f"{vid}.mp4", "-D", folder, timeout=300)
+    return f"{folder}/{vid}.mp4"
+
+
+def frames(vid: str, kind: str, jobs: list[tuple[list[str], str]]) -> int:
+    """Runs ffmpeg on the released file once per job (options before the input, filter) into checks/eye/, then asks ASK."""
     out = studio.HOME / "checks" / "eye"
     out.mkdir(parents=True, exist_ok=True)
-    for old in out.glob(f"{vid}-*.png"):
+    for old in out.glob(f"{vid}-{kind}[0-9]*.png"):
         old.unlink()
     with tempfile.TemporaryDirectory(prefix="cleared-") as tmp:
-        stock.gh("release", "download", series.release("deepdive" if vid.startswith("dd-") else "formats"), "-R", series.REPO, "-p", f"{vid}.mp4", "-D", tmp, timeout=300)
-        subprocess.run([studio.ffmpeg(), "-y", "-loglevel", "error", "-i", f"{tmp}/{vid}.mp4", "-vf",
-                        f"fps=1/{step},scale=400:-1,crop=400:620:0:20,tile=5x2", str(out / f"{vid}-%02d.png")], check=True)
-    print("\n".join(str(p) for p in sorted(out.glob(f"{vid}-*.png"))))
+        mp4 = download(vid, tmp)
+        for n, (before, vf) in enumerate(jobs, 1):
+            one = ["-frames:v", "1", str(out / f"{vid}-{kind}{n:02d}.png")] if kind == "zoom" else [str(out / f"{vid}-{kind}%02d.png")]
+            subprocess.run([studio.ffmpeg(), "-y", "-loglevel", "error", *before, "-i", mp4, "-vf", vf, *one], check=True)
+    print("\n".join(str(p) for p in sorted(out.glob(f"{vid}-{kind}[0-9]*.png"))) + "\n\n" + ASK)
     return 0
+
+
+def sheet(vid: str, step: float = 2.0) -> int:
+    """Whole frames at half size, eight to a sheet: small enough to find every label, too small to clear one."""
+    return frames(vid, "", [([], f"fps=1/{step},scale=540:-1,tile=4x2")])
+
+
+def zoom(vid: str, spots: list[str]) -> int:
+    """A 480 px square around each T:X:Y, one pixel for one, doubled so the pointer's end is easy to see."""
+    jobs = []
+    for spot in spots:
+        t, x, y = (float(v) for v in spot.split(":"))
+        x, y = (int(min(max(v - 240, 0), size - 480)) for v, size in ((x, 1080), (y, 1920)))
+        jobs.append((["-ss", str(t)], f"crop=480:480:{x}:{y},scale=960:960"))
+    return frames(vid, "zoom", jobs)
 
 
 def main(argv: list[str]) -> int:
@@ -177,6 +205,8 @@ def main(argv: list[str]) -> int:
         return 0
     if argv[:1] == ["sheet"] and len(argv) in (2, 3):
         return sheet(argv[1], float(argv[2]) if len(argv) == 3 else 2.0)
+    if argv[:1] == ["zoom"] and len(argv) > 2:
+        return zoom(argv[1], argv[2:])
     if argv[:1] in (["ok"], ["block"]) and len(argv) == 3 and argv[2].strip():
         return mark(argv[1], argv[0] == "ok", argv[2])
     print(__doc__)
