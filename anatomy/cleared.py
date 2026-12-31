@@ -31,6 +31,7 @@ from . import guard, series, stock, studio
 
 MIN_BATTERY, MIN_AC = 50, 40  # percent, unplugged and on the charger (Main, Dec 31, 2026: 40% on AC for every Blender job)
 BUDGET = 20 * 60  # seconds of Blender checks in one pass
+LIMIT = 40 * 60  # and for one video
 
 
 def path() -> Path:
@@ -124,7 +125,8 @@ def pointer_checks() -> None:
     """The Blender pointer check of every Types video that hasn't had one, soonest post first, also when it was already cleared
     by eye. Never raises."""
     try:
-        if not power_ok() or studio.busy():
+        until = studio.decisions().get("label_checks_paused_until")  # ISO time with its zone: Blender is wanted for something else
+        if not power_ok() or studio.busy() or until and studio.now_utc() < datetime.fromisoformat(until):
             return
         shas = files()
         due = [i for _, i in todo(shas, stock.remote_history(), {n: stock.remote_index(n) for n in series.SERIES}, studio.now_utc(), True)
@@ -136,8 +138,12 @@ def pointer_checks() -> None:
             with studio.Lock(wait=False) as held:
                 if held is None:
                     return
-                r = subprocess.run([studio.PY, "-m", "anatomy.pointer_check", vid, "--overlap", "--whole"], cwd=studio.ROOT,
-                                   capture_output=True, text=True, timeout=40 * 60)
+                try:
+                    r = subprocess.run([studio.PY, "-m", "anatomy.pointer_check", vid, "--overlap", "--whole"], cwd=studio.ROOT,
+                                       capture_output=True, text=True, timeout=LIMIT)
+                except subprocess.TimeoutExpired:  # say so once, instead of holding the lock 40 minutes in every pass (Dec 31, fmt-types-75)
+                    subprocess.run(["pkill", "-f", "Blender.*pointers-"])  # its Blender outlives it; we still hold the lock, so it's ours
+                    r = subprocess.CompletedProcess([], 1, f"didn't run to the end in {LIMIT // 60} minutes: check this one by hand\n", "")
             report(vid).parent.mkdir(parents=True, exist_ok=True)
             report(vid).write_text(f"{shas[vid]} checked {guard.iso(studio.now_utc())}\n{r.stdout}{r.stderr[-2000:] if r.returncode else ''}")
             verdict = "clean" if r.returncode == 0 else f"{r.stdout.count('FAIL ')} flags to look at" if "FAIL" in r.stdout or "LOOK" in r.stdout else "didn't run"
