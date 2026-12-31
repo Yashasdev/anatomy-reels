@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-31T01:58:39+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/52882650337",
+ "generated_at": "2026-12-31T16:04:28+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/52996002973",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -131,20 +131,6 @@
    "until": "2026-12-31",
    "left": 9,
    "make_more": false
-  },
-  {
-   "series": "onetake",
-   "kind": "deepdive",
-   "post": "dd-onetake-cuff",
-   "views": 651,
-   "baseline": 329,
-   "by": [
-    "shares"
-   ],
-   "date": "2026-12-26",
-   "until": "2026-12-30",
-   "left": 1,
-   "make_more": true
   }
  ],
  "posts": [
