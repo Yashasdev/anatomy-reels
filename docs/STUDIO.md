@@ -79,7 +79,7 @@ stock with its DENS label on the wrong bone, and a look at everything pinned for
 - `python -m anatomy.cleared list` shows what waits, soonest post first. `sheet ID [SECONDS]` makes frames to look at (no
   Blender). Look at each label's dot at full size, also **while the view turns or zooms**: a dot can slide onto a neighbour
   or behind the bone. For Types videos also read `~/.anatomy-studio/checks/pointer/ID.txt`, which the queue fills in by
-  itself (on AC power or with at least half a battery, soonest post first). That Blender check can't see loose markers
+  itself (with at least half a battery, or 40% on the charger, soonest post first). That Blender check can't see loose markers
   ("Landmark" blobs) or the yellow label's own line, so a clean report alone is not enough.
 - Then `ok ID "what was checked, small flaws"`, which also takes off that hold, or `block ID "what is wrong"`. A label on the
   wrong structure blocks the video; a small overlap or graze is noted and doesn't.
