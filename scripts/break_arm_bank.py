@@ -48,6 +48,7 @@ TOP = {
 
 # 2. The humerus shaft, seen from behind: it snaps mid-shaft and the radial nerve, drawn as a band down the back of
 # the bone (its groove runs from high on the inner side to low on the outer side), turns red.
+# The pointer sits on bare bone just above the break, beside the nerve (it used to land on the nerve).
 SHAFT = {
     "model": "forearm", "parts": ARM, "orient": [0, 0, 180],
     "frame": [[-0.3, -0.06, 0.98], [-0.12, 0.08, 1.42]],
@@ -61,7 +62,7 @@ SHAFT = {
               {"name": "Radial nerve, lower", "from": {"xyz": [-0.2, 0.0505, 1.256]},
                "to": {"xyz": [-0.225, 0.0475, 1.18], "group": 1}, "width": 0.008, "thick": 0.005}],
     "impacts": [0.1], "lit": ["Radial nerve", "Radial nerve, lower"], "hurt": [HUM], "pulse": 1.0,
-    "pin": at(HUM, [0.3, 1.0, 0.5]), "focus": at(HUM, [0.5, 0.5, 0.5], snap=False), "zoom": 0.6, "chart_t": 1.0}
+    "pin": at(HUM, [0.375, 0.743, 0.533]), "focus": at(HUM, [0.5, 0.5, 0.5], snap=False), "zoom": 0.6, "chart_t": 1.0}
 
 # 3. Supracondylar: the humerus snaps just above the elbow and the elbow end shifts back (the usual kind), side view.
 SUPRA = {
@@ -92,13 +93,14 @@ OLEC = {
 
 # 5. Monteggia: the ulna breaks high, and the head of the radius slips forward out of the elbow (the radius turns
 # about its wrist end, so its head moves to the front).
+# The pointer sits on the ulna just above its break: the ulna is the broken bone (it used to be on the radius).
 MONT = {
     "model": "forearm", "parts": ARM, "orient": [0, 0, 90],
     "frame": [[-0.31, -0.08, 0.88], [-0.15, 0.08, 1.2]],
     "moves": [{"parts": [RAD], "pivot": at(RAD, [0.5, 0.5, 0.04], snap=False), "keys": hold(0.1, [7, 0, 0])}],
     "tears": [brk(ULN, [0.5, 0.5, 0.7], [0, 0.2, 1], 51, chips=18)],
     "impacts": [0.1], "lit": [ULN, RAD], "hurt": [ULN, RAD],
-    "pin": at(RAD, [0.0, 0.0, 0.95]), "focus": at(ULN, [0.5, 0.5, 0.8], snap=False), "zoom": 0.5, "chart_t": 1.0}
+    "pin": at(ULN, [0.406, 0.741, 0.73]), "focus": at(ULN, [0.5, 0.5, 0.8], snap=False), "zoom": 0.5, "chart_t": 1.0}
 
 # 6. Galeazzi: the radius breaks low, and its wrist end (with the hand) shifts up and toward the thumb side, while the
 # end of the ulna swings the other way (the whole ulna turns a few degrees about its elbow end): the joint between the
