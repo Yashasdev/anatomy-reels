@@ -77,7 +77,7 @@ Runs in every studio pass, so no chat has to be open. `python -m anatomy.guard` 
 - **Buffer calls**: one request when a post is queued and one after its slot, through the `check-posts` workflow (GitHub has the key). It asks again only if the post changed or something was wrong, 6 times at most each side.
 - **Approved files**: settings `"approved_sha": {id: {"ok": [sha256, ...], "fallback": folder}}`. If the release holds another file for a pinned video, the copy in `fallback` goes back on the release, and into the queued post. So add a new version's sha to `ok` before publishing it.
 - **Texts Yashas** once per problem, in one sentence, if it lasts 75 minutes or the post is within 2 hours. Between 11 PM and 8 AM only for a post in the next 2 hours. A different caption is only noted. Six hours without a working check is a problem too.
-- **Files** in `~/.anatomy-studio`: `post-check.json` (every result with its time) and `readings.json` (Instagram and TikTok numbers of every studio video at about 24 and 72 hours, with `age_hours` when read and `numbers_age_hours` when Buffer last refreshed them; a missed reading stays missing).
+- **Files** in `~/.anatomy-studio`: `post-check.json` (every result with its time) and `readings.json` (Instagram and TikTok numbers of every studio video at about 24 and 72 hours, with `age_hours` when read and `numbers_age_hours` when Buffer last refreshed them, 4 to 8 hours earlier: compare posts on that one; a missed reading stays missing).
 
 ## Anatomy Ace is a study and anatomy channel first (Yashas, Dec 11, 2026)
 

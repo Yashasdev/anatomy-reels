@@ -309,7 +309,7 @@ def test_a_text_that_fails_is_tried_again(mac):
     assert len([t for t in mac.texts if "8:00 PM" in t]) == 1
 
 
-def test_readings_at_24_and_72_hours_keep_their_real_age_and_cost_no_extra_request(mac):
+def test_readings_at_24_and_72_hours_keep_their_real_age_and_cost_no_extra_request(mac, capsys):
     mac.hist = [post("fmt-types-7", "2027-01-04T09:30:00-05:00"), post("fmt-types-8", "2027-01-06T09:30:00-05:00"), *mac.hist]
     mac.led["fmt-types-1"]["public"] = True
     mac.run("2027-01-07T08:00:00-05:00")
@@ -321,6 +321,8 @@ def test_readings_at_24_and_72_hours_keep_their_real_age_and_cost_no_extra_reque
     assert r["fmt-types-8"]["tiktok"]["24h"]["age_hours"] == 24.2 and r["fmt-types-8"]["tiktok"]["24h"]["numbers_age_hours"] == 23.7
     assert r["fmt-types-7"]["instagram"]["72h"]["age_hours"] == 72.2 and r["fmt-types-7"]["instagram"]["72h"]["views"] == 1000
     assert "24h" not in r["fmt-types-7"]["instagram"]  # too late for it: missing, not made up
+    guard.status()
+    assert "fmt-types-8 tiktok, as it was at 23.7 h (read at 24.2 h): views 1000" in capsys.readouterr().out
     mac.run("2027-01-07T10:15:00-05:00")
     assert len(mac.asks) == n + 1
 
