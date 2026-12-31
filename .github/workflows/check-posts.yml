@@ -1,0 +1,39 @@
+name: Check posts
+
+# Read-only: what Buffer says about the posts named in "only" (video ids), saved as post-check.json on the formats release.
+# The Mac's studio pass (anatomy/guard.py) starts it after a post is queued and after its slot, about 7 times a day, one
+# Buffer request each. Its own concurrency group: in the daily workflow's group a waiting daily run could be cancelled for it.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Video ids, "fmt-types-164, dd-x"'
+        required: true
+      token:
+        description: Written into the answer, so the Mac knows which question it answers
+        default: ""
+
+concurrency:
+  group: anatomy-check-posts
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      ONLY: ${{ inputs.only }}
+      TOKEN: ${{ inputs.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests numpy
+      - run: python -m anatomy.publish check-posts
+      - run: gh release upload formats out/post-check.json --clobber

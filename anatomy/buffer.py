@@ -154,11 +154,28 @@ def post_status(post_id: str) -> dict:
     raise last
 
 
-def read_posts(post_ids: list[str]) -> dict[str, dict]:
-    """Text, time, state and video of a few posts, in one request."""
-    ask = " ".join(f"p{k}: post(input: {{id: {json.dumps(pid)}}}) {{ status text dueAt assets {{ source }} }}" for k, pid in enumerate(post_ids))
-    data = _gql(f"query {{ {ask} }}")
-    return {pid: data[f"p{k}"] for k, pid in enumerate(post_ids)}
+def read_posts(post_ids: list[str], batch: int = 20) -> dict[str, dict | None]:
+    """Text, time, state, video and numbers of a few posts, one request per `batch`. A post Buffer can't find is None."""
+    fields = "status text dueAt sentAt externalLink assets { source } metricsUpdatedAt metrics { type value }"
+    out: dict[str, dict | None] = {}
+    for i in range(0, len(post_ids), batch):
+        chunk = post_ids[i:i + batch]
+        ask = lambda ids: _gql("query { " + " ".join(  # noqa: E731
+            f"p{k}: post(input: {{id: {json.dumps(pid)}}}) {{ {fields} }}" for k, pid in enumerate(ids)) + " }")
+        try:
+            data = ask(chunk)
+            out.update({pid: data.get(f"p{k}") for k, pid in enumerate(chunk)})
+        except BufferError as e:
+            if "429" in str(e) or "RATE_LIMIT" in str(e) or len(chunk) == 1:
+                raise
+            for pid in chunk:  # one deleted post fails the whole request
+                try:
+                    out[pid] = ask([pid])["p0"]
+                except BufferError as e1:
+                    if "429" in str(e1) or "RATE_LIMIT" in str(e1):
+                        raise
+                    out[pid] = None
+    return out
 
 
 def first_comment(post_id: str) -> str | None:
