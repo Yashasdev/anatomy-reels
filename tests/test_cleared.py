@@ -1,6 +1,7 @@
 """Nothing posts before its labels were checked, on that very file (anatomy/cleared.py)."""
 
 import json
+import subprocess
 from datetime import datetime, timezone
 from types import SimpleNamespace
 
@@ -156,3 +157,26 @@ def test_a_new_render_is_published_on_hold_until_checked_and_still_counts_as_sto
     monkeypatch.undo()
     got = stock.count([], {"formats": [{"id": "a", "format": "types", "hold": True, "hold_why": "unchecked"}, {"id": "b", "format": "types", "hold": True}]})
     assert got["types"]["ready"] == ["a"] and got["types"]["held"] == ["b"]
+
+
+def test_a_check_that_never_ends_is_reported_once_and_checks_can_be_paused(mac, monkeypatch):
+    monkeypatch.setattr(studio, "now_utc", lambda: NOW)
+    mac.settings["label_checks_paused_until"] = NOW.replace(minute=59).isoformat()
+    cleared.pointer_checks()
+    assert mac.runs == []
+    mac.settings["label_checks_paused_until"] = NOW.isoformat()
+    real, tried, killed = subprocess.run, [], []
+
+    def slow(cmd, **kw):
+        if "anatomy.pointer_check" in cmd:
+            tried.append(cmd[3])
+            raise subprocess.TimeoutExpired(cmd, kw["timeout"])
+        if cmd[0] == "pkill":
+            return killed.append(cmd)
+        return real(cmd, **kw)
+
+    monkeypatch.setattr(subprocess, "run", slow)
+    cleared.pointer_checks()
+    cleared.pointer_checks()
+    assert tried == ["fmt-types-1", "fmt-types-2"] and len(killed) == 2
+    assert "didn't run to the end" in cleared.report("fmt-types-1").read_text()
