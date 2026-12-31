@@ -516,7 +516,7 @@ WRIST_SHOW = hand_show(HAND_PALM, [[-0.296, -0.04, 0.822], [-0.234, -0.005, 0.87
                        lights(CARPALS, 0.3, 0.22),
                        [note("SCAPHOID", ["L3", "END"], pt("Scaphoid bone.r", [0.4, 0.0, 0.5]), [300, 1000], CREAM),
                         note("PISIFORM", ["L4", "END"], pt("Pisiform bone.r", [0.714, 0.146, 0.293]), [760, 560], BLUE),
-                        note("HOOK OF\nHAMATE", ["L5", "END"], pt("Hamate bone.r", [0.339, 0.34, 0.406]), [580, 1040], CREAM),
+                        note("HOOK OF\nHAMATE", ["L5", "END"], pt("Hamate bone.r", [0.457, 0.018, 0.46]), [580, 1040], CREAM),
                         *ticks("CARPALS", 8, 0.3, 0.22, (250, 620))],
                        pt("Capitate bone.r", [0.5, 0.0, 0.5]), xyz((-0.265, -0.022, 0.847)))
 # 2. the palm: the metacarpals numbered 1 to 5 from the thumb as the voice says it, then a fist (the knuckles)
