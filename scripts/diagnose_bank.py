@@ -2241,7 +2241,7 @@ PE_SLIP = [{"parts": ["Radius.r", *PE_HAND], "pivot": {"xyz": [-0.235, 0.02, 1.0
                      [6.0, 0, 0, 0, 0, 0, -0.004]]}]
 PE_PULL = {"arrows": [{"name": "pull", "to": pt("Capitate bone.r", [0.5, 0.5, 0.0]), "dir": [0, 0, -1], "len": 0.07,
                        "r": 0.005, "at": [0.1]}]}
-SUPRA = type_shot("break_arm", "supra")
+SUPRA = {k: v for k, v in type_shot("break_arm", "supra").items() if not k.startswith("flash_")}  # (not 180's hook framing)
 pulled = {
     "id": "fmt-diagnose-47",
     "subtitle": "The toddler who won't use one arm",

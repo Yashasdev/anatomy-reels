@@ -1837,7 +1837,7 @@ def test_flash_zoom_and_drop_are_opt_in_and_used_only_by_182():
     title; the step shots and every other video's hook are framed as before (aim()'s default oy is 0.07). (183's
     supraspinatus, its arm lifted out to the side, sits a little higher: a small negative drop.)"""
     users = {q["id"] for q in PARTS_ITEMS for t in q["types"] if "flash_zoom" in t["show"] or "flash_drop" in t["show"]}
-    assert users == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-189", "fmt-types-190", "fmt-types-195"}  # (183, 184: the same hook layout)
+    assert users == {"fmt-types-180", "fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-189", "fmt-types-190", "fmt-types-195"}  # (183, 184: the same hook layout)
     for q in [x for x in PARTS_ITEMS if x["id"] in {"fmt-types-182", "fmt-types-183"}]:  # (184 frames its own, as on main)
         assert q["flash_close"]
         for t in q["types"]:
@@ -1871,7 +1871,7 @@ def test_steady_cam_caption_y_and_tags_off_model_are_opt_in_and_used_only_by_182
     "caption_y" lowers the step captions so the model can sit lower with its tag above it (the clearance limit moves
     with them), and "tags_off_model" fails a step tag over any of the model in pointer_check's boxes rule. Only 182
     uses them (and 183 and 184, the same layout); every other video's scene key, captions and checks are as before."""
-    assert {q["id"] for q in PARTS_ITEMS for t in q["types"] if "steady_cam" in t["show"]} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191",
+    assert {q["id"] for q in PARTS_ITEMS for t in q["types"] if "steady_cam" in t["show"]} == {"fmt-types-180", "fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191",
                                                                                                     "fmt-types-195", "fmt-types-155", "fmt-types-196"}
     assert {q["id"] for q in ITEMS if "caption_y" in q} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191", "fmt-types-195"}
     assert {q["id"] for q in ITEMS if q.get("tags_off_model")} == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191", "fmt-types-195"}
@@ -2029,7 +2029,7 @@ def test_hook_cuts_and_steady_push_are_opt_in():
     assert all(q.get("quick_cuts") for q in ITEMS if q.get("hook_cuts") and q["id"] not in ("fmt-types-155", "fmt-types-196")), \
         "hook cuts go with quick cuts (155's fix: a sharp frame 0 and sharp hook cuts, its types still whip)"
     pushers = {q["id"] for q in PARTS_ITEMS for t in q["types"] if (t["show"].get("steady_cam") or {}).get("push")}
-    assert pushers <= {"fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-195", "fmt-types-155", "fmt-types-196"}
+    assert pushers <= {"fmt-types-180", "fmt-types-183", "fmt-types-184", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-195", "fmt-types-155", "fmt-types-196"}
     for q in PARTS_ITEMS:
         lines = [(Path("x"), 2.2)] * len(q["script"])
         segs, cues, _ = types.plan(q, lines)
@@ -2351,7 +2351,7 @@ def test_hook_marks_are_checked_on_any_mesh_and_can_be_turned_off():
     is a "hook mark" box in the boxes check, placed as types.small_label draws it and failing on ANY of the show's
     meshes; "hook_marks": false (182 only) draws none, and every other item draws its marks as before."""
     users = {q["id"] for q in ITEMS if "hook_marks" in q}
-    assert users == {"fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-185", "fmt-types-186", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191", "fmt-types-195", "fmt-types-155", "fmt-types-196"} and all(q["hook_marks"] is False for q in ITEMS if q["id"] in users)
+    assert users == {"fmt-types-180", "fmt-types-182", "fmt-types-183", "fmt-types-184", "fmt-types-185", "fmt-types-186", "fmt-types-187", "fmt-types-188", "fmt-types-189", "fmt-types-190", "fmt-types-191", "fmt-types-195", "fmt-types-155", "fmt-types-196"} and all(q["hook_marks"] is False for q in ITEMS if q["id"] in users)
     src = inspect.getsource(types.build)
     assert 'elif a and a.get("small") and q.get("hook_marks") is False:' in src
     for q in PARTS_ITEMS:
