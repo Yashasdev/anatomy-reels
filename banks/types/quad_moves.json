@@ -9451,7 +9451,7 @@
      "chart_t": 16.5,
      "organ": {
       "tissue": {
-       "Rectus femoris muscle.r": "myocardium",
+       "Rectus femoris muscle.r": "white",
        "Vastus lateralis muscle.r": "myocardium",
        "Vastus medialis muscle.r": "myocardium",
        "Vastus intermedius muscle.r": "myocardium"
@@ -9459,15 +9459,28 @@
       "glow": [
        {
         "parts": [
-         "Rectus femoris muscle.r",
-         "Vastus lateralis muscle.r",
-         "Vastus medialis muscle.r",
          "Vastus intermedius muscle.r"
         ],
         "color": [1.0, 0.3, 0.1],
         "keys": [
          [0, 0.9],
          [60, 0.9]
+        ]
+       },
+       {
+        "parts": [
+         "Rectus femoris muscle.r",
+         "Vastus lateralis muscle.r",
+         "Vastus medialis muscle.r"
+        ],
+        "color": [1.0, 0.3, 0.1],
+        "keys": [
+         [0, 0.0],
+         [5.45, 0.0],
+         [5.85, 0.9],
+         [12.0, 0.9],
+         [12.5, 0.0],
+         [60, 0.0]
         ]
        }
       ],
@@ -9489,6 +9502,19 @@
          [5.45, 0.0],
          [5.85, 1.0],
          [60, 1.0]
+        ]
+       },
+       {
+        "parts": [
+         "Rectus femoris muscle.r"
+        ],
+        "keys": [
+         [0, 0.3],
+         [5.45, 0.3],
+         [5.85, 1.0],
+         [12.0, 1.0],
+         [12.5, 0.3],
+         [60, 0.3]
         ]
        }
       ]
