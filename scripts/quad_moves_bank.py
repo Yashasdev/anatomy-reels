@@ -275,17 +275,20 @@ SHOWS["vi"]["organ"]["windows"] = [
 SHOWS["vi"]["ghost"] = [RF]  # (the coordinator, Dec 30: the rectus femoris see-through over the vastus intermedius, in 4/4
 # and its grid cell, "under the rectus femoris"; round 3's muted helpers found the two cells alike. Before, it dissolved)
 # (the main tab, Dec 31, on the first full render: the rectus femoris was drawn lit like the intermedius under the one
-# name, so a student would take it for the intermedius; the plain "ghost" key is undone by the organ tissue materials.)
-# So in 4/4 the rectus femoris is a pale see-through shape, unlit, while "your vastus intermedius, under the rectus
-# femoris" is said; on "all four work together" it turns solid and glows with the other two; and it goes back to the
-# pale see-through shape before the grid, so the intermedius cell shows it on top, clearly not lit (existing organ
-# "tissue", "windows" and "glow" keys: no engine change)
-RF_SEE = 0.3  # (how solid the see-through rectus femoris stays)
+# name, so a student would take it for the intermedius; the plain "ghost" key is undone by the organ tissue materials.
+# Then, on the step-4 stills: a white rectus at "all four" read as bone.) So in 4/4, while "your vastus intermedius,
+# under the rectus femoris" is said, the rectus femoris is STEP4_SEE see-through and unlit; on "all four work together"
+# it turns solid red and glows with the other two; before the grid it goes back to a pale see-through shape, drawn in
+# the grid only in pale tissue ("chart_tissue"), so the intermedius cell shows it on top, clearly not lit
+STEP4 = "A"  # "A": the red rectus femoris faint over the intermedius; "C": none until "all four"
+RF_SEE = 0.3  # (how solid the grid cell's pale rectus femoris stays, as approved on the step-4 stills)
+STEP4_SEE = {"A": 0.15, "C": 0.0}[STEP4]
 ALL_IN, ALL_ON, CELL_OUT, CELL_PALE = 5.45, 5.85, 12.0, 12.5  # (seconds after 4/4's event: "all (5.52) four (5.8)";
 # the step is over by ~8.3 s, the grid cell is posed at CELL_T)
-SHOWS["vi"]["organ"]["tissue"][RF] = "white"
+SHOWS["vi"]["chart_tissue"] = {RF: "white"}
 SHOWS["vi"]["organ"]["windows"].append(
-    {"parts": [RF], "keys": [[0, RF_SEE], [ALL_IN, RF_SEE], [ALL_ON, 1.0], [CELL_OUT, 1.0], [CELL_PALE, RF_SEE], [60, RF_SEE]]})
+    {"parts": [RF], "keys": [[0, STEP4_SEE], [ALL_IN, STEP4_SEE], [ALL_ON, 1.0], [CELL_OUT, 1.0], [CELL_PALE, RF_SEE],
+                             [60, RF_SEE]]})
 _g = SHOWS["vi"]["organ"]["glow"][0]
 _on = max(v for _, v in _g["keys"])
 SHOWS["vi"]["organ"]["glow"] = [

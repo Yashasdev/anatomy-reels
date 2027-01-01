@@ -1609,6 +1609,8 @@ def build(q: dict, out: Path, scale: float = 1.0, samples: int = 48) -> float:
         text = re.sub(r"# --- nerves .*?# --- end nerves\n\n", "", text, flags=re.S)
     if not any(sh.get("chart_nerve_scale") or sh.get("chart_alpha") for sh in shows):  # Dec 28 (fmt-types-181's grid)
         text = re.sub(r"# --- chart nerves .*?# --- end chart nerves\n\n", "", text, flags=re.S)
+    if not any(sh.get("chart_tissue") for sh in shows):  # Dec 31 (fmt-types-194): a grid-only tissue
+        text = re.sub(r"# --- chart tissue .*?# --- end chart tissue\n\n", "", text, flags=re.S)
     if not any(sh.get("cam") for sh in shows):
         text = re.sub(r"# --- cam path .*?# --- end cam path\n\n", "", text, flags=re.S)
     if not any(spec.get(k) for k in STAGE_RGB):

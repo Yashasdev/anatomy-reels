@@ -4313,6 +4313,22 @@ def _cninit(self, name, s, tag):
 Show.__init__ = _cninit
 # --- end chart nerves
 
+# --- chart tissue (Dec 31, 2026, fmt-types-194's grid: the main tab kept the intermedius cell's pale see-through rectus
+# femoris while the step shows it red). In the closing chart's picture only (the "_grid" copy), a show's opt-in
+# "chart_tissue": {part: kind} draws those parts in that organ tissue instead (the step's own shots keep theirs).
+# anatomy/types.py leaves this block out of every other 3D cache key, and a show without it is built as before.
+_ct_init = Show.__init__
+
+
+def _ctinit(self, name, s, tag):
+    if tag.endswith("_grid") and s.get("chart_tissue") and s.get("organ", {}).get("tissue"):
+        s = {**s, "organ": {**s["organ"], "tissue": {**s["organ"]["tissue"], **s["chart_tissue"]}}}
+    _ct_init(self, name, s, tag)
+
+
+Show.__init__ = _ctinit
+# --- end chart tissue
+
 # --- deep (Dec 22, fmt-types-158 and 159: the premium immersive look, after PR #200's eye; Yashas reviews it). A show's
 # opt-in "deep" block draws a structure in detail, all procedural (no image files), for the "macro" block's flown camera
 # ("flycam") to ride through. Times are the organ block's ("L2+0.5"); [[t, v], ...] keys are eased (mx_pchip).
