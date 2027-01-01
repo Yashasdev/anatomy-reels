@@ -718,6 +718,13 @@ def box_spec(q: dict, segs: list[dict], cues: list[dict] | None = None, lines: l
         b = caption_box(T.shown(q["hook"]), y, bool(q.get("caption_phrases")))
         out["captions"] = [{"text": "hook subtitle", "frames": [0, int(T.hook_end(segs) * T.FPS)],
                             "box": [b[0] - CAP_MARGIN, b[1] - CAP_MARGIN, b[2] + CAP_MARGIN, b[3] + CAP_MARGIN]}]
+        hook_cues = [c for c in (cues or []) if lines and c["at"] < T.hook_end(segs)] if q.get("hook_lines") else []
+        if hook_cues:  # (fmt-types-194) a "hook_lines" hook shows one phrase at a time, as types.build draws it: each
+            out["captions"] = []  # phrase's own box while it shows, not the whole hook's (a box two rows too tall)
+            for c in hook_cues:
+                b = caption_box(c["text"], y, bool(q.get("caption_phrases")))
+                out["captions"].append({"text": "hook subtitle", "frames": [int(x * T.FPS) for x in T.cue_window(c, lines)],
+                                        "box": [b[0] - CAP_MARGIN, b[1] - CAP_MARGIN, b[2] + CAP_MARGIN, b[3] + CAP_MARGIN]})
         for c in (cues or []) if lines else []:  # every step caption too, while it shows (as types.build draws it)
             sg = next((g for g in segs if g["start"] <= c["at"] < g["end"]), None)
             if not sg or sg["kind"] != "type":
