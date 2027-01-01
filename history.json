@@ -5398,18 +5398,20 @@
   {
     "slot": "2027-01-02T20:00:00-05:00",
     "day": 319,
-    "id": "fmt-types-80",
+    "id": "fmt-types-73",
     "organ": null,
-    "title": "Dislocated vs separated shoulder: 6 shoulder terms you'll never mix up again",
-    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-02-2000-fmt-types-80.mp4",
-    "video_seconds": 73.33,
+    "title": "Semitendinosus vs semimembranosus: 8 thigh muscle terms you'll never mix up again",
+    "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-02-2000-fmt-types-73.mp4",
+    "video_seconds": 75.27,
     "buffer": {
       "instagram": "6b3812374ded4d9c91262642",
       "tiktok": "6b3812384ded4d9c91262645"
     },
     "kind": "formats",
     "format": "types",
-    "music": "lofi-2"
+    "music": "lofi-2",
+    "promoted": "2027-01-01",
+    "replaced": "fmt-types-80"
   },
   {
     "slot": "2027-01-03T09:30:00-05:00",
