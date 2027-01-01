@@ -2151,13 +2151,13 @@
    "title": "Top 5 sports hardest on your ankles (our ranking)",
    "kind": "formats",
    "format": "types",
-   "age_hours": 42.0,
-   "views": 73484,
-   "baseline": 364,
-   "shares": 209,
-   "reach": 0,
-   "share_rate": null,
-   "share_baseline": 0.0179,
+   "age_hours": 66.0,
+   "views": 86425,
+   "baseline": 360,
+   "shares": 258,
+   "reach": 55354,
+   "share_rate": 0.0047,
+   "share_baseline": 0.0193,
    "compared_with": "types (30 posts)",
    "factor": 3,
    "by": [
@@ -2166,7 +2166,57 @@
    "series": "types",
    "date": "2026-12-30",
    "until": "2027-01-03"
+  },
+  {
+   "post": "fmt-types-173",
+   "buffer_id": "6b341c8383506ddaddeb6166",
+   "day": 304,
+   "platform": "instagram",
+   "title": "5 basic movements of your thumb, and a main muscle behind each",
+   "kind": "formats",
+   "format": "types",
+   "age_hours": 42.0,
+   "views": 2134,
+   "baseline": 2316,
+   "shares": 13,
+   "reach": 1732,
+   "saves": 48,
+   "share_rate": 0.0075,
+   "share_baseline": 0.0032,
+   "compared_with": "types (30 posts)",
+   "factor": 3,
+   "by": [
+    "saves"
+   ],
+   "series": "types",
+   "date": "2027-01-01",
+   "until": "2027-01-05"
+  },
+  {
+   "post": "fmt-types-183",
+   "buffer_id": "6b3566540ddb17bb3e0dd630",
+   "day": 306,
+   "platform": "instagram",
+   "title": "Your 4 rotator cuff muscles, and what each one does",
+   "kind": "formats",
+   "format": "types",
+   "age_hours": 25.4,
+   "views": 1593,
+   "baseline": 2316,
+   "shares": 4,
+   "reach": 1299,
+   "saves": 36,
+   "share_rate": 0.0031,
+   "share_baseline": 0.0036,
+   "compared_with": "types (30 posts)",
+   "factor": 3,
+   "by": [
+    "saves"
+   ],
+   "series": "types",
+   "date": "2027-01-01",
+   "until": "2027-01-05"
   }
  ],
- "updated_at": "2026-12-31T19:04:34Z"
+ "updated_at": "2027-01-01T19:04:36Z"
 }
