@@ -1,0 +1,791 @@
+[
+ {
+  "id": "fmt-types-199",
+  "scene": "parts",
+  "for": "Athletes in five hand-heavy sports (basketball, baseball, skiing, snowboarding, skateboarding) plus anyone who has jammed a finger or fallen on a hand: each sees their own sport and argues the order in the comments. They send it to the friend who always says it's just a sprain, a gentle tease that also tells them which pain to get checked (thumb-side wrist pain after a fall). Each entry names the structure, where it is and how the sport hurts it.",
+  "goal": "reach",
+  "sports": true,
+  "value": true,
+  "experiment": {
+   "variable": "a new category for the ranking that went hot (fmt-types-96), with its ranking basis said in the intro; 61+ s for TikTok Creator Rewards",
+   "compare_with": [
+    "fmt-types-196 (Top 5 sports hardest on your hips, the same opening)",
+    "fmt-types-155 (Top 5 sports hardest on your elbows)"
+   ],
+   "hypothesis": "The 'most painful' ranking pattern travels to new body-part categories when the order is argued in the comments, and a stated basis keeps it honest.",
+   "judge": "TikTok at 1 and 3 days: views and % watched against TikTok's own median (anatomy/hits.py per platform), then shares; Instagram judged separately."
+  },
+  "title": "Top 5 sports hardest on your hands and wrists (our ranking)",
+  "question": "Which of these has happened to you?",
+  "hook": "Top 5 sports hardest on your hands and wrists. Ranked by how bad it can get. Our [#1](nˈʌmbɚ wˈʌn) can hide on an X-ray.",
+  "hook_title": "TOP 5 SPORTS HARDEST ON YOUR HANDS AND WRISTS",
+  "flash": [
+   "h_skate"
+  ],
+  "flash_seconds": 2.0,
+  "flash_close": true,
+  "flash_hit": "pop",
+  "types": [
+   {
+    "name": "basketball",
+    "label": "#5 BASKETBALL",
+    "chart": [
+     "#5 Basketball",
+     "jammed finger"
+    ],
+    "sound": "thud",
+    "lines": [
+     "[#5](nˈʌmbɚ fˈaɪv), basketball. A pass hits the tip of your finger",
+     "and jams it back toward your hand.",
+     "Usually the middle knuckle sprains.",
+     "It swells and can get stiff. That's a jammed finger."
+    ],
+    "show": {
+     "model": "hand",
+     "orient": [15, -25, -15],
+     "frame": [
+      [-0.3, -0.1, 0.7],
+      [-0.22, -0.01, 0.86]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [-0.308, -0.0552, 0.735]
+       },
+       "axes": {
+        "x": [
+         {
+          "part": "Proximal phalanx of third finger of hand.r",
+          "at": [0.5, 0.5, 0.5]
+         },
+         {
+          "part": "Proximal phalanx of second finger of hand.r",
+          "at": [0.5, 0.5, 0.5]
+         }
+        ],
+        "z": [
+         {
+          "part": "Distal phalanx of second finger of hand.r",
+          "at": [0.5, 0.5, 0.0]
+         },
+         {
+          "xyz": [-0.308, -0.0552, 0.735]
+         }
+        ]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [3.62, 0, 0, 0, 0, 0, 0],
+        [3.75, -18, 0, 0, 0, 0, 0],
+        [4.3, -10, 0, 0, 0, 0, 0],
+        [5.1, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "impacts": [3.7],
+     "hurt": [
+      "Proximal phalanx of second finger of hand.r"
+     ],
+     "pulse": 1.4,
+     "pin": {
+      "xyz": [-0.308, -0.0552, 0.735]
+     },
+     "zoom": 0.4,
+     "chart_t": 9.0,
+     "tears": [
+      {
+       "part": "Proximal phalanx of second finger of hand.r",
+       "at": {
+        "xyz": [-0.308, -0.0552, 0.7394999999999999]
+       },
+       "normal": [0, 0, 1],
+       "jagged": 0.0002,
+       "seed": 3,
+       "gap": 0.0,
+       "delay": 60.0,
+       "chips": 0,
+       "show_from": 0.0,
+       "hurt_at": {
+        "xyz": [-0.308, -0.0552, 0.736]
+       }
+      }
+     ],
+     "steady_cam": {
+      "zoom": 0.27,
+      "focus": {
+       "xyz": [-0.308, -0.0552, 0.735]
+      },
+      "push": [
+       {
+        "t": [0.2, 3.4],
+        "zoom": 0.25
+       },
+       {
+        "t": [5.2, 10.2],
+        "zoom": 0.21
+       }
+      ]
+     },
+     "clear_parts": [
+      "Middle phalanx of second finger of hand.r"
+     ]
+    }
+   },
+   {
+    "name": "baseball",
+    "label": "#4 BASEBALL",
+    "chart": [
+     "#4 Baseball",
+     "hook of the hamate"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[#4](nˈʌmbɚ fˈɔːɹ), baseball. Swing hard, and the knob of the bat",
+     "presses into your palm, right on a tiny hook of bone.",
+     "That's the hook of the [hamate](hˈeɪmeɪt), and it can break.",
+     "Then gripping the bat hurts."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [0, 0, -90],
+     "frame": [
+      [-0.31, -0.1, 0.72],
+      [-0.2, 0.03, 0.92]
+     ],
+     "tears": [
+      {
+       "part": "Hamate bone.r",
+       "at": {
+        "xyz": [-0.252, -0.025, 0.841]
+       },
+       "normal": [0, -1, 0],
+       "jagged": 0.0006,
+       "seed": 3,
+       "gap": 0.0045,
+       "delay": 7.9,
+       "chips": 0,
+       "show_from": 0.0,
+       "hurt_at": {
+        "xyz": [-0.252, -0.033, 0.841]
+       }
+      }
+     ],
+     "hurt": [
+      "Hamate bone.r"
+     ],
+     "pin": {
+      "part": "Hamate bone.r",
+      "at": [0.5, 0.0, 0.45]
+     },
+     "zoom": 0.35,
+     "chart_t": 9.0,
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "part": "Lunate bone.r",
+        "at": [0.5, 0.5, 0.5]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [1.1, 0, 0, 0, 0, 0, 0],
+        [1.6, 0, -12, 0, 0, 0, 0],
+        [2.1, 0, 16, 0, 0, 0, 0],
+        [2.8, 0, 0, 0, 0, 0, 0],
+        [3.45, 0, 0, 0, 0, 0, 0],
+        [3.55, 0, 0, 0, 0, 0.0025, 0],
+        [3.8, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "impacts": [3.55],
+     "steady_cam": {
+      "zoom": 0.21,
+      "focus": {
+       "xyz": [-0.252, -0.033, 0.841]
+      },
+      "push": [
+       {
+        "t": [4.0, 7.3],
+        "zoom": 0.18
+       },
+       {
+        "t": [8.0, 10.4],
+        "zoom": 0.16
+       }
+      ]
+     },
+     "clear_parts": [
+      "Hamate bone.r"
+     ]
+    }
+   },
+   {
+    "name": "skiing",
+    "label": "#3 SKIING",
+    "chart": [
+     "#3 Skiing",
+     "skier's thumb"
+    ],
+    "sound": "pop",
+    "lines": [
+     "[#3](nˈʌmbɚ θɹˈiː), skiing. Fall while you grip your pole,",
+     "and it can bend your thumb back and away from your hand.",
+     "That can [tear](tˈɛɹ) a ligament at the base of your thumb.",
+     "It's called skier's thumb. A bad [tear](tˈɛɹ) can need surgery."
+    ],
+    "show": {
+     "model": "hand",
+     "orient": [0, 0, 15],
+     "frame": [
+      [-0.3, -0.1, 0.7],
+      [-0.22, -0.01, 0.86]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [-0.3141, -0.0498, 0.8138]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [3.0, 0, 0, 0],
+        [3.9, 0, 35, 0],
+        [7.4, 0, 35, 0],
+        [8.6, 0, 12, 0]
+       ]
+      }
+     ],
+     "bands": [
+      {
+       "name": "Thumb ligament (UCL)",
+       "from": {
+        "xyz": [-0.3096, -0.0498, 0.8198]
+       },
+       "to": {
+        "xyz": [-0.3096, -0.0518, 0.8078],
+        "group": 1
+       },
+       "width": 0.004,
+       "thick": 0.002
+      }
+     ],
+     "tears": [
+      {
+       "part": "Thumb ligament (UCL)",
+       "at": {
+        "part": "Thumb ligament (UCL)",
+        "at": [0.5, 0.5, 0.5]
+       },
+       "normal": [0, -0.16, -1],
+       "groups": [0, 1],
+       "gap": 0.003,
+       "delay": 5.8
+      }
+     ],
+     "hurt": [
+      "Thumb ligament (UCL)"
+     ],
+     "pin": {
+      "part": "Thumb ligament (UCL)",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "zoom": 0.4,
+     "chart_t": 9.0,
+     "impacts": [5.8],
+     "steady_cam": {
+      "zoom": 0.36,
+      "focus": {
+       "xyz": [-0.3141, -0.0498, 0.8138]
+      },
+      "push": [
+       {
+        "t": [0.2, 2.9],
+        "zoom": 0.34
+       },
+       {
+        "t": [7.0, 11.0],
+        "zoom": 0.29
+       }
+      ]
+     },
+     "clear_parts": [
+      "Proximal phalanx of first finger of hand.r"
+     ]
+    }
+   },
+   {
+    "name": "snowboard",
+    "label": "#2 SNOWBOARDING",
+    "chart": [
+     "#2 Snowboarding",
+     "broken wrist"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[#2](nˈʌmbɚ tˈuː), snowboarding. Fall, and you throw out a hand to catch yourself.",
+     "The end of one forearm bone can break.",
+     "In a common type, the broken end tilts toward the back of your hand.",
+     "Wrist injuries are one of the most common snowboarding injuries."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r",
+      "Proximal phalanx of first finger of hand.r",
+      "Distal phalanx of first finger of hand.r",
+      "Proximal phalanx of second finger of hand.r",
+      "Middle phalanx of second finger of hand.r",
+      "Distal phalanx of second finger of hand.r",
+      "Proximal phalanx of third finger of hand.r",
+      "Middle phalanx of third finger of hand.r",
+      "Distal phalanx of third finger of hand.r",
+      "Proximal phalanx of fourth finger of hand.r",
+      "Middle phalanx of fourth finger of hand.r",
+      "Distal phalanx of fourth finger of hand.r",
+      "Proximal phalanx of fifth finger of hand.r",
+      "Middle phalanx of fifth finger of hand.r",
+      "Distal phalanx of fifth finger of hand.r"
+     ],
+     "orient": [0, 0, 90],
+     "frame": [
+      [-0.335, -0.1, 0.7],
+      [-0.2, 0.065, 1.0]
+     ],
+     "moves": [
+      {
+       "parts": [
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r",
+        "Proximal phalanx of first finger of hand.r",
+        "Distal phalanx of first finger of hand.r",
+        "Proximal phalanx of second finger of hand.r",
+        "Middle phalanx of second finger of hand.r",
+        "Distal phalanx of second finger of hand.r",
+        "Proximal phalanx of third finger of hand.r",
+        "Middle phalanx of third finger of hand.r",
+        "Distal phalanx of third finger of hand.r",
+        "Proximal phalanx of fourth finger of hand.r",
+        "Middle phalanx of fourth finger of hand.r",
+        "Distal phalanx of fourth finger of hand.r",
+        "Proximal phalanx of fifth finger of hand.r",
+        "Middle phalanx of fifth finger of hand.r",
+        "Distal phalanx of fifth finger of hand.r"
+       ],
+       "pivot": {
+        "xyz": [-0.2707, -0.0119, 0.8786]
+       },
+       "keys": [
+        [0, 0, 0, 0],
+        [7.4, 0, 0, 0],
+        [8.3, 20, 0, 0, 0, 0.004, 0],
+        [12.0, 20, 0, 0, 0, 0.004, 0]
+       ]
+      }
+     ],
+     "tears": [
+      {
+       "part": "Radius.r",
+       "at": {
+        "xyz": [-0.2707, -0.0119, 0.8786]
+       },
+       "normal": [-0.155, -0.192, -0.969],
+       "groups": [1, 0],
+       "gap": 0.0015,
+       "chips": 0,
+       "delay": 5.7,
+       "jagged": 0.0008,
+       "seed": 7,
+       "show_from": 0.0,
+       "hurt_at": {
+        "xyz": [-0.2707, -0.0119, 0.866]
+       }
+      }
+     ],
+     "hurt": [
+      "Radius.r"
+     ],
+     "pin": {
+      "part": "Radius.r",
+      "at": [0.4, 0.5, 0.1]
+     },
+     "zoom": 0.5,
+     "chart_t": 9.0,
+     "impacts": [5.7],
+     "steady_cam": {
+      "zoom": 0.5,
+      "focus": {
+       "xyz": [-0.2707, -0.0119, 0.872]
+      },
+      "push": [
+       {
+        "t": [0.2, 5.4],
+        "zoom": 0.38,
+        "turn": 18
+       },
+       {
+        "t": [8.4, 12.2],
+        "zoom": 0.3,
+        "turn": -12
+       }
+      ]
+     },
+     "clear_parts": [
+      "Scaphoid bone.r",
+      "Lunate bone.r"
+     ]
+    }
+   },
+   {
+    "name": "skate",
+    "label": "#1 SKATEBOARDING",
+    "chart": [
+     "#1 Skateboarding",
+     "scaphoid"
+    ],
+    "sound": "snap",
+    "lines": [
+     "[#1](nˈʌmbɚ wˈʌn), skateboarding. Fall onto your outstretched hand,",
+     "and your [scaphoid](skˈæfˌɔɪd) bone can break,",
+     "a small wrist bone at the base of your thumb.",
+     "The break can hide on the first X-ray.",
+     "Its blood supply is poor, so a missed break may not heal.",
+     "Thumb-side wrist pain that won't go away? Get it checked."
+    ],
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r"
+     ],
+     "orient": [15, 0, 0],
+     "frame": [
+      [-0.3, -0.05, 0.8],
+      [-0.225, 0.03, 0.9]
+     ],
+     "tears": [
+      {
+       "part": "Scaphoid bone.r",
+       "at": {
+        "xyz": [-0.2703, -0.0175, 0.8555]
+       },
+       "normal": [0.904, 0.427, 0.057],
+       "gap": 0.0014,
+       "chips": 0,
+       "delay": 4.5
+      }
+     ],
+     "hurt": [
+      "Scaphoid bone.r"
+     ],
+     "pin": {
+      "part": "Scaphoid bone.r",
+      "at": [0.3, 0.2, 0.5]
+     },
+     "zoom": 0.45,
+     "chart_t": 9.0,
+     "moves": [
+      {
+       "parts": [
+        "Radius.r",
+        "Ulna.r",
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r"
+       ],
+       "pivot": {
+        "part": "Lunate bone.r",
+        "at": [0.5, 0.5, 0.5]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [2.55, 0, 0, 0, 0, 0, 0],
+        [2.6, 0, 0, 0, 0, 0, 0.004],
+        [2.75, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "impacts": [2.6, 4.5],
+     "steady_cam": {
+      "zoom": 0.42,
+      "focus": {
+       "part": "Scaphoid bone.r",
+       "at": [0.5, 0.5, 0.5]
+      },
+      "push": [
+       {
+        "t": [0.0, 2.5],
+        "zoom": 0.34,
+        "turn": 12
+       },
+       {
+        "t": [4.9, 9.0],
+        "zoom": 0.29
+       },
+       {
+        "t": [9.4, 15.0],
+        "zoom": 0.25,
+        "turn": -20
+       }
+      ]
+     },
+     "clear_parts": [
+      "Scaphoid bone.r"
+     ]
+    }
+   }
+  ],
+  "outro": [
+   "Send this to the friend who always says it's just a sprain."
+  ],
+  "grid_title": "SPORTS HARDEST ON YOUR HANDS",
+  "why": "Our ranking basis, said in the video: how bad a sport's classic hand or wrist injury can be (our judgment, not how often it happens; no source ranks these five, and #1 and #2 are close; every fact is sourced). Basketball: a ball that hits a fingertip pushes it back toward the hand, a jammed finger, most often a sprain of the middle knuckle (the PIP joint); it swells and can stiffen. Baseball: the knob of the bat can press into the pinky side of the palm, over the hook of the hamate, and break it (golf and tennis too); gripping then hurts. Skiing: a fall with a hand on a ski pole can bend the thumb back and away from the hand and can tear the ulnar collateral ligament on the inside of the thumb's lower knuckle (skier's thumb); a bad tear can need surgery. Snowboarding: wrist injuries are among the most common snowboarding injuries; a fall onto an outstretched hand can break the end of the radius, and in a Colles' fracture the broken end tilts toward the back of the hand. Skateboarding: a fall onto an outstretched hand can break the scaphoid, a small wrist bone on the thumb side; the break may not show on the first X-ray, is often mistaken for a sprain, and the bone's poor blood supply means a missed break may not heal. Wrist pain on the thumb side that doesn't go away after a fall should be checked.",
+  "hashtags": [
+   "#wrist",
+   "#sportsinjury",
+   "#anatomy",
+   "#sportsmedicine",
+   "#orthopedics"
+  ],
+  "sources": [
+   "https://www.orthoinfo.org/en/diseases--conditions/sprained-finger",
+   "https://www.orthoinfo.org/en/diseases--conditions/hook-of-the-hamate-fracture-of-the-wrist",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8495527/",
+   "https://www.orthoinfo.org/en/diseases--conditions/sprained-thumb",
+   "https://www.orthoinfo.org/en/diseases--conditions/distal-radius-fractures-broken-wrist/",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6035969/",
+   "https://www.orthoinfo.org/en/diseases--conditions/scaphoid-fracture-of-the-wrist",
+   "https://www.loyolamedicine.org/services/orthopaedics/orthopaedic-conditions/wrist-scaphoid-fractures"
+  ],
+  "credit": "3D model: Z-Anatomy / BodyParts3D (CC BY-SA 4.0)",
+  "send": "Send this to the friend who always says it's just a sprain 🤕",
+  "music": "ambient-3",
+  "line_gap": 0.32,
+  "type_tail": 0.15,
+  "speed": 1.1,
+  "end_seconds": 1.0,
+  "caption_clear": true,
+  "caption_first": "Top 5 sports hardest on your hands and wrists (our ranking) 😬",
+  "caption_second": "Five sports ranked by how bad their classic hand or wrist injury can be, with the structure and how it gets hurt.",
+  "youtube_title": "Top 5 sports hardest on your hands and wrists (our ranking)",
+  "hook_lines": [
+   "Top 5 sports hardest on your hands and wrists.",
+   "Ranked by how bad it can get.",
+   "Our [#1](nˈʌmbɚ wˈʌn) can hide on an X-ray."
+  ],
+  "skip_intro": true,
+  "hook_marks": false,
+  "hook_cuts": true,
+  "hook_speed": 1.2,
+  "whip": 0.1,
+  "grid_title_clear_mark": true,
+  "hook_shows": {
+   "h_skate": {
+    "own": true,
+    "label": "#1 SKATEBOARDING",
+    "sound": "snap",
+    "show": {
+     "model": "forearm",
+     "parts": [
+      "Radius.r",
+      "Ulna.r",
+      "Capitate bone.r",
+      "Hamate bone.r",
+      "Lunate bone.r",
+      "Pisiform bone.r",
+      "Scaphoid bone.r",
+      "Trapezium bone.r",
+      "Trapezoid bone.r",
+      "Triquetrum bone.r",
+      "First metacarpal bone.r",
+      "Second metacarpal bone.r",
+      "Third metacarpal bone.r",
+      "Fourth metacarpal bone.r",
+      "Fifth metacarpal bone.r"
+     ],
+     "orient": [15, 0, 0],
+     "frame": [
+      [-0.3, -0.05, 0.8],
+      [-0.225, 0.03, 0.9]
+     ],
+     "tears": [
+      {
+       "part": "Scaphoid bone.r",
+       "at": {
+        "xyz": [-0.2703, -0.0175, 0.8555]
+       },
+       "normal": [0.904, 0.427, 0.057],
+       "gap": 0.0016,
+       "chips": 0,
+       "delay": 3.1,
+       "jagged": 0.0006,
+       "seed": 5,
+       "show_from": 0.0
+      }
+     ],
+     "hurt": [
+      "Scaphoid bone.r"
+     ],
+     "pin": {
+      "part": "Scaphoid bone.r",
+      "at": [0.3, 0.2, 0.5]
+     },
+     "zoom": 0.3,
+     "moves": [
+      {
+       "parts": [
+        "Radius.r",
+        "Ulna.r",
+        "Capitate bone.r",
+        "Hamate bone.r",
+        "Lunate bone.r",
+        "Pisiform bone.r",
+        "Scaphoid bone.r",
+        "Trapezium bone.r",
+        "Trapezoid bone.r",
+        "Triquetrum bone.r",
+        "First metacarpal bone.r",
+        "Second metacarpal bone.r",
+        "Third metacarpal bone.r",
+        "Fourth metacarpal bone.r",
+        "Fifth metacarpal bone.r"
+       ],
+       "pivot": {
+        "part": "Lunate bone.r",
+        "at": [0.5, 0.5, 0.5]
+       },
+       "keys": [
+        [0, 0, 0, 0, 0, 0, 0],
+        [3.05, 0, 0, 0, 0, 0, 0],
+        [3.1, 0, 0, 0, 0, 0, 0.004],
+        [3.25, 0, 0, 0, 0, 0, 0],
+        [6.2, 0, 0, 0, 0, 0, 0]
+       ]
+      }
+     ],
+     "impacts": [3.1],
+     "clear_parts": [],
+     "focus": {
+      "part": "Scaphoid bone.r",
+      "at": [0.5, 0.5, 0.5]
+     },
+     "flash_drop": 0.12,
+     "flash_window": [0.4, 6.4]
+    }
+   }
+  },
+  "flash_single": true
+ }
+]
