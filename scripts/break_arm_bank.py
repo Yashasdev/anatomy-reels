@@ -143,7 +143,9 @@ TYPES = [
         "It's one of the most common breaks in older adults."], TOP),
     ty("shaft", "HUMERUS SHAFT", ["Humerus shaft", "the wrist can droop"], "snap",
        ["Humerus shaft. A hard hit or a bad fall can snap the middle of the bone.",
-        "Your radial nerve wraps around the bone right here,", "so a break can leave your wrist drooping."], SHAFT),
+        "Your radial nerve wraps around the bone right here,", "so a break can leave your wrist drooping."], SHAFT)
+    | {"label_place": [[542, 375], 1]},  # beside the bone (placed by the step's first frames, the name covered the break
+    # once the camera moved in: Dec 31's render)
     ty("supra", "SUPRACONDYLAR", ["Supracondylar", "kids, above the elbow"], "snap",
        [f"{SUPRA_SAY} fracture. A kid falls onto an outstretched hand,",
         "and the humerus snaps just above the elbow.", "It's the most common elbow break in children."], SUPRA),
