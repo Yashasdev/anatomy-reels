@@ -116,6 +116,22 @@ GAL = {
     "impacts": [0.1], "lit": [RAD, ULN], "hurt": [RAD],
     "pin": at(RAD, [0.0, 0.5, 0.3]), "focus": at(ULN, [0.5, 0.5, 0.05], snap=False), "zoom": 0.6, "chart_t": 1.0}
 
+# The hook's four flashes (Dec 31, Main's review): each break sits between the title and the captions (its shot lowered,
+# the wrist's also shown smaller, since its break was under the title), and frame 0 is a bone already broken and red
+# (the red ramps in 0.05-0.35 s after the event).
+for _s, _z, _d in ((SUPRA, 1.1, 0.09), (SHAFT, 1.0, 0.04), (OLEC, 1.05, 0.04), (GAL, 1.8, 0.11)):
+    _s.update(flash_zoom=_z, flash_drop=_d)
+SUPRA["flash_window"] = [0.4, 0.9]
+
+# The shaft's step (same review: "hardly moves for 8 s"): one framing of the whole upper arm, then, on "Your radial nerve
+# wraps around the bone right here", the camera moves in on the break while the arm turns, so the nerve is seen going
+# round the bone; it keeps drifting in on the last line. (Turned the other way, the ring slid to the edge of the bone; past
+# about -15 degrees the top of the nerve left it. Seconds after the snap, from the voice: that line runs 4.3-6.8.)
+SHAFT["steady_cam"] = {"zoom": 0.9, "focus": at(HUM, [0.5, 0.5, 0.5], snap=False), "turn": 5, "push": [
+    {"t": [0.4, 4.1], "zoom": 0.68, "turn": 0},
+    {"t": [4.1, 6.3], "zoom": 0.42, "turn": -11},
+    {"t": [6.3, 9.2], "zoom": 0.36, "turn": -13}]}
+
 SUPRA_SAY = "[Supracondylar](sˌuːpɹəkˈɑːndɪlɚ)"
 OLEC_SAY = "[Olecranon](oʊlˈɛkɹənˌɑːn)"
 MONT_SAY = "[Monteggia](mɑːntˈɛdʒiə)"
@@ -158,7 +174,7 @@ ITEM = {
     "hook_title": "6 WAYS YOU CAN BREAK YOUR ARM",
     "intro": "Here are 6, from the shoulder down.",
     "flash": ["supra", "shaft", "olecranon", "galeazzi"], "flash_seconds": 2.0, "flash_close": True,
-    "flash_hit": "snap",
+    "flash_hit": "snap", "hook_marks": False,  # (Dec 31, Main's review: the small names showed behind the title)
     "types": TYPES,
     "outro": ["Arm at an odd angle, bone through skin, or a numb, cold hand? Go to the ER.", "Which one have *you* had?",
               "Send this to the friend who broke their arm as a kid."],
