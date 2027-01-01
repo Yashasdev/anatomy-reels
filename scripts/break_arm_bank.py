@@ -38,13 +38,14 @@ def hold(t0, pose):
 
 
 # 1. The top of the humerus (surgical neck), on the shoulder model: the shaft drops and tilts a little below the ball.
+# The pointer sits on the front of the bone just above the break (at the break itself it hung in the gap).
 TOP = {
     "model": "shoulder", "parts": ["Clavicle.r", "Scapula.r", HUM], "orient": [0, 0, 0],
     "frame": [[-0.26, -0.06, 1.2], [-0.05, 0.12, 1.45]],
     "moves": [{"parts": [], "pivot": at(HUM, [0.5, 0.5, 0.83], snap=False), "keys": hold(0.1, [0, 6, 0, 0, 0, -0.003])}],
     "tears": [brk(HUM, [0.5, 0.5, 0.83], [0.2, 0, 1], 11, groups=[0, 1], chips=20)],
     "impacts": [0.1], "lit": [HUM], "hurt": [HUM],
-    "pin": at(HUM, [0.0, 0.2, 0.83]), "focus": at(HUM, [0.5, 0.5, 0.84], snap=False), "zoom": 0.5, "chart_t": 1.0}
+    "pin": at(HUM, [0.572, 0.263, 0.855]), "focus": at(HUM, [0.5, 0.5, 0.84], snap=False), "zoom": 0.5, "chart_t": 1.0}
 
 # 2. The humerus shaft, seen from behind: it snaps mid-shaft and the radial nerve, drawn as a band down the back of
 # the bone (its groove runs from high on the inner side to low on the outer side), turns red.
@@ -89,7 +90,7 @@ OLEC = {
     "arrows": [{"name": "fall", "to": at(ULN, [0.5, 1.0, 0.97]), "dir": [0, -1, 0], "len": 0.06, "r": 0.005,
                 "at": [0.1]}],
     "impacts": [0.12], "lit": ["Triceps tendon"], "hurt": [ULN],
-    "pin": at(ULN, [0.5, 1.0, 0.99]), "focus": at(ULN, [0.5, 0.5, 0.95], snap=False), "zoom": 0.42, "chart_t": 1.0}
+    "pin": at(ULN, [0.628, 0.961, 0.949]), "focus": at(ULN, [0.5, 0.5, 0.95], snap=False), "zoom": 0.42, "chart_t": 1.0}
 
 # 5. Monteggia: the ulna breaks high, and the head of the radius slips forward out of the elbow (the radius turns
 # about its wrist end, so its head moves to the front).
