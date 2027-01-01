@@ -1,6 +1,6 @@
 {
- "generated_at": "2027-01-01T21:03:55+00:00",
- "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/53199306148",
+ "generated_at": "2027-01-01T21:34:45+00:00",
+ "run_url": "https://github.com/Yashasdev/anatomy-reels/actions/runs/53203041809",
  "publishing": true,
  "name": "Anatomy Ace",
  "platforms": [
@@ -535,10 +535,10 @@
   {
    "slot": "2027-01-02T20:00:00-05:00",
    "day": 319,
-   "id": "fmt-types-80",
+   "id": "fmt-types-73",
    "organ": null,
-   "title": "Dislocated vs separated shoulder: 6 shoulder terms you'll never mix up again",
-   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-02-2000-fmt-types-80.mp4",
+   "title": "Semitendinosus vs semimembranosus: 8 thigh muscle terms you'll never mix up again",
+   "video_url": "https://pub-29e025e1501c4c32be883ee5f3f1a013.r2.dev/2027-01-02-2000-fmt-types-73.mp4",
    "platforms": [
     "instagram",
     "tiktok"
