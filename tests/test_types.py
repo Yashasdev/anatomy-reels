@@ -1522,6 +1522,7 @@ def test_only_the_premium_videos_use_the_deep_block_and_others_keep_their_keys()
         stripped = re.sub(rf"# --- {block} .*?# --- end {block}\n\n", "", stripped, flags=re.S)
     assert "dp_" not in stripped and "longbone" not in stripped and '"deep"' not in stripped
     stripped = re.sub(r"# --- chart nerves .*?# --- end chart nerves\n\n", "", stripped, flags=re.S)  # (Dec 28, 181)
+    stripped = re.sub(r"# --- chart tissue .*?# --- end chart tissue\n\n", "", stripped, flags=re.S)  # (Dec 31, 194)
     assert "# --- end nerves\n\n# --- macro" in stripped  # it sits whole between two blocks
     src = (ROOT / "anatomy" / "types.py").read_text()
     assert 'if not any(sh.get("deep") for sh in shows):' in src and "for block in DEEP_BLOCKS:" in src
@@ -2313,6 +2314,29 @@ def test_clip_above_and_chart_turn_are_opt_in_and_used_only_by_191():
     segs, cues, length = types.plan(other, lines)
     _, spec = types.scene_for(other, segs, 10, Path("/tmp/x"), 1080, 1920, 32, cues, lines)
     assert "chart_turn" not in spec
+
+
+def test_chart_tissue_is_opt_in_grid_only_and_used_only_by_194():
+    """Dec 31 (fmt-types-194): a show's "chart_tissue" redraws parts in another organ tissue in the closing chart's
+    picture only (4/4's rectus femoris is red in the step, a pale see-through shape in the intermedius cell). It lives in
+    render/types_scene.py's "chart tissue" block, which build() strips from the 3D cache key of every video without it,
+    and with it stripped the script is the one before it existed."""
+    def shows(q):
+        return [t["show"] for t in q["types"]] + [h["show"] for h in q.get("hook_shows", {}).values()]
+    users = {q["id"] for q in PARTS_ITEMS if any(sh.get("chart_tissue") for sh in shows(q))}
+    assert users == {"fmt-types-194"}
+    text = (ROOT / "render" / "types_scene.py").read_text()
+    blocks = re.findall(r"# --- chart tissue .*?# --- end chart tissue\n\n", text, re.S)
+    assert len(blocks) == 1 and 'tag.endswith("_grid") and s.get("chart_tissue")' in blocks[0]
+    stripped = text.replace(blocks[0], "")
+    assert "chart_tissue" not in stripped and "_ctinit" not in stripped
+    assert "Show.__init__ = _cninit\n# --- end chart nerves\n\n# --- deep" in stripped  # whole, after chart nerves
+    src = (ROOT / "anatomy" / "types.py").read_text()
+    assert 'text = re.sub(r"# --- chart tissue .*?# --- end chart tissue\\n\\n", "", text, flags=re.S)' in src
+    q = next(x for x in ITEMS if x["id"] == "fmt-types-194")
+    for t in q["types"]:  # only parts the show draws in its organ tissue, only known tissue kinds
+        for n, kind in t["show"].get("chart_tissue", {}).items():
+            assert n in t["show"]["organ"]["tissue"] and kind in ("white", "myocardium")
 
 
 def test_shoulder_trial_opening_lights_only_the_supraspinatus():
